@@ -38,6 +38,7 @@ Dépendances : bash 04_tts/install_chatterbox.sh
 """
 import argparse
 import gc
+import importlib.util
 import json
 import os
 import re
@@ -304,6 +305,11 @@ def synthesize(
     backend: str | None = None,
     exaggeration: float = 0.5,
     cfg_weight: float = 0.5,
+    # F5-TTS params
+    f5_model: str = "F5TTS_v1_Base",
+    f5_steps: int = 32,
+    f5_speed: float = 1.0,
+    f5_ref_text: str = "",
 ) -> SynthesizeResult:
     """
     Génère l'audio doublé à partir du JSON traduit + voix de référence.
@@ -313,15 +319,21 @@ def synthesize(
     translated_path      : chemin vers translated_<lang>.json
     job_id               : identifiant du job
     reference_voice_path : WAV de référence (5-30 s, voix propre)
-    tgt_lang             : code ISO 639-1 cible (informatif, non utilisé par Chatterbox)
-    backend              : ignoré — conservé pour compatibilité orchestrateur
+    tgt_lang             : code ISO 639-1 cible
+    backend              : "chatterbox" | "f5" (défaut: config TTS_BACKEND)
     exaggeration         : expressivité Chatterbox (0.3-0.7)
     cfg_weight           : guidance scale Chatterbox (0.4-0.7)
+    f5_model             : nom du modèle F5-TTS
+    f5_steps             : pas de diffusion F5-TTS (plus = qualité)
+    f5_speed             : vitesse F5-TTS (1.0 = normal)
+    f5_ref_text          : transcription de la référence F5 (vide = ASR auto)
 
     Returns
     -------
     SynthesizeResult avec chemin WAV + durée + backend
     """
+    backend = backend or TTS_BACKEND
+
     translated_path      = Path(translated_path).resolve()
     reference_voice_path = Path(reference_voice_path).resolve()
 
@@ -336,17 +348,38 @@ def synthesize(
     job_dir.mkdir(parents=True, exist_ok=True)
     output_path = job_dir / "dubbed_audio.wav"
 
-    print(f"[tts] Chatterbox | segments={len(segments)} | lang={tgt_lang}")
+    print(f"[tts] Backend={backend} | segments={len(segments)} | lang={tgt_lang}")
     print(f"[tts] Référence  : {reference_voice_path.name}")
-    print(f"[tts] Params     : exaggeration={exaggeration}, cfg_weight={cfg_weight}")
 
-    synthesize_chatterbox(
-        segments,
-        str(reference_voice_path),
-        output_path,
-        exaggeration=exaggeration,
-        cfg_weight=cfg_weight,
-    )
+    if backend == "chatterbox":
+        print(f"[tts] Params     : exaggeration={exaggeration}, cfg_weight={cfg_weight}")
+        synthesize_chatterbox(
+            segments,
+            str(reference_voice_path),
+            output_path,
+            exaggeration=exaggeration,
+            cfg_weight=cfg_weight,
+        )
+    elif backend == "f5":
+        # importlib.util loading prevents relative imports; use absolute path
+        _f5_path = Path(__file__).resolve().parent / "tts_f5.py"
+        _f5_spec = importlib.util.spec_from_file_location("tts_f5", _f5_path)
+        _f5_mod  = importlib.util.module_from_spec(_f5_spec)
+        _f5_spec.loader.exec_module(_f5_mod)
+        synthesize_f5 = _f5_mod.synthesize_f5
+        print(f"[tts] Params     : model={f5_model}, steps={f5_steps}, speed={f5_speed}")
+        synthesize_f5(
+            segments,
+            str(reference_voice_path),
+            output_path,
+            model_name=f5_model,
+            nfe_step=f5_steps,
+            speed=f5_speed,
+            ref_text=f5_ref_text,
+        )
+    else:
+        raise ValueError(f"[tts] Backend inconnu : {backend!r}. "
+                         f"Backends disponibles : chatterbox, f5")
 
     info = sf.info(str(output_path))
     gc.collect()
@@ -355,7 +388,7 @@ def synthesize(
     return SynthesizeResult(
         audio_path=str(output_path),
         duration_seconds=info.duration,
-        backend_used="chatterbox",
+        backend_used=backend,
     )
 
 
@@ -363,17 +396,23 @@ def synthesize(
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Brique 4 — TTS + voice cloning (Chatterbox)",
+        description="Brique 4 — TTS + voice cloning (multi-backend)",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument("--translated",     required=True,  help="JSON traduit")
     parser.add_argument("--reference",      required=True,  help="WAV de référence (5-30s)")
     parser.add_argument("--tgt-lang",       default="en",   help="Langue cible ISO 639-1")
     parser.add_argument("--job-id",         default=None)
+    parser.add_argument("--backend",        default=None,
+                        help="Backend TTS : chatterbox | f5 (défaut: config)")
     parser.add_argument("--exaggeration",   type=float, default=0.5,
                         help="Expressivité Chatterbox [0.3-0.7]")
     parser.add_argument("--cfg-weight",     type=float, default=0.5,
                         help="Guidance scale Chatterbox [0.4-0.7]")
+    parser.add_argument("--f5-steps",       type=int, default=32,
+                        help="F5-TTS diffusion steps [16-64]")
+    parser.add_argument("--f5-speed",       type=float, default=1.0,
+                        help="F5-TTS speed multiplier")
     args = parser.parse_args()
 
     job_id = args.job_id or str(uuid.uuid4())[:8]
@@ -384,8 +423,11 @@ def main():
         job_id,
         args.reference,
         args.tgt_lang,
+        backend=args.backend,
         exaggeration=args.exaggeration,
         cfg_weight=args.cfg_weight,
+        f5_steps=args.f5_steps,
+        f5_speed=args.f5_speed,
     )
 
     print("\n─── Résultat ───────────────────────────────────")

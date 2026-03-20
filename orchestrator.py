@@ -176,10 +176,15 @@ def run_pipeline(video_path: str, cfg: dict, args):
     ollama_model = _g(cfg, "models", "ollama_model",      default="llama3.1:8b")
     ollama_host  = _g(cfg, "models", "ollama_host",       default="http://localhost:11434")
 
+    tts_backend  = _g(cfg, "tts", "backend",               default="chatterbox")
     tts_exag     = _g(cfg, "tts", "exaggeration",         default=0.5)
     tts_cfg      = _g(cfg, "tts", "cfg_weight",           default=0.5)
     tts_chars    = _g(cfg, "tts", "max_chars_per_chunk",  default=120)
     tts_prompt_s = _g(cfg, "tts", "max_prompt_seconds",   default=15)
+    tts_f5_model = _g(cfg, "tts", "f5_model",             default="F5TTS_v1_Base")
+    tts_f5_steps = _g(cfg, "tts", "f5_steps",             default=32)
+    tts_f5_speed = _g(cfg, "tts", "f5_speed",             default=1.0)
+    tts_f5_ref   = _g(cfg, "tts", "f5_ref_text",          default="")
 
     sub_style    = _g(cfg, "subtitles", "style",                 default="hormozi")
     sub_font     = _g(cfg, "subtitles", "font",                  default="Arial Black")
@@ -240,6 +245,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
     os.environ["NLLB_MODEL"]           = nllb_model
     os.environ["OLLAMA_MODEL"]         = ollama_model
     os.environ["OLLAMA_HOST"]          = ollama_host
+    os.environ["TTS_BACKEND"]             = tts_backend
     os.environ["TTS_MAX_CHARS_PER_CHUNK"] = str(tts_chars)
     os.environ["TTS_MAX_PROMPT_SECONDS"]  = str(tts_prompt_s)
 
@@ -255,7 +261,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
     print(f"  Séparateur: {sep_model}")
     print(f"  ASR       : {asr_model} ({asr_compute})")
     print(f"  Traducteur: {tr_backend}")
-    print(f"  TTS       : Chatterbox (exaggeration={tts_exag}, cfg={tts_cfg})")
+    print(f"  TTS       : {tts_backend} (exaggeration={tts_exag}, cfg={tts_cfg})")
     print(f"  Style     : {sub_style}")
     print(f"  Engines   : {', '.join(engines)}")
     print(f"  Depuis    : étape {args.start_from}")
@@ -347,14 +353,19 @@ def run_pipeline(video_path: str, cfg: dict, args):
 
     # ── Étape 4 — TTS ────────────────────────────────────────────────────────
     if args.start_from <= 4 <= args.end_at:
-        print(f"\n🎤  Étape 4/6 — Synthèse vocale (Chatterbox)")
+        print(f"\n🎤  Étape 4/6 — Synthèse vocale ({tts_backend})")
         r = mods["tts"].synthesize(
             state["trl"]["translated_path"],
             job_id,
             voice_ref,
             tgt_lang,
+            backend=tts_backend,
             exaggeration=tts_exag,
             cfg_weight=tts_cfg,
+            f5_model=tts_f5_model,
+            f5_steps=tts_f5_steps,
+            f5_speed=tts_f5_speed,
+            f5_ref_text=tts_f5_ref,
         )
         state["tts"] = {
             "audio_path":       r.audio_path,

@@ -53,14 +53,28 @@ models:
   ollama_host:  "http://localhost:11434"
 
 
-# ── Synthèse vocale — TTS (Chatterbox) ───────────────────────────────────────
+# ── Synthèse vocale — TTS ────────────────────────────────────────────────────
 tts:
+  # Backend TTS : chatterbox | f5
+  # chatterbox → autorégressif, bonne qualité, peut tronquer des mots rares
+  # f5         → non-autorégressif (flow matching), plus stable sur mots rares
+  backend: "f5"
+
+  # ── Chatterbox params (utilisés quand backend=chatterbox) ──────────────
   # Expressivité / prosodie : 0.3 = voix neutre et stable, 0.7 = très expressive
   exaggeration: 0.5
   # Guidance scale : 0.4 = créativité maximale, 0.7 = serré sur la référence
   cfg_weight: 0.5
   # Anti-hallucination : max. de caractères par appel TTS (au-delà → découpage auto)
   max_chars_per_chunk: 120
+
+  # ── F5-TTS params (utilisés quand backend=f5) ─────────────────────────
+  f5_model: "F5TTS_v1_Base"    # modèle F5 (F5TTS_v1_Base recommandé)
+  f5_steps: 32                 # pas de diffusion (32=qualité, 16=rapide)
+  f5_speed: 1.0                # vitesse de parole (1.0 = normal)
+  f5_ref_text: ""              # transcription de la référence (vide = ASR auto)
+
+  # ── Commun ─────────────────────────────────────────────────────────────
   # Durée max de la voix de référence avant troncature (> 15s = instabilité)
   max_prompt_seconds: 15
 
