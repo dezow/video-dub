@@ -38,7 +38,7 @@ flowchart LR
     S05 --> S06C["06 clean\nFFmpeg"]
     S06C --> S07["07 VideoWizard\nRemotion/React"]
     S06N --> OUT_N([✅ *_native_dubbed.mp4]):::output
-    S07  --> OUT_V([✅ *_{template}_dubbed.mp4]):::output
+    S07  --> OUT_V([✅ *_template_dubbed.mp4]):::output
 
     classDef input  fill:#dbeafe,stroke:#3b82f6,color:#000
     classDef output fill:#dcfce7,stroke:#16a34a,color:#000
