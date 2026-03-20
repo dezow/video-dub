@@ -1,0 +1,11 @@
+# 04_tts/requirements.txt
+# Ne pas installer manuellement — utiliser install_chatterbox.sh
+# qui gère l'ordre d'installation et le repinning des conflits.
+#
+# Récapitulatif des dépendances directes de la brique TTS :
+#   chatterbox-tts       (TTS + voice cloning)
+#   torch==2.3.0         (installé avant chatterbox via install_chatterbox.sh)
+#   torchaudio==2.3.0
+#   soundfile==0.12.1
+#   numpy==1.26.4
+#   huggingface_hub>=0.30.0,<1.0

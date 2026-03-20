@@ -1,0 +1,198 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Video Dubbing Pipeline — Fichier de configuration principal
+#  Modifier ce fichier, puis lancer : python orchestrator.py
+#  Options CLI restantes : --start-from  --end-at  --job-id  --no-pause
+#                          --demo-seconds  --config (pour pointer un autre fichier)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+
+# ── Sources ───────────────────────────────────────────────────────────────────
+input:
+  # Vidéo source : fichier unique (.mp4 / .mkv / .mov)
+  #             OU dossier → toutes les .mp4 présentes seront traitées en boucle
+  video_path:      "workspace/input/video.mp4"
+
+  # Voix de référence pour Chatterbox TTS
+  # "auto" → clone la voix du présentateur original (timbre + accent conservés)
+  #           ⚠ Si la vidéo source est en FR, la voix générée aura un accent FR
+  #           Idéal pour: preserving speaker identity, non-English targets
+  # Chemin → WAV propre de 5–30 s (sans musique), pour une langue/accent cible précis
+  #           Idéal pour: EN target without accent, professional voice
+  voice_reference: "workspace/input/voices/ref_voice.wav"   # voix EN neutre
+
+  src_lang: "fr"
+  tgt_lang: "en"
+
+
+# ── Modèles ───────────────────────────────────────────────────────────────────
+models:
+  # Séparateur audio (Demucs)
+  # htdemucs_ft  → qualité maximale, lent       [défaut]
+  # htdemucs     → bon équilibre qualité/vitesse
+  # mdx_extra    → excellent sur musique, moins précis sur voix
+  separator_model: "htdemucs_ft"
+
+  # ASR — Whisper (transcription + alignement)
+  # tiny | base | small | medium | large-v2 | large-v3
+  asr_model: "large-v3"
+  # float16 → GPU (RTX 3090, VRAM ≥ 10 Go)  |  int8_float16 → économise la VRAM
+  # int8    → CPU (lent mais sans GPU)
+  asr_compute_type: "float16"
+
+  # Traduction
+  # nllb   → local, rapide, 3.3B params, qualité correcte sur paires européennes
+  # ollama → LLM local via Ollama — meilleure qualité contextuelle
+  #           Modèles recommandés (par qualité) :
+  #             qwen2.5:7b   → excellent multilingue, 4 Go RAM GPU
+  #             aya-expanse:8b → fine-tuné traduction, très bon sur fr/de/es
+  #             mistral:7b   → bon généraliste, rapide
+  #             llama3.1:8b  → bon pour en/fr, moins fort sur de/ja/ko
+  translator_backend: "nllb"
+  nllb_model: "facebook/nllb-200-3.3B"   # ou facebook/nllb-200-1.3B (moins de VRAM)
+  ollama_model: "qwen2.5:7b"             # recommandé pour fr→de/en
+  ollama_host:  "http://localhost:11434"
+
+
+# ── Synthèse vocale — TTS (Chatterbox) ───────────────────────────────────────
+tts:
+  # Expressivité / prosodie : 0.3 = voix neutre et stable, 0.7 = très expressive
+  exaggeration: 0.5
+  # Guidance scale : 0.4 = créativité maximale, 0.7 = serré sur la référence
+  cfg_weight: 0.5
+  # Anti-hallucination : max. de caractères par appel TTS (au-delà → découpage auto)
+  max_chars_per_chunk: 120
+  # Durée max de la voix de référence avant troncature (> 15s = instabilité)
+  max_prompt_seconds: 15
+
+
+# ── Sous-titres ───────────────────────────────────────────────────────────────
+subtitles:
+  # Style général du rendu
+  # hormozi → word-by-word dynamique (CapCut/Hormozi) [recommandé pour TikTok]
+  # tiktok  → sous-titres par segments, gras blanc
+  # youtube → compact, fond semi-transparent
+  # minimal → sobre, sans fond
+  style: "hormozi"
+
+  # Police et taille
+  font:      "Arial Black"
+  font_size: 70              # points, dans le repère PlayResY=1920
+
+  # Position verticale (repère ASS, PlayResY=1920)
+  # Alignment=2 (bas-centré) : texte à y = 1920 - margin_v depuis le bas
+  # ⚠ COUPLÉ à video_layout.blur_zone_height :
+  #   si vous changez blur_zone_height, ajustez margin_v pour rester dans la bande
+  margin_v:  430             # → texte à y ≈ 1620 (centre de la bande basse 1264-1920)
+  margin_lr: 30              # marges gauche et droite
+
+  # Épaisseurs de contour
+  outline_thickness:     4   # contour texte normal (style non-box)
+  box_outline_thickness: 28  # contour épais simulant un fond coloré (tous les 3 chunks)
+
+  # Rythme d'affichage
+  words_per_chunk: 2         # mots affichés simultanément (2=rapide, 3=standard, 4=dense)
+
+  # Animation
+  pop_scale_pct: 132         # zoom "pop" au début de chaque mot en % (100 = aucun zoom)
+  fade_in_ms:    80          # fondu entrant à chaque nouveau chunk (ms)
+
+  # Couleurs cycliques des mots mis en avant (format ASS : &HAABBGGRR&)
+  # AA=00 = opaque, BBGGRR = composantes couleur
+  colors:
+    - "&H0000FFFF&"   # cyan
+    - "&H00FFFF00&"   # jaune
+    - "&H0000FF00&"   # vert
+    - "&H00FF00FF&"   # magenta
+
+  # Moteurs de rendu des sous-titres (liste ordonnée)
+  # "native"       → renderer FFmpeg/ASS intégré (Hormozi word-by-word)
+  # "hormozi"      → video-wizard template hormozi
+  # "hormoziemoji" → video-wizard template hormoziemoji (custom)
+  # "hyperdynamic" → video-wizard template hyperdynamic (custom)
+  # "mrbeastemoji" → video-wizard template mrbeastemoji
+  # "viral"        → video-wizard template viral
+  # Exemple multi-engine : ["native", "hormozi", "hyperdynamic"]
+  engines:
+    - "native"
+    - "hormozi"
+    - "hormoziemoji"
+    - "mrbeast"
+
+
+# ── Émojis ────────────────────────────────────────────────────────────────────
+emojis:
+  enabled:    true
+  size:       100    # pixels (carré) — centré horizontalement automatiquement
+  # Ordonnée du bord supérieur de l'emoji (en dessous du texte des sous-titres)
+  # Texte des subs à y≈1570-1630 → emoji commence à y=1700 → bas à y=1880
+  y_position: 1600
+  max_count:       8    # nb max d'émojis sur toute la vidéo (anti-spam)
+  min_gap_seconds: 5.0  # intervalle minimum entre deux émojis (secondes)
+
+
+# ── Mise en page vidéo ────────────────────────────────────────────────────────
+# Format attendu : vertical 9:16, typiquement 1080×1920 (TikTok / Reels / Shorts)
+video_layout:
+  width:  1080
+  height: 1920
+
+  # Bandes haute et basse remplacées par un flou du centre (efface les sous-titres d'origine)
+  # center_height = height - 2 × blur_zone_height  (ici : 1920 - 2×656 = 608) — calculé auto
+  # ⚠ COUPLÉ à subtitles.margin_v : changer blur_zone_height → ajuster aussi margin_v
+  blur_zone_height: 572      # hauteur de chaque bande flou (haut + bas)
+  blur_sigma:       25       # intensité du flou gaussien (10=léger, 30=fort, 60=très fort)
+
+
+# ── Audio ─────────────────────────────────────────────────────────────────────
+audio:
+  bgm_volume:   0.07   # musique de fond (0.0 = muet, 1.0 = volume original)
+  voice_volume: 1.15   # gain sur la voix doublée (1.0 = aucun boost, > 1 = amplifié)
+
+
+# ── Encodage de la vidéo de sortie ───────────────────────────────────────────
+output:
+  video_codec:   "libx264"  # libx264 (compatible partout) | libx265 (meilleur taux, lent)
+  # CRF : qualité constante H.264 — 0 = sans perte, 18 = haute qualité, 23 = défaut, 28 = faible
+  crf:           18
+  # Preset d'encodage : ultrafast | faster | fast | medium | slow | veryslow
+  # ultrafast : très rapide, fichier plus gros  |  slow : lent, fichier plus petit
+  preset:        "fast"
+  audio_codec:   "aac"
+  audio_bitrate: "192k"
+
+
+# ── Video-wizard (Remotion) ────────────────────────────────────────────────────
+# Utilisé quand subtitles.engines contient des templates video-wizard
+videowizard:
+  # Chemin vers apps/remotion-server (relatif à la racine du projet)
+  server_dir:      "video_wizard_test/video-wizard/apps/remotion-server"
+  # Port du serveur Express/Remotion
+  server_port:     3001
+  # Port du mini serveur HTTP pour servir clean_dubbed.mp4 à Remotion
+  http_port:       8766
+  # Ratio d'aspect Remotion (doit correspondre à video_layout)
+  aspect_ratio:    "9:16"
+  # Timeout démarrage serveur Remotion (webpack bundle ~30-60s)
+  startup_timeout: 300
+
+
+# ── Avatar IA parlant (brique 08 — À VENIR) ───────────────────────────────────
+# Génère un avatar humain animé par l'audio doublé, incrustré en bas à droite
+# de la vidéo (par-dessus la zone de flou). Modèle : MeiGen-AI/MeiGen-MultiTalk
+#
+# avatar:
+#   enabled:       false
+#   model:         "MeiGen-AI/MeiGen-MultiTalk"
+#   # Image de référence du personnage (femme ~20 ans, blonde, souriante)
+#   reference_image: "workspace/input/avatar/reference.jpg"
+#   # Position et taille dans la vidéo (repère 1080×1920)
+#   x_position:    740    # bord gauche de la zone avatar (px)
+#   y_position:    1380   # bord supérieur de la zone avatar (px)
+#   width:         320    # largeur de l'avatar (px)
+#   height:        480    # hauteur de l'avatar (px)
+#   # Fond circulaire/arrondi derrière l'avatar (optionnel)
+#   background:    true
+#   bg_color:      "#1a1a2e"   # couleur du fond (hex)
+#   bg_opacity:    0.75        # opacité du fond (0.0–1.0)
+#   # Environnement isolé pour éviter les conflits de dépendances
+#   venv_path:     ".venv_avatar"   # venv dédié si dépendances incompatibles

@@ -1,0 +1,3 @@
+# Seul ffmpeg système est requis, pas de dépendance Python spécifique
+# apt install ffmpeg
+soundfile==0.12.1

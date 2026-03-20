@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Virtual environments
+.venv*/
+venv*/
+
+# Workspace (media files, caches, intermediate outputs)
+workspace/
+
+# Model weights
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.ckpt
+
+# Media files
+*.wav
+*.mp3
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.ass
+*.srt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Misc
+*.log
+.env
+node_modules/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Nested git repos (video-wizard is external)
+video_wizard_test/

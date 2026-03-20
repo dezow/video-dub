@@ -1,0 +1,4 @@
+faster-whisper==1.1.0
+stable-ts==2.17.5
+# torch : géré par install_chatterbox.sh (2.6.0+cu124), ne pas pinner ici
+soundfile==0.12.1

@@ -1,0 +1,584 @@
+"""
+orchestrator.py
+────────────────
+Pipeline de doublage vidéo — exécution bout-en-bout (mode local, sans Docker).
+
+Tous les paramètres de montage sont dans config.yaml (à la racine du projet).
+Seules les options de contrôle d'exécution restent en CLI :
+
+Usage :
+  python orchestrator.py                        # utilise config.yaml par défaut
+  python orchestrator.py --config mon_profil.yaml
+
+  # Reprendre depuis l'étape 4 (TTS) avec le même job_id
+  python orchestrator.py --job-id <id_existant> --start-from 4
+
+  # Tester rapidement sur les 10 premières secondes
+  python orchestrator.py --demo-seconds 10 --no-pause
+
+Options CLI (contrôle d'exécution uniquement) :
+  --config        chemin vers le fichier de config YAML  (défaut: config.yaml)
+  --start-from N  reprendre depuis l'étape N (1-7)       (défaut: 1)
+  --end-at N      s'arrêter après l'étape N (1-7)        (défaut: 7)
+  --job-id ID     réutiliser un job_id existant
+  --no-pause      ne pas attendre après la traduction
+  --demo-seconds N  tronquer à N secondes (itération rapide)
+"""
+import argparse
+import json
+import os
+import sys
+import time
+import uuid
+from pathlib import Path
+
+import soundfile as sf
+import yaml
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+import importlib.util
+
+
+# ── Chargement de la configuration YAML ───────────────────────────────────────
+
+def load_config(config_path: Path) -> dict:
+    with open(config_path, "r", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def _g(cfg: dict, *keys, default=None):
+    """Accès sécurisé à une valeur imbriquée : _g(cfg, 'tts', 'exaggeration')"""
+    v = cfg
+    for k in keys:
+        if not isinstance(v, dict) or k not in v:
+            return default
+        v = v[k]
+    return v
+
+
+# ── Chargement dynamique des briques ──────────────────────────────────────────
+
+def _load_module(rel_path: str, name: str):
+    spec = importlib.util.spec_from_file_location(name, ROOT / rel_path)
+    mod  = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _load_modules(start: int, end: int, has_vw: bool = False):
+    mods = {}
+    if start <= 1 <= end:
+        mods["sep"] = _load_module("01_separator/separator.py", "separator")
+    if start <= 2 <= end:
+        mods["asr"] = _load_module("02_asr/asr.py",              "asr")
+    if start <= 3 <= end:
+        mods["trl"] = _load_module("03_translator/translator.py", "translator")
+    if start <= 4 <= end:
+        mods["tts"] = _load_module("04_tts/tts.py",              "tts")
+    if start <= 5 <= end:
+        mods["aln"] = _load_module("05_aligner/aligner.py",      "aligner")
+    if start <= 6 <= end:
+        mods["rnd"] = _load_module("06_renderer/renderer.py",    "renderer")
+    if has_vw and start <= 7 <= end:
+        mods["vw"] = _load_module("07_videowizard/videowizard.py", "videowizard")
+    return mods
+
+
+# ── Persistence de l'état ─────────────────────────────────────────────────────
+
+def save_state(job_id: str, state: dict):
+    state_path = ROOT / "workspace" / "intermediate" / job_id / "state.json"
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(state_path, "w") as f:
+        json.dump(state, f, indent=2)
+
+
+def load_state(job_id: str) -> dict:
+    state_path = ROOT / "workspace" / "intermediate" / job_id / "state.json"
+    if state_path.exists():
+        with open(state_path) as f:
+            return json.load(f)
+    return {}
+
+
+# ── Validation sous-titres ────────────────────────────────────────────────────
+
+def _validate_subtitles(ass_path: str, translated_path: str, vw_segments_path: str):
+    """
+    Vérifie la cohérence entre ASS, VW segments et traduction.
+    Émet des avertissements (jamais d'erreur fatale) si des artefacts sont détectés.
+    """
+    import re as _re
+
+    # --- Mots attendus (depuis la traduction) ---
+    with open(translated_path, encoding="utf-8") as f:
+        trans_segs = json.load(f)
+    expected_words = set()
+    for seg in trans_segs:
+        for w in seg.get("text", "").upper().split():
+            expected_words.add(_re.sub(r"[^A-Z0-9']", "", w))
+    expected_words.discard("")
+
+    # --- Mots affichés dans l'ASS ---
+    with open(ass_path, encoding="utf-8") as f:
+        ass_content = f.read()
+    ass_displayed = set()
+    for line in ass_content.splitlines():
+        if not line.startswith("Dialogue:"):
+            continue
+        text = line.split(",,")[-1]
+        clean = _re.sub(r"\{[^}]*\}", "", text).strip().upper()
+        for w in clean.split():
+            stripped = _re.sub(r"[^A-Z0-9']", "", w)
+            if stripped:
+                ass_displayed.add(stripped)
+
+    # --- VW segments : vérifier cohérence text ↔ words ---
+    vw_ok = True
+    with open(vw_segments_path, encoding="utf-8") as f:
+        vw_segs = json.load(f)
+    for seg in vw_segs:
+        joined = " ".join(w["word"] for w in seg.get("words", []))
+        if seg["text"].strip() != joined.strip():
+            print(f"   ⚠  VW seg {seg['id']}: text≠words\n"
+                  f"        text : {seg['text'][:80]}\n"
+                  f"        words: {joined[:80]}")
+            vw_ok = False
+
+    # --- Mots ASS inconnus (probables artefacts Whisper) ---
+    unknown = ass_displayed - expected_words
+    # Filtre: ignore les mots très courts (1-2 lettres) et ponctuations seules
+    unknown = {w for w in unknown if len(w) > 2}
+    if unknown:
+        print(f"   ⚠  ASS contient des mots absents de la traduction : {sorted(unknown)}")
+    elif vw_ok:
+        print(f"   ✅  Validation sous-titres : ASS + VW segments cohérents, aucun artefact détecté")
+    else:
+        print(f"   ⚠  Validation : ASS ok mais incohérences dans VW segments (voir ci-dessus)")
+
+
+# ── Pipeline (une vidéo) ───────────────────────────────────────────────────────
+
+def run_pipeline(video_path: str, cfg: dict, args):
+    job_id = args.job_id or str(uuid.uuid4())[:8]
+
+    # ── Variables issues du config ────────────────────────────────────────────
+    src_lang     = _g(cfg, "input", "src_lang",     default="fr")
+    tgt_lang     = _g(cfg, "input", "tgt_lang",     default="en")
+    voice_ref    = _g(cfg, "input", "voice_reference")
+    sep_model    = _g(cfg, "models", "separator_model",   default="htdemucs_ft")
+    asr_model    = _g(cfg, "models", "asr_model",         default="large-v3")
+    asr_compute  = _g(cfg, "models", "asr_compute_type",  default="float16")
+    tr_backend   = _g(cfg, "models", "translator_backend",default="nllb")
+    nllb_model   = _g(cfg, "models", "nllb_model",        default="facebook/nllb-200-3.3B")
+    ollama_model = _g(cfg, "models", "ollama_model",      default="llama3.1:8b")
+    ollama_host  = _g(cfg, "models", "ollama_host",       default="http://localhost:11434")
+
+    tts_exag     = _g(cfg, "tts", "exaggeration",         default=0.5)
+    tts_cfg      = _g(cfg, "tts", "cfg_weight",           default=0.5)
+    tts_chars    = _g(cfg, "tts", "max_chars_per_chunk",  default=120)
+    tts_prompt_s = _g(cfg, "tts", "max_prompt_seconds",   default=15)
+
+    sub_style    = _g(cfg, "subtitles", "style",                 default="hormozi")
+    sub_font     = _g(cfg, "subtitles", "font",                  default="Arial Black")
+    sub_size     = _g(cfg, "subtitles", "font_size",             default=36)
+    sub_margin_v = _g(cfg, "subtitles", "margin_v",              default=300)
+    sub_margin_lr= _g(cfg, "subtitles", "margin_lr",             default=30)
+    sub_outline  = _g(cfg, "subtitles", "outline_thickness",     default=4)
+    sub_box      = _g(cfg, "subtitles", "box_outline_thickness", default=22)
+    sub_wpc      = _g(cfg, "subtitles", "words_per_chunk",       default=3)
+    sub_pop      = _g(cfg, "subtitles", "pop_scale_pct",         default=112)
+    sub_fade     = _g(cfg, "subtitles", "fade_in_ms",            default=80)
+    sub_colors   = _g(cfg, "subtitles", "colors",
+                      default=["&H0000FFFF&","&H00FFFF00&","&H0000FF00&","&H00FF00FF&"])
+
+    emj_enabled  = _g(cfg, "emojis", "enabled",          default=True)
+    emj_size     = _g(cfg, "emojis", "size",              default=180)
+    emj_y        = _g(cfg, "emojis", "y_position",        default=1700)
+    emj_max      = _g(cfg, "emojis", "max_count",         default=8)
+    emj_min_gap  = _g(cfg, "emojis", "min_gap_seconds",   default=5.0)
+
+    vl_width     = _g(cfg, "video_layout", "width",            default=1080)
+    vl_height    = _g(cfg, "video_layout", "height",           default=1920)
+    vl_blur_h    = _g(cfg, "video_layout", "blur_zone_height", default=656)
+    vl_blur_s    = _g(cfg, "video_layout", "blur_sigma",       default=30)
+
+    bgm_vol      = _g(cfg, "audio", "bgm_volume",   default=0.07)
+    voice_vol    = _g(cfg, "audio", "voice_volume",  default=1.15)
+
+    out_codec    = _g(cfg, "output", "video_codec",   default="libx264")
+    out_crf      = _g(cfg, "output", "crf",           default=18)
+    out_preset   = _g(cfg, "output", "preset",        default="fast")
+    out_acodec   = _g(cfg, "output", "audio_codec",   default="aac")
+    out_abitrate = _g(cfg, "output", "audio_bitrate", default="192k")
+
+    # ── Moteurs de sous-titres ────────────────────────────────────────────────
+    engines = _g(cfg, "subtitles", "engines", default=["native"])
+    if isinstance(engines, str):
+        engines = [engines]
+    vw_templates  = [e for e in engines if e != "native"]
+    has_native    = "native" in engines
+    multi_engine  = len(engines) > 1
+
+    # ── Config video-wizard ────────────────────────────────────────────────────
+    vw_server_dir = _g(cfg, "videowizard", "server_dir",
+                       default="video_wizard_test/video-wizard/apps/remotion-server")
+    vw_port       = _g(cfg, "videowizard", "server_port",     default=3001)
+    vw_http_port  = _g(cfg, "videowizard", "http_port",       default=8766)
+    vw_ratio      = _g(cfg, "videowizard", "aspect_ratio",    default="9:16")
+    vw_timeout    = _g(cfg, "videowizard", "startup_timeout", default=300)
+    # Résoudre le chemin relatif par rapport à la racine du projet
+    if not Path(vw_server_dir).is_absolute():
+        vw_server_dir = str(ROOT / vw_server_dir)
+
+    # ── Propagation des modèles via env vars (lus par shared/config.py au chargement) ──
+    os.environ["ASR_MODEL"]            = asr_model
+    os.environ["COMPUTE_TYPE"]         = asr_compute
+    os.environ["TRANSLATOR_BACKEND"]   = tr_backend
+    os.environ["NLLB_MODEL"]           = nllb_model
+    os.environ["OLLAMA_MODEL"]         = ollama_model
+    os.environ["OLLAMA_HOST"]          = ollama_host
+    os.environ["TTS_MAX_CHARS_PER_CHUNK"] = str(tts_chars)
+    os.environ["TTS_MAX_PROMPT_SECONDS"]  = str(tts_prompt_s)
+
+    mods = _load_modules(args.start_from, args.end_at, has_vw=bool(vw_templates))
+
+    print(f"\n{'='*62}")
+    print(f"  🎬  VIDEO DUB PIPELINE  —  Job: {job_id}")
+    print(f"{'='*62}")
+    auto_voice = voice_ref in ("auto", "", None)
+    print(f"  Input     : {video_path}")
+    print(f"  Voice ref : {'auto (vocals.wav)' if auto_voice else voice_ref}")
+    print(f"  Langues   : {src_lang} → {tgt_lang}")
+    print(f"  Séparateur: {sep_model}")
+    print(f"  ASR       : {asr_model} ({asr_compute})")
+    print(f"  Traducteur: {tr_backend}")
+    print(f"  TTS       : Chatterbox (exaggeration={tts_exag}, cfg={tts_cfg})")
+    print(f"  Style     : {sub_style}")
+    print(f"  Engines   : {', '.join(engines)}")
+    print(f"  Depuis    : étape {args.start_from}")
+    if args.demo_seconds:
+        print(f"  Demo      : {args.demo_seconds}s (troncature rapide)")
+    print(f"{'='*62}\n")
+
+    state = load_state(job_id)
+    t_start = time.time()
+
+    # Résolution de la voix de référence : "auto" → vocals.wav du séparateur
+    if auto_voice and "sep" in state:
+        voice_ref = state["sep"]["vocals_path"]
+        print(f"[orchestrator] Voice ref auto → {voice_ref}")
+
+    # ── Étape 1 — Séparation ─────────────────────────────────────────────────
+    if args.start_from <= 1 <= args.end_at:
+        print("\n📦  Étape 1/6 — Séparation audio (Demucs)")
+        r = mods["sep"].separate(video_path, job_id, model=sep_model)
+        state["sep"] = {
+            "vocals_path":      r.vocals_path,
+            "background_path":  r.background_path,
+            "duration_seconds": r.duration_seconds,
+        }
+        save_state(job_id, state)
+        print(f"   ✅  durée={r.duration_seconds:.1f}s")
+        # Résolution tardive de la voix auto (vocals dispo après step 1)
+        if auto_voice:
+            voice_ref = r.vocals_path
+            print(f"   🎙️   Voice ref auto → {Path(voice_ref).name}")
+
+    # ── Demo trim (après séparation) ─────────────────────────────────────────
+    if args.demo_seconds and args.start_from <= 1 <= args.end_at:
+        n = args.demo_seconds
+        print(f"\n✂️   Demo mode — troncature à {n}s (vocals + background)")
+        for key in ("vocals_path", "background_path"):
+            wav_path = state["sep"][key]
+            data, sr_rate = sf.read(wav_path)
+            max_samples = int(n * sr_rate)
+            if len(data) > max_samples:
+                data = data[:max_samples]
+                sf.write(wav_path, data, sr_rate)
+        state["sep"]["duration_seconds"] = float(n)
+        save_state(job_id, state)
+        print(f"   ✅  Fichiers audio tronqués à {n}s")
+
+    # ── Étape 2 — ASR ────────────────────────────────────────────────────────
+    if args.start_from <= 2 <= args.end_at:
+        print(f"\n🎙️   Étape 2/6 — Transcription ASR (Whisper {asr_model})")
+        r = mods["asr"].transcribe(state["sep"]["vocals_path"], job_id, src_lang)
+        state["asr"] = {
+            "transcript_path":   r.transcript_path,
+            "detected_language": r.detected_language,
+            "segment_count":     len(r.segments),
+        }
+        save_state(job_id, state)
+        print(f"   ✅  {len(r.segments)} segments | langue={r.detected_language}")
+
+    # ── Demo trim (après ASR) ─────────────────────────────────────────────────
+    if args.demo_seconds and args.start_from <= 2 <= args.end_at:
+        n = args.demo_seconds
+        transcript_path = state["asr"]["transcript_path"]
+        with open(transcript_path, "r", encoding="utf-8") as f:
+            segs = json.load(f)
+        segs = [s for s in segs if float(s.get("start", 0)) < n]
+        with open(transcript_path, "w", encoding="utf-8") as f:
+            json.dump(segs, f, ensure_ascii=False, indent=2)
+        state["asr"]["segment_count"] = len(segs)
+        save_state(job_id, state)
+        print(f"   ✂️   Transcription filtrée à {len(segs)} segments (< {n}s)")
+
+    # ── Étape 3 — Traduction ─────────────────────────────────────────────────
+    if args.start_from <= 3 <= args.end_at:
+        print(f"\n🌐  Étape 3/6 — Traduction ({src_lang}→{tgt_lang}, {tr_backend})")
+        r = mods["trl"].translate(
+            state["asr"]["transcript_path"],
+            job_id,
+            src_lang,
+            tgt_lang,
+        )
+        state["trl"] = {"translated_path": r.translated_path}
+        save_state(job_id, state)
+        print(f"   ✅  {r.segment_count} segments traduits")
+
+        if not args.no_pause:
+            print(f"\n   ⏸️   PAUSE — Éditez la traduction si besoin :")
+            print(f"        {r.translated_path}")
+            input("   ENTRÉE pour continuer (Ctrl+C pour annuler)…")
+
+    # ── Étape 4 — TTS ────────────────────────────────────────────────────────
+    if args.start_from <= 4 <= args.end_at:
+        print(f"\n🎤  Étape 4/6 — Synthèse vocale (Chatterbox)")
+        r = mods["tts"].synthesize(
+            state["trl"]["translated_path"],
+            job_id,
+            voice_ref,
+            tgt_lang,
+            exaggeration=tts_exag,
+            cfg_weight=tts_cfg,
+        )
+        state["tts"] = {
+            "audio_path":       r.audio_path,
+            "duration_seconds": r.duration_seconds,
+            "backend_used":     r.backend_used,
+        }
+        save_state(job_id, state)
+        print(f"   ✅  {r.duration_seconds:.1f}s | backend={r.backend_used}")
+
+    # ── Étape 5 — Alignement ─────────────────────────────────────────────────
+    if args.start_from <= 5 <= args.end_at:
+        print(f"\n🔗  Étape 5/6 — Alignement + sous-titres ({sub_style})")
+        r = mods["aln"].align(
+            state["tts"]["audio_path"],
+            state["trl"]["translated_path"],
+            job_id,
+            tgt_lang,
+            sub_style,
+            model_name=asr_model,
+            font=sub_font,
+            font_size=sub_size,
+            margin_v=sub_margin_v,
+            margin_lr=sub_margin_lr,
+            outline_thickness=sub_outline,
+            box_outline_thickness=sub_box,
+            words_per_chunk=sub_wpc,
+            pop_scale_pct=sub_pop,
+            fade_in_ms=sub_fade,
+            colors=sub_colors,
+            emoji_enabled=emj_enabled,
+            emoji_max_count=emj_max,
+            emoji_min_gap=emj_min_gap,
+        )
+        state["aln"] = {
+            "ass_path":        r.ass_path,
+            "srt_path":        r.srt_path,
+            "emojis_path":     r.emojis_json_path,
+            "vw_segments_path": r.videowizard_segments_path,
+        }
+        save_state(job_id, state)
+
+        # ── Validation sous-titres ─────────────────────────────────────────
+        _validate_subtitles(
+            r.ass_path,
+            state["trl"]["translated_path"],
+            r.videowizard_segments_path,
+        )
+
+    # ── Étape 6 — Rendu final ─────────────────────────────────────────────────
+    clean_path = None
+    if args.start_from <= 6 <= args.end_at:
+        # 6a — Rendu propre (sans sous-titres) pour les templates video-wizard
+        if vw_templates:
+            print(f"\n🎬  Étape 6a — Rendu propre (sans sous-titres, pour video-wizard)")
+            r_clean = mods["rnd"].render(
+                video_path,
+                state["tts"]["audio_path"],
+                state["sep"]["background_path"],
+                state["aln"]["ass_path"],
+                job_id,
+                bgm_volume=bgm_vol,
+                voice_volume=voice_vol,
+                video_width=vl_width,
+                video_height=vl_height,
+                blur_zone_height=vl_blur_h,
+                blur_sigma=vl_blur_s,
+                video_codec=out_codec,
+                crf=out_crf,
+                preset=out_preset,
+                audio_codec=out_acodec,
+                audio_bitrate=out_abitrate,
+                burn_subtitles=False,
+            )
+            clean_path = r_clean.output_path
+            state["rnd_clean"] = {"output_path": clean_path}
+            save_state(job_id, state)
+            print(f"   ✅  {clean_path}")
+
+        # 6b — Rendu natif FFmpeg/ASS
+        if has_native:
+            suffix   = "_native" if multi_engine else ""
+            out_name = f"{job_id}{suffix}_dubbed"
+            print(f"\n🎬  Étape 6{'b' if vw_templates else ''} — Rendu natif FFmpeg/ASS")
+            r = mods["rnd"].render(
+                video_path,
+                state["tts"]["audio_path"],
+                state["sep"]["background_path"],
+                state["aln"]["ass_path"],
+                job_id,
+                bgm_volume=bgm_vol,
+                voice_volume=voice_vol,
+                emojis_json_path=state["aln"].get("emojis_path", ""),
+                video_width=vl_width,
+                video_height=vl_height,
+                blur_zone_height=vl_blur_h,
+                blur_sigma=vl_blur_s,
+                emoji_enabled=emj_enabled,
+                emoji_size=emj_size,
+                emoji_y=emj_y,
+                video_codec=out_codec,
+                crf=out_crf,
+                preset=out_preset,
+                audio_codec=out_acodec,
+                audio_bitrate=out_abitrate,
+                burn_subtitles=True,
+                output_name=out_name,
+            )
+            state["rnd"] = {"output_path": r.output_path, "file_size_mb": r.file_size_mb}
+            save_state(job_id, state)
+
+    # ── Étape 7 — Rendu video-wizard (templates Remotion) ─────────────────────
+    if vw_templates and args.start_from <= 7 <= args.end_at:
+        clean_path = clean_path or state.get("rnd_clean", {}).get("output_path")
+        vw_segs    = state["aln"].get("vw_segments_path", "")
+        state["vw"] = []  # réinitialise à chaque re-run du step 7
+
+        print(f"\n🎨  Étape 7 — Rendu video-wizard ({len(vw_templates)} template(s))")
+        for tmpl in vw_templates:
+            print(f"     → template : {tmpl}")
+            r = mods["vw"].render(
+                clean_video_path=clean_path,
+                segments_json_path=vw_segs,
+                job_id=job_id,
+                template=tmpl,
+                server_dir=vw_server_dir,
+                server_port=vw_port,
+                http_port=vw_http_port,
+                language=tgt_lang,
+                aspect_ratio=vw_ratio,
+                startup_timeout=vw_timeout,
+                output_name=f"{job_id}_{tmpl}_dubbed",
+            )
+            state["vw"].append({"template": tmpl, "output_path": r.output_path})
+            save_state(job_id, state)
+            print(f"        ✅  {r.output_path}")
+
+        mods["vw"].stop_servers()
+
+    elapsed   = time.time() - t_start
+    last_step = min(args.end_at, 7)
+
+    print(f"\n{'='*62}")
+    print(f"  ✅  PIPELINE TERMINÉ (étapes {args.start_from}-{last_step}) en {elapsed:.1f}s")
+    if "rnd" in state:
+        print(f"  📁  Native : {state['rnd']['output_path']}")
+    for vw_r in state.get("vw", []):
+        print(f"  🎨  [{vw_r['template']}] : {vw_r['output_path']}")
+    if "rnd" not in state and not state.get("vw"):
+        if "tts" in state:
+            print(f"  🎤  Audio doublé : {state['tts']['audio_path']}")
+        elif "trl" in state:
+            print(f"  🌐  Traduction   : {state['trl']['translated_path']}")
+        elif "asr" in state:
+            print(f"  🎙️   Transcription : {state['asr']['transcript_path']}")
+    print(f"  🔑  Job ID : {job_id}   (--start-from pour reprendre)")
+    print(f"{'='*62}\n")
+
+
+# ── CLI ───────────────────────────────────────────────────────────────────────
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Pipeline de doublage vidéo — tous les paramètres dans config.yaml"
+    )
+    parser.add_argument(
+        "--config", default="config.yaml",
+        help="Chemin vers le fichier de configuration YAML (défaut: config.yaml)"
+    )
+    parser.add_argument(
+        "--start-from", type=int, default=1,
+        help="Reprendre depuis l'étape N (1-6, défaut: 1)"
+    )
+    parser.add_argument(
+        "--end-at", type=int, default=7,
+        help="Arrêter après l'étape N (1-7, défaut: 7)"
+    )
+    parser.add_argument(
+        "--job-id", default=None,
+        help="Réutiliser un job_id existant (pour --start-from)"
+    )
+    parser.add_argument(
+        "--no-pause", action="store_true",
+        help="Ne pas attendre après la traduction (vérification manuelle)"
+    )
+    parser.add_argument(
+        "--demo-seconds", type=int, default=None,
+        help="Tronquer à N secondes après séparation (itération rapide)"
+    )
+    args = parser.parse_args()
+
+    config_path = ROOT / args.config
+    if not config_path.exists():
+        print(f"❌  Fichier de configuration introuvable : {config_path}")
+        print(f"   Créez config.yaml à la racine du projet ou utilisez --config <chemin>")
+        sys.exit(1)
+
+    cfg = load_config(config_path)
+    print(f"✅  Config chargée : {config_path}")
+
+    # ── Support dossier : boucle sur tous les .mp4 ────────────────────────────
+    input_path = Path(_g(cfg, "input", "video_path", default=""))
+    if not input_path.is_absolute():
+        input_path = ROOT / input_path
+
+    if input_path.is_dir():
+        videos = sorted(input_path.glob("*.mp4"))
+        if not videos:
+            print(f"❌  Aucune vidéo .mp4 trouvée dans : {input_path}")
+            sys.exit(1)
+        print(f"📂  Dossier détecté — {len(videos)} vidéo(s) à traiter :")
+        for v in videos:
+            print(f"     • {v.name}")
+        for video in videos:
+            print(f"\n{'#'*62}")
+            print(f"  Traitement : {video.name}")
+            print(f"{'#'*62}")
+            # Nouveau job_id par vidéo sauf si --job-id spécifié (cas reprise)
+            job_id_override = args.job_id if len(videos) == 1 else None
+            run_pipeline(str(video), cfg, argparse.Namespace(
+                **{**vars(args), "job_id": job_id_override}
+            ))
+    elif input_path.is_file():
+        run_pipeline(str(input_path), cfg, args)
+    else:
+        print(f"❌  Chemin introuvable : {input_path}")
+        print(f"   Vérifiez 'input.video_path' dans {config_path}")
+        sys.exit(1)
