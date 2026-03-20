@@ -130,7 +130,7 @@ flowchart TD
     SA  --> B06
     EJ  -.->|"if native + emojis.enabled"| B06
     B06 --> CL[/"🎬 clean_dubbed.mp4  (intermediate)\nno burned subtitles → input for VideoWizard"/]:::file
-    B06 --> OUT_N([/"✅ &lt;job&gt;_native_dubbed.mp4\nFFmpeg/ASS burned subtitles\n+ Twemoji overlays"/]):::output
+    B06 --> OUT_N([/✅ &lt;job&gt;_native_dubbed.mp4\nFFmpeg/ASS burned subtitles\n+ Twemoji overlays/]):::output
 
     %% ── BRICK 07 ──────────────────────────────────────────────────────────
     subgraph B07["07 — VIDEOWIZARD"]
@@ -141,9 +141,9 @@ flowchart TD
 
     CL  --> B07
     WS  --> B07
-    B07 --> OV1([/"✅ &lt;job&gt;_hormozi_dubbed.mp4"/]):::output
-    B07 --> OV2([/"✅ &lt;job&gt;_hormoziemoji_dubbed.mp4"/]):::output
-    B07 --> OV3([/"✅ &lt;job&gt;_{template}_dubbed.mp4  …"/]):::output
+    B07 --> OV1([/✅ &lt;job&gt;_hormozi_dubbed.mp4/]):::output
+    B07 --> OV2([/✅ &lt;job&gt;_hormoziemoji_dubbed.mp4/]):::output
+    B07 --> OV3([/✅ &lt;job&gt;_template_dubbed.mp4  …/]):::output
 ```
 
 ---
