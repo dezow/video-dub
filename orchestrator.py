@@ -253,19 +253,19 @@ def run_pipeline(video_path: str, cfg: dict, args):
     emi_ref_image   = _g(cfg, "echomimic", "reference_image",      default="workspace/input/avatar/reference_echomimic.jpg")
     emi_pose_source = _g(cfg, "echomimic", "pose_source",          default="demo")
     emi_pose_video  = _g(cfg, "echomimic", "pose_reference_video", default="")
-    emi_x           = _g(cfg, "echomimic", "x_position",           default=380)
-    emi_y           = _g(cfg, "echomimic", "y_position",           default=1348)
-    emi_w           = _g(cfg, "echomimic", "width",                default=320)
-    emi_h           = _g(cfg, "echomimic", "height",               default=480)
+    emi_x           = _g(cfg, "echomimic", "x_position",           default=676)
+    emi_y           = _g(cfg, "echomimic", "y_position",           default=1516)
+    emi_scale_pct   = _g(cfg, "echomimic", "scale_pct",            default=0.5)
     emi_bg          = _g(cfg, "echomimic", "background",           default=True)
     emi_bg_color    = _g(cfg, "echomimic", "bg_color",             default="#1a1a2e")
     emi_bg_opacity  = _g(cfg, "echomimic", "bg_opacity",           default=0.80)
     emi_cfg         = _g(cfg, "echomimic", "cfg_scale",            default=2.5)
     emi_fps         = _g(cfg, "echomimic", "fps",                  default=25)
     emi_steps       = _g(cfg, "echomimic", "infer_steps",          default=20)
+    emi_max_secs    = _g(cfg, "echomimic", "max_seconds",          default=0)
     emi_accelerated = _g(cfg, "echomimic", "accelerated",          default=True)
-    emi_model_w     = _g(cfg, "echomimic", "model_width",          default=512)
-    emi_model_h     = _g(cfg, "echomimic", "model_height",         default=512)
+    emi_model_w     = _g(cfg, "echomimic", "model_width",          default=768)
+    emi_model_h     = _g(cfg, "echomimic", "model_height",         default=768)
 
     if emi_ref_image and not Path(emi_ref_image).is_absolute():
         emi_ref_image = str(ROOT / emi_ref_image)
@@ -659,14 +659,14 @@ def run_pipeline(video_path: str, cfg: dict, args):
                 original_video=str(input_path),
                 x_position=emi_x,
                 y_position=emi_y,
-                width=emi_w,
-                height=emi_h,
+                scale_pct=emi_scale_pct,
                 background=emi_bg,
                 bg_color=emi_bg_color,
                 bg_opacity=emi_bg_opacity,
                 cfg_scale=emi_cfg,
                 fps=emi_fps,
                 infer_steps=emi_steps,
+                max_seconds=emi_max_secs,
                 accelerated=emi_accelerated,
                 model_width=emi_model_w,
                 model_height=emi_model_h,
@@ -684,7 +684,8 @@ def run_pipeline(video_path: str, cfg: dict, args):
                     avatar_video=r.avatar_video_path,
                     output_path=out,
                     x=emi_x, y=emi_y,
-                    width=emi_w, height=emi_h,
+                    scale_pct=emi_scale_pct,
+                    model_size=emi_model_w,
                     background=emi_bg,
                     bg_color=emi_bg_color,
                     bg_opacity=emi_bg_opacity,

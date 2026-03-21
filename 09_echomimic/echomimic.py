@@ -174,8 +174,8 @@ def _composite_avatar(
     output_path: str,
     x: int,
     y: int,
-    width: int,
-    height: int,
+    scale_pct: float,
+    model_size: int,
     background: bool,
     bg_color: str,
     bg_opacity: float,
@@ -184,8 +184,13 @@ def _composite_avatar(
 ):
     """
     Incrustre la vidéo avatar sur la vidéo de base via ffmpeg.
+    - scale_pct : fraction de model_size pour l'affichage (ex: 0.5 → 50%)
+    - La vidéo avatar est loopée pour couvrir toute la durée de la vidéo de base.
     Identique à 08_avatar/avatar.py (dupliqué pour indépendance des briques).
     """
+    # Taille d'affichage carrée (EchoMimic produit toujours du carré)
+    display_px = int(model_size * scale_pct / 2) * 2  # must be even
+
     pad = 20
     hex_color = bg_color.lstrip("#")
     drawbox_color = f"#{hex_color}@{bg_opacity:.2f}"
@@ -194,21 +199,21 @@ def _composite_avatar(
         filter_complex = (
             f"[0:v]drawbox="
             f"x={x - pad}:y={y - pad}:"
-            f"w={width + 2*pad}:h={height + 2*pad}:"
+            f"w={display_px + 2*pad}:h={display_px + 2*pad}:"
             f"color={drawbox_color}:t=fill[bg];"
-            f"[1:v]scale={width}:{height}[av];"
+            f"[1:v]scale={display_px}:{display_px}[av];"
             f"[bg][av]overlay={x}:{y}[out]"
         )
     else:
         filter_complex = (
-            f"[1:v]scale={width}:{height}[av];"
+            f"[1:v]scale={display_px}:{display_px}[av];"
             f"[0:v][av]overlay={x}:{y}[out]"
         )
 
     cmd = [
         "ffmpeg", "-y",
         "-i", clean_video,
-        "-i", avatar_video,
+        "-stream_loop", "-1", "-i", avatar_video,  # boucle la vidéo avatar
         "-filter_complex", filter_complex,
         "-map", "[out]",
         "-map", "0:a",
@@ -216,6 +221,7 @@ def _composite_avatar(
         "-crf", str(crf),
         "-preset", preset,
         "-c:a", "copy",
+        "-shortest",   # s'arrête quand la vidéo de base se termine
         output_path,
     ]
     subprocess.run(cmd, check=True, capture_output=True)
@@ -231,10 +237,9 @@ def compose(
     pose_source: str = "demo",
     pose_reference_video: str = "",
     original_video: str = "",
-    x_position: int = 380,
-    y_position: int = 1348,
-    width: int = 320,
-    height: int = 480,
+    x_position: int = 740,
+    y_position: int = 1580,
+    scale_pct: float = 0.5,
     background: bool = True,
     bg_color: str = "#1a1a2e",
     bg_opacity: float = 0.80,
@@ -244,6 +249,7 @@ def compose(
     accelerated: bool = True,
     model_width: int = 768,
     model_height: int = 768,
+    max_seconds: float = 0,
     crf: int = 18,
     preset: str = "fast",
     output_name: str = "",
@@ -263,6 +269,8 @@ def compose(
     cfg_scale           : force du conditionnement audio (0-10, défaut 2.5)
     accelerated         : True=infer_acc.py (rapide) | False=infer.py (qualité max)
     model_width/height  : résolution du modèle (multiple de 64)
+    scale_pct           : fraction de model_width pour l'affichage (0.5 → 50%)
+    max_seconds         : limite la génération à N secondes, boucle ensuite (0=complet)
     """
     from shared.models import AvatarResult
 
@@ -322,7 +330,7 @@ def compose(
     env["HF_HOME"]    = str(HF_HOME_DIR)
     env["TORCH_HOME"] = str(TORCH_HOME_DIR)
 
-    # Calculer le nombre de frames depuis l'audio
+    # Calculer le nombre de frames depuis l'audio (ou max_seconds si limité)
     try:
         import subprocess as _sp
         dur_result = _sp.run(
@@ -334,6 +342,10 @@ def compose(
         n_frames  = int(audio_dur * fps)
     except Exception:
         n_frames = 240  # fallback ~10s
+
+    if max_seconds > 0:
+        n_frames = min(n_frames, int(max_seconds * fps))
+        print(f"   [echomimic] Génération limitée à {max_seconds}s ({n_frames} frames) — boucle activée")
 
     cmd = [
         python_bin, script,
@@ -382,8 +394,8 @@ def compose(
         output_path=output_path,
         x=x_position,
         y=y_position,
-        width=width,
-        height=height,
+        scale_pct=scale_pct,
+        model_size=model_width,
         background=background,
         bg_color=bg_color,
         bg_opacity=bg_opacity,
@@ -405,8 +417,8 @@ def apply_overlay(
     output_path: str,
     x: int,
     y: int,
-    width: int,
-    height: int,
+    scale_pct: float,
+    model_size: int,
     background: bool,
     bg_color: str,
     bg_opacity: float,
@@ -415,13 +427,16 @@ def apply_overlay(
 ) -> str:
     """
     Composite un avatar pré-généré sur une vidéo de base (sans ré-inférence).
+    La vidéo avatar est loopée pour couvrir toute la durée de la vidéo de base.
     Identique à 08_avatar/avatar.py (backend-agnostique).
     """
     _composite_avatar(
         clean_video=base_video,
         avatar_video=avatar_video,
         output_path=output_path,
-        x=x, y=y, width=width, height=height,
+        x=x, y=y,
+        scale_pct=scale_pct,
+        model_size=model_size,
         background=background,
         bg_color=bg_color,
         bg_opacity=bg_opacity,
@@ -444,10 +459,9 @@ def main():
     parser.add_argument("--pose-source",          default="demo", choices=["demo", "custom", "auto"])
     parser.add_argument("--pose-reference-video", default="",     help="Vidéo driving (pose_source=custom)")
     parser.add_argument("--original-video",       default="",     help="Vidéo originale (pose_source=auto)")
-    parser.add_argument("--x-position",           type=int,   default=380)
-    parser.add_argument("--y-position",           type=int,   default=1348)
-    parser.add_argument("--width",                type=int,   default=320)
-    parser.add_argument("--height",               type=int,   default=480)
+    parser.add_argument("--x-position",           type=int,   default=740)
+    parser.add_argument("--y-position",           type=int,   default=1580)
+    parser.add_argument("--scale-pct",            type=float, default=0.5,  help="Fraction de model_width pour l'affichage (0.5=50%%)")
     parser.add_argument("--no-background",        action="store_true")
     parser.add_argument("--bg-color",             default="#1a1a2e")
     parser.add_argument("--bg-opacity",           type=float, default=0.80)
@@ -457,6 +471,7 @@ def main():
     parser.add_argument("--no-accelerated",       action="store_true")
     parser.add_argument("--model-width",          type=int,   default=768)
     parser.add_argument("--model-height",         type=int,   default=768)
+    parser.add_argument("--max-seconds",          type=float, default=0,    help="Limiter la génération à N secondes (0=complet, boucle activée)")
     args = parser.parse_args()
 
     r = compose(
@@ -469,8 +484,7 @@ def main():
         original_video=args.original_video,
         x_position=args.x_position,
         y_position=args.y_position,
-        width=args.width,
-        height=args.height,
+        scale_pct=args.scale_pct,
         background=not args.no_background,
         bg_color=args.bg_color,
         bg_opacity=args.bg_opacity,
@@ -480,6 +494,7 @@ def main():
         accelerated=not args.no_accelerated,
         model_width=args.model_width,
         model_height=args.model_height,
+        max_seconds=args.max_seconds,
     )
     print(f"EchoMimic : {r.output_path}  ({r.duration_seconds:.1f}s)")
 

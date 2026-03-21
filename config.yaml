@@ -272,12 +272,13 @@ echomimic:
   pose_reference_video: ""   # chemin vidéo driving (pose_source=custom uniquement)
 
   # ── Position dans la vidéo (repère 1080×1920) ─────────────────────────────
-  # Demi-corps → plus de hauteur qu'un portrait MuseTalk
-  # Centré horizontalement : x = (1080 - width) / 2 = 380
-  x_position:  380
-  y_position:  1348   # bord supérieur zone de flou basse (1920 - blur_zone_height)
-  width:       320
-  height:      480    # plus grand que MuseTalk (inclut les épaules)
+  # Coin bas-droit : x = 1080 - display_px - 20, y dans la zone de flou basse
+  # display_px = model_width × scale_pct = 768 × 0.5 = 384 px
+  x_position:  676   # 1080 - 384 - 20 = 676
+  y_position:  1516  # 1920 - 384 - 20 = 1516 (bas de la zone de flou)
+
+  # Taille d'affichage = model_width × scale_pct (toujours carré, pas d'étirement)
+  scale_pct:   0.50  # 50% → 768×0.5 = 384×384 px
 
   background:  true
   bg_color:    "#1a1a2e"
@@ -289,6 +290,11 @@ echomimic:
   cfg_scale:     2.5
 
   fps:           25
+
+  # max_seconds : limite la génération EchoMimic à N secondes (0 = vidéo complète)
+  # La vidéo générée est bouclée pour couvrir toute la durée de la sortie.
+  # Utile pour les tests : 10s à générer au lieu de 51s → ~10× plus rapide.
+  max_seconds:   0   # 0 = durée complète (production) | ex: 10 = test rapide
 
   # infer_steps : pas de diffusion (mode accéléré)
   # 6-10 = rapide (qualité correcte) | 15-20 = bonne qualité | 30+ = qualité max
