@@ -222,18 +222,24 @@ def run_pipeline(video_path: str, cfg: dict, args):
     out_abitrate = _g(cfg, "output", "audio_bitrate", default="192k")
 
     # ── Config avatar ─────────────────────────────────────────────────────────
-    avatar_enabled   = _g(cfg, "avatar", "enabled",         default=False)
-    avatar_ref_image = _g(cfg, "avatar", "reference_image", default="workspace/input/avatar/reference.jpg")
-    avatar_x         = _g(cfg, "avatar", "x_position",      default=380)
-    avatar_y         = _g(cfg, "avatar", "y_position",      default=1380)
-    avatar_w         = _g(cfg, "avatar", "width",           default=320)
-    avatar_h         = _g(cfg, "avatar", "height",          default=480)
-    avatar_bg        = _g(cfg, "avatar", "background",      default=True)
-    avatar_bg_color  = _g(cfg, "avatar", "bg_color",        default="#1a1a2e")
-    avatar_bg_opacity= _g(cfg, "avatar", "bg_opacity",      default=0.75)
-    avatar_bbox      = _g(cfg, "avatar", "bbox_shift",      default=0)
-    avatar_fps       = _g(cfg, "avatar", "fps",             default=25)
-    avatar_batch     = _g(cfg, "avatar", "batch_size",      default=8)
+    avatar_enabled      = _g(cfg, "avatar", "enabled",             default=False)
+    avatar_ref_image    = _g(cfg, "avatar", "reference_image",     default="workspace/input/avatar/reference.jpg")
+    avatar_x            = _g(cfg, "avatar", "x_position",          default=380)
+    avatar_y            = _g(cfg, "avatar", "y_position",          default=1380)
+    avatar_w            = _g(cfg, "avatar", "width",                default=320)
+    avatar_h            = _g(cfg, "avatar", "height",               default=320)
+    avatar_bg           = _g(cfg, "avatar", "background",           default=True)
+    avatar_bg_color     = _g(cfg, "avatar", "bg_color",             default="#1a1a2e")
+    avatar_bg_opacity   = _g(cfg, "avatar", "bg_opacity",           default=0.80)
+    avatar_bbox         = _g(cfg, "avatar", "bbox_shift",           default=0)
+    avatar_fps          = _g(cfg, "avatar", "fps",                  default=25)
+    avatar_batch        = _g(cfg, "avatar", "batch_size",           default=16)
+    avatar_parsing_mode = _g(cfg, "avatar", "parsing_mode",         default="jaw")
+    avatar_extra_margin = _g(cfg, "avatar", "extra_margin",         default=15)
+    avatar_pad_left     = _g(cfg, "avatar", "audio_padding_left",   default=2)
+    avatar_pad_right    = _g(cfg, "avatar", "audio_padding_right",  default=2)
+    avatar_cheek_l      = _g(cfg, "avatar", "left_cheek_width",     default=90)
+    avatar_cheek_r      = _g(cfg, "avatar", "right_cheek_width",    default=90)
 
     # Résoudre le chemin relatif de l'image de référence
     if avatar_ref_image and not Path(avatar_ref_image).is_absolute():
@@ -555,6 +561,12 @@ def run_pipeline(video_path: str, cfg: dict, args):
                 bbox_shift=avatar_bbox,
                 fps=avatar_fps,
                 batch_size=avatar_batch,
+                parsing_mode=avatar_parsing_mode,
+                extra_margin=avatar_extra_margin,
+                audio_padding_left=avatar_pad_left,
+                audio_padding_right=avatar_pad_right,
+                left_cheek_width=avatar_cheek_l,
+                right_cheek_width=avatar_cheek_r,
                 crf=out_crf,
                 preset=out_preset,
             )

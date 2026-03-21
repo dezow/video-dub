@@ -62,7 +62,7 @@ def _check_musetalk_installed() -> bool:
     required = [
         MODELS_DIR / "musetalkV15" / "unet.pth",
         MODELS_DIR / "dwpose"      / "dw-ll_ucoco_384.pth",
-        MODELS_DIR / "whisper"     / "tiny.pt",
+        MODELS_DIR / "whisper"     / "pytorch_model.bin",  # format transformers (pas tiny.pt)
     ]
     return all(p.exists() for p in required)
 
@@ -146,16 +146,22 @@ def compose(
     job_id: str,
     reference_image: str,
     backend: str = "musetalk",
-    x_position: int = 740,
+    x_position: int = 380,
     y_position: int = 1380,
     width: int = 320,
-    height: int = 480,
+    height: int = 320,
     background: bool = True,
     bg_color: str = "#1a1a2e",
-    bg_opacity: float = 0.75,
+    bg_opacity: float = 0.80,
     bbox_shift: int = 0,
     fps: int = 25,
-    batch_size: int = 8,
+    batch_size: int = 16,
+    parsing_mode: str = "jaw",
+    extra_margin: int = 15,
+    audio_padding_left: int = 2,
+    audio_padding_right: int = 2,
+    left_cheek_width: int = 90,
+    right_cheek_width: int = 90,
     crf: int = 18,
     preset: str = "fast",
 ) -> "AvatarResult":
@@ -220,15 +226,22 @@ def compose(
 
     cmd = [
         python_bin, "-m", "scripts.inference",
-        "--inference_config", str(cfg_path),
-        "--result_dir",       str(mt_result_dir),
-        "--unet_config",      str(MODELS_DIR / "musetalk" / "musetalk.json"),  # HF file is musetalk.json, not config.json
-        "--unet_model_path",  str(MODELS_DIR / "musetalkV15" / "unet.pth"),
-        "--whisper_dir",      str(MODELS_DIR / "whisper"),
-        "--vae_type",         "sd-vae",
-        "--fps",              str(fps),
-        "--batch_size",       str(batch_size),
-        "--version",          "v15",
+        "--inference_config",       str(cfg_path),
+        "--result_dir",             str(mt_result_dir),
+        "--unet_config",            str(MODELS_DIR / "musetalk" / "musetalk.json"),
+        "--unet_model_path",        str(MODELS_DIR / "musetalkV15" / "unet.pth"),
+        "--whisper_dir",            str(MODELS_DIR / "whisper"),
+        "--vae_type",               "sd-vae",
+        "--version",                "v15",
+        "--fps",                    str(fps),
+        "--batch_size",             str(batch_size),
+        "--parsing_mode",           parsing_mode,
+        "--extra_margin",           str(extra_margin),
+        "--audio_padding_length_left",  str(audio_padding_left),
+        "--audio_padding_length_right", str(audio_padding_right),
+        "--left_cheek_width",       str(left_cheek_width),
+        "--right_cheek_width",      str(right_cheek_width),
+        "--bbox_shift",             str(bbox_shift),
         "--use_float16",
     ]
 
@@ -295,11 +308,18 @@ def main():
     parser.add_argument("--y-position",      type=int,   default=1380)
     parser.add_argument("--width",           type=int,   default=320)
     parser.add_argument("--height",          type=int,   default=480)
-    parser.add_argument("--no-background",   action="store_true")
-    parser.add_argument("--bg-color",        default="#1a1a2e")
-    parser.add_argument("--bg-opacity",      type=float, default=0.75)
-    parser.add_argument("--bbox-shift",      type=int,   default=0)
-    parser.add_argument("--fps",             type=int,   default=25)
+    parser.add_argument("--no-background",        action="store_true")
+    parser.add_argument("--bg-color",             default="#1a1a2e")
+    parser.add_argument("--bg-opacity",           type=float, default=0.80)
+    parser.add_argument("--bbox-shift",           type=int,   default=0)
+    parser.add_argument("--fps",                  type=int,   default=25)
+    parser.add_argument("--batch-size",           type=int,   default=16)
+    parser.add_argument("--parsing-mode",         default="jaw", choices=["jaw", "raw", "neck"])
+    parser.add_argument("--extra-margin",         type=int,   default=15)
+    parser.add_argument("--audio-padding-left",   type=int,   default=2)
+    parser.add_argument("--audio-padding-right",  type=int,   default=2)
+    parser.add_argument("--left-cheek-width",     type=int,   default=90)
+    parser.add_argument("--right-cheek-width",    type=int,   default=90)
     args = parser.parse_args()
 
     r = compose(
@@ -316,6 +336,13 @@ def main():
         bg_opacity=args.bg_opacity,
         bbox_shift=args.bbox_shift,
         fps=args.fps,
+        batch_size=args.batch_size,
+        parsing_mode=args.parsing_mode,
+        extra_margin=args.extra_margin,
+        audio_padding_left=args.audio_padding_left,
+        audio_padding_right=args.audio_padding_right,
+        left_cheek_width=args.left_cheek_width,
+        right_cheek_width=args.right_cheek_width,
     )
     print(f"Avatar : {r.output_path}  ({r.duration_seconds:.1f}s)")
 

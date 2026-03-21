@@ -201,22 +201,50 @@ avatar:
   backend:       "musetalk"   # seul backend disponible actuellement
 
   # Image de référence du personnage (portrait, JPG ou PNG)
-  # Conseils : fond neutre, visage bien éclairé, vue de face, 512×512 ou plus
+  # Conseils : fond neutre, visage bien éclairé, vue de face, min 512×512
   reference_image: "workspace/input/avatar/reference.jpg"
 
-  # Position et taille dans la vidéo (repère 1080×1920)
+  # ── Position et taille dans la vidéo (repère 1080×1920) ──────────────────
   # Zone de flou basse : y ≈ 1348–1920  →  avatar centré dans cette bande
+  # x=380 + width/2=160 = 540 → centré horizontalement dans 1080px ✓
   x_position:    380    # bord gauche de la zone avatar (px)
   y_position:    1380   # bord supérieur de la zone avatar (px)
+  # ⚠ width = height si l'image de référence est carrée (ex: 1200×1200)
+  #   → évite la déformation. Réduire pour une image portrait (ex: width=320, height=420)
   width:         320    # largeur finale affichée (px)
-  height:        480    # hauteur finale affichée (px)
+  height:        320    # hauteur finale affichée (px) — carré pour image 1200×1200
 
-  # Fond rectangulaire semi-transparent derrière l'avatar
+  # ── Fond rectangulaire semi-transparent derrière l'avatar ─────────────────
   background:    true
   bg_color:      "#1a1a2e"   # couleur du fond (hex)
-  bg_opacity:    0.75        # opacité du fond (0.0–1.0)
+  bg_opacity:    0.80        # opacité du fond (0.0–1.0)
 
-  # Réglages MuseTalk avancés
-  bbox_shift:    0      # décalage bbox (négatif = plus bas, positif = plus haut)
-  fps:           25     # images/s de la vidéo avatar
-  batch_size:    8      # taille de lot (augmenter si VRAM disponible)
+  # ── Paramètres qualité MuseTalk v1.5 ─────────────────────────────────────
+  # parsing_mode : "jaw" → masque de blend au niveau de la mâchoire (meilleure
+  #                         qualité, naturel) | "raw" → blend direct (plus rapide)
+  #                "neck" → inclut le cou (utile si portrait montrant le cou)
+  parsing_mode:  "jaw"
+
+  # extra_margin : pixels de contexte autour du visage détecté (défaut 10)
+  # Plus = meilleur blend aux bords, moins = plus serré sur la bouche
+  extra_margin:  15
+
+  # bbox_shift : décalage vertical de la bounding box du visage
+  # 0 = auto | négatif = plus bas (plus de menton) | positif = plus haut
+  # À ajuster si les lèvres semblent trop hautes ou trop basses sur la photo
+  bbox_shift:    0
+
+  # batch_size : taille de lot GPU (RTX 3090 24 GB → 16 recommandé, max ~32)
+  batch_size:    16
+
+  # fps : images/s de la vidéo avatar générée (doit correspondre à la vidéo)
+  fps:           25
+
+  # audio_padding : padding audio gauche/droite pour une meilleure synchronisation
+  audio_padding_left:  2
+  audio_padding_right: 2
+
+  # left/right_cheek_width : largeur des joues incluses dans le masque de blend
+  # 90 = défaut MuseTalk v1.5 (ne changer que si artefacts visibles sur les joues)
+  left_cheek_width:  90
+  right_cheek_width: 90
