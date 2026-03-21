@@ -68,7 +68,7 @@ def _load_module(rel_path: str, name: str):
     return mod
 
 
-def _load_modules(start: int, end: int, has_vw: bool = False, has_avatar: bool = False):
+def _load_modules(start: int, end: int, has_vw: bool = False, has_avatar: bool = False, has_echomimic: bool = False):
     mods = {}
     if start <= 1 <= end:
         mods["sep"] = _load_module("01_separator/separator.py", "separator")
@@ -86,6 +86,8 @@ def _load_modules(start: int, end: int, has_vw: bool = False, has_avatar: bool =
         mods["vw"] = _load_module("07_videowizard/videowizard.py", "videowizard")
     if has_avatar and start <= 8 <= end:
         mods["avt"] = _load_module("08_avatar/avatar.py", "avatar")
+    if has_echomimic and start <= 9 <= end:
+        mods["emi"] = _load_module("09_echomimic/echomimic.py", "echomimic")
     return mods
 
 
@@ -242,9 +244,31 @@ def run_pipeline(video_path: str, cfg: dict, args):
     avatar_cheek_l      = _g(cfg, "avatar", "left_cheek_width",     default=90)
     avatar_cheek_r      = _g(cfg, "avatar", "right_cheek_width",    default=90)
 
-    # Résoudre le chemin relatif de l'image de référence
+    # Résoudre le chemin relatif de l'image de référence avatar
     if avatar_ref_image and not Path(avatar_ref_image).is_absolute():
         avatar_ref_image = str(ROOT / avatar_ref_image)
+
+    # ── Config EchoMimic V2 ───────────────────────────────────────────────────
+    emi_enabled     = _g(cfg, "echomimic", "enabled",              default=False)
+    emi_ref_image   = _g(cfg, "echomimic", "reference_image",      default="workspace/input/avatar/reference_echomimic.jpg")
+    emi_pose_source = _g(cfg, "echomimic", "pose_source",          default="demo")
+    emi_pose_video  = _g(cfg, "echomimic", "pose_reference_video", default="")
+    emi_x           = _g(cfg, "echomimic", "x_position",           default=380)
+    emi_y           = _g(cfg, "echomimic", "y_position",           default=1348)
+    emi_w           = _g(cfg, "echomimic", "width",                default=320)
+    emi_h           = _g(cfg, "echomimic", "height",               default=480)
+    emi_bg          = _g(cfg, "echomimic", "background",           default=True)
+    emi_bg_color    = _g(cfg, "echomimic", "bg_color",             default="#1a1a2e")
+    emi_bg_opacity  = _g(cfg, "echomimic", "bg_opacity",           default=0.80)
+    emi_cfg         = _g(cfg, "echomimic", "cfg_scale",            default=2.5)
+    emi_fps         = _g(cfg, "echomimic", "fps",                  default=25)
+    emi_steps       = _g(cfg, "echomimic", "infer_steps",          default=20)
+    emi_accelerated = _g(cfg, "echomimic", "accelerated",          default=True)
+    emi_model_w     = _g(cfg, "echomimic", "model_width",          default=512)
+    emi_model_h     = _g(cfg, "echomimic", "model_height",         default=512)
+
+    if emi_ref_image and not Path(emi_ref_image).is_absolute():
+        emi_ref_image = str(ROOT / emi_ref_image)
 
     # ── Moteurs de sous-titres ────────────────────────────────────────────────
     engines = _g(cfg, "subtitles", "engines", default=["native"])
@@ -280,6 +304,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
         args.start_from, args.end_at,
         has_vw=bool(vw_templates),
         has_avatar=avatar_enabled,
+        has_echomimic=emi_enabled,
     )
 
     print(f"\n{'='*62}")
@@ -297,6 +322,8 @@ def run_pipeline(video_path: str, cfg: dict, args):
     print(f"  Engines   : {', '.join(engines)}")
     if avatar_enabled:
         print(f"  Avatar    : MuseTalk v1.5  ({Path(avatar_ref_image).name})")
+    if emi_enabled:
+        print(f"  EchoMimic : V2  ({Path(emi_ref_image).name}, poses={emi_pose_source})")
     print(f"  Depuis    : étape {args.start_from}")
     if args.demo_seconds:
         print(f"  Demo      : {args.demo_seconds}s (troncature rapide)")
@@ -607,8 +634,74 @@ def run_pipeline(video_path: str, cfg: dict, args):
             }
             save_state(job_id, state)
 
+    # ── Étape 9 — EchoMimic V2 (semi-body avatar) ────────────────────────────
+    if emi_enabled and args.start_from <= 9 <= args.end_at:
+        rendered_videos_emi: list[tuple[str, str]] = []
+        if "rnd" in state:
+            rendered_videos_emi.append(("native", state["rnd"]["output_path"]))
+        for vw_r in state.get("vw", []):
+            rendered_videos_emi.append((vw_r["template"], vw_r["output_path"]))
+
+        if not rendered_videos_emi:
+            print("   ⚠  Étape 9 ignorée : aucune vidéo rendue (sous-titres) trouvée.")
+        elif not Path(emi_ref_image).exists():
+            print(f"   ⚠  Étape 9 ignorée : image de référence introuvable : {emi_ref_image}")
+        else:
+            print(f"\n🤖  Étape 9 — EchoMimic V2 (semi-body avatar)")
+            first_label, first_video = rendered_videos_emi[0]
+            r = mods["emi"].compose(
+                video_path=first_video,
+                audio_path=state["tts"]["audio_path"],
+                job_id=job_id,
+                reference_image=emi_ref_image,
+                pose_source=emi_pose_source,
+                pose_reference_video=emi_pose_video,
+                original_video=str(input_path),
+                x_position=emi_x,
+                y_position=emi_y,
+                width=emi_w,
+                height=emi_h,
+                background=emi_bg,
+                bg_color=emi_bg_color,
+                bg_opacity=emi_bg_opacity,
+                cfg_scale=emi_cfg,
+                fps=emi_fps,
+                infer_steps=emi_steps,
+                accelerated=emi_accelerated,
+                model_width=emi_model_w,
+                model_height=emi_model_h,
+                crf=out_crf,
+                preset=out_preset,
+                output_name=f"{job_id}_{first_label}_echomimic_dubbed",
+            )
+            emi_results = [{"label": first_label, "output_path": r.output_path}]
+            print(f"   ✅  [{first_label}] {r.output_path}")
+
+            for label, base_video in rendered_videos_emi[1:]:
+                out = str(OUTPUT_DIR / f"{job_id}_{label}_echomimic_dubbed.mp4")
+                mods["emi"].apply_overlay(
+                    base_video=base_video,
+                    avatar_video=r.avatar_video_path,
+                    output_path=out,
+                    x=emi_x, y=emi_y,
+                    width=emi_w, height=emi_h,
+                    background=emi_bg,
+                    bg_color=emi_bg_color,
+                    bg_opacity=emi_bg_opacity,
+                    crf=out_crf, preset=out_preset,
+                )
+                emi_results.append({"label": label, "output_path": out})
+                print(f"   ✅  [{label}] {out}")
+
+            state["emi"] = {
+                "results":             emi_results,
+                "echomimic_video_path": r.avatar_video_path,
+                "duration_seconds":     r.duration_seconds,
+            }
+            save_state(job_id, state)
+
     elapsed   = time.time() - t_start
-    last_step = min(args.end_at, 8)
+    last_step = min(args.end_at, 9)
 
     print(f"\n{'='*62}")
     print(f"  ✅  PIPELINE TERMINÉ (étapes {args.start_from}-{last_step}) en {elapsed:.1f}s")
@@ -618,6 +711,8 @@ def run_pipeline(video_path: str, cfg: dict, args):
         print(f"  🎨  [{vw_r['template']}] : {vw_r['output_path']}")
     for avt_r in state.get("avt", {}).get("results", []):
         print(f"  🧑  [{avt_r['label']}] Avatar : {avt_r['output_path']}")
+    for emi_r in state.get("emi", {}).get("results", []):
+        print(f"  🤖  [{emi_r['label']}] EchoMimic : {emi_r['output_path']}")
     if "rnd" not in state and not state.get("vw"):
         if "tts" in state:
             print(f"  🎤  Audio doublé : {state['tts']['audio_path']}")
@@ -641,11 +736,11 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--start-from", type=int, default=1,
-        help="Reprendre depuis l'étape N (1-8, défaut: 1)"
+        help="Reprendre depuis l'étape N (1-9, défaut: 1)"
     )
     parser.add_argument(
-        "--end-at", type=int, default=8,
-        help="Arrêter après l'étape N (1-8, défaut: 8)"
+        "--end-at", type=int, default=9,
+        help="Arrêter après l'étape N (1-9, défaut: 9)"
     )
     parser.add_argument(
         "--job-id", default=None,

@@ -52,6 +52,7 @@ node_modules/
 # Nested git repos (video-wizard is external)
 video_wizard_test/
 
-# Avatar models & MuseTalk cloned repo (large binary files)
+# Avatar models & cloned repos (large binary files)
 08_avatar/MuseTalk/
 .venv_avatar/
+09_echomimic/EchoMimicV2/

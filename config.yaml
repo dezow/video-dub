@@ -248,3 +248,58 @@ avatar:
   # 90 = défaut MuseTalk v1.5 (ne changer que si artefacts visibles sur les joues)
   left_cheek_width:  90
   right_cheek_width: 90
+
+
+# ── Avatar semi-corps IA (brique 09) ──────────────────────────────────────────
+# EchoMimic V2 (Ant Group / CVPR 2025) — anime tête + épaules + bras + mains
+# Plus expressif que MuseTalk mais plus lent (~2-5 min sur RTX 3090, mode acc.)
+#
+# Installation : bash 09_echomimic/install_echomimic.sh
+#
+# Image de référence : portrait DEMI-CORPS (tête + épaules), vue de face,
+# fond neutre, min 512×512. Différent du reference.jpg de MuseTalk.
+#
+echomimic:
+  enabled:         false
+
+  reference_image: "workspace/input/avatar/reference_echomimic.jpg"
+
+  # Source des poses (mouvements du corps) :
+  # "demo"   → poses d'exemple du repo (défaut, aucun fichier requis)
+  # "custom" → extraites d'une vidéo driving que vous fournissez (pose_reference_video)
+  # "auto"   → extraites de la vidéo originale (gestes du présentateur d'origine)
+  pose_source:          "demo"
+  pose_reference_video: ""   # chemin vidéo driving (pose_source=custom uniquement)
+
+  # ── Position dans la vidéo (repère 1080×1920) ─────────────────────────────
+  # Demi-corps → plus de hauteur qu'un portrait MuseTalk
+  # Centré horizontalement : x = (1080 - width) / 2 = 380
+  x_position:  380
+  y_position:  1348   # bord supérieur zone de flou basse (1920 - blur_zone_height)
+  width:       320
+  height:      480    # plus grand que MuseTalk (inclut les épaules)
+
+  background:  true
+  bg_color:    "#1a1a2e"
+  bg_opacity:  0.80
+
+  # ── Paramètres d'inférence EchoMimic V2 ───────────────────────────────────
+  # cfg_scale : force du conditionnement audio (0.0-10.0, défaut 2.5)
+  #             plus élevé = mouvements plus prononcés, plus bas = plus calme
+  cfg_scale:     2.5
+
+  fps:           25
+
+  # infer_steps : pas de diffusion (mode accéléré)
+  # 6-10 = rapide (qualité correcte) | 15-20 = bonne qualité | 30+ = qualité max
+  infer_steps:   20
+
+  # accelerated : true → infer_acc.py (~5× plus rapide, recommandé)
+  #               false → infer.py (qualité maximale, très lent)
+  accelerated:   true
+
+  # Résolution de sortie du modèle (multiple de 64, max 1024)
+  # 768×768 = défaut EchoMimic V2 (⚠ les poses demo sont encodées à 768×768)
+  # 512×512 = rapide, moins de VRAM, mais incompatible avec les poses demo
+  model_width:   768
+  model_height:  768
