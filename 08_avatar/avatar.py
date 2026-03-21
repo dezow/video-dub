@@ -164,6 +164,7 @@ def compose(
     right_cheek_width: int = 90,
     crf: int = 18,
     preset: str = "fast",
+    output_name: str = "",
 ) -> "AvatarResult":
     """
     Génère l'avatar parlant et l'incrustre dans la vidéo nette.
@@ -273,7 +274,8 @@ def compose(
     print(f"   [avatar] Vidéo avatar : {expected}")
 
     # ── 5. Incrustrer l'avatar dans la vidéo nette ──────────────────────────
-    output_path = str(OUTPUT_DIR / f"{job_id}_avatar_dubbed.mp4")
+    filename = f"{output_name}.mp4" if output_name else f"{job_id}_avatar_dubbed.mp4"
+    output_path = str(OUTPUT_DIR / filename)
     print(f"   [avatar] Composition sur {Path(video_path).name}…")
     _composite_avatar(
         clean_video=video_path,
@@ -291,7 +293,43 @@ def compose(
     )
 
     duration = _get_video_duration(output_path)
-    return AvatarResult(output_path=output_path, duration_seconds=duration)
+    return AvatarResult(
+        output_path=output_path,
+        avatar_video_path=str(expected),
+        duration_seconds=duration,
+    )
+
+
+def apply_overlay(
+    base_video: str,
+    avatar_video: str,
+    output_path: str,
+    x: int,
+    y: int,
+    width: int,
+    height: int,
+    background: bool,
+    bg_color: str,
+    bg_opacity: float,
+    crf: int = 18,
+    preset: str = "fast",
+) -> str:
+    """
+    Composite a pre-generated avatar video onto a base video (no MuseTalk inference).
+    Returns output_path.
+    """
+    _composite_avatar(
+        clean_video=base_video,
+        avatar_video=avatar_video,
+        output_path=output_path,
+        x=x, y=y, width=width, height=height,
+        background=background,
+        bg_color=bg_color,
+        bg_opacity=bg_opacity,
+        crf=crf,
+        preset=preset,
+    )
+    return output_path
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────

@@ -73,4 +73,5 @@ class VideoWizardResult:
 @dataclass
 class AvatarResult:
     output_path: str
+    avatar_video_path: str = ""   # intermediate MuseTalk output (reusable for overlaying other videos)
     duration_seconds: float = 0.0

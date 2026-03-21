@@ -205,10 +205,10 @@ avatar:
   reference_image: "workspace/input/avatar/reference.jpg"
 
   # ── Position et taille dans la vidéo (repère 1080×1920) ──────────────────
-  # Zone de flou basse : y ≈ 1348–1920  →  avatar centré dans cette bande
-  # x=380 + width/2=160 = 540 → centré horizontalement dans 1080px ✓
-  x_position:    380    # bord gauche de la zone avatar (px)
-  y_position:    1380   # bord supérieur de la zone avatar (px)
+  # Zone de flou basse : y ≈ 1348–1920  (blur_zone_height=572 → top à y=1348)
+  # Coin bas-droit : x = 1080 - width - 20 = 740 │ y = 1920 - height - 20 = 1580
+  x_position:    740    # bord gauche de la zone avatar (px)
+  y_position:    1580   # bord supérieur de la zone avatar (px)
   # ⚠ width = height si l'image de référence est carrée (ex: 1200×1200)
   #   → évite la déformation. Réduire pour une image portrait (ex: width=320, height=420)
   width:         320    # largeur finale affichée (px)

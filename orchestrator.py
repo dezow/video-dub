@@ -35,7 +35,8 @@ from pathlib import Path
 import soundfile as sf
 import yaml
 
-ROOT = Path(__file__).resolve().parent
+ROOT       = Path(__file__).resolve().parent
+OUTPUT_DIR = ROOT / "workspace" / "output"
 sys.path.insert(0, str(ROOT))
 
 import importlib.util
@@ -538,16 +539,24 @@ def run_pipeline(video_path: str, cfg: dict, args):
 
     # ── Étape 8 — Avatar IA parlant (MuseTalk v1.5) ───────────────────────────
     if avatar_enabled and args.start_from <= 8 <= args.end_at:
-        clean_path = clean_path or state.get("rnd_clean", {}).get("output_path")
-        if not clean_path:
-            print("   ⚠  Étape 8 ignorée : vidéo nette (clean_dubbed.mp4) introuvable.")
-            print("      Ajoutez un moteur video-wizard (ex: 'hormozi') ou relancez depuis l'étape 6.")
+        # Collect all rendered videos (native + video-wizard) to overlay avatar onto
+        rendered_videos: list[tuple[str, str]] = []   # [(label, path), ...]
+        if "rnd" in state:
+            rendered_videos.append(("native", state["rnd"]["output_path"]))
+        for vw_r in state.get("vw", []):
+            rendered_videos.append((vw_r["template"], vw_r["output_path"]))
+
+        if not rendered_videos:
+            print("   ⚠  Étape 8 ignorée : aucune vidéo rendue (sous-titres) trouvée.")
+            print("      Relancez depuis l'étape 6 pour générer les vidéos avec sous-titres.")
         elif not Path(avatar_ref_image).exists():
             print(f"   ⚠  Étape 8 ignorée : image de référence introuvable : {avatar_ref_image}")
         else:
             print(f"\n🧑  Étape 8 — Avatar IA parlant (MuseTalk v1.5)")
+            # Use the first rendered video as base for MuseTalk inference (inference runs once)
+            first_label, first_video = rendered_videos[0]
             r = mods["avt"].compose(
-                video_path=clean_path,
+                video_path=first_video,
                 audio_path=state["tts"]["audio_path"],
                 job_id=job_id,
                 reference_image=avatar_ref_image,
@@ -569,13 +578,34 @@ def run_pipeline(video_path: str, cfg: dict, args):
                 right_cheek_width=avatar_cheek_r,
                 crf=out_crf,
                 preset=out_preset,
+                output_name=f"{job_id}_{first_label}_avatar_dubbed",
             )
+            avt_results = [{"label": first_label, "output_path": r.output_path}]
+            print(f"   ✅  [{first_label}] {r.output_path}")
+
+            # Composite the same avatar onto each additional rendered video (cheap, no re-inference)
+            for label, base_video in rendered_videos[1:]:
+                out = str(OUTPUT_DIR / f"{job_id}_{label}_avatar_dubbed.mp4")
+                mods["avt"].apply_overlay(
+                    base_video=base_video,
+                    avatar_video=r.avatar_video_path,
+                    output_path=out,
+                    x=avatar_x, y=avatar_y,
+                    width=avatar_w, height=avatar_h,
+                    background=avatar_bg,
+                    bg_color=avatar_bg_color,
+                    bg_opacity=avatar_bg_opacity,
+                    crf=out_crf, preset=out_preset,
+                )
+                avt_results.append({"label": label, "output_path": out})
+                print(f"   ✅  [{label}] {out}")
+
             state["avt"] = {
-                "output_path":      r.output_path,
+                "results":          avt_results,
+                "avatar_video_path": r.avatar_video_path,
                 "duration_seconds": r.duration_seconds,
             }
             save_state(job_id, state)
-            print(f"   ✅  {r.output_path}")
 
     elapsed   = time.time() - t_start
     last_step = min(args.end_at, 8)
@@ -586,8 +616,8 @@ def run_pipeline(video_path: str, cfg: dict, args):
         print(f"  📁  Native : {state['rnd']['output_path']}")
     for vw_r in state.get("vw", []):
         print(f"  🎨  [{vw_r['template']}] : {vw_r['output_path']}")
-    if "avt" in state:
-        print(f"  🧑  Avatar : {state['avt']['output_path']}")
+    for avt_r in state.get("avt", {}).get("results", []):
+        print(f"  🧑  [{avt_r['label']}] Avatar : {avt_r['output_path']}")
     if "rnd" not in state and not state.get("vw"):
         if "tts" in state:
             print(f"  🎤  Audio doublé : {state['tts']['audio_path']}")
