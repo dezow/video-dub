@@ -18,8 +18,8 @@ Usage :
 
 Options CLI (contrôle d'exécution uniquement) :
   --config        chemin vers le fichier de config YAML  (défaut: config.yaml)
-  --start-from N  reprendre depuis l'étape N (1-7)       (défaut: 1)
-  --end-at N      s'arrêter après l'étape N (1-7)        (défaut: 7)
+  --start-from N  reprendre depuis l'étape N (1-8)       (défaut: 1)
+  --end-at N      s'arrêter après l'étape N (1-8)        (défaut: 8)
   --job-id ID     réutiliser un job_id existant
   --no-pause      ne pas attendre après la traduction
   --demo-seconds N  tronquer à N secondes (itération rapide)
@@ -67,7 +67,7 @@ def _load_module(rel_path: str, name: str):
     return mod
 
 
-def _load_modules(start: int, end: int, has_vw: bool = False):
+def _load_modules(start: int, end: int, has_vw: bool = False, has_avatar: bool = False):
     mods = {}
     if start <= 1 <= end:
         mods["sep"] = _load_module("01_separator/separator.py", "separator")
@@ -83,6 +83,8 @@ def _load_modules(start: int, end: int, has_vw: bool = False):
         mods["rnd"] = _load_module("06_renderer/renderer.py",    "renderer")
     if has_vw and start <= 7 <= end:
         mods["vw"] = _load_module("07_videowizard/videowizard.py", "videowizard")
+    if has_avatar and start <= 8 <= end:
+        mods["avt"] = _load_module("08_avatar/avatar.py", "avatar")
     return mods
 
 
@@ -219,6 +221,24 @@ def run_pipeline(video_path: str, cfg: dict, args):
     out_acodec   = _g(cfg, "output", "audio_codec",   default="aac")
     out_abitrate = _g(cfg, "output", "audio_bitrate", default="192k")
 
+    # ── Config avatar ─────────────────────────────────────────────────────────
+    avatar_enabled   = _g(cfg, "avatar", "enabled",         default=False)
+    avatar_ref_image = _g(cfg, "avatar", "reference_image", default="workspace/input/avatar/reference.jpg")
+    avatar_x         = _g(cfg, "avatar", "x_position",      default=380)
+    avatar_y         = _g(cfg, "avatar", "y_position",      default=1380)
+    avatar_w         = _g(cfg, "avatar", "width",           default=320)
+    avatar_h         = _g(cfg, "avatar", "height",          default=480)
+    avatar_bg        = _g(cfg, "avatar", "background",      default=True)
+    avatar_bg_color  = _g(cfg, "avatar", "bg_color",        default="#1a1a2e")
+    avatar_bg_opacity= _g(cfg, "avatar", "bg_opacity",      default=0.75)
+    avatar_bbox      = _g(cfg, "avatar", "bbox_shift",      default=0)
+    avatar_fps       = _g(cfg, "avatar", "fps",             default=25)
+    avatar_batch     = _g(cfg, "avatar", "batch_size",      default=8)
+
+    # Résoudre le chemin relatif de l'image de référence
+    if avatar_ref_image and not Path(avatar_ref_image).is_absolute():
+        avatar_ref_image = str(ROOT / avatar_ref_image)
+
     # ── Moteurs de sous-titres ────────────────────────────────────────────────
     engines = _g(cfg, "subtitles", "engines", default=["native"])
     if isinstance(engines, str):
@@ -249,7 +269,11 @@ def run_pipeline(video_path: str, cfg: dict, args):
     os.environ["TTS_MAX_CHARS_PER_CHUNK"] = str(tts_chars)
     os.environ["TTS_MAX_PROMPT_SECONDS"]  = str(tts_prompt_s)
 
-    mods = _load_modules(args.start_from, args.end_at, has_vw=bool(vw_templates))
+    mods = _load_modules(
+        args.start_from, args.end_at,
+        has_vw=bool(vw_templates),
+        has_avatar=avatar_enabled,
+    )
 
     print(f"\n{'='*62}")
     print(f"  🎬  VIDEO DUB PIPELINE  —  Job: {job_id}")
@@ -264,6 +288,8 @@ def run_pipeline(video_path: str, cfg: dict, args):
     print(f"  TTS       : {tts_backend} (exaggeration={tts_exag}, cfg={tts_cfg})")
     print(f"  Style     : {sub_style}")
     print(f"  Engines   : {', '.join(engines)}")
+    if avatar_enabled:
+        print(f"  Avatar    : MuseTalk v1.5  ({Path(avatar_ref_image).name})")
     print(f"  Depuis    : étape {args.start_from}")
     if args.demo_seconds:
         print(f"  Demo      : {args.demo_seconds}s (troncature rapide)")
@@ -504,8 +530,43 @@ def run_pipeline(video_path: str, cfg: dict, args):
 
         mods["vw"].stop_servers()
 
+    # ── Étape 8 — Avatar IA parlant (MuseTalk v1.5) ───────────────────────────
+    if avatar_enabled and args.start_from <= 8 <= args.end_at:
+        clean_path = clean_path or state.get("rnd_clean", {}).get("output_path")
+        if not clean_path:
+            print("   ⚠  Étape 8 ignorée : vidéo nette (clean_dubbed.mp4) introuvable.")
+            print("      Ajoutez un moteur video-wizard (ex: 'hormozi') ou relancez depuis l'étape 6.")
+        elif not Path(avatar_ref_image).exists():
+            print(f"   ⚠  Étape 8 ignorée : image de référence introuvable : {avatar_ref_image}")
+        else:
+            print(f"\n🧑  Étape 8 — Avatar IA parlant (MuseTalk v1.5)")
+            r = mods["avt"].compose(
+                video_path=clean_path,
+                audio_path=state["tts"]["audio_path"],
+                job_id=job_id,
+                reference_image=avatar_ref_image,
+                x_position=avatar_x,
+                y_position=avatar_y,
+                width=avatar_w,
+                height=avatar_h,
+                background=avatar_bg,
+                bg_color=avatar_bg_color,
+                bg_opacity=avatar_bg_opacity,
+                bbox_shift=avatar_bbox,
+                fps=avatar_fps,
+                batch_size=avatar_batch,
+                crf=out_crf,
+                preset=out_preset,
+            )
+            state["avt"] = {
+                "output_path":      r.output_path,
+                "duration_seconds": r.duration_seconds,
+            }
+            save_state(job_id, state)
+            print(f"   ✅  {r.output_path}")
+
     elapsed   = time.time() - t_start
-    last_step = min(args.end_at, 7)
+    last_step = min(args.end_at, 8)
 
     print(f"\n{'='*62}")
     print(f"  ✅  PIPELINE TERMINÉ (étapes {args.start_from}-{last_step}) en {elapsed:.1f}s")
@@ -513,6 +574,8 @@ def run_pipeline(video_path: str, cfg: dict, args):
         print(f"  📁  Native : {state['rnd']['output_path']}")
     for vw_r in state.get("vw", []):
         print(f"  🎨  [{vw_r['template']}] : {vw_r['output_path']}")
+    if "avt" in state:
+        print(f"  🧑  Avatar : {state['avt']['output_path']}")
     if "rnd" not in state and not state.get("vw"):
         if "tts" in state:
             print(f"  🎤  Audio doublé : {state['tts']['audio_path']}")
@@ -536,11 +599,11 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--start-from", type=int, default=1,
-        help="Reprendre depuis l'étape N (1-6, défaut: 1)"
+        help="Reprendre depuis l'étape N (1-8, défaut: 1)"
     )
     parser.add_argument(
-        "--end-at", type=int, default=7,
-        help="Arrêter après l'étape N (1-7, défaut: 7)"
+        "--end-at", type=int, default=8,
+        help="Arrêter après l'étape N (1-8, défaut: 8)"
     )
     parser.add_argument(
         "--job-id", default=None,

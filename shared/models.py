@@ -68,3 +68,9 @@ class RenderResult:
 class VideoWizardResult:
     output_path: str
     template: str
+
+
+@dataclass
+class AvatarResult:
+    output_path: str
+    duration_seconds: float = 0.0
