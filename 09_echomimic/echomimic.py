@@ -90,6 +90,7 @@ def _resolve_pose_path(
     pose_reference_video: str,
     original_video: str,
     job_id: str,
+    model_width: int = 768,
 ) -> Path:
     """
     Retourne le dossier contenant les fichiers .npy de poses.
@@ -114,21 +115,21 @@ def _resolve_pose_path(
                 "pose_source='custom' requiert pose_reference_video dans config.yaml"
             )
         cache_dir = ROOT / "workspace" / "input" / "avatar" / "echomimic_poses"
-        _extract_poses_if_needed(pose_reference_video, cache_dir)
+        _extract_poses_if_needed(pose_reference_video, cache_dir, target_size=model_width)
         return cache_dir
 
     elif pose_source == "auto":
         if not original_video:
             raise ValueError("pose_source='auto' requiert original_video (vidéo source)")
         cache_dir = INTER_DIR / job_id / "echomimic_poses"
-        _extract_poses_if_needed(original_video, cache_dir)
+        _extract_poses_if_needed(original_video, cache_dir, target_size=model_width)
         return cache_dir
 
     else:
         raise ValueError(f"pose_source inconnu : {pose_source!r}. Valeurs : demo | custom | auto")
 
 
-def _extract_poses_if_needed(video_path: str, cache_dir: Path):
+def _extract_poses_if_needed(video_path: str, cache_dir: Path, target_size: int = 768):
     """Extrait les poses depuis une vidéo vers cache_dir (si pas déjà fait)."""
     cache_dir.mkdir(parents=True, exist_ok=True)
     if list(cache_dir.glob("*.npy")):
@@ -160,6 +161,7 @@ def _extract_poses_if_needed(video_path: str, cache_dir: Path):
             "--output",       str(cache_dir),
             "--dwpose-det",   dwpose_det,
             "--dwpose-pose",  dwpose_pose,
+            "--target-size",  str(target_size),
         ],
         env=env,
         capture_output=False,
@@ -287,10 +289,18 @@ def compose(
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # ── 1. Résoudre les poses ────────────────────────────────────
-    pose_dir = _resolve_pose_path(pose_source, pose_reference_video, original_video, job_id)
+    pose_dir = _resolve_pose_path(pose_source, pose_reference_video, original_video, job_id, model_width=model_width)
     print(f"   [echomimic] Poses : {pose_dir} ({len(list(pose_dir.glob('*.npy')))} frames)")
 
     # ── 2. Créer la config YAML pour infer_acc.py ────────────────
+    # Auto-detect image format if configured path doesn't exist
+    if not Path(reference_image).exists():
+        _stem = Path(reference_image).stem
+        _img_exts = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+        _candidates = [c for c in Path(reference_image).parent.glob(f"{_stem}.*")
+                       if c.suffix.lower() in _img_exts]
+        if _candidates:
+            reference_image = str(_candidates[0])
     # Les chemins dans test_cases doivent être absolus
     ref_image_abs  = str(Path(reference_image).resolve())
     audio_path_abs = str(Path(audio_path).resolve())

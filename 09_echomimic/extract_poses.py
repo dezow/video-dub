@@ -30,6 +30,7 @@ def extract_poses(
     dwpose_pose: str,
     max_frames: int = 0,
     sample_stride: int = 1,
+    target_size: int = 768,
 ):
     output_path = Path(output_dir)
     output_path.mkdir(parents=True, exist_ok=True)
@@ -62,15 +63,15 @@ def extract_poses(
     for i, frame in enumerate(frames):
         pose = detector(frame)
         # Compute canvas params for infer_acc.py compatibility
+        # Must match target_size (model resolution, e.g. 768) not original frame size
         H, W, _ = frame.shape
-        max_size = max(H, W)
         if H > W:
-            imh_new = max_size
-            imw_new = int(round(W / H * imh_new))
+            imh_new = target_size
+            imw_new = int(round(W / H * target_size))
         else:
-            imw_new = max_size
-            imh_new = int(round(H / W * imw_new))
-        half = max_size // 2
+            imw_new = target_size
+            imh_new = int(round(H / W * target_size))
+        half = target_size // 2
         half_h = imh_new // 2
         half_w = imw_new // 2
         rb = half - half_h
@@ -78,7 +79,7 @@ def extract_poses(
         cb = half - half_w
         ce = cb + imw_new
 
-        pose["draw_pose_params"] = (max_size, max_size, rb, re, cb, ce)
+        pose["draw_pose_params"] = (imh_new, imw_new, rb, re, cb, ce)
         np.save(str(output_path / f"{i}.npy"), pose)
 
     detector.release_memory()
@@ -93,6 +94,7 @@ def main():
     parser.add_argument("--dwpose-pose", required=True, help="Chemin dw-ll_ucoco_384.onnx")
     parser.add_argument("--max-frames",  type=int, default=0, help="Limite frames (0=tout)")
     parser.add_argument("--stride",      type=int, default=1)
+    parser.add_argument("--target-size", type=int, default=768, help="Model target resolution (default 768)")
     args = parser.parse_args()
 
     extract_poses(
@@ -102,6 +104,7 @@ def main():
         dwpose_pose=args.dwpose_pose,
         max_frames=args.max_frames,
         sample_stride=args.stride,
+        target_size=args.target_size,
     )
 
 

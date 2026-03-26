@@ -6,11 +6,28 @@
 # ═══════════════════════════════════════════════════════════════════════════════
 
 
+# ── Telechargement des sources (etape 0, optionnel) ─────────────────────────
+# Utilisez le downloader pour fetcher des videos depuis un profil TikTok/YouTube
+# avant de lancer la pipeline. Le registre (registry.json) permet de rechercher
+# et trier les videos par vues, date, mots-cles.
+#
+# Usage :
+#   python 00_downloader/downloader.py --profile https://www.tiktok.com/@philipfinch808
+#   python 00_downloader/downloader.py --list --sort-by views
+#   python 00_downloader/downloader.py --search "railroad"
+#
+downloader:
+  # Profil TikTok source (original des videos oufdetoi)
+  profile_url: "https://www.tiktok.com/@philipfinch808"
+  # Dossier de telechargement (relatif a la racine du projet)
+  download_dir: "workspace/input/downloads"
+
+
 # ── Sources ───────────────────────────────────────────────────────────────────
 input:
   # Vidéo source : fichier unique (.mp4 / .mkv / .mov)
   #             OU dossier → toutes les .mp4 présentes seront traitées en boucle
-  video_path:      "workspace/input/video.mp4"
+  video_path:      "workspace/input/downloads/fhWKG3pQmBM - Comment SpaceX ramène des astronautes sur Terre 😱.mp4"
 
   # Voix de référence pour Chatterbox TTS
   # "auto" → clone la voix du présentateur original (timbre + accent conservés)
@@ -18,7 +35,7 @@ input:
   #           Idéal pour: preserving speaker identity, non-English targets
   # Chemin → WAV propre de 5–30 s (sans musique), pour une langue/accent cible précis
   #           Idéal pour: EN target without accent, professional voice
-  voice_reference: "workspace/input/voices/ref_voice.wav"   # voix EN neutre
+  voice_reference: "workspace/input/voices/ref_voice_ouf.wav"   # voix oufdetoi
 
   src_lang: "fr"
   tgt_lang: "en"
@@ -128,9 +145,6 @@ subtitles:
   # Exemple multi-engine : ["native", "hormozi", "hyperdynamic"]
   engines:
     - "native"
-    - "hormozi"
-    - "hormoziemoji"
-    - "mrbeast"
 
 
 # ── Émojis ────────────────────────────────────────────────────────────────────
@@ -197,7 +211,7 @@ videowizard:
 # Installation : bash 08_avatar/install_musetalk.sh
 #
 avatar:
-  enabled:       true
+  enabled:       false
   backend:       "musetalk"   # seul backend disponible actuellement
 
   # Image de référence du personnage (portrait, JPG ou PNG)
@@ -262,14 +276,14 @@ avatar:
 echomimic:
   enabled:         false
 
-  reference_image: "workspace/input/avatar/reference_echomimic.jpg"
+  reference_image: "workspace/input/avatar/reference_echomimic.png"
 
   # Source des poses (mouvements du corps) :
   # "demo"   → poses d'exemple du repo (défaut, aucun fichier requis)
   # "custom" → extraites d'une vidéo driving que vous fournissez (pose_reference_video)
   # "auto"   → extraites de la vidéo originale (gestes du présentateur d'origine)
   pose_source:          "demo"
-  pose_reference_video: ""   # chemin vidéo driving (pose_source=custom uniquement)
+  pose_reference_video: ""
 
   # ── Position dans la vidéo (repère 1080×1920) ─────────────────────────────
   # Coin bas-droit : x = 1080 - display_px - 20, y dans la zone de flou basse
@@ -294,7 +308,7 @@ echomimic:
   # max_seconds : limite la génération EchoMimic à N secondes (0 = vidéo complète)
   # La vidéo générée est bouclée pour couvrir toute la durée de la sortie.
   # Utile pour les tests : 10s à générer au lieu de 51s → ~10× plus rapide.
-  max_seconds:   0   # 0 = durée complète (production) | ex: 10 = test rapide
+  max_seconds:   10  # 0 = durée complète (production) | ex: 10 = test rapide
 
   # infer_steps : pas de diffusion (mode accéléré)
   # 6-10 = rapide (qualité correcte) | 15-20 = bonne qualité | 30+ = qualité max
@@ -309,3 +323,139 @@ echomimic:
   # 512×512 = rapide, moins de VRAM, mais incompatible avec les poses demo
   model_width:   768
   model_height:  768
+
+
+# ── Avatar portrait IA (brique 10) ──────────────────────────────────────────
+# Hallo3 (Fudan / CVPR 2025) — portrait anime haute qualite via CogVideoX
+# Plus realiste qu'EchoMimic V2, gere mieux les mouvements de tete/corps.
+#
+# Installation : bash 10_hallo3/install_hallo3.sh
+#
+# Image de reference : portrait 1:1 ou 3:2, vue de face, fond neutre, min 480x720
+# Audio : anglais uniquement (WAV, 16kHz)
+#
+hallo3:
+  enabled:         false
+
+  reference_image: "workspace/input/avatar/reference_echomimic.png"
+
+  # Prompt textuel decrivant la scene (influence le style/contexte)
+  prompt: "A person talking"
+
+  # ── Position et taille dans la video (repere 1080x1920) ──────────────────
+  # Hallo3 genere du 480x720 (portrait 2:3) — display_w/h controle l'affichage
+  x_position:  676
+  y_position:  1100
+  display_w:   384   # largeur d'affichage en px
+  display_h:   576   # hauteur d'affichage en px (ratio 2:3)
+
+  background:  false
+  bg_color:    "#1a1a2e"
+  bg_opacity:  0.80
+
+  # transparent : supprime le fond de l'avatar avec rembg (effet "green screen")
+  # true  → fond supprime, alpha blending sur la video (plus propre mais plus lent)
+  # false → fond conserve tel quel (overlay opaque)
+  transparent: false
+
+  fps:         25
+  seed:        0     # 0 = aleatoire
+
+  # max_seconds : limite la generation a N secondes (0 = duree complete)
+  # La video est bouclee pour couvrir toute la duree de sortie.
+  max_seconds: 10    # 0 = production | 10 = test rapide
+
+
+# ── Avatar motion reenactment (brique 11) ────────────────────────────────────
+# X-NeMo (ByteDance / ICLR 2025) — transfere les mouvements faciaux
+# d'une video driving (video originale) sur une image de reference.
+# Preserve les gestes et mouvements de tete du locuteur original.
+#
+# Installation : bash 11_xnemo/install_xnemo.sh
+#
+# Image de reference : portrait carre (visage face, min 512x512)
+# Driving video : la video originale (source des mouvements)
+#
+xnemo:
+  enabled:         false
+
+  reference_image: "workspace/input/avatar/reference_echomimic.png"
+
+  x_position:  676
+  y_position:  1100
+  display_size: 384   # carre (512x512 model output)
+
+  background:  false
+  bg_color:    "#1a1a2e"
+  bg_opacity:  0.80
+  transparent: false
+
+  resolution:  512    # taille de generation (512x512)
+  seed:        42
+  max_seconds: 10     # 0 = production | 10 = test rapide
+
+
+# ── Avatar audio-driven (brique 12) ─────────────────────────────────────────
+# LongCat-Video-Avatar (Meituan / 2025) — audio-driven, 720p, video continuation
+# Supporte les longues sequences et multi-personnages.
+#
+# Installation : bash 12_longcat/install_longcat.sh
+#
+# Note : recommande 2 GPU. Avec 1 GPU, essayez num_gpus: 1 (peut OOM).
+#
+longcat:
+  enabled:         false
+
+  reference_image: "workspace/input/avatar/reference_echomimic.png"
+  prompt: "A person talking, speaking clearly"
+  mode: "ai2v"    # ai2v (audio+image→video) | at2v (audio+text→video)
+
+  x_position:  676
+  y_position:  1100
+  display_w:   384
+  display_h:   576
+
+  background:  false
+  bg_color:    "#1a1a2e"
+  bg_opacity:  0.80
+  transparent: false
+
+  resolution:  720    # 480 ou 720
+  audio_cfg:   4.0    # force audio (3-5, defaut 4.0)
+  num_segments: 0     # 0=auto | N=nombre de segments pour video continuation
+  num_gpus:    1      # 1 ou 2 (2 recommande)
+  max_seconds: 10     # 0 = production | 10 = test rapide
+
+
+# ── Avatar audio-driven (brique 13) ─────────────────────────────────────────
+# HunyuanVideo-Avatar (Tencent / 2025) — audio-driven, emotion control,
+# multi-character, multi-style (photorealistic, cartoon, 3D).
+# Supporte FP8 quantization pour GPU 24 GB (RTX 3090).
+#
+# Installation : bash 13_hunyuan/install_hunyuan.sh
+#
+# Resolution : 704x768, 129 frames par segment.
+#
+hunyuan:
+  enabled:         false
+
+  reference_image: "workspace/input/avatar/reference_echomimic.png"
+  prompt: "A person talking naturally"
+
+  x_position:  676
+  y_position:  1100
+  display_w:   384
+  display_h:   576
+
+  background:  false
+  bg_color:    "#1a1a2e"
+  bg_opacity:  0.80
+  transparent: false
+
+  use_fp8:     true    # FP8 quantization (requis pour 24GB GPU)
+  cpu_offload: false   # CPU offloading (pour GPU < 24GB)
+  num_frames:  129     # frames par segment
+  infer_steps: 50      # steps de diffusion
+  cfg_scale:   7.5     # classifier-free guidance
+  seed:        42
+  max_seconds: 10      # 0 = production | 10 = test rapide

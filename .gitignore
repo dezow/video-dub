@@ -56,3 +56,15 @@ video_wizard_test/
 08_avatar/MuseTalk/
 .venv_avatar/
 09_echomimic/EchoMimicV2/
+
+# ComfyUI engine (external dependency — clone separately)
+# Only our custom nodes and config are tracked
+comfyui/*
+!comfyui/custom_nodes/
+comfyui/custom_nodes/*
+!comfyui/custom_nodes/comfyui-pipeline/
+!comfyui/extra_model_paths.yaml
+
+# media-toolkit (external dependency — only our Linux start script is tracked)
+media-toolkit/*
+!media-toolkit/start.sh

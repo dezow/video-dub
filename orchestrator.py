@@ -68,7 +68,7 @@ def _load_module(rel_path: str, name: str):
     return mod
 
 
-def _load_modules(start: int, end: int, has_vw: bool = False, has_avatar: bool = False, has_echomimic: bool = False):
+def _load_modules(start: int, end: int, has_vw: bool = False, has_avatar: bool = False, has_echomimic: bool = False, has_hallo3: bool = False, has_xnemo: bool = False, has_longcat: bool = False, has_hunyuan: bool = False):
     mods = {}
     if start <= 1 <= end:
         mods["sep"] = _load_module("01_separator/separator.py", "separator")
@@ -88,6 +88,14 @@ def _load_modules(start: int, end: int, has_vw: bool = False, has_avatar: bool =
         mods["avt"] = _load_module("08_avatar/avatar.py", "avatar")
     if has_echomimic and start <= 9 <= end:
         mods["emi"] = _load_module("09_echomimic/echomimic.py", "echomimic")
+    if has_hallo3 and start <= 10 <= end:
+        mods["h3"] = _load_module("10_hallo3/hallo3.py", "hallo3")
+    if has_xnemo and start <= 11 <= end:
+        mods["xn"] = _load_module("11_xnemo/xnemo.py", "xnemo")
+    if has_longcat and start <= 12 <= end:
+        mods["lc"] = _load_module("12_longcat/longcat.py", "longcat")
+    if has_hunyuan and start <= 13 <= end:
+        mods["hy"] = _load_module("13_hunyuan/hunyuan.py", "hunyuan")
     return mods
 
 
@@ -269,6 +277,123 @@ def run_pipeline(video_path: str, cfg: dict, args):
 
     if emi_ref_image and not Path(emi_ref_image).is_absolute():
         emi_ref_image = str(ROOT / emi_ref_image)
+    # Auto-detect image format (jpg/png/webp) if configured path doesn't exist
+    if emi_ref_image and not Path(emi_ref_image).exists():
+        _stem = Path(emi_ref_image).stem
+        _img_exts = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+        _candidates = [c for c in Path(emi_ref_image).parent.glob(f"{_stem}.*")
+                       if c.suffix.lower() in _img_exts]
+        if _candidates:
+            emi_ref_image = str(_candidates[0])
+
+    # ── Config Hallo3 ────────────────────────────────────────────────────────
+    h3_enabled      = _g(cfg, "hallo3", "enabled",          default=False)
+    h3_ref_image    = _g(cfg, "hallo3", "reference_image",  default="workspace/input/avatar/reference_hallo3.png")
+    h3_prompt       = _g(cfg, "hallo3", "prompt",           default="A person talking")
+    h3_x            = _g(cfg, "hallo3", "x_position",       default=676)
+    h3_y            = _g(cfg, "hallo3", "y_position",       default=1100)
+    h3_display_w    = _g(cfg, "hallo3", "display_w",        default=384)
+    h3_display_h    = _g(cfg, "hallo3", "display_h",        default=576)
+    h3_bg           = _g(cfg, "hallo3", "background",       default=True)
+    h3_bg_color     = _g(cfg, "hallo3", "bg_color",         default="#1a1a2e")
+    h3_bg_opacity   = _g(cfg, "hallo3", "bg_opacity",       default=0.80)
+    h3_transparent  = _g(cfg, "hallo3", "transparent",      default=False)
+    h3_fps          = _g(cfg, "hallo3", "fps",              default=25)
+    h3_seed         = _g(cfg, "hallo3", "seed",             default=0)
+    h3_max_secs     = _g(cfg, "hallo3", "max_seconds",      default=0)
+
+    if h3_ref_image and not Path(h3_ref_image).is_absolute():
+        h3_ref_image = str(ROOT / h3_ref_image)
+    if h3_ref_image and not Path(h3_ref_image).exists():
+        _stem = Path(h3_ref_image).stem
+        _img_exts = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+        _candidates = [c for c in Path(h3_ref_image).parent.glob(f"{_stem}.*")
+                       if c.suffix.lower() in _img_exts]
+        if _candidates:
+            h3_ref_image = str(_candidates[0])
+
+    # ── Config X-NeMo ────────────────────────────────────────────────────────
+    xn_enabled      = _g(cfg, "xnemo", "enabled",          default=False)
+    xn_ref_image    = _g(cfg, "xnemo", "reference_image",  default="workspace/input/avatar/reference_xnemo.png")
+    xn_x            = _g(cfg, "xnemo", "x_position",       default=676)
+    xn_y            = _g(cfg, "xnemo", "y_position",       default=1100)
+    xn_display_size = _g(cfg, "xnemo", "display_size",     default=384)
+    xn_bg           = _g(cfg, "xnemo", "background",       default=True)
+    xn_bg_color     = _g(cfg, "xnemo", "bg_color",         default="#1a1a2e")
+    xn_bg_opacity   = _g(cfg, "xnemo", "bg_opacity",       default=0.80)
+    xn_transparent  = _g(cfg, "xnemo", "transparent",      default=False)
+    xn_resolution   = _g(cfg, "xnemo", "resolution",       default=512)
+    xn_seed         = _g(cfg, "xnemo", "seed",             default=42)
+    xn_max_secs     = _g(cfg, "xnemo", "max_seconds",      default=0)
+
+    if xn_ref_image and not Path(xn_ref_image).is_absolute():
+        xn_ref_image = str(ROOT / xn_ref_image)
+    if xn_ref_image and not Path(xn_ref_image).exists():
+        _stem = Path(xn_ref_image).stem
+        _img_exts = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+        _candidates = [c for c in Path(xn_ref_image).parent.glob(f"{_stem}.*")
+                       if c.suffix.lower() in _img_exts]
+        if _candidates:
+            xn_ref_image = str(_candidates[0])
+
+    # ── Config LongCat ────────────────────────────────────────────────────────
+    lc_enabled      = _g(cfg, "longcat", "enabled",          default=False)
+    lc_ref_image    = _g(cfg, "longcat", "reference_image",  default="workspace/input/avatar/reference_echomimic.png")
+    lc_prompt       = _g(cfg, "longcat", "prompt",           default="A person talking, speaking clearly")
+    lc_mode         = _g(cfg, "longcat", "mode",             default="ai2v")
+    lc_x            = _g(cfg, "longcat", "x_position",       default=676)
+    lc_y            = _g(cfg, "longcat", "y_position",       default=1100)
+    lc_display_w    = _g(cfg, "longcat", "display_w",        default=384)
+    lc_display_h    = _g(cfg, "longcat", "display_h",        default=576)
+    lc_bg           = _g(cfg, "longcat", "background",       default=True)
+    lc_bg_color     = _g(cfg, "longcat", "bg_color",         default="#1a1a2e")
+    lc_bg_opacity   = _g(cfg, "longcat", "bg_opacity",       default=0.80)
+    lc_transparent  = _g(cfg, "longcat", "transparent",      default=False)
+    lc_resolution   = _g(cfg, "longcat", "resolution",       default=720)
+    lc_audio_cfg    = _g(cfg, "longcat", "audio_cfg",        default=4.0)
+    lc_num_segments = _g(cfg, "longcat", "num_segments",     default=0)
+    lc_num_gpus     = _g(cfg, "longcat", "num_gpus",         default=1)
+    lc_max_secs     = _g(cfg, "longcat", "max_seconds",      default=0)
+
+    if lc_ref_image and not Path(lc_ref_image).is_absolute():
+        lc_ref_image = str(ROOT / lc_ref_image)
+    if lc_ref_image and not Path(lc_ref_image).exists():
+        _stem = Path(lc_ref_image).stem
+        _img_exts = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+        _candidates = [c for c in Path(lc_ref_image).parent.glob(f"{_stem}.*")
+                       if c.suffix.lower() in _img_exts]
+        if _candidates:
+            lc_ref_image = str(_candidates[0])
+
+    # ── Config HunyuanVideo-Avatar ──────────────────────────────────────────────
+    hy_enabled      = _g(cfg, "hunyuan", "enabled",          default=False)
+    hy_ref_image    = _g(cfg, "hunyuan", "reference_image",  default="workspace/input/avatar/reference_echomimic.png")
+    hy_prompt       = _g(cfg, "hunyuan", "prompt",           default="A person talking naturally")
+    hy_x            = _g(cfg, "hunyuan", "x_position",       default=676)
+    hy_y            = _g(cfg, "hunyuan", "y_position",       default=1100)
+    hy_display_w    = _g(cfg, "hunyuan", "display_w",        default=384)
+    hy_display_h    = _g(cfg, "hunyuan", "display_h",        default=576)
+    hy_bg           = _g(cfg, "hunyuan", "background",       default=True)
+    hy_bg_color     = _g(cfg, "hunyuan", "bg_color",         default="#1a1a2e")
+    hy_bg_opacity   = _g(cfg, "hunyuan", "bg_opacity",       default=0.80)
+    hy_transparent  = _g(cfg, "hunyuan", "transparent",      default=False)
+    hy_use_fp8      = _g(cfg, "hunyuan", "use_fp8",          default=True)
+    hy_cpu_offload  = _g(cfg, "hunyuan", "cpu_offload",      default=False)
+    hy_num_frames   = _g(cfg, "hunyuan", "num_frames",       default=129)
+    hy_infer_steps  = _g(cfg, "hunyuan", "infer_steps",      default=50)
+    hy_cfg_scale    = _g(cfg, "hunyuan", "cfg_scale",        default=7.5)
+    hy_seed         = _g(cfg, "hunyuan", "seed",             default=42)
+    hy_max_secs     = _g(cfg, "hunyuan", "max_seconds",      default=0)
+
+    if hy_ref_image and not Path(hy_ref_image).is_absolute():
+        hy_ref_image = str(ROOT / hy_ref_image)
+    if hy_ref_image and not Path(hy_ref_image).exists():
+        _stem = Path(hy_ref_image).stem
+        _img_exts = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+        _candidates = [c for c in Path(hy_ref_image).parent.glob(f"{_stem}.*")
+                       if c.suffix.lower() in _img_exts]
+        if _candidates:
+            hy_ref_image = str(_candidates[0])
 
     # ── Moteurs de sous-titres ────────────────────────────────────────────────
     engines = _g(cfg, "subtitles", "engines", default=["native"])
@@ -305,6 +430,10 @@ def run_pipeline(video_path: str, cfg: dict, args):
         has_vw=bool(vw_templates),
         has_avatar=avatar_enabled,
         has_echomimic=emi_enabled,
+        has_hallo3=h3_enabled,
+        has_xnemo=xn_enabled,
+        has_longcat=lc_enabled,
+        has_hunyuan=hy_enabled,
     )
 
     print(f"\n{'='*62}")
@@ -324,6 +453,15 @@ def run_pipeline(video_path: str, cfg: dict, args):
         print(f"  Avatar    : MuseTalk v1.5  ({Path(avatar_ref_image).name})")
     if emi_enabled:
         print(f"  EchoMimic : V2  ({Path(emi_ref_image).name}, poses={emi_pose_source})")
+    if h3_enabled:
+        h3_mode = "transparent" if h3_transparent else "overlay"
+        print(f"  Hallo3    : V1  ({Path(h3_ref_image).name}, {h3_mode})")
+    if xn_enabled:
+        print(f"  X-NeMo    : V1  ({Path(xn_ref_image).name}, {xn_resolution}x{xn_resolution})")
+    if lc_enabled:
+        print(f"  LongCat   : Avatar ({Path(lc_ref_image).name}, {lc_resolution}p, {lc_mode})")
+    if hy_enabled:
+        print(f"  Hunyuan   : Avatar ({Path(hy_ref_image).name}, fp8={hy_use_fp8})")
     print(f"  Depuis    : étape {args.start_from}")
     if args.demo_seconds:
         print(f"  Demo      : {args.demo_seconds}s (troncature rapide)")
@@ -701,8 +839,269 @@ def run_pipeline(video_path: str, cfg: dict, args):
             }
             save_state(job_id, state)
 
+    # ── Étape 10 — Hallo3 (portrait avatar) ────────────────────────────────
+    if h3_enabled and args.start_from <= 10 <= args.end_at:
+        rendered_videos_h3: list[tuple[str, str]] = []
+        if "rnd" in state:
+            rendered_videos_h3.append(("native", state["rnd"]["output_path"]))
+        for vw_r in state.get("vw", []):
+            rendered_videos_h3.append((vw_r["template"], vw_r["output_path"]))
+
+        if not rendered_videos_h3:
+            print("   ⚠  Étape 10 ignorée : aucune vidéo rendue (sous-titres) trouvée.")
+        elif not Path(h3_ref_image).exists():
+            print(f"   ⚠  Étape 10 ignorée : image de référence introuvable : {h3_ref_image}")
+        else:
+            print(f"\n🎭  Étape 10 — Hallo3 (portrait avatar)")
+            first_label, first_video = rendered_videos_h3[0]
+            r = mods["h3"].compose(
+                video_path=first_video,
+                audio_path=state["tts"]["audio_path"],
+                job_id=job_id,
+                reference_image=h3_ref_image,
+                prompt=h3_prompt,
+                x_position=h3_x,
+                y_position=h3_y,
+                display_w=h3_display_w,
+                display_h=h3_display_h,
+                background=h3_bg,
+                bg_color=h3_bg_color,
+                bg_opacity=h3_bg_opacity,
+                transparent=h3_transparent,
+                fps=h3_fps,
+                seed=h3_seed,
+                max_seconds=h3_max_secs,
+                crf=out_crf,
+                preset=out_preset,
+                output_name=f"{job_id}_{first_label}_hallo3_dubbed",
+            )
+            h3_results = [{"label": first_label, "output_path": r.output_path}]
+            print(f"   ✅  [{first_label}] {r.output_path}")
+
+            for label, base_video in rendered_videos_h3[1:]:
+                out = str(OUTPUT_DIR / f"{job_id}_{label}_hallo3_dubbed.mp4")
+                mods["h3"].apply_overlay(
+                    base_video=base_video,
+                    avatar_video=r.avatar_video_path,
+                    output_path=out,
+                    x=h3_x, y=h3_y,
+                    display_w=h3_display_w,
+                    display_h=h3_display_h,
+                    background=h3_bg,
+                    bg_color=h3_bg_color,
+                    bg_opacity=h3_bg_opacity,
+                    transparent=h3_transparent,
+                    crf=out_crf, preset=out_preset,
+                )
+                h3_results.append({"label": label, "output_path": out})
+                print(f"   ✅  [{label}] {out}")
+
+            state["h3"] = {
+                "results":          h3_results,
+                "hallo3_video_path": r.avatar_video_path,
+                "duration_seconds":  r.duration_seconds,
+            }
+            save_state(job_id, state)
+
+    # ── Étape 11 — X-NeMo (motion reenactment avatar) ─────────────────────
+    if xn_enabled and args.start_from <= 11 <= args.end_at:
+        rendered_videos_xn: list[tuple[str, str]] = []
+        if "rnd" in state:
+            rendered_videos_xn.append(("native", state["rnd"]["output_path"]))
+        for vw_r in state.get("vw", []):
+            rendered_videos_xn.append((vw_r["template"], vw_r["output_path"]))
+
+        if not rendered_videos_xn:
+            print("   ⚠  Étape 11 ignorée : aucune vidéo rendue trouvée.")
+        elif not Path(xn_ref_image).exists():
+            print(f"   ⚠  Étape 11 ignorée : image de référence introuvable : {xn_ref_image}")
+        else:
+            print(f"\n🎭  Étape 11 — X-NeMo (motion reenactment)")
+            first_label, first_video = rendered_videos_xn[0]
+            r = mods["xn"].compose(
+                video_path=first_video,
+                driving_video=str(input_path),
+                job_id=job_id,
+                reference_image=xn_ref_image,
+                audio_path=state["tts"]["audio_path"],
+                x_position=xn_x,
+                y_position=xn_y,
+                display_size=xn_display_size,
+                background=xn_bg,
+                bg_color=xn_bg_color,
+                bg_opacity=xn_bg_opacity,
+                transparent=xn_transparent,
+                resolution=xn_resolution,
+                seed=xn_seed,
+                max_seconds=xn_max_secs,
+                crf=out_crf,
+                preset=out_preset,
+                output_name=f"{job_id}_{first_label}_xnemo_dubbed",
+            )
+            xn_results = [{"label": first_label, "output_path": r.output_path}]
+            print(f"   ✅  [{first_label}] {r.output_path}")
+
+            for label, base_video in rendered_videos_xn[1:]:
+                out = str(OUTPUT_DIR / f"{job_id}_{label}_xnemo_dubbed.mp4")
+                mods["xn"].apply_overlay(
+                    base_video=base_video,
+                    avatar_video=r.avatar_video_path,
+                    output_path=out,
+                    x=xn_x, y=xn_y,
+                    display_size=xn_display_size,
+                    background=xn_bg,
+                    bg_color=xn_bg_color,
+                    bg_opacity=xn_bg_opacity,
+                    transparent=xn_transparent,
+                    crf=out_crf, preset=out_preset,
+                )
+                xn_results.append({"label": label, "output_path": out})
+                print(f"   ✅  [{label}] {out}")
+
+            state["xn"] = {
+                "results":          xn_results,
+                "xnemo_video_path": r.avatar_video_path,
+                "duration_seconds":  r.duration_seconds,
+            }
+            save_state(job_id, state)
+
+    # ── Étape 12 — LongCat (audio-driven avatar) ──────────────────────────
+    if lc_enabled and args.start_from <= 12 <= args.end_at:
+        rendered_videos_lc: list[tuple[str, str]] = []
+        if "rnd" in state:
+            rendered_videos_lc.append(("native", state["rnd"]["output_path"]))
+        for vw_r in state.get("vw", []):
+            rendered_videos_lc.append((vw_r["template"], vw_r["output_path"]))
+
+        if not rendered_videos_lc:
+            print("   ⚠  Étape 12 ignorée : aucune vidéo rendue trouvée.")
+        elif not Path(lc_ref_image).exists():
+            print(f"   ⚠  Étape 12 ignorée : image de référence introuvable : {lc_ref_image}")
+        else:
+            print(f"\n🐱  Étape 12 — LongCat-Video-Avatar")
+            first_label, first_video = rendered_videos_lc[0]
+            r = mods["lc"].compose(
+                video_path=first_video,
+                audio_path=state["tts"]["audio_path"],
+                job_id=job_id,
+                reference_image=lc_ref_image,
+                prompt=lc_prompt,
+                mode=lc_mode,
+                x_position=lc_x,
+                y_position=lc_y,
+                display_w=lc_display_w,
+                display_h=lc_display_h,
+                background=lc_bg,
+                bg_color=lc_bg_color,
+                bg_opacity=lc_bg_opacity,
+                transparent=lc_transparent,
+                resolution=lc_resolution,
+                audio_cfg=lc_audio_cfg,
+                num_segments=lc_num_segments,
+                num_gpus=lc_num_gpus,
+                max_seconds=lc_max_secs,
+                crf=out_crf,
+                preset=out_preset,
+                output_name=f"{job_id}_{first_label}_longcat_dubbed",
+            )
+            lc_results = [{"label": first_label, "output_path": r.output_path}]
+            print(f"   ✅  [{first_label}] {r.output_path}")
+
+            for label, base_video in rendered_videos_lc[1:]:
+                out = str(OUTPUT_DIR / f"{job_id}_{label}_longcat_dubbed.mp4")
+                mods["lc"].apply_overlay(
+                    base_video=base_video,
+                    avatar_video=r.avatar_video_path,
+                    output_path=out,
+                    x=lc_x, y=lc_y,
+                    display_w=lc_display_w,
+                    display_h=lc_display_h,
+                    background=lc_bg,
+                    bg_color=lc_bg_color,
+                    bg_opacity=lc_bg_opacity,
+                    transparent=lc_transparent,
+                    crf=out_crf, preset=out_preset,
+                )
+                lc_results.append({"label": label, "output_path": out})
+                print(f"   ✅  [{label}] {out}")
+
+            state["lc"] = {
+                "results":            lc_results,
+                "longcat_video_path": r.avatar_video_path,
+                "duration_seconds":   r.duration_seconds,
+            }
+            save_state(job_id, state)
+
+    # ── ÉTAPE 13 — HunyuanVideo-Avatar ──────────────────────────────────────────
+    if hy_enabled and args.start_from <= 13 <= args.end_at:
+        rendered_videos_hy: list[tuple[str, str]] = []
+        if "rnd" in state:
+            rendered_videos_hy.append(("native", state["rnd"]["output_path"]))
+        for vw_r in state.get("vw", []):
+            rendered_videos_hy.append((vw_r["template"], vw_r["output_path"]))
+
+        if not rendered_videos_hy:
+            print("   ⚠  Étape 13 ignorée : aucune vidéo rendue trouvée.")
+        elif not Path(hy_ref_image).exists():
+            print(f"   ⚠  Étape 13 ignorée : image de référence introuvable : {hy_ref_image}")
+        else:
+            print(f"\n🎥  Étape 13 — HunyuanVideo-Avatar")
+            first_label, first_video = rendered_videos_hy[0]
+            r = mods["hy"].compose(
+                video_path=first_video,
+                audio_path=state["tts"]["audio_path"],
+                job_id=job_id,
+                reference_image=hy_ref_image,
+                prompt=hy_prompt,
+                x_position=hy_x,
+                y_position=hy_y,
+                display_w=hy_display_w,
+                display_h=hy_display_h,
+                background=hy_bg,
+                bg_color=hy_bg_color,
+                bg_opacity=hy_bg_opacity,
+                transparent=hy_transparent,
+                use_fp8=hy_use_fp8,
+                cpu_offload=hy_cpu_offload,
+                num_frames=hy_num_frames,
+                infer_steps=hy_infer_steps,
+                cfg_scale=hy_cfg_scale,
+                seed=hy_seed,
+                max_seconds=hy_max_secs,
+                crf=out_crf,
+                preset=out_preset,
+                output_name=f"{job_id}_{first_label}_hunyuan_dubbed",
+            )
+            hy_results = [{"label": first_label, "output_path": r.output_path}]
+            print(f"   ✅  [{first_label}] {r.output_path}")
+
+            for label, base_video in rendered_videos_hy[1:]:
+                out = str(OUTPUT_DIR / f"{job_id}_{label}_hunyuan_dubbed.mp4")
+                mods["hy"].apply_overlay(
+                    base_video=base_video,
+                    avatar_video=r.avatar_video_path,
+                    output_path=out,
+                    x=hy_x, y=hy_y,
+                    display_w=hy_display_w,
+                    display_h=hy_display_h,
+                    background=hy_bg,
+                    bg_color=hy_bg_color,
+                    bg_opacity=hy_bg_opacity,
+                    transparent=hy_transparent,
+                    crf=out_crf, preset=out_preset,
+                )
+                hy_results.append({"label": label, "output_path": out})
+                print(f"   ✅  [{label}] {out}")
+
+            state["hy"] = {
+                "results":             hy_results,
+                "hunyuan_video_path":  r.avatar_video_path,
+                "duration_seconds":    r.duration_seconds,
+            }
+            save_state(job_id, state)
+
     elapsed   = time.time() - t_start
-    last_step = min(args.end_at, 9)
+    last_step = min(args.end_at, 13)
 
     print(f"\n{'='*62}")
     print(f"  ✅  PIPELINE TERMINÉ (étapes {args.start_from}-{last_step}) en {elapsed:.1f}s")
@@ -714,6 +1113,14 @@ def run_pipeline(video_path: str, cfg: dict, args):
         print(f"  🧑  [{avt_r['label']}] Avatar : {avt_r['output_path']}")
     for emi_r in state.get("emi", {}).get("results", []):
         print(f"  🤖  [{emi_r['label']}] EchoMimic : {emi_r['output_path']}")
+    for h3_r in state.get("h3", {}).get("results", []):
+        print(f"  🎭  [{h3_r['label']}] Hallo3 : {h3_r['output_path']}")
+    for xn_r in state.get("xn", {}).get("results", []):
+        print(f"  🎬  [{xn_r['label']}] X-NeMo : {xn_r['output_path']}")
+    for lc_r in state.get("lc", {}).get("results", []):
+        print(f"  🐱  [{lc_r['label']}] LongCat : {lc_r['output_path']}")
+    for hy_r in state.get("hy", {}).get("results", []):
+        print(f"  🎥  [{hy_r['label']}] Hunyuan : {hy_r['output_path']}")
     if "rnd" not in state and not state.get("vw"):
         if "tts" in state:
             print(f"  🎤  Audio doublé : {state['tts']['audio_path']}")
@@ -737,11 +1144,11 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--start-from", type=int, default=1,
-        help="Reprendre depuis l'étape N (1-9, défaut: 1)"
+        help="Reprendre depuis l'étape N (1-12, défaut: 1)"
     )
     parser.add_argument(
-        "--end-at", type=int, default=9,
-        help="Arrêter après l'étape N (1-9, défaut: 9)"
+        "--end-at", type=int, default=13,
+        help="Arrêter après l'étape N (1-13, défaut: 13)"
     )
     parser.add_argument(
         "--job-id", default=None,
