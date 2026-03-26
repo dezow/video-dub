@@ -64,7 +64,8 @@ def synthesize_f5(text: str, reference: str, output: str,
 
 
 def synthesize_chatterbox(text: str, reference: str, output: str,
-                           exaggeration: float, cfg_weight: float) -> int:
+                           exaggeration: float, cfg_weight: float,
+                           max_chars: int = None) -> int:
     # Import from sibling module in same directory
     sys.path.insert(0, str(Path(__file__).parent))
     from tts import get_model, _split_text, _trim_reference, TTS_MAX_CHARS_PER_CHUNK
@@ -72,7 +73,8 @@ def synthesize_chatterbox(text: str, reference: str, output: str,
     model = get_model()
     ref = _trim_reference(str(Path(reference).resolve()))
 
-    chunks = _split_text(text, TTS_MAX_CHARS_PER_CHUNK)
+    chunk_size = max_chars if max_chars is not None else TTS_MAX_CHARS_PER_CHUNK
+    chunks = _split_text(text, chunk_size)
     parts = []
     for i, chunk in enumerate(chunks):
         print(f"[tts-raw] Chatterbox chunk {i+1}/{len(chunks)}: '{chunk[:60]}…'" if len(chunk) > 60 else f"[tts-raw] Chatterbox chunk {i+1}/{len(chunks)}: '{chunk}'")
@@ -114,6 +116,8 @@ def main():
                         help="Code ISO 639-1 de la langue (informatif)")
     parser.add_argument("--f5-model",     type=str,   default="F5TTS_v1_Base",
                         help="Variante du modèle F5-TTS")
+    parser.add_argument("--max-chars",    type=int,   default=None,
+                        help="Longueur max par chunk (anti-hallucination). Défaut = config TTS_MAX_CHARS_PER_CHUNK")
     args = parser.parse_args()
 
     if not Path(args.reference).exists():
@@ -139,6 +143,7 @@ def main():
             output=args.output,
             exaggeration=args.exaggeration,
             cfg_weight=args.cfg_weight,
+            max_chars=args.max_chars,
         )
 
     print(f"[tts-raw] ✅  {args.output}")

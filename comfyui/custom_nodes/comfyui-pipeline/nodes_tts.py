@@ -138,6 +138,10 @@ class PipelineTTSNode:
                     "default": "F5TTS_v1_Base",
                     "tooltip": "F5-TTS — variante du modele.",
                 }),
+                "max_chars_per_chunk": ("INT", {
+                    "default": 200, "min": 50, "max": 500, "step": 10,
+                    "tooltip": "Anti-hallucination : longueur max par chunk (F5 et Chatterbox). Reduire si artefacts.",
+                }),
             },
         }
 
@@ -158,6 +162,7 @@ class PipelineTTSNode:
         f5_ref_text: str = "",
         language: str = "fr",
         f5_model: str = "F5TTS_v1_Base",
+        max_chars_per_chunk: int = 200,
     ):
         ref = reference_voice.strip() if reference_voice.strip() else str(DEFAULT_REF)
 
@@ -167,20 +172,20 @@ class PipelineTTSNode:
             raise ValueError("[Pipeline TTS] Le texte est vide.")
 
         if backend == "f5":
-            return self._synthesize_f5(text, ref, f5_model, f5_steps, f5_speed, f5_ref_text)
+            return self._synthesize_f5(text, ref, f5_model, f5_steps, f5_speed, f5_ref_text, max_chars_per_chunk)
         elif backend == "chatterbox":
-            return self._synthesize_chatterbox(text, ref, exaggeration, cfg_weight, language, f5_model)
+            return self._synthesize_chatterbox(text, ref, exaggeration, cfg_weight, language, f5_model, max_chars_per_chunk)
         else:
             raise ValueError(f"[Pipeline TTS] Backend inconnu : {backend}")
 
-    def _synthesize_f5(self, text, ref, model_name, nfe_step, speed, ref_text):
+    def _synthesize_f5(self, text, ref, model_name, nfe_step, speed, ref_text, max_chars=200):
         """F5-TTS in-process — modele charge comme singleton."""
         import re
         model = _get_f5(model_name)
         ref = _trim_reference(ref)
 
         # Split long text into sentences to avoid tensor size mismatch
-        chunks = _split_text(text, max_chars=200)
+        chunks = _split_text(text, max_chars=max_chars)
         print(f"[tts] F5-TTS in-process: {len(chunks)} chunk(s), '{text[:60]}...' " if len(text) > 60 else f"[tts] F5-TTS in-process: {len(chunks)} chunk(s), '{text}'")
 
         parts = []
@@ -219,7 +224,7 @@ class PipelineTTSNode:
         print(f"[tts] F5-TTS: {combined.shape[-1] / sr:.1f}s @ {sr}Hz")
         return ({"waveform": combined, "sample_rate": sr},)
 
-    def _synthesize_chatterbox(self, text, ref, exaggeration, cfg_weight, language, f5_model):
+    def _synthesize_chatterbox(self, text, ref, exaggeration, cfg_weight, language, f5_model, max_chars=200):
         """Chatterbox via subprocess (.venv/) — isolation torch 2.6."""
         if not VENV_PYTHON.exists():
             raise FileNotFoundError(
@@ -239,6 +244,7 @@ class PipelineTTSNode:
             "--exaggeration", str(exaggeration),
             "--cfg-weight", str(cfg_weight),
             "--language", language,
+            "--max-chars", str(max_chars),
         ]
 
         try:

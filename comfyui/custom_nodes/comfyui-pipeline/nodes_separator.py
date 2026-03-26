@@ -4,6 +4,11 @@ comfyui-pipeline/nodes_separator.py
 Noeud ComfyUI : Pipeline Separator
 Separe une video/audio en vocals + background via Demucs CLI + FFmpeg.
 Demucs est appele via CLI car il gere sa propre memoire GPU (split, overlap).
+
+Deux modes d'utilisation :
+  1. Standalone : video_path (STRING) → FFmpeg extraction → Demucs
+  2. Apres VideoLoad : audio (AUDIO) → Demucs directement (pas de double extraction)
+  Si les deux sont fournis, audio est prioritaire.
 """
 import os
 import shutil
@@ -20,20 +25,32 @@ DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 
 class PipelineSeparatorNode:
-    """Separation vocale Demucs (CLI subprocess)."""
+    """Separation vocale Demucs (CLI subprocess).
+
+    Accepte soit un chemin video (STRING) soit un AUDIO deja extrait.
+    Si audio est branche (depuis VideoLoad), l'extraction FFmpeg est ignoree.
+    """
 
     @classmethod
     def INPUT_TYPES(cls):
         return {
-            "required": {
-                "video_path": ("STRING", {
-                    "placeholder": "Chemin vers la video ou l'audio source",
-                }),
-            },
+            "required": {},
             "optional": {
+                "video_path": ("STRING", {
+                    "default": "",
+                    "placeholder": "Chemin vers la video ou l'audio source (mode standalone)",
+                    "tooltip": "Mode standalone : chemin local vers une video ou un WAV. Inutile si audio est branche.",
+                }),
+                "audio": ("AUDIO", {
+                    "tooltip": "Mode pipeline : brancher la sortie audio de Pipeline VideoLoad. Prioritaire sur video_path.",
+                }),
                 "model": (["htdemucs_ft", "htdemucs", "mdx_extra"], {
                     "default": "htdemucs_ft",
-                    "tooltip": "Modele Demucs. htdemucs_ft = meilleure qualite.",
+                    "tooltip": "Modele Demucs. htdemucs_ft = meilleure qualite vocals.",
+                }),
+                "device": (["auto", "cuda", "cpu"], {
+                    "default": "auto",
+                    "tooltip": "Device de calcul. auto = cuda si disponible.",
                 }),
             },
         }
@@ -43,46 +60,68 @@ class PipelineSeparatorNode:
     FUNCTION      = "separate"
     CATEGORY      = "pipeline/audio"
 
-    def separate(self, video_path: str, model: str = "htdemucs_ft"):
-        if not Path(video_path).exists():
-            raise FileNotFoundError(f"[Pipeline Separator] Fichier introuvable : {video_path}")
+    def separate(
+        self,
+        video_path: str = "",
+        audio: dict = None,
+        model: str = "htdemucs_ft",
+        device: str = "auto",
+    ):
+        dev = DEVICE if device == "auto" else device
+
+        if audio is None and not video_path.strip():
+            raise ValueError(
+                "[Pipeline Separator] Aucune source : brancher 'audio' (depuis VideoLoad) "
+                "ou renseigner 'video_path'."
+            )
 
         tmpdir = tempfile.mkdtemp(prefix="separator_")
         raw_wav = Path(tmpdir) / "raw_audio.wav"
 
         try:
-            # 1. Extract audio via FFmpeg
-            print(f"[separator] Extraction audio : {Path(video_path).name}")
-            res = subprocess.run(
-                ["ffmpeg", "-y", "-i", video_path,
-                 "-ac", "1", "-ar", "24000", "-sample_fmt", "s16", str(raw_wav)],
-                capture_output=True, text=True,
-            )
-            if res.returncode != 0:
-                raise RuntimeError(f"FFmpeg failed:\n{res.stderr[-2000:]}")
+            if audio is not None:
+                # Mode pipeline : AUDIO dict → WAV temp
+                print("[separator] Source : AUDIO entrant (depuis VideoLoad)")
+                waveform = audio["waveform"]
+                sr = audio["sample_rate"]
+                if waveform.dim() == 3:
+                    waveform = waveform.squeeze(0)
+                wav_np = waveform.cpu().numpy().T
+                sf.write(str(raw_wav), wav_np, sr, subtype="PCM_16")
+            else:
+                # Mode standalone : video/audio path → FFmpeg
+                vp = video_path.strip()
+                if not Path(vp).exists():
+                    raise FileNotFoundError(f"[Pipeline Separator] Fichier introuvable : {vp}")
+                print(f"[separator] Extraction audio : {Path(vp).name}")
+                res = subprocess.run(
+                    ["ffmpeg", "-y", "-i", vp,
+                     "-ac", "1", "-ar", "24000", "-sample_fmt", "s16", str(raw_wav)],
+                    capture_output=True, text=True,
+                )
+                if res.returncode != 0:
+                    raise RuntimeError(f"FFmpeg failed:\n{res.stderr[-2000:]}")
 
             info = sf.info(str(raw_wav))
             duration = info.duration
 
-            # 2. Demucs via CLI (manages its own GPU memory with split/overlap)
+            # Demucs via CLI (manages its own GPU memory with split/overlap)
             demucs_out = Path(tmpdir) / "demucs_out"
             demucs_out.mkdir()
-            print(f"[separator] Demucs {model} sur {DEVICE}...")
+            print(f"[separator] Demucs {model} sur {dev} ({duration:.1f}s)...")
 
-            # Env: disable torchcodec auto-load (libnvrtc.so.13 not available)
             env = os.environ.copy()
             env["TORCHAUDIO_USE_BACKEND_DISPATCHER"] = "0"
 
             res = subprocess.run(
                 [sys.executable, "-m", "demucs",
                  "--two-stems=vocals", "-n", model,
-                 "--device", DEVICE, "--out", str(demucs_out), str(raw_wav)],
+                 "--device", dev, "--out", str(demucs_out), str(raw_wav)],
                 capture_output=True, text=True, env=env,
             )
             if res.returncode != 0:
                 raise RuntimeError(f"Demucs failed:\n{res.stderr[-2000:]}")
 
-            # 3. Load results
             stem_dir = demucs_out / model / "raw_audio"
             vocals_src = stem_dir / "vocals.wav"
             bg_src = stem_dir / "no_vocals.wav"

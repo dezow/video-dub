@@ -19,22 +19,23 @@ os.environ.setdefault("HF_HOME", str(ROOT / "workspace" / ".cache" / "huggingfac
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 _model = None
-_loaded_name = None
+_loaded_key = None  # (model_name, compute_type)
 
 
-def _get_whisper(model_name: str = "large-v3"):
-    global _model, _loaded_name
-    if _model is None or _loaded_name != model_name:
+def _get_whisper(model_name: str = "large-v3", compute_type: str = "float16"):
+    global _model, _loaded_key
+    key = (model_name, compute_type)
+    if _model is None or _loaded_key != key:
         from faster_whisper import WhisperModel
-        print(f"[asr] Chargement faster-whisper {model_name} sur {DEVICE}...")
+        print(f"[asr] Chargement faster-whisper {model_name} ({compute_type}) sur {DEVICE}...")
         _model = WhisperModel(
             model_name,
             device=DEVICE,
-            compute_type="float16",
+            compute_type=compute_type,
             num_workers=4,
             download_root=str(WHISPER_CACHE),
         )
-        _loaded_name = model_name
+        _loaded_key = key
         print("[asr] Modele charge.")
     return _model
 
@@ -53,9 +54,21 @@ class PipelineASRNode:
                     "default": "fr",
                     "tooltip": "Langue ISO 639-1. Brancher Pipeline Lang Detect pour detection auto.",
                 }),
-                "model": (["large-v3", "medium", "small", "base", "tiny"], {
+                "model": (["large-v3", "large-v2", "medium", "small", "base", "tiny"], {
                     "default": "large-v3",
                     "tooltip": "Taille du modele Whisper. large-v3 = meilleure qualite.",
+                }),
+                "compute_type": (["float16", "int8_float16", "int8", "float32"], {
+                    "default": "float16",
+                    "tooltip": "float16 = GPU standard, int8_float16 = VRAM reduite, int8 = CPU/VRAM minimale.",
+                }),
+                "beam_size": ("INT", {
+                    "default": 5, "min": 1, "max": 10, "step": 1,
+                    "tooltip": "Largeur de faisceau. Plus = qualite, moins = vitesse.",
+                }),
+                "vad_filter": ("BOOLEAN", {
+                    "default": True,
+                    "tooltip": "Filtrage VAD (Voice Activity Detection) — supprime les silences.",
                 }),
             },
         }
@@ -65,8 +78,16 @@ class PipelineASRNode:
     FUNCTION      = "transcribe"
     CATEGORY      = "pipeline/audio"
 
-    def transcribe(self, audio: dict, language: str = "fr", model: str = "large-v3"):
-        whisper = _get_whisper(model)
+    def transcribe(
+        self,
+        audio: dict,
+        language: str = "fr",
+        model: str = "large-v3",
+        compute_type: str = "float16",
+        beam_size: int = 5,
+        vad_filter: bool = True,
+    ):
+        whisper = _get_whisper(model, compute_type)
 
         # Save AUDIO to temp WAV for Whisper
         waveform = audio["waveform"]
@@ -80,16 +101,20 @@ class PipelineASRNode:
         try:
             sf.write(tmp.name, wav_np, sample_rate)
 
-            segs_gen, info = whisper.transcribe(
-                tmp.name,
+            transcribe_kwargs = dict(
                 language=language.strip(),
                 word_timestamps=True,
-                vad_filter=True,
-                vad_parameters={"min_silence_duration_ms": 500, "speech_pad_ms": 400},
-                beam_size=5,
-                best_of=5,
+                vad_filter=vad_filter,
+                beam_size=beam_size,
+                best_of=beam_size,
                 temperature=0.0,
             )
+            if vad_filter:
+                transcribe_kwargs["vad_parameters"] = {
+                    "min_silence_duration_ms": 500,
+                    "speech_pad_ms": 400,
+                }
+            segs_gen, info = whisper.transcribe(tmp.name, **transcribe_kwargs)
 
             segments = []
             text_parts = []
