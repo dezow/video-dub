@@ -4,8 +4,13 @@ comfyui-pipeline/nodes_tts.py
 Noeud ComfyUI : Pipeline TTS
 Genere de l'audio depuis un texte libre + voix de reference.
 
-F5-TTS : in-process (singleton, charge 1 seule fois).
-Chatterbox : subprocess isolation (.venv/) — incompatible torch 2.11.
+Backends :
+  - xtts2     : RECOMMANDE pour toutes les langues (fr/en/de/es/it...).
+                Zero-shot voice cloning multilingue. In-process (singleton).
+  - f5        : Anglais uniquement (F5-TTS v1 Base). In-process (singleton).
+  - chatterbox: Anglais uniquement. Subprocess isolation (.venv/, torch 2.6).
+
+Pour du francais natif sans Translate : utiliser backend=xtts2, language=fr.
 """
 import os
 import subprocess
@@ -17,7 +22,10 @@ import torch
 
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
 HF_CACHE = ROOT / "workspace" / ".cache" / "huggingface"
+XTTS_CACHE = ROOT / "workspace" / ".cache" / "tts"
 os.environ.setdefault("HF_HOME", str(HF_CACHE))
+os.environ.setdefault("TTS_HOME", str(XTTS_CACHE))
+os.environ.setdefault("COQUI_TOS_AGREED", "1")
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 DEFAULT_REF = ROOT / "workspace" / "input" / "voices" / "ref_voice_ouf.wav"
@@ -44,6 +52,21 @@ def _get_f5(model_name: str = "F5TTS_v1_Base"):
         _f5_loaded_name = model_name
         print("[tts] F5-TTS charge.")
     return _f5_model
+
+
+# XTTS2 singleton
+_xtts_model = None
+
+
+def _get_xtts():
+    global _xtts_model
+    if _xtts_model is None:
+        from TTS.api import TTS
+        print(f"[tts] Chargement XTTS2 sur {DEVICE}...")
+        XTTS_CACHE.mkdir(parents=True, exist_ok=True)
+        _xtts_model = TTS("tts_models/multilingual/multi-dataset/xtts_v2").to(DEVICE)
+        print("[tts] XTTS2 charge.")
+    return _xtts_model
 
 
 def _split_text(text: str, max_chars: int = 200) -> list:
@@ -102,7 +125,9 @@ class PipelineTTSNode:
                     "multiline": True,
                     "placeholder": "Texte a synthetiser...",
                 }),
-                "backend": (["f5", "chatterbox"],),
+                "backend": (["xtts2", "f5", "chatterbox"], {
+                    "tooltip": "xtts2 = RECOMMANDE — multilingue (fr/en/de/es/it...), zero-shot voice cloning. f5 = anglais uniquement. chatterbox = anglais uniquement (subprocess).",
+                }),
             },
             "optional": {
                 "reference_voice": ("STRING", {
@@ -127,12 +152,16 @@ class PipelineTTSNode:
                 }),
                 "f5_ref_text": ("STRING", {
                     "default": "",
-                    "placeholder": "Transcription du WAV de reference (vide = auto)",
-                    "tooltip": "F5-TTS — transcription de la voix de reference. Vide = ASR automatique.",
+                    "placeholder": "Laisser vide = auto (recommande)",
+                    "tooltip": "F5-TTS — NE PAS BRANCHER, laisser vide. F5-TTS transcrit automatiquement la voix de reference via son Whisper interne. Renseigner uniquement si l'auto-detection est incorrecte.",
                 }),
                 "language": ("STRING", {
                     "default": "fr",
-                    "tooltip": "Langue ISO 639-1. Brancher Pipeline Lang Detect pour detection auto.",
+                    "tooltip": "Langue ISO 639-1 du texte a synthetiser. XTTS2 : fr/en/de/es/it/pt/pl/nl/cs/ru/ar/zh-cn/ja/ko/hu/hi. F5/Chatterbox : en uniquement.",
+                }),
+                "xtts2_speed": ("FLOAT", {
+                    "default": 1.0, "min": 0.5, "max": 2.0, "step": 0.1,
+                    "tooltip": "XTTS2 — vitesse de parole (1.0=normale, 0.8=plus lent, 1.2=plus rapide).",
                 }),
                 "f5_model": (["F5TTS_v1_Base", "E2TTS_Base"], {
                     "default": "F5TTS_v1_Base",
@@ -163,6 +192,7 @@ class PipelineTTSNode:
         language: str = "fr",
         f5_model: str = "F5TTS_v1_Base",
         max_chars_per_chunk: int = 200,
+        xtts2_speed: float = 1.0,
     ):
         ref = reference_voice.strip() if reference_voice.strip() else str(DEFAULT_REF)
 
@@ -171,16 +201,53 @@ class PipelineTTSNode:
         if not text.strip():
             raise ValueError("[Pipeline TTS] Le texte est vide.")
 
-        if backend == "f5":
+        if backend == "xtts2":
+            return self._synthesize_xtts2(text, ref, language, max_chars_per_chunk, xtts2_speed)
+        elif backend == "f5":
             return self._synthesize_f5(text, ref, f5_model, f5_steps, f5_speed, f5_ref_text, max_chars_per_chunk)
         elif backend == "chatterbox":
             return self._synthesize_chatterbox(text, ref, exaggeration, cfg_weight, language, f5_model, max_chars_per_chunk)
         else:
             raise ValueError(f"[Pipeline TTS] Backend inconnu : {backend}")
 
+    def _synthesize_xtts2(self, text, ref, language, max_chars, speed=1.0):
+        """XTTS2 in-process — multilingue, zero-shot voice cloning."""
+        import numpy as np
+        tts = _get_xtts()
+        ref = _trim_reference(ref)
+
+        chunks = _split_text(text, max_chars=max_chars)
+        print(f"[tts] XTTS2: {len(chunks)} chunk(s), lang={language}, '{text[:60]}...' " if len(text) > 60 else f"[tts] XTTS2: {len(chunks)} chunk(s), lang={language}, '{text}'")
+
+        sr = tts.synthesizer.output_sample_rate if hasattr(tts, 'synthesizer') and tts.synthesizer else 22050
+        parts = []
+        for i, chunk in enumerate(chunks):
+            try:
+                wav_list = tts.tts(
+                    text=chunk,
+                    speaker_wav=ref,
+                    language=language,
+                    speed=speed,
+                    split_sentences=False,  # we handle splitting ourselves
+                )
+                wav_np = np.array(wav_list, dtype=np.float32)
+                wav_tensor = torch.from_numpy(wav_np).unsqueeze(0).unsqueeze(0)
+
+                if wav_tensor.shape[-1] >= int(sr * 0.05):
+                    parts.append(wav_tensor)
+                    print(f"[tts]   chunk {i+1}/{len(chunks)}: {wav_tensor.shape[-1]/sr:.1f}s")
+            except Exception as e:
+                print(f"[tts]   chunk {i+1}/{len(chunks)} failed: {e}")
+
+        if not parts:
+            raise RuntimeError("[Pipeline TTS] XTTS2: aucun audio genere.")
+
+        combined = torch.cat(parts, dim=-1)
+        print(f"[tts] XTTS2: {combined.shape[-1] / sr:.1f}s @ {sr}Hz")
+        return ({"waveform": combined, "sample_rate": sr},)
+
     def _synthesize_f5(self, text, ref, model_name, nfe_step, speed, ref_text, max_chars=200):
         """F5-TTS in-process — modele charge comme singleton."""
-        import re
         model = _get_f5(model_name)
         ref = _trim_reference(ref)
 
