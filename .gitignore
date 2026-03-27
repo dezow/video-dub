@@ -64,6 +64,7 @@ comfyui/*
 comfyui/custom_nodes/*
 !comfyui/custom_nodes/comfyui-pipeline/
 !comfyui/extra_model_paths.yaml
+!comfyui/run_workflow.py
 
 # media-toolkit (external dependency — only our Linux start script is tracked)
 media-toolkit/*

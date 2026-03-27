@@ -13,13 +13,19 @@ import os
 from pathlib import Path
 
 import torch
+import comfy.model_management
 
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
 HF_CACHE = ROOT / "workspace" / ".cache" / "huggingface"
 os.environ.setdefault("HF_HOME", str(HF_CACHE))
 
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 OLLAMA_DEFAULT_HOST = "http://localhost:11434"
+
+# Estimations VRAM M2M100 (float16)
+_M2M_VRAM_ESTIMATE = {
+    "facebook/m2m100_418M": int(0.8 * 1024**3),
+    "facebook/m2m100_1.2B": int(2.4 * 1024**3),
+}
 
 _model = None
 _tokenizer = None
@@ -28,20 +34,37 @@ _loaded_name = None
 
 def _get_m2m(model_name: str = "facebook/m2m100_418M"):
     global _model, _tokenizer, _loaded_name
+    device = comfy.model_management.get_torch_device()
     if _model is None or _loaded_name != model_name:
         from transformers import M2M100ForConditionalGeneration, M2M100Tokenizer
-        print(f"[translate] Chargement {model_name} sur {DEVICE}...")
+        # Demander à ComfyUI de libérer la VRAM nécessaire
+        mem = _M2M_VRAM_ESTIMATE.get(model_name, int(1 * 1024**3))
+        comfy.model_management.free_memory(mem, device)
+        print(f"[translate] Chargement {model_name} sur {device}...")
         _tokenizer = M2M100Tokenizer.from_pretrained(
             model_name, cache_dir=str(HF_CACHE)
         )
         _model = M2M100ForConditionalGeneration.from_pretrained(
             model_name, cache_dir=str(HF_CACHE)
-        ).to(DEVICE)
-        if DEVICE == "cuda":
-            _model = _model.half()
+        ).to(device)
+        _model = _model.half()
         _loaded_name = model_name
         print("[translate] Modele charge.")
+    else:
+        # Remettre sur GPU si précédemment offloadé vers CPU
+        mem = _M2M_VRAM_ESTIMATE.get(model_name, int(1 * 1024**3))
+        comfy.model_management.free_memory(mem, device)
+        _model.to(device)
     return _model, _tokenizer
+
+
+def _release_m2m():
+    """Déplace M2M100 vers CPU pour libérer la VRAM après traduction."""
+    global _model
+    if _model is not None:
+        _model.to("cpu")
+        comfy.model_management.soft_empty_cache()
+        print("[translate] M2M100 offloadé vers CPU (VRAM libérée).")
 
 
 # ISO 639-1 → NLLB/M2M100 lang code (same as original pipeline NLLB_LANG_MAP)
@@ -136,11 +159,12 @@ class PipelineTranslateNode:
             raise ValueError(f"[Pipeline Translate] Backend inconnu : {backend}")
 
     def _translate_m2m(self, text, src_lang, tgt_lang, model_name, num_beams, max_length):
+        device = comfy.model_management.get_torch_device()
         m, tok = _get_m2m(model_name)
         tok.src_lang = src_lang.strip()
 
         inputs = tok(text, return_tensors="pt", padding=True,
-                     truncation=True, max_length=max_length).to(DEVICE)
+                     truncation=True, max_length=max_length).to(device)
         tgt_token = tok.get_lang_id(tgt_lang.strip())
 
         with torch.no_grad():
@@ -154,6 +178,7 @@ class PipelineTranslateNode:
 
         result = tok.batch_decode(generated, skip_special_tokens=True)[0]
         print(f"[translate] M2M100 {src_lang}->{tgt_lang}: '{text[:50]}' -> '{result[:50]}'")
+        _release_m2m()
         return (result,)
 
     def _translate_ollama(self, text, tgt_lang, ollama_model, ollama_host, instruction):

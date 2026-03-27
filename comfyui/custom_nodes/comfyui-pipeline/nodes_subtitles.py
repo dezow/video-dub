@@ -12,7 +12,7 @@ from pathlib import Path
 import soundfile as sf
 import torch
 
-from .nodes_asr import _get_whisper  # shared Whisper singleton
+from .nodes_asr import _get_whisper, _release_whisper  # shared Whisper singleton
 
 ROOT       = Path(__file__).resolve().parent.parent.parent.parent
 OUTPUT_DIR = ROOT / "workspace" / "output"
@@ -149,6 +149,7 @@ class PipelineSubtitlesNode:
             Path(srt_path).write_text("\n".join(srt), encoding="utf-8")
 
             print(f"[subtitles] {len(segments)} segments -> {ass_path}")
+            _release_whisper()
             return (ass_path, srt_path)
 
         finally:
