@@ -602,7 +602,7 @@ def step_6_presenter(text: str, presenter_image: str, duration: float,
 
     # ── 5. Queue and wait ───────────────────────────────────────────────
     try:
-        result = _comfyui_queue(prompt, timeout=900)
+        result = _comfyui_queue(prompt, timeout=1800)
         video_dir = ROOT / "comfyui" / "output" / "video"
         if video_dir.exists():
             videos = sorted(video_dir.glob("LTX_2.3_ia2v_*.mp4"),
