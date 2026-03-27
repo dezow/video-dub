@@ -121,7 +121,7 @@ def _ensure_remotion_server(server_dir: str, port: int, startup_timeout: int):
 
 
 def _wait_remotion_ready(proc: subprocess.Popen, port: int, timeout: int) -> bool:
-    """Attend que le serveur Remotion soit prêt."""
+    """Attend que le serveur Remotion soit prêt (attend le message stdout, pas /health)."""
     bundled = False
 
     def _stream():
@@ -129,21 +129,18 @@ def _wait_remotion_ready(proc: subprocess.Popen, port: int, timeout: int) -> boo
         for line in proc.stdout:
             sys.stdout.write(f"[remotion] {line}")
             sys.stdout.flush()
-            if "Server is running" in line or "Ready to accept" in line:
+            if "Ready to accept" in line:
                 bundled = True
 
     threading.Thread(target=_stream, daemon=True).start()
 
-    health_url = f"http://localhost:{port}/health"
-    start      = time.time()
+    start = time.time()
     while time.time() - start < timeout:
         if bundled:
-            return True
-        try:
-            urllib.request.urlopen(health_url, timeout=2)
-            return True
-        except Exception:
+            # Extra safety: wait 2s after "Ready" to let the server fully initialize
             time.sleep(2)
+            return True
+        time.sleep(1)
     return False
 
 
