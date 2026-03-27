@@ -47,7 +47,7 @@ from shared.config import (
 )
 
 COMFYUI_API = "http://127.0.0.1:8188"
-DEFAULT_VOICE_REF = ROOT / "workspace" / "input" / "voices" / "qwen3_presets" / "reporter_q01_sobre_095_00001_.flac"
+DEFAULT_VOICE_REF = ROOT / "workspace" / "input" / "voices" / "qwen3_presets" / "reporter_q10_sharp_105_00001_.flac"
 DEFAULT_PRESENTER_IMAGE = "moisentateur2.jpg"  # Must exist in comfyui/input/
 
 
@@ -478,11 +478,10 @@ def step_5_align(dubbed_audio: str, text: str, segments_path: str,
 
 
 def step_6_presenter(text: str, presenter_image: str, duration: float,
-                     job_dir: Path) -> dict:
-    """Generate presenter video via ComfyUI LTX-2.3"""
+                     job_dir: Path, dubbed_audio: str = "") -> dict:
+    """Generate presenter video via ComfyUI LTX-2.3 with audio conditioning."""
     print("\n[6/8] Génération vidéo présentateur (LTX-2.3)...")
 
-    # Load and submit the LTX workflow with modifications
     wf_path = ROOT / "comfyui" / "user" / "default" / "workflows" / "video_ltx2_3_ia2v_adam.json"
     if not wf_path.exists():
         print("  LTX workflow introuvable — skip présentateur")
@@ -497,44 +496,63 @@ def step_6_presenter(text: str, presenter_image: str, duration: float,
     object_info = get_object_info(COMFYUI_API)
     prompt = expand_workflow(wf, object_info)
 
-    # Remove the pipeline nodes (we don't need VideoLoad/Separator/ASR/TTS)
+    # ── 1. Remove pipeline nodes (VideoLoad/Separator/ASR/TTS) ──────────
     for nid in ["366", "368", "367", "369"]:
         prompt.pop(nid, None)
 
-    # Override the TTS audio input with our dubbed audio
-    # TrimAudioDuration [332] normally gets audio from TTS [369]
-    # We need to provide our audio instead — but we can't inject a file path directly
-    # Solution: skip presenter for now if too complex, or use the LTX text-only mode
+    # ── 2. Inject audio via LoadAudio (replaces TTS node 369) ───────────
+    # Copy dubbed audio to ComfyUI input dir (LoadAudio reads from there)
+    comfyui_input = ROOT / "comfyui" / "input"
+    comfyui_input.mkdir(parents=True, exist_ok=True)
+    audio_filename = f"presenter_audio_{job_dir.name}.wav"
+    import shutil
+    if dubbed_audio and Path(dubbed_audio).exists():
+        shutil.copy2(dubbed_audio, str(comfyui_input / audio_filename))
+        print(f"  Audio copié: {audio_filename}")
 
-    # For now: use text-to-video mode (no audio conditioning)
-    # Override the prompt text
+        # Add LoadAudio node
+        prompt["9990"] = {
+            "class_type": "LoadAudio",
+            "inputs": {"audio": audio_filename},
+        }
+
+        # Rewire: replace all references to node 369 with LoadAudio(9990)
+        for nid, node in prompt.items():
+            for inp_name, val in list(node["inputs"].items()):
+                if isinstance(val, list) and str(val[0]) == "369":
+                    node["inputs"][inp_name] = ["9990", 0]
+    else:
+        # No audio — remove audio references entirely
+        for nid, node in prompt.items():
+            for inp_name, val in list(node["inputs"].items()):
+                if isinstance(val, list) and str(val[0]) == "369":
+                    del node["inputs"][inp_name]
+
+    # ── 3. Remove remaining refs to deleted pipeline nodes ──────────────
+    for nid, node in list(prompt.items()):
+        for inp_name, val in list(node["inputs"].items()):
+            if isinstance(val, list) and str(val[0]) in ["366", "367", "368"]:
+                del node["inputs"][inp_name]
+
+    # ── 4. Override parameters ──────────────────────────────────────────
     if "319" in prompt:
         prompt["319"]["inputs"]["value"] = (
-            f"A charismatic male French TV news presenter in a modern studio "
-            f"delivers breaking news with dynamic gestures and confident expression. "
-            f"Professional lighting, shallow depth of field."
+            "A charismatic male French TV news presenter in a modern, high-tech "
+            "television studio delivers breaking news with dynamic gestures and "
+            "confident expression. Professional lighting, shallow depth of field."
         )
-
-    # Set duration
     if "331" in prompt:
         prompt["331"]["inputs"]["value"] = duration
 
-    # Remove audio-dependent nodes if they reference removed TTS node
-    for nid in list(prompt.keys()):
-        node = prompt[nid]
-        for inp_name, val in list(node["inputs"].items()):
-            if isinstance(val, list) and str(val[0]) in ["366", "367", "368", "369"]:
-                del node["inputs"][inp_name]
-
+    # ── 5. Queue and wait ───────────────────────────────────────────────
     try:
         result = _comfyui_queue(prompt, timeout=900)
-        # Find the output video
         video_dir = ROOT / "comfyui" / "output" / "video"
         if video_dir.exists():
-            videos = sorted(video_dir.glob("LTX_2.3_ia2v_*.mp4"), key=lambda p: p.stat().st_mtime)
+            videos = sorted(video_dir.glob("LTX_2.3_ia2v_*.mp4"),
+                          key=lambda p: p.stat().st_mtime)
             if videos:
                 presenter_path = job_dir / "presenter.mp4"
-                import shutil
                 shutil.copy2(str(videos[-1]), str(presenter_path))
                 print(f"  Présentateur: {presenter_path.name}")
                 return {"presenter_video": str(presenter_path)}
@@ -738,6 +756,7 @@ def main():
             result = step_6_presenter(
                 state["reformulated_text"], args.presenter_image,
                 args.duration, job_dir,
+                dubbed_audio=state.get("dubbed_audio", ""),
             )
             state.update(result)
         save_state()
