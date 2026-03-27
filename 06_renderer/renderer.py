@@ -89,6 +89,8 @@ def render(
     bgm_volume: float = BGM_VOLUME,
     voice_volume: float = VOICE_VOLUME,
     emojis_json_path: str = "",
+    # Vidéo présentateur (overlay zone haute)
+    presenter_video_path: str = "",
     # Mise en page vidéo
     video_width: int = 1080,
     video_height: int = 1920,
@@ -209,9 +211,24 @@ def render(
         "[voice][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]",
     ]
 
+    # ── Overlay présentateur dans la zone haute ──────────────────────────
+    has_presenter = presenter_video_path and Path(presenter_video_path).exists()
+    if has_presenter:
+        # presenter_idx = index de l'entrée FFmpeg pour la vidéo présentateur
+        presenter_idx = 3 + len(emoji_events) if burn_subtitles else 3
+        # Scale le présentateur pour remplir la zone haute (hauteur = blur_zone_height)
+        # en conservant l'aspect ratio, puis centrer horizontalement
+        filter_parts += [
+            f"[{presenter_idx}:v]scale=-2:{blur_zone_height}[pres_scaled]",
+            f"[composite][pres_scaled]overlay=(W-w)/2:0:shortest=1[with_presenter]",
+        ]
+        composite_label = "with_presenter"
+    else:
+        composite_label = "composite"
+
     if burn_subtitles:
         # Incruster les sous-titres ASS
-        filter_parts.append(f"[composite]ass='{ass_escaped}'[subtitled]")
+        filter_parts.append(f"[{composite_label}]ass='{ass_escaped}'[subtitled]")
         # Chaîne d'overlays emoji (SVG via librsvg → scale → overlay temporisé)
         prev_label = "subtitled"
         for i, ev in enumerate(emoji_events):
@@ -227,7 +244,7 @@ def render(
             prev_label = out_lbl
         video_out = prev_label   # "vout" si des emoji, "subtitled" sinon
     else:
-        video_out = "composite"
+        video_out = composite_label
 
     filter_complex = ";".join(filter_parts)
 
@@ -240,6 +257,8 @@ def render(
     if burn_subtitles:
         for ev in emoji_events:
             inputs += ["-i", str(ev["svg_path"])]
+    if has_presenter:
+        inputs += ["-i", str(Path(presenter_video_path).resolve())]
 
     mode_str = "avec sous-titres" if burn_subtitles else "propre (sans sous-titres)"
     print(f"[renderer] Rendu final FFmpeg — {mode_str}…")
@@ -249,22 +268,30 @@ def render(
     if burn_subtitles:
         print(f"  subs   : {subtitles_ass_path.name}")
         print(f"  emojis : {len(emoji_events)} overlay(s)")
+    if has_presenter:
+        print(f"  pres.  : {Path(presenter_video_path).name}")
+
+    # Déterminer la durée de la vidéo source pour tronquer proprement
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=noprint_wrappers=1:nokey=1", str(video_path)],
+        capture_output=True, text=True,
+    )
+    video_duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
 
     cmd = (
         ["ffmpeg", "-y"]
         + inputs
-        + [
-            "-filter_complex", filter_complex,
-            "-map", f"[{video_out}]",
-            "-map", "[aout]",
-            "-c:v", video_codec,
-            "-preset", preset,
-            "-crf", str(crf),
-            "-c:a", audio_codec,
-            "-b:a", audio_bitrate,
-            "-shortest",
-            str(output_path),
-        ]
+        + ["-filter_complex", filter_complex,
+           "-map", f"[{video_out}]",
+           "-map", "[aout]",
+           "-c:v", video_codec,
+           "-preset", preset,
+           "-crf", str(crf),
+           "-c:a", audio_codec,
+           "-b:a", audio_bitrate]
+        + (["-t", f"{video_duration:.2f}"] if video_duration > 0 else ["-shortest"])
+        + [str(output_path)]
     )
 
     result = subprocess.run(cmd, capture_output=True, text=True)
@@ -286,6 +313,7 @@ def main():
     parser.add_argument("--background", required=True,     help="WAV fond musical")
     parser.add_argument("--subs",       required=True,     help="Fichier ASS sous-titres")
     parser.add_argument("--emojis",     default="",        help="JSON événements emoji")
+    parser.add_argument("--presenter",  default="",        help="Vidéo présentateur (overlay zone haute)")
     parser.add_argument("--job-id",     default=None)
     parser.add_argument("--bgm-volume",   type=float, default=BGM_VOLUME)
     parser.add_argument("--voice-volume", type=float, default=VOICE_VOLUME)
@@ -298,6 +326,7 @@ def main():
         args.video, args.dubbed, args.background, args.subs,
         job_id, args.bgm_volume, args.voice_volume,
         emojis_json_path=args.emojis,
+        presenter_video_path=args.presenter,
     )
 
     print("\n─── Résultat ───────────────────────────────────")
