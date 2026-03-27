@@ -95,6 +95,8 @@ def render(
     video_width: int = 1080,
     video_height: int = 1920,
     blur_zone_height: int = 656,
+    blur_top_y: int = -1,      # -1 → utilise blur_zone_height (symétrique)
+    blur_bottom_y: int = -1,   # -1 → utilise video_height - blur_zone_height
     blur_sigma: int = 30,
     # Emojis
     emoji_enabled: bool = True,
@@ -167,8 +169,13 @@ def render(
         output_path = output_dir / f"{job_id}_dubbed.mp4"
 
     # ── Dériver les dimensions du layout depuis les paramètres ────────────────
-    center_h = video_height - 2 * blur_zone_height
-    center_y = blur_zone_height
+    # Support asymétrique si blur_top_y / blur_bottom_y sont fournis
+    if blur_top_y >= 0 and blur_bottom_y >= 0:
+        center_y = blur_top_y
+        center_h = blur_bottom_y - blur_top_y
+    else:
+        center_h = video_height - 2 * blur_zone_height
+        center_y = blur_zone_height
     emoji_x  = (video_width - emoji_size) // 2
 
     # ── Chargement des événements emoji ──────────────────────────────────────

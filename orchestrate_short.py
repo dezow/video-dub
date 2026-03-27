@@ -170,10 +170,19 @@ def step_1_download_and_separate(url: str, job_dir: Path) -> dict:
     from separator import separate
     sep_result = separate(video_path=video_path, job_id=job_dir.name)
 
+    # Detect blur zones dynamically
+    from shared.blur_detect import detect_blur_zones
+    blur = detect_blur_zones(video_path, n_samples=10, margin=5)
+    print(f"  Blur détecté: top={blur['blur_top_h']}px, centre={blur['center_h']}px, bottom={blur['blur_bottom_h']}px")
+
     return {
         "vocals": sep_result.vocals_path,
         "background": sep_result.background_path,
         "video": video_path,
+        "blur_top_y": blur["top_y"],
+        "blur_bottom_y": blur["bottom_y"],
+        "blur_top_h": blur["blur_top_h"],
+        "blur_bottom_h": blur["blur_bottom_h"],
     }
 
 
@@ -498,7 +507,9 @@ def step_5_align(dubbed_audio: str, text: str, segments_path: str,
 
 
 def step_6_presenter(text: str, presenter_image: str, duration: float,
-                     job_dir: Path, dubbed_audio: str = "") -> dict:
+                     job_dir: Path, dubbed_audio: str = "",
+                     presenter_fit_blur: bool = False,
+                     blur_top_h: int = 656) -> dict:
     """Generate presenter video via ComfyUI LTX-2.3 with audio conditioning."""
     print("\n[6/8] Génération vidéo présentateur (LTX-2.3)...")
 
@@ -564,6 +575,21 @@ def step_6_presenter(text: str, presenter_image: str, duration: float,
     if "331" in prompt:
         prompt["331"]["inputs"]["value"] = duration
 
+    # ── 4b. Adapter la résolution au zone de flou si demandé ────────────
+    if presenter_fit_blur and blur_top_h > 0:
+        # Zone de flou haute : 1080 x blur_top_h
+        # LTX latent doit être multiple de 32
+        fit_w = ((1080 + 31) // 32) * 32   # 1088
+        fit_h = ((blur_top_h + 31) // 32) * 32
+        print(f"  Résolution adaptée à la zone de flou: {fit_w}×{fit_h} (zone={1080}×{blur_top_h})")
+        if "330" in prompt:
+            prompt["330"]["inputs"]["value"] = fit_w
+        if "324" in prompt:
+            prompt["324"]["inputs"]["value"] = fit_h
+        if "302" in prompt:
+            prompt["302"]["inputs"]["width"] = fit_w
+            prompt["302"]["inputs"]["height"] = fit_h
+
     # ── 5. Queue and wait ───────────────────────────────────────────────
     try:
         result = _comfyui_queue(prompt, timeout=900)
@@ -587,7 +613,9 @@ def step_7_render(video_path: str, dubbed_audio: str, background: str,
                   job_id: str, subtitle_mode: str = "ass",
                   subtitle_template: str = "hormozi",
                   language: str = "fr",
-                  duration_mode: str = "full") -> dict:
+                  duration_mode: str = "full",
+                  blur_top_y: int = -1,
+                  blur_bottom_y: int = -1) -> dict:
     """Final render: blur + presenter overlay + subtitles + audio mix"""
 
     sys.path.insert(0, str(ROOT / "06_renderer"))
@@ -607,6 +635,8 @@ def step_7_render(video_path: str, dubbed_audio: str, background: str,
             presenter_video_path=presenter_video,
             burn_subtitles=False,
             duration_mode=duration_mode,
+            blur_top_y=blur_top_y,
+            blur_bottom_y=blur_bottom_y,
         )
         clean_video = clean_result.output_path
         print(f"  Clean: {clean_video}")
@@ -647,6 +677,8 @@ def step_7_render(video_path: str, dubbed_audio: str, background: str,
         emojis_json_path=emojis_path,
         presenter_video_path=presenter_video,
         duration_mode=duration_mode,
+        blur_top_y=blur_top_y,
+        blur_bottom_y=blur_bottom_y,
     )
 
     print(f"  Vidéo finale: {result.output_path} ({result.file_size_mb:.1f} MB)")
@@ -688,6 +720,8 @@ def main():
                         help="Preset voix Qwen3")
     parser.add_argument("--qwen3-seed", type=int, default=42,
                         help="Seed Qwen3 pour reproductibilité (-1=aléatoire)")
+    parser.add_argument("--presenter-fit-blur", action="store_true",
+                        help="Adapter la résolution du présentateur à la zone de flou détectée")
     parser.add_argument("--skip-presenter", action="store_true",
                         help="Sauter la génération LTX présentateur")
     parser.add_argument("--skip-reformulate", action="store_true",
@@ -793,6 +827,8 @@ def main():
                 state["reformulated_text"], args.presenter_image,
                 args.duration, job_dir,
                 dubbed_audio=state.get("dubbed_audio", ""),
+                presenter_fit_blur=args.presenter_fit_blur,
+                blur_top_h=state.get("blur_top_h", 656),
             )
             state.update(result)
         save_state()
@@ -811,6 +847,8 @@ def main():
             subtitle_template=args.subtitle_template,
             language=args.tgt_lang,
             duration_mode=args.duration_mode,
+            blur_top_y=state.get("blur_top_y", -1),
+            blur_bottom_y=state.get("blur_bottom_y", -1),
         )
         state.update(result)
         save_state()
