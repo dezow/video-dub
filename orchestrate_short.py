@@ -291,7 +291,8 @@ def step_4_tts(text: str, voice_ref: str, language: str, job_dir: Path,
                segments_path: str = "",
                tts_backend: str = "qwen3",
                qwen3_preset: str = "reporter_sharp",
-               qwen3_seed: int = 42) -> dict:
+               qwen3_seed: int = 42,
+               audio_speed: float = 1.0) -> dict:
     """TTS via ComfyUI → dubbed_audio.wav, with optional temporal alignment."""
     print(f"\n[4/8] TTS ({tts_backend}, stretch={stretch_mode})...")
 
@@ -336,6 +337,15 @@ def step_4_tts(text: str, voice_ref: str, language: str, job_dir: Path,
     raw_path = job_dir / "dubbed_audio_raw.wav"
     dubbed_path = job_dir / "dubbed_audio.wav"
     _save_comfyui_audio(result, "2", raw_path, filename_prefix="orch_dubbed")
+
+    # Apply audio speed-up if requested (before stretch)
+    if audio_speed != 1.0 and abs(audio_speed - 1.0) > 0.001:
+        sped_path = job_dir / "dubbed_audio_sped.wav"
+        print(f"  Audio speed: ×{audio_speed}")
+        if _atempo_stretch(str(raw_path), str(sped_path), audio_speed):
+            raw_path = sped_path
+        else:
+            print(f"  Speed-up échoué, utilisation audio brut")
 
     if stretch_mode == "global" and target_duration > 0:
         raw_info = sf.info(str(raw_path))
@@ -720,6 +730,8 @@ def main():
                         help="Preset voix Qwen3")
     parser.add_argument("--qwen3-seed", type=int, default=42,
                         help="Seed Qwen3 pour reproductibilité (-1=aléatoire)")
+    parser.add_argument("--audio-speed", type=float, default=1.0,
+                        help="Vitesse audio post-TTS (1.05=5%% plus rapide, 0.95=5%% plus lent)")
     parser.add_argument("--presenter-fit-blur", action="store_true",
                         help="Adapter la résolution du présentateur à la zone de flou détectée")
     parser.add_argument("--skip-presenter", action="store_true",
@@ -795,6 +807,7 @@ def main():
             tts_backend=args.tts_backend,
             qwen3_preset=args.qwen3_preset,
             qwen3_seed=args.qwen3_seed,
+            audio_speed=args.audio_speed,
         )
         state.update(result)
         save_state()
