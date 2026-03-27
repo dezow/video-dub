@@ -1,340 +1,262 @@
-# Video Dubbing Pipeline
+# Video Dubbing & Short Production Pipeline
 
-Local video dubbing pipeline (TikTok / YouTube Shorts) — no Docker, no paid APIs.
-Two interfaces: **CLI orchestrator** (`orchestrator.py`) and **ComfyUI node graph**.
+Local pipeline for dubbing, subtitling, and producing TikTok/YouTube Shorts — no Docker, no paid APIs. Combines ComfyUI (ML inference) with Python post-production (FFmpeg, Remotion).
 
-**Target hardware:** RTX 3090 24 GB · CUDA 12.4 · Ubuntu 22.04 · 64 GB RAM
-
----
-
-## Architecture overview
-
-```
-video.mp4 ──[01 Separator]──► vocals.wav + background.wav
-vocals.wav ──[02 ASR]────────► source_transcript.json
-source_transcript.json ──[03 Translator]──► translated_<lang>.json
-translated_<lang>.json + ref_voice.wav ──[04 TTS]──► dubbed_audio.wav
-dubbed_audio.wav + translated_<lang>.json ──[05 Aligner]──► subtitles.ass + segments.json
-video + dubbed + background + subtitles ──[06 Renderer]──► <job>_native_dubbed.mp4
-clean_video + segments ──[07 VideoWizard]──► <job>_{template}_dubbed.mp4
-```
-
-### Two venvs, two interfaces
-
-| Env | Torch | Used by |
-|-----|-------|---------|
-| `.venv/` | 2.6+cu124 | CLI orchestrator + Chatterbox TTS |
-| `.venv_comfyui/` | 2.11+cu128 | ComfyUI + all other models |
-
-**Why two?** Chatterbox-TTS pins torch 2.6. All other models (F5-TTS, Demucs, Whisper, M2M100) run fine under torch 2.11. The ComfyUI `PipelineTTS` node uses F5-TTS in-process and spawns `.venv/` only when `backend=chatterbox`.
+**Hardware:** RTX 3090 24 GB · CUDA 12.4 · Ubuntu 22.04 · 64 GB RAM
 
 ---
 
-## CLI quick start
+## Architecture
 
-### Installation
+The system has three execution modes that share the same models and caches:
+
+```
+                    ┌─────────────────────────────────┐
+                    │   orchestrate_short.py           │
+                    │   (unified orchestrator)         │
+                    └──────────┬──────────────────────┘
+                               │
+              ┌────────────────┼────────────────┐
+              ▼                ▼                ▼
+     ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+     │  ComfyUI API │ │ Legacy bricks│ │ CLI legacy   │
+     │  (ML nodes)  │ │ (direct call)│ │ orchestrator │
+     └──────────────┘ └──────────────┘ └──────────────┘
+              │                │                │
+              └────────────────┼────────────────┘
+                               ▼
+                      workspace/.cache/
+                    (shared model weights)
+```
+
+### Unified orchestrator (`orchestrate_short.py`)
+
+Produces a complete short from a YouTube URL:
+
+```
+1. Download (yt-dlp)                    → video.mp4
+2. Separate vocals/background           → vocals.wav + background.wav
+3. ASR transcription                    → source_transcript.json (14+ segments)
+4. Reformulation (optional, Ollama)     → reformulated text
+5. TTS voice cloning (XTTS2)           → dubbed_audio.wav (atempo-aligned)
+6. Forced alignment + subtitles         → subtitles.ass + emojis.json
+7. Presenter video (optional, LTX-2.3) → presenter.mp4
+8. Final render (FFmpeg)                → short with blur, subs, presenter overlay
+```
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+source .venv_comfyui/bin/activate
 
-# TTS first — pins torch/transformers in the correct order
-bash 04_tts/install_chatterbox.sh
+# Full pipeline (global audio stretch, ASS subtitles)
+python orchestrate_short.py \
+  --url "https://www.youtube.com/shorts/VIDEO_ID" \
+  --voice workspace/input/voices/qwen3_presets/reporter_q01_sobre_095_00001_.flac
 
-# Other bricks
-pip install -r 05_aligner/requirements.txt
-pip install -r 06_renderer/requirements.txt
+# With Remotion subtitles
+python orchestrate_short.py \
+  --url "https://www.youtube.com/shorts/VIDEO_ID" \
+  --voice workspace/input/voices/qwen3_presets/reporter_q01_sobre_095_00001_.flac \
+  --subtitle-mode videowizard --subtitle-template hormozi
 
-# System deps
-sudo apt install ffmpeg sox libsox-dev
+# Resume from step 5
+python orchestrate_short.py --job-id abc123 --start-from 5
 ```
 
-### Running
+**Key parameters:**
+
+| Flag | Values | Default | Description |
+|------|--------|---------|-------------|
+| `--stretch-mode` | `global`, `per-segment`, `none` | `global` | Audio duration alignment |
+| `--subtitle-mode` | `ass`, `videowizard` | `ass` | Subtitle rendering engine |
+| `--subtitle-template` | `hormozi`, `hormoziemoji`, `mrbeast`, `viral`, `tiktok`... | `hormozi` | Subtitle style |
+| `--skip-presenter` | flag | off | Skip LTX presenter generation |
+| `--skip-reformulate` | flag | off | Use raw ASR text without reformulation |
+| `--start-from` | 1-7 | 1 | Resume from step N |
+| `--duration` | seconds | 12.0 | Presenter video duration |
+
+---
+
+## Environments
+
+| Env | Torch | Purpose |
+|-----|-------|---------|
+| `.venv_comfyui/` | 2.11+cu128 | **Primary** — ComfyUI + all models + legacy bricks |
+| `.venv/` | 2.6+cu124 | Chatterbox TTS only (transformers conflict) |
+| `.venv_qwen_tts/` | 2.6+cu124 | Qwen3 VoiceDesign subprocess |
+| `.venv_kokoro/` | CPU | Kokoro-82M subprocess |
+| `.venv_avatar/` | 2.5+cu124 | MuseTalk lip-sync |
+
+**Design principle:** `.venv_comfyui` is the main environment. Additional venvs exist only when dependency conflicts make merging impossible. Subprocess isolation is used for conflicting packages. All venvs share model caches via `workspace/.cache/`.
+
+---
+
+## ComfyUI nodes
+
+12 custom nodes in `comfyui/custom_nodes/comfyui-pipeline/`:
+
+### Audio/Video
+
+| Node | Description |
+|------|-------------|
+| **Pipeline Video Load** | Download YouTube/TikTok + extract audio |
+| **Pipeline Separator** | Demucs vocal/background separation |
+| **Pipeline ASR** | Whisper transcription with word timestamps |
+| **Pipeline Subtitles** | Forced alignment + ASS/SRT generation |
+
+### Text
+
+| Node | Description |
+|------|-------------|
+| **Pipeline Lang Detect** | Auto-detect language (langdetect) |
+| **Pipeline Translate** | M2M100 or Ollama translation |
+| **Pipeline Reformulate** | Ollama text reformulation |
+
+### TTS (one node per backend)
+
+| Node | Model | Languages | Voice source |
+|------|-------|-----------|-------------|
+| **Pipeline TTS — XTTS2** | Coqui XTTS2 | 17 languages | Reference WAV (clone) |
+| **Pipeline TTS — F5** | F5-TTS v1 | English | Reference WAV (clone) |
+| **Pipeline TTS — Chatterbox** | Chatterbox | English | Reference WAV (subprocess) |
+| **Pipeline TTS — Qwen3** | Qwen3 VoiceDesign | 10 languages | Text description (no ref needed) |
+| **Pipeline TTS — Kokoro** | Kokoro-82M | 9 languages | 55 predefined voices |
+
+**Voice design workflow:** Use Qwen3 to generate a voice you like (stochastic, one-shot). Save the WAV. Use XTTS2 to clone that voice consistently across all runs.
+
+**Qwen3 presets:** `reporter_sobre`, `reporter_bfm`, `reporter_dynamique`, `reporter_sharp` — validated French reporter voices in `workspace/input/voices/qwen3_presets/`.
+
+### VRAM management
+
+All in-process nodes integrate `comfy.model_management`:
+- `free_memory()` before loading models (signals VRAM needs to ComfyUI)
+- `soft_empty_cache()` after inference (cleanup for next node)
+- XTTS2/F5: offload to CPU after use (`model.to("cpu")`)
+- Whisper: `unload_model()` (CTranslate2 custom allocator)
+- M2M100: `.to("cpu")` after translation
+
+This prevents OOM when chaining TTS → LTX-2.3 (23.8 GB staged).
+
+### Programmatic execution
+
+```bash
+# Queue a saved workflow via API
+python comfyui/run_workflow.py comfyui/user/default/workflows/my_workflow.json
+
+# Dry-run (print API format without submitting)
+python comfyui/run_workflow.py my_workflow.json --dry-run
+```
+
+`run_workflow.py` handles ComfyUI components (packed subgraphs), V3 dynamic combos, and Reroute bypass.
+
+---
+
+## Legacy CLI pipeline
+
+The original CLI interface. Still functional, useful for testing individual bricks.
 
 ```bash
 source .venv/bin/activate
 
-# Full pipeline (reads config.yaml)
+# Full pipeline
 python orchestrator.py --no-pause
 
-# Resume from step 4 (e.g. after editing translation)
+# Resume from step 4
 python orchestrator.py --job-id <id> --start-from 4
 
-# Quick 15-second demo
-python orchestrator.py --demo-seconds 15 --no-pause
+# Individual bricks
+python 01_separator/separator.py --video input.mp4 --job-id test
+python 02_asr/asr.py --audio vocals.wav --lang fr --job-id test
+python 03_translator/translator.py --transcript transcript.json --src-lang fr --tgt-lang en --job-id test
+python 04_tts/tts.py --translated translated_en.json --reference ref_voice.wav --tgt-lang en --job-id test
+python 05_aligner/aligner.py --audio dubbed.wav --text translated_en.json --lang en --job-id test
+python 06_renderer/renderer.py --video input.mp4 --dubbed dubbed.wav --background bg.wav --subs subs.ass --job-id test
+python 07_videowizard/videowizard.py --clean-video clean.mp4 --segments segments.json --job-id test --template hormozi
 ```
 
-**CLI options:**
-
-| Option | Description |
-|--------|-------------|
-| `--config PATH` | Alternate config file |
-| `--start-from N` | Resume from step N (1–7) |
-| `--end-at N` | Stop after step N |
-| `--job-id ID` | Reuse an existing job |
-| `--no-pause` | Skip manual translation review |
-| `--demo-seconds N` | Trim to N seconds |
-
----
-
-## ComfyUI quick start
-
-### Installation
-
-```bash
-# Clone ComfyUI (external dependency, not in this repo)
-git clone https://github.com/comfyanonymous/ComfyUI comfyui
-cd comfyui && pip install -r requirements.txt && cd ..
-
-# Create ComfyUI venv
-python3 -m venv .venv_comfyui && source .venv_comfyui/bin/activate
-
-# Install ComfyUI + pipeline deps
-pip install torch==2.11.0+cu128 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
-pip install torchcodec==0.11.0+cu128 --index-url https://download.pytorch.org/whl/cu128
-pip install -r comfyui/requirements.txt
-pip install faster-whisper demucs f5-tts transformers sentencepiece langdetect soundfile yt-dlp
-```
-
-### Launch
-
-```bash
-bash launch_comfyui.sh
-# → http://localhost:8188
-```
-
-### The 8 pipeline nodes
-
-All nodes are in the **pipeline/** category in the ComfyUI node browser (double-click canvas → search "pipeline").
-
-| Node | Category | Key inputs | Outputs |
-|------|----------|-----------|---------|
-| **Pipeline Video Load** | pipeline/io | `source` (path or URL), `audio_sr` | `video_path` (STRING), `audio` (AUDIO) |
-| **Pipeline Separator** | pipeline/audio | `video_path` (STRING), `model` | `vocals` (AUDIO), `background` (AUDIO), `duration` (FLOAT) |
-| **Pipeline ASR** | pipeline/audio | `audio` (AUDIO), `language`, `model` | `text` (STRING), `segments_json` (STRING), `detected_language` (STRING) |
-| **Pipeline Lang Detect** | pipeline/text | `text` (STRING), `fallback` | `language` (STRING), `confidence` (FLOAT) |
-| **Pipeline Translate** | pipeline/text | `text` (STRING), `src_lang`, `tgt_lang`, `model` | `translated_text` (STRING) |
-| **Pipeline Reformulate** | pipeline/text | `text` (STRING), `instruction`, `model` (Ollama) | `reformulated_text` (STRING) |
-| **Pipeline TTS** | pipeline/tts | `text` (STRING), `backend` (f5/chatterbox), `reference_voice` | `audio` (AUDIO) |
-| **Pipeline Subtitles** | pipeline/text | `audio` (AUDIO), `text` (STRING), `language`, `style` | `ass_path` (STRING), `srt_path` (STRING) |
-
-### Example workflow
-
-```
-[Pipeline Video Load] ──video_path──► [Pipeline Separator] ──vocals──► [Pipeline ASR]
-                                                                              │
-                                                                         text ▼
-                                                              [Pipeline Lang Detect]
-                                                                              │
-                                                                        language ▼
-                   text ◄── [Pipeline ASR] ──text──► [Pipeline Translate] ──► [Pipeline TTS]
-                                                                                      │
-                                                                                audio ▼
-                                                                          [SaveAudio]
-```
-
-**Connect nodes:** drag from an output port to the matching input port (types must match: AUDIO → AUDIO, STRING → STRING).
-
-### Output locations
-
-| Node | Where files go | Visible in browser |
-|------|---------------|-------------------|
-| `SaveAudio` | `comfyui/output/audio/` | **Gallery / Output tab** |
-| `PreviewAudio` | `comfyui/temp/` (temporary) | Queue history panel (click completed run) |
-| `Pipeline Subtitles` | `workspace/output/` | Filesystem only |
-
-> **Use `SaveAudio` instead of `PreviewAudio`** if you want files to persist and appear in the browser gallery. The **Resources tab** in ComfyUI is the model browser (checkpoints, VAE, LoRAs) — it is NOT related to generated outputs.
-
----
-
-## Detailed pipeline (CLI)
-
-```mermaid
-flowchart LR
-    VID([video.mp4]):::input --> S01 --> S02 --> S03 --> S04 --> S05
-
-    subgraph S01["01 Separator"]
-        D01["Demucs"]
-    end
-    subgraph S02["02 ASR"]
-        D02["faster-whisper"]
-    end
-    subgraph S03["03 Translator"]
-        D03["NLLB / Ollama"]
-    end
-    subgraph S04["04 TTS"]
-        D04["Chatterbox / F5-TTS"]
-    end
-    subgraph S05["05 Aligner"]
-        D05["faster-whisper"]
-    end
-
-    REF([voice_ref.wav]):::input -.-> S04
-    S05 --> S06N["06 native FFmpeg/ASS"]
-    S05 --> S06C["06 clean FFmpeg"]
-    S06C --> S07["07 VideoWizard\nRemotion/React"]
-    S06N --> OUT_N([job_native_dubbed.mp4]):::output
-    S07  --> OUT_V([job_{template}_dubbed.mp4]):::output
-
-    classDef input  fill:#dbeafe,stroke:#3b82f6,color:#000
-    classDef output fill:#dcfce7,stroke:#16a34a,color:#000
-```
-
-### Brick 01 — Separator
-
-**Model:** Demucs `htdemucs_ft` (default) · `htdemucs` · `mdx_extra`
-**Input:** `video.mp4`
-**Output:** `vocals.wav` + `background.wav`
-
-### Brick 02 — ASR
-
-**Model:** faster-whisper `large-v3` (default)
-**Input:** `vocals.wav`
-**Output:** `source_transcript.json` — `[{text, start, end, words:[{word,start,end}]}]`
-
-### Brick 03 — Translator
-
-**Backends:**
-- `nllb` — `facebook/nllb-200-3.3B` (local, fast, ~7 GB VRAM)
-- `ollama` — `qwen2.5:7b` (best quality, requires Ollama running)
-
-**Input:** `source_transcript.json`
-**Output:** `translated_<lang>.json` (same schema, `words:[]`)
-
-### Brick 04 — TTS
-
-**Backends:**
-
-| Backend | Model | VRAM | Quality | Notes |
-|---------|-------|------|---------|-------|
-| `chatterbox` | Chatterbox-TTS | ~4 GB | ★★★★☆ | Autoregressive, torch 2.6 |
-| `f5` | F5-TTS v1 Base | ~6 GB | ★★★★★ | Flow-matching, no hallucinations |
-
-**Anti-hallucination strategy (Chatterbox):** segment-by-segment synthesis, 220-char chunk limit, proportional silence gaps, artifacts < 50 ms filtered.
-
-**Input:** `translated_<lang>.json` + `reference_voice.wav` (5–30s, clean)
-**Output:** `dubbed_audio.wav`
-
-### Brick 05 — Aligner
-
-**Model:** faster-whisper forced alignment
-**Input:** `dubbed_audio.wav` + `translated_<lang>.json`
-**Output:** `subtitles.ass`, `subtitles.srt`, `emojis.json`, `videowizard_segments.json`
-
-### Brick 06 — Renderer
-
-FFmpeg assembles: original video + dubbed audio + background music + burned subtitles + Twemoji SVG overlays.
-
-Two render passes:
-- `6a`: no burned subtitles → `intermediate/clean_dubbed.mp4` (for VideoWizard)
-- `6b`: burned subtitles → `output/<job>_native_dubbed.mp4`
-
-### Brick 07 — VideoWizard
-
-Remotion/React animated subtitle templates. One output MP4 per template.
-
-**Templates:** `hormozi` · `hormoziemoji` · `mrbeast` · `mrbeastemoji` · `viral` · `minimal` · `modern` · `highlight` · `colorshift`
-
-If Remotion crashes:
-```bash
-lsof -ti:3001 | xargs kill -9
-python orchestrator.py --job-id <id> --start-from 7
-```
-
-### Brick 08 — Avatar (MuseTalk)
-
-MuseTalk v1.5 lip-sync overlay. Composited bottom-right. Requires `.venv_avatar/`.
-
-### Brick 09 — EchoMimic (experimental)
-
-EchoMimic V2 semi-body avatar. Draft quality. Requires `.venv_echomimic/`.
-
----
-
-## Configuration — `config.yaml`
-
-### Translation backend
-
-| Backend | Model | Quality | VRAM |
-|---------|-------|---------|------|
-| `nllb` | `facebook/nllb-200-3.3B` | ★★★☆☆ | ~7 GB |
-| `nllb` | `facebook/nllb-200-1.3B` | ★★☆☆☆ | ~3 GB |
-| `ollama` | `qwen2.5:7b` | ★★★★★ | ~5 GB |
-| `ollama` | `aya-expanse:8b` | ★★★★☆ | ~6 GB |
-
-### Subtitle engines
-
-```yaml
-subtitles:
-  engines:
-    - "native"        # FFmpeg/ASS (no Remotion)
-    - "hormozi"       # Remotion word-by-word
-    - "hormoziemoji"  # Hormozi + animated emojis
-    - "mrbeast"
-    - "viral"
-```
-
-### Full config reference
-
-| Section | Key | Default | Description |
-|---------|-----|---------|-------------|
-| `input` | `video_path` | — | MP4 file or folder |
-| `input` | `voice_reference` | — | WAV path or `"auto"` (clones source speaker) |
-| `input` | `src_lang` / `tgt_lang` | `fr` / `en` | ISO 639-1 |
-| `models` | `separator_model` | `htdemucs_ft` | Demucs model |
-| `models` | `asr_model` | `large-v3` | Whisper model size |
-| `models` | `translator_backend` | `nllb` | `nllb` or `ollama` |
-| `models` | `nllb_model` | `nllb-200-3.3B` | HuggingFace model ID |
-| `models` | `ollama_model` | `qwen2.5:7b` | Ollama model name |
-| `tts` | `exaggeration` | `0.5` | Chatterbox prosody (0.3 neutral ↔ 0.7 expressive) |
-| `tts` | `cfg_weight` | `0.5` | Clone guidance (0.4 creative ↔ 0.7 tight) |
-| `tts` | `max_chars_per_chunk` | `220` | Anti-hallucination chunk size |
-| `tts` | `max_prompt_seconds` | `15` | Reference WAV trim |
-| `subtitles` | `style` | `hormozi` | Native ASS style |
-| `subtitles` | `font` / `font_size` | `Arial Black` / `70` | Font (PlayResY=1920) |
-| `subtitles` | `margin_v` | `430` | Bottom margin (coupled with `blur_zone_height`) |
-| `subtitles` | `words_per_chunk` | `2` | Words displayed simultaneously |
-| `subtitles` | `colors` | cyan/yellow/… | Cycling highlight colors |
-| `subtitles` | `engines` | `["native"]` | Subtitle engines to render |
-| `emojis` | `enabled` | `true` | Emoji overlays |
-| `emojis` | `size` / `y_position` | `100` / `1600` | Size (px) and Y position |
-| `emojis` | `max_count` | `8` | Max emojis per video |
-| `audio` | `bgm_volume` | `0.07` | Background music gain |
-| `audio` | `voice_volume` | `1.15` | Dubbed voice gain |
-| `video_layout` | `blur_zone_height` | `572` | Top+bottom blur bands (px) |
-| `output` | `crf` | `18` | H.264 quality (0=lossless, 18=high, 23=default) |
-| `output` | `preset` | `fast` | Encoding speed |
-
----
-
-## Testing individual bricks (CLI)
-
-```bash
-source .venv/bin/activate
-
-python 01_separator/separator.py   --video workspace/input/video.mp4 --job-id test01
-python 02_asr/asr.py               --audio workspace/intermediate/test01/vocals.wav --lang fr --job-id test01
-python 03_translator/translator.py --transcript workspace/intermediate/test01/source_transcript.json --src-lang fr --tgt-lang en --job-id test01
-python 04_tts/tts.py               --translated workspace/intermediate/test01/translated_en.json --reference workspace/input/voices/ref_voice.wav --tgt-lang en --job-id test01
-python 05_aligner/aligner.py       --audio workspace/intermediate/test01/dubbed_audio.wav --text workspace/intermediate/test01/translated_en.json --lang en --job-id test01
-python 06_renderer/renderer.py     --video workspace/input/video.mp4 --dubbed workspace/intermediate/test01/dubbed_audio.wav --background workspace/intermediate/test01/background.wav --subs workspace/intermediate/test01/subtitles.ass --job-id test01
-python 07_videowizard/videowizard.py --clean-video workspace/intermediate/test01/clean_dubbed.mp4 --segments workspace/intermediate/test01/videowizard_segments.json --job-id test01 --template hormozi
-```
-
----
-
-## Brick contract
+### Brick contract
 
 | Brick | Function | Returns |
 |-------|----------|---------|
-| `01_separator/separator.py` | `separate(video_path, job_id, model)` | `SeparateResult` |
-| `02_asr/asr.py` | `transcribe(audio_path, job_id, language)` | `TranscribeResult` |
-| `03_translator/translator.py` | `translate(transcript_path, job_id, src_lang, tgt_lang)` | `TranslateResult` |
-| `04_tts/tts.py` | `synthesize(translated_path, job_id, ref_voice, tgt_lang, ...)` | `SynthesizeResult` |
-| `05_aligner/aligner.py` | `align(audio_path, text_path, job_id, language, subtitle_style, ...)` | `AlignResult` |
-| `06_renderer/renderer.py` | `render(video, dubbed, background, subs, job_id, ...)` | `RenderResult` |
-| `07_videowizard/videowizard.py` | `render(clean_video, segments_json, job_id, template, ...)` | `VideoWizardResult` |
+| `01_separator` | `separate(video_path, job_id)` | `SeparateResult` |
+| `02_asr` | `transcribe(audio_path, job_id, language)` | `TranscribeResult` |
+| `03_translator` | `translate(transcript_path, job_id, src, tgt)` | `TranslateResult` |
+| `04_tts` | `synthesize(translated_path, job_id, ref, lang)` | `SynthesizeResult` |
+| `05_aligner` | `align(audio_path, text_path, job_id, lang, style)` | `AlignResult` |
+| `06_renderer` | `render(video, dubbed, bg, subs, job_id, ...)` | `RenderResult` |
+| `07_videowizard` | `render_with_subtitles(clean_video, segments, job_id, template)` | `VideoWizardResult` |
 
-Types defined in `shared/models.py`.
+Types in `shared/models.py`. Config in `shared/config.py` (env var overrides).
+
+---
+
+## Subtitle engines
+
+### ASS (FFmpeg burn-in)
+
+Built-in, no external dependency. Styles: `hormozi` (word-level pop animation + color cycling), `tiktok`, `youtube`, `minimal`.
+
+### VideoWizard (Remotion/React)
+
+Animated templates rendered server-side via Remotion. Templates: `hormozi`, `hormoziemoji`, `mrbeast`, `mrbeastemoji`, `viral`, `hyperdynamic`, `minimal`, `modern`, `highlight`, `colorshift`.
+
+Requires Node.js + Remotion server (`video_wizard_test/`).
+
+---
+
+## Video layout (9:16, 1080x1920)
+
+```
+y=0    ┌──────────────────────┐
+       │   BLUR ZONE (656px)  │ ← Presenter overlay or blur
+       │                      │
+y=656  ├──────────────────────┤
+       │  CENTER ZONE (608px) │ ← Original content (preserved)
+       │                      │
+y=1264 ├──────────────────────┤
+       │   BLUR ZONE (656px)  │ ← Subtitles + emojis
+       │                      │
+y=1920 └──────────────────────┘
+```
+
+The renderer crops the center zone from the source video, creates a blurred full-frame background, overlays the center, then burns subtitles in the lower zone. Optional presenter video is scaled and centered in the upper zone.
+
+---
+
+## Installation
+
+### ComfyUI environment (primary)
+
+```bash
+python3 -m venv .venv_comfyui && source .venv_comfyui/bin/activate
+
+# Core
+pip install torch==2.11.0+cu128 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+pip install -r comfyui/requirements.txt
+
+# Pipeline deps
+pip install faster-whisper demucs f5-tts TTS transformers sentencepiece \
+            langdetect soundfile yt-dlp accelerate
+```
+
+### Legacy CLI environment
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+bash 04_tts/install_chatterbox.sh
+pip install -r 05_aligner/requirements.txt
+```
+
+### System deps
+
+```bash
+sudo apt install ffmpeg sox libsox-dev
+```
+
+### Launch ComfyUI
+
+```bash
+bash launch_comfyui.sh   # → http://localhost:8188
+```
 
 ---
 
@@ -342,80 +264,62 @@ Types defined in `shared/models.py`.
 
 ```
 workspace/
-├── .cache/
-│   ├── huggingface/          # HF_HOME — Whisper, NLLB, M2M100, F5-TTS
-│   ├── torch/                # TORCH_HOME
-│   └── comfyui/              # ComfyUI model checkpoints
+├── .cache/                          # Shared model weights (~25 GB)
+│   ├── huggingface/                 # HF_HOME (Whisper, NLLB, transformers)
+│   ├── torch/                       # TORCH_HOME (Demucs)
+│   ├── tts/                         # Coqui XTTS2
+│   ├── whisper/                     # faster-whisper models
+│   ├── comfyui/                     # ComfyUI checkpoints, LoRAs, VAE
+│   └── twemoji/                     # Twemoji SVGs (on-demand)
 ├── input/
-│   ├── video.mp4
-│   ├── voices/ref_voice.wav
-│   └── downloads/            # yt-dlp downloads (VideoLoad node)
+│   ├── voices/qwen3_presets/        # Validated voice references
+│   ├── downloads/                   # yt-dlp cache
+│   └── avatar/                      # Face references (MuseTalk, EchoMimic)
 ├── intermediate/<job_id>/
-│   ├── state.json            # Resume state
-│   ├── vocals.wav
-│   ├── background.wav
-│   ├── source_transcript.json
-│   ├── translated_<lang>.json
-│   ├── dubbed_audio.wav
-│   ├── subtitles.ass / .srt
-│   ├── emojis.json
-│   ├── videowizard_segments.json
-│   └── clean_dubbed.mp4
+│   ├── state.json                   # Resume state
+│   ├── vocals.wav, background.wav   # Step 1
+│   ├── source_transcript.json       # Step 2
+│   ├── dubbed_audio.wav             # Step 4
+│   ├── subtitles.ass, .srt          # Step 5
+│   ├── emojis.json                  # Step 5
+│   ├── videowizard_segments.json    # Step 5
+│   └── clean_dubbed.mp4             # Step 6 (for videowizard)
 └── output/
-    ├── <job_id>_native_dubbed.mp4
-    ├── <job_id>_hormozi_dubbed.mp4
-    └── <job_id>_mrbeast_dubbed.mp4  …
+    ├── <job_id>_dubbed.mp4          # ASS render
+    └── <job_id>_hormozi_dubbed.mp4  # VideoWizard render
 ```
 
 ---
 
-## VRAM usage (RTX 3090 24 GB)
+## Configuration
 
-| Brick | Model | VRAM |
-|-------|-------|------|
-| Separator | Demucs htdemucs_ft | ~4 GB |
-| ASR | Whisper large-v3 float16 | ~10 GB |
-| Translator (NLLB) | nllb-200-3.3B | ~8 GB |
-| Translator (Ollama) | qwen2.5:7b | ~5 GB |
-| TTS (Chatterbox) | — | ~4 GB |
-| TTS (F5-TTS) | F5TTS_v1_Base | ~6 GB |
-| ComfyUI Translate | M2M100-418M | ~2 GB |
-| Renderer / VideoWizard | FFmpeg + Chrome | CPU |
+### `config.yaml` (CLI orchestrator)
 
-Models are freed between steps (`gc.collect()` + `torch.cuda.empty_cache()`).
+Full reference for the legacy CLI pipeline. Key sections: `input`, `models`, `tts`, `subtitles`, `emojis`, `audio`, `video_layout`, `output`, `avatar`, `echomimic`.
 
----
+### `shared/config.py`
 
-## Downloading source videos
+Single source of truth for defaults. All values overridable via environment variables:
 
 ```bash
-# Single Short
-yt-dlp -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best" \
-  -o "workspace/input/%(title)s.%(ext)s" \
-  "https://youtube.com/shorts/VIDEO_ID"
-
-# All Shorts from a channel (limit 20)
-yt-dlp -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best" \
-  -o "workspace/input/%(uploader)s/%(upload_date)s - %(title)s.%(ext)s" \
-  --playlist-items 1-20 --sleep-requests 1 \
-  "https://www.youtube.com/@ChannelName/shorts"
-```
-
-Or use the **Pipeline Video Load** ComfyUI node with a YouTube URL directly.
-
----
-
-## Env vars (override defaults)
-
-```bash
-ASR_MODEL=large-v3              # Whisper model size
-TRANSLATOR_BACKEND=nllb         # nllb | ollama
+ASR_MODEL=large-v3
+TRANSLATOR_BACKEND=nllb          # nllb | ollama
 NLLB_MODEL=facebook/nllb-200-3.3B
-OLLAMA_MODEL=qwen2.5:7b
-OLLAMA_HOST=http://localhost:11434
-TTS_MAX_CHARS_PER_CHUNK=220
+OLLAMA_MODEL=llama3.1:8b
+TTS_MAX_CHARS_PER_CHUNK=120
 BGM_VOLUME=0.07
 VOICE_VOLUME=1.15
 ```
 
-Source of truth: `shared/config.py`. Cache paths: `HF_HOME_DIR`, `TORCH_HOME_DIR` (all under `workspace/.cache/` to stay on SSD).
+### VRAM budget (RTX 3090 24 GB)
+
+| Model | VRAM | Offloaded after use |
+|-------|------|-------------------|
+| Demucs htdemucs_ft | ~1 GB | Subprocess (auto) |
+| Whisper large-v3 | ~3 GB | `unload_model()` |
+| M2M100-418M | ~0.8 GB | `.to("cpu")` |
+| XTTS2 | ~2 GB | `.to("cpu")` |
+| F5-TTS | ~1.5 GB | `.to("cpu")` |
+| LTX-2.3 (video gen) | ~23.8 GB | ComfyUI managed |
+
+Sequential pipeline: each model loads, runs, offloads. Peak VRAM = single largest model.
