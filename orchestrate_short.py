@@ -259,10 +259,34 @@ def step_3_reformulate(text: str, src_lang: str, job_dir: Path) -> dict:
     return {"text": reformulated, "path": str(reform_path)}
 
 
-def step_4_tts(text: str, voice_ref: str, language: str,
-               job_dir: Path, target_duration: float = 0) -> dict:
-    """TTS via ComfyUI XTTS2 (voice cloning) → dubbed_audio.wav, stretched to target duration."""
-    print("\n[4/8] TTS (XTTS2 voice cloning)...")
+def _atempo_stretch(input_path: str, output_path: str, ratio: float) -> bool:
+    """Apply FFmpeg atempo stretch. ratio = current_dur / target_dur."""
+    ratio = max(0.4, min(ratio, 4.0))
+    filters, r = [], ratio
+    while r > 2.0:
+        filters.append("atempo=2.0")
+        r /= 2.0
+    while r < 0.5:
+        filters.append("atempo=0.5")
+        r *= 2.0
+    filters.append(f"atempo={r:.4f}")
+    res = subprocess.run(
+        ["ffmpeg", "-y", "-i", input_path, "-af", ",".join(filters), output_path],
+        capture_output=True, text=True,
+    )
+    return res.returncode == 0
+
+
+def step_4_tts(text: str, voice_ref: str, language: str, job_dir: Path,
+               target_duration: float = 0, stretch_mode: str = "global",
+               segments_path: str = "") -> dict:
+    """TTS via ComfyUI XTTS2 → dubbed_audio.wav, with optional temporal alignment."""
+    print(f"\n[4/8] TTS (XTTS2 voice cloning, stretch={stretch_mode})...")
+
+    if stretch_mode == "per-segment" and segments_path and Path(segments_path).exists():
+        return _tts_per_segment(segments_path, voice_ref, language, job_dir)
+
+    # ── Mode global ou none : un seul appel TTS ────────────────────────
     prompt = {
         "1": {
             "class_type": "PipelineTTSXTTS2",
@@ -284,40 +308,108 @@ def step_4_tts(text: str, voice_ref: str, language: str,
     dubbed_path = job_dir / "dubbed_audio.wav"
     _save_comfyui_audio(result, "2", raw_path, filename_prefix="orch_dubbed")
 
-    # Stretch audio to match source video duration (avoid silence gap at end)
-    if target_duration > 0:
+    if stretch_mode == "global" and target_duration > 0:
         raw_info = sf.info(str(raw_path))
         ratio = raw_info.duration / target_duration
-        if abs(ratio - 1.0) > 0.02:  # >2% difference → stretch
-            # FFmpeg atempo filter: range [0.5, 2.0], chain for larger ratios
-            atempo_filters = []
-            r = ratio
-            while r > 2.0:
-                atempo_filters.append("atempo=2.0")
-                r /= 2.0
-            while r < 0.5:
-                atempo_filters.append("atempo=0.5")
-                r *= 2.0
-            atempo_filters.append(f"atempo={r:.4f}")
-            af = ",".join(atempo_filters)
-            print(f"  Stretching audio: {raw_info.duration:.1f}s → {target_duration:.1f}s (ratio={ratio:.3f})")
-            res = subprocess.run(
-                ["ffmpeg", "-y", "-i", str(raw_path), "-af", af, str(dubbed_path)],
-                capture_output=True, text=True,
-            )
-            if res.returncode != 0:
-                print(f"  Stretching échoué, utilisation audio brut")
-                import shutil
-                shutil.copy2(str(raw_path), str(dubbed_path))
-        else:
-            import shutil
-            shutil.copy2(str(raw_path), str(dubbed_path))
-    else:
-        import shutil
-        shutil.copy2(str(raw_path), str(dubbed_path))
+        if abs(ratio - 1.0) > 0.02:
+            print(f"  Stretch global: {raw_info.duration:.1f}s → {target_duration:.1f}s (ratio={ratio:.3f})")
+            if _atempo_stretch(str(raw_path), str(dubbed_path), ratio):
+                dub_info = sf.info(str(dubbed_path))
+                print(f"  Audio final: {dub_info.duration:.1f}s")
+                return {"dubbed_audio": str(dubbed_path)}
+            print(f"  Stretch échoué, utilisation audio brut")
 
+    import shutil
+    shutil.copy2(str(raw_path), str(dubbed_path))
     dub_info = sf.info(str(dubbed_path))
     print(f"  Audio final: {dub_info.duration:.1f}s")
+    return {"dubbed_audio": str(dubbed_path)}
+
+
+def _tts_per_segment(segments_path: str, voice_ref: str, language: str,
+                     job_dir: Path) -> dict:
+    """Per-segment TTS with temporal alignment (like legacy 04_tts/tts.py)."""
+    import numpy as np
+
+    segments = json.loads(Path(segments_path).read_text(encoding="utf-8"))
+    segments = [s for s in segments if s.get("text", "").strip()]
+    print(f"  {len(segments)} segments à synthétiser individuellement")
+
+    # Synthesize each segment via ComfyUI XTTS2
+    seg_results = []  # (src_start, src_end, wav_path)
+    for i, seg in enumerate(segments):
+        text = seg["text"].strip()
+        src_start = float(seg.get("start", 0))
+        src_end = float(seg.get("end", src_start + 1))
+        prefix = f"orch_seg_{i:03d}"
+
+        prompt = {
+            "1": {
+                "class_type": "PipelineTTSXTTS2",
+                "inputs": {
+                    "text": text,
+                    "reference_voice": voice_ref,
+                    "language": language,
+                    "speed": 1.0,
+                    "max_chars_per_chunk": 200,
+                },
+            },
+            "2": {
+                "class_type": "SaveAudio",
+                "inputs": {"audio": ["1", 0], "filename_prefix": prefix},
+            },
+        }
+        result = _comfyui_queue(prompt, timeout=120)
+        seg_wav = job_dir / f"seg_{i:03d}.wav"
+        try:
+            _save_comfyui_audio(result, "2", seg_wav, filename_prefix=prefix)
+            seg_results.append((src_start, src_end, str(seg_wav)))
+            seg_info = sf.info(str(seg_wav))
+            print(f"  seg {i+1}/{len(segments)}: {seg_info.duration:.1f}s (src={src_end-src_start:.1f}s)")
+        except Exception as e:
+            print(f"  seg {i+1}/{len(segments)} échoué: {e}")
+
+    if not seg_results:
+        raise RuntimeError("[TTS] Aucun segment généré")
+
+    # Assemble: place each segment at source timestamp with atempo stretching
+    max_end = max(e for _, e, _ in seg_results)
+    sr = 24000  # XTTS2 default
+    output = np.zeros(int((max_end + 0.5) * sr), dtype=np.float32)
+
+    for i, (src_start, src_end, wav_path) in enumerate(seg_results):
+        data, file_sr = sf.read(wav_path, dtype="float32")
+        if data.ndim > 1:
+            data = data[:, 0]
+        sr = file_sr  # Use actual sample rate
+
+        src_dur = src_end - src_start
+        tts_dur = len(data) / sr
+
+        # Per-segment stretch if duration mismatch > 5%
+        if src_dur > 0.2 and abs(tts_dur / src_dur - 1.0) > 0.05:
+            ratio = tts_dur / src_dur
+            stretched_path = str(Path(wav_path).with_suffix(".stretched.wav"))
+            if _atempo_stretch(wav_path, stretched_path, ratio):
+                data, _ = sf.read(stretched_path, dtype="float32")
+                if data.ndim > 1:
+                    data = data[:, 0]
+                print(f"    ↔ seg {i+1}: {tts_dur:.2f}s → {src_dur:.2f}s (atempo ×{ratio:.2f})")
+
+        # Place at source timestamp, avoid overlap with next segment
+        start_s = max(0, int(src_start * sr))
+        if i + 1 < len(seg_results):
+            max_n = int(seg_results[i + 1][0] * sr) - start_s
+        else:
+            max_n = len(output) - start_s
+        n = min(len(data), max(0, max_n))
+        if n > 0:
+            output[start_s:start_s + n] = data[:n]
+
+    dubbed_path = job_dir / "dubbed_audio.wav"
+    sf.write(str(dubbed_path), output, sr)
+    duration = len(output) / sr
+    print(f"  Audio assemblé: {duration:.1f}s ({len(seg_results)} segments)")
     return {"dubbed_audio": str(dubbed_path)}
 
 
@@ -342,7 +434,8 @@ def _text_to_segments(text: str, audio_duration: float) -> list:
 
 def step_5_align(dubbed_audio: str, text: str, segments_path: str,
                  language: str, job_dir: Path, job_id: str,
-                 was_reformulated: bool = False) -> dict:
+                 was_reformulated: bool = False,
+                 subtitle_style: str = "hormozi") -> dict:
     """Forced alignment + subtitle generation (legacy brick 05)"""
     print("\n[5/8] Alignement + sous-titres (legacy)...")
 
@@ -364,12 +457,13 @@ def step_5_align(dubbed_audio: str, text: str, segments_path: str,
     sys.path.insert(0, str(ROOT / "05_aligner"))
     from aligner import align
 
+    # ASS style: use hormozi for videowizard too (alignment is independent of rendering)
     result = align(
         audio_path=dubbed_audio,
         text_path=text_path,
         job_id=job_id,
         language=language,
-        subtitle_style="hormozi",
+        subtitle_style=subtitle_style,
         font_size=44,
         margin_v=380,
     )
@@ -452,13 +546,56 @@ def step_6_presenter(text: str, presenter_image: str, duration: float,
 
 def step_7_render(video_path: str, dubbed_audio: str, background: str,
                   ass_path: str, emojis_path: str, presenter_video: str,
-                  job_id: str) -> dict:
+                  job_id: str, subtitle_mode: str = "ass",
+                  subtitle_template: str = "hormozi",
+                  language: str = "fr") -> dict:
     """Final render: blur + presenter overlay + subtitles + audio mix"""
-    print("\n[7/8] Rendu final (FFmpeg)...")
 
     sys.path.insert(0, str(ROOT / "06_renderer"))
     from renderer import render
 
+    if subtitle_mode == "videowizard":
+        # Phase A: render clean video (no subtitles)
+        print("\n[7/8] Rendu propre (sans sous-titres)...")
+        clean_result = render(
+            video_path=video_path,
+            dubbed_audio_path=dubbed_audio,
+            background_audio_path=background,
+            subtitles_ass_path=ass_path,
+            job_id=job_id,
+            bgm_volume=BGM_VOLUME,
+            voice_volume=VOICE_VOLUME,
+            presenter_video_path=presenter_video,
+            burn_subtitles=False,
+        )
+        clean_video = clean_result.output_path
+        print(f"  Clean: {clean_video}")
+
+        # Phase B: render subtitles via videowizard (Remotion)
+        print(f"\n[7b/8] VideoWizard ({subtitle_template})...")
+        vw_segments = str(Path(ass_path).parent / "videowizard_segments.json")
+        if not Path(vw_segments).exists():
+            print(f"  videowizard_segments.json introuvable — fallback ASS")
+        else:
+            sys.path.insert(0, str(ROOT / "07_videowizard"))
+            from videowizard import render_with_subtitles, stop_servers
+            try:
+                vw_result = render_with_subtitles(
+                    clean_video_path=clean_video,
+                    segments_path=vw_segments,
+                    job_id=job_id,
+                    template=subtitle_template,
+                    language=language,
+                )
+                stop_servers()
+                print(f"  Vidéo finale: {vw_result.output_path}")
+                return {"output": vw_result.output_path}
+            except Exception as e:
+                print(f"  VideoWizard échoué ({e}) — fallback ASS")
+                stop_servers()
+
+    # Default / fallback: ASS burn-in via FFmpeg
+    print("\n[7/8] Rendu final (ASS burn-in)...")
     result = render(
         video_path=video_path,
         dubbed_audio_path=dubbed_audio,
@@ -493,12 +630,21 @@ def main():
     parser.add_argument("--job-id", default=None)
     parser.add_argument("--start-from", type=int, default=1,
                         help="Reprendre à l'étape N (1-7)")
+    parser.add_argument("--subtitle-mode", choices=["ass", "videowizard"], default="ass",
+                        help="Rendu sous-titres: ass=FFmpeg burn-in, videowizard=Remotion")
+    parser.add_argument("--subtitle-template",
+                        default="hormozi",
+                        choices=["hormozi", "hormoziemoji", "hyperdynamic", "viral",
+                                 "mrbeast", "mrbeastemoji", "minimal", "modern",
+                                 "default", "highlight", "colorshift",
+                                 "tiktok", "youtube"],
+                        help="Template sous-titres (hormozi/mrbeast pour videowizard, tiktok/youtube/hormozi pour ASS)")
     parser.add_argument("--skip-presenter", action="store_true",
                         help="Sauter la génération LTX présentateur")
     parser.add_argument("--skip-reformulate", action="store_true",
                         help="Utiliser la transcription brute sans reformulation")
-    parser.add_argument("--stretch-mode", choices=["global", "none"], default="global",
-                        help="Alignement durée audio: global=stretch total, none=pas de stretch")
+    parser.add_argument("--stretch-mode", choices=["global", "per-segment", "none"], default="global",
+                        help="Alignement durée audio: global=stretch total, per-segment=atempo par segment, none=pas de stretch")
     parser.add_argument("--comfyui-api", default=COMFYUI_API,
                         help="URL ComfyUI API")
     args = parser.parse_args()
@@ -559,6 +705,8 @@ def main():
         result = step_4_tts(
             state["reformulated_text"], args.voice, args.tgt_lang, job_dir,
             target_duration=target_dur,
+            stretch_mode=args.stretch_mode,
+            segments_path=state.get("segments_path", ""),
         )
         state.update(result)
         save_state()
@@ -573,6 +721,10 @@ def main():
             job_dir=job_dir,
             job_id=job_id,
             was_reformulated=not args.skip_reformulate,
+            subtitle_style="hormozi" if args.subtitle_template in [
+                "hormozi", "hormoziemoji", "mrbeast", "mrbeastemoji",
+                "hyperdynamic", "viral", "modern", "default", "highlight", "colorshift",
+            ] else args.subtitle_template,
         )
         state.update(result)
         save_state()
@@ -600,6 +752,9 @@ def main():
             emojis_path=state.get("emojis_path", ""),
             presenter_video=state.get("presenter_video", ""),
             job_id=job_id,
+            subtitle_mode=args.subtitle_mode,
+            subtitle_template=args.subtitle_template,
+            language=args.tgt_lang,
         )
         state.update(result)
         save_state()
