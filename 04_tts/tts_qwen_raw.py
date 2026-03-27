@@ -46,6 +46,7 @@ def main():
     parser.add_argument("--top-p",              type=float, default=1.0,  help="Nucleus sampling (0.1–1.0)")
     parser.add_argument("--repetition-penalty", type=float, default=1.05, help="Pénalité répétition (0.9–1.5)")
     parser.add_argument("--max-tokens",         type=int,   default=2048, help="Tokens max générés")
+    parser.add_argument("--seed",               type=int,   default=-1,   help="Seed pour reproductibilité (-1=aléatoire)")
     args = parser.parse_args()
 
     if not args.text.strip():
@@ -65,6 +66,12 @@ def main():
         device_map="cuda:0" if torch.cuda.is_available() else "cpu",
         dtype=torch.bfloat16,
     )
+
+    # Seed pour reproductibilité (même seed + même prompt = même voix)
+    if args.seed >= 0:
+        torch.manual_seed(args.seed)
+        torch.cuda.manual_seed_all(args.seed)
+        print(f"[tts-qwen] seed={args.seed} (déterministe)", flush=True)
 
     wavs, sr = model.generate_voice_design(
         text=args.text,

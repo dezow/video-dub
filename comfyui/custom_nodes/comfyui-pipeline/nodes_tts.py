@@ -526,6 +526,14 @@ class PipelineTTSQwen3Node:
                     "default": 2048, "min": 512, "max": 4096, "step": 256,
                     "tooltip": "Tokens audio max. ~512 tokens ≈ ~5s. 2048 = ~20s (défaut). Augmenter pour textes longs.",
                 }),
+                "seed": ("INT", {
+                    "default": -1, "min": -1, "max": 2147483647, "step": 1,
+                    "tooltip": (
+                        "Seed pour reproductibilité. Même seed + même prompt = même voix identique. "
+                        "-1 = aléatoire (comportement par défaut). "
+                        "Utile pour conserver la même voix d'une vidéo à l'autre."
+                    ),
+                }),
             },
         }
 
@@ -537,7 +545,8 @@ class PipelineTTSQwen3Node:
     def synthesize(self, text: str, voice_preset: str = "reporter_bfm",
                    instruct: str = "", language: str = "French",
                    temperature: float = 1.0, repetition_penalty: float = 1.05,
-                   top_p: float = 1.0, max_tokens: int = 2048):
+                   top_p: float = 1.0, max_tokens: int = 2048,
+                   seed: int = -1):
         if not text.strip():
             raise ValueError("[Qwen3] Texte vide.")
 
@@ -561,7 +570,8 @@ class PipelineTTSQwen3Node:
                "--temperature", str(temperature),
                "--top-p", str(top_p),
                "--repetition-penalty", str(repetition_penalty),
-               "--max-tokens", str(max_tokens)]
+               "--max-tokens", str(max_tokens),
+               "--seed", str(seed)]
         try:
             return _subprocess_tts(cmd, tmp.name, "Qwen3")
         finally:

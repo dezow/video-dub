@@ -279,30 +279,50 @@ def _atempo_stretch(input_path: str, output_path: str, ratio: float) -> bool:
 
 def step_4_tts(text: str, voice_ref: str, language: str, job_dir: Path,
                target_duration: float = 0, stretch_mode: str = "global",
-               segments_path: str = "") -> dict:
-    """TTS via ComfyUI XTTS2 → dubbed_audio.wav, with optional temporal alignment."""
-    print(f"\n[4/8] TTS (XTTS2 voice cloning, stretch={stretch_mode})...")
+               segments_path: str = "",
+               tts_backend: str = "qwen3",
+               qwen3_preset: str = "reporter_sharp",
+               qwen3_seed: int = 42) -> dict:
+    """TTS via ComfyUI → dubbed_audio.wav, with optional temporal alignment."""
+    print(f"\n[4/8] TTS ({tts_backend}, stretch={stretch_mode})...")
 
     if stretch_mode == "per-segment" and segments_path and Path(segments_path).exists():
         return _tts_per_segment(segments_path, voice_ref, language, job_dir)
 
     # ── Mode global ou none : un seul appel TTS ────────────────────────
-    prompt = {
-        "1": {
-            "class_type": "PipelineTTSXTTS2",
-            "inputs": {
-                "text": text,
-                "reference_voice": voice_ref,
-                "language": language,
-                "speed": 1.0,
-                "max_chars_per_chunk": 200,
+    if tts_backend == "qwen3":
+        prompt = {
+            "1": {
+                "class_type": "PipelineTTSQwen3",
+                "inputs": {
+                    "text": text,
+                    "voice_preset": qwen3_preset,
+                    "language": "French" if language == "fr" else language.capitalize(),
+                    "seed": qwen3_seed,
+                },
             },
-        },
-        "2": {
-            "class_type": "SaveAudio",
-            "inputs": {"audio": ["1", 0], "filename_prefix": "orch_dubbed"},
-        },
-    }
+            "2": {
+                "class_type": "SaveAudio",
+                "inputs": {"audio": ["1", 0], "filename_prefix": "orch_dubbed"},
+            },
+        }
+    else:
+        prompt = {
+            "1": {
+                "class_type": "PipelineTTSXTTS2",
+                "inputs": {
+                    "text": text,
+                    "reference_voice": voice_ref,
+                    "language": language,
+                    "speed": 1.0,
+                    "max_chars_per_chunk": 200,
+                },
+            },
+            "2": {
+                "class_type": "SaveAudio",
+                "inputs": {"audio": ["1", 0], "filename_prefix": "orch_dubbed"},
+            },
+        }
     result = _comfyui_queue(prompt)
     raw_path = job_dir / "dubbed_audio_raw.wav"
     dubbed_path = job_dir / "dubbed_audio.wav"
@@ -566,7 +586,8 @@ def step_7_render(video_path: str, dubbed_audio: str, background: str,
                   ass_path: str, emojis_path: str, presenter_video: str,
                   job_id: str, subtitle_mode: str = "ass",
                   subtitle_template: str = "hormozi",
-                  language: str = "fr") -> dict:
+                  language: str = "fr",
+                  duration_mode: str = "full") -> dict:
     """Final render: blur + presenter overlay + subtitles + audio mix"""
 
     sys.path.insert(0, str(ROOT / "06_renderer"))
@@ -585,6 +606,7 @@ def step_7_render(video_path: str, dubbed_audio: str, background: str,
             voice_volume=VOICE_VOLUME,
             presenter_video_path=presenter_video,
             burn_subtitles=False,
+            duration_mode=duration_mode,
         )
         clean_video = clean_result.output_path
         print(f"  Clean: {clean_video}")
@@ -624,6 +646,7 @@ def step_7_render(video_path: str, dubbed_audio: str, background: str,
         voice_volume=VOICE_VOLUME,
         emojis_json_path=emojis_path,
         presenter_video_path=presenter_video,
+        duration_mode=duration_mode,
     )
 
     print(f"  Vidéo finale: {result.output_path} ({result.file_size_mb:.1f} MB)")
@@ -657,12 +680,22 @@ def main():
                                  "default", "highlight", "colorshift",
                                  "tiktok", "youtube"],
                         help="Template sous-titres (hormozi/mrbeast pour videowizard, tiktok/youtube/hormozi pour ASS)")
+    parser.add_argument("--tts-backend", choices=["qwen3", "xtts2"], default="qwen3",
+                        help="Backend TTS: qwen3=voix design (déterministe avec seed), xtts2=clonage ref WAV")
+    parser.add_argument("--qwen3-preset", default="reporter_sharp",
+                        choices=["custom", "reporter_sobre", "reporter_bfm",
+                                 "reporter_dynamique", "reporter_sharp"],
+                        help="Preset voix Qwen3")
+    parser.add_argument("--qwen3-seed", type=int, default=42,
+                        help="Seed Qwen3 pour reproductibilité (-1=aléatoire)")
     parser.add_argument("--skip-presenter", action="store_true",
                         help="Sauter la génération LTX présentateur")
     parser.add_argument("--skip-reformulate", action="store_true",
                         help="Utiliser la transcription brute sans reformulation")
     parser.add_argument("--stretch-mode", choices=["global", "per-segment", "none"], default="global",
                         help="Alignement durée audio: global=stretch total, per-segment=atempo par segment, none=pas de stretch")
+    parser.add_argument("--duration-mode", choices=["full", "presenter"], default="full",
+                        help="full=durée vidéo source, presenter=limité à la durée du présentateur")
     parser.add_argument("--comfyui-api", default=COMFYUI_API,
                         help="URL ComfyUI API")
     args = parser.parse_args()
@@ -725,6 +758,9 @@ def main():
             target_duration=target_dur,
             stretch_mode=args.stretch_mode,
             segments_path=state.get("segments_path", ""),
+            tts_backend=args.tts_backend,
+            qwen3_preset=args.qwen3_preset,
+            qwen3_seed=args.qwen3_seed,
         )
         state.update(result)
         save_state()
@@ -774,6 +810,7 @@ def main():
             subtitle_mode=args.subtitle_mode,
             subtitle_template=args.subtitle_template,
             language=args.tgt_lang,
+            duration_mode=args.duration_mode,
         )
         state.update(result)
         save_state()

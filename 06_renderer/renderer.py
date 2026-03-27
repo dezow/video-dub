@@ -109,6 +109,7 @@ def render(
     # Rendu conditionnel
     burn_subtitles: bool = True,   # False → rendu propre sans ASS ni emojis
     output_name: str = None,       # None → nommage automatique
+    duration_mode: str = "full",   # full → durée vidéo source, presenter → durée présentateur
 ) -> RenderResult:
     """
     Rendu final FFmpeg : recomposition vidéo + voix doublée + BGM + sous-titres + emojis.
@@ -271,13 +272,24 @@ def render(
     if has_presenter:
         print(f"  pres.  : {Path(presenter_video_path).name}")
 
-    # Déterminer la durée de la vidéo source pour tronquer proprement
-    probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", str(video_path)],
-        capture_output=True, text=True,
-    )
-    video_duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
+    # Déterminer la durée cible selon le mode
+    target_duration = 0
+    if duration_mode == "presenter" and has_presenter:
+        probe = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", str(Path(presenter_video_path).resolve())],
+            capture_output=True, text=True,
+        )
+        target_duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
+        if target_duration > 0:
+            print(f"  durée : {target_duration:.1f}s (limité au présentateur)")
+    if target_duration <= 0:
+        probe = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", str(video_path)],
+            capture_output=True, text=True,
+        )
+        target_duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
 
     cmd = (
         ["ffmpeg", "-y"]
@@ -290,7 +302,7 @@ def render(
            "-crf", str(crf),
            "-c:a", audio_codec,
            "-b:a", audio_bitrate]
-        + (["-t", f"{video_duration:.2f}"] if video_duration > 0 else ["-shortest"])
+        + (["-t", f"{target_duration:.2f}"] if target_duration > 0 else ["-shortest"])
         + [str(output_path)]
     )
 
@@ -314,6 +326,8 @@ def main():
     parser.add_argument("--subs",       required=True,     help="Fichier ASS sous-titres")
     parser.add_argument("--emojis",     default="",        help="JSON événements emoji")
     parser.add_argument("--presenter",  default="",        help="Vidéo présentateur (overlay zone haute)")
+    parser.add_argument("--duration-mode", default="full", choices=["full", "presenter"],
+                        help="full=durée vidéo source, presenter=limité à la durée du présentateur")
     parser.add_argument("--job-id",     default=None)
     parser.add_argument("--bgm-volume",   type=float, default=BGM_VOLUME)
     parser.add_argument("--voice-volume", type=float, default=VOICE_VOLUME)
@@ -327,6 +341,7 @@ def main():
         job_id, args.bgm_volume, args.voice_volume,
         emojis_json_path=args.emojis,
         presenter_video_path=args.presenter,
+        duration_mode=args.duration_mode,
     )
 
     print("\n─── Résultat ───────────────────────────────────")
