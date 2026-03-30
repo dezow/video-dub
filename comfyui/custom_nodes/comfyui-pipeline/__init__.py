@@ -4,6 +4,8 @@ from .nodes_tts import (
     PipelineTTSChatterboxNode,
     PipelineTTSQwen3Node,
     PipelineTTSKokoroNode,
+    PipelineTTSVoxtralNode,
+    PipelineTTSDialogueNode,
 )
 from .nodes_langdetect import PipelineLangDetectNode
 from .nodes_translate import PipelineTranslateNode
@@ -21,6 +23,8 @@ NODE_CLASS_MAPPINGS = {
     "PipelineTTSChatterbox": PipelineTTSChatterboxNode,
     "PipelineTTSQwen3":      PipelineTTSQwen3Node,
     "PipelineTTSKokoro":     PipelineTTSKokoroNode,
+    "PipelineTTSVoxtral":    PipelineTTSVoxtralNode,
+    "PipelineTTSDialogue":   PipelineTTSDialogueNode,
     "PipelineLangDetect":    PipelineLangDetectNode,
     "PipelineTranslate":     PipelineTranslateNode,
     "PipelineSeparator":     PipelineSeparatorNode,
@@ -39,6 +43,8 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "PipelineTTSChatterbox": "Pipeline TTS — Chatterbox",
     "PipelineTTSQwen3":      "Pipeline TTS — Qwen3",
     "PipelineTTSKokoro":     "Pipeline TTS — Kokoro",
+    "PipelineTTSVoxtral":    "Pipeline TTS — Voxtral",
+    "PipelineTTSDialogue":   "Pipeline TTS — Dialogue",
     "PipelineLangDetect":    "Pipeline Lang Detect",
     "PipelineTranslate":     "Pipeline Translate",
     "PipelineSeparator":     "Pipeline Separator",

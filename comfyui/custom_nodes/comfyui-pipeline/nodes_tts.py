@@ -35,9 +35,11 @@ DEFAULT_REF      = ROOT / "workspace" / "input" / "voices" / "ref_voice_ouf.wav"
 VENV_PYTHON      = ROOT / ".venv"          / "bin" / "python"
 VENV_QWEN        = ROOT / ".venv_qwen_tts" / "bin" / "python"
 VENV_KOKORO      = ROOT / ".venv_kokoro"   / "bin" / "python"
+VENV_VOXTRAL     = ROOT / ".venv_voxtral"  / "bin" / "python"
 TTS_RAW          = ROOT / "04_tts" / "tts_raw.py"
 TTS_QWEN_RAW     = ROOT / "04_tts" / "tts_qwen_raw.py"
 TTS_KOKORO_RAW   = ROOT / "04_tts" / "tts_kokoro_raw.py"
+TTS_VOXTRAL_RAW  = ROOT / "04_tts" / "tts_voxtral_raw.py"
 
 # ── Singletons in-process ─────────────────────────────────────────────────────
 
@@ -665,3 +667,269 @@ class PipelineTTSKokoroNode:
         finally:
             try: os.unlink(tmp.name)
             except OSError: pass
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# 6. Voxtral TTS 4B — clonage/adaptation vocale multilingue (subprocess)
+# ══════════════════════════════════════════════════════════════════════════════
+
+_VOXTRAL_VOICES = (
+    "Voix prédéfinies Voxtral (20) : casual_male, casual_female, "
+    "professional_male, professional_female, etc.\n"
+    "Ou chemin vers un WAV de référence (10s recommandé) pour adaptation vocale.\n"
+    "9 langues : fr, en, es, de, it, pt, nl, ar, hi."
+)
+
+
+class PipelineTTSVoxtralNode:
+    """Synthèse vocale via Voxtral TTS 4B (Mistral).
+
+    Clonage/adaptation vocale multilingue (9 langues dont FR).
+    Voix prédéfinies ou adaptation depuis un audio de référence.
+    Subprocess isolé (.venv_voxtral/) — nécessite vllm.
+    Licence CC BY-NC 4.0 (non-commercial uniquement).
+    """
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "text": ("STRING", {
+                    "multiline": True,
+                    "placeholder": "Texte à synthétiser…",
+                }),
+            },
+            "optional": {
+                "voice": ("STRING", {
+                    "default": "casual_male",
+                    "tooltip": _VOXTRAL_VOICES,
+                }),
+                "language": ("STRING", {
+                    "default": "fr",
+                    "tooltip": "Code langue : fr, en, es, de, it, pt, nl, ar, hi.",
+                }),
+                "ref_audio": ("STRING", {
+                    "default": "",
+                    "placeholder": "Chemin WAV référence (optionnel, 10s recommandé)",
+                    "tooltip": "Audio de référence pour adaptation vocale. Laissez vide pour utiliser la voix prédéfinie.",
+                }),
+            },
+        }
+
+    RETURN_TYPES = ("AUDIO",)
+    RETURN_NAMES = ("audio",)
+    FUNCTION = "synthesize"
+    CATEGORY = "pipeline/tts"
+
+    def synthesize(self, text: str, voice: str = "casual_male",
+                   language: str = "fr", ref_audio: str = ""):
+        if not text.strip():
+            raise ValueError("[Voxtral] Texte vide.")
+        if not VENV_VOXTRAL.exists():
+            raise FileNotFoundError(
+                f"[Voxtral] .venv_voxtral introuvable : {VENV_VOXTRAL}\n"
+                "Créer via : python3.10 -m venv .venv_voxtral && "
+                "source .venv_voxtral/bin/activate && pip install vllm soundfile numpy"
+            )
+        tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+        tmp.close()
+        cmd = [str(VENV_VOXTRAL), str(TTS_VOXTRAL_RAW),
+               "--text", text, "--voice", voice,
+               "--language", language, "--output", tmp.name]
+        if ref_audio and Path(ref_audio).exists():
+            cmd += ["--ref-audio", ref_audio]
+        try:
+            return _subprocess_tts(cmd, tmp.name, "Voxtral")
+        finally:
+            try: os.unlink(tmp.name)
+            except OSError: pass
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# 7. Dialogue multi-locuteurs — assemblage de voix
+# ══════════════════════════════════════════════════════════════════════════════
+
+_DIALOGUE_EXAMPLE = """{
+  "speakers": {
+    "A": {"name": "Journaliste", "backend": "qwen3", "preset": "reporter_sharp", "seed": 46},
+    "B": {"name": "Expert", "backend": "qwen3", "preset": "reporter_sobre", "seed": 42}
+  },
+  "lines": [
+    {"speaker": "A", "text": "Bonjour et bienvenue dans notre émission."},
+    {"speaker": "B", "text": "Merci de m'accueillir."},
+    {"speaker": "A", "text": "Que pensez-vous de cette nouvelle technologie ?"},
+    {"speaker": "B", "text": "C'est fascinant, laissez-moi vous expliquer."}
+  ]
+}"""
+
+_DIALOGUE_TOOLTIP = (
+    "JSON du dialogue. Format :\n"
+    "- speakers : dict de locuteurs avec backend TTS et config voix\n"
+    "  Backends : qwen3 (preset+seed), voxtral (voice/ref_audio), xtts2 (reference_voice)\n"
+    "- lines : liste de répliques [{speaker, text}]\n"
+    "Générable par un LLM (ex: Ollama, GPT)."
+)
+
+
+class PipelineTTSDialogueNode:
+    """Génère une conversation multi-locuteurs.
+
+    Chaque personnage a sa propre voix (backend + config TTS).
+    Les répliques sont générées séquentiellement puis assemblées
+    avec des pauses naturelles entre chaque échange.
+
+    Format JSON compatible LLM (générable par Ollama, GPT, etc.).
+    """
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "dialogue_json": ("STRING", {
+                    "multiline": True,
+                    "default": _DIALOGUE_EXAMPLE,
+                    "tooltip": _DIALOGUE_TOOLTIP,
+                }),
+            },
+            "optional": {
+                "pause_ms": ("INT", {
+                    "default": 500, "min": 0, "max": 3000, "step": 50,
+                    "tooltip": "Silence entre les répliques (millisecondes). 500ms = naturel.",
+                }),
+                "language": ("STRING", {
+                    "default": "French",
+                    "tooltip": "Langue par défaut (pour Qwen3). Écrasé si spécifié dans le speaker.",
+                }),
+            },
+        }
+
+    RETURN_TYPES = ("AUDIO",)
+    RETURN_NAMES = ("audio",)
+    FUNCTION = "synthesize"
+    CATEGORY = "pipeline/tts"
+
+    def synthesize(self, dialogue_json: str, pause_ms: int = 500,
+                   language: str = "French"):
+        import json as _json
+        import numpy as np
+
+        try:
+            dialogue = _json.loads(dialogue_json)
+        except _json.JSONDecodeError as e:
+            raise ValueError(f"[Dialogue] JSON invalide : {e}")
+
+        speakers = dialogue.get("speakers", {})
+        lines = dialogue.get("lines", [])
+        if not lines:
+            raise ValueError("[Dialogue] Aucune réplique dans le dialogue.")
+
+        print(f"[dialogue] {len(speakers)} locuteurs, {len(lines)} répliques, pause={pause_ms}ms")
+
+        # Generate each line with its speaker's voice
+        audio_parts = []
+        sr = 24000  # Will be updated from first TTS output
+
+        for i, line in enumerate(lines):
+            speaker_id = line.get("speaker", "A")
+            text = line.get("text", "").strip()
+            if not text:
+                continue
+
+            speaker = speakers.get(speaker_id, {})
+            backend = speaker.get("backend", "qwen3")
+            name = speaker.get("name", speaker_id)
+
+            print(f"  [{i+1}/{len(lines)}] {name}: '{text[:50]}{'…' if len(text) > 50 else ''}'")
+
+            # Build TTS command based on backend
+            tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+            tmp.close()
+
+            try:
+                if backend == "qwen3":
+                    preset = speaker.get("preset", "reporter_sharp")
+                    seed = speaker.get("seed", -1)
+                    cmd = [str(VENV_QWEN), str(TTS_QWEN_RAW),
+                           "--text", text, "--instruct", "",
+                           "--language", speaker.get("language", language),
+                           "--output", tmp.name,
+                           "--seed", str(seed)]
+                    # If preset is specified, the node handles instruct override
+                    if preset != "custom":
+                        from nodes_tts import _QWEN3_PRESET_REPORTERS
+                        if preset in _QWEN3_PRESET_REPORTERS:
+                            instruct, temp, rep = _QWEN3_PRESET_REPORTERS[preset]
+                            cmd = [str(VENV_QWEN), str(TTS_QWEN_RAW),
+                                   "--text", text, "--instruct", instruct,
+                                   "--language", speaker.get("language", language),
+                                   "--output", tmp.name,
+                                   "--temperature", str(temp),
+                                   "--repetition-penalty", str(rep),
+                                   "--seed", str(seed)]
+
+                elif backend == "voxtral":
+                    voice = speaker.get("voice", "casual_male")
+                    ref = speaker.get("voice_ref", speaker.get("ref_audio", ""))
+                    cmd = [str(VENV_VOXTRAL), str(TTS_VOXTRAL_RAW),
+                           "--text", text, "--voice", voice,
+                           "--language", speaker.get("language", "fr"),
+                           "--output", tmp.name]
+                    if ref and Path(ref).exists():
+                        cmd += ["--ref-audio", ref]
+
+                elif backend == "xtts2":
+                    ref = speaker.get("voice_ref", speaker.get("reference_voice", str(DEFAULT_REF)))
+                    # XTTS2 is in-process, call directly
+                    tts = _get_xtts()
+                    ref_trimmed = _trim_reference(ref)
+                    wav_list = tts.tts(text=text, speaker_wav=ref_trimmed,
+                                       language=speaker.get("language", "fr"),
+                                       split_sentences=False)
+                    import numpy as _np
+                    wav_np = _np.array(wav_list, dtype=_np.float32)
+                    import soundfile as _sf
+                    _sf.write(tmp.name, wav_np, 22050)
+                    cmd = None  # Already generated
+
+                elif backend == "kokoro":
+                    voice = speaker.get("voice", "af_heart")
+                    speed = speaker.get("speed", 1.0)
+                    cmd = [str(VENV_KOKORO), str(TTS_KOKORO_RAW),
+                           "--text", text, "--voice", voice,
+                           "--speed", str(speed), "--output", tmp.name]
+
+                else:
+                    raise ValueError(f"[Dialogue] Backend inconnu : {backend}")
+
+                # Run subprocess if needed
+                if cmd is not None:
+                    result = _subprocess_tts(cmd, tmp.name, f"Dialogue-{name}")
+                    # Extract waveform from result
+                    waveform = result[0]["waveform"]
+                    sr = result[0]["sample_rate"]
+                    wav_np = waveform.squeeze().numpy()
+                else:
+                    import soundfile as _sf
+                    wav_np, sr = _sf.read(tmp.name, dtype="float32")
+
+                audio_parts.append(wav_np)
+
+                # Add pause between lines
+                if pause_ms > 0 and i < len(lines) - 1:
+                    silence = np.zeros(int(sr * pause_ms / 1000), dtype=np.float32)
+                    audio_parts.append(silence)
+
+            finally:
+                try: os.unlink(tmp.name)
+                except OSError: pass
+
+        if not audio_parts:
+            raise RuntimeError("[Dialogue] Aucun audio généré.")
+
+        # Concatenate all parts
+        combined = np.concatenate(audio_parts)
+        waveform = torch.from_numpy(combined).unsqueeze(0).unsqueeze(0)
+        duration = len(combined) / sr
+        print(f"[dialogue] Assemblé : {duration:.1f}s, {len(lines)} répliques @ {sr}Hz")
+
+        return ({"waveform": waveform, "sample_rate": sr},)
