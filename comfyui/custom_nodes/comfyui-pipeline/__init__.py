@@ -12,6 +12,8 @@ from .nodes_asr import PipelineASRNode
 from .nodes_reformulate import PipelineReformulateNode
 from .nodes_subtitles import PipelineSubtitlesNode
 from .nodes_video_load import PipelineVideoLoadNode
+from .nodes_wan import PipelineWanT2VNode, PipelineWanI2VNode
+from .nodes_flux2 import PipelineFlux2ImageNode
 
 NODE_CLASS_MAPPINGS = {
     "PipelineTTSXTTS2":      PipelineTTSXTTS2Node,
@@ -26,6 +28,9 @@ NODE_CLASS_MAPPINGS = {
     "PipelineReformulate":   PipelineReformulateNode,
     "PipelineSubtitles":     PipelineSubtitlesNode,
     "PipelineVideoLoad":     PipelineVideoLoadNode,
+    "PipelineWanT2V":        PipelineWanT2VNode,
+    "PipelineWanI2V":        PipelineWanI2VNode,
+    "PipelineFlux2Image":    PipelineFlux2ImageNode,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
@@ -41,4 +46,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "PipelineReformulate":   "Pipeline Reformulate",
     "PipelineSubtitles":     "Pipeline Subtitles",
     "PipelineVideoLoad":     "Pipeline Video Load",
+    "PipelineWanT2V":        "Pipeline Wan 2.2 — Text to Video",
+    "PipelineWanI2V":        "Pipeline Wan 2.2 — Image to Video",
+    "PipelineFlux2Image":    "Pipeline Flux 2 — Image",
 }

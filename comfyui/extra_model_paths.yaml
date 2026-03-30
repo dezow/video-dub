@@ -9,3 +9,5 @@ comfyui_models:
     clip_vision: clip_vision/
     embeddings: embeddings/
     diffusion_models: diffusion_models/
+    text_encoders: text_encoders/
+    unet: unet/
