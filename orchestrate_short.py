@@ -26,8 +26,10 @@ Pré-requis :
   - .venv_comfyui activé
 """
 import argparse
+import gc
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,6 +39,7 @@ from pathlib import Path
 
 import requests
 import soundfile as sf
+import torch
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -107,7 +110,6 @@ def _save_comfyui_audio(result: dict, node_id: str, output_path: Path,
         data, sr = sf.read(str(src), dtype="float32")
         sf.write(str(output_path), data, sr)
     else:
-        import shutil
         shutil.copy2(str(src), str(output_path))
     print(f"  Audio saved: {output_path.name} (from {src.name})")
     return output_path
@@ -207,13 +209,7 @@ def step_2_asr(vocals_path: str, language: str, job_dir: Path, job_id: str) -> d
     print(f"  {len(segments)} segments, langue={result.detected_language}")
 
     # Free Whisper VRAM
-    import gc
-    import torch
-    from asr import _model
-    global _asr_model
     try:
-        from asr import get_model as _get_asr
-        # Force unload
         import asr as _asr_mod
         if _asr_mod._model is not None:
             if hasattr(_asr_mod._model, "model") and hasattr(_asr_mod._model.model, "unload_model"):
@@ -358,7 +354,6 @@ def step_4_tts(text: str, voice_ref: str, language: str, job_dir: Path,
                 return {"dubbed_audio": str(dubbed_path)}
             print(f"  Stretch échoué, utilisation audio brut")
 
-    import shutil
     shutil.copy2(str(raw_path), str(dubbed_path))
     dub_info = sf.info(str(dubbed_path))
     print(f"  Audio final: {dub_info.duration:.1f}s")
@@ -411,16 +406,16 @@ def _tts_per_segment(segments_path: str, voice_ref: str, language: str,
     if not seg_results:
         raise RuntimeError("[TTS] Aucun segment généré")
 
-    # Assemble: place each segment at source timestamp with atempo stretching
+    # Determine sample rate from first segment before allocating output
+    first_info = sf.info(seg_results[0][2])
+    sr = first_info.samplerate
     max_end = max(e for _, e, _ in seg_results)
-    sr = 24000  # XTTS2 default
     output = np.zeros(int((max_end + 0.5) * sr), dtype=np.float32)
 
     for i, (src_start, src_end, wav_path) in enumerate(seg_results):
         data, file_sr = sf.read(wav_path, dtype="float32")
         if data.ndim > 1:
             data = data[:, 0]
-        sr = file_sr  # Use actual sample rate
 
         src_dur = src_end - src_start
         tts_dur = len(data) / sr
@@ -546,7 +541,6 @@ def step_6_presenter(text: str, presenter_image: str, duration: float,
     comfyui_input = ROOT / "comfyui" / "input"
     comfyui_input.mkdir(parents=True, exist_ok=True)
     audio_filename = f"presenter_audio_{job_dir.name}.wav"
-    import shutil
     if dubbed_audio and Path(dubbed_audio).exists():
         shutil.copy2(dubbed_audio, str(comfyui_input / audio_filename))
         print(f"  Audio copié: {audio_filename}")
@@ -742,8 +736,6 @@ def main():
                         help="Alignement durée audio: global=stretch total, per-segment=atempo par segment, none=pas de stretch")
     parser.add_argument("--duration-mode", choices=["full", "presenter"], default="full",
                         help="full=durée vidéo source, presenter=limité à la durée du présentateur")
-    parser.add_argument("--comfyui-api", default=COMFYUI_API,
-                        help="URL ComfyUI API")
     args = parser.parse_args()
 
     job_id = args.job_id or str(uuid.uuid4())[:8]
@@ -761,8 +753,31 @@ def main():
     # Load state if resuming
     state = {}
     if state_path.exists() and args.start_from > 1:
-        state = json.loads(state_path.read_text())
-        print(f"  Reprise depuis étape {args.start_from}, state chargé")
+        try:
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            print(f"  Reprise depuis étape {args.start_from}, state chargé")
+        except (json.JSONDecodeError, OSError) as e:
+            print(f"  WARN: state.json corrompu ({e}), restart depuis le début")
+            state = {}
+
+    # Validate required state keys for the starting step
+    _REQUIRED_KEYS = {
+        2: ["vocals"],
+        3: ["text"],
+        4: ["reformulated_text", "video"],
+        5: ["dubbed_audio", "reformulated_text"],
+        6: ["dubbed_audio"],
+        7: ["video", "dubbed_audio", "background", "ass_path"],
+    }
+    if args.start_from > 1:
+        required = set()
+        for step in range(2, args.start_from + 1):
+            required.update(_REQUIRED_KEYS.get(step, []))
+        missing = required - set(state.keys())
+        if missing:
+            print(f"  ERREUR: state.json manque les clés: {missing}")
+            print(f"  Relancez depuis une étape antérieure ou avec --start-from 1")
+            sys.exit(1)
 
     def save_state():
         state_path.write_text(json.dumps(state, indent=2, ensure_ascii=False))
