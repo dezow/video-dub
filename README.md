@@ -1,325 +1,305 @@
 # Video Dubbing & Short Production Pipeline
 
-Local pipeline for dubbing, subtitling, and producing TikTok/YouTube Shorts — no Docker, no paid APIs. Combines ComfyUI (ML inference) with Python post-production (FFmpeg, Remotion).
+Full-stack local AI pipeline for dubbing, subtitling, image/video generation, and producing TikTok/YouTube Shorts. 18 ComfyUI nodes, 7 TTS engines, 3 generation models. No Docker, no paid APIs.
 
 **Hardware:** RTX 3090 24 GB · CUDA 12.4 · Ubuntu 22.04 · 64 GB RAM
 
 ---
 
-## Architecture
-
-The system has three execution modes that share the same models and caches:
+## What it does
 
 ```
-                    ┌─────────────────────────────────┐
-                    │   orchestrate_short.py           │
-                    │   (unified orchestrator)         │
-                    └──────────┬──────────────────────┘
-                               │
-              ┌────────────────┼────────────────┐
-              ▼                ▼                ▼
-     ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
-     │  ComfyUI API │ │ Legacy bricks│ │ CLI legacy   │
-     │  (ML nodes)  │ │ (direct call)│ │ orchestrator │
-     └──────────────┘ └──────────────┘ └──────────────┘
-              │                │                │
-              └────────────────┼────────────────┘
-                               ▼
-                      workspace/.cache/
-                    (shared model weights)
+Text/URL → Download → Separate → Transcribe → Translate → Voice Clone →
+           Subtitle → Generate Image → Generate Video → Render → Short
 ```
 
-### Unified orchestrator (`orchestrate_short.py`)
+Three production workflows:
 
-Produces a complete short from a YouTube URL:
-
-```
-1. Download (yt-dlp)                    → video.mp4
-2. Separate vocals/background           → vocals.wav + background.wav
-3. ASR transcription                    → source_transcript.json (14+ segments)
-4. Reformulation (optional, Ollama)     → reformulated text
-5. TTS voice cloning (XTTS2)           → dubbed_audio.wav (atempo-aligned)
-6. Forced alignment + subtitles         → subtitles.ass + emojis.json
-7. Presenter video (optional, LTX-2.3) → presenter.mp4
-8. Final render (FFmpeg)                → short with blur, subs, presenter overlay
-```
-
-```bash
-source .venv_comfyui/bin/activate
-
-# Full pipeline (global audio stretch, ASS subtitles)
-python orchestrate_short.py \
-  --url "https://www.youtube.com/shorts/VIDEO_ID" \
-  --voice workspace/input/voices/qwen3_presets/reporter_q01_sobre_095_00001_.flac
-
-# With Remotion subtitles
-python orchestrate_short.py \
-  --url "https://www.youtube.com/shorts/VIDEO_ID" \
-  --voice workspace/input/voices/qwen3_presets/reporter_q01_sobre_095_00001_.flac \
-  --subtitle-mode videowizard --subtitle-template hormozi
-
-# Resume from step 5
-python orchestrate_short.py --job-id abc123 --start-from 5
-```
-
-**Key parameters:**
-
-| Flag | Values | Default | Description |
-|------|--------|---------|-------------|
-| `--stretch-mode` | `global`, `per-segment`, `none` | `global` | Audio duration alignment |
-| `--subtitle-mode` | `ass`, `videowizard` | `ass` | Subtitle rendering engine |
-| `--subtitle-template` | `hormozi`, `hormoziemoji`, `mrbeast`, `viral`, `tiktok`... | `hormozi` | Subtitle style |
-| `--skip-presenter` | flag | off | Skip LTX presenter generation |
-| `--skip-reformulate` | flag | off | Use raw ASR text without reformulation |
-| `--start-from` | 1-7 | 1 | Resume from step N |
-| `--duration` | seconds | 12.0 | Presenter video duration |
+| Workflow | Command | Output |
+|----------|---------|--------|
+| **Dub a YouTube Short** | `python orchestrate_short.py --url <URL>` | Dubbed short with subtitles + presenter |
+| **Generate a dialogue video** | `python generate_project.py --project fraise_vs_avocat` | Multi-speaker animated dialogue (relay-frame) |
+| **Generate voice samples** | `python generate_voice_samples.py --preset reporter_sharp --seeds 42-51` | 10 voice WAVs + registry |
 
 ---
 
-## Environments
+## ComfyUI Nodes (18)
 
-| Env | Torch | Purpose |
-|-----|-------|---------|
-| `.venv_comfyui/` | 2.11+cu128 | **Primary** — ComfyUI + all models + legacy bricks |
-| `.venv/` | 2.6+cu124 | Chatterbox TTS only (transformers conflict) |
-| `.venv_qwen_tts/` | 2.6+cu124 | Qwen3 VoiceDesign subprocess |
-| `.venv_kokoro/` | CPU | Kokoro-82M subprocess |
-| `.venv_avatar/` | 2.5+cu124 | MuseTalk lip-sync |
+All available in ComfyUI at http://localhost:8188 — search "Pipeline" in the node browser.
 
-**Design principle:** `.venv_comfyui` is the main environment. Additional venvs exist only when dependency conflicts make merging impossible. Subprocess isolation is used for conflicting packages. All venvs share model caches via `workspace/.cache/`.
+### Image Generation
 
----
+| Node | Model | Description |
+|------|-------|-------------|
+| **Pipeline Flux 2 — Image** | Flux 2 Dev FP8 (32B) | Ultra-realistic image generation. 1024×1024 default. |
 
-## ComfyUI nodes
+### Video Generation
 
-12 custom nodes in `comfyui/custom_nodes/comfyui-pipeline/`:
+| Node | Model | Description |
+|------|-------|-------------|
+| **Pipeline Wan 2.2 — Text to Video** | Wan 2.2 14B MoE FP8 | Text → video. Dual-expert (high/low noise). Lightning LoRA 4-step option. |
+| **Pipeline Wan 2.2 — Image to Video** | Wan 2.2 14B MoE FP8 | Image + text → animated video. Uses CLIP Vision. |
 
-### Audio/Video
+### TTS (7 engines)
+
+| Node | Model | Languages | Voice source | Quality |
+|------|-------|-----------|-------------|---------|
+| **Pipeline TTS — Qwen3** | Qwen3 VoiceDesign 1.7B | 10 langs | Text prompt (voice design) | Best FR |
+| **Pipeline TTS — Voxtral** | Voxtral 4B (Mistral) | 9 langs | 20 presets + ref audio | NC license |
+| **Pipeline TTS — XTTS2** | Coqui XTTS2 | 17 langs | Reference WAV (clone) | Average |
+| **Pipeline TTS — F5** | F5-TTS v1 | English | Reference WAV | Good EN |
+| **Pipeline TTS — Chatterbox** | Chatterbox | English | Reference WAV | Good EN |
+| **Pipeline TTS — Kokoro** | Kokoro-82M | 9 langs | 55 predefined voices | Fast |
+| **Pipeline TTS — Dialogue** | Multi-backend | All | JSON dialogue script | Multi-speaker |
+
+### Audio & Text
 
 | Node | Description |
 |------|-------------|
 | **Pipeline Video Load** | Download YouTube/TikTok + extract audio |
 | **Pipeline Separator** | Demucs vocal/background separation |
-| **Pipeline ASR** | Whisper transcription with word timestamps |
-| **Pipeline Subtitles** | Forced alignment + ASS/SRT generation |
-
-### Text
-
-| Node | Description |
-|------|-------------|
-| **Pipeline Lang Detect** | Auto-detect language (langdetect) |
+| **Pipeline ASR** | Whisper large-v3 transcription with word timestamps |
+| **Pipeline Lang Detect** | Auto-detect language |
 | **Pipeline Translate** | M2M100 or Ollama translation |
 | **Pipeline Reformulate** | Ollama text reformulation |
-
-### TTS (one node per backend)
-
-| Node | Model | Languages | Voice source |
-|------|-------|-----------|-------------|
-| **Pipeline TTS — XTTS2** | Coqui XTTS2 | 17 languages | Reference WAV (clone) |
-| **Pipeline TTS — F5** | F5-TTS v1 | English | Reference WAV (clone) |
-| **Pipeline TTS — Chatterbox** | Chatterbox | English | Reference WAV (subprocess) |
-| **Pipeline TTS — Qwen3** | Qwen3 VoiceDesign | 10 languages | Text description (no ref needed) |
-| **Pipeline TTS — Kokoro** | Kokoro-82M | 9 languages | 55 predefined voices |
-
-**Voice design workflow:** Use Qwen3 to generate a voice you like (stochastic, one-shot). Save the WAV. Use XTTS2 to clone that voice consistently across all runs.
-
-**Qwen3 presets:** `reporter_sobre`, `reporter_bfm`, `reporter_dynamique`, `reporter_sharp` — validated French reporter voices in `workspace/input/voices/qwen3_presets/`.
-
-### VRAM management
-
-All in-process nodes integrate `comfy.model_management`:
-- `free_memory()` before loading models (signals VRAM needs to ComfyUI)
-- `soft_empty_cache()` after inference (cleanup for next node)
-- XTTS2/F5: offload to CPU after use (`model.to("cpu")`)
-- Whisper: `unload_model()` (CTranslate2 custom allocator)
-- M2M100: `.to("cpu")` after translation
-
-This prevents OOM when chaining TTS → LTX-2.3 (23.8 GB staged).
-
-### Programmatic execution
-
-```bash
-# Queue a saved workflow via API
-python comfyui/run_workflow.py comfyui/user/default/workflows/my_workflow.json
-
-# Dry-run (print API format without submitting)
-python comfyui/run_workflow.py my_workflow.json --dry-run
-```
-
-`run_workflow.py` handles ComfyUI components (packed subgraphs), V3 dynamic combos, and Reroute bypass.
+| **Pipeline Subtitles** | Forced alignment + ASS/SRT generation (hormozi style) |
 
 ---
 
-## Legacy CLI pipeline
+## Dialogue System (Relay-Frame Technique)
 
-The original CLI interface. Still functional, useful for testing individual bricks.
+Produces multi-speaker animated conversations for TikTok/Shorts:
+
+```
+Scene Image → [Speaker A voice] → LTX video A →
+              Extract last frame →
+              [Speaker B voice] → LTX video B →
+              Extract last frame →
+              [Speaker A voice] → LTX video C →
+              ... → FFmpeg concat → Final dialogue
+```
+
+Each speaker has a distinct AI voice. The last frame of each segment becomes the first frame of the next, ensuring visual continuity.
+
+### Project Structure
+
+```
+projects/
+├── fraise_vs_avocat/          # "Les Fruits de l'Amour"
+│   ├── config.json            # Speakers, image prompt, LTX config
+│   ├── script_s01e01.json     # Dialogue script (12 lines, ~31s)
+│   ├── segments/s01e01/       # Individual video segments
+│   └── output/                # Final concatenated video
+│
+└── bebe_animaux/              # "Pawfect Drama"
+    ├── config.json            # 4 speakers (Kiwi, Pepper, Luna, Mango)
+    ├── script_s01e01.json     # Dialogue script (14 lines, ~40s)
+    └── ...
+```
+
+### Running a project
+
+```bash
+source .venv_comfyui/bin/activate
+
+# Generate episode (image + all TTS + all LTX segments + concat)
+python generate_project.py --project fraise_vs_avocat --episode s01e01
+
+# Resume from line 5 if interrupted
+python generate_project.py --project fraise_vs_avocat --episode s01e01 --start-from 5
+
+# Skip image generation (reuse existing scene.png)
+python generate_project.py --project bebe_animaux --episode s01e01 --skip-image
+```
+
+---
+
+## Short Dubbing Pipeline
+
+Dubs a YouTube Short with new voice, subtitles, and optional AI presenter:
+
+```bash
+python orchestrate_short.py \
+  --url "https://www.youtube.com/shorts/VIDEO_ID" \
+  --tts-backend qwen3 --qwen3-preset reporter_sharp --qwen3-seed 46 \
+  --audio-speed 1.05 \
+  --subtitle-mode ass --subtitle-template hormozi \
+  --duration-mode presenter --duration 12 \
+  --presenter-fit-blur
+```
+
+| Flag | Values | Default | Description |
+|------|--------|---------|-------------|
+| `--tts-backend` | `qwen3`, `xtts2` | `qwen3` | TTS engine |
+| `--qwen3-preset` | `reporter_sharp/bfm/dynamique/sobre` | `reporter_sharp` | Voice preset |
+| `--qwen3-seed` | int | `42` | Voice seed (deterministic within session) |
+| `--audio-speed` | float | `1.0` | Post-TTS tempo (1.05 = 5% faster) |
+| `--stretch-mode` | `global`, `per-segment`, `none` | `global` | Audio duration alignment |
+| `--subtitle-mode` | `ass`, `videowizard` | `ass` | Subtitle engine |
+| `--subtitle-template` | `hormozi/mrbeast/viral/...` | `hormozi` | Subtitle style |
+| `--duration-mode` | `full`, `presenter` | `full` | Output duration control |
+| `--presenter-fit-blur` | flag | off | Adapt presenter to blur zone |
+| `--skip-presenter` | flag | off | No AI presenter |
+| `--skip-reformulate` | flag | off | Use raw transcription |
+
+---
+
+## Models Installed
+
+### Image
+
+| Model | Size | VRAM | Description |
+|-------|------|------|-------------|
+| Flux 2 Dev FP8 | 35.5 GB | 12-14 GB (lowvram) | State-of-the-art image generation |
+| Flux 2 text encoder (Mistral 3) | 18 GB | offloaded | Text → image conditioning |
+| Flux 2 VAE | 336 MB | | Image decode |
+
+### Video
+
+| Model | Size | VRAM | Description |
+|-------|------|------|-------------|
+| Wan 2.2 T2V 14B FP8 (high + low noise) | 2× 14.3 GB | ~14 GB each | Text-to-video MoE |
+| Wan 2.2 I2V 14B FP8 (high + low noise) | 2× 14.3 GB | ~14 GB each | Image-to-video MoE |
+| Wan Lightning LoRAs (T2V + I2V) | 4× 1.2 GB | | 4-step fast generation |
+| LTX-2.3 FP8 | ~12 GB | ~23 GB staged | Audio-conditioned video (lip-sync) |
+
+### Audio
+
+| Model | Size | VRAM | Description |
+|-------|------|------|-------------|
+| Whisper large-v3 | ~3 GB | ~3 GB | Speech recognition |
+| Demucs htdemucs_ft | ~1 GB | ~1 GB | Vocal separation |
+| Qwen3 TTS 1.7B VoiceDesign | ~4 GB | ~8 GB | Voice design from text prompt |
+| UMT5-XXL FP8 | 6.7 GB | | Wan text encoder |
+| CLIP Vision H | 1.3 GB | | Wan I2V conditioning |
+
+---
+
+## Voice System
+
+### Voice Design (Qwen3)
+
+Generate voices from text descriptions. 4 validated French reporter presets:
+
+| Preset | Temp | Style |
+|--------|------|-------|
+| `reporter_sobre` | 0.95 | Calm, authoritative |
+| `reporter_bfm` | 1.0 | BFM TV style, punchy |
+| `reporter_dynamique` | 1.0 | Varied intonation |
+| `reporter_sharp` | 1.05 | Sharp, confident, urgent |
+
+### Voice Registry
+
+All generated voices are logged in `workspace/voices/registry.json` with seed, preset, and sample WAV path.
+
+```bash
+# Generate 10 voice samples
+python generate_voice_samples.py --preset reporter_sharp --seeds 42-51
+
+# Samples in workspace/voices/samples/
+# Registry in workspace/voices/registry.json
+```
+
+### Seed Determinism
+
+- **Same session** (model loaded once): seed IS deterministic (byte-identical)
+- **Between sessions** (model reloaded): seed gives similar but NOT identical voice
+- For cross-session consistency: save the WAV and use voice cloning (XTTS2 or future Voxtral)
+
+---
+
+## Blur Zone Detection
+
+Automatically detects blur zones in YouTube Shorts (top/bottom blur bands):
+
+```bash
+python shared/blur_detect.py workspace/input/downloads/VIDEO.mp4
+# Output: top_y=549, bottom_y=1371, center_h=822
+```
+
+Used by `orchestrate_short.py` to adapt:
+- Crop dimensions (no content loss)
+- Presenter video resolution (`--presenter-fit-blur`)
+- Subtitle positioning
+
+---
+
+## Environments
+
+| Env | Size | Purpose |
+|-----|------|---------|
+| `.venv_comfyui/` | 11 GB | **Primary** — ComfyUI + all in-process models |
+| `.venv/` | 7.1 GB | Legacy CLI + Chatterbox TTS |
+| `.venv_qwen_tts/` | 5.9 GB | Qwen3 VoiceDesign (transformers 4.57.3) |
+| `.venv_kokoro/` | 5.1 GB | Kokoro-82M (torch CPU) |
+| `.venv_voxtral/` | 9.6 GB | Voxtral TTS 4B (vllm, WIP) |
+| `.venv_avatar/` | 6.0 GB | MuseTalk lip-sync |
+| `.venv_echomimic/` | 7.7 GB | EchoMimic V2 semi-body |
+
+All model caches are on SSD at `workspace/.cache/` (~123 GB). Environment variables in `~/.bashrc`:
+```bash
+HF_HOME=/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/huggingface
+TORCH_HOME=/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/torch
+PIP_CACHE_DIR=/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/pip
+```
+
+---
+
+## VRAM Management
+
+All in-process nodes integrate `comfy.model_management`:
+- `free_memory()` before loading (signals VRAM needs to ComfyUI)
+- `soft_empty_cache()` after inference
+- XTTS2/F5/M2M100: `.to("cpu")` after use
+- Whisper: `unload_model()` (CTranslate2)
+
+Wan 2.2 MoE: high/low noise experts load **sequentially** (~14 GB each), not simultaneously.
+
+---
+
+## Subtitle Engines
+
+| Engine | Method | Templates |
+|--------|--------|-----------|
+| **ASS** (FFmpeg) | Hardcoded burn-in | hormozi, tiktok, youtube, minimal |
+| **VideoWizard** (Remotion) | React animated | hormozi, hormoziemoji, mrbeast, viral, hyperdynamic, minimal, modern |
+
+---
+
+## Quick Start
+
+```bash
+# 1. Launch ComfyUI
+bash launch_comfyui.sh  # → http://localhost:8188
+
+# 2. Dub a YouTube Short
+source .venv_comfyui/bin/activate
+python orchestrate_short.py --url "https://youtube.com/shorts/VIDEO_ID" --skip-presenter
+
+# 3. Generate an animated dialogue
+python generate_project.py --project fraise_vs_avocat --episode s01e01
+
+# 4. Generate voice samples
+python generate_voice_samples.py --preset reporter_sharp --seeds 42-51
+
+# 5. Test image generation (Flux 2)
+python generate_flux2_tests.py
+
+# 6. Programmatic ComfyUI workflow
+python comfyui/run_workflow.py comfyui/user/default/workflows/my_workflow.json
+```
+
+---
+
+## Legacy CLI Pipeline
+
+The original CLI interface (bricks 01-09). Still functional for standalone testing.
 
 ```bash
 source .venv/bin/activate
-
-# Full pipeline
-python orchestrator.py --no-pause
-
-# Resume from step 4
-python orchestrator.py --job-id <id> --start-from 4
-
-# Individual bricks
 python 01_separator/separator.py --video input.mp4 --job-id test
 python 02_asr/asr.py --audio vocals.wav --lang fr --job-id test
-python 03_translator/translator.py --transcript transcript.json --src-lang fr --tgt-lang en --job-id test
-python 04_tts/tts.py --translated translated_en.json --reference ref_voice.wav --tgt-lang en --job-id test
-python 05_aligner/aligner.py --audio dubbed.wav --text translated_en.json --lang en --job-id test
+python 05_aligner/aligner.py --audio dubbed.wav --text translated.json --lang fr --job-id test
 python 06_renderer/renderer.py --video input.mp4 --dubbed dubbed.wav --background bg.wav --subs subs.ass --job-id test
 python 07_videowizard/videowizard.py --clean-video clean.mp4 --segments segments.json --job-id test --template hormozi
 ```
-
-### Brick contract
-
-| Brick | Function | Returns |
-|-------|----------|---------|
-| `01_separator` | `separate(video_path, job_id)` | `SeparateResult` |
-| `02_asr` | `transcribe(audio_path, job_id, language)` | `TranscribeResult` |
-| `03_translator` | `translate(transcript_path, job_id, src, tgt)` | `TranslateResult` |
-| `04_tts` | `synthesize(translated_path, job_id, ref, lang)` | `SynthesizeResult` |
-| `05_aligner` | `align(audio_path, text_path, job_id, lang, style)` | `AlignResult` |
-| `06_renderer` | `render(video, dubbed, bg, subs, job_id, ...)` | `RenderResult` |
-| `07_videowizard` | `render_with_subtitles(clean_video, segments, job_id, template)` | `VideoWizardResult` |
-
-Types in `shared/models.py`. Config in `shared/config.py` (env var overrides).
-
----
-
-## Subtitle engines
-
-### ASS (FFmpeg burn-in)
-
-Built-in, no external dependency. Styles: `hormozi` (word-level pop animation + color cycling), `tiktok`, `youtube`, `minimal`.
-
-### VideoWizard (Remotion/React)
-
-Animated templates rendered server-side via Remotion. Templates: `hormozi`, `hormoziemoji`, `mrbeast`, `mrbeastemoji`, `viral`, `hyperdynamic`, `minimal`, `modern`, `highlight`, `colorshift`.
-
-Requires Node.js + Remotion server (`video_wizard_test/`).
-
----
-
-## Video layout (9:16, 1080x1920)
-
-```
-y=0    ┌──────────────────────┐
-       │   BLUR ZONE (656px)  │ ← Presenter overlay or blur
-       │                      │
-y=656  ├──────────────────────┤
-       │  CENTER ZONE (608px) │ ← Original content (preserved)
-       │                      │
-y=1264 ├──────────────────────┤
-       │   BLUR ZONE (656px)  │ ← Subtitles + emojis
-       │                      │
-y=1920 └──────────────────────┘
-```
-
-The renderer crops the center zone from the source video, creates a blurred full-frame background, overlays the center, then burns subtitles in the lower zone. Optional presenter video is scaled and centered in the upper zone.
-
----
-
-## Installation
-
-### ComfyUI environment (primary)
-
-```bash
-python3 -m venv .venv_comfyui && source .venv_comfyui/bin/activate
-
-# Core
-pip install torch==2.11.0+cu128 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
-pip install -r comfyui/requirements.txt
-
-# Pipeline deps
-pip install faster-whisper demucs f5-tts TTS transformers sentencepiece \
-            langdetect soundfile yt-dlp accelerate
-```
-
-### Legacy CLI environment
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-bash 04_tts/install_chatterbox.sh
-pip install -r 05_aligner/requirements.txt
-```
-
-### System deps
-
-```bash
-sudo apt install ffmpeg sox libsox-dev
-```
-
-### Launch ComfyUI
-
-```bash
-bash launch_comfyui.sh   # → http://localhost:8188
-```
-
----
-
-## Workspace structure
-
-```
-workspace/
-├── .cache/                          # Shared model weights (~25 GB)
-│   ├── huggingface/                 # HF_HOME (Whisper, NLLB, transformers)
-│   ├── torch/                       # TORCH_HOME (Demucs)
-│   ├── tts/                         # Coqui XTTS2
-│   ├── whisper/                     # faster-whisper models
-│   ├── comfyui/                     # ComfyUI checkpoints, LoRAs, VAE
-│   └── twemoji/                     # Twemoji SVGs (on-demand)
-├── input/
-│   ├── voices/qwen3_presets/        # Validated voice references
-│   ├── downloads/                   # yt-dlp cache
-│   └── avatar/                      # Face references (MuseTalk, EchoMimic)
-├── intermediate/<job_id>/
-│   ├── state.json                   # Resume state
-│   ├── vocals.wav, background.wav   # Step 1
-│   ├── source_transcript.json       # Step 2
-│   ├── dubbed_audio.wav             # Step 4
-│   ├── subtitles.ass, .srt          # Step 5
-│   ├── emojis.json                  # Step 5
-│   ├── videowizard_segments.json    # Step 5
-│   └── clean_dubbed.mp4             # Step 6 (for videowizard)
-└── output/
-    ├── <job_id>_dubbed.mp4          # ASS render
-    └── <job_id>_hormozi_dubbed.mp4  # VideoWizard render
-```
-
----
-
-## Configuration
-
-### `config.yaml` (CLI orchestrator)
-
-Full reference for the legacy CLI pipeline. Key sections: `input`, `models`, `tts`, `subtitles`, `emojis`, `audio`, `video_layout`, `output`, `avatar`, `echomimic`.
-
-### `shared/config.py`
-
-Single source of truth for defaults. All values overridable via environment variables:
-
-```bash
-ASR_MODEL=large-v3
-TRANSLATOR_BACKEND=nllb          # nllb | ollama
-NLLB_MODEL=facebook/nllb-200-3.3B
-OLLAMA_MODEL=llama3.1:8b
-TTS_MAX_CHARS_PER_CHUNK=120
-BGM_VOLUME=0.07
-VOICE_VOLUME=1.15
-```
-
-### VRAM budget (RTX 3090 24 GB)
-
-| Model | VRAM | Offloaded after use |
-|-------|------|-------------------|
-| Demucs htdemucs_ft | ~1 GB | Subprocess (auto) |
-| Whisper large-v3 | ~3 GB | `unload_model()` |
-| M2M100-418M | ~0.8 GB | `.to("cpu")` |
-| XTTS2 | ~2 GB | `.to("cpu")` |
-| F5-TTS | ~1.5 GB | `.to("cpu")` |
-| LTX-2.3 (video gen) | ~23.8 GB | ComfyUI managed |
-
-Sequential pipeline: each model loads, runs, offloads. Peak VRAM = single largest model.
