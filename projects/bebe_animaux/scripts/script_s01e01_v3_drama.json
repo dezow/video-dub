@@ -1,0 +1,142 @@
+{
+  "episode": "s01e01",
+  "title": "Le Secret de Kiwi",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "COLD OPEN CONFESSIONNAL — Luna seule, face caméra, dans un petit confessionnal rose décoré de cœurs. Elle raconte ce qui s'est passé aujourd'hui à la récré.",
+      "image_prompt": "Vertical 9:16 medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, intimate pink lighting. A small confessional booth decorated with pastel pink curtains, tiny heart stickers on the walls, and a neon pink heart-shaped light glowing above. A glamorous baby bunny with a perfectly round white fluffy head, impossibly long upright ears with pink satin insides, enormous sparkly violet anime eyes with star-shaped highlights, long curled eyelashes, tiny pink heart-shaped nose, petite elegant body with pure white fur, sparkling silver tiara, miniature pink tutu — she sits on a tiny pink cushion, leaning forward conspiratorially toward the camera with wide excited eyes and a delighted smile. Warm intimate pink glow.",
+      "image_seed": 860,
+      "ltx_prompt": "The baby bunny sits in the confessional and speaks directly to camera with sweet excitement. Her mouth opens and closes with visible lip movements synchronized with speech. Her enormous violet eyes sparkle. Her long ears bounce as she talks. The pink heart light glows softly above. Intimate warm energy. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "luna",
+          "text": "Bon, vous allez genre pas me croire, mais aujourd'hui à la récré il s'est passé un truc de ouf. En vrai c'était le truc le plus mignon et le plus dramatique en même temps, j'vous jure."
+        },
+        {
+          "speaker": "luna",
+          "text": "Faut que je vous raconte depuis le début sinon vous allez rien capter à cette histoire. Accrochez-vous parce que c'est du lourd."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "FLASHBACK — Plan large de la cour de récré, matin. Luna arrive et découvre un mot dans son casier. Elle est seule.",
+      "image_prompt": "Vertical 9:16 medium shot, hyper-cute 3D kawaii render, clay-like matte texture, warm morning sunlight. A colorful pastel school playground with rainbow-striped walls, tiny lockers in a row, a slide, swings, and flower beds. A glamorous baby bunny with perfectly round white fluffy head, long upright ears, enormous sparkly violet anime eyes, tiara, pink tutu — she stands in front of an open pastel-blue locker holding a small folded pink heart-shaped note, staring at it with wonder, mouth forming a surprised O shape. Golden morning sunlight streams from the left. Scattered tiny heart confetti on the ground. No other characters visible. Quiet morning atmosphere.",
+      "image_seed": 861,
+      "ltx_prompt": "The baby bunny stands at her locker holding a heart-shaped note. Her mouth opens and closes with visible lip movements. Her violet eyes widen with wonder. She turns the note over carefully in her paws. Golden morning light shifts gently. Heart confetti sits still on the ground. Her ears perk up with excitement. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "luna",
+          "text": "Ce matin en arrivant à la récré, j'ai trouvé un petit mot rose en forme de cœur dans mon casier. Et dessus c'était écrit : tu es la plus belle étoile de toute la cour. Genre, j'étais choquée !"
+        },
+        {
+          "speaker": "luna",
+          "text": "Et là j'ai fait genre oh mon dieu c'est trop chou, mais dans ma tête j'étais là en mode : c'est qui, c'est qui, c'est quiiiii ?"
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "PEPPER OBSERVE — Gros plan sur Pepper, caché derrière le toboggan, furieux et jaloux. Il a vu Luna trouver le mot.",
+      "image_prompt": "Vertical 9:16 close-up, hyper-cute 3D kawaii render, clay-like matte texture, moody green shadow lighting. A fluffy baby red panda with a round reddish-orange face, distinctive dark brown raccoon-like eye patches, small pointed snout with tiny pink nose, enormous angry golden-amber anime eyes burning with jealous fire, chubby body with thick reddish-orange fur, massive bushy striped tail puffed up with rage, tiny black leather vest with silver studs — he fills most of the frame, peeking from behind a large colorful pastel slide. His tiny paws grip the slide edge. His ears are flattened with anger. His tail is bristled and enormous. Background: blurred playground with hints of the bunny far away.",
+      "image_seed": 862,
+      "ltx_prompt": "The grumpy baby red panda peeks from behind the slide and speaks to himself with jealous fury. His mouth opens and closes with visible lip movements. His golden eyes burn. His massive tail bristles and puffs. His paws grip tighter. Moody green-tinted shadows shift on his face. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "pepper",
+          "text": "Un mot d'amour dans son casier ? C'est dead ça. C'est forcément le nouveau là, Mango, il débarque et il se croit tout permis, ça me trigger grave."
+        },
+        {
+          "speaker": "pepper",
+          "text": "Luna et moi c'est peut-être fini, OK, j'ai capté, mais ça veut pas dire que n'importe qui peut débarquer et lui écrire des mots d'amour, c'est un red flag."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "LE VRAI AUTEUR — Gros plan sur Kiwi, caché derrière un buisson de fleurs, terrorisé. C'est lui qui a écrit le mot mais il n'a pas osé signer.",
+      "image_prompt": "Vertical 9:16 close-up, hyper-cute 3D kawaii render, clay-like matte texture, soft warm dappled lighting through leaves. A tiny baby koala with an oversized round fluffy gray head, enormous sparkly dark brown anime eyes overflowing with anxiety, big round black shiny nose trembling, tiny round ears with pink insides flattened against his head in fear, small plump body with soft gray fur, clutching a heart-shaped eucalyptus leaf tightly against his chest like armor, tiny yellow knitted scarf wrapped snugly — he hides behind a flowering pastel-green bush, peering out with only his enormous worried eyes and the top of his gray head visible above the leaves. Dappled golden light through foliage above.",
+      "image_seed": 863,
+      "ltx_prompt": "The tiny baby koala hides behind a bush and whispers to camera with terrified sincerity. His mouth barely opens with trembling lip movements. His enormous watery brown eyes blink nervously. His eucalyptus leaf heart trembles against his chest. Dappled leaf shadows sway gently on his fur. A sparkly tear forms in the corner of his eye. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "kiwi",
+          "text": "C'est moi qui ai écrit le mot, mais j'ai pas signé parce que j'avais beaucoup trop peur, tu vois. Si Luna savait que c'était moi, elle se moquerait sûrement."
+        },
+        {
+          "speaker": "kiwi",
+          "text": "Je suis le plus petit de la récré, je suis pas cool comme Mango, je suis pas fort comme Pepper. En vrai moi je suis juste... Kiwi, quoi."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "L'ARRIVÉE DE MANGO — Plan moyen, Mango entre dans la cour nonchalamment. Luna court vers lui avec le mot. Malentendu.",
+      "image_prompt": "Vertical 9:16 medium shot, hyper-cute 3D kawaii render, clay-like matte texture, bright cheerful daylight. A colorful pastel playground. On the right, a cool baby fox with sleek orange-and-white face, sharp triangular snout, small black nose, half-closed confident teal anime eyes, large pointed ears tilted back, lean angular body with orange fur and white chest patch, tiny dark green hoodie with hood down — walking in casually with paws in hoodie pockets. On the left, rushing toward him, a glamorous baby bunny with white fluffy head, long upright ears bouncing, violet eyes wide with excitement, tiara, pink tutu — waving the pink heart note enthusiastically. Between them: the colorful playground equipment. Bright cheerful lighting.",
+      "image_seed": 864,
+      "ltx_prompt": "The baby fox walks in casually and the baby bunny bounces toward him waving a note. Both have visible mouth movements. The fox responds with calm half-closed eyes. The bunny gestures excitedly with the note. Bright playground colors. Swings sway gently in background. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "luna",
+          "text": "Mango ! Mango ! Attends regarde ce que j'ai trouvé dans mon casier, c'est trop mignon ! Genre c'est toi qui l'as écrit, avoue, no cap ?"
+        },
+        {
+          "speaker": "mango",
+          "text": "Euh, non c'est pas moi du tout hein ! Mais j'avoue c'est plutôt bien trouvé. Quelqu'un a du game ici, clairement."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "CONFESSIONNAL PEPPER — Pepper seul dans le confessionnal, fumant de jalousie. Éclairage rouge-orange rageur.",
+      "image_prompt": "Vertical 9:16 medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, angry red-orange dramatic lighting. The confessional booth but with warmer angry lighting — red-orange glow replacing the pink. A fluffy baby red panda with round reddish-orange face, raccoon eye patches, enormous furious golden-amber anime eyes, tiny pink nose flared, chubby body, massive bristled bushy tail taking up half the frame, black leather vest — he sits on the cushion with arms crossed tight, leaning forward aggressively toward camera, practically vibrating with rage. The neon heart sign behind him flickers between pink and angry orange.",
+      "image_seed": 865,
+      "ltx_prompt": "The baby red panda sits in the confessional fuming with jealous rage. His mouth opens and closes with visible angry lip movements. His golden eyes blaze. His massive tail bristles and swishes. His arms are crossed tight. The neon sign flickers between pink and orange. Red-orange lighting pulses with his anger. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "pepper",
+          "text": "C'est insupportable frère ! Elle court vers lui comme si c'était une star ou je sais pas quoi. Moi j'étais là avant, moi je la connais depuis toujours, c'est chaud !"
+        },
+        {
+          "speaker": "pepper",
+          "text": "Et en plus il fait genre oh c'est pas moi, trop modeste et tout. Pfff j'y crois pas une seconde. Je suis sûr que c'est lui et je vais le prouver."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "LE COURAGE DE KIWI — Plan serré, Kiwi sort de sa cachette et s'avance tremblant vers le groupe. Moment de bravoure pure. Éclairage doré héroïque.",
+      "image_prompt": "Vertical 9:16 low-angle close-up, hyper-cute 3D kawaii render, clay-like matte texture, golden hour heroic lighting. A tiny baby koala with oversized round fluffy gray head, enormous sparkly dark brown anime eyes wide with determination despite his terror, big round black shiny nose quivering, tiny round ears perked forward bravely, small plump body with soft gray fur, heart-shaped eucalyptus leaf clutched in one trembling paw at his side, tiny yellow knitted scarf slightly askew — shot from a slight low angle making him look small but heroic. He steps forward alone, his shadow stretching long behind him. Golden sunset light creates a warm halo around his fluffy head. Background: three blurred colorful shapes (bunny, fox, red panda) watching from far away. Maximum emotional lighting.",
+      "image_seed": 866,
+      "ltx_prompt": "The tiny baby koala steps forward with trembling courage. His mouth opens and closes with visible lip movements in a shaky but determined voice. His enormous teary eyes sparkle with bravery. His eucalyptus leaf trembles in his paw. Golden sunset light halos his fluffy gray head. His tiny yellow scarf flutters. Three blurred shapes watch from background. His shadow stretches long behind him. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "kiwi",
+          "text": "Attendez ! S'il vous plaît attendez tous ! C'est moi qui ai écrit le mot dans le casier de Luna. C'est moi, Kiwi. J'aurais dû signer mais j'avais trop trop la peur."
+        },
+        {
+          "speaker": "kiwi",
+          "text": "Luna, je sais que je suis petit et que je suis pas très courageux d'habitude. Mais je te jure, ce que j'ai écrit dans le mot, chaque mot c'est la vérité je te jure."
+        }
+      ]
+    },
+    {
+      "scene_id": 8,
+      "description": "CONFESSIONNAL LUNA — Retour confessionnal. Luna conclut l'épisode avec émotion, donne envie de voir la suite.",
+      "image_prompt": "Vertical 9:16 medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, warm emotional pink-gold lighting. The confessional booth with warm golden-pink lighting — softer and more emotional than scene 1. A glamorous baby bunny with perfectly round white fluffy head, long upright ears slightly drooped with genuine emotion, enormous sparkly violet anime eyes glistening with real tears of tenderness, tiara slightly tilted, pink tutu — she sits on the pink cushion, both paws pressed against her heart, looking directly at camera with a genuine touched expression. Not her usual confident self — genuinely moved. The neon heart glows warm gold behind her.",
+      "image_seed": 867,
+      "ltx_prompt": "The baby bunny sits in the confessional genuinely moved. Her mouth opens and closes with visible lip movements, voice slightly trembling with emotion. Her violet eyes glisten with tender tears. Her paws press against her heart. Her usually confident expression is replaced by genuine vulnerability. The neon heart glows warm gold. Emotional warm lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "luna",
+          "text": "Et là, quand Kiwi a dit ça devant tout le monde, j'ai senti mon petit cœur de lapine faire un truc bizarre. Genre un truc que j'avais jamais ressenti avant, c'est ouf."
+        },
+        {
+          "speaker": "luna",
+          "text": "Est-ce que je vais lui répondre ? Vous le saurez dans le prochain épisode. Mais entre nous... je crois que j'ai un peu rougi sous mes poils blancs, j'avoue."
+        }
+      ]
+    }
+  ]
+}

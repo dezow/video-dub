@@ -1,32 +1,83 @@
 {
   "episode": "s01e02",
-  "title": "Le Triangle Amoureux",
-  "lines": [
-    {"speaker": "luna", "text": "Mango, tu veux venir jouer avec moi ?"},
-    {"speaker": "mango", "text": "Ouais, pourquoi pas."},
-    {"speaker": "pepper", "text": "Attends, c'est quoi ce plan ?"},
-    {"speaker": "kiwi", "text": "Luna, je... je t'avais préparé un dessin..."},
-    {"speaker": "luna", "text": "Oh c'est mignon Kiwi ! Pose-le là, je regarderai plus tard."},
-    {"speaker": "kiwi", "text": "Plus tard..."},
-    {"speaker": "pepper", "text": "Eh Mango, c'est mon arbre ça. Trouve ton propre arbre."},
-    {"speaker": "mango", "text": "Il y a plein d'arbres ici mec, calme-toi."},
-    {"speaker": "pepper", "text": "Je suis très calme."},
-    {"speaker": "luna", "text": "Les garçons, arrêtez. On peut tous partager l'arbre."},
-    {"speaker": "pepper", "text": "Je partage pas."},
-    {"speaker": "mango", "text": "C'est ton problème."},
-    {"speaker": "kiwi", "text": "Et si on allait plutôt au ruisseau ?"},
-    {"speaker": "luna", "text": "Bonne idée Kiwi ! Mango, tu viens ?"},
-    {"speaker": "kiwi", "text": "En fait je pensais juste nous deux..."},
-    {"speaker": "luna", "text": "Plus on est de fous, plus on rit ! Allez tout le monde !"},
-    {"speaker": "pepper", "text": "Moi je viens pas. Et toi non plus Mango."},
-    {"speaker": "mango", "text": "Essaie de m'en empêcher."},
-    {"speaker": "pepper", "text": "Oh, c'est un défi ?"},
-    {"speaker": "luna", "text": "Les garçons. Sérieusement."},
-    {"speaker": "kiwi", "text": "Je crois que je vais retourner derrière mon arbre."},
-    {"speaker": "luna", "text": "Kiwi, attends ! Ton dessin est vraiment beau en fait."},
-    {"speaker": "kiwi", "text": "C'est... c'est vrai ?"},
-    {"speaker": "pepper", "text": "C'est pas parce qu'il dessine bien qu'il est intéressant."},
-    {"speaker": "mango", "text": "Toi t'es pas intéressant du tout et t'as rien à montrer."},
-    {"speaker": "pepper", "text": "OK ça c'est la guerre."}
+  "title": "La Réponse de Luna",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "CONFESSIONNAL KIWI — Le lendemain. Kiwi seul dans le confessionnal, stressé mais plein d'espoir.",
+      "image_prompt": "Vertical 9:16 medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, warm golden-pink lighting. The confessional booth with soft warm lighting. A tiny baby koala with oversized round fluffy gray head, enormous sparkly dark brown anime eyes wide with nervous hope, big round black shiny nose, tiny yellow knitted scarf, clutching his heart-shaped eucalyptus leaf — sitting on the pink cushion, fidgeting nervously, looking at camera with a mix of terror and excitement. Neon heart glowing above.",
+      "image_seed": 870,
+      "ltx_prompt": "The tiny baby koala sits in the confessional fidgeting nervously. His mouth opens and closes with visible lip movements. His eyes alternate between hope and terror. His eucalyptus leaf trembles. The neon heart glows warmly. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "kiwi", "text": "Bon, hier j'ai fait le truc le plus courageux de toute ma vie, j'ai avoué que c'était moi le mot. Et Luna, elle a rien dit. Genre elle a juste souri et elle est partie."},
+        {"speaker": "kiwi", "text": "Et du coup là j'ai pas dormi de la nuit, j'arrête pas de me demander si ce sourire c'était un bon signe ou si elle se moquait de moi dans sa tête."}
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "LA RÉCRÉ — Plan large. Luna est entourée de Mango et Pepper qui essaient tous les deux de lui parler. Kiwi observe de loin.",
+      "image_prompt": "Vertical 9:16 medium-wide shot, hyper-cute 3D kawaii render, clay-like matte texture, bright playground lighting. A colorful pastel playground. Center: a glamorous baby bunny with white fluffy head, violet eyes, tiara, pink tutu — sitting on a bench looking amused. Left: a fluffy baby red panda with reddish-orange face, raccoon eye patches, angry golden eyes, leather vest — leaning toward her talking intensely. Right: a cool baby fox with orange face, teal eyes, green hoodie — leaning casually against the bench. Far background: a tiny gray koala shape watching from behind a bush. Dramatic triangle composition.",
+      "image_seed": 871,
+      "ltx_prompt": "Three baby animals around a bench. The red panda talks intensely on the left. The fox leans casually on the right. The bunny in the center looks between them amused. In the far background the tiny koala watches. All have visible mouth movements. Bright playground lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "pepper", "text": "Luna, j'ai réfléchi et j'ai décidé de te laisser une deuxième chance. Genre je suis prêt à oublier le passé si tu reviens."},
+        {"speaker": "mango", "text": "Oh c'est trop mignon, le panda roux qui fait sa déclaration devant tout le monde. T'as pas un peu chaud là, frère ?"}
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "CONFRONTATION — Gros plan sur Pepper et Mango face à face. Luna entre eux, exaspérée mais secrètement ravie.",
+      "image_prompt": "Vertical 9:16 tight two-shot, hyper-cute 3D kawaii render, clay-like matte texture, dramatic split lighting. Left: a fluffy baby red panda with reddish-orange face, raccoon eye patches, enormous furious golden-amber eyes, black leather vest, massive bristled tail — leaning forward aggressively. Right: a cool baby fox with sleek orange face, teal eyes now fully open with challenge, green hoodie — standing firm with a smirk. Between them blurred: hint of white bunny ears and violet eyes watching with delight. Orange-teal split lighting creating dramatic contrast.",
+      "image_seed": 872,
+      "ltx_prompt": "The red panda and fox face each other in confrontation. Both have visible mouth movements. The red panda's tail bristles. The fox smirks. Orange-teal split lighting shifts between them. Blurred bunny ears visible between them. Dramatic tension. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "pepper", "text": "Tu me cherches là ? Sérieux tu me cherches ? J'étais là bien avant toi et Luna c'est mon histoire, pas la tienne."},
+        {"speaker": "mango", "text": "Calme-toi le rouquin, j'ai même rien fait. C'est pas ma faute si tout le monde veut traîner avec moi, j'y peux rien."}
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "CONFESSIONNAL LUNA — Luna seule, raconte ce qu'elle a décidé. Moment pivot.",
+      "image_prompt": "Vertical 9:16 medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, warm pink lighting. The confessional booth. A glamorous baby bunny with white fluffy head, long upright ears, enormous sparkly violet anime eyes with a thoughtful expression, tiara, pink tutu — sitting with her chin resting on one paw, looking pensive for once instead of confident. The neon heart glows pink behind her. Softer, more introspective energy than usual.",
+      "image_seed": 873,
+      "ltx_prompt": "The baby bunny sits in the confessional looking unusually thoughtful. Her mouth opens and closes with visible lip movements. Her violet eyes are pensive. She rests her chin on her paw. The neon heart glows softly. A genuine smile slowly forms. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "luna", "text": "Bon OK j'avoue, Pepper et Mango c'est super drôle quand ils se battent pour moi. Mais hier, le truc de Kiwi avec son petit mot, ça m'a fait quelque chose de différent."},
+        {"speaker": "luna", "text": "Les garçons qui font les malins c'est bien, mais un garçon qui tremble en te disant que tu es une étoile, ça c'est... j'sais pas comment dire. C'est touchant, quoi."}
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "LE DESSIN — Plan moyen. Kiwi offre un dessin à Luna sur un banc. Moment intime, les deux seuls.",
+      "image_prompt": "Vertical 9:16 medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, warm golden sunset lighting. A pastel playground bench under a cherry blossom tree with pink petals falling. A tiny baby koala with gray fluffy head, enormous watery brown eyes, yellow scarf — sitting next to a glamorous baby bunny with white fluffy head, violet eyes, tiara — on the bench. The koala holds out a small colorful drawing toward the bunny with trembling paws. Cherry blossom petals drift between them. Warm golden-pink sunset light. Romantic, tender atmosphere.",
+      "image_seed": 874,
+      "ltx_prompt": "The tiny koala and baby bunny sit together on a bench. The koala holds out a drawing with trembling paws. His mouth opens with shy lip movements. Cherry blossom petals drift gently. Golden sunset light shifts warmly. The bunny looks at the drawing with softening eyes. Tender romantic energy. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "kiwi", "text": "Luna, j'ai fait un dessin pour toi. C'est nous deux à la récré, avec des étoiles partout. J'espère que ça te plaît, j'ai passé toute la nuit dessus."},
+        {"speaker": "luna", "text": "Oh Kiwi... c'est genre le plus beau cadeau qu'on m'ait jamais fait. T'es trop chou, sérieusement. Personne avait jamais fait ça pour moi."}
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "CONFESSIONNAL PEPPER — Pepper a tout vu. Il est dévasté mais essaie de garder la face.",
+      "image_prompt": "Vertical 9:16 medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, blue-tinged sad lighting. The confessional booth with cold blue lighting instead of warm pink. A fluffy baby red panda with reddish-orange face, raccoon eye patches, golden-amber eyes now glistening with hurt instead of anger, massive tail drooped flat, leather vest — sitting slumped on the cushion, trying to look tough but clearly devastated. The neon heart behind him flickers dimly.",
+      "image_seed": 875,
+      "ltx_prompt": "The baby red panda sits in the confessional looking devastated. His mouth opens with visible lip movements, voice cracking. His usually angry eyes are now hurt. His massive tail droops flat. He tries to look tough but fails. The neon heart flickers dimly. Blue-tinged sad lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "pepper", "text": "Je comprends pas, c'est le koala qu'elle choisit ? Le koala ? Il fait même pas la moitié de ma taille ! C'est quoi le délire, sérieux ?"},
+        {"speaker": "pepper", "text": "Bon, c'est pas grave hein. Je m'en fiche. Complètement. Genre, totalement. Je vais juste... aller derrière l'arbre deux minutes."}
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "CLIFFHANGER — Gros plan Luna face caméra au confessionnal. Elle annonce sa décision finale.",
+      "image_prompt": "Vertical 9:16 medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, dramatic warm golden lighting. The confessional booth bathed in warm gold. A glamorous baby bunny with white fluffy head, long upright ears perked high, enormous sparkly violet anime eyes with star highlights blazing with confidence, tiara gleaming, pink tutu — leaning forward with a mischievous conspiratorial smile, one paw raised to her lips in a shush gesture. The neon heart glows brilliant gold. Maximum cliffhanger energy.",
+      "image_seed": 876,
+      "ltx_prompt": "The baby bunny leans forward in the confessional with a mischievous smile. Her mouth opens and closes with visible lip movements. She raises a paw to her lips in a shush gesture. Her violet eyes sparkle with mischief. The neon heart blazes gold. She delivers the cliffhanger with dramatic timing. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "luna", "text": "Bon, vous voulez savoir ce que j'ai décidé ? Si je choisis Kiwi, Pepper, ou Mango ? J'avoue que moi-même je suis pas sûre encore."},
+        {"speaker": "luna", "text": "Mais je peux vous dire un truc : demain à la récré, il va se passer quelque chose que personne va oublier. Restez connectés, ça va être le game de l'année !"}
+      ]
+    }
   ]
 }

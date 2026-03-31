@@ -9,9 +9,9 @@
       "image_seed": 850,
       "ltx_prompt": "The baby bunny sits on a pink swing and speaks directly to camera with sweet confidence. Her mouth opens and closes with visible lip movements. She swings very gently. Her tiara sparkles. Her long ears bounce slightly as she talks. Sparkle particles float in the warm golden-pink light. Cotton-candy clouds shift softly behind her. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "luna", "text": "Coucou ! Moi c'est Luna, et je suis la plus belle de toute la récré. C'est pas moi qui le dis, c'est tout le monde."},
-        {"speaker": "luna", "text": "J'adore quand les garçons se disputent pour moi, c'est tellement mignon. Mais chut, faut pas leur dire."},
-        {"speaker": "luna", "text": "Mon secret ? J'ai un tiroir entier rempli de petits mots d'amour. Et j'en ai même pas ouvert la moitié !"}
+        {"speaker": "luna", "text": "Coucou tout le monde ! Moi c'est Luna, et clairement je suis genre la plus belle de toute la récré. C'est pas moi qui le dis hein, c'est littéralement tout le monde."},
+        {"speaker": "luna", "text": "J'adore quand les garçons se disputent pour moi, c'est tellement mignon j'avoue. Mais chut, faut surtout pas leur dire que je sais."},
+        {"speaker": "luna", "text": "Mon petit secret ? J'ai un tiroir entier rempli de petits mots d'amour. Et j'en ai même pas ouvert la moitié, c'est trop ouf !"}
       ]
     },
     {
@@ -21,9 +21,9 @@
       "image_seed": 851,
       "ltx_prompt": "The tiny baby koala peeks from behind a bush and speaks to camera in a shy whisper. His mouth opens and closes with barely visible lip movements. His enormous watery brown eyes blink nervously. His eucalyptus leaf trembles against his chest. Dappled leaf shadows move gently across his gray fur. He ducks slightly behind the bush then peeks back out. Warm golden light. Extremely cute and pathetic energy. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "kiwi", "text": "Euh... bonjour. M-moi c'est Kiwi. Je suis un peu timide, pardon."},
-        {"speaker": "kiwi", "text": "J'aime bien écrire des poèmes dans ma tête, mais je les montre jamais à personne parce que... bah j'ai trop peur."},
-        {"speaker": "kiwi", "text": "Il y a quelqu'un que j'aime beaucoup à la récré. Mais je peux pas dire qui. Enfin... c'est Luna. Oups."}
+        {"speaker": "kiwi", "text": "Euh... bonjour. M-moi c'est Kiwi. Je suis un peu timide, pardon, c'est genre plus fort que moi."},
+        {"speaker": "kiwi", "text": "En vrai j'aime bien écrire des poèmes dans ma tête, mais je les montre jamais à personne parce que bah j'ai trop trop peur qu'on se moque."},
+        {"speaker": "kiwi", "text": "Il y a quelqu'un que j'aime beaucoup à la récré. Mais je peux pas dire qui hein. Enfin... c'est Luna. Oups, c'est sorti tout seul."}
       ]
     },
     {
@@ -33,9 +33,9 @@
       "image_seed": 852,
       "ltx_prompt": "The grumpy baby red panda sits on a tire with arms crossed and speaks to camera with angry energy. His mouth opens and closes with visible lip movements. His golden-amber eyes burn with intensity. His massive bushy tail swishes with irritation. He uncrosses his arms to gesture angrily then crosses them again. Orange-gold lighting shifts warmly. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "pepper", "text": "Ouais salut. C'est Pepper. Et avant que vous demandiez, non, ça va pas."},
-        {"speaker": "pepper", "text": "Luna et moi c'est fini, mais c'est elle qui a tort, pas moi. Elle regrette, j'en suis sûr."},
-        {"speaker": "pepper", "text": "Et si le nouveau renard là essaie quoi que ce soit, il va comprendre pourquoi on m'appelle Pepper. Parce que ça pique."}
+        {"speaker": "pepper", "text": "Ouais salut. Moi c'est Pepper, et avant que vous demandiez, non ça va pas du tout, j'ai les nerfs là."},
+        {"speaker": "pepper", "text": "Luna et moi c'est fini, OK j'ai capté. Mais c'est clairement elle qui a tort, pas moi. En vrai elle regrette, j'en suis sûr."},
+        {"speaker": "pepper", "text": "Et si le nouveau renard là essaie quoi que ce soit, il va comprendre pourquoi on m'appelle Pepper. Parce que ça pique grave."}
       ]
     },
     {
@@ -45,9 +45,9 @@
       "image_seed": 853,
       "ltx_prompt": "The cool baby fox leans against a tree and speaks to camera with laid-back charm. His mouth opens and closes with visible lip movements. His half-closed teal eyes convey effortless confidence. He shrugs one shoulder casually. His pointed ears tilt. Cool teal-green ambient light shifts softly. He looks away briefly then back at camera with a slight smile. Mysterious cool energy. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "mango", "text": "Salut. Mango. Je viens d'arriver, je connais personne, et honnêtement... c'est pas plus mal."},
-        {"speaker": "mango", "text": "On m'a dit qu'il y avait du drama ici. Cool. Moi j'observe, je dis rien, et après je fais ce que je veux."},
-        {"speaker": "mango", "text": "Ah, et apparemment il y a une lapine qui fait tourner toutes les têtes ? On verra bien."}
+        {"speaker": "mango", "text": "Yo ! Moi c'est Mango, je débarque ici, je connais personne et franchement c'est pas plus mal tu vois."},
+        {"speaker": "mango", "text": "On m'a dit qu'il y avait du drama de ouf ici. Genre trop bien, moi j'observe, je dis rien, et après je fais ce que je veux."},
+        {"speaker": "mango", "text": "Ah et apparemment il y a une lapine qui fait tourner toutes les têtes ? Clairement ça promet, on va voir ça."}
       ]
     }
   ]

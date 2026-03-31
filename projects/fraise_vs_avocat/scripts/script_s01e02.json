@@ -1,0 +1,83 @@
+{
+  "episode": "s01e02",
+  "title": "Les Preuves",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "CONFESSIONNAL FRAISE — Elle a les messages, elle jubile. Suite directe du E01.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, dramatic pink neon lighting. The confessional booth. An anthropomorphic strawberry with smooth red strawberry-shaped head, green leaf crown, large green cartoon eyes gleaming with triumph, sparkly pink mini dress, gold hoop earrings — sitting forward, holding up a tiny pink smartphone screen toward camera with a victorious grin. Pink neon CONFESSIONNAL sign glowing behind her. Phone screen illuminates her face from below.",
+      "image_seed": 720,
+      "ltx_prompt": "The strawberry woman sits in the confessional holding up her phone triumphantly. Her mouth opens and closes with visible lip movements. Her green eyes gleam with satisfaction. The phone screen glows. The neon sign pulses behind her. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "fraise", "text": "Bon, vous vous souvenez la dernière fois, j'ai dit que j'avais pas montré les vrais messages ? Bah ce soir c'est le grand soir, j'ai tout sur mon téléphone."},
+        {"speaker": "fraise", "text": "Avocat croit que j'ai oublié, genre il m'a fait son petit numéro de charme et il pense que c'est réglé. Mais non mon chou, c'est loin d'être réglé."}
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "LE SALON — Fraise débarque avec son téléphone. Avocat est tranquille sur le canapé.",
+      "image_prompt": "Vertical 9:16 medium shot, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, dramatic pink-purple lighting. The luxury reality TV loft living room. On the right, an anthropomorphic avocado with dark green avocado-shaped head, brown pit forehead mark, leather jacket, gold chain — lounging on the pink velvet couch with champagne, relaxed. On the left in the doorway, an anthropomorphic strawberry with red strawberry-shaped head, green leaf crown, green eyes blazing, pink dress, gold earrings — standing with phone held up, backlit by hallway light.",
+      "image_seed": 721,
+      "ltx_prompt": "The avocado man lounges on the couch. The strawberry woman stands in the doorway holding her phone up. Both have visible mouth movements. Pink and purple lights shift. Champagne catches the light. Dramatic entrance energy. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "fraise", "text": "Tiens tiens tiens, c'est quoi ça ? Un message de la mangue à minuit avec un emoji cœur flamme ? Tu m'expliques ?"},
+        {"speaker": "avocat", "text": "Attends attends attends, c'est juste un emoji, ça veut rien dire du tout. On parlait de recettes, c'est tout."}
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "GROS PLAN FRAISE — Elle lit les messages à voix haute. Jubilation pure.",
+      "image_prompt": "Vertical 9:16 extreme close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, harsh overhead spotlight. An anthropomorphic strawberry with smooth red head, green leaf crown, large green eyes wide with mock-surprise, sparkly pink dress, gold earrings — filling the frame, reading from her phone with exaggerated expressions. Phone screen glowing on her face. Dark background with single harsh spotlight.",
+      "image_seed": 722,
+      "ltx_prompt": "The strawberry woman reads from her phone with exaggerated mock surprise. Her mouth opens and closes with visible lip movements. Her eyes widen dramatically. Single harsh spotlight. Dark background. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "fraise", "text": "De recettes ? À minuit ? Genre la mangue elle t'écrit tu me manques suivi de trois cœurs et c'est pour parler de guacamole ? Tu me prends pour une confiture ?"},
+        {"speaker": "fraise", "text": "Et celui-là regarde : on se voit demain, emoji lune, emoji flamme. C'est quoi le rapport avec la cuisine ça, j'aimerais bien comprendre ?"}
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "GROS PLAN AVOCAT — Il panique, sa façade craque totalement.",
+      "image_prompt": "Vertical 9:16 extreme close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, unflattering harsh side lighting. An anthropomorphic avocado with dark green head, brown pit forehead mark, panicked brown eyes, crooked aviator sunglasses, rumpled leather jacket, askew gold chain — filling the frame, sweat beads on green forehead, frozen uncomfortable grin. Dark background, harsh side light from left.",
+      "image_seed": 723,
+      "ltx_prompt": "The avocado man in full panic. His mouth opens and closes with visible lip movements. His frozen grin twitches. Sweat beads catch the harsh light. His crooked sunglasses slip. His composure crumbles. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "avocat", "text": "OK écoute, il y a une explication logique, je te jure. Laisse-moi réfléchir deux secondes. C'est vraiment pas ce que tu crois."},
+        {"speaker": "avocat", "text": "La mangue et moi on est juste amis ! On est dans le même groupe de cuisine tropicale, c'est un hobby, un truc super innocent j'te jure."}
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "PLAN SERRÉ — Face à face. La punchline du noyau pourri.",
+      "image_prompt": "Vertical 9:16 tight two-shot, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, dramatic pink-green split lighting. Left: strawberry with red head, green eyes blazing with cold fury, pink dress — leaning in close with devastating calm. Right: avocado with green head, panicked brown eyes, rumpled jacket — leaning back. Their faces nearly touching. Maximum tension.",
+      "image_seed": 724,
+      "ltx_prompt": "Face to face in extreme proximity. She speaks with icy calm. He responds desperately. Both have visible lip movements. Pink-green split lighting shifts. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "fraise", "text": "Un groupe de cuisine tropicale, sérieux c'est la meilleure excuse que t'as trouvé ? La seule explication, c'est que t'es un noyau pourri mon pauvre."},
+        {"speaker": "avocat", "text": "OK ça c'est blessant. Tu sais quoi j'en ai marre, je vais aller faire mon guacamole et toi tu pourras mariner dans ton vinaigre."}
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "CONFESSIONNAL AVOCAT — Seul, il craque. Première fois vulnérable.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, cold blue-green lighting. The confessional booth with cold blue-green lighting. An anthropomorphic avocado with dark green head, brown pit, glistening hurt brown eyes, open leather jacket, dull gold chain — slumped, no longer smirking, genuinely defeated. Neon sign flickering dimly.",
+      "image_seed": 725,
+      "ltx_prompt": "The avocado man sits defeated in the confessional. His mouth opens with visible lip movements. His eyes glisten with hurt. His smirk is gone. The neon sign flickers. Cold lighting. Vulnerable moment. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "avocat", "text": "Bon OK j'avoue, les messages de la mangue c'est pas un truc de cuisine. Mais c'est pas non plus ce que Fraise croit, c'est... compliqué."},
+        {"speaker": "avocat", "text": "Et le pire dans tout ça, c'est que Fraise je l'aime vraiment. Mais je sais pas comment lui dire sans passer pour un guacamole, c'est chaud."}
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "CONFESSIONNAL FRAISE — Cliffhanger. Elle craque aussi mais refuse de le montrer.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm pink-gold emotional lighting. The confessional booth with warm emotional lighting. An anthropomorphic strawberry with red head, green leaf crown, glistening green eyes, pink dress, gold earrings — arms crossed trying to look tough, chin trembling. Neon sign glows warm gold.",
+      "image_seed": 726,
+      "ltx_prompt": "The strawberry woman tries to look tough in the confessional. Her mouth opens with visible lip movements. Arms crossed but chin trembles. Her eyes glisten. She starts tough and ends vulnerable. Warm gold neon. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {"speaker": "fraise", "text": "Voilà, je lui ai tout balancé, c'est fait. Et franchement je regrette rien du tout. Enfin je crois. Non non, je regrette rien, clairement."},
+        {"speaker": "fraise", "text": "Mais entre nous, quand il est parti genre il m'a regardée avec ses petits yeux de noyau triste et... il me manque un peu déjà. Mais ça il le saura jamais."}
+      ]
+    }
+  ]
+}

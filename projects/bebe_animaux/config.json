@@ -28,7 +28,7 @@
       "image_prompt": "Vertical 9:16 close-up, hyper-cute 3D kawaii render, clay-like matte texture. A fluffy baby red panda with round reddish-orange face, dark brown raccoon eye patches, tiny pink nose, enormous angry golden-amber anime eyes with jealous scowl. Chubby body with thick reddish-orange fur, massive bushy striped tail. Tiny black leather vest with silver studs. Arms crossed grumpily. Soft pastel orange and cream background. Warm soft lighting.",
       "image_seed": 802,
       "backend": "qwen3",
-      "instruct": "A grumpy, jealous French boy, around 10 years old. Deep voice for his age, territorial, possessive. Speaks with angry short bursts. Like a dramatic child throwing a tantrum about his ex-girlfriend.",
+      "instruct": "An angry little French boy, 10 years old, furious and jealous. Raspy childish voice, NOT feminine at all, like a boy who just lost his favorite toy and is about to cry from rage. Speaks fast when upset, almost yelling. Bratty, whiny, explosive temper.",
       "temperature": 1.1,
       "repetition_penalty": 1.10,
       "seed": 401
@@ -50,7 +50,7 @@
       "image_prompt": "Vertical 9:16 close-up, hyper-cute 3D kawaii render, clay-like matte texture. A cool baby fox with sleek orange-and-white face, sharp triangular snout, small black nose, half-closed confident teal anime eyes, large pointed ears tilted back. Lean angular body with bright orange fur and white chest patch. Tiny dark green hoodie with hood down. Cool leaning pose. Soft pastel green and teal background. Moody cool-toned lighting.",
       "image_seed": 804,
       "backend": "qwen3",
-      "instruct": "A cool, mysterious French boy, around 10 years old. Laid-back, slightly bored tone, effortlessly charming. Speaks slowly with pauses. Like the new kid who doesn't care but everyone likes.",
+      "instruct": "A warm, playful French boy, 10 years old, with a bright boyish voice full of energy. He sounds like a kid bragging to his friends at recess, casual and fun. Slight cheeky grin in the voice, mischievous. Definitely sounds like a child, not a teenager or adult.",
       "temperature": 0.95,
       "repetition_penalty": 1.0,
       "seed": 403

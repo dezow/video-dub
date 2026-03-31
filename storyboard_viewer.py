@@ -49,6 +49,7 @@ def list_projects() -> list:
             script_files += list(scripts_dir.glob("*.json"))
         script_files += list(pdir.glob("script_*.json"))
 
+        from datetime import datetime
         for sf_path in sorted(script_files):
             name = sf_path.stem.replace("script_", "")
             if name in seen:
@@ -65,8 +66,8 @@ def list_projects() -> list:
             except Exception:
                 title, n_scenes, n_lines, fmt = "", 0, 0, "?"
             mtime = sf_path.stat().st_mtime
-            from datetime import datetime
             date_str = datetime.fromtimestamp(mtime).strftime("%d/%m %H:%M")
+            is_s00 = name.startswith("s00")
             scripts.append({
                 "name": name,
                 "title": title,
@@ -74,7 +75,10 @@ def list_projects() -> list:
                 "n_lines": n_lines,
                 "format": fmt,
                 "date": date_str,
+                "is_s00": is_s00,
+                "sort_key": ("0" if is_s00 else "1") + name,
             })
+        scripts.sort(key=lambda s: s["sort_key"])
 
         # Find storyboard versions
         storyboards = []
@@ -147,9 +151,11 @@ def generate_index_html(projects: list) -> str:
             meta = f'{s["n_lines"]} répliques'
             if s["n_scenes"]:
                 meta = f'{s["n_scenes"]} scènes, {s["n_lines"]} répliques'
+            link_class = "script-link script-s00" if s.get("is_s00") else "script-link"
+            label = "PRÉSENTATION" if s.get("is_s00") else ""
             scripts_html += (
-                f'<a href="/storyboard?project={p["id"]}&script={s["name"]}" class="script-link">'
-                f'<div class="script-title">{s["title"] or s["name"]}</div>'
+                f'<a href="/storyboard?project={p["id"]}&script={s["name"]}" class="{link_class}">'
+                f'<div class="script-title">{label + " — " if label else ""}{s["title"] or s["name"]}</div>'
                 f'<div class="script-meta">{s["name"]} · {meta} · {s["date"]}</div>'
                 f'</a>'
             )
@@ -191,6 +197,9 @@ def generate_index_html(projects: list) -> str:
   h3 {{ font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }}
   .script-link {{ display: block; background: #1e293b; color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 0.85em; text-decoration: none; margin: 4px 0; transition: background 0.2s; border-left: 3px solid #6366f1; }}
   .script-link:hover {{ background: #334155; }}
+  .script-s00 {{ border-left-color: #f59e0b; background: #1c1510; }}
+  .script-s00:hover {{ background: #2a1f14; }}
+  .script-s00 .script-title {{ color: #fbbf24; }}
   .script-title {{ font-weight: 600; }}
   .script-meta {{ font-size: 0.72em; color: #94a3b8; margin-top: 2px; }}
   .sb-badge {{ display: inline-block; background: #1e3a5f; color: #94a3b8; padding: 3px 10px; border-radius: 6px; font-size: 0.75em; margin: 2px; }}
@@ -305,6 +314,13 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         audio_exists = audio_path.exists()
         audio_rel = os.path.relpath(audio_path, ROOT) if audio_exists else ""
 
+        # Video (LTX rendered)
+        video_path = assets_dir / f"{i:03d}_{sid}_ltx.mp4"
+        if not video_path.exists():
+            video_path = assets_dir / f"{i:03d}_{sid}.mp4"
+        video_exists = video_path.exists()
+        video_rel = os.path.relpath(video_path, ROOT) if video_exists else ""
+
         # LTX prompt
         if scene and scene.get("ltx_prompt"):
             ltx_prompt = scene["ltx_prompt"]
@@ -321,12 +337,13 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
 
         panels_html += f"""
         {scene_header}
-        <div class="panel" style="border-color: {color}" data-audio="{audio_rel}">
+        <div class="panel" style="border-color: {color}" data-audio="{audio_rel}" data-video="{video_rel}">
           <div class="panel-header" style="background: {color}20">
             <span class="speaker-name" style="color: {color}">{sp['name']}</span>
             <span class="panel-num">#{i+1}</span>
             {'<span class="badge badge-ok">Audio</span>' if audio_exists else ''}
             {'<span class="badge badge-ok">Image</span>' if img_exists else ''}
+            {'<span class="badge badge-ok">Video</span>' if video_exists else ''}
           </div>
           <div class="mode-skeleton">
             <div class="prompt-section">
@@ -392,6 +409,9 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
   .no-image {{ display: flex; align-items: center; justify-content: center; height: 100%; color: #444; font-size: 0.85em; }}
   .panel-text {{ padding: 8px 10px; font-size: 0.85em; font-style: italic; }}
   .now-playing {{ position: fixed; bottom: 15px; right: 15px; background: #16213e; border: 2px solid #4ecdc4; border-radius: 8px; padding: 10px 16px; font-size: 0.85em; display: none; z-index: 100; }}
+  .video-overlay {{ position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 200; }}
+  .video-close {{ position: fixed; top: 20px; right: 30px; color: #fff; font-size: 1.5em; cursor: pointer; z-index: 201; background: #333; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }}
+  .video-close:hover {{ background: #ef4444; }}
   @media (max-width: 800px) {{ .grid {{ grid-template-columns: 1fr; }} }}
 </style>
 </head><body>
@@ -415,6 +435,10 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
   </div>
   <div class="grid">{panels_html}</div>
   <div class="now-playing" id="np"></div>
+  <div class="video-overlay" id="videoOverlay" style="display:none">
+    <video id="videoPlayer" controls autoplay style="max-width:90vw;max-height:80vh;border-radius:10px;"></video>
+    <div class="video-close" onclick="closeVideo()">X</div>
+  </div>
   <script>
     let mode='skeleton', audio=null;
     function setMode(m) {{
@@ -428,6 +452,28 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
       if(e.button===1){{e.preventDefault();setMode(mode==='skeleton'?'preview':'skeleton');}}
     }});
     document.addEventListener('auxclick',(e)=>{{if(e.button===1)e.preventDefault();}});
+    // Right-click on panel = play video
+    document.querySelectorAll('.panel').forEach(p=>{{
+      p.addEventListener('contextmenu',(e)=>{{
+        e.preventDefault();
+        const src=p.dataset.video; if(!src)return;
+        const overlay=document.getElementById('videoOverlay');
+        const player=document.getElementById('videoPlayer');
+        player.src='/'+src;
+        overlay.style.display='flex';
+        player.play();
+      }});
+    }});
+    function closeVideo(){{
+      const overlay=document.getElementById('videoOverlay');
+      const player=document.getElementById('videoPlayer');
+      player.pause(); player.src='';
+      overlay.style.display='none';
+    }}
+    document.getElementById('videoOverlay').addEventListener('click',(e)=>{{
+      if(e.target===document.getElementById('videoOverlay'))closeVideo();
+    }});
+    // Left-click on panel = play audio
     document.querySelectorAll('.panel').forEach(p=>p.addEventListener('click',()=>{{
       const src=p.dataset.audio; if(!src)return;
       if(audio){{audio.pause();document.querySelectorAll('.panel').forEach(x=>x.classList.remove('playing'));}}
