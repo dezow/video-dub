@@ -1,0 +1,170 @@
+"""
+shared/comfyui_client.py
+────────────────────────
+Client unifié pour l'API ComfyUI.
+
+Remplace les 4 implémentations dispersées de queue_and_wait().
+Gère : soumission de prompts, polling, extraction d'outputs (image/audio/video).
+
+Usage :
+    from shared.comfyui_client import ComfyUIClient
+    client = ComfyUIClient()
+    result = client.queue(prompt, timeout=900)
+    client.queue_audio(prompt, "2", output_path, filename_prefix="orch_dubbed")
+"""
+import json
+import shutil
+import time
+from pathlib import Path
+
+import requests
+import soundfile as sf
+
+ROOT = Path(__file__).resolve().parent.parent
+COMFYUI_OUTPUT = ROOT / "comfyui" / "output"
+COMFYUI_INPUT = ROOT / "comfyui" / "input"
+
+
+class ComfyUIClient:
+    """Client pour l'API REST ComfyUI."""
+
+    def __init__(self, api_url: str = "http://127.0.0.1:8188"):
+        self.api = api_url.rstrip("/")
+
+    def is_running(self) -> bool:
+        try:
+            requests.get(f"{self.api}/system_stats", timeout=3)
+            return True
+        except Exception:
+            return False
+
+    def queue(self, prompt: dict, timeout: int = 900) -> dict:
+        """Submit prompt and wait for completion. Returns full history entry."""
+        resp = requests.post(f"{self.api}/prompt", json={"prompt": prompt}, timeout=10)
+        data = resp.json()
+        if "prompt_id" not in data:
+            raise RuntimeError(f"ComfyUI rejected prompt: {json.dumps(data)[:500]}")
+
+        pid = data["prompt_id"]
+        deadline = time.time() + timeout
+
+        while time.time() < deadline:
+            time.sleep(3)
+            try:
+                hist = requests.get(f"{self.api}/history/{pid}", timeout=10).json()
+            except Exception:
+                continue
+
+            if pid in hist:
+                entry = hist[pid]
+                status = entry.get("status", {})
+
+                if status.get("completed"):
+                    return entry
+
+                if status.get("status_str") == "error":
+                    for m in status.get("messages", []):
+                        if m[0] == "execution_error":
+                            raise RuntimeError(
+                                f"ComfyUI execution error: "
+                                f"{m[1].get('exception_message', '')[:300]}"
+                            )
+                    raise RuntimeError("ComfyUI execution failed (unknown error)")
+
+        raise TimeoutError(f"ComfyUI prompt {pid} timed out after {timeout}s")
+
+    def queue_remaining(self) -> int:
+        """Get number of prompts remaining in queue."""
+        try:
+            data = requests.get(f"{self.api}/prompt", timeout=5).json()
+            return data.get("exec_info", {}).get("queue_remaining", 0)
+        except Exception:
+            return -1
+
+    def clear_queue(self):
+        """Clear all queued prompts."""
+        requests.post(f"{self.api}/queue",
+                      json={"clear": True}, timeout=5)
+
+    def free_memory(self):
+        """Request ComfyUI to unload models and free VRAM."""
+        try:
+            requests.post(f"{self.api}/free",
+                          json={"unload_models": True}, timeout=5)
+        except Exception:
+            pass
+
+    # ── Output extraction helpers ────────────────────────────────────────
+
+    def extract_image(self, result: dict, node_id: str,
+                      output_path: Path) -> Path:
+        """Extract image output from ComfyUI result."""
+        outputs = result.get("outputs", {}).get(node_id, {})
+        images = outputs.get("images", [])
+        if not images:
+            raise FileNotFoundError(f"No image output from node {node_id}")
+
+        src = COMFYUI_OUTPUT / images[0].get("subfolder", "") / images[0]["filename"]
+        if not src.exists():
+            raise FileNotFoundError(f"Image not found: {src}")
+
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(str(src), str(output_path))
+        return output_path
+
+    def extract_audio(self, result: dict, node_id: str,
+                      output_path: Path,
+                      filename_prefix: str = "") -> Path:
+        """Extract audio output, convert FLAC→WAV if needed."""
+        outputs = result.get("outputs", {}).get(node_id, {})
+        audios = outputs.get("audio", [])
+
+        src = None
+        if audios:
+            info = audios[0]
+            src = COMFYUI_OUTPUT / info.get("subfolder", "") / info["filename"]
+
+        # Fallback for cached results
+        if (src is None or not src.exists()) and filename_prefix:
+            candidates = sorted(
+                COMFYUI_OUTPUT.glob(f"{filename_prefix}*"),
+                key=lambda p: p.stat().st_mtime, reverse=True,
+            )
+            if candidates:
+                src = candidates[0]
+
+        if src is None or not src.exists():
+            raise FileNotFoundError(
+                f"No audio from node {node_id} (prefix={filename_prefix})"
+            )
+
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        if src.suffix != ".wav":
+            data, sr = sf.read(str(src), dtype="float32")
+            sf.write(str(output_path), data, sr)
+        else:
+            shutil.copy2(str(src), str(output_path))
+
+        return output_path
+
+    def extract_latest_video(self, output_path: Path,
+                             pattern: str = "LTX_2.3_ia2v_*.mp4") -> Path:
+        """Copy the most recently generated video."""
+        video_dir = COMFYUI_OUTPUT / "video"
+        videos = sorted(
+            video_dir.glob(pattern),
+            key=lambda p: p.stat().st_mtime, reverse=True,
+        )
+        if not videos:
+            raise FileNotFoundError(f"No video matching {pattern}")
+
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(str(videos[0]), str(output_path))
+        return output_path
+
+    @staticmethod
+    def copy_to_input(file_path: Path, name: str) -> str:
+        """Copy a file to comfyui/input/ and return the filename."""
+        COMFYUI_INPUT.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(str(file_path), str(COMFYUI_INPUT / name))
+        return name
