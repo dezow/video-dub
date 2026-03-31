@@ -154,7 +154,7 @@ def _trim_reference(wav_path: str, max_seconds: float = 15.0) -> str:
 
 def _subprocess_tts(cmd: list, tmp_wav: str, label: str) -> tuple:
     """Lance un subprocess TTS et retourne (dict AUDIO,)."""
-    result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT))
+    result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT), timeout=600)
     if result.returncode != 0:
         raise RuntimeError(
             f"[{label}] subprocess échoué (code {result.returncode}):\n"
@@ -582,6 +582,113 @@ class PipelineTTSQwen3Node:
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+# 4b. Qwen3 CustomVoice — clonage vocal state-of-the-art
+# ══════════════════════════════════════════════════════════════════════════════
+
+class PipelineTTSQwen3CloneNode:
+    """Clonage vocal state-of-the-art via Qwen3 TTS 1.7B Base.
+
+    Clone une voix à partir d'un audio de référence (3-30s recommandé).
+    Qualité supérieure à XTTS2, surtout pour le français.
+    10 langues : fr, en, de, es, it, pt, ru, ja, ko, zh.
+    Subprocess isolé (.venv_qwen_tts/) — transformers 4.57.3.
+
+    Deux modes :
+    - X-vector (par défaut) : clonage rapide, pas besoin de transcription
+    - ICL (in-context learning) : meilleure qualité, nécessite la transcription du WAV de référence
+    """
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "text": ("STRING", {
+                    "multiline": True,
+                    "placeholder": "Texte à synthétiser…",
+                }),
+                "reference_voice": ("STRING", {
+                    "default": "",
+                    "placeholder": "Chemin vers le WAV de référence (3–30s)",
+                    "tooltip": "Audio source dont le timbre sera cloné. WAV mono ou stéréo, 3–30s recommandé.",
+                }),
+            },
+            "optional": {
+                "clone_mode": (["x_vector", "icl"], {
+                    "default": "x_vector",
+                    "tooltip": (
+                        "x_vector : clonage rapide, pas besoin de transcription.\n"
+                        "icl : meilleure qualité, nécessite reference_text (transcription du WAV)."
+                    ),
+                }),
+                "reference_text": ("STRING", {
+                    "default": "",
+                    "multiline": True,
+                    "placeholder": "Transcription du WAV de référence (requis pour mode ICL)",
+                    "tooltip": "Transcription exacte de ce qui est dit dans le WAV de référence. Requis si clone_mode=icl.",
+                }),
+                "language": ("STRING", {
+                    "default": "French",
+                    "tooltip": "Langue du texte : French, English, Spanish, German, etc.",
+                }),
+                "temperature": ("FLOAT", {
+                    "default": 0.9, "min": 0.1, "max": 1.5, "step": 0.05,
+                }),
+                "repetition_penalty": ("FLOAT", {
+                    "default": 1.05, "min": 0.9, "max": 1.3, "step": 0.05,
+                }),
+                "top_p": ("FLOAT", {
+                    "default": 1.0, "min": 0.5, "max": 1.0, "step": 0.05,
+                }),
+                "max_tokens": ("INT", {
+                    "default": 2048, "min": 512, "max": 4096, "step": 256,
+                }),
+                "seed": ("INT", {
+                    "default": -1, "min": -1, "max": 2147483647, "step": 1,
+                }),
+            },
+        }
+
+    RETURN_TYPES  = ("AUDIO",)
+    RETURN_NAMES  = ("audio",)
+    FUNCTION      = "synthesize"
+    CATEGORY      = "pipeline/tts"
+
+    def synthesize(self, text: str, reference_voice: str,
+                   clone_mode: str = "x_vector",
+                   reference_text: str = "", language: str = "French",
+                   temperature: float = 0.9, repetition_penalty: float = 1.05,
+                   top_p: float = 1.0, max_tokens: int = 2048,
+                   seed: int = -1):
+        if not text.strip():
+            raise ValueError("[Qwen3Clone] Texte vide.")
+        ref = Path(reference_voice.strip())
+        if not ref.exists():
+            raise FileNotFoundError(f"[Qwen3Clone] Référence introuvable : {ref}")
+        if clone_mode == "icl" and not reference_text.strip():
+            raise ValueError("[Qwen3Clone] Mode ICL requiert reference_text (transcription du WAV).")
+        if not VENV_QWEN.exists():
+            raise FileNotFoundError(f"[Qwen3Clone] .venv_qwen_tts introuvable : {VENV_QWEN}")
+
+        tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+        tmp.close()
+        cmd = [str(VENV_QWEN), str(ROOT / "04_tts" / "tts_qwen_clone.py"),
+               "--text", text, "--ref-audio", str(ref),
+               "--language", language, "--output", tmp.name,
+               "--temperature", str(temperature),
+               "--top-p", str(top_p),
+               "--repetition-penalty", str(repetition_penalty),
+               "--max-tokens", str(max_tokens),
+               "--seed", str(seed)]
+        if clone_mode == "icl" and reference_text.strip():
+            cmd.extend(["--ref-text", reference_text])
+        try:
+            return _subprocess_tts(cmd, tmp.name, "Qwen3Clone")
+        finally:
+            try: os.unlink(tmp.name)
+            except OSError: pass
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 # 5. Kokoro — voix prédéfinies ultra-rapides
 # ══════════════════════════════════════════════════════════════════════════════
 
@@ -856,7 +963,7 @@ class PipelineTTSDialogueNode:
                            "--seed", str(seed)]
                     # If preset is specified, the node handles instruct override
                     if preset != "custom":
-                        from nodes_tts import _QWEN3_PRESET_REPORTERS
+                        # _QWEN3_PRESET_REPORTERS is defined in this same module
                         if preset in _QWEN3_PRESET_REPORTERS:
                             instruct, temp, rep = _QWEN3_PRESET_REPORTERS[preset]
                             cmd = [str(VENV_QWEN), str(TTS_QWEN_RAW),

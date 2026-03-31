@@ -13,7 +13,8 @@ from pathlib import Path
 
 import requests
 
-OLLAMA_HOST = "http://localhost:11434"
+import os as _os
+OLLAMA_HOST = _os.getenv("OLLAMA_HOST", "http://localhost:11434")
 
 DESCRIPTION_PROMPT = """Describe this frame from an animated video in extreme detail for an AI image generator to recreate it. Structure your response as follows:
 

@@ -87,6 +87,7 @@ def _trim_reference(wav_path: str, max_seconds: float = TTS_MAX_PROMPT_SECONDS) 
     Si le WAV de référence dépasse max_seconds, écrit une copie tronquée dans /tmp
     et retourne son chemin. Retourne le chemin original si déjà assez court.
     """
+    import atexit
     import tempfile
     info = sf.info(wav_path)
     if info.duration <= max_seconds:
@@ -95,6 +96,7 @@ def _trim_reference(wav_path: str, max_seconds: float = TTS_MAX_PROMPT_SECONDS) 
     trimmed = data[:int(sr_rate * max_seconds)]
     tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
     sf.write(tmp.name, trimmed, sr_rate)
+    atexit.register(lambda p=tmp.name: os.unlink(p) if os.path.exists(p) else None)
     print(f"[tts] Référence tronquée : {info.duration:.1f}s → {max_seconds}s ({tmp.name})")
     return tmp.name
 

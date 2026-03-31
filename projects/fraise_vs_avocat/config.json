@@ -21,17 +21,19 @@
   "speakers": {
     "fraise": {
       "name": "Fraise",
-      "image_prompt": "Close-up portrait, nearly square format. A giant anthropomorphic strawberry with huge angry cartoon eyes, long eyelashes, wearing a sparkly pink designer dress and gold hoop earrings, facing the camera directly. She is pointing at the camera accusingly, mouth open as if shouting. Tears of juice on her red face. Background: blurred luxury reality TV set with pink and purple mood lighting. 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, professional studio lighting. The strawberry fills most of the frame, dominant and expressive.",
+      "character_card": "An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, and large expressive green cartoon eyes with long black eyelashes. Her body is humanoid female with red-tinted skin showing subtle seed texture. She wears a sparkly pink mini dress, gold hoop earrings, and pink high heels. Her face is very expressive and dramatic with a small cute nose.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, and large expressive green cartoon eyes with long black eyelashes. Humanoid female with red-tinted skin showing subtle seed texture. Sparkly pink mini dress, gold hoop earrings. She faces the camera directly, mouth open expressively. Background: blurred luxury reality TV set with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on fruit skin, professional studio lighting.",
       "image_seed": 555,
       "backend": "qwen3",
-      "instruct": "A high-pitched, dramatic young French woman, early 20s. Reality TV contestant voice — shrill, emotional, on the verge of tears but also furious. Exaggerated French accent. Speaking fast with rising intonation, voice cracking with emotion.",
-      "temperature": 1.05,
+      "instruct": "A sensual, confident French woman in her mid 20s. Warm breathy voice with a seductive undertone, like a reality TV star who knows she is attractive. Clear Parisian French, expressive and dramatic but never shrill. Smooth vocal delivery with occasional playful inflections.",
+      "temperature": 0.85,
       "repetition_penalty": 1.10,
       "seed": 200
     },
     "avocat": {
       "name": "Avocat",
-      "image_prompt": "Close-up portrait, nearly square format. A smug anthropomorphic avocado in a leather jacket and gold chain, aviator sunglasses pushed up on his head, facing the camera directly. He has a charming smirk, arms slightly raised in a calm down gesture. Background: blurred luxury reality TV set with pink and purple mood lighting. 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, professional studio lighting. The avocado fills most of the frame, dominant and expressive.",
+      "character_card": "An anthropomorphic avocado with a smooth dark green avocado-shaped head, a large round brown pit visible as a nose or forehead mark, and small confident brown eyes. His body is humanoid male, stocky and broad-shouldered with green-tinted skin. He wears a black leather biker jacket, gold chain necklace, and has aviator sunglasses pushed up on top of his head. He has a permanent charming smirk.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit as forehead mark, small confident brown eyes. Humanoid male, stocky and broad-shouldered with green-tinted skin. Black leather biker jacket, gold chain necklace, aviator sunglasses pushed up on head. He faces the camera with a charming smirk. Background: blurred luxury reality TV set with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on fruit skin, dramatic side lighting.",
       "image_seed": 556,
       "backend": "qwen3",
       "instruct": "A smooth, deep French male voice, late 20s. Charming and manipulative. Reality TV player voice — calm under pressure, slightly condescending, with a seductive undertone. Slow, deliberate pacing. Sounds like someone who has rehearsed his excuses.",

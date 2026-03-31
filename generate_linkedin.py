@@ -22,16 +22,41 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from shared.comfyui_client import ComfyUIClient
-from shared.ffmpeg_utils import extract_last_frame, concat_segments
+from shared.ffmpeg_utils import extract_last_frame, concat_segments, pad_audio_start
 from shared.workflow_builder import LTXWorkflowBuilder
 
 PROJECTS_DIR = ROOT / "projects" / "linkedin_talking_selfie"
+VENV_QWEN = ROOT / ".venv_qwen_tts" / "bin" / "python"
+TTS_QWEN_CLONE = ROOT / "04_tts" / "tts_qwen_clone.py"
+
+
+def generate_tts_qwen3_clone(text: str, reference_voice: str,
+                             output_path: Path, language: str = "French",
+                             temperature: float = 0.9, seed: int = 42) -> Path:
+    """Generate TTS via Qwen3 Base voice clone (subprocess, x-vector mode)."""
+    if output_path.exists() and output_path.stat().st_size > 100:
+        return output_path
+
+    cmd = [
+        str(VENV_QWEN), str(TTS_QWEN_CLONE),
+        "--text", text,
+        "--ref-audio", reference_voice,
+        "--language", language,
+        "--output", str(output_path),
+        "--temperature", str(temperature),
+        "--repetition-penalty", "1.05",
+        "--seed", str(seed),
+    ]
+    result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT))
+    if result.returncode != 0:
+        raise RuntimeError(f"Qwen3 Clone failed: {result.stderr[-500:] if result.stderr else 'unknown'}")
+    return output_path
 
 
 def generate_tts_xtts2(client: ComfyUIClient, text: str,
                        reference_voice: str, output_path: Path,
                        language: str = "fr", speed: float = 1.15) -> Path:
-    """Generate TTS via ComfyUI XTTS2 node (voice cloning)."""
+    """Generate TTS via ComfyUI XTTS2 node (voice cloning). Legacy fallback."""
     if output_path.exists() and output_path.stat().st_size > 100:
         return output_path
 
@@ -60,12 +85,52 @@ def generate_tts_xtts2(client: ComfyUIClient, text: str,
     return output_path
 
 
+def stop_comfyui():
+    """Stop ComfyUI to free VRAM for Qwen3 subprocess."""
+    import signal, os as _os, time
+    try:
+        result = subprocess.run(["pgrep", "-f", "comfyui/main.py"],
+                                capture_output=True, text=True)
+        for pid in result.stdout.strip().split("\n"):
+            if pid:
+                _os.kill(int(pid), signal.SIGTERM)
+        time.sleep(3)
+    except Exception:
+        pass
+
+
+def ensure_comfyui():
+    """Start ComfyUI if not running."""
+    import time
+    client = ComfyUIClient()
+    if client.is_running():
+        return
+    print("  [ComfyUI] Starting...")
+    subprocess.Popen(
+        ["python", "comfyui/main.py", "--listen", "127.0.0.1", "--port", "8188",
+         "--extra-model-paths-config", "comfyui/extra_model_paths.yaml"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        cwd=str(ROOT),
+    )
+    for _ in range(60):
+        time.sleep(2)
+        if client.is_running():
+            print("  [ComfyUI] Ready")
+            return
+    raise RuntimeError("ComfyUI failed to start")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Generate LinkedIn talking selfie")
     parser.add_argument("--project", required=True, help="Project subfolder name")
-    parser.add_argument("--skip-tts", action="store_true", help="Skip TTS, use cached WAVs")
-    parser.add_argument("--start-from", type=int, default=0, help="Start from segment N")
-    parser.add_argument("--speed", type=float, default=1.15, help="TTS speed (1.0=normal, 1.15=slightly faster)")
+    parser.add_argument("--skip-tts", action="store_true", help="Skip TTS, use cached audio")
+    parser.add_argument("--skip-ltx", action="store_true", help="Skip LTX, use cached video")
+    parser.add_argument("--audio-pad", type=float, default=1.0, help="Seconds of silence prepended (LTX warm-up)")
+    parser.add_argument("--tts-backend", choices=["qwen3", "xtts2"], default="qwen3",
+                        help="TTS backend: qwen3 (voice clone, best FR) or xtts2 (legacy)")
+    parser.add_argument("--speed", type=float, default=1.15, help="XTTS2 speed (ignored for qwen3)")
+    parser.add_argument("--subtitles", action="store_true", help="Add subtitles to final video")
+    parser.add_argument("--subtitle-style", default="hormozi", help="Subtitle style (hormozi, tiktok, youtube, minimal)")
     args = parser.parse_args()
 
     project_dir = PROJECTS_DIR / "segments" / args.project
@@ -76,7 +141,7 @@ def main():
     script = json.loads(script_path.read_text(encoding="utf-8"))
     segments = script["segments"]
 
-    # Find selfie image: prefer LTX-ready, then original PNG, then JPEG
+    # Find selfie image
     selfie = project_dir / "selfie_ltx.png"
     if not selfie.exists():
         selfie = project_dir / "selfie.png"
@@ -89,81 +154,72 @@ def main():
     if not voice_ref.exists():
         raise FileNotFoundError(f"No voice reference found: {voice_ref}")
 
-    client = ComfyUIClient()
-    if not client.is_running():
-        print("ERROR: ComfyUI is not running. Start it with: bash launch_comfyui.sh")
-        sys.exit(1)
-
-    # Get dimensions from image (use original aspect ratio)
+    # Get dimensions from image
     from PIL import Image as PILImage
     with PILImage.open(selfie) as img:
         w, h = img.size
-    # Ensure div-by-8 for LTX
     w = (w // 8) * 8
     h = (h // 8) * 8
+
     ltx_prompt = script.get("ltx_prompt", (
-        "A man speaks directly to camera with authentic emotion. "
-        "His mouth opens and closes as he talks, visible lip movements "
-        "synchronized with speech. Thoughtful expressions, slight head nods. "
-        "Static camera, very slow subtle zoom in. No lateral movement."
+        "The man is talking, giving a speech to camera. His mouth opens wide and "
+        "closes rhythmically as he pronounces words, jaw moving up and down, lips "
+        "forming syllables. His facial expression shifts between serious and warm. "
+        "Slight head nods when emphasizing points. Minimal body movement, focused "
+        "on face and mouth. Static camera, no movement, no zoom, no lateral motion."
     ))
 
     print("=" * 70)
     print(f"  LinkedIn Talking Selfie: {script.get('author', args.project)}")
-    print(f"  Segments: {len(segments)}")
-    print(f"  Selfie: {selfie.name}")
-    print(f"  Voice ref: {voice_ref.name}")
+    print(f"  Segments: {len(segments)}, TTS: {args.tts_backend}, Image: {w}x{h}")
+    print(f"  Selfie: {selfie.name}, Voice ref: {voice_ref.name}")
     print("=" * 70)
 
-    # ── Step 1: Generate all TTS segments (XTTS2 voice cloning) ────────
-    print("\n[PHASE 1] TTS — Clonage vocal XTTS2")
-    tts_paths = []
-    for i, seg in enumerate(segments):
-        audio_path = project_dir / f"tts_{i:03d}.wav"
-        text = seg["text"]
+    # ── Step 1: Generate TTS (full text, 1 pass) ──────────────────────
+    full_text = " ".join(seg["text"] for seg in segments)
+    tts_path = project_dir / f"tts_{args.tts_backend}_full.wav"
 
-        if args.skip_tts and audio_path.exists():
-            info = sf.info(str(audio_path))
-            print(f"  [{i+1}/{len(segments)}] cached ({info.duration:.1f}s): {text[:50]}...")
+    if not args.skip_tts:
+        if tts_path.exists() and tts_path.stat().st_size > 100:
+            info = sf.info(str(tts_path))
+            print(f"\n[PHASE 1] TTS cached ({info.duration:.1f}s)")
         else:
-            print(f"  [{i+1}/{len(segments)}] generating: {text[:50]}...")
-            client.free_memory()
-            generate_tts_xtts2(client, text, str(voice_ref), audio_path, speed=args.speed)
-            info = sf.info(str(audio_path))
-            print(f"    → {info.duration:.1f}s")
+            if args.tts_backend == "qwen3":
+                print(f"\n[PHASE 1] TTS — Qwen3 Clone (x-vector)")
+                stop_comfyui()  # Free VRAM for Qwen3
+                generate_tts_qwen3_clone(full_text, str(voice_ref), tts_path)
+            else:
+                print(f"\n[PHASE 1] TTS — XTTS2 Clone")
+                client = ComfyUIClient()
+                if not client.is_running():
+                    ensure_comfyui()
+                generate_tts_xtts2(client, full_text, str(voice_ref), tts_path, speed=args.speed)
 
-        tts_paths.append(audio_path)
+            info = sf.info(str(tts_path))
+            print(f"  → {info.duration:.1f}s")
+    else:
+        print(f"\n[PHASE 1] TTS skipped")
 
-    # Free XTTS2 VRAM before LTX
-    client.free_memory()
+    # Pad audio
+    import numpy as np
+    padded_path = project_dir / f"tts_{args.tts_backend}_full_padded.wav"
+    if not padded_path.exists() or padded_path.stat().st_size < 100:
+        pad_audio_start(tts_path, padded_path, pad_seconds=args.audio_pad)
+    audio_info = sf.info(str(padded_path))
+    print(f"  Padded: {audio_info.duration:.1f}s ({args.audio_pad}s silence + audio)")
 
-    # ── Step 2: Generate LTX video segments (relay-frame) ──────────────
-    print(f"\n[PHASE 2] LTX — Animation lip-sync ({w}×{h})")
-    current_frame = selfie
-    segment_videos = []
-    metadata = {"segments": []}
+    # ── Step 2: Generate LTX video (1 pass) ───────────────────────────
+    video_path = output_dir / f"{args.project}_{args.tts_backend}.mp4"
 
-    for i, seg in enumerate(segments):
-        if i < args.start_from:
-            seg_path = project_dir / f"seg_{i:03d}.mp4"
-            if seg_path.exists():
-                segment_videos.append(seg_path)
-                frame = project_dir / f"seg_{i:03d}_lastframe.png"
-                if frame.exists():
-                    current_frame = frame
-            continue
-
-        audio_path = tts_paths[i]
-        audio_info = sf.info(str(audio_path))
-        seg_path = project_dir / f"seg_{i:03d}.mp4"
-
-        print(f"\n  [{i+1}/{len(segments)}] \"{seg['text'][:50]}...\"")
-        print(f"    Audio: {audio_info.duration:.1f}s, Image: {current_frame.name}")
-
+    if not args.skip_ltx:
+        ensure_comfyui()
+        client = ComfyUIClient()
         client.free_memory()
 
-        img_name = client.copy_to_input(current_frame, f"linkedin_{i:03d}_img.png")
-        aud_name = client.copy_to_input(audio_path, f"linkedin_{i:03d}_aud.wav")
+        print(f"\n[PHASE 2] LTX — 1-pass ({w}x{h}, {audio_info.duration:.1f}s, 30fps)")
+
+        img_name = client.copy_to_input(selfie, f"linkedin_img.png")
+        aud_name = client.copy_to_input(padded_path, f"linkedin_aud.wav")
 
         builder = LTXWorkflowBuilder()
         prompt = (builder
@@ -172,46 +228,67 @@ def main():
             .set_dimensions(w, h)
             .set_duration(audio_info.duration)
             .set_prompt(ltx_prompt)
+            .set_fps(30)
             .build())
 
-        print(f"    LTX ({w}×{h}, {audio_info.duration:.1f}s)...")
-        result = client.queue(prompt, timeout=600)
-        client.extract_latest_video(seg_path)
-        segment_videos.append(seg_path)
+        result = client.queue(prompt, timeout=1800)
+        client.extract_latest_video(video_path)
+        print(f"  → {video_path.name} ({video_path.stat().st_size / 1e6:.1f} MB)")
+    else:
+        print(f"\n[PHASE 2] LTX skipped")
 
-        # Relay frame
-        frame_path = project_dir / f"seg_{i:03d}_lastframe.png"
-        extract_last_frame(seg_path, frame_path)
-        current_frame = frame_path
+    # ── Step 3: Subtitles (optional) ─────────────────────────────────
+    subs_path = None
+    if not args.subtitles:
+        print(f"\n[PHASE 3] Sous-titres: skipped (use --subtitles to enable)")
+    else:
+        print(f"\n[PHASE 3] Sous-titres ({args.subtitle_style})")
+        sys.path.insert(0, str(ROOT / "05_aligner"))
+        try:
+            from aligner import align
 
-        metadata["segments"].append({
-            "index": i, "text": seg["text"],
-            "emotion": seg.get("emotion", ""),
-            "duration_s": round(audio_info.duration, 1),
-        })
-        (project_dir / "metadata.json").write_text(
-            json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8")
+            transcript = [{"text": full_text, "start": args.audio_pad, "end": audio_info.duration, "words": []}]
+            transcript_path = project_dir / "transcript_for_subs.json"
+            transcript_path.write_text(json.dumps(transcript, indent=2, ensure_ascii=False), encoding="utf-8")
 
-        print(f"    ✓ segment {i:03d} done")
+            align_result = align(
+                audio_path=str(padded_path),
+                text_path=str(transcript_path),
+                job_id=args.project,
+                language="fr",
+                subtitle_style=args.subtitle_style,
+            )
+            print(f"  → {align_result.subtitles_ass}")
+            subs_path = Path(align_result.subtitles_ass)
+        except Exception as e:
+            print(f"  Subtitles failed: {e}")
 
-    # ── Step 3: Concat ──────────────────────────────────────────────────
-    if segment_videos:
+    # ── Step 4: Burn subtitles into video ─────────────────────────────
+    if subs_path and subs_path.exists() and video_path.exists():
         final_path = output_dir / f"{args.project}_final.mp4"
-        print(f"\n[CONCAT] {len(segment_videos)} segments → {final_path.name}")
-        concat_segments(segment_videos, final_path)
-
+        print(f"\n[PHASE 4] Burn subtitles → {final_path.name}")
+        subprocess.run([
+            "ffmpeg", "-y", "-i", str(video_path),
+            "-vf", f"subtitles={subs_path}",
+            "-c:v", "libx264", "-crf", "18", "-preset", "fast",
+            "-c:a", "aac",
+            str(final_path),
+        ], capture_output=True)
         probe = subprocess.run(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration",
              "-of", "csv=p=0", str(final_path)],
             capture_output=True, text=True,
         )
         duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
+        print(f"  → {final_path.name} ({duration:.1f}s)")
+    else:
+        final_path = video_path
 
-        print(f"\n{'=' * 70}")
-        print(f"  VIDÉO TERMINÉE")
-        print(f"  Fichier : {final_path}")
-        print(f"  Durée : {duration:.1f}s")
-        print(f"{'=' * 70}")
+    # ── Done ──────────────────────────────────────────────────────────
+    print(f"\n{'=' * 70}")
+    print(f"  VIDÉO TERMINÉE")
+    print(f"  Fichier : {final_path}")
+    print(f"{'=' * 70}")
 
 
 if __name__ == "__main__":

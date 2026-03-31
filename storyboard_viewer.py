@@ -39,7 +39,17 @@ def generate_html(project_id: str, episode_id: str) -> str:
     segments_dir = project_dir / "segments" / episode_id
 
     speakers = config["speakers"]
-    lines = script["lines"]
+    # Support both scene-based and line-based scripts
+    scenes = script.get("scenes", [])
+    if scenes:
+        lines = []
+        for sc in scenes:
+            for ln in sc["lines"]:
+                lines.append({**ln, "_scene": sc})
+    else:
+        lines = script.get("lines", [])
+        for ln in lines:
+            ln["_scene"] = None
     ltx_prompt_base = config.get("ltx_prompt", "")
 
     # Assign colors to speakers
@@ -73,12 +83,22 @@ def generate_html(project_id: str, episode_id: str) -> str:
         sp = speakers[sid]
         color = speaker_colors[sid]
 
-        # Image info
-        img_path = segments_dir / f"speaker_{sid}.png"
+        # Scene info (if scene-based script)
+        scene = line.get("_scene")
+        scene_id = scene["scene_id"] if scene else 0
+        scene_desc = scene["description"] if scene else ""
+
+        # Image info — prefer scene image, fallback to speaker image
+        if scene:
+            img_path = segments_dir / f"scene_{scene_id:02d}.png"
+            img_prompt = scene.get("image_prompt", "N/A")
+            img_seed = scene.get("image_seed", "?")
+        else:
+            img_path = segments_dir / f"speaker_{sid}.png"
+            img_prompt = sp.get("image_prompt", config.get("image_prompt", "N/A"))
+            img_seed = sp.get("image_seed", config.get("image_seed", "?"))
         img_exists = img_path.exists()
         img_rel = os.path.relpath(img_path, ROOT) if img_exists else ""
-        img_prompt = sp.get("image_prompt", config.get("image_prompt", "N/A"))
-        img_seed = sp.get("image_seed", config.get("image_seed", "?"))
 
         # Audio info
         audio_path = segments_dir / f"{i:03d}_{sid}.wav"
@@ -99,12 +119,15 @@ def generate_html(project_id: str, episode_id: str) -> str:
         tts_seed = sp.get("seed", "?")
         tts_backend = sp.get("backend", "qwen3")
 
-        # LTX prompt (as it would be constructed by generate_project.py)
-        ltx_prompt_full = (
-            f"{sp['name']} speaks directly to camera in this scene. "
-            f"{ltx_prompt_base} "
-            f"{LTX_LIPSYNC_SUFFIX}"
-        )
+        # LTX prompt — prefer scene-specific, fallback to generated
+        if scene and scene.get("ltx_prompt"):
+            ltx_prompt_full = scene["ltx_prompt"]
+        else:
+            ltx_prompt_full = (
+                f"{sp['name']} speaks directly to camera in this scene. "
+                f"{ltx_prompt_base} "
+                f"{LTX_LIPSYNC_SUFFIX}"
+            )
 
         # Status icons
         status_icons = []
@@ -134,6 +157,7 @@ def generate_html(project_id: str, episode_id: str) -> str:
 
           <!-- SKELETON MODE -->
           <div class="mode-skeleton">
+            {'<div class="scene-header">Scene ' + str(scene_id) + ' — ' + scene_desc + '</div>' if scene_desc else ''}
             <div class="prompt-section">
               <div class="prompt-label">Texte</div>
               <div class="prompt-value dialogue">« {line['text']} »</div>
@@ -278,6 +302,14 @@ def generate_html(project_id: str, episode_id: str) -> str:
     .panel-num {{ color: #555; font-size: 0.8em; }}
 
     /* Skeleton mode */
+    .scene-header {{
+      background: #2a1a4e;
+      color: #c4b5fd;
+      padding: 6px 12px;
+      font-size: 0.78em;
+      font-weight: 600;
+      border-bottom: 1px solid #4c1d95;
+    }}
     .prompt-section {{
       padding: 6px 12px;
       border-bottom: 1px solid #1a1a2e;
