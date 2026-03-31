@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from shared.frame_extractor import extract_frames, get_video_duration
+from shared.frame_extractor import extract_frames_timed, extract_frames_dialogue, get_video_duration
 
 
 def step_1_download(url: str, output_dir: Path) -> Path:
@@ -57,8 +57,10 @@ def step_1_download(url: str, output_dir: Path) -> Path:
 
 
 def step_2_extract_frames(video_path: Path, output_dir: Path,
-                          interval_s: float = 2.0) -> list:
-    """Extract frames at regular intervals."""
+                          interval_s: float = 15.0,
+                          frame_mode: str = "time",
+                          transcript: list = None) -> list:
+    """Extract frames. mode=time (every Ns) or mode=dialogue (1 per ASR segment)."""
     frames_dir = output_dir / "frames"
     frames_cache = output_dir / "frames_index.json"
 
@@ -67,8 +69,12 @@ def step_2_extract_frames(video_path: Path, output_dir: Path,
         print(f"[2/5] Frames: cached ({len(frames)} frames)")
         return frames
 
-    print(f"[2/5] Extracting frames (every {interval_s}s)...")
-    frames = extract_frames(str(video_path), str(frames_dir), interval_s=interval_s)
+    if frame_mode == "dialogue" and transcript:
+        print(f"[2/5] Extracting frames (dialogue-based, {len(transcript)} segments)...")
+        frames = extract_frames_dialogue(str(video_path), str(frames_dir), transcript)
+    else:
+        print(f"[2/5] Extracting frames (every {interval_s}s)...")
+        frames = extract_frames_timed(str(video_path), str(frames_dir), interval_s=interval_s)
 
     frames_cache.write_text(json.dumps(frames, indent=2), encoding="utf-8")
     return frames
@@ -199,7 +205,9 @@ def main():
     parser.add_argument("--url", default="", help="YouTube URL")
     parser.add_argument("--video", default="", help="Local video path (alternative to --url)")
     parser.add_argument("--output", required=True, help="Output directory")
-    parser.add_argument("--frame-interval", type=float, default=2.0, help="Seconds between frames")
+    parser.add_argument("--frame-interval", type=float, default=15.0, help="Seconds between frames (time mode)")
+    parser.add_argument("--frame-mode", default="time", choices=["time", "dialogue"],
+                        help="time=every Ns, dialogue=1 frame per ASR segment")
     parser.add_argument("--language", default="fr", help="Audio language for ASR")
     parser.add_argument("--vision-model", default="gemma3:12b", help="Ollama vision model")
     parser.add_argument("--skip-asr", action="store_true", help="Skip ASR step")
@@ -229,10 +237,7 @@ def main():
     duration = get_video_duration(str(video_path))
     print(f"    Duration: {duration:.1f}s")
 
-    # Step 2: Extract frames
-    frames = step_2_extract_frames(video_path, output_dir, interval_s=args.frame_interval)
-
-    # Step 3: ASR
+    # Step 3: ASR (before frames if dialogue mode needs it)
     if not args.skip_asr:
         transcript = step_3_asr(video_path, output_dir, language=args.language)
     else:
@@ -243,6 +248,14 @@ def main():
         else:
             transcript = []
             print("[3/5] ASR: skipped (no transcript)")
+
+    # Step 2: Extract frames (after ASR if dialogue mode)
+    frames = step_2_extract_frames(
+        video_path, output_dir,
+        interval_s=args.frame_interval,
+        frame_mode=args.frame_mode,
+        transcript=transcript if args.frame_mode == "dialogue" else None,
+    )
 
     # Step 4: Describe frames
     if not args.skip_vision:

@@ -1,69 +1,101 @@
 """
 shared/frame_extractor.py
 ─────────────────────────
-Extraction de frames depuis une vidéo à intervalles réguliers.
+Extraction de frames depuis une vidéo.
+
+Deux modes :
+  - time-based : 1 frame tous les N secondes (défaut 15s)
+  - dialogue-based : 1 frame au milieu de chaque segment ASR
 
 Usage :
-  from shared.frame_extractor import extract_frames
-  frames = extract_frames("video.mp4", output_dir="frames/", interval_s=2.0)
+  from shared.frame_extractor import extract_frames_timed, extract_frames_dialogue
 """
+import json
 import subprocess
 from pathlib import Path
 
 import cv2
 
 
-def extract_frames(
+def extract_frames_timed(
     video_path: str,
     output_dir: str,
-    interval_s: float = 2.0,
+    interval_s: float = 15.0,
     max_frames: int = 500,
 ) -> list[dict]:
-    """
-    Extract frames from a video at regular intervals.
-
-    Returns list of {"index": int, "timestamp": float, "path": str}
-    """
-    video_path = str(Path(video_path).resolve())
+    """Extract frames at regular time intervals using FFmpeg."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    cap = cv2.VideoCapture(video_path)
-    if not cap.isOpened():
-        raise RuntimeError(f"Cannot open video: {video_path}")
-
-    fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
-    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-    duration = total_frames / fps
-    frame_interval = int(fps * interval_s)
-
-    print(f"[frame-extractor] {duration:.1f}s, {fps:.0f}fps, extracting every {interval_s}s")
+    # Use FFmpeg (handles AV1 and all codecs, unlike OpenCV)
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", video_path,
+         "-vf", f"fps=1/{interval_s}",
+         "-q:v", "2", str(output_dir / "frame_%04d.png")],
+        capture_output=True,
+    )
 
     frames = []
-    frame_idx = 0
-    extracted = 0
-
-    while cap.isOpened() and extracted < max_frames:
-        ret, frame = cap.read()
-        if not ret:
+    for f in sorted(output_dir.glob("frame_*.png")):
+        idx = int(f.stem.split("_")[1]) - 1  # FFmpeg starts at 1
+        if idx >= max_frames:
             break
+        frames.append({
+            "index": idx,
+            "timestamp": round(idx * interval_s, 2),
+            "path": str(f),
+        })
 
-        if frame_idx % frame_interval == 0:
-            timestamp = frame_idx / fps
-            filename = f"frame_{extracted:04d}.png"
-            filepath = output_dir / filename
-            cv2.imwrite(str(filepath), frame)
-            frames.append({
-                "index": extracted,
-                "timestamp": round(timestamp, 2),
-                "path": str(filepath),
-            })
-            extracted += 1
+    print(f"[frame-extractor] {len(frames)} frames (every {interval_s}s)")
+    return frames
 
-        frame_idx += 1
 
-    cap.release()
-    print(f"[frame-extractor] {extracted} frames extracted")
+def extract_frames_dialogue(
+    video_path: str,
+    output_dir: str,
+    transcript: list[dict],
+) -> list[dict]:
+    """Extract 1 frame per ASR segment (at midpoint of each segment)."""
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    # Collect midpoint timestamps
+    timestamps = []
+    for seg in transcript:
+        start = seg.get("start", 0)
+        end = seg.get("end", start + 1)
+        mid = (start + end) / 2
+        timestamps.append(mid)
+
+    return extract_frames_at_timestamps(video_path, str(output_dir), timestamps)
+
+
+def extract_frames_at_timestamps(
+    video_path: str,
+    output_dir: str,
+    timestamps: list[float],
+) -> list[dict]:
+    """Extract frames at specific timestamps using FFmpeg."""
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    frames = []
+    for i, ts in enumerate(timestamps):
+        output_path = output_dir / f"frame_{i:04d}.png"
+        if output_path.exists():
+            frames.append({"index": i, "timestamp": round(ts, 2), "path": str(output_path)})
+            continue
+
+        subprocess.run(
+            ["ffmpeg", "-y", "-ss", f"{ts:.2f}", "-i", video_path,
+             "-frames:v", "1", "-q:v", "2", str(output_path)],
+            capture_output=True,
+        )
+
+        if output_path.exists():
+            frames.append({"index": i, "timestamp": round(ts, 2), "path": str(output_path)})
+
+    print(f"[frame-extractor] {len(frames)} frames at dialogue midpoints")
     return frames
 
 
@@ -75,28 +107,3 @@ def get_video_duration(video_path: str) -> float:
         capture_output=True, text=True,
     )
     return float(result.stdout.strip()) if result.returncode == 0 else 0.0
-
-
-def extract_frames_ffmpeg(
-    video_path: str,
-    output_dir: str,
-    interval_s: float = 2.0,
-) -> list[dict]:
-    """Extract frames using FFmpeg (handles AV1 and other codecs OpenCV can't)."""
-    import subprocess
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    result = subprocess.run(
-        ["ffmpeg", "-i", video_path, "-vf", f"fps=1/{interval_s}",
-         "-q:v", "2", str(output_dir / "frame_%04d.png")],
-        capture_output=True, text=True,
-    )
-
-    frames = []
-    for f in sorted(output_dir.glob("frame_*.png")):
-        idx = int(f.stem.split("_")[1]) - 1
-        frames.append({"index": idx, "timestamp": round(idx * interval_s, 2), "path": str(f)})
-
-    print(f"[frame-extractor] {len(frames)} frames extracted (FFmpeg)")
-    return frames

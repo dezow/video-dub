@@ -132,8 +132,12 @@ def main():
             speaker_images[sid] = img
 
     # ── Step 2: Generate each line (TTS + LTX relay-frame) ──────────────
-    ltx_prompt = config.get("ltx_prompt", config.get("ltx", {}).get("prompt",
-        "Character speaks directly to camera. Static camera, slow subtle zoom in. No lateral movement."))
+    ltx_prompt_base = config.get("ltx_prompt", config.get("ltx", {}).get("prompt", ""))
+    LTX_LIPSYNC_SUFFIX = (
+        " The character's mouth opens and closes as they talk, visible lip movements "
+        "synchronized with speech. Animated facial expressions. "
+        "Static camera, very slow subtle zoom in. No lateral movement."
+    )
 
     prev_speaker = None
     current_frame = None
@@ -173,6 +177,20 @@ def main():
             print(f"    Image: {current_frame.name} (initial)")
         else:
             print(f"    Image: relay-frame")
+
+        # Build LTX prompt: scene context (from image prompt) + lip-sync instructions
+        # The image prompt describes WHAT the scene looks like
+        # The LTX prompt describes WHAT HAPPENS (action, lip-sync, camera)
+        image_context = speaker.get("image_prompt", "")
+        if image_context:
+            # Extract key visual elements from image prompt for LTX context
+            ltx_prompt = (
+                f"{speaker['name']} speaks directly to camera in this scene. "
+                f"{ltx_prompt_base} "
+                f"{LTX_LIPSYNC_SUFFIX}"
+            )
+        else:
+            ltx_prompt = f"Character speaks to camera.{LTX_LIPSYNC_SUFFIX}"
 
         # Free VRAM before LTX
         client.free_memory()
