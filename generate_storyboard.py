@@ -93,7 +93,16 @@ def main():
 
     project_dir = PROJECTS_DIR / args.project
     config = json.loads((project_dir / "config.json").read_text(encoding="utf-8"))
-    script = json.loads((project_dir / f"script_{args.episode}.json").read_text(encoding="utf-8"))
+
+    # Find script: check scripts/ dir first, then root
+    script_path = project_dir / "scripts" / f"script_{args.episode}.json"
+    if not script_path.exists():
+        script_path = project_dir / f"script_{args.episode}.json"
+    if not script_path.exists():
+        script_path = project_dir / "scripts" / f"{args.episode}.json"
+    if not script_path.exists():
+        raise FileNotFoundError(f"Script not found for episode {args.episode} in {project_dir}")
+    script = json.loads(script_path.read_text(encoding="utf-8"))
 
     segments_dir = project_dir / "segments" / args.episode
     segments_dir.mkdir(parents=True, exist_ok=True)

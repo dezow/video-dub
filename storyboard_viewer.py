@@ -415,6 +415,11 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
       document.querySelectorAll('.mode-skeleton').forEach(e=>e.style.display=m==='skeleton'?'block':'none');
       document.querySelectorAll('.mode-preview').forEach(e=>e.style.display=m==='preview'?'block':'none');
     }}
+    // Middle-click anywhere toggles skeleton/preview
+    document.addEventListener('mousedown',(e)=>{{
+      if(e.button===1){{e.preventDefault();setMode(mode==='skeleton'?'preview':'skeleton');}}
+    }});
+    document.addEventListener('auxclick',(e)=>{{if(e.button===1)e.preventDefault();}});
     document.querySelectorAll('.panel').forEach(p=>p.addEventListener('click',()=>{{
       const src=p.dataset.audio; if(!src)return;
       if(audio){{audio.pause();document.querySelectorAll('.panel').forEach(x=>x.classList.remove('playing'));}}
