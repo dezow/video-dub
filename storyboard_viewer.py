@@ -99,8 +99,11 @@ def list_projects() -> list:
 def find_script(project_id: str, script_name: str) -> dict:
     """Find and load a script JSON."""
     pdir = PROJECTS_DIR / project_id
-    # Check scripts/ dir first
+    # Check scripts/ dir (with and without script_ prefix)
     path = pdir / "scripts" / f"{script_name}.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    path = pdir / "scripts" / f"script_{script_name}.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
     # Then root with script_ prefix
@@ -121,9 +124,14 @@ def find_assets_dir(project_id: str, script_name: str) -> Path:
     sb_dir = pdir / "storyboards" / script_name
     if sb_dir.exists():
         return sb_dir
-    # Fallback to segments/{episode}
-    # Extract episode from script name (e.g. s01e01_v3_confessionnal -> s01e01)
-    episode = script_name.split("_")[0] if "_" in script_name else script_name
+    # Fallback to segments/{script_name} (exact match first)
+    seg_dir = pdir / "segments" / script_name
+    if seg_dir.exists():
+        return seg_dir
+    # Fallback to segments/{episode} (extract episode prefix: s01e01 from s01e01_v3_xxx)
+    import re
+    m = re.match(r"(s\d+e\d+)", script_name)
+    episode = m.group(1) if m else script_name
     seg_dir = pdir / "segments" / episode
     if seg_dir.exists():
         return seg_dir
