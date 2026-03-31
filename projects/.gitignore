@@ -1,0 +1,10 @@
+# Track configs and scripts, ignore generated assets
+*.png
+*.jpg
+*.wav
+*.mp4
+*.mp3
+segments/
+output/
+assets/
+scene.png
