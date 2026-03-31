@@ -89,7 +89,9 @@ def generate_scene_image(config: dict, output_path: Path) -> Path:
 
 
 def generate_tts(text: str, speaker_config: dict, output_path: Path) -> Path:
-    """Generate TTS audio for a speaker line."""
+    """Generate TTS audio for a speaker line. Skips if file already exists."""
+    if output_path.exists() and output_path.stat().st_size > 100:
+        return output_path
     cmd = [
         VENV_QWEN, TTS_QWEN_RAW,
         "--text", text,
@@ -207,21 +209,43 @@ def main():
     print(f"  Personnages : {', '.join(s['name'] for s in speakers.values())}")
     print("=" * 70)
 
-    # Step 1: Scene image
-    scene_path = project_dir / "scene.png"
+    # Step 1: Pre-generate speaker images (one per speaker, not one scene)
+    speaker_images = {}
     if not args.skip_image:
-        print("\n[IMAGE] Génération de la scène...")
-        generate_scene_image(config, scene_path)
+        for sid, sp in speakers.items():
+            img_path = segments_dir / f"speaker_{sid}.png"
+            if sp.get("image_prompt") and not img_path.exists():
+                print(f"\n[IMAGE] {sp['name']}...")
+                generate_scene_image(
+                    {**config, "image_prompt": sp["image_prompt"],
+                     "image_seed": sp.get("image_seed", config.get("image_seed", 42))},
+                    img_path,
+                )
+            elif img_path.exists():
+                print(f"[IMAGE] {sp['name']}: cached")
+            speaker_images[sid] = img_path
+
+        # Fallback: if no per-speaker images, use scene.png
+        if not any(p.exists() for p in speaker_images.values()):
+            scene_path = project_dir / "scene.png"
+            if not scene_path.exists():
+                print("\n[IMAGE] Génération scène globale...")
+                generate_scene_image(config, scene_path)
+            for sid in speakers:
+                speaker_images[sid] = scene_path
     else:
-        print(f"\n[IMAGE] (skip) {scene_path.name}")
+        print("\n[IMAGE] (skip)")
+        for sid in speakers:
+            img = segments_dir / f"speaker_{sid}.png"
+            if not img.exists():
+                img = project_dir / "scene.png"
+            speaker_images[sid] = img
 
-    if not scene_path.exists():
-        raise FileNotFoundError(f"Scene image not found: {scene_path}")
-
-    # Step 2: Generate each line (TTS + LTX relay-frame)
-    current_frame = scene_path
+    # Step 2: Generate each line (TTS + LTX)
+    current_frame = None
+    prev_speaker = None
     segment_paths = []
-    ltx_prefix = config.get("ltx_prompt_prefix", "")
+    ltx_prompt_fixed = config.get("ltx_prompt", config.get("ltx_prompt_prefix", ""))
 
     for i, line in enumerate(lines):
         if i < args.start_from:
@@ -247,22 +271,20 @@ def main():
         audio_info = sf.info(str(audio_path))
         print(f"({audio_info.duration:.1f}s)")
 
-        # LTX prompt (describe who speaks, position, who listens)
-        position = speaker.get("position", "in the frame")
-        other_speakers = [s["name"] for sid, s in speakers.items() if sid != speaker_id]
-        ltx_prompt = (
-            f"{ltx_prefix} "
-            f"The character {speaker['name']} (visible in the {position}) "
-            f"speaks with animated expression and gestures. "
-            f"{', '.join(other_speakers)} listen{'s' if len(other_speakers)==1 else ''} and react{'s' if len(other_speakers)==1 else ''}. "
-            f"Subtle camera movement. Expressive character animation."
-        )
+        # Determine input frame: new speaker image or relay-frame from previous
+        if speaker_id != prev_speaker and speaker_id in speaker_images and speaker_images[speaker_id].exists():
+            # New speaker → fresh image
+            current_frame = speaker_images[speaker_id]
+            print(f"    Image: {current_frame.name} (speaker change)")
+        elif current_frame is None:
+            # First segment, no relay frame yet
+            current_frame = speaker_images.get(speaker_id, list(speaker_images.values())[0])
+            print(f"    Image: {current_frame.name} (initial)")
+        else:
+            print(f"    Image: relay-frame (same speaker continues)")
 
-        # Free ComfyUI VRAM before TTS (avoid GPU conflict)
-        try:
-            requests.post(f"{API}/free", json={"unload_models": True}, timeout=5)
-        except Exception:
-            pass
+        # LTX prompt — simple and fixed, no complex scene description
+        ltx_prompt = ltx_prompt_fixed
 
         # LTX video
         seg_path = segments_dir / f"{i:03d}_{speaker_id}.mp4"
@@ -292,6 +314,7 @@ def main():
         })
         meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
 
+        prev_speaker = speaker_id
         print(f"    ✓ segment {i:03d} done")
 
     # Step 3: Concat all segments
