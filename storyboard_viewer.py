@@ -40,16 +40,41 @@ def list_projects() -> list:
             continue
         config = json.loads(config_path.read_text(encoding="utf-8"))
 
-        # Find scripts — check scripts/ dir first, then root
+        # Find scripts with metadata — check scripts/ dir first, then root
         scripts = []
+        seen = set()
         scripts_dir = pdir / "scripts"
+        script_files = []
         if scripts_dir.exists():
-            for sf_path in sorted(scripts_dir.glob("*.json")):
-                scripts.append(sf_path.stem)
-        for sf_path in sorted(pdir.glob("script_*.json")):
+            script_files += list(scripts_dir.glob("*.json"))
+        script_files += list(pdir.glob("script_*.json"))
+
+        for sf_path in sorted(script_files):
             name = sf_path.stem.replace("script_", "")
-            if name not in scripts:
-                scripts.append(name)
+            if name in seen:
+                continue
+            seen.add(name)
+            try:
+                data = json.loads(sf_path.read_text(encoding="utf-8"))
+                title = data.get("title", "")
+                scenes = data.get("scenes", [])
+                lines = data.get("lines", [])
+                n_scenes = len(scenes)
+                n_lines = sum(len(sc.get("lines", [])) for sc in scenes) if scenes else len(lines)
+                fmt = "scenes" if scenes else "lines"
+            except Exception:
+                title, n_scenes, n_lines, fmt = "", 0, 0, "?"
+            mtime = sf_path.stat().st_mtime
+            from datetime import datetime
+            date_str = datetime.fromtimestamp(mtime).strftime("%d/%m %H:%M")
+            scripts.append({
+                "name": name,
+                "title": title,
+                "n_scenes": n_scenes,
+                "n_lines": n_lines,
+                "format": fmt,
+                "date": date_str,
+            })
 
         # Find storyboard versions
         storyboards = []
@@ -111,7 +136,15 @@ def generate_index_html(projects: list) -> str:
     for p in projects:
         scripts_html = ""
         for s in p["scripts"]:
-            scripts_html += f'<a href="/storyboard?project={p["id"]}&script={s}" class="script-link">{s}</a>'
+            meta = f'{s["n_lines"]} répliques'
+            if s["n_scenes"]:
+                meta = f'{s["n_scenes"]} scènes, {s["n_lines"]} répliques'
+            scripts_html += (
+                f'<a href="/storyboard?project={p["id"]}&script={s["name"]}" class="script-link">'
+                f'<div class="script-title">{s["title"] or s["name"]}</div>'
+                f'<div class="script-meta">{s["name"]} · {meta} · {s["date"]}</div>'
+                f'</a>'
+            )
 
         sb_html = ""
         for sb in p["storyboards"]:
@@ -148,8 +181,10 @@ def generate_index_html(projects: list) -> str:
   .project-style {{ font-size: 0.85em; color: #888; margin-bottom: 12px; }}
   .scripts-section, .storyboards-section {{ margin-top: 10px; }}
   h3 {{ font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }}
-  .script-link {{ display: inline-block; background: #6366f1; color: #fff; padding: 4px 12px; border-radius: 6px; font-size: 0.8em; text-decoration: none; margin: 2px; transition: background 0.2s; }}
-  .script-link:hover {{ background: #818cf8; }}
+  .script-link {{ display: block; background: #1e293b; color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 0.85em; text-decoration: none; margin: 4px 0; transition: background 0.2s; border-left: 3px solid #6366f1; }}
+  .script-link:hover {{ background: #334155; }}
+  .script-title {{ font-weight: 600; }}
+  .script-meta {{ font-size: 0.72em; color: #94a3b8; margin-top: 2px; }}
   .sb-badge {{ display: inline-block; background: #1e3a5f; color: #94a3b8; padding: 3px 10px; border-radius: 6px; font-size: 0.75em; margin: 2px; }}
   .empty {{ color: #555; font-size: 0.8em; font-style: italic; }}
 </style>
@@ -199,18 +234,25 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
                 pass
     est_duration = sum(len(l["text"]) for l in lines) / 15 if total_duration == 0 else total_duration
 
-    # List all available scripts for nav dropdown
+    # List all available scripts for nav dropdown (with titles)
     all_scripts = []
+    seen_scripts = set()
     scripts_dir = pdir / "scripts"
-    if scripts_dir.exists():
-        all_scripts = [f.stem for f in sorted(scripts_dir.glob("*.json"))]
-    for f in sorted(pdir.glob("script_*.json")):
-        name = f.stem.replace("script_", "")
-        if name not in all_scripts:
-            all_scripts.append(name)
+    script_files = list(scripts_dir.glob("*.json")) if scripts_dir.exists() else []
+    script_files += list(pdir.glob("script_*.json"))
+    for sf_path in sorted(script_files):
+        name = sf_path.stem.replace("script_", "")
+        if name in seen_scripts:
+            continue
+        seen_scripts.add(name)
+        try:
+            title = json.loads(sf_path.read_text(encoding="utf-8")).get("title", name)
+        except Exception:
+            title = name
+        all_scripts.append({"name": name, "title": title})
 
     nav_options = "".join(
-        f'<option value="{s}" {"selected" if s == script_name else ""}>{s}</option>'
+        f'<option value="{s["name"]}" {"selected" if s["name"] == script_name else ""}>{s["title"]} ({s["name"]})</option>'
         for s in all_scripts
     )
 
@@ -347,7 +389,7 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
 </head><body>
   <div class="nav">
     <a href="/">Index</a>
-    <select onchange="window.location='/storyboard?project='+this.value+'&script={all_scripts[0] if all_scripts else ''}'">
+    <select onchange="window.location='/storyboard?project='+this.value+'&script={all_scripts[0]["name"] if all_scripts else ''}'">
       {project_options}
     </select>
     <select onchange="window.location='/storyboard?project={project_id}&script='+this.value">
