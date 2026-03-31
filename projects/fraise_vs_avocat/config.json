@@ -3,17 +3,25 @@
   "title": "Les Fruits de l'Amour",
   "style": "3D Pixar reality TV",
 
+  "dialogue_mode": "close-up",
+  "split_config": {
+    "speaker_zones": {
+      "fraise": "top",
+      "avocat": "bottom"
+    }
+  },
+
   "image_width": 720,
   "image_height": 1280,
 
-  "ltx_prompt": "Character speaks directly to camera with animated facial expressions and mouth movement. Static camera, very slow subtle zoom in. No lateral movement. Expressive 3D animation. Soft studio lighting.",
+  "ltx_prompt": "Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.",
   "ltx_width": 720,
   "ltx_height": 1280,
 
   "speakers": {
     "fraise": {
       "name": "Fraise",
-      "image_prompt": "Vertical 9:16 close-up. A giant anthropomorphic strawberry with huge angry cartoon eyes, long eyelashes, wearing a sparkly pink designer dress and gold hoop earrings, facing the camera directly. She is pointing at the camera accusingly, mouth open as if shouting. Tears of juice on her red face. Background: blurred luxury reality TV set with pink and purple mood lighting. 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, professional studio lighting. The strawberry fills most of the frame, dominant and expressive.",
+      "image_prompt": "Close-up portrait, nearly square format. A giant anthropomorphic strawberry with huge angry cartoon eyes, long eyelashes, wearing a sparkly pink designer dress and gold hoop earrings, facing the camera directly. She is pointing at the camera accusingly, mouth open as if shouting. Tears of juice on her red face. Background: blurred luxury reality TV set with pink and purple mood lighting. 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, professional studio lighting. The strawberry fills most of the frame, dominant and expressive.",
       "image_seed": 555,
       "backend": "qwen3",
       "instruct": "A high-pitched, dramatic young French woman, early 20s. Reality TV contestant voice — shrill, emotional, on the verge of tears but also furious. Exaggerated French accent. Speaking fast with rising intonation, voice cracking with emotion.",
@@ -23,7 +31,7 @@
     },
     "avocat": {
       "name": "Avocat",
-      "image_prompt": "Vertical 9:16 close-up. A smug anthropomorphic avocado in a leather jacket and gold chain, aviator sunglasses pushed up on his head, facing the camera directly. He has a charming smirk, arms slightly raised in a calm down gesture. Background: blurred luxury reality TV set with pink and purple mood lighting. 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, professional studio lighting. The avocado fills most of the frame, dominant and expressive.",
+      "image_prompt": "Close-up portrait, nearly square format. A smug anthropomorphic avocado in a leather jacket and gold chain, aviator sunglasses pushed up on his head, facing the camera directly. He has a charming smirk, arms slightly raised in a calm down gesture. Background: blurred luxury reality TV set with pink and purple mood lighting. 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, professional studio lighting. The avocado fills most of the frame, dominant and expressive.",
       "image_seed": 556,
       "backend": "qwen3",
       "instruct": "A smooth, deep French male voice, late 20s. Charming and manipulative. Reality TV player voice — calm under pressure, slightly condescending, with a seductive undertone. Slow, deliberate pacing. Sounds like someone who has rehearsed his excuses.",

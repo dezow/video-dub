@@ -13,12 +13,14 @@ Text/URL → Download → Separate → Transcribe → Translate → Voice Clone 
            Subtitle → Generate Image → Generate Video → Render → Short
 ```
 
-Three production workflows:
+Five production workflows:
 
 | Workflow | Command | Output |
 |----------|---------|--------|
 | **Dub a YouTube Short** | `python orchestrate_short.py --url <URL>` | Dubbed short with subtitles + presenter |
 | **Generate a dialogue video** | `python generate_project.py --project fraise_vs_avocat` | Multi-speaker animated dialogue (relay-frame) |
+| **LinkedIn talking selfie** | `python generate_linkedin.py --project julien_song` | Voice-cloned animated selfie video |
+| **Deep video analysis** | `python deep_video_analysis.py --url <URL> --output analysis/` | Storyboard JSON + frames + ASR |
 | **Generate voice samples** | `python generate_voice_samples.py --preset reporter_sharp --seeds 42-51` | 10 voice WAVs + registry |
 
 ---
@@ -66,6 +68,67 @@ All available in ComfyUI at http://localhost:8188 — search "Pipeline" in the n
 
 ---
 
+## LinkedIn Talking Selfie
+
+Animate a real selfie photo with voice-cloned audio — the person "speaks" their LinkedIn post.
+
+```bash
+# Full pipeline: XTTS2 voice cloning → LTX lip-sync animation
+python generate_linkedin.py --project julien_song
+
+# Skip TTS if already generated, re-run LTX only
+python generate_linkedin.py --project julien_song --skip-tts
+
+# Resume from segment 3
+python generate_linkedin.py --project julien_song --start-from 3
+```
+
+### Project structure
+
+```
+projects/linkedin_talking_selfie/
+├── script_julien_song.json     # Post text segmented + LTX prompt + TTS config
+├── segments/julien_song/
+│   ├── selfie_vertical.png     # 720×1280 cropped selfie (face-centered)
+│   ├── voice_reference.wav     # Extracted voice (Demucs from YouTube short)
+│   ├── tts_000.wav ... 005.wav # XTTS2 cloned voice segments
+│   └── seg_000.mp4 ... 005.mp4 # LTX animated segments
+└── output/
+    └── julien_song_final.mp4   # Concatenated final video
+```
+
+---
+
+## Deep Video Analysis
+
+Extract a storyboard from any video — frames, ASR transcript, and AI scene descriptions.
+
+```bash
+python deep_video_analysis.py \
+  --url "https://youtube.com/watch?v=VIDEO_ID" \
+  --output projects/my_analysis \
+  --frame-mode dialogue \
+  --vision-model gemma3:12b
+
+# View as HTML BD (comic-book preview)
+python storyboard_viewer.py --storyboard projects/my_analysis/storyboard.json
+```
+
+---
+
+## Browser Media Toolkit
+
+Self-contained HTML tool for quick image/audio/video operations — no server required.
+
+```bash
+# Open in browser
+xdg-open tools/media_toolkit.html
+```
+
+Tools: format converter, crop & resize (presets 720×1280, 1080×1920...), audio trimmer with waveform, video thumbnail export, media info display.
+
+---
+
 ## Dialogue System (Relay-Frame Technique)
 
 Produces multi-speaker animated conversations for TikTok/Shorts:
@@ -80,6 +143,28 @@ Scene Image → [Speaker A voice] → LTX video A →
 ```
 
 Each speaker has a distinct AI voice. The last frame of each segment becomes the first frame of the next, ensuring visual continuity.
+
+### Two dialogue modes
+
+| Mode | Config | Description |
+|------|--------|-------------|
+| **Close-up** (default) | `"dialogue_mode": "close-up"` | Full-frame close-up per speaker. Speaker change = new image. |
+| **Split-screen** | `"dialogue_mode": "split"` | Both characters visible (top/bottom). Only the speaking half is animated, other half is static. |
+
+Split-screen config:
+```json
+{
+  "dialogue_mode": "split",
+  "split_config": {
+    "speaker_zones": {
+      "fraise": "top",
+      "avocat": "bottom"
+    }
+  }
+}
+```
+
+Pipeline: Flux 2 generates each speaker at half-height (720×640) → composited into master (720×1280) → per line: crop speaker half → LTX at 720×640 → FFmpeg vstack with static other half → relay-frame from composite.
 
 ### Project Structure
 
@@ -206,6 +291,43 @@ python generate_voice_samples.py --preset reporter_sharp --seeds 42-51
 - **Between sessions** (model reloaded): seed gives similar but NOT identical voice
 - For cross-session consistency: save the WAV and use voice cloning (XTTS2 or future Voxtral)
 
+### TTS par langue — Quel modèle utiliser ?
+
+Le choix du modèle TTS dépend du use-case (voix designée vs clonage) ET de la langue cible.
+
+| Langue | Voice Design (sans ref) | Voice Cloning (avec ref WAV) | Recommandation |
+|--------|------------------------|------------------------------|----------------|
+| **Français** | **Qwen3** (meilleur FR) | **XTTS2** (seul cloner FR opérationnel) | Qwen3 pour narration, XTTS2 pour clonage |
+| **Anglais** | Qwen3, Kokoro | XTTS2, F5-TTS, Chatterbox | F5 ou Chatterbox pour clonage EN |
+| **Espagnol** | Qwen3 | XTTS2 | |
+| **Allemand** | Qwen3 | XTTS2 | |
+| **Italien** | Qwen3 | XTTS2 | |
+| **Portugais** | Qwen3 | XTTS2 | |
+| **Chinois** | Qwen3 | XTTS2 | |
+| **Japonais** | Qwen3 | XTTS2 | |
+| **Arabe** | Qwen3 | XTTS2 | |
+| **Autres** | Kokoro (9 langues) | XTTS2 (17 langues) | |
+
+**Use-cases courants :**
+
+- **Narration YouTube/TikTok (FR)** → `Qwen3` avec preset `reporter_sharp` (seed 46 validé)
+- **Cloner une voix réelle (FR)** → `XTTS2` avec 10-30s de référence WAV propre
+- **Dialogue multi-personnages (FR)** → `Qwen3` avec instruct différent par personnage
+- **LinkedIn talking selfie** → `XTTS2` : télécharger un short YouTube du créateur, séparer la voix avec Demucs, utiliser comme référence
+
+**Pipeline clonage vocal :**
+```bash
+# 1. Télécharger un short YouTube du créateur
+yt-dlp -o source.mp4 "https://youtube.com/shorts/VIDEO_ID"
+
+# 2. Séparer voix / fond (Demucs via ComfyUI ou brique 01)
+python 01_separator/separator.py --video source.mp4 --job-id voice_extract
+
+# 3. Utiliser vocals.wav comme référence XTTS2
+# → Dans ComfyUI : PipelineTTSXTTS2 avec reference_voice = vocals.wav
+# → Ou via generate_linkedin.py pour un pipeline complet
+```
+
 ---
 
 ## Blur Zone Detection
@@ -287,6 +409,15 @@ python generate_flux2_tests.py
 
 # 6. Programmatic ComfyUI workflow
 python comfyui/run_workflow.py comfyui/user/default/workflows/my_workflow.json
+```
+
+---
+
+## Tests
+
+```bash
+source .venv_comfyui/bin/activate
+python -m pytest tests/test_shared.py -v
 ```
 
 ---

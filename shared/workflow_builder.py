@@ -45,6 +45,7 @@ class LTXWorkflowBuilder:
     _NODE_WIDTH = "330"      # PrimitiveInt (width)
     _NODE_HEIGHT = "324"     # PrimitiveInt (height)
     _NODE_PROMPT = "319"     # PrimitiveStringMultiline (text prompt)
+    _NODE_FPS = "323"        # PrimitiveInt (frame rate)
 
     def __init__(self, workflow_name: str = "CC1_copy_and_present.json"):
         self._workflow_path = (
@@ -56,6 +57,7 @@ class LTXWorkflowBuilder:
         self._height = 1280
         self._duration = 0.0
         self._prompt = ""
+        self._fps = 0  # 0 = use workflow default (30)
         self._api_url = "http://127.0.0.1:8188"
 
     def set_image(self, comfyui_input_name: str) -> "LTXWorkflowBuilder":
@@ -79,6 +81,10 @@ class LTXWorkflowBuilder:
 
     def set_prompt(self, text: str) -> "LTXWorkflowBuilder":
         self._prompt = text
+        return self
+
+    def set_fps(self, fps: int) -> "LTXWorkflowBuilder":
+        self._fps = fps
         return self
 
     def set_api_url(self, url: str) -> "LTXWorkflowBuilder":
@@ -132,6 +138,8 @@ class LTXWorkflowBuilder:
             prompt[self._NODE_HEIGHT]["inputs"]["value"] = self._height
         if self._prompt and self._NODE_PROMPT in prompt:
             prompt[self._NODE_PROMPT]["inputs"]["value"] = self._prompt
+        if self._fps > 0 and self._NODE_FPS in prompt:
+            prompt[self._NODE_FPS]["inputs"]["value"] = self._fps
 
         return prompt
 

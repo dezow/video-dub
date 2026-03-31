@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from shared.comfyui_client import ComfyUIClient
+from shared.ffmpeg_utils import extract_last_frame, concat_segments
 from shared.workflow_builder import LTXWorkflowBuilder, Flux2PromptBuilder
 
 PROJECTS_DIR = ROOT / "projects"
@@ -52,22 +53,68 @@ def generate_tts(text: str, speaker_config: dict, output_path: Path) -> Path:
     return output_path
 
 
-def extract_last_frame(video_path: Path, output_path: Path) -> Path:
-    subprocess.run([
-        "ffmpeg", "-y", "-sseof", "-0.1", "-i", str(video_path),
-        "-frames:v", "1", "-q:v", "2", str(output_path),
-    ], capture_output=True)
+def crop_half(image_path: Path, zone: str, width: int, half_height: int,
+              output_path: Path) -> Path:
+    """Crop top or bottom half of an image using PIL."""
+    if output_path.exists():
+        return output_path
+    from PIL import Image
+    img = Image.open(image_path)
+    if zone == "top":
+        box = (0, 0, width, half_height)
+    else:
+        box = (0, half_height, width, half_height * 2)
+    img.crop(box).save(output_path)
     return output_path
 
 
-def concat_segments(segment_paths: list, output_path: Path) -> Path:
-    list_file = output_path.parent / "concat_list.txt"
-    list_file.write_text("\n".join(f"file '{p}'" for p in segment_paths))
-    subprocess.run([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-        "-i", str(list_file), "-c", "copy", str(output_path),
-    ], capture_output=True)
-    list_file.unlink()
+def composite_split_image(top_path: Path, bottom_path: Path,
+                          output_path: Path) -> Path:
+    """Stack two half-images into one full frame using PIL."""
+    if output_path.exists():
+        return output_path
+    from PIL import Image
+    top = Image.open(top_path)
+    bottom = Image.open(bottom_path)
+    full = Image.new("RGB", (top.width, top.height + bottom.height))
+    full.paste(top, (0, 0))
+    full.paste(bottom, (0, top.height))
+    full.save(output_path)
+    return output_path
+
+
+def composite_split_video(animated_video: Path, static_image: Path,
+                          output_path: Path, animated_zone: str) -> Path:
+    """Combine animated half-video + static half-image into full frame with audio."""
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "csv=p=0", str(animated_video)],
+        capture_output=True, text=True,
+    )
+    duration = probe.stdout.strip()
+
+    if animated_zone == "top":
+        cmd = [
+            "ffmpeg", "-y", "-i", str(animated_video),
+            "-loop", "1", "-i", str(static_image),
+            "-filter_complex",
+            "[1:v]setpts=PTS-STARTPTS,fps=25[static];[0:v][static]vstack=inputs=2[v]",
+            "-map", "[v]", "-map", "0:a", "-t", duration,
+            "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-c:a", "aac",
+            str(output_path),
+        ]
+    else:
+        cmd = [
+            "ffmpeg", "-y", "-loop", "1", "-i", str(static_image),
+            "-i", str(animated_video),
+            "-filter_complex",
+            "[0:v]setpts=PTS-STARTPTS,fps=25[static];[static][1:v]vstack=inputs=2[v]",
+            "-map", "[v]", "-map", "1:a", "-t", duration,
+            "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-c:a", "aac",
+            str(output_path),
+        ]
+
+    subprocess.run(cmd, capture_output=True)
     return output_path
 
 
@@ -103,6 +150,25 @@ def main():
     print(f"  Personnages : {', '.join(s['name'] for s in speakers.values())}")
     print("=" * 70)
 
+    # ── Split-screen config ────────────────────────────────────────────
+    is_split = config.get("dialogue_mode") == "split"
+    split_zones = config.get("split_config", {}).get("speaker_zones", {})
+    half_h = h // 2
+    img_h = half_h if is_split else h
+    split_master = segments_dir / "split_master.png"
+
+    if is_split:
+        # Validate split config
+        for sid in speakers:
+            if sid not in split_zones:
+                raise ValueError(f"Speaker '{sid}' missing from split_config.speaker_zones")
+        top_sids = [s for s, z in split_zones.items() if z == "top"]
+        bot_sids = [s for s, z in split_zones.items() if z == "bottom"]
+        if not top_sids or not bot_sids:
+            raise ValueError("split_config.speaker_zones must have at least one 'top' and one 'bottom'")
+        print(f"  Mode : SPLIT-SCREEN ({w}×{half_h} per speaker)")
+        print(f"  Zones : {split_zones}")
+
     # ── Step 1: Generate speaker images ──────────────────────────────────
     speaker_images = {}
     if not args.skip_image:
@@ -114,15 +180,21 @@ def main():
             if img_path.exists():
                 print(f"[IMAGE] {sp['name']}: cached")
             elif img_prompt:
-                print(f"[IMAGE] {sp['name']}: generating...")
+                print(f"[IMAGE] {sp['name']}: generating ({w}×{img_h})...")
                 prompt = Flux2PromptBuilder.image(
-                    text=img_prompt, width=w, height=h, seed=img_seed,
+                    text=img_prompt, width=w, height=img_h, seed=img_seed,
                     filename_prefix=f"proj_{args.project}_{sid}",
                 )
                 result = client.queue(prompt)
                 client.extract_image(result, "8", img_path)
                 print(f"    → {img_path.name}")
             speaker_images[sid] = img_path
+
+        # Build split-screen master composite
+        if is_split:
+            composite_split_image(
+                speaker_images[top_sids[0]], speaker_images[bot_sids[0]], split_master)
+            print(f"[IMAGE] Split master: {split_master.name}")
     else:
         print("[IMAGE] (skip)")
         for sid in speakers:
@@ -130,6 +202,11 @@ def main():
             if not img.exists():
                 img = project_dir / "scene.png"
             speaker_images[sid] = img
+        # Rebuild split master from cached images if needed
+        if is_split and not split_master.exists():
+            composite_split_image(
+                speaker_images[top_sids[0]], speaker_images[bot_sids[0]], split_master)
+            print(f"[IMAGE] Split master rebuilt: {split_master.name}")
 
     # ── Step 2: Generate each line (TTS + LTX relay-frame) ──────────────
     ltx_prompt_base = config.get("ltx_prompt", config.get("ltx", {}).get("prompt", ""))
@@ -171,7 +248,14 @@ def main():
         print(f"({audio_info.duration:.1f}s)")
 
         # Choose input frame
-        if speaker_id != prev_speaker and speaker_id in speaker_images and speaker_images[speaker_id].exists():
+        if is_split:
+            # Split mode: use master composite or relay-frame composite
+            if current_frame is None:
+                current_frame = split_master
+                print(f"    Image: {split_master.name} (split master)")
+            else:
+                print(f"    Image: relay-frame (split)")
+        elif speaker_id != prev_speaker and speaker_id in speaker_images and speaker_images[speaker_id].exists():
             current_frame = speaker_images[speaker_id]
             print(f"    Image: {current_frame.name} (speaker change)")
         elif current_frame is None:
@@ -180,12 +264,9 @@ def main():
         else:
             print(f"    Image: relay-frame")
 
-        # Build LTX prompt: scene context (from image prompt) + lip-sync instructions
-        # The image prompt describes WHAT the scene looks like
-        # The LTX prompt describes WHAT HAPPENS (action, lip-sync, camera)
+        # Build LTX prompt
         image_context = speaker.get("image_prompt", "")
         if image_context:
-            # Extract key visual elements from image prompt for LTX context
             ltx_prompt = (
                 f"{speaker['name']} speaks directly to camera in this scene. "
                 f"{ltx_prompt_base} "
@@ -197,25 +278,64 @@ def main():
         # Free VRAM before LTX
         client.free_memory()
 
-        # LTX video via WorkflowBuilder
         seg_path = segments_dir / f"{i:03d}_{speaker_id}.mp4"
-        print(f"    LTX ({w}×{h})...")
 
-        img_name = client.copy_to_input(current_frame, f"seg_{i:03d}_img.png")
-        aud_name = client.copy_to_input(audio_path, f"seg_{i:03d}_aud.wav")
+        if is_split:
+            # ── Split-screen: crop → LTX half → composite ──────────────
+            speaker_zone = split_zones[speaker_id]
+            other_zone = "bottom" if speaker_zone == "top" else "top"
 
-        builder = LTXWorkflowBuilder()
-        prompt = (builder
-            .set_image(img_name)
-            .set_audio(aud_name)
-            .set_dimensions(w, h)
-            .set_duration(audio_info.duration)
-            .set_prompt(ltx_prompt)
-            .build())
+            # Crop speaker's half for LTX input
+            cropped_frame = segments_dir / f"{i:03d}_cropped.png"
+            crop_half(current_frame, speaker_zone, w, half_h, cropped_frame)
 
-        result = client.queue(prompt)
-        client.extract_latest_video(seg_path)
-        segment_paths.append(seg_path)
+            # Crop static half
+            static_img = segments_dir / f"{i:03d}_static.png"
+            crop_half(current_frame, other_zone, w, half_h, static_img)
+
+            # LTX at half height
+            half_video = segments_dir / f"{i:03d}_{speaker_id}_half.mp4"
+            print(f"    LTX split ({w}×{half_h}, zone={speaker_zone})...")
+
+            img_name = client.copy_to_input(cropped_frame, f"seg_{i:03d}_img.png")
+            aud_name = client.copy_to_input(audio_path, f"seg_{i:03d}_aud.wav")
+
+            builder = LTXWorkflowBuilder()
+            prompt = (builder
+                .set_image(img_name)
+                .set_audio(aud_name)
+                .set_dimensions(w, half_h)
+                .set_duration(audio_info.duration)
+                .set_prompt(ltx_prompt)
+                .build())
+
+            result = client.queue(prompt)
+            client.extract_latest_video(half_video)
+
+            # Composite: animated half + static half → full 720×1280
+            print(f"    Composite ({speaker_zone} animated + {other_zone} static)...")
+            composite_split_video(half_video, static_img, seg_path, speaker_zone)
+            segment_paths.append(seg_path)
+
+        else:
+            # ── Close-up mode (original) ────────────────────────────────
+            print(f"    LTX ({w}×{h})...")
+
+            img_name = client.copy_to_input(current_frame, f"seg_{i:03d}_img.png")
+            aud_name = client.copy_to_input(audio_path, f"seg_{i:03d}_aud.wav")
+
+            builder = LTXWorkflowBuilder()
+            prompt = (builder
+                .set_image(img_name)
+                .set_audio(aud_name)
+                .set_dimensions(w, h)
+                .set_duration(audio_info.duration)
+                .set_prompt(ltx_prompt)
+                .build())
+
+            result = client.queue(prompt)
+            client.extract_latest_video(seg_path)
+            segment_paths.append(seg_path)
 
         # Extract last frame for relay
         frame_path = segments_dir / f"{i:03d}_lastframe.png"

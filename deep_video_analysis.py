@@ -212,6 +212,8 @@ def main():
     parser.add_argument("--vision-model", default="gemma3:12b", help="Ollama vision model")
     parser.add_argument("--skip-asr", action="store_true", help="Skip ASR step")
     parser.add_argument("--skip-vision", action="store_true", help="Skip frame description")
+    parser.add_argument("--max-duration", type=float, default=0,
+                        help="Limit analysis to first N seconds (0=full video)")
     args = parser.parse_args()
 
     output_dir = Path(args.output)
@@ -248,6 +250,13 @@ def main():
         else:
             transcript = []
             print("[3/5] ASR: skipped (no transcript)")
+
+    # Filter to --max-duration if specified
+    if args.max_duration > 0 and transcript:
+        full_count = len(transcript)
+        transcript = [s for s in transcript if s.get("start", 0) < args.max_duration]
+        duration = min(duration, args.max_duration)
+        print(f"    Filtered to first {args.max_duration:.0f}s: {len(transcript)}/{full_count} segments")
 
     # Step 2: Extract frames (after ASR if dialogue mode)
     frames = step_2_extract_frames(

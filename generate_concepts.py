@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from shared.comfyui_client import ComfyUIClient
+from shared.ffmpeg_utils import extract_last_frame, concat_segments
 from shared.workflow_builder import LTXWorkflowBuilder, Flux2PromptBuilder
 
 VENV_QWEN = str(ROOT / ".venv_qwen_tts" / "bin" / "python")
@@ -92,23 +93,8 @@ def generate_ltx_video(client: ComfyUIClient, image_path: Path,
     return output_path
 
 
-def extract_last_frame(video_path: Path, output_path: Path) -> Path:
-    subprocess.run([
-        "ffmpeg", "-y", "-sseof", "-0.1", "-i", str(video_path),
-        "-frames:v", "1", "-q:v", "2", str(output_path),
-    ], capture_output=True)
-    return output_path
-
-
 def concat_videos(video_a: Path, video_b: Path, output: Path) -> Path:
-    list_file = output.parent / "concat_list.txt"
-    list_file.write_text(f"file '{video_a}'\nfile '{video_b}'\n")
-    subprocess.run([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-        "-i", str(list_file), "-c", "copy", str(output),
-    ], capture_output=True)
-    list_file.unlink()
-    return output
+    return concat_segments([video_a, video_b], output)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
