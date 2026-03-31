@@ -247,14 +247,22 @@ def main():
         audio_info = sf.info(str(audio_path))
         print(f"({audio_info.duration:.1f}s)")
 
-        # LTX prompt (describe who speaks, who listens)
+        # LTX prompt (describe who speaks, position, who listens)
+        position = speaker.get("position", "in the frame")
         other_speakers = [s["name"] for sid, s in speakers.items() if sid != speaker_id]
         ltx_prompt = (
             f"{ltx_prefix} "
-            f"{speaker['name']} speaks with animated expression and gestures. "
-            f"{', '.join(other_speakers)} listen{'s' if len(other_speakers)==1 else ''} and react. "
+            f"The character {speaker['name']} (visible in the {position}) "
+            f"speaks with animated expression and gestures. "
+            f"{', '.join(other_speakers)} listen{'s' if len(other_speakers)==1 else ''} and react{'s' if len(other_speakers)==1 else ''}. "
             f"Subtle camera movement. Expressive character animation."
         )
+
+        # Free ComfyUI VRAM before TTS (avoid GPU conflict)
+        try:
+            requests.post(f"{API}/free", json={"unload_models": True}, timeout=5)
+        except Exception:
+            pass
 
         # LTX video
         seg_path = segments_dir / f"{i:03d}_{speaker_id}.mp4"
@@ -266,6 +274,24 @@ def main():
         frame_path = segments_dir / f"{i:03d}_lastframe.png"
         extract_last_frame(seg_path, frame_path)
         current_frame = frame_path
+
+        # Save metadata incrementally
+        meta = {"segments": []}
+        meta_path = segments_dir / "metadata.json"
+        if meta_path.exists():
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        meta["segments"].append({
+            "index": i,
+            "speaker": speaker_id,
+            "speaker_name": speaker["name"],
+            "text": text,
+            "tts_instruct": speaker.get("instruct", ""),
+            "tts_seed": speaker.get("seed", -1),
+            "ltx_prompt": ltx_prompt,
+            "duration_s": round(audio_info.duration, 1),
+        })
+        meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+
         print(f"    ✓ segment {i:03d} done")
 
     # Step 3: Concat all segments

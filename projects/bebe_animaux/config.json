@@ -15,6 +15,7 @@
   "speakers": {
     "kiwi": {
       "name": "Kiwi le koala",
+      "position": "center of the frame, small and shy",
       "backend": "qwen3",
       "instruct": "A very shy, soft-spoken young French boy, around 8 years old. Timid, stuttering slightly, voice trembling with emotion. Whispery, gentle, romantic. Like a child confessing a secret crush.",
       "temperature": 0.95,
@@ -23,6 +24,7 @@
     },
     "pepper": {
       "name": "Pepper le panda roux",
+      "position": "bottom left of the frame, grumpy posture",
       "backend": "qwen3",
       "instruct": "A grumpy, jealous French boy, around 10 years old. Deep voice for his age, territorial, possessive. Speaks with angry short bursts. Like a dramatic child throwing a tantrum about his ex-girlfriend.",
       "temperature": 1.1,
@@ -31,6 +33,7 @@
     },
     "luna": {
       "name": "Luna la lapine",
+      "position": "top of the frame, glamorous pose",
       "backend": "qwen3",
       "instruct": "A sweet, manipulative French girl, around 9 years old. Honeyed voice, singsong intonation, fake innocence. Giggly. Like a child who knows she is the center of attention and loves it.",
       "temperature": 1.0,
@@ -39,6 +42,7 @@
     },
     "mango": {
       "name": "Mango le renard",
+      "position": "right side of the frame, leaning cool",
       "backend": "qwen3",
       "instruct": "A cool, mysterious French boy, around 10 years old. Laid-back, slightly bored tone, effortlessly charming. Speaks slowly with pauses. Like the new kid who doesn't care but everyone likes.",
       "temperature": 0.95,

@@ -15,6 +15,7 @@
   "speakers": {
     "fraise": {
       "name": "Fraise",
+      "position": "top half of the frame",
       "backend": "qwen3",
       "instruct": "A high-pitched, dramatic young French woman, early 20s. Reality TV contestant voice — shrill, emotional, on the verge of tears but also furious. Exaggerated French accent. Speaking fast with rising intonation, voice cracking with emotion.",
       "temperature": 1.05,
@@ -23,6 +24,7 @@
     },
     "avocat": {
       "name": "Avocat",
+      "position": "bottom half of the frame",
       "backend": "qwen3",
       "instruct": "A smooth, deep French male voice, late 20s. Charming and manipulative. Reality TV player voice — calm under pressure, slightly condescending, with a seductive undertone. Slow, deliberate pacing. Sounds like someone who has rehearsed his excuses.",
       "temperature": 1.0,
