@@ -136,6 +136,8 @@ def main():
     LTX_LIPSYNC_SUFFIX = (
         " The character's mouth opens and closes as they talk, visible lip movements "
         "synchronized with speech. Animated facial expressions. "
+        "Expressive body language, gestures with hands, slight head turns, "
+        "leans forward when making a point, shoulders move naturally. "
         "Static camera, very slow subtle zoom in. No lateral movement."
     )
 

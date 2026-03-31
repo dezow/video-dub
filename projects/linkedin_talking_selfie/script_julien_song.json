@@ -1,0 +1,44 @@
+{
+  "post_id": "julien_song_valeur_metier",
+  "author": "Julien Song",
+  "source_url": "https://www.linkedin.com/posts/juliensong_pendant-des-ann%C3%A9es-jai-cru-que-la-valeur-activity-7444452373068025856-bsJA",
+
+  "segments": [
+    {
+      "text": "Pendant des années, j'ai cru que la valeur d'un métier se mesurait à sa complexité intellectuelle.",
+      "emotion": "reflective, serious"
+    },
+    {
+      "text": "Du coup, j'ai fait une prépa, une école de commerce, une école d'ingénieurs et du conseil en stratégie.",
+      "emotion": "listing, matter-of-fact"
+    },
+    {
+      "text": "À l'époque, quand je voyais des humoristes ou des gens qui partageaient leurs passions, j'avais cette petite voix qui me disait : c'est sympa, mais c'est pas vraiment un métier sérieux.",
+      "emotion": "self-deprecating, honest"
+    },
+    {
+      "text": "Pourtant, aujourd'hui, je fais des vidéos d'échecs sur YouTube. C'est mon métier.",
+      "emotion": "proud, slight smile"
+    },
+    {
+      "text": "Et ce que j'ai compris, c'est que quand quelqu'un m'écrit : ta vidéo m'a changé les idées après une journée horrible, il y a quelque chose de noble là-dedans.",
+      "emotion": "moved, sincere"
+    },
+    {
+      "text": "Apporter de la joie aux gens, c'est peut-être la chose la plus utile que j'aie faite de toute ma carrière.",
+      "emotion": "confident, warm conclusion"
+    }
+  ],
+
+  "tts": {
+    "instruct": "A confident, warm French man in his early 30s. Authentic LinkedIn personal branding voice — thoughtful, slightly vulnerable but ultimately confident. Like someone giving a TED talk about finding their purpose. Natural pauses between sentences, not rushed. Genuine emotion, not performative.",
+    "seed": 700,
+    "temperature": 0.95,
+    "repetition_penalty": 1.05
+  },
+
+  "image_prompt": "Vertical 9:16 selfie POV, ultra-realistic 8K photograph. A young French man in his early 30s, clean-shaven, wearing a casual navy blue blazer over a white t-shirt, filming himself with a warm confident smile, mouth slightly open as if about to speak. He holds an invisible camera at arm's length, slight low angle. Behind him: a modern minimalist home office with a chess board on the desk, warm natural light from a window, bookshelves. Shallow depth of field. Shot on iPhone 15 Pro, 24mm, natural selfie lighting, slight lens distortion.",
+  "image_seed": 777,
+
+  "ltx_prompt": "A young man speaks directly to camera with authentic emotion. His mouth opens and closes as he talks, visible lip movements synchronized with speech. Thoughtful expressions, slight head nods, hand gestures when making a point. He leans forward slightly at key moments. Warm natural lighting from the side. Static camera, very slow subtle zoom in. No lateral movement."
+}
