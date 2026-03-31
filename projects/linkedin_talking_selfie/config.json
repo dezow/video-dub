@@ -1,0 +1,35 @@
+{
+  "project_id": "linkedin_talking_selfie",
+  "title": "LinkedIn Talking Selfie",
+  "description": "Takes a LinkedIn post (selfie image + text) and makes the person 'say' the text in a video via LTX audio-conditioned generation.",
+
+  "pipeline": [
+    "1. Input: selfie image (from LinkedIn post) + text (post content)",
+    "2. Optional: analyze image with Ollama vision for better LTX prompt",
+    "3. TTS: generate voice reading the text (Qwen3, professional tone)",
+    "4. LTX: animate the selfie with audio conditioning (person speaks)",
+    "5. Output: video of person 'saying' their LinkedIn post"
+  ],
+
+  "format": "vertical",
+  "ltx_width": 720,
+  "ltx_height": 1280,
+
+  "ltx_prompt_default": "Person speaks directly to camera with natural facial expressions and subtle head movement. Professional setting. Static camera, very slow subtle zoom in. No lateral movement. Natural lighting.",
+
+  "tts_default": {
+    "backend": "qwen3",
+    "instruct": "A confident, professional French person in their 30s. Corporate but warm tone, like someone presenting at a conference. Clear diction, moderate pace, engaging. Natural pauses between sentences.",
+    "temperature": 0.95,
+    "repetition_penalty": 1.05,
+    "seed": 600
+  },
+
+  "notes": [
+    "The selfie image should show the person's face clearly, facing or near-facing camera",
+    "LTX works best when the mouth is visible and the person fills most of the frame",
+    "If the selfie is landscape, crop to portrait (center on face) before feeding to LTX",
+    "The optional vision analysis (Ollama) describes the scene to enrich the LTX prompt",
+    "For best lip-sync: keep text short (10-20s of speech), split longer posts into segments"
+  ]
+}

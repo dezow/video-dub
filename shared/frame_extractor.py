@@ -75,3 +75,28 @@ def get_video_duration(video_path: str) -> float:
         capture_output=True, text=True,
     )
     return float(result.stdout.strip()) if result.returncode == 0 else 0.0
+
+
+def extract_frames_ffmpeg(
+    video_path: str,
+    output_dir: str,
+    interval_s: float = 2.0,
+) -> list[dict]:
+    """Extract frames using FFmpeg (handles AV1 and other codecs OpenCV can't)."""
+    import subprocess
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    result = subprocess.run(
+        ["ffmpeg", "-i", video_path, "-vf", f"fps=1/{interval_s}",
+         "-q:v", "2", str(output_dir / "frame_%04d.png")],
+        capture_output=True, text=True,
+    )
+
+    frames = []
+    for f in sorted(output_dir.glob("frame_*.png")):
+        idx = int(f.stem.split("_")[1]) - 1
+        frames.append({"index": idx, "timestamp": round(idx * interval_s, 2), "path": str(f)})
+
+    print(f"[frame-extractor] {len(frames)} frames extracted (FFmpeg)")
+    return frames
