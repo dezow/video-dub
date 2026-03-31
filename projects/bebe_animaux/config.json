@@ -3,19 +3,19 @@
   "title": "Pawfect Drama",
   "style": "Hyper-cute 3D kawaii baby animals",
 
-  "image_prompt": "Vertical 9:16 portrait composition. Ultra-cute 3D kawaii scene of four adorable baby animals stacked vertically on a colorful playground slide. From top to bottom: a glamorous baby bunny with sparkly eyes and a tiny tiara at the top of the slide, a mysterious baby fox with cool half-closed eyes and a tiny leather jacket behind her, a tiny baby koala with big shy eyes clutching a heart-shaped leaf in the middle, and a fluffy baby red panda with a jealous scowl at the bottom. Soft pastel background with floating hearts and stars. Clay-like matte texture, rounded shapes, enormous sparkly anime eyes. Warm soft lighting, shallow depth of field.",
+  "dialogue_mode": "close-up",
+
   "image_width": 720,
   "image_height": 1280,
-  "image_seed": 888,
 
-  "ltx_prompt_prefix": "Ultra-cute 3D kawaii baby animals with enormous sparkly eyes. Soft pastel playground setting. Clay-like animated characters with exaggerated expressions.",
-  "ltx_width": 720,
-  "ltx_height": 1280,
+  "ltx_prompt": "Ultra-cute 3D kawaii baby animals with enormous sparkly anime eyes. Clay-like matte texture with rounded shapes. Soft pastel colors.",
 
   "speakers": {
     "kiwi": {
       "name": "Kiwi le koala",
-      "position": "center of the frame, small and shy",
+      "character_card": "A tiny baby koala with an oversized round fluffy gray head, enormous sparkly dark brown anime eyes that are always slightly watery and sad, a big round black shiny nose, tiny round ears with pink insides. His body is small and plump with soft gray fur. He clutches a heart-shaped eucalyptus leaf against his chest like a comfort blanket. He wears a tiny yellow knitted scarf. Clay-like matte 3D texture, extremely cute and pathetic looking.",
+      "image_prompt": "Vertical 9:16 close-up, hyper-cute 3D kawaii render, clay-like matte texture. A tiny baby koala with an oversized round fluffy gray head, enormous sparkly dark brown anime eyes slightly watery, big round black shiny nose, tiny round ears with pink insides. Small plump body with soft gray fur, clutching a heart-shaped eucalyptus leaf. Tiny yellow knitted scarf. Soft pastel pink and mint background with floating hearts. Warm soft lighting, shallow depth of field.",
+      "image_seed": 801,
       "backend": "qwen3",
       "instruct": "A very shy, soft-spoken young French boy, around 8 years old. Timid, stuttering slightly, voice trembling with emotion. Whispery, gentle, romantic. Like a child confessing a secret crush.",
       "temperature": 0.95,
@@ -24,7 +24,9 @@
     },
     "pepper": {
       "name": "Pepper le panda roux",
-      "position": "bottom left of the frame, grumpy posture",
+      "character_card": "A fluffy baby red panda with a round reddish-orange face, distinctive dark brown raccoon-like eye patches, a small pointed snout with a tiny pink nose, and enormous angry golden-amber anime eyes with a permanent jealous scowl. His body is chubby with thick reddish-orange fur and a massive bushy striped tail that is almost bigger than his body. He wears a tiny black leather vest with silver studs. Clay-like matte 3D texture, cute but perpetually grumpy.",
+      "image_prompt": "Vertical 9:16 close-up, hyper-cute 3D kawaii render, clay-like matte texture. A fluffy baby red panda with round reddish-orange face, dark brown raccoon eye patches, tiny pink nose, enormous angry golden-amber anime eyes with jealous scowl. Chubby body with thick reddish-orange fur, massive bushy striped tail. Tiny black leather vest with silver studs. Arms crossed grumpily. Soft pastel orange and cream background. Warm soft lighting.",
+      "image_seed": 802,
       "backend": "qwen3",
       "instruct": "A grumpy, jealous French boy, around 10 years old. Deep voice for his age, territorial, possessive. Speaks with angry short bursts. Like a dramatic child throwing a tantrum about his ex-girlfriend.",
       "temperature": 1.1,
@@ -33,7 +35,9 @@
     },
     "luna": {
       "name": "Luna la lapine",
-      "position": "top of the frame, glamorous pose",
+      "character_card": "A glamorous baby bunny with a perfectly round white fluffy head, impossibly long upright ears with pink satin insides, and enormous sparkly violet anime eyes with star-shaped highlights. She has long curled eyelashes and a tiny pink heart-shaped nose. Her body is petite and elegant with pure white fur. She wears a tiny sparkling silver tiara between her ears and a miniature pink tutu. Clay-like matte 3D texture, the prettiest character, she knows it.",
+      "image_prompt": "Vertical 9:16 close-up, hyper-cute 3D kawaii render, clay-like matte texture. A glamorous baby bunny with perfectly round white fluffy head, impossibly long upright ears with pink satin insides, enormous sparkly violet anime eyes with star-shaped highlights, long curled eyelashes, tiny pink heart-shaped nose. Petite elegant body with pure white fur. Sparkling silver tiara, miniature pink tutu. Glamorous pose. Soft pastel lavender and pink background with sparkle particles. Dreamy soft lighting.",
+      "image_seed": 803,
       "backend": "qwen3",
       "instruct": "A sweet, manipulative French girl, around 9 years old. Honeyed voice, singsong intonation, fake innocence. Giggly. Like a child who knows she is the center of attention and loves it.",
       "temperature": 1.0,
@@ -42,7 +46,9 @@
     },
     "mango": {
       "name": "Mango le renard",
-      "position": "right side of the frame, leaning cool",
+      "character_card": "A cool baby fox with a sleek orange-and-white face, a sharp triangular snout with a small black nose, half-closed confident teal anime eyes that look effortlessly bored, and large pointed ears tilted slightly back. His body is lean and angular compared to the others, with bright orange fur and a white chest patch. He wears a tiny dark green hoodie with the hood down. Clay-like matte 3D texture, the mysterious new kid who doesn't try but everyone likes.",
+      "image_prompt": "Vertical 9:16 close-up, hyper-cute 3D kawaii render, clay-like matte texture. A cool baby fox with sleek orange-and-white face, sharp triangular snout, small black nose, half-closed confident teal anime eyes, large pointed ears tilted back. Lean angular body with bright orange fur and white chest patch. Tiny dark green hoodie with hood down. Cool leaning pose. Soft pastel green and teal background. Moody cool-toned lighting.",
+      "image_seed": 804,
       "backend": "qwen3",
       "instruct": "A cool, mysterious French boy, around 10 years old. Laid-back, slightly bored tone, effortlessly charming. Speaks slowly with pauses. Like the new kid who doesn't care but everyone likes.",
       "temperature": 0.95,

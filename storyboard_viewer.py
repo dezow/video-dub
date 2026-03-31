@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
 """
-storyboard_viewer.py — Prévisualisation BD / storyboard dans le navigateur.
+storyboard_viewer.py — Prévisualisation BD / storyboard multi-projet dans le navigateur.
 
-Deux modes :
-  - Squelette : affiche les prompts (image, LTX, TTS) — valider AVANT de générer
-  - Preview : affiche les images + audio générés — valider APRÈS génération
+Navigation entre projets et versions de scripts.
+Deux modes : squelette (prompts) et preview (images + audio).
 
 Usage :
-  python storyboard_viewer.py --project fraise_vs_avocat --episode s01e01
-  # Ouvre http://localhost:8765
+  python storyboard_viewer.py --port 8765
+  # → http://localhost:8765 — index de tous les projets
 """
-import argparse
 import json
 import os
 import sys
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 import soundfile as sf
 
@@ -25,20 +24,152 @@ PROJECTS_DIR = ROOT / "projects"
 LTX_LIPSYNC_SUFFIX = (
     " The character's mouth opens and closes as they talk, visible lip movements "
     "synchronized with speech. Animated facial expressions. "
-    "Expressive body language, gestures with hands, slight head turns, "
-    "leans forward when making a point, shoulders move naturally. "
+    "Expressive body language, gestures with hands, slight head turns. "
     "Static camera, very slow subtle zoom in. No lateral movement."
 )
 
 
-def generate_html(project_id: str, episode_id: str) -> str:
-    """Generate the storyboard HTML page with skeleton + preview modes."""
-    project_dir = PROJECTS_DIR / project_id
-    config = json.loads((project_dir / "config.json").read_text(encoding="utf-8"))
-    script = json.loads((project_dir / f"script_{episode_id}.json").read_text(encoding="utf-8"))
-    segments_dir = project_dir / "segments" / episode_id
+def list_projects() -> list:
+    """List all projects with their available scripts."""
+    projects = []
+    for pdir in sorted(PROJECTS_DIR.iterdir()):
+        if not pdir.is_dir():
+            continue
+        config_path = pdir / "config.json"
+        if not config_path.exists():
+            continue
+        config = json.loads(config_path.read_text(encoding="utf-8"))
 
-    speakers = config["speakers"]
+        # Find scripts — check scripts/ dir first, then root
+        scripts = []
+        scripts_dir = pdir / "scripts"
+        if scripts_dir.exists():
+            for sf_path in sorted(scripts_dir.glob("*.json")):
+                scripts.append(sf_path.stem)
+        for sf_path in sorted(pdir.glob("script_*.json")):
+            name = sf_path.stem.replace("script_", "")
+            if name not in scripts:
+                scripts.append(name)
+
+        # Find storyboard versions
+        storyboards = []
+        sb_dir = pdir / "storyboards"
+        if sb_dir.exists():
+            for sdir in sorted(sb_dir.iterdir()):
+                if sdir.is_dir():
+                    n_images = len(list(sdir.glob("scene_*.png")))
+                    n_audio = len(list(sdir.glob("*.wav")))
+                    storyboards.append({"name": sdir.name, "images": n_images, "audio": n_audio})
+
+        projects.append({
+            "id": pdir.name,
+            "title": config.get("title", pdir.name),
+            "style": config.get("style", ""),
+            "scripts": scripts,
+            "storyboards": storyboards,
+        })
+    return projects
+
+
+def find_script(project_id: str, script_name: str) -> dict:
+    """Find and load a script JSON."""
+    pdir = PROJECTS_DIR / project_id
+    # Check scripts/ dir first
+    path = pdir / "scripts" / f"{script_name}.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    # Then root with script_ prefix
+    path = pdir / f"script_{script_name}.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    # Then root exact name
+    path = pdir / f"{script_name}.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {}
+
+
+def find_assets_dir(project_id: str, script_name: str) -> Path:
+    """Find the storyboard assets directory for a script version."""
+    pdir = PROJECTS_DIR / project_id
+    # Check storyboards/{script_name}
+    sb_dir = pdir / "storyboards" / script_name
+    if sb_dir.exists():
+        return sb_dir
+    # Fallback to segments/{episode}
+    # Extract episode from script name (e.g. s01e01_v3_confessionnal -> s01e01)
+    episode = script_name.split("_")[0] if "_" in script_name else script_name
+    seg_dir = pdir / "segments" / episode
+    if seg_dir.exists():
+        return seg_dir
+    return sb_dir  # Return expected path even if not exists
+
+
+def generate_index_html(projects: list) -> str:
+    """Generate the project index page."""
+    cards = ""
+    for p in projects:
+        scripts_html = ""
+        for s in p["scripts"]:
+            scripts_html += f'<a href="/storyboard?project={p["id"]}&script={s}" class="script-link">{s}</a>'
+
+        sb_html = ""
+        for sb in p["storyboards"]:
+            sb_html += f'<span class="sb-badge">{sb["name"]} ({sb["images"]} img, {sb["audio"]} audio)</span>'
+
+        cards += f"""
+        <div class="project-card">
+          <h2>{p['title']}</h2>
+          <div class="project-id">{p['id']}</div>
+          <div class="project-style">{p['style']}</div>
+          <div class="scripts-section">
+            <h3>Scripts</h3>
+            {scripts_html or '<span class="empty">Aucun script</span>'}
+          </div>
+          <div class="storyboards-section">
+            <h3>Storyboards</h3>
+            {sb_html or '<span class="empty">Aucun storyboard généré</span>'}
+          </div>
+        </div>
+        """
+
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<title>Storyboard Viewer — Index</title>
+<style>
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ font-family: 'Segoe UI', system-ui, sans-serif; background: #1a1a2e; color: #e0e0e0; padding: 30px; }}
+  h1 {{ text-align: center; font-size: 1.8em; color: #fff; margin-bottom: 30px; }}
+  .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }}
+  .project-card {{ background: #16213e; border: 2px solid #334155; border-radius: 12px; padding: 20px; transition: border-color 0.2s; }}
+  .project-card:hover {{ border-color: #6366f1; }}
+  .project-card h2 {{ font-size: 1.3em; color: #fff; margin-bottom: 4px; }}
+  .project-id {{ font-size: 0.8em; color: #6366f1; font-family: monospace; margin-bottom: 8px; }}
+  .project-style {{ font-size: 0.85em; color: #888; margin-bottom: 12px; }}
+  .scripts-section, .storyboards-section {{ margin-top: 10px; }}
+  h3 {{ font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }}
+  .script-link {{ display: inline-block; background: #6366f1; color: #fff; padding: 4px 12px; border-radius: 6px; font-size: 0.8em; text-decoration: none; margin: 2px; transition: background 0.2s; }}
+  .script-link:hover {{ background: #818cf8; }}
+  .sb-badge {{ display: inline-block; background: #1e3a5f; color: #94a3b8; padding: 3px 10px; border-radius: 6px; font-size: 0.75em; margin: 2px; }}
+  .empty {{ color: #555; font-size: 0.8em; font-style: italic; }}
+</style>
+</head><body>
+<h1>Storyboard Viewer</h1>
+<div class="grid">{cards}</div>
+</body></html>"""
+
+
+def generate_storyboard_html(project_id: str, script_name: str) -> str:
+    """Generate storyboard page for a specific script version."""
+    pdir = PROJECTS_DIR / project_id
+    config = json.loads((pdir / "config.json").read_text(encoding="utf-8"))
+    script = find_script(project_id, script_name)
+    if not script:
+        return f"<h1>Script not found: {project_id}/{script_name}</h1>"
+
+    assets_dir = find_assets_dir(project_id, script_name)
+    speakers = config.get("speakers", {})
+
     # Support both scene-based and line-based scripts
     scenes = script.get("scenes", [])
     if scenes:
@@ -50,524 +181,248 @@ def generate_html(project_id: str, episode_id: str) -> str:
         lines = script.get("lines", [])
         for ln in lines:
             ln["_scene"] = None
+
     ltx_prompt_base = config.get("ltx_prompt", "")
-
-    # Assign colors to speakers
     colors = ["#ff6b6b", "#4ecdc4", "#ffe66d", "#a78bfa", "#f97316", "#06b6d4"]
-    speaker_colors = {}
-    for i, sid in enumerate(speakers):
-        speaker_colors[sid] = colors[i % len(colors)]
+    speaker_colors = {sid: colors[i % len(colors)] for i, sid in enumerate(speakers)}
 
-    # Calculate durations from existing WAV files
+    # Calculate durations
     total_duration = 0
-    durations = {}
     for i, line in enumerate(lines):
         sid = line["speaker"]
-        audio_path = segments_dir / f"{i:03d}_{sid}.wav"
+        audio_path = assets_dir / f"{i:03d}_{sid}.wav"
         if audio_path.exists():
             try:
                 info = sf.info(str(audio_path))
-                durations[i] = round(info.duration, 1)
                 total_duration += info.duration
             except Exception:
-                durations[i] = 0
-        else:
-            durations[i] = 0
-
+                pass
     est_duration = sum(len(l["text"]) for l in lines) / 15 if total_duration == 0 else total_duration
 
-    # Build panels for both modes
+    # List all available scripts for nav dropdown
+    all_scripts = []
+    scripts_dir = pdir / "scripts"
+    if scripts_dir.exists():
+        all_scripts = [f.stem for f in sorted(scripts_dir.glob("*.json"))]
+    for f in sorted(pdir.glob("script_*.json")):
+        name = f.stem.replace("script_", "")
+        if name not in all_scripts:
+            all_scripts.append(name)
+
+    nav_options = "".join(
+        f'<option value="{s}" {"selected" if s == script_name else ""}>{s}</option>'
+        for s in all_scripts
+    )
+
+    # All projects for project nav
+    all_projects = [p.name for p in sorted(PROJECTS_DIR.iterdir())
+                    if p.is_dir() and (p / "config.json").exists()]
+    project_options = "".join(
+        f'<option value="{p}" {"selected" if p == project_id else ""}>{p}</option>'
+        for p in all_projects
+    )
+
+    # Build panels
     panels_html = ""
+    prev_scene_id = None
     for i, line in enumerate(lines):
         sid = line["speaker"]
-        sp = speakers[sid]
-        color = speaker_colors[sid]
+        sp = speakers.get(sid, {"name": sid})
+        color = speaker_colors.get(sid, "#888")
 
-        # Scene info (if scene-based script)
         scene = line.get("_scene")
         scene_id = scene["scene_id"] if scene else 0
         scene_desc = scene["description"] if scene else ""
 
-        # Image info — prefer scene image, fallback to speaker image
+        # Show scene header only on first line of each scene
+        show_scene_header = scene and scene_id != prev_scene_id
+        prev_scene_id = scene_id
+
+        # Image — from storyboard assets dir
         if scene:
-            img_path = segments_dir / f"scene_{scene_id:02d}.png"
+            img_path = assets_dir / f"scene_{scene_id:02d}.png"
             img_prompt = scene.get("image_prompt", "N/A")
             img_seed = scene.get("image_seed", "?")
         else:
-            img_path = segments_dir / f"speaker_{sid}.png"
-            img_prompt = sp.get("image_prompt", config.get("image_prompt", "N/A"))
-            img_seed = sp.get("image_seed", config.get("image_seed", "?"))
+            img_path = assets_dir / f"speaker_{sid}.png"
+            img_prompt = sp.get("image_prompt", "N/A")
+            img_seed = sp.get("image_seed", "?")
         img_exists = img_path.exists()
         img_rel = os.path.relpath(img_path, ROOT) if img_exists else ""
 
-        # Audio info
-        audio_path = segments_dir / f"{i:03d}_{sid}.wav"
+        # Audio
+        audio_path = assets_dir / f"{i:03d}_{sid}.wav"
         audio_exists = audio_path.exists()
         audio_rel = os.path.relpath(audio_path, ROOT) if audio_exists else ""
-        dur = durations.get(i, 0)
 
-        # Video info
-        video_path = segments_dir / f"{i:03d}_{sid}.mp4"
-        has_video = video_path.exists()
-
-        # Voice ref info
-        voice_ref = segments_dir / f"voice_ref_{sid}.wav"
-        has_voice_ref = voice_ref.exists()
+        # LTX prompt
+        if scene and scene.get("ltx_prompt"):
+            ltx_prompt = scene["ltx_prompt"]
+        else:
+            ltx_prompt = f"{sp['name']} speaks. {ltx_prompt_base} {LTX_LIPSYNC_SUFFIX}"
 
         # TTS info
         tts_instruct = sp.get("instruct", "N/A")
-        tts_seed = sp.get("seed", "?")
-        tts_backend = sp.get("backend", "qwen3")
 
-        # LTX prompt — prefer scene-specific, fallback to generated
-        if scene and scene.get("ltx_prompt"):
-            ltx_prompt_full = scene["ltx_prompt"]
-        else:
-            ltx_prompt_full = (
-                f"{sp['name']} speaks directly to camera in this scene. "
-                f"{ltx_prompt_base} "
-                f"{LTX_LIPSYNC_SUFFIX}"
-            )
-
-        # Status icons
-        status_icons = []
-        if has_voice_ref:
-            status_icons.append('<span class="badge badge-ok" title="Voice ref">Voice</span>')
-        else:
-            status_icons.append('<span class="badge badge-missing" title="No voice ref">Voice</span>')
-        if audio_exists:
-            status_icons.append(f'<span class="badge badge-ok" title="{dur}s">Audio {dur}s</span>')
-        else:
-            status_icons.append('<span class="badge badge-missing">Audio</span>')
-        if img_exists:
-            status_icons.append('<span class="badge badge-ok">Image</span>')
-        else:
-            status_icons.append('<span class="badge badge-missing">Image</span>')
-        if has_video:
-            status_icons.append('<span class="badge badge-ok">Video</span>')
-        else:
-            status_icons.append('<span class="badge badge-missing">Video</span>')
+        # Scene header
+        scene_header = ""
+        if show_scene_header:
+            scene_header = f'<div class="scene-divider"><span>Scene {scene_id}</span> {scene_desc}</div>'
 
         panels_html += f"""
+        {scene_header}
         <div class="panel" style="border-color: {color}" data-audio="{audio_rel}">
           <div class="panel-header" style="background: {color}20">
             <span class="speaker-name" style="color: {color}">{sp['name']}</span>
-            <span class="panel-num">#{i+1}/{len(lines)}</span>
+            <span class="panel-num">#{i+1}</span>
+            {'<span class="badge badge-ok">Audio</span>' if audio_exists else ''}
+            {'<span class="badge badge-ok">Image</span>' if img_exists else ''}
           </div>
-
-          <!-- SKELETON MODE -->
           <div class="mode-skeleton">
-            {'<div class="scene-header">Scene ' + str(scene_id) + ' — ' + scene_desc + '</div>' if scene_desc else ''}
             <div class="prompt-section">
-              <div class="prompt-label">Texte</div>
               <div class="prompt-value dialogue">« {line['text']} »</div>
             </div>
             <div class="prompt-section">
-              <div class="prompt-label">Image Prompt (Flux 2) — seed {img_seed}</div>
-              <div class="prompt-value prompt-text">{img_prompt}</div>
+              <div class="prompt-label">Image (seed {img_seed})</div>
+              <div class="prompt-value prompt-text">{img_prompt[:200]}{'...' if len(img_prompt) > 200 else ''}</div>
             </div>
             <div class="prompt-section">
-              <div class="prompt-label">LTX Prompt (vidéo)</div>
-              <div class="prompt-value prompt-text">{ltx_prompt_full}</div>
+              <div class="prompt-label">LTX</div>
+              <div class="prompt-value prompt-text">{ltx_prompt[:150]}{'...' if len(ltx_prompt) > 150 else ''}</div>
             </div>
             <div class="prompt-section">
-              <div class="prompt-label">TTS ({tts_backend}) — seed {tts_seed}</div>
-              <div class="prompt-value prompt-text">{tts_instruct}</div>
+              <div class="prompt-label">TTS</div>
+              <div class="prompt-value prompt-text">{tts_instruct[:100]}{'...' if len(tts_instruct) > 100 else ''}</div>
             </div>
           </div>
-
-          <!-- PREVIEW MODE -->
           <div class="mode-preview" style="display:none">
             <div class="panel-image">
-              {'<img src="/' + img_rel + '" alt="' + sp['name'] + '">' if img_exists else '<div class="no-image">Image pas encore générée</div>'}
+              {'<img src="/' + img_rel + '">' if img_exists else '<div class="no-image">Pas d image</div>'}
             </div>
-            <div class="panel-text">
-              <p>« {line['text']} »</p>
-            </div>
-          </div>
-
-          <div class="panel-footer">
-            {''.join(status_icons)}
+            <div class="panel-text"><p>« {line['text']} »</p></div>
           </div>
         </div>
         """
 
-    # Speaker summary for legend
-    speakers_summary = ""
-    for sid, sp in speakers.items():
-        color = speaker_colors[sid]
-        speakers_summary += f"""
-        <div class="speaker-card" style="border-color: {color}">
-          <div class="speaker-name-big" style="color: {color}">{sp['name']}</div>
-          <div class="speaker-detail"><b>Voix :</b> {sp.get('instruct', 'N/A')[:80]}...</div>
-          <div class="speaker-detail"><b>Image :</b> {sp.get('image_prompt', 'N/A')[:80]}...</div>
-        </div>
-        """
-
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <title>Storyboard — {config['title']} — {script.get('title', episode_id)}</title>
-  <style>
-    * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-    body {{
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: #1a1a2e;
-      color: #e0e0e0;
-      padding: 20px;
-    }}
-    .header {{
-      text-align: center;
-      padding: 20px;
-      margin-bottom: 20px;
-    }}
-    .header h1 {{ font-size: 2em; color: #fff; margin-bottom: 5px; }}
-    .header h2 {{ font-size: 1.3em; color: #888; font-weight: normal; }}
-    .header .stats {{ margin-top: 10px; color: #666; font-size: 0.9em; }}
-
-    .mode-toggle {{
-      display: flex;
-      justify-content: center;
-      gap: 0;
-      margin-bottom: 20px;
-    }}
-    .mode-btn {{
-      padding: 10px 30px;
-      border: 2px solid #6366f1;
-      background: transparent;
-      color: #6366f1;
-      cursor: pointer;
-      font-size: 1em;
-      font-weight: 600;
-      transition: all 0.2s;
-    }}
-    .mode-btn:first-child {{ border-radius: 8px 0 0 8px; }}
-    .mode-btn:last-child {{ border-radius: 0 8px 8px 0; }}
-    .mode-btn.active {{
-      background: #6366f1;
-      color: #fff;
-    }}
-
-    .speakers-row {{
-      display: flex;
-      gap: 15px;
-      max-width: 1200px;
-      margin: 0 auto 20px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }}
-    .speaker-card {{
-      background: #16213e;
-      border: 2px solid #333;
-      border-radius: 10px;
-      padding: 12px 16px;
-      flex: 1;
-      min-width: 250px;
-      max-width: 500px;
-    }}
-    .speaker-name-big {{ font-size: 1.1em; font-weight: bold; margin-bottom: 6px; }}
-    .speaker-detail {{ font-size: 0.78em; color: #999; margin-top: 4px; line-height: 1.3; }}
-
-    .grid {{
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }}
-
-    .panel {{
-      background: #16213e;
-      border: 3px solid #333;
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }}
-    .panel:hover {{
-      transform: scale(1.01);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    }}
-    .panel.playing {{
-      box-shadow: 0 0 20px rgba(255,255,255,0.3);
-    }}
-    .panel-header {{
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 12px;
-    }}
-    .speaker-name {{ font-weight: bold; font-size: 0.95em; }}
-    .panel-num {{ color: #555; font-size: 0.8em; }}
-
-    /* Skeleton mode */
-    .scene-header {{
-      background: #2a1a4e;
-      color: #c4b5fd;
-      padding: 6px 12px;
-      font-size: 0.78em;
-      font-weight: 600;
-      border-bottom: 1px solid #4c1d95;
-    }}
-    .prompt-section {{
-      padding: 6px 12px;
-      border-bottom: 1px solid #1a1a2e;
-    }}
-    .prompt-label {{
-      font-size: 0.7em;
-      color: #666;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 3px;
-    }}
-    .prompt-value {{
-      font-size: 0.82em;
-      line-height: 1.4;
-    }}
-    .prompt-value.dialogue {{
-      font-size: 1em;
-      font-style: italic;
-      color: #fff;
-      padding: 4px 0;
-    }}
-    .prompt-value.prompt-text {{
-      color: #8b8fa3;
-      font-family: 'Menlo', 'Consolas', monospace;
-      font-size: 0.72em;
-      max-height: 80px;
-      overflow-y: auto;
-    }}
-
-    /* Preview mode */
-    .panel-image {{
-      width: 100%;
-      aspect-ratio: 9/16;
-      overflow: hidden;
-      background: #0a0a1a;
-    }}
-    .panel-image img {{
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }}
-    .no-image {{
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      color: #444;
-      font-size: 0.9em;
-    }}
-    .panel-text {{
-      padding: 10px 12px;
-      font-size: 0.9em;
-      line-height: 1.4;
-    }}
-    .panel-text p {{ font-style: italic; }}
-
-    .panel-footer {{
-      display: flex;
-      gap: 4px;
-      padding: 6px 10px;
-      flex-wrap: wrap;
-      border-top: 1px solid #1a1a2e;
-    }}
-    .badge {{
-      font-size: 0.65em;
-      padding: 2px 8px;
-      border-radius: 10px;
-      font-weight: 600;
-    }}
-    .badge-ok {{ background: #065f46; color: #34d399; }}
-    .badge-missing {{ background: #7f1d1d; color: #fca5a5; }}
-
-    .now-playing {{
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #16213e;
-      border: 2px solid #4ecdc4;
-      border-radius: 10px;
-      padding: 12px 20px;
-      font-size: 0.9em;
-      display: none;
-      z-index: 100;
-    }}
-
-    .config-section {{
-      max-width: 1200px;
-      margin: 0 auto 20px;
-      background: #16213e;
-      border-radius: 10px;
-      padding: 16px;
-    }}
-    .config-section h3 {{
-      font-size: 0.9em;
-      color: #6366f1;
-      margin-bottom: 8px;
-    }}
-    .config-grid {{
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 8px;
-    }}
-    .config-item {{
-      font-size: 0.78em;
-      color: #999;
-    }}
-    .config-item b {{ color: #ccc; }}
-
-    @media (max-width: 800px) {{
-      .grid {{ grid-template-columns: 1fr; }}
-    }}
-  </style>
-</head>
-<body>
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<title>{config.get('title', project_id)} — {script.get('title', script_name)}</title>
+<style>
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ font-family: 'Segoe UI', system-ui, sans-serif; background: #1a1a2e; color: #e0e0e0; padding: 20px; }}
+  .nav {{ display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }}
+  .nav a {{ color: #6366f1; text-decoration: none; font-size: 0.9em; }}
+  .nav select {{ background: #16213e; color: #e0e0e0; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; font-size: 0.9em; }}
+  .header {{ text-align: center; padding: 10px; margin-bottom: 15px; }}
+  .header h1 {{ font-size: 1.6em; color: #fff; }}
+  .header h2 {{ font-size: 1.1em; color: #888; font-weight: normal; }}
+  .header .stats {{ color: #666; font-size: 0.85em; margin-top: 6px; }}
+  .mode-toggle {{ display: flex; justify-content: center; gap: 0; margin-bottom: 15px; }}
+  .mode-btn {{ padding: 8px 24px; border: 2px solid #6366f1; background: transparent; color: #6366f1; cursor: pointer; font-size: 0.9em; font-weight: 600; }}
+  .mode-btn:first-child {{ border-radius: 8px 0 0 8px; }}
+  .mode-btn:last-child {{ border-radius: 0 8px 8px 0; }}
+  .mode-btn.active {{ background: #6366f1; color: #fff; }}
+  .scene-divider {{ background: #2a1a4e; color: #c4b5fd; padding: 8px 14px; border-radius: 8px; font-size: 0.85em; font-weight: 600; margin: 12px 0 6px; grid-column: 1 / -1; }}
+  .scene-divider span {{ background: #6366f1; color: #fff; padding: 2px 8px; border-radius: 4px; margin-right: 8px; }}
+  .grid {{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 1200px; margin: 0 auto; }}
+  .panel {{ background: #16213e; border: 3px solid #333; border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 0.15s; }}
+  .panel:hover {{ transform: scale(1.01); }}
+  .panel.playing {{ box-shadow: 0 0 15px rgba(255,255,255,0.3); }}
+  .panel-header {{ display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; gap: 6px; }}
+  .speaker-name {{ font-weight: bold; font-size: 0.9em; }}
+  .panel-num {{ color: #555; font-size: 0.75em; }}
+  .badge {{ font-size: 0.6em; padding: 2px 6px; border-radius: 8px; }}
+  .badge-ok {{ background: #065f46; color: #34d399; }}
+  .prompt-section {{ padding: 5px 10px; border-bottom: 1px solid #1a1a2e; }}
+  .prompt-label {{ font-size: 0.65em; color: #666; text-transform: uppercase; }}
+  .prompt-value.dialogue {{ font-size: 0.95em; font-style: italic; color: #fff; padding: 3px 0; }}
+  .prompt-value.prompt-text {{ color: #8b8fa3; font-family: monospace; font-size: 0.68em; max-height: 60px; overflow-y: auto; line-height: 1.3; }}
+  .panel-image {{ width: 100%; aspect-ratio: 9/16; overflow: hidden; background: #0a0a1a; }}
+  .panel-image img {{ width: 100%; height: 100%; object-fit: cover; }}
+  .no-image {{ display: flex; align-items: center; justify-content: center; height: 100%; color: #444; font-size: 0.85em; }}
+  .panel-text {{ padding: 8px 10px; font-size: 0.85em; font-style: italic; }}
+  .now-playing {{ position: fixed; bottom: 15px; right: 15px; background: #16213e; border: 2px solid #4ecdc4; border-radius: 8px; padding: 10px 16px; font-size: 0.85em; display: none; z-index: 100; }}
+  @media (max-width: 800px) {{ .grid {{ grid-template-columns: 1fr; }} }}
+</style>
+</head><body>
+  <div class="nav">
+    <a href="/">Index</a>
+    <select onchange="window.location='/storyboard?project='+this.value+'&script={all_scripts[0] if all_scripts else ''}'">
+      {project_options}
+    </select>
+    <select onchange="window.location='/storyboard?project={project_id}&script='+this.value">
+      {nav_options}
+    </select>
+  </div>
   <div class="header">
-    <h1>{config['title']}</h1>
-    <h2>{script.get('title', episode_id)}</h2>
-    <div class="stats">
-      {len(lines)} répliques · {len(speakers)} personnages ·
-      {'~' + str(round(est_duration)) + 's' if total_duration > 0 else '~' + str(round(est_duration)) + 's estimé'}
-      · Mode: {config.get('dialogue_mode', 'close-up')} · {config.get('image_width', 720)}x{config.get('image_height', 1280)}
-    </div>
+    <h1>{config.get('title', project_id)}</h1>
+    <h2>{script.get('title', script_name)}</h2>
+    <div class="stats">{len(lines)} répliques · {len(set(l['speaker'] for l in lines))} personnages · ~{round(est_duration)}s · Assets: {assets_dir.name}</div>
   </div>
-
   <div class="mode-toggle">
-    <button class="mode-btn active" onclick="setMode('skeleton')">Squelette (prompts)</button>
-    <button class="mode-btn" onclick="setMode('preview')">Preview (images)</button>
+    <button class="mode-btn active" onclick="setMode('skeleton')">Squelette</button>
+    <button class="mode-btn" onclick="setMode('preview')">Preview</button>
   </div>
-
-  <div class="speakers-row">
-    {speakers_summary}
-  </div>
-
-  <div class="config-section mode-skeleton-only">
-    <h3>Configuration globale</h3>
-    <div class="config-grid">
-      <div class="config-item"><b>Style :</b> {config.get('style', 'N/A')}</div>
-      <div class="config-item"><b>Format :</b> {config.get('image_width', 720)}x{config.get('image_height', 1280)}</div>
-      <div class="config-item"><b>Mode dialogue :</b> {config.get('dialogue_mode', 'close-up')}</div>
-      <div class="config-item"><b>LTX base :</b> {ltx_prompt_base[:60]}...</div>
-      <div class="config-item"><b>FPS :</b> 30 (workflow default)</div>
-      <div class="config-item"><b>TTS pipeline :</b> Qwen3 ref → XTTS2 clone</div>
-    </div>
-  </div>
-
-  <div class="grid">
-    {panels_html}
-  </div>
-
-  <div class="now-playing" id="nowPlaying">
-    <span id="nowPlayingText"></span>
-  </div>
-
+  <div class="grid">{panels_html}</div>
+  <div class="now-playing" id="np"></div>
   <script>
-    let currentMode = 'skeleton';
-    let currentAudio = null;
-
-    function setMode(mode) {{
-      currentMode = mode;
-      document.querySelectorAll('.mode-btn').forEach((btn, i) => {{
-        btn.classList.toggle('active', (i === 0 && mode === 'skeleton') || (i === 1 && mode === 'preview'));
-      }});
-      document.querySelectorAll('.mode-skeleton').forEach(el => {{
-        el.style.display = mode === 'skeleton' ? 'block' : 'none';
-      }});
-      document.querySelectorAll('.mode-preview').forEach(el => {{
-        el.style.display = mode === 'preview' ? 'block' : 'none';
-      }});
-      document.querySelectorAll('.mode-skeleton-only').forEach(el => {{
-        el.style.display = mode === 'skeleton' ? 'block' : 'none';
-      }});
+    let mode='skeleton', audio=null;
+    function setMode(m) {{
+      mode=m;
+      document.querySelectorAll('.mode-btn').forEach((b,i)=>b.classList.toggle('active',(i===0&&m==='skeleton')||(i===1&&m==='preview')));
+      document.querySelectorAll('.mode-skeleton').forEach(e=>e.style.display=m==='skeleton'?'block':'none');
+      document.querySelectorAll('.mode-preview').forEach(e=>e.style.display=m==='preview'?'block':'none');
     }}
-
-    // Click to play audio
-    document.querySelectorAll('.panel').forEach(panel => {{
-      panel.addEventListener('click', () => {{
-        const src = panel.dataset.audio;
-        if (!src) return;
-        if (currentAudio) {{
-          currentAudio.pause();
-          document.querySelectorAll('.panel').forEach(p => p.classList.remove('playing'));
-        }}
-        currentAudio = new Audio('/' + src);
-        currentAudio.play();
-        panel.classList.add('playing');
-        const np = document.getElementById('nowPlaying');
-        np.style.display = 'block';
-        document.getElementById('nowPlayingText').textContent = src.split('/').pop();
-        currentAudio.onended = () => {{
-          np.style.display = 'none';
-          document.querySelectorAll('.panel').forEach(p => p.classList.remove('playing'));
-        }};
-      }});
-    }});
-
-    // Play all sequentially
-    let playQueue = [];
-    let playIndex = 0;
-
-    function playAll() {{
-      playQueue = Array.from(document.querySelectorAll('.panel')).filter(p => p.dataset.audio);
-      playIndex = 0;
-      playNext();
-    }}
-
-    function playNext() {{
-      if (playIndex >= playQueue.length) return;
-      const panel = playQueue[playIndex];
-      panel.click();
-      if (currentAudio) {{
-        currentAudio.onended = () => {{
-          document.querySelectorAll('.panel').forEach(p => p.classList.remove('playing'));
-          playIndex++;
-          playNext();
-        }};
-      }}
-    }}
+    document.querySelectorAll('.panel').forEach(p=>p.addEventListener('click',()=>{{
+      const src=p.dataset.audio; if(!src)return;
+      if(audio){{audio.pause();document.querySelectorAll('.panel').forEach(x=>x.classList.remove('playing'));}}
+      audio=new Audio('/'+src); audio.play(); p.classList.add('playing');
+      document.getElementById('np').style.display='block';
+      document.getElementById('np').textContent=src.split('/').pop();
+      audio.onended=()=>{{document.getElementById('np').style.display='none';document.querySelectorAll('.panel').forEach(x=>x.classList.remove('playing'));}}
+    }}));
   </script>
-</body>
-</html>"""
-    return html
+</body></html>"""
 
 
-class StoryboardHandler(SimpleHTTPRequestHandler):
-    """HTTP handler that serves the storyboard + project files."""
-
-    project_id = ""
-    episode_id = ""
-
+class ViewerHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
-        if self.path == "/" or self.path == "/index.html":
-            html = generate_html(self.project_id, self.episode_id)
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.end_headers()
-            self.wfile.write(html.encode("utf-8"))
+        parsed = urlparse(self.path)
+        if parsed.path == "/" or parsed.path == "/index.html":
+            html = generate_index_html(list_projects())
+            self._send_html(html)
+        elif parsed.path == "/storyboard":
+            params = parse_qs(parsed.query)
+            project = params.get("project", [""])[0]
+            script = params.get("script", [""])[0]
+            if project and script:
+                html = generate_storyboard_html(project, script)
+                self._send_html(html)
+            else:
+                self._send_html("<h1>Missing project or script parameter</h1>")
         else:
             self.directory = str(ROOT)
             super().do_GET()
+
+    def _send_html(self, html):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(html.encode("utf-8"))
 
     def log_message(self, format, *args):
         pass
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Storyboard viewer")
-    parser.add_argument("--project", required=True)
-    parser.add_argument("--episode", default="s01e01")
+    import argparse
+    parser = argparse.ArgumentParser(description="Storyboard viewer — multi-projet")
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
 
-    StoryboardHandler.project_id = args.project
-    StoryboardHandler.episode_id = args.episode
-
-    server = HTTPServer(("127.0.0.1", args.port), StoryboardHandler)
-    print(f"Storyboard: http://localhost:{args.port}")
-    print(f"Project: {args.project} / {args.episode}")
-    print("Ctrl+C to stop")
+    server = HTTPServer(("127.0.0.1", args.port), ViewerHandler)
+    print(f"Storyboard Viewer: http://localhost:{args.port}")
+    print(f"Projects: {', '.join(p.name for p in PROJECTS_DIR.iterdir() if p.is_dir() and (p / 'config.json').exists())}")
 
     try:
         server.serve_forever()

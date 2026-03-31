@@ -1,80 +1,78 @@
 {
   "episode": "s01e01",
-  "title": "La Trahison de la Banane",
+  "title": "Le Confessionnal",
   "scenes": [
     {
       "scene_id": 1,
-      "description": "Ouverture — confrontation dans le salon du loft",
-      "image_prompt": "Vertical 9:16 full scene, 3D Pixar-quality render. A luxurious reality TV loft living room with velvet pink couches, gold accents, and dramatic pink and purple mood lighting. On the left, an anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes, humanoid female body with red-tinted skin, sparkly pink mini dress, gold hoop earrings — she stands furiously pointing her finger, mouth wide open shouting. On the right, an anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit as forehead mark, small confident brown eyes, stocky broad-shouldered humanoid male body, black leather biker jacket, gold chain — he stumbles backward in surprise, hands raised defensively. Glass coffee table with champagne glasses between them. Reality TV cameras visible in the background. Hyper-detailed textures, subsurface scattering on fruit skin, cinematic composition.",
-      "image_seed": 601,
-      "ltx_prompt": "The strawberry woman shouts angrily and points accusingly at the avocado man who reacts with shock, stepping backward. Both characters have expressive animated faces with visible mouth movements. Pink and purple mood lights pulse and shift on the luxury set. Champagne glasses glinting on the table. Camera crew shadows moving in background. Static camera, very slow subtle zoom in. No lateral movement.",
+      "description": "COLD OPEN — Fraise seule dans le confessionnal de la télé-réalité, face caméra. Elle s'adresse aux spectateurs comme si elle confiait un secret.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, intimate cinematic lighting. A small dark confessional booth with a single chair and black velvet curtains. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes, humanoid female body with red-tinted skin showing subtle seed texture, sparkly pink mini dress, gold hoop earrings — she sits alone on a pink velvet chair, leaning forward conspiratorially toward the camera, whispering with wide excited eyes and a mischievous half-smile. A single soft pink spotlight illuminates her from above. The background is dark velvet with a small neon sign reading CONFESSIONNAL in cursive pink. Extreme intimacy, like she is telling you a secret.",
+      "image_seed": 711,
+      "ltx_prompt": "The strawberry woman sits in the confessional and speaks directly to camera in a conspiratorial whisper. Her mouth opens and closes with visible lip movements synchronized with speech. Her eyes widen with excitement. She leans closer to camera. The pink spotlight gently pulses above her. The neon sign glows softly in the background. Intimate, secretive energy. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "fraise", "text": "La banane m'a tout raconté ! Tu pensais que j'allais pas le savoir ?"},
-        {"speaker": "avocat", "text": "Quoi ? Mais de quoi tu parles, j'ai rien fait !"}
+        {"speaker": "fraise", "text": "Je vais vous raconter un truc que personne sait encore dans la maison. Avocat, mon mec... il croit que je suis au courant de rien."}
       ]
     },
     {
       "scene_id": 2,
-      "description": "Gros plan Fraise — accusation",
-      "image_prompt": "Vertical 9:16 dramatic close-up, 3D Pixar-quality render. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes, humanoid female with red-tinted skin showing subtle seed texture, sparkly pink mini dress visible at the bottom, gold hoop earrings. She fills most of the frame, facing the camera directly with an intense accusatory stare. Tears of juice rolling down her red textured face. One finger pointed directly at the camera. Background: heavily blurred luxury reality TV set with bokeh pink and purple lights. Shallow depth of field, cinematic lighting from above.",
-      "image_seed": 602,
-      "ltx_prompt": "The strawberry woman speaks directly to camera with intense anger. Her mouth opens and closes with visible lip movements synchronized with speech. Tears of juice shimmer on her face. Her pointed finger trembles with emotion. Blurred pink and purple bokeh lights shift gently in the background. Subtle head movements, expressive eyebrows. Static camera, very slow subtle zoom in. No lateral movement.",
+      "description": "FLASHBACK TEASE — Plan large du salon du loft, vide. Ambiance calme, trop calme. Tension qui monte.",
+      "image_prompt": "Vertical 9:16 wide establishing shot, 3D Pixar-quality render, hyper-detailed textures, cinematic moody lighting. An empty luxury reality TV loft living room at night. Pink velvet couches arranged in a U-shape around a glass coffee table with untouched champagne glasses. Dramatic pink and purple spotlights casting long shadows across white marble floor. Gold-framed mirrors on the walls reflecting the empty room infinitely. A single red rose wilting in a vase on the table. Professional TV cameras on tripods in the corners, red lights glowing. The room feels expectant, like something is about to happen. No characters present. Eerie beautiful stillness.",
+      "image_seed": 712,
+      "ltx_prompt": "An empty luxury room at night. Pink and purple spotlights slowly shift and pulse, casting moving shadows across the marble floor. The wilting rose petals tremble slightly. Champagne bubbles rise in the untouched glasses. Camera red lights blink rhythmically. Reflections shimmer in the gold mirrors. Quiet, tense atmosphere building anticipation. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "fraise", "text": "Fais pas l'innocent avec moi, tu sais très bien de quoi je parle."}
+        {"speaker": "fraise", "text": "Ce soir-là, tout était calme dans le loft. Trop calme. Et moi, j'avais un plan."}
       ]
     },
     {
       "scene_id": 3,
-      "description": "Gros plan Avocat — fausse innocence charmante",
-      "image_prompt": "Vertical 9:16 dramatic close-up, 3D Pixar-quality render. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit as forehead mark, small confident brown eyes, stocky broad-shouldered humanoid male, black leather biker jacket collar visible, gold chain necklace glinting, aviator sunglasses pushed up on his smooth green head. He fills most of the frame, facing the camera directly with a charming condescending smirk. Both hands raised in a calm-down gesture, palms forward. Background: heavily blurred luxury reality TV set with bokeh pink and purple lights. Shallow depth of field, dramatic side lighting.",
-      "image_seed": 603,
-      "ltx_prompt": "The avocado man speaks to camera with a smooth charming tone. His mouth opens and closes with visible lip movements. He makes calming hand gestures, palms forward. His gold chain catches the light as he moves. Smirk shifts to a reassuring smile. Blurred pink and purple bokeh lights pulse gently behind him. Slight head tilt, shoulders relaxed. Static camera, very slow subtle zoom in. No lateral movement.",
+      "description": "CONFRONTATION — Fraise débarque dans le salon où Avocat est tranquillement installé. Plan moyen des deux.",
+      "image_prompt": "Vertical 9:16 medium shot, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, dramatic entrance lighting. The luxury reality TV loft living room. On the right, an anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit visible as forehead mark, small confident brown eyes, stocky broad-shouldered humanoid male body with green-tinted skin, black leather biker jacket, gold chain necklace, aviator sunglasses pushed up on head — he lounges on the pink velvet couch with a glass of champagne, looking relaxed and unsuspecting. On the left, in the doorway, an anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes, humanoid female body with red-tinted skin, sparkly pink mini dress, gold hoop earrings — she stands in the doorframe with arms crossed, backlit by harsh white hallway light creating a dramatic silhouette entrance. The contrast between his relaxation and her tension is extreme.",
+      "image_seed": 713,
+      "ltx_prompt": "The avocado man lounges on the couch sipping champagne, unsuspecting. The strawberry woman stands in the doorway with arms crossed. He speaks first, casually. She responds coldly. Both have visible mouth movements and lip-sync. The champagne catches the light. Pink and purple spotlights shift. The hallway light behind her flickers slightly. Extreme tension contrast between casual and confrontational. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "avocat", "text": "Chérie, s'il te plaît, calme-toi deux secondes."}
+        {"speaker": "avocat", "text": "Ah, te voilà ma chérie ! Tu veux du champagne ? Il est excellent ce soir."},
+        {"speaker": "fraise", "text": "Non merci. Par contre j'aimerais bien que tu m'expliques un truc."}
       ]
     },
     {
       "scene_id": 4,
-      "description": "Plan large salon — escalade du conflit",
-      "image_prompt": "Vertical 9:16 wide shot, 3D Pixar-quality render. A luxury reality TV set living room from a wider angle. On the left, an anthropomorphic strawberry with a smooth red strawberry-shaped head, green leaf crown, large green cartoon eyes, sparkly pink mini dress, gold hoop earrings — she stands with arms crossed, defiant stance. On the right, an anthropomorphic avocado with dark green avocado-shaped head, brown pit forehead mark, black leather biker jacket, gold chain — he lounges casually on a pink velvet couch, legs crossed, one arm stretched along the back. Dramatic pink and purple spotlights create pools of colored light on the marble floor. Professional TV cameras on tripods in the corners. Gold-framed mirrors on the walls. Cinematic wide composition, hyper-detailed 3D render.",
-      "image_seed": 604,
-      "ltx_prompt": "The strawberry woman speaks passionately with arms crossed then uncrossed, gesturing dramatically. The avocado man on the couch responds casually, waving his hand dismissively. Pink and purple spotlights pulse and shift across the marble floor. TV camera red lights blinking in the corners. Reflections moving in the gold-framed mirrors. Both characters have visible mouth movements and expressive body language. Static camera, very slow subtle zoom in. No lateral movement.",
+      "description": "ACCUSATION — Gros plan sur Fraise qui sort son téléphone. Plan serré dramatique.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, dramatic overhead lighting. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes narrowed with cold determination, humanoid female face with red-tinted skin showing subtle seed texture, sparkly pink mini dress, gold hoop earrings. She fills the frame from chin to forehead, holding up a tiny pink smartphone screen toward the camera with one hand. The phone screen glows white-blue, illuminating her face from below with an eerie uplight. Her expression is ice-cold, victorious. Background: dark with soft pink bokeh. Single harsh overhead spotlight.",
+      "image_seed": 714,
+      "ltx_prompt": "The strawberry woman holds up her phone screen and speaks with cold determination. Her mouth opens and closes with visible lip movements synchronized with speech. The phone screen glows and illuminates her face from below. Her eyes are narrowed, victorious. The overhead spotlight creates harsh shadows. Her hand is steady, the phone doesn't waver. Dark background with pink bokeh shifting very subtly. Controlled, powerful energy. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "fraise", "text": "Trois semaines que tu me mens ! Trois semaines, tu te rends compte ?"},
-        {"speaker": "avocat", "text": "La banane raconte n'importe quoi, c'est une mythomane, tout le monde le sait."}
+        {"speaker": "fraise", "text": "La banane m'a envoyé tes messages. Tous tes messages. Tu veux les voir ?"}
       ]
     },
     {
       "scene_id": 5,
-      "description": "Plan serré face à face — la punchline du vert",
-      "image_prompt": "Vertical 9:16 tight two-shot, 3D Pixar-quality render. An anthropomorphic strawberry with smooth red strawberry-shaped head, green leaf crown, large green eyes, sparkly pink dress — and an anthropomorphic avocado with dark green avocado-shaped head, brown pit forehead, leather jacket, gold chain — face to face in extreme proximity, nearly nose to nose. The strawberry on the left points at the avocado's face with a sly grin. The avocado raises one eyebrow with an unimpressed expression. Both fill the vertical frame. Background: blurred luxury set with warm pink ambient lighting. Dramatic rim lighting separating characters from background. Hyper-detailed textures, cinematic tension.",
-      "image_seed": 605,
-      "ltx_prompt": "The strawberry woman and avocado man face each other in close proximity. The strawberry speaks and points at the avocado's face. The avocado responds with raised eyebrow and slight head shake. Both have visible lip movements synchronized with speech. Warm pink ambient light shifts between them. Their expressions change dynamically. Static camera, very slow subtle zoom in. No lateral movement.",
+      "description": "DÉFENSE — Gros plan Avocat qui panique mais essaie de garder son cool. Sa façade se fissure.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, unflattering harsh lighting. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit visible as forehead mark, small confident brown eyes now wide with barely concealed panic, stocky humanoid male face with green-tinted skin, black leather biker jacket collar visible, gold chain, aviator sunglasses now crooked on his head. He fills the frame, his smirk frozen into a stiff uncomfortable grin. A single bead of sweat visible on his green forehead. He holds his champagne glass in front of him like a shield. Background: dark with purple bokeh. Harsh unflattering side lighting from the left exposing every texture detail on his skin.",
+      "image_seed": 715,
+      "ltx_prompt": "The avocado man speaks to camera trying to maintain his charming composure but failing. His mouth opens and closes with visible lip movements. His frozen smile twitches. The bead of sweat on his forehead catches the light. He adjusts his crooked sunglasses nervously. The champagne glass trembles slightly in his hand. Purple bokeh shifts in the dark background. His confidence visibly cracks. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "fraise", "text": "Alors explique-moi pourquoi tu rougis comme ça ?"},
-        {"speaker": "avocat", "text": "Je ne rougis pas du tout. Je suis un avocat, je suis vert, c'est ma couleur naturelle."}
+        {"speaker": "avocat", "text": "Des messages ? Quels messages ? La banane est complètement folle, tu le sais très bien."},
+        {"speaker": "avocat", "text": "Et d'ailleurs, depuis quand tu parles à la banane toi ?"}
       ]
     },
     {
       "scene_id": 6,
-      "description": "Beat comique — Avocat pense avoir gagné",
-      "image_prompt": "Vertical 9:16 medium shot, 3D Pixar-quality render. An anthropomorphic avocado with dark green avocado-shaped head, brown pit forehead mark, black leather biker jacket open showing gold chain, aviator sunglasses on head — in the center of frame with arms spread wide in a victorious gesture, big confident grin. An anthropomorphic strawberry with red strawberry-shaped head, green leaf crown, sparkly pink dress — visible to the side, slightly turned away, looking embarrassed with one hand covering her face. Luxury reality TV set background with pink velvet couch and gold decorations. Warm triumphant golden lighting mixed with pink and purple. Sparkle particles in the air. Cinematic composition, hyper-detailed 3D render.",
-      "image_seed": 606,
-      "ltx_prompt": "The avocado man speaks triumphantly with arms spread wide, confident body language, gold chain swinging. The strawberry woman turns away embarrassed, touching her face. Golden warm light mixes with pink and purple, sparkle particles floating. Both have visible mouth movements. The mood shifts from triumph to tension. Static camera, very slow subtle zoom in. No lateral movement.",
+      "description": "PUNCHLINE — Plan serré des deux, face à face. Fraise détruit son argument avec humour.",
+      "image_prompt": "Vertical 9:16 tight two-shot, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, dual-tone dramatic lighting. On the left, an anthropomorphic strawberry with smooth red strawberry-shaped head, green leaf crown, large green cartoon eyes sparkling with amusement, sparkly pink mini dress, gold hoop earrings — she leans in close with a devastating amused smile, arms crossed confidently. On the right, an anthropomorphic avocado with smooth dark green avocado-shaped head, brown pit forehead mark, brown eyes darting sideways, leather jacket, gold chain — leaning away slightly, caught off guard. Their faces are close together, filling the vertical frame. Split lighting: pink light from the left on Fraise, green light from the right on Avocat, creating a dramatic color contrast between them.",
+      "image_seed": 716,
+      "ltx_prompt": "The strawberry woman and avocado man face each other in close proximity. She speaks with amused confidence, leaning forward. He responds defensively, leaning back. Both have visible lip movements synchronized with speech. The split pink-green lighting shifts subtly, the pink side growing brighter as she wins the exchange. Their expressions are dynamic: her amusement versus his discomfort. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "fraise", "text": "Bon, d'accord, pas faux. Tu marques un point."},
-        {"speaker": "avocat", "text": "Tu vois ? Maintenant est-ce qu'on peut discuter calmement, comme des adultes ?"}
+        {"speaker": "fraise", "text": "Oh, donc maintenant c'est la banane qui est folle ? C'est marrant, c'est exactement ce que tu m'as dit pour la mangue aussi."},
+        {"speaker": "avocat", "text": "C'est... c'est pas du tout pareil, tu mélanges tout là."}
       ]
     },
     {
       "scene_id": 7,
-      "description": "Cliffhanger — le retournement final",
-      "image_prompt": "Vertical 9:16 dramatic close-up, 3D Pixar-quality render. An anthropomorphic strawberry with smooth red strawberry-shaped head, green leaf crown, large green cartoon eyes now narrowed with fierce determination, sparkly pink dress, gold hoop earrings. She fills the top two-thirds of frame with a sudden fierce expression, mouth open mid-shout, one fist clenched. She has regained all her confidence. The bottom third hints at the blurred silhouette of an avocado man with leather jacket. Dark dramatic lighting with a single harsh pink spotlight from above creating stark shadows. Background mostly dark. Maximum dramatic tension, cinematic cliffhanger composition.",
-      "image_seed": 607,
-      "ltx_prompt": "The strawberry woman speaks with sudden fierce determination, mouth moving with visible lip-sync. Her expression shifts from calm to explosive. Harsh pink spotlight pulses dramatically overhead, casting moving shadows. Her fist clenches and unclenches. Dark atmospheric lighting with dramatic shadows. Maximum tension and energy. Static camera, very slow subtle zoom in. No lateral movement.",
+      "description": "RETOUR CONFESSIONNAL — Fraise de retour face caméra, seule. Elle conclut avec un twist pour la suite.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm intimate lighting. The same dark confessional booth from scene 1. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes, sparkly pink mini dress, gold hoop earrings — she sits on the pink velvet chair, now leaning back relaxed with a satisfied cat-like smile. One leg crossed over the other. She looks directly at the camera with knowing eyes. The pink neon CONFESSIONNAL sign glows warmly behind her. The mood has shifted from secretive to triumphant.",
+      "image_seed": 717,
+      "ltx_prompt": "The strawberry woman sits in the confessional, relaxed and satisfied. Her mouth opens and closes with visible lip movements synchronized with speech. She has a cat-like satisfied smile. She uncrosses and recrosses her legs. The neon sign pulses warmly. Her eyes sparkle with mischief. She delivers the final line with a conspiratorial wink energy. Warm intimate lighting. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "fraise", "text": "Non ! Parce que la mangue aussi m'a tout confirmé, figure-toi !"},
-        {"speaker": "avocat", "text": "Attends... la mangue ? Quelle mangue ?"}
+        {"speaker": "fraise", "text": "Et le pire dans tout ça ? C'est que j'ai même pas encore montré les vrais messages. Ceux-là, c'est pour l'épisode deux."}
       ]
     }
   ]

@@ -36,6 +36,7 @@ from shared.workflow_builder import Flux2PromptBuilder
 PROJECTS_DIR = ROOT / "projects"
 VENV_QWEN = str(ROOT / ".venv_qwen_tts" / "bin" / "python")
 TTS_QWEN_RAW = str(ROOT / "04_tts" / "tts_qwen_raw.py")
+TTS_QWEN_CLONE = str(ROOT / "04_tts" / "tts_qwen_clone.py")
 
 
 def generate_voice_ref(text: str, speaker_config: dict, output_path: Path) -> Path:
@@ -60,35 +61,23 @@ def generate_voice_ref(text: str, speaker_config: dict, output_path: Path) -> Pa
     return output_path
 
 
-def generate_tts_xtts2(client: ComfyUIClient, text: str,
-                       reference_voice: str, output_path: Path,
-                       language: str = "fr", speed: float = 1.1) -> Path:
-    """Clone a voice reference for a specific line via XTTS2."""
+def generate_tts_qwen3_clone(text: str, reference_voice: str,
+                             output_path: Path, language: str = "French",
+                             temperature: float = 0.9, seed: int = 42) -> Path:
+    """Clone a voice reference via Qwen3 Base (subprocess, x-vector mode)."""
     if output_path.exists() and output_path.stat().st_size > 100:
         return output_path
-
-    prompt = {
-        "1": {
-            "class_type": "PipelineTTSXTTS2",
-            "inputs": {
-                "text": text,
-                "reference_voice": reference_voice,
-                "language": language,
-                "speed": speed,
-                "max_chars_per_chunk": 250,
-            },
-        },
-        "2": {
-            "class_type": "SaveAudio",
-            "inputs": {
-                "audio": ["1", 0],
-                "filename_prefix": "storyboard_tts",
-            },
-        },
-    }
-
-    result = client.queue(prompt)
-    client.extract_audio(result, "2", output_path, filename_prefix="storyboard_tts")
+    cmd = [
+        VENV_QWEN, TTS_QWEN_CLONE,
+        "--text", text, "--ref-audio", reference_voice,
+        "--language", language, "--output", str(output_path),
+        "--temperature", str(temperature),
+        "--repetition-penalty", "1.05",
+        "--seed", str(seed),
+    ]
+    result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT), timeout=600)
+    if result.returncode != 0:
+        raise RuntimeError(f"Qwen3 Clone failed: {result.stderr[-500:] if result.stderr else 'unknown'}")
     return output_path
 
 
@@ -97,9 +86,9 @@ def main():
     parser.add_argument("--project", required=True)
     parser.add_argument("--episode", default="s01e01")
     parser.add_argument("--skip-voice-ref", action="store_true", help="Skip Qwen3 voice ref generation")
-    parser.add_argument("--skip-tts", action="store_true", help="Skip XTTS2 TTS cloning")
+    parser.add_argument("--skip-tts", action="store_true", help="Skip TTS cloning")
     parser.add_argument("--skip-image", action="store_true", help="Skip Flux 2 image generation")
-    parser.add_argument("--speed", type=float, default=1.1, help="XTTS2 speech speed")
+    parser.add_argument("--low-res", action="store_true", help="Generate images at half resolution (fast preview)")
     args = parser.parse_args()
 
     project_dir = PROJECTS_DIR / args.project
@@ -211,11 +200,12 @@ def main():
             if ref_path.exists():
                 voice_refs[sid] = ref_path
 
-    # ── Phase 2: TTS cloning (XTTS2 via ComfyUI) ─────────────────────
+    # ── Phase 2: TTS cloning (Qwen3 Clone, subprocess) ────────────────
     if not args.skip_tts:
-        ensure_comfyui()
-        print(f"\n[PHASE 2] TTS cloning (XTTS2, {len(all_lines)} lines)")
-        client.free_memory()
+        # Qwen3 Clone needs VRAM — stop ComfyUI
+        if client.is_running():
+            stop_comfyui()
+        print(f"\n[PHASE 2] TTS cloning (Qwen3 Clone, {len(all_lines)} lines)")
         for i, ln in enumerate(all_lines):
             sid = ln["speaker"]
             audio_path = segments_dir / f"{i:03d}_{sid}.wav"
@@ -227,19 +217,18 @@ def main():
                     print(f"  [{i+1}/{len(all_lines)}] SKIP (no voice ref for {sid})")
                     continue
                 print(f"  [{i+1}/{len(all_lines)}] cloning: {ln['text'][:40]}...")
-                generate_tts_xtts2(
-                    client, ln["text"], str(voice_refs[sid]), audio_path,
-                    speed=args.speed)
+                generate_tts_qwen3_clone(
+                    ln["text"], str(voice_refs[sid]), audio_path)
                 info = sf.info(str(audio_path))
                 print(f"    -> {info.duration:.1f}s")
-
-    # Free XTTS2 before Flux 2
-    client.free_memory()
 
     # ── Phase 3: Scene images (Flux 2 via ComfyUI) ─────────────────
     if not args.skip_image:
         ensure_comfyui()
-        print(f"\n[PHASE 3] Scene images (Flux 2, {len(scenes)} scenes)")
+        img_w = w // 2 if args.low_res else w
+        img_h = h // 2 if args.low_res else h
+        res_label = f"{img_w}x{img_h}" + (" (low-res)" if args.low_res else "")
+        print(f"\n[PHASE 3] Scene images (Flux 2, {len(scenes)} scenes, {res_label})")
         for sc in scenes:
             sid = sc["scene_id"]
             img_path = segments_dir / f"scene_{sid:02d}.png"
@@ -254,9 +243,9 @@ def main():
                 print(f"  Scene {sid}: no image_prompt, skipping")
                 continue
 
-            print(f"  Scene {sid}: generating ({w}x{h})...")
+            print(f"  Scene {sid}: generating ({img_w}x{img_h})...")
             prompt = Flux2PromptBuilder.image(
-                text=img_prompt, width=w, height=h, seed=img_seed,
+                text=img_prompt, width=img_w, height=img_h, seed=img_seed,
                 filename_prefix=f"storyboard_scene_{sid:02d}",
             )
             result = client.queue(prompt)
