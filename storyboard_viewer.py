@@ -54,6 +54,9 @@ def list_projects() -> list:
             name = sf_path.stem.replace("script_", "")
             if name in seen:
                 continue
+            # Hide optionB/optionC from menu — they show as columns in the base script's page
+            if "optionB" in name or "optionC" in name:
+                continue
             seen.add(name)
             try:
                 data = json.loads(sf_path.read_text(encoding="utf-8"))
@@ -320,17 +323,52 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         show_scene_header = scene and scene_id != prev_scene_id
         prev_scene_id = scene_id
 
-        # Image — from storyboard assets dir
+        # Image — column A always from BASE episode dir, B/C from variant dirs
+        import re as _re
+        base_ep_match = _re.match(r"(s\d+e\d+)", script_name)
+        base_ep = base_ep_match.group(1) if base_ep_match else script_name
+        # Strip optionB/optionC/v3 etc to find the canonical base dir
+        base_dir_name = base_ep
+        # Check possible base dir names: s01e01, s01e01_presentation, etc
+        base_assets_dir = pdir / "segments" / base_ep
+        if not base_assets_dir.exists():
+            # Try with _presentation suffix for S00
+            for suffix in ["_presentation", ""]:
+                candidate = pdir / "segments" / f"{base_ep}{suffix}"
+                if candidate.exists():
+                    base_assets_dir = candidate
+                    break
+
         if scene:
-            img_path = assets_dir / f"scene_{scene_id:02d}.png"
+            img_filename = f"scene_{scene_id:02d}.png"
             img_prompt = scene.get("image_prompt", "N/A")
             img_seed = scene.get("image_seed", "?")
         else:
-            img_path = assets_dir / f"speaker_{sid}.png"
+            img_filename = f"speaker_{sid}.png"
             img_prompt = sp.get("image_prompt", "N/A")
             img_seed = sp.get("image_seed", "?")
+
+        # Column A: always from base dir
+        img_path = base_assets_dir / img_filename
+        if not img_path.exists():
+            img_path = assets_dir / img_filename  # fallback to current dir
         img_exists = img_path.exists()
         img_rel = os.path.relpath(img_path, ROOT) if img_exists else ""
+
+        # Columns B/C: from variant dirs, indexed by LINE number (1 scene per line in B/C)
+        img_b_rel = ""
+        img_c_rel = ""
+        for variant, suffix in [("optionB_seeds", "B"), ("optionC_poses", "C")]:
+            variant_dir = pdir / "segments" / f"{base_ep}_{variant}"
+            if not variant_dir.exists():
+                # Try with _presentation for S00
+                variant_dir = pdir / "segments" / f"{script_name}_{variant}"
+            variant_img = variant_dir / f"scene_{i+1:02d}.png"
+            if variant_img.exists():
+                if suffix == "B":
+                    img_b_rel = os.path.relpath(variant_img, ROOT)
+                else:
+                    img_c_rel = os.path.relpath(variant_img, ROOT)
 
         # Audio
         audio_path = assets_dir / f"{i:03d}_{sid}.wav"
@@ -386,8 +424,13 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
             </div>
           </div>
           <div class="mode-preview" style="display:none">
-            <div class="panel-image">
-              {'<img src="/' + img_rel + '">' if img_exists else '<div class="no-image">Pas d image</div>'}
+            <div class="panel-images-row">
+              <div class="panel-image-variant">
+                <div class="variant-label">A</div>
+                {'<img src="/' + img_rel + '">' if img_exists else '<div class="no-image">A</div>'}
+              </div>
+              {'<div class="panel-image-variant"><div class="variant-label">B</div><img src="/' + img_b_rel + '"></div>' if img_b_rel else ''}
+              {'<div class="panel-image-variant"><div class="variant-label">C</div><img src="/' + img_c_rel + '"></div>' if img_c_rel else ''}
             </div>
             <div class="panel-text"><p>« {line['text']} »</p></div>
           </div>
@@ -427,6 +470,10 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
   .prompt-label {{ font-size: 0.65em; color: #666; text-transform: uppercase; }}
   .prompt-value.dialogue {{ font-size: 0.95em; font-style: italic; color: #fff; padding: 3px 0; }}
   .prompt-value.prompt-text {{ color: #8b8fa3; font-family: monospace; font-size: 0.68em; max-height: 60px; overflow-y: auto; line-height: 1.3; }}
+  .panel-images-row {{ display: flex; gap: 2px; width: 100%; }}
+  .panel-image-variant {{ flex: 1; aspect-ratio: 9/16; overflow: hidden; background: #0a0a1a; position: relative; }}
+  .panel-image-variant img {{ width: 100%; height: 100%; object-fit: cover; }}
+  .variant-label {{ position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.6em; font-weight: 700; padding: 1px 6px; border-radius: 4px; z-index: 1; }}
   .panel-image {{ width: 100%; aspect-ratio: 9/16; overflow: hidden; background: #0a0a1a; }}
   .panel-image img {{ width: 100%; height: 100%; object-fit: cover; }}
   .no-image {{ display: flex; align-items: center; justify-content: center; height: 100%; color: #444; font-size: 0.85em; }}
