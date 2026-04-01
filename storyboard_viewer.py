@@ -152,11 +152,34 @@ def generate_index_html(projects: list) -> str:
             if s["n_scenes"]:
                 meta = f'{s["n_scenes"]} scènes, {s["n_lines"]} répliques'
             link_class = "script-link script-s00" if s.get("is_s00") else "script-link"
-            label = "PRÉSENTATION" if s.get("is_s00") else ""
+
+            # Build display name: episode number + title + variant
+            import re
+            ep_match = re.match(r"(s\d+e\d+)", s["name"])
+            ep_code = ep_match.group(1).upper() if ep_match else ""
+            variant = ""
+            if "optionB" in s["name"]:
+                variant = " [B seeds]"
+            elif "optionC" in s["name"]:
+                variant = " [C poses]"
+            elif "v1" in s["name"] or "v2" in s["name"] or "v3" in s["name"]:
+                v_match = re.search(r"(v\d+)", s["name"])
+                if v_match:
+                    variant = f" [{v_match.group(1)}]"
+
+            # Clean title: remove "(Option B/C — ...)" from title since variant tag shows it
+            clean_title = s['title'] or s['name']
+            clean_title = re.sub(r'\s*\(Option [BC] — [^)]+\)', '', clean_title)
+
+            if s.get("is_s00"):
+                display_name = f"S00 PRÉSENTATION — {clean_title}{variant}"
+            else:
+                display_name = f"{ep_code} — {clean_title}{variant}"
+
             scripts_html += (
                 f'<a href="/storyboard?project={p["id"]}&script={s["name"]}" class="{link_class}">'
-                f'<div class="script-title">{label + " — " if label else ""}{s["title"] or s["name"]}</div>'
-                f'<div class="script-meta">{s["name"]} · {meta} · {s["date"]}</div>'
+                f'<div class="script-title">{display_name}</div>'
+                f'<div class="script-meta">{meta} · {s["date"]}</div>'
                 f'</a>'
             )
 
