@@ -57,6 +57,13 @@ def list_projects() -> list:
             # Hide optionB/optionC from menu — they show as columns in the base script's page
             if "optionB" in name or "optionC" in name:
                 continue
+            # Hide v1/v2/v3 variants if base episode script exists at root
+            import re as _re3
+            v_match = _re3.match(r"(s\d+e\d+)_v\d+", name)
+            if v_match:
+                base_script = pdir / f"script_{v_match.group(1)}.json"
+                if base_script.exists():
+                    continue
             seen.add(name)
             try:
                 data = json.loads(sf_path.read_text(encoding="utf-8"))
@@ -287,6 +294,16 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         name = sf_path.stem.replace("script_", "")
         if name in seen_scripts:
             continue
+        # Hide optionB/optionC and old versions from dropdown
+        if "optionB" in name or "optionC" in name:
+            continue
+        # Hide v1/v2/v3 variants if the base episode script exists at root
+        import re as _re2
+        v_match = _re2.match(r"(s\d+e\d+)_v\d+", name)
+        if v_match:
+            base_script = pdir / f"script_{v_match.group(1)}.json"
+            if base_script.exists():
+                continue  # base exists, skip the versioned one
         seen_scripts.add(name)
         try:
             title = json.loads(sf_path.read_text(encoding="utf-8")).get("title", name)
