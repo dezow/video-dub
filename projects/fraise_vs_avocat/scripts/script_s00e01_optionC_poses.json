@@ -1,0 +1,84 @@
+{
+  "episode": "s00e01_optionC_poses",
+  "title": "Qui sommes-nous ? (Option C — pose variations)",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "FRAISE réplique 1 — Séductrice, penchée en avant",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, intimate pink lighting. A small dark confessional booth with black velvet curtains and a pink neon sign reading CONFESSIONNAL in cursive. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes, humanoid female body with red-tinted skin showing subtle seed texture, sparkly pink mini dress, gold hoop earrings — she sits on a pink velvet chair, leaning forward with a seductive confident smile, one hand twirling a gold earring, looking directly at the camera. Single soft pink spotlight from above.",
+      "image_seed": 750,
+      "ltx_prompt": "The strawberry woman sits in the confessional leaning forward seductively. Her mouth opens and closes with visible lip movements. She twirls her earring. The pink neon sign glows softly. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Hey ! Moi c'est Fraise, vingt-trois ans, célibataire, et oui je suis aussi juteuse que j'en ai l'air, j'assume grave."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "FRAISE réplique 2 — Faussement offensée, main sur la hanche",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, intimate pink lighting. A small dark confessional booth with black velvet curtains and a pink neon sign reading CONFESSIONNAL in cursive. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes wide with mock-offended surprise, long black eyelashes, humanoid female body with red-tinted skin showing subtle seed texture, sparkly pink mini dress, gold hoop earrings — she sits on a pink velvet chair with one hand on her hip and head tilted to the side, eyebrows raised in playful indignation, mouth slightly open in a dramatic gasp. Single soft pink spotlight from above.",
+      "image_seed": 750,
+      "ltx_prompt": "The strawberry woman sits looking mock-offended with hand on hip. Her mouth opens and closes with visible lip movements. Her head tilts dramatically. Her eyes widen with playful indignation. The pink neon sign glows. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "On me dit souvent que je suis trop drama mais c'est faux. J'ai juste beaucoup de nectar à donner, et pas à n'importe qui tu vois ?"
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "FRAISE réplique 3 — Déterminée, bras croisés, menton relevé",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, intimate pink lighting. A small dark confessional booth with black velvet curtains and a pink neon sign reading CONFESSIONNAL in cursive. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes narrowed with fierce determination, long black eyelashes, humanoid female body with red-tinted skin showing subtle seed texture, sparkly pink mini dress, gold hoop earrings — she sits on a pink velvet chair with arms crossed confidently, chin raised, daring the camera with a fearless half-smile. Single soft pink spotlight from above creating dramatic shadows.",
+      "image_seed": 750,
+      "ltx_prompt": "The strawberry woman sits with arms crossed and chin raised defiantly. Her mouth opens and closes with visible lip movements. Her eyes narrow with fierce determination. The pink neon spotlight creates dramatic shadows. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Ce que je cherche ici ? Quelqu'un qui sait me croquer sans me faire pourrir. Et si on me ment, croyez-moi ça va saigner du bon gros jus."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "AVOCAT réplique 1 — Décontracté, bras sur le dossier",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, moody green-gold lighting. A small dark confessional booth with black velvet curtains and a pink neon sign reading CONFESSIONNAL in cursive. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit visible as forehead mark, small confident brown eyes, stocky broad-shouldered humanoid male body with green-tinted skin, black leather biker jacket, gold chain necklace, aviator sunglasses pushed up on head — he sits leaning back casually in the chair, one arm draped over the backrest, smirking at the camera with effortless charm. Warm golden side lighting.",
+      "image_seed": 751,
+      "ltx_prompt": "The avocado man sits leaning back casually, arm on backrest. His mouth opens and closes with visible lip movements. He smirks with effortless charm. Warm golden lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "Yo ! Moi c'est Avocat, vingt-sept ans. Et non je suis pas aussi lisse que j'en ai l'air. Enfin si, j'avoue que je suis assez... onctueux."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "AVOCAT réplique 2 — Rire charmeur, ajuste sa chaîne",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, moody green-gold lighting. A small dark confessional booth with black velvet curtains and a pink neon sign reading CONFESSIONNAL in cursive. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit visible as forehead mark, small confident brown eyes crinkled with genuine laughter, stocky broad-shouldered humanoid male body with green-tinted skin, black leather biker jacket, gold chain necklace being casually adjusted with one hand, aviator sunglasses pushed up on head — he sits forward slightly, laughing warmly at the camera, showing genuine amusement. Warm golden side lighting.",
+      "image_seed": 751,
+      "ltx_prompt": "The avocado man laughs charmingly while adjusting his gold chain. His mouth opens and closes with visible lip movements. His eyes crinkle with genuine warmth. He leans forward with amusement. Warm golden lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "Les filles ? Elles adorent mon crémeux, j'y peux rien c'est naturel. Le problème c'est que ça crée des situations genre... bien collantes."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "AVOCAT réplique 3 — Clin d'œil conspirateur, doigt sur les lèvres",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, moody green-gold lighting. A small dark confessional booth with black velvet curtains and a pink neon sign reading CONFESSIONNAL in cursive. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit visible as forehead mark, small confident brown eyes with one eye winking conspiratorially, stocky broad-shouldered humanoid male body with green-tinted skin, black leather biker jacket, gold chain necklace, aviator sunglasses pushed up on head — he leans forward toward the camera with one finger pressed to his lips in a shush gesture, the other eye giving a conspiratorial wink. Warm golden side lighting.",
+      "image_seed": 751,
+      "ltx_prompt": "The avocado man leans forward with a conspiratorial wink, finger to lips. His mouth opens and closes with visible lip movements. One eye winks. Warm golden lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "Mon plan ? Rester cool, laisser mûrir les choses tranquillement, et surtout ne pas se faire éplucher. Ça va être très chaud."
+        }
+      ]
+    }
+  ]
+}
