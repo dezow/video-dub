@@ -474,13 +474,29 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
       if(e.target===document.getElementById('videoOverlay'))closeVideo();
     }});
     // Left-click on panel = play audio
+    // Left-click = play/pause audio (toggle)
+    let currentPanel=null;
     document.querySelectorAll('.panel').forEach(p=>p.addEventListener('click',()=>{{
       const src=p.dataset.audio; if(!src)return;
+      // If clicking same panel that's playing, toggle pause
+      if(audio && currentPanel===p && !audio.paused){{
+        audio.pause();
+        p.classList.remove('playing');
+        document.getElementById('np').textContent='⏸ '+src.split('/').pop();
+        return;
+      }}
+      if(audio && currentPanel===p && audio.paused){{
+        audio.play();
+        p.classList.add('playing');
+        document.getElementById('np').textContent=src.split('/').pop();
+        return;
+      }}
+      // New panel
       if(audio){{audio.pause();document.querySelectorAll('.panel').forEach(x=>x.classList.remove('playing'));}}
-      audio=new Audio('/'+src); audio.play(); p.classList.add('playing');
+      audio=new Audio('/'+src); audio.play(); p.classList.add('playing'); currentPanel=p;
       document.getElementById('np').style.display='block';
       document.getElementById('np').textContent=src.split('/').pop();
-      audio.onended=()=>{{document.getElementById('np').style.display='none';document.querySelectorAll('.panel').forEach(x=>x.classList.remove('playing'));}}
+      audio.onended=()=>{{document.getElementById('np').style.display='none';document.querySelectorAll('.panel').forEach(x=>x.classList.remove('playing'));currentPanel=null;}}
     }}));
   </script>
 </body></html>"""

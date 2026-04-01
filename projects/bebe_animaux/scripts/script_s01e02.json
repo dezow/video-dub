@@ -9,8 +9,14 @@
       "image_seed": 870,
       "ltx_prompt": "The tiny baby koala sits in the confessional fidgeting nervously. His mouth opens and closes with visible lip movements. His eyes alternate between hope and terror. His eucalyptus leaf trembles. The neon heart glows warmly. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "kiwi", "text": "Bon, hier j'ai fait le truc le plus courageux de toute ma vie, j'ai avoué que c'était moi le mot. Et Luna, elle a rien dit. Genre elle a juste souri et elle est partie."},
-        {"speaker": "kiwi", "text": "Et du coup là j'ai pas dormi de la nuit, j'arrête pas de me demander si ce sourire c'était un bon signe ou si elle se moquait de moi dans sa tête."}
+        {
+          "speaker": "kiwi",
+          "text": "Bon, hier j'ai fait le truc le plus courageux de toute ma vie, j'ai avoué que c'était moi le mot. Et Luna, elle a rien dit. Genre elle a juste souri et elle est partie."
+        },
+        {
+          "speaker": "kiwi",
+          "text": "Et du coup là j'ai pas dormi de la nuit, j'arrête pas de me demander si ce sourire c'était un bon signe ou si elle se moquait de moi dans sa tête."
+        }
       ]
     },
     {
@@ -20,8 +26,14 @@
       "image_seed": 871,
       "ltx_prompt": "Three baby animals around a bench. The red panda talks intensely on the left. The fox leans casually on the right. The bunny in the center looks between them amused. In the far background the tiny koala watches. All have visible mouth movements. Bright playground lighting. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "pepper", "text": "Luna, j'ai réfléchi et j'ai décidé de te laisser une deuxième chance. Genre je suis prêt à oublier le passé si tu reviens."},
-        {"speaker": "mango", "text": "Oh c'est trop mignon, le panda roux qui fait sa déclaration devant tout le monde. T'as pas un peu chaud là, frère ?"}
+        {
+          "speaker": "pepper",
+          "text": "Luna, j'ai réfléchi et j'ai décidé de te laisser une deuxième chance. Genre je suis prêt à oublier le passé si tu reviens."
+        },
+        {
+          "speaker": "mango",
+          "text": "Oh c'est trop mignon, le panda roux qui fait sa déclaration devant tout le monde. T'as pas un peu chaud là, frère ?"
+        }
       ]
     },
     {
@@ -31,8 +43,14 @@
       "image_seed": 872,
       "ltx_prompt": "The red panda and fox face each other in confrontation. Both have visible mouth movements. The red panda's tail bristles. The fox smirks. Orange-teal split lighting shifts between them. Blurred bunny ears visible between them. Dramatic tension. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "pepper", "text": "Tu me cherches là ? Sérieux tu me cherches ? J'étais là bien avant toi et Luna c'est mon histoire, pas la tienne."},
-        {"speaker": "mango", "text": "Calme-toi le rouquin, j'ai même rien fait. C'est pas ma faute si tout le monde veut traîner avec moi, j'y peux rien."}
+        {
+          "speaker": "pepper",
+          "text": "Tu me cherches là ? Sérieux tu me cherches ? J'étais là bien avant toi et Luna c'est mon histoire, pas la tienne."
+        },
+        {
+          "speaker": "mango",
+          "text": "Calme-toi le rouquin, j'ai même rien fait. C'est pas ma faute si tout le monde veut traîner avec moi, j'y peux rien."
+        }
       ]
     },
     {
@@ -42,8 +60,14 @@
       "image_seed": 873,
       "ltx_prompt": "The baby bunny sits in the confessional looking unusually thoughtful. Her mouth opens and closes with visible lip movements. Her violet eyes are pensive. She rests her chin on her paw. The neon heart glows softly. A genuine smile slowly forms. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "luna", "text": "Bon OK j'avoue, Pepper et Mango c'est super drôle quand ils se battent pour moi. Mais hier, le truc de Kiwi avec son petit mot, ça m'a fait quelque chose de différent."},
-        {"speaker": "luna", "text": "Les garçons qui font les malins c'est bien, mais un garçon qui tremble en te disant que tu es une étoile, ça c'est... j'sais pas comment dire. C'est touchant, quoi."}
+        {
+          "speaker": "luna",
+          "text": "Bon OK j'avoue, Pepper et Mango c'est super drôle quand ils se battent pour moi. Mais hier, le truc de Kiwi avec son petit mot, ça m'a fait quelque chose de différent."
+        },
+        {
+          "speaker": "luna",
+          "text": "Les garçons qui font les malins c'est bien, mais un garçon qui tremble en te disant que tu es une étoile, ça c'est... j'sais pas comment dire. C'est touchant, quoi."
+        }
       ]
     },
     {
@@ -53,8 +77,14 @@
       "image_seed": 874,
       "ltx_prompt": "The tiny koala and baby bunny sit together on a bench. The koala holds out a drawing with trembling paws. His mouth opens with shy lip movements. Cherry blossom petals drift gently. Golden sunset light shifts warmly. The bunny looks at the drawing with softening eyes. Tender romantic energy. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "kiwi", "text": "Luna, j'ai fait un dessin pour toi. C'est nous deux à la récré, avec des étoiles partout. J'espère que ça te plaît, j'ai passé toute la nuit dessus."},
-        {"speaker": "luna", "text": "Oh Kiwi... c'est genre le plus beau cadeau qu'on m'ait jamais fait. T'es trop chou, sérieusement. Personne avait jamais fait ça pour moi."}
+        {
+          "speaker": "kiwi",
+          "text": "Luna, j'ai fait un dessin pour toi. C'est nous deux à la récré, avec des étoiles partout. J'espère que ça te plaît, j'ai passé toute la nuit dessus."
+        },
+        {
+          "speaker": "luna",
+          "text": "Oh Kiwi... c'est vraiment le plus beau cadeau qu'on m'ait jamais fait. T'es trop chou, sérieusement. Personne avait jamais fait ça pour moi."
+        }
       ]
     },
     {
@@ -64,8 +94,14 @@
       "image_seed": 875,
       "ltx_prompt": "The baby red panda sits in the confessional looking devastated. His mouth opens with visible lip movements, voice cracking. His usually angry eyes are now hurt. His massive tail droops flat. He tries to look tough but fails. The neon heart flickers dimly. Blue-tinged sad lighting. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "pepper", "text": "Je comprends pas, c'est le koala qu'elle choisit ? Le koala ? Il fait même pas la moitié de ma taille ! C'est quoi le délire, sérieux ?"},
-        {"speaker": "pepper", "text": "Bon, c'est pas grave hein. Je m'en fiche. Complètement. Genre, totalement. Je vais juste... aller derrière l'arbre deux minutes."}
+        {
+          "speaker": "pepper",
+          "text": "Je comprends pas, c'est le koala qu'elle choisit ? Le koala ? Il fait même pas la moitié de ma taille ! C'est quoi le délire, sérieux ?"
+        },
+        {
+          "speaker": "pepper",
+          "text": "Bon, c'est pas grave hein. Je m'en fiche. Complètement. Genre, totalement. Je vais juste... aller derrière l'arbre deux minutes."
+        }
       ]
     },
     {
@@ -75,8 +111,14 @@
       "image_seed": 876,
       "ltx_prompt": "The baby bunny leans forward in the confessional with a mischievous smile. Her mouth opens and closes with visible lip movements. She raises a paw to her lips in a shush gesture. Her violet eyes sparkle with mischief. The neon heart blazes gold. She delivers the cliffhanger with dramatic timing. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
-        {"speaker": "luna", "text": "Bon, vous voulez savoir ce que j'ai décidé ? Si je choisis Kiwi, Pepper, ou Mango ? J'avoue que moi-même je suis pas sûre encore."},
-        {"speaker": "luna", "text": "Mais je peux vous dire un truc : demain à la récré, il va se passer quelque chose que personne va oublier. Restez connectés, ça va être le game de l'année !"}
+        {
+          "speaker": "luna",
+          "text": "Bon, vous voulez savoir ce que j'ai décidé ? Si je choisis Kiwi, Pepper, ou Mango ? J'avoue que moi-même je suis pas sûre encore."
+        },
+        {
+          "speaker": "luna",
+          "text": "Mais je peux vous dire un truc : demain à la récré, il va se passer quelque chose que personne va oublier. Restez connectés, ça va être le game de l'année !"
+        }
       ]
     }
   ]

@@ -43,10 +43,42 @@ def pad_audio_start(audio_path: Path, output_path: Path,
     return output_path
 
 
+def replace_audio(video_path: Path, audio_path: Path, output_path: Path) -> Path:
+    """Replace audio track of a video with a WAV file. Keeps video codec intact.
+    Uses -shortest to match the shorter of the two — prevents desync."""
+    _run_ffmpeg([
+        "ffmpeg", "-y",
+        "-i", str(video_path), "-i", str(audio_path),
+        "-c:v", "copy", "-map", "0:v", "-map", "1:a",
+        "-shortest",
+        str(output_path),
+    ])
+    return output_path
+
+
+def replace_audio_per_segment(ltx_segments: list, audio_segments: list,
+                              output_path: Path) -> Path:
+    """Replace audio in each LTX segment BEFORE concatenating.
+    This prevents audio desync that occurs when replacing audio post-concat.
+
+    ltx_segments: list of LTX video Paths
+    audio_segments: list of corresponding WAV Paths (same order, same count)
+    output_path: final concatenated video
+    """
+    clean_segments = []
+    for vid, aud in zip(ltx_segments, audio_segments):
+        clean = vid.parent / (vid.stem + "_clean.mp4")
+        replace_audio(vid, aud, clean)
+        clean_segments.append(clean)
+    return concat_segments(clean_segments, output_path)
+
+
 def concat_segments(segment_paths: list, output_path: Path) -> Path:
     """Concatenate a list of video files using FFmpeg concat demuxer."""
+    # Use absolute paths to avoid relative path issues
+    abs_paths = [Path(p).resolve() for p in segment_paths]
     list_file = output_path.parent / "concat_list.txt"
-    list_file.write_text("\n".join(f"file '{p}'" for p in segment_paths))
+    list_file.write_text("\n".join(f"file '{p}'" for p in abs_paths))
     _run_ffmpeg([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0",
         "-i", str(list_file), "-c", "copy", str(output_path),
