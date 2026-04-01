@@ -1,7 +1,6 @@
 #!/bin/bash
 # Run overnight — full video renders for all projects
 # Usage: bash run_overnight.sh
-set -e
 source .venv_comfyui/bin/activate
 
 echo "============================================================"
@@ -25,10 +24,11 @@ echo "  Fraise S01E01..."
 rm -f projects/fraise_vs_avocat/segments/s01e01/0*_*.wav
 python generate_storyboard.py --project fraise_vs_avocat --episode s01e01 --skip-voice-ref --skip-image
 
-# Copy TTS to Option B and C dirs (same text)
+# Copy TTS to Option B and C dirs (remove old symlinks first)
 for d in s00e01_optionB_seeds s00e01_optionC_poses; do
+  rm -f "projects/fraise_vs_avocat/segments/$d"/0*_*.wav
   for f in projects/fraise_vs_avocat/segments/s00e01_presentation/0*_*.wav; do
-    cp "$f" "projects/fraise_vs_avocat/segments/$d/$(basename $f)" 2>/dev/null
+    cp -L "$f" "projects/fraise_vs_avocat/segments/$d/$(basename "$f")"
   done
 done
 echo "  TTS synced to B/C"
