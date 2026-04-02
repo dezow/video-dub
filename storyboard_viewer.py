@@ -620,6 +620,8 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
       const btn=e.target.closest('.variant-btn');
       if(!btn) return;
       e.stopPropagation();
+      e.stopImmediatePropagation();
+      e.preventDefault();
       const variantEl=btn.closest('.panel-image-variant');
       const panel=btn.closest('.panel');
       if(!variantEl||!panel) return;
@@ -655,17 +657,15 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         body:JSON.stringify({{project:'{project_id}',episode:'{tracking_episode}',line:lineIdx,variant:variant,verdict:verdict}})
       }});
     }});
-    // Apply initial verdicts from tracking.json
+    // Apply initial verdicts from tracking.json (data-verdict-a, data-verdict-b, data-verdict-c on panel)
     document.querySelectorAll('.panel').forEach(p=>{{
-      ['A','B','C'].forEach(v=>{{
-        const verdict=p.dataset['verdict'+v.toLowerCase()];  // data-verdict-a, etc
-        if(!verdict) return;
-        // Actually read from data-verdict-a attribute
-        const attr='verdict'+v.toLowerCase();
-        const val=p.getAttribute('data-verdict-'+v.toLowerCase());
-        if(val==='approved') p.querySelectorAll('.panel-image-variant[data-variant="'+v+'"]').forEach(el=>el.classList.add('variant-approved'));
-        if(val==='rejected') p.querySelectorAll('.panel-image-variant[data-variant="'+v+'"]').forEach(el=>el.classList.add('variant-rejected'));
-      }});
+      for(const v of ['a','b','c']) {{
+        const val=p.getAttribute('data-verdict-'+v);
+        if(!val) continue;
+        const variant=v.toUpperCase();
+        const cls=val==='approved'?'variant-approved':val==='rejected'?'variant-rejected':'';
+        if(cls) p.querySelectorAll('.panel-image-variant[data-variant="'+variant+'"]').forEach(el=>el.classList.add(cls));
+      }}
     }});
     // Right-click on variant = play THAT variant's video (not just A)
     document.addEventListener('contextmenu',(e)=>{{
