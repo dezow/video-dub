@@ -269,16 +269,14 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
 
     ltx_prompt_base = config.get("ltx_prompt", "")
 
-    # Load selection.json if exists
-    selection_path = assets_dir / "selection.json"
-    selection = {}
-    if selection_path.exists():
-        try:
-            sel_data = json.loads(selection_path.read_text(encoding="utf-8"))
-            selection = sel_data.get("selections", {})
-        except Exception:
-            pass
-    default_variant = "B"  # B is the recommended default
+    # Load tracking.json for verdicts
+    sys.path.insert(0, str(ROOT))
+    from shared.tracking import load_tracking, get_verdict
+    tracking = load_tracking(project_id)
+    # Extract base episode for tracking lookup
+    import re as _re_track
+    _ep_match = _re_track.match(r"(s\d+e\d+)", script_name)
+    tracking_episode = _ep_match.group(1) if _ep_match else script_name
     colors = ["#ff6b6b", "#4ecdc4", "#ffe66d", "#a78bfa", "#f97316", "#06b6d4"]
     speaker_colors = {sid: colors[i % len(colors)] for i, sid in enumerate(speakers)}
 
@@ -444,7 +442,7 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
 
         panels_html += f"""
         {scene_header}
-        <div class="panel" style="border-color: {color}" data-audio="{audio_rel}" data-video="{video_rel}" data-line="{i}" data-selected="{selection.get(str(i), default_variant)}" data-vid-a="{video_rel}" data-vid-b="{vid_b_rel}" data-vid-c="{vid_c_rel}" data-img-a="{img_rel}" data-img-b="{img_b_rel}" data-img-c="{img_c_rel}">
+        <div class="panel" style="border-color: {color}" data-audio="{audio_rel}" data-video="{video_rel}" data-line="{i}" data-verdict-a="{get_verdict(tracking, tracking_episode, i, 'A')}" data-verdict-b="{get_verdict(tracking, tracking_episode, i, 'B')}" data-verdict-c="{get_verdict(tracking, tracking_episode, i, 'C')}">
           <div class="panel-header" style="background: {color}20">
             <span class="speaker-name" style="color: {color}">{sp['name']}</span>
             <span class="panel-num">#{i+1}</span>
@@ -474,14 +472,17 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
               <div class="panel-image-variant" data-variant="A" data-video-src="{video_rel}">
                 <div class="variant-label">A</div>
                 {'<img src="/' + img_rel + '">' if img_exists else '<div class="no-image">A</div>'}
+                <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
               </div>
               <div class="panel-image-variant" data-variant="B" data-video-src="{vid_b_rel}" {'style="display:none"' if not img_b_rel else ''}>
                 <div class="variant-label">B</div>
                 {'<img src="/' + img_b_rel + '">' if img_b_rel else ''}
+                <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
               </div>
               <div class="panel-image-variant" data-variant="C" data-video-src="{vid_c_rel}" {'style="display:none"' if not img_c_rel else ''}>
                 <div class="variant-label">C</div>
                 {'<img src="/' + img_c_rel + '">' if img_c_rel else ''}
+                <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
               </div>
             </div>
             <div class="panel-text"><p>« {line['text']} »</p></div>
@@ -491,14 +492,17 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
               <div class="panel-image-variant" data-variant="A" data-video-src="{video_rel}">
                 <div class="variant-label">A</div>
                 {'<video src="/' + video_rel + '" muted loop playsinline></video>' if video_rel else '<div class="no-image">-</div>'}
+                <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
               </div>
               <div class="panel-image-variant" data-variant="B" data-video-src="{vid_b_rel}" {'style="display:none"' if not vid_b_rel and not img_b_rel else ''}>
                 <div class="variant-label">B</div>
                 {'<video src="/' + vid_b_rel + '" muted loop playsinline></video>' if vid_b_rel else '<div class="no-image">-</div>'}
+                <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
               </div>
               <div class="panel-image-variant" data-variant="C" data-video-src="{vid_c_rel}" {'style="display:none"' if not vid_c_rel and not img_c_rel else ''}>
                 <div class="variant-label">C</div>
                 {'<video src="/' + vid_c_rel + '" muted loop playsinline></video>' if vid_c_rel else '<div class="no-image">-</div>'}
+                <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
               </div>
             </div>
             <div class="panel-text"><p>« {line['text']} »</p></div>
@@ -543,9 +547,17 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
   .panel-image-variant {{ flex: 1; aspect-ratio: 9/16; overflow: hidden; background: #0a0a1a; position: relative; }}
   .panel-image-variant img {{ width: 100%; height: 100%; object-fit: cover; }}
   .variant-label {{ position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.6em; font-weight: 700; padding: 1px 6px; border-radius: 4px; z-index: 1; }}
-  .panel-image-variant {{ cursor: pointer; transition: border 0.2s, box-shadow 0.2s; border: 2px solid transparent; }}
-  .panel-image-variant.variant-selected {{ border: 3px solid #22c55e; box-shadow: 0 0 12px rgba(34,197,94,0.6); }}
+  .panel-image-variant {{ position: relative; transition: border 0.2s, box-shadow 0.2s, opacity 0.2s; border: 2px solid transparent; }}
+  .panel-image-variant.variant-approved {{ border: 3px solid #22c55e; box-shadow: 0 0 12px rgba(34,197,94,0.6); }}
+  .panel-image-variant.variant-rejected {{ border: 3px solid #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.4); opacity: 0.4; }}
   .panel-image-variant video {{ width: 100%; height: 100%; object-fit: cover; }}
+  .variant-actions {{ position: absolute; bottom: 6px; right: 6px; display: flex; gap: 4px; z-index: 2; }}
+  .variant-btn {{ width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); cursor: pointer; font-size: 13px; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }}
+  .variant-btn:hover {{ transform: scale(1.2); }}
+  .variant-btn-approve {{ background: rgba(34,197,94,0.8); color: white; }}
+  .variant-btn-approve:hover {{ background: #22c55e; }}
+  .variant-btn-reject {{ background: rgba(239,68,68,0.8); color: white; }}
+  .variant-btn-reject:hover {{ background: #ef4444; }}
   .panel-image {{ width: 100%; aspect-ratio: 9/16; overflow: hidden; background: #0a0a1a; }}
   .panel-image img {{ width: 100%; height: 100%; object-fit: cover; }}
   .no-image {{ display: flex; align-items: center; justify-content: center; height: 100%; color: #444; font-size: 0.85em; }}
@@ -603,32 +615,57 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
     }});
     document.addEventListener('auxclick',(e)=>{{if(e.button===1)e.preventDefault();}});
 
-    // Selection system — event delegation on variant clicks
+    // Verdict system — ✓/✗ buttons on each variant
     document.addEventListener('click',(e)=>{{
-      const variantEl=e.target.closest('.panel-image-variant');
-      if(!variantEl||!variantEl.dataset.variant) return;
-      const panel=variantEl.closest('.panel');
-      if(!panel) return;
+      const btn=e.target.closest('.variant-btn');
+      if(!btn) return;
+      e.stopPropagation();
+      const variantEl=btn.closest('.panel-image-variant');
+      const panel=btn.closest('.panel');
+      if(!variantEl||!panel) return;
       const lineIdx=parseInt(panel.dataset.line);
       const variant=variantEl.dataset.variant;
-      const wasSelected=variantEl.classList.contains('variant-selected');
-      const selected=wasSelected?'B':variant;
-      // Update ALL variant elements in this panel (both image and video rows)
-      panel.querySelectorAll('.panel-image-variant').forEach(v=>{{
-        v.classList.toggle('variant-selected',v.dataset.variant===selected&&selected!=='B');
-      }});
-      // Save selection via API
-      fetch('/api/select',{{method:'POST',headers:{{'Content-Type':'application/json'}},
-        body:JSON.stringify({{project:'{project_id}',script:'{script_name}',line:lineIdx,variant:selected}})
-      }});
-      e.stopPropagation();  // Don't trigger panel audio play
-    }});
-    // Apply initial selections from selection.json
-    document.querySelectorAll('.panel').forEach(p=>{{
-      const sel=p.dataset.selected;
-      if(sel&&sel!=='B') {{
-        p.querySelectorAll('.panel-image-variant[data-variant="'+sel+'"]').forEach(v=>v.classList.add('variant-selected'));
+      const isApprove=btn.classList.contains('variant-btn-approve');
+      const isReject=btn.classList.contains('variant-btn-reject');
+      let verdict=null;
+      if(isApprove) {{
+        const wasApproved=variantEl.classList.contains('variant-approved');
+        verdict=wasApproved?null:'approved';
+      }} else if(isReject) {{
+        const wasRejected=variantEl.classList.contains('variant-rejected');
+        verdict=wasRejected?null:'rejected';
       }}
+      // Clear all verdicts for this variant across both modes
+      panel.querySelectorAll('.panel-image-variant[data-variant="'+variant+'"]').forEach(v=>{{
+        v.classList.remove('variant-approved','variant-rejected');
+      }});
+      // If approving, clear other approvals for this line (only 1 approved per line)
+      if(verdict==='approved') {{
+        panel.querySelectorAll('.panel-image-variant').forEach(v=>{{
+          if(v.dataset.variant!==variant) v.classList.remove('variant-approved');
+        }});
+      }}
+      // Apply verdict
+      if(verdict) {{
+        const cls=verdict==='approved'?'variant-approved':'variant-rejected';
+        panel.querySelectorAll('.panel-image-variant[data-variant="'+variant+'"]').forEach(v=>v.classList.add(cls));
+      }}
+      // Save via API
+      fetch('/api/verdict',{{method:'POST',headers:{{'Content-Type':'application/json'}},
+        body:JSON.stringify({{project:'{project_id}',episode:'{tracking_episode}',line:lineIdx,variant:variant,verdict:verdict}})
+      }});
+    }});
+    // Apply initial verdicts from tracking.json
+    document.querySelectorAll('.panel').forEach(p=>{{
+      ['A','B','C'].forEach(v=>{{
+        const verdict=p.dataset['verdict'+v.toLowerCase()];  // data-verdict-a, etc
+        if(!verdict) return;
+        // Actually read from data-verdict-a attribute
+        const attr='verdict'+v.toLowerCase();
+        const val=p.getAttribute('data-verdict-'+v.toLowerCase());
+        if(val==='approved') p.querySelectorAll('.panel-image-variant[data-variant="'+v+'"]').forEach(el=>el.classList.add('variant-approved'));
+        if(val==='rejected') p.querySelectorAll('.panel-image-variant[data-variant="'+v+'"]').forEach(el=>el.classList.add('variant-rejected'));
+      }});
     }});
     // Right-click on variant = play THAT variant's video (not just A)
     document.addEventListener('contextmenu',(e)=>{{
@@ -716,33 +753,22 @@ class ViewerHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urlparse(self.path)
-        if parsed.path == "/api/select":
-            content_length = int(self.headers.get("Content-Length", 0))
-            body = self.rfile.read(content_length)
+        content_length = int(self.headers.get("Content-Length", 0))
+        body = self.rfile.read(content_length)
+
+        if parsed.path == "/api/verdict":
             try:
                 data = json.loads(body)
                 project = data["project"]
-                script_name = data["script"]
+                episode = data["episode"]
                 line = data["line"]
                 variant = data["variant"]
+                verdict = data.get("verdict")  # "approved" | "rejected" | null
 
-                # Find assets dir to save selection.json
-                sel_dir = find_assets_dir(project, script_name)
-                sel_path = sel_dir / "selection.json"
-
-                # Load existing or create new
-                if sel_path.exists():
-                    sel_data = json.loads(sel_path.read_text(encoding="utf-8"))
-                else:
-                    sel_data = {"episode": script_name, "default_variant": "B", "selections": {}}
-
-                # Update selection
-                if variant == "B":
-                    sel_data["selections"].pop(str(line), None)  # B is default, remove explicit
-                else:
-                    sel_data["selections"][str(line)] = variant
-
-                sel_path.write_text(json.dumps(sel_data, indent=2, ensure_ascii=False), encoding="utf-8")
+                from shared.tracking import load_tracking, save_tracking, update_verdict
+                tracking = load_tracking(project)
+                update_verdict(tracking, episode, line, variant, verdict)
+                save_tracking(project, tracking)
 
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
