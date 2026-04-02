@@ -401,14 +401,18 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         audio_exists = audio_path.exists()
         audio_rel = os.path.relpath(audio_path, ROOT) if audio_exists else ""
 
-        # Video A (LTX rendered) — from base dir
-        video_path = base_assets_dir / f"{i:03d}_{sid}_ltx_hd.mp4"
-        if not video_path.exists():
-            video_path = base_assets_dir / f"{i:03d}_{sid}_ltx.mp4"
-        if not video_path.exists():
-            video_path = assets_dir / f"{i:03d}_{sid}_ltx_hd.mp4"
-        if not video_path.exists():
-            video_path = assets_dir / f"{i:03d}_{sid}_ltx.mp4"
+        # Video A (LTX rendered) — from base dir, check all naming variants
+        video_path = None
+        for vdir in [base_assets_dir, assets_dir]:
+            for vsuffix in ["_ltx_v3.mp4", "_ltx_v4.mp4", "_ltx_hd.mp4", "_ltx.mp4"]:
+                candidate = vdir / f"{i:03d}_{sid}{vsuffix}"
+                if candidate.exists():
+                    video_path = candidate
+                    break
+            if video_path:
+                break
+        if video_path is None:
+            video_path = assets_dir / f"{i:03d}_{sid}_ltx.mp4"  # fallback
         video_exists = video_path.exists()
         video_rel = os.path.relpath(video_path, ROOT) if video_exists else ""
 
@@ -417,7 +421,7 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         vid_c_rel = ""
         for variant, suffix in [("optionB_seeds", "B"), ("optionC_poses", "C")]:
             variant_dir = pdir / "segments" / f"{base_ep}_{variant}"
-            for vid_suffix in ["_ltx_hd.mp4", "_ltx.mp4"]:
+            for vid_suffix in ["_ltx_v3.mp4", "_ltx_v4.mp4", "_ltx_hd.mp4", "_ltx.mp4"]:
                 variant_vid = variant_dir / f"{i:03d}_{sid}{vid_suffix}"
                 if variant_vid.exists():
                     if suffix == "B":
