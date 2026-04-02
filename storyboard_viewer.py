@@ -442,7 +442,7 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
 
         panels_html += f"""
         {scene_header}
-        <div class="panel" style="border-color: {color}" data-audio="{audio_rel}" data-video="{video_rel}" data-line="{i}" data-verdict-a="{get_verdict(tracking, tracking_episode, i, 'A')}" data-verdict-b="{get_verdict(tracking, tracking_episode, i, 'B')}" data-verdict-c="{get_verdict(tracking, tracking_episode, i, 'C')}">
+        <div class="panel" style="border-color: {color}" data-audio="{audio_rel}" data-video="{video_rel}" data-line="{i}" data-vimg-a="{get_verdict(tracking, tracking_episode, i, 'A', 'image')}" data-vimg-b="{get_verdict(tracking, tracking_episode, i, 'B', 'image')}" data-vimg-c="{get_verdict(tracking, tracking_episode, i, 'C', 'image')}" data-vvid-a="{get_verdict(tracking, tracking_episode, i, 'A', 'video')}" data-vvid-b="{get_verdict(tracking, tracking_episode, i, 'B', 'video')}" data-vvid-c="{get_verdict(tracking, tracking_episode, i, 'C', 'video')}">
           <div class="panel-header" style="background: {color}20">
             <span class="speaker-name" style="color: {color}">{sp['name']}</span>
             <span class="panel-num">#{i+1}</span>
@@ -616,6 +616,7 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
     document.addEventListener('auxclick',(e)=>{{if(e.button===1)e.preventDefault();}});
 
     // Verdict system — ✓/✗ buttons on each variant
+    // Verdicts are per asset TYPE (image vs video), not shared
     document.addEventListener('click',(e)=>{{
       const btn=e.target.closest('.variant-btn');
       if(!btn) return;
@@ -627,44 +628,56 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
       if(!variantEl||!panel) return;
       const lineIdx=parseInt(panel.dataset.line);
       const variant=variantEl.dataset.variant;
+      // Determine asset type from which mode section we're in
+      const modeSection=variantEl.closest('.mode-preview-images,.mode-preview-videos');
+      const assetType=modeSection&&modeSection.classList.contains('mode-preview-videos')?'video':'image';
       const isApprove=btn.classList.contains('variant-btn-approve');
       const isReject=btn.classList.contains('variant-btn-reject');
       let verdict=null;
       if(isApprove) {{
-        const wasApproved=variantEl.classList.contains('variant-approved');
-        verdict=wasApproved?null:'approved';
+        verdict=variantEl.classList.contains('variant-approved')?null:'approved';
       }} else if(isReject) {{
-        const wasRejected=variantEl.classList.contains('variant-rejected');
-        verdict=wasRejected?null:'rejected';
+        verdict=variantEl.classList.contains('variant-rejected')?null:'rejected';
       }}
-      // Clear all verdicts for this variant across both modes
-      panel.querySelectorAll('.panel-image-variant[data-variant="'+variant+'"]').forEach(v=>{{
-        v.classList.remove('variant-approved','variant-rejected');
-      }});
-      // If approving, clear other approvals for this line (only 1 approved per line)
-      if(verdict==='approved') {{
-        panel.querySelectorAll('.panel-image-variant').forEach(v=>{{
-          if(v.dataset.variant!==variant) v.classList.remove('variant-approved');
+      // Clear verdicts ONLY in the SAME mode section (not cross-mode)
+      const sameSection=modeSection;
+      if(sameSection) {{
+        // Clear this variant in this section only
+        sameSection.querySelectorAll('.panel-image-variant[data-variant="'+variant+'"]').forEach(v=>{{
+          v.classList.remove('variant-approved','variant-rejected');
         }});
+        // If approving, clear other approvals in same section (1 approved per line per asset type)
+        if(verdict==='approved') {{
+          sameSection.querySelectorAll('.panel-image-variant').forEach(v=>{{
+            if(v.dataset.variant!==variant) v.classList.remove('variant-approved');
+          }});
+        }}
       }}
-      // Apply verdict
+      // Apply verdict to THIS element only
       if(verdict) {{
-        const cls=verdict==='approved'?'variant-approved':'variant-rejected';
-        panel.querySelectorAll('.panel-image-variant[data-variant="'+variant+'"]').forEach(v=>v.classList.add(cls));
+        variantEl.classList.add(verdict==='approved'?'variant-approved':'variant-rejected');
       }}
-      // Save via API
+      // Save via API with asset type
       fetch('/api/verdict',{{method:'POST',headers:{{'Content-Type':'application/json'}},
-        body:JSON.stringify({{project:'{project_id}',episode:'{tracking_episode}',line:lineIdx,variant:variant,verdict:verdict}})
+        body:JSON.stringify({{project:'{project_id}',episode:'{tracking_episode}',line:lineIdx,variant:variant,verdict:verdict,asset_type:assetType}})
       }});
     }});
-    // Apply initial verdicts from tracking.json (data-verdict-a, data-verdict-b, data-verdict-c on panel)
+    // Apply initial verdicts from tracking.json — separate for images and videos
     document.querySelectorAll('.panel').forEach(p=>{{
       for(const v of ['a','b','c']) {{
-        const val=p.getAttribute('data-verdict-'+v);
-        if(!val) continue;
         const variant=v.toUpperCase();
-        const cls=val==='approved'?'variant-approved':val==='rejected'?'variant-rejected':'';
-        if(cls) p.querySelectorAll('.panel-image-variant[data-variant="'+variant+'"]').forEach(el=>el.classList.add(cls));
+        // Image verdicts (data-vimg-a, data-vimg-b, data-vimg-c)
+        const imgVal=p.getAttribute('data-vimg-'+v);
+        if(imgVal) {{
+          const cls=imgVal==='approved'?'variant-approved':imgVal==='rejected'?'variant-rejected':'';
+          if(cls) p.querySelectorAll('.mode-preview-images .panel-image-variant[data-variant="'+variant+'"]').forEach(el=>el.classList.add(cls));
+        }}
+        // Video verdicts (data-vvid-a, data-vvid-b, data-vvid-c)
+        const vidVal=p.getAttribute('data-vvid-'+v);
+        if(vidVal) {{
+          const cls=vidVal==='approved'?'variant-approved':vidVal==='rejected'?'variant-rejected':'';
+          if(cls) p.querySelectorAll('.mode-preview-videos .panel-image-variant[data-variant="'+variant+'"]').forEach(el=>el.classList.add(cls));
+        }}
       }}
     }});
     // Right-click on variant = play THAT variant's video (not just A)
@@ -766,8 +779,9 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 verdict = data.get("verdict")  # "approved" | "rejected" | null
 
                 from shared.tracking import load_tracking, save_tracking, update_verdict
+                asset_type = data.get("asset_type", "image")
                 tracking = load_tracking(project)
-                update_verdict(tracking, episode, line, variant, verdict)
+                update_verdict(tracking, episode, line, variant, verdict, asset_type)
                 save_tracking(project, tracking)
 
                 self.send_response(200)

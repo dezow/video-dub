@@ -68,10 +68,12 @@ def update_verdict(
     line: int,
     variant: str,
     verdict: str,
+    asset_type: str = "image",
 ) -> dict:
-    """Update user verdict for a specific line+variant.
+    """Update user verdict for a specific line+variant+asset_type.
 
     verdict: "approved" | "rejected" | null (to clear)
+    asset_type: "image" | "video"
     """
     ep = ensure_episode(tracking, episode)
     line_key = str(line)
@@ -79,14 +81,14 @@ def update_verdict(
         ep["lines"][line_key] = {}
 
     line_data = ep["lines"][line_key]
+    verdict_key = f"verdict_{variant}_{asset_type}"
 
-    # Clear other verdicts for this line if approving (only 1 approved per line)
+    # Clear other approvals for this line+asset_type if approving (only 1 approved per type)
     if verdict == "approved":
         for key in list(line_data.keys()):
-            if key.startswith("verdict_") and line_data[key] == "approved":
+            if key.endswith(f"_{asset_type}") and key.startswith("verdict_") and line_data[key] == "approved":
                 line_data[key] = None
 
-    verdict_key = f"verdict_{variant}"
     if verdict:
         line_data[verdict_key] = verdict
     else:
@@ -94,16 +96,17 @@ def update_verdict(
 
     # Update selection based on verdict
     if verdict == "approved":
-        line_data["selected_variant"] = variant
+        line_data[f"selected_{asset_type}"] = variant
 
     return tracking
 
 
-def get_verdict(tracking: dict, episode: str, line: int, variant: str) -> str:
-    """Get verdict for a specific line+variant. Returns "approved", "rejected", or ""."""
+def get_verdict(tracking: dict, episode: str, line: int, variant: str,
+                asset_type: str = "image") -> str:
+    """Get verdict for a specific line+variant+asset_type. Returns "approved", "rejected", or ""."""
     ep = tracking.get("episodes", {}).get(episode, {})
     line_data = ep.get("lines", {}).get(str(line), {})
-    return line_data.get(f"verdict_{variant}", "") or ""
+    return line_data.get(f"verdict_{variant}_{asset_type}", "") or ""
 
 
 def get_selected_variant(tracking: dict, episode: str, line: int) -> str:
