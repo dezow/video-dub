@@ -7,6 +7,10 @@ Provides:
   - extract_last_frame: grab the last frame of a video as PNG
   - concat_segments: concatenate a list of video segments
   - pad_audio_start: prepend silence to an audio file
+  - pad_audio: add silence at start AND end of an audio file
+  - depad_video: remove padding from start and end of a video (mode cut)
+  - replace_audio: swap audio track of a video
+  - replace_audio_per_segment: fix desync by replacing audio per-segment before concat
 """
 import subprocess
 from pathlib import Path
@@ -38,6 +42,51 @@ def pad_audio_start(audio_path: Path, output_path: Path,
         "ffmpeg", "-y",
         "-i", str(audio_path),
         "-af", f"adelay={int(pad_seconds * 1000)}|{int(pad_seconds * 1000)}",
+        str(output_path),
+    ])
+    return output_path
+
+
+def pad_audio(audio_path: Path, output_path: Path,
+              pad_start: float = 0.5, pad_end: float = 0.5) -> Path:
+    """Add silence at start AND end of audio. Used for mode cut (LTX warm-up + breathing room)."""
+    if output_path.exists() and output_path.stat().st_size > 100:
+        return output_path
+    import soundfile as sf
+    import numpy as np
+    data, sr = sf.read(str(audio_path))
+    silence_start = np.zeros(int(sr * pad_start), dtype=data.dtype)
+    silence_end = np.zeros(int(sr * pad_end), dtype=data.dtype)
+    padded = np.concatenate([silence_start, data, silence_end])
+    sf.write(str(output_path), padded, sr)
+    return output_path
+
+
+def depad_video(video_path: Path, output_path: Path,
+                pad_start: float = 0.5, pad_end: float = 0.5) -> Path:
+    """Remove padding from start and end of a video (mode cut dé-padding).
+    Cuts pad_start seconds from the beginning and pad_end seconds from the end."""
+    # Get video duration first
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "csv=p=0", str(video_path)],
+        capture_output=True, text=True,
+    )
+    duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
+    if duration <= pad_start + pad_end:
+        # Video too short to depad, just copy
+        import shutil
+        shutil.copy2(str(video_path), str(output_path))
+        return output_path
+
+    target_duration = duration - pad_start - pad_end
+    _run_ffmpeg([
+        "ffmpeg", "-y",
+        "-ss", str(pad_start),
+        "-i", str(video_path),
+        "-t", str(target_duration),
+        "-c:v", "libx264", "-crf", "18", "-preset", "fast",
+        "-c:a", "aac",
         str(output_path),
     ])
     return output_path
