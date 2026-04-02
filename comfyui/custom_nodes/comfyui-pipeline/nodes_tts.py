@@ -689,6 +689,128 @@ class PipelineTTSQwen3CloneNode:
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+# 4c. Qwen3 CustomVoice — 9 speakers prédéfinis + instruct
+# ══════════════════════════════════════════════════════════════════════════════
+
+_QWEN3_CUSTOM_SPEAKERS = [
+    "aiden", "dylan", "eric", "ono_anna", "ryan",
+    "serena", "sohee", "uncle_fu", "vivian",
+]
+
+_QWEN3_CUSTOM_SPEAKER_TOOLTIP = (
+    "Speaker prédéfini de haute qualité.\n"
+    "• ryan : voix masculine dynamique, fort drive rythmique (EN natif)\n"
+    "• aiden : voix masculine solaire américaine, midrange clair (EN natif)\n"
+    "• vivian : voix féminine brillante, légèrement tranchante (ZH natif)\n"
+    "• serena : voix féminine chaude, douce, jeune (ZH natif)\n"
+    "• dylan : voix masculine jeune Beijing, claire naturelle (ZH Beijing)\n"
+    "• eric : voix masculine Chengdu, légèrement rauque (ZH Sichuan)\n"
+    "• uncle_fu : voix masculine mûre, timbre grave (ZH natif)\n"
+    "• ono_anna : voix féminine japonaise, légère et vive (JP natif)\n"
+    "• sohee : voix féminine coréenne, chaude et émotive (KR natif)\n\n"
+    "Chaque speaker peut parler N'IMPORTE quelle langue (FR, EN, DE, ES…).\n"
+    "L'instruct pilote le style, l'émotion, le rythme."
+)
+
+
+class PipelineTTSQwen3CustomNode:
+    """Synthèse vocale via Qwen3 TTS 1.7B CustomVoice.
+
+    9 speakers prédéfinis de haute qualité pilotables par instruction textuelle.
+    Chaque speaker peut parler n'importe quelle langue supportée.
+    L'instruct permet de contrôler l'émotion, le ton, le rythme et le style.
+    10 langues : fr, en, de, es, it, pt, ru, ja, ko, zh.
+    Subprocess isolé (.venv_qwen_tts/) — transformers 4.57.3.
+
+    Exemples d'instruct :
+    - "Speak French with a warm confident tone"
+    - "Very happy and enthusiastic"
+    - "Whisper softly, intimate"
+    - "Angry and confrontational"
+    - "" (vide = style par défaut du speaker)
+    """
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "text": ("STRING", {
+                    "multiline": True,
+                    "placeholder": "Texte à synthétiser…",
+                }),
+                "speaker": (_QWEN3_CUSTOM_SPEAKERS, {
+                    "default": "ryan",
+                    "tooltip": _QWEN3_CUSTOM_SPEAKER_TOOLTIP,
+                }),
+            },
+            "optional": {
+                "instruct": ("STRING", {
+                    "multiline": True,
+                    "default": "",
+                    "placeholder": "Instruction de style (émotion, ton, rythme). Laisser vide = style par défaut.",
+                    "tooltip": (
+                        "Instruction en langage naturel pour piloter le style vocal.\n"
+                        "Exemples : 'Speak French warmly', 'Very excited', 'Whisper intimately'.\n"
+                        "Laisser vide pour le style par défaut du speaker."
+                    ),
+                }),
+                "language": ("STRING", {
+                    "default": "French",
+                    "tooltip": "Langue du texte : French, English, Chinese, Auto, etc.",
+                }),
+                "temperature": ("FLOAT", {
+                    "default": 0.9, "min": 0.1, "max": 1.5, "step": 0.05,
+                }),
+                "repetition_penalty": ("FLOAT", {
+                    "default": 1.05, "min": 0.9, "max": 1.3, "step": 0.05,
+                }),
+                "top_p": ("FLOAT", {
+                    "default": 1.0, "min": 0.5, "max": 1.0, "step": 0.05,
+                }),
+                "max_tokens": ("INT", {
+                    "default": 2048, "min": 512, "max": 4096, "step": 256,
+                }),
+                "seed": ("INT", {
+                    "default": -1, "min": -1, "max": 2147483647, "step": 1,
+                }),
+            },
+        }
+
+    RETURN_TYPES  = ("AUDIO",)
+    RETURN_NAMES  = ("audio",)
+    FUNCTION      = "synthesize"
+    CATEGORY      = "pipeline/tts"
+
+    def synthesize(self, text: str, speaker: str,
+                   instruct: str = "", language: str = "French",
+                   temperature: float = 0.9, repetition_penalty: float = 1.05,
+                   top_p: float = 1.0, max_tokens: int = 2048,
+                   seed: int = -1):
+        if not text.strip():
+            raise ValueError("[Qwen3Custom] Texte vide.")
+        if not VENV_QWEN.exists():
+            raise FileNotFoundError(f"[Qwen3Custom] .venv_qwen_tts introuvable : {VENV_QWEN}")
+
+        tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+        tmp.close()
+        cmd = [str(VENV_QWEN), str(ROOT / "04_tts" / "tts_qwen_customvoice.py"),
+               "--text", text, "--speaker", speaker,
+               "--language", language, "--output", tmp.name,
+               "--temperature", str(temperature),
+               "--top-p", str(top_p),
+               "--repetition-penalty", str(repetition_penalty),
+               "--max-tokens", str(max_tokens),
+               "--seed", str(seed)]
+        if instruct.strip():
+            cmd.extend(["--instruct", instruct])
+        try:
+            return _subprocess_tts(cmd, tmp.name, "Qwen3Custom")
+        finally:
+            try: os.unlink(tmp.name)
+            except OSError: pass
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 # 5. Kokoro — voix prédéfinies ultra-rapides
 # ══════════════════════════════════════════════════════════════════════════════
 
