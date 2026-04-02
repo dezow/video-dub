@@ -471,23 +471,35 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
           </div>
           <div class="mode-preview-images" style="display:none">
             <div class="panel-images-row">
-              <div class="panel-image-variant" data-variant="A" onclick="selectVariant(this,{i},'A')">
+              <div class="panel-image-variant" data-variant="A" data-video-src="{video_rel}">
                 <div class="variant-label">A</div>
                 {'<img src="/' + img_rel + '">' if img_exists else '<div class="no-image">A</div>'}
               </div>
-              {'<div class="panel-image-variant" data-variant="B" onclick="selectVariant(this,' + str(i) + ',&#39;B&#39;)"><div class="variant-label">B</div><img src="/' + img_b_rel + '"></div>' if img_b_rel else ''}
-              {'<div class="panel-image-variant" data-variant="C" onclick="selectVariant(this,' + str(i) + ',&#39;C&#39;)"><div class="variant-label">C</div><img src="/' + img_c_rel + '"></div>' if img_c_rel else ''}
+              <div class="panel-image-variant" data-variant="B" data-video-src="{vid_b_rel}" {'style="display:none"' if not img_b_rel else ''}>
+                <div class="variant-label">B</div>
+                {'<img src="/' + img_b_rel + '">' if img_b_rel else ''}
+              </div>
+              <div class="panel-image-variant" data-variant="C" data-video-src="{vid_c_rel}" {'style="display:none"' if not img_c_rel else ''}>
+                <div class="variant-label">C</div>
+                {'<img src="/' + img_c_rel + '">' if img_c_rel else ''}
+              </div>
             </div>
             <div class="panel-text"><p>« {line['text']} »</p></div>
           </div>
           <div class="mode-preview-videos" style="display:none">
             <div class="panel-images-row">
-              <div class="panel-image-variant" data-variant="A" onclick="selectVariant(this,{i},'A')">
+              <div class="panel-image-variant" data-variant="A" data-video-src="{video_rel}">
                 <div class="variant-label">A</div>
-                {'<video src="/' + video_rel + '" muted loop playsinline></video>' if video_rel else '<div class="no-image">Pas de vidéo</div>'}
+                {'<video src="/' + video_rel + '" muted loop playsinline></video>' if video_rel else '<div class="no-image">-</div>'}
               </div>
-              {'<div class="panel-image-variant" data-variant="B" onclick="selectVariant(this,' + str(i) + ',&#39;B&#39;)"><div class="variant-label">B</div>' + ('<video src="/' + vid_b_rel + '" muted loop playsinline></video>' if vid_b_rel else '<div class="no-image">-</div>') + '</div>' if img_b_rel else ''}
-              {'<div class="panel-image-variant" data-variant="C" onclick="selectVariant(this,' + str(i) + ',&#39;C&#39;)"><div class="variant-label">C</div>' + ('<video src="/' + vid_c_rel + '" muted loop playsinline></video>' if vid_c_rel else '<div class="no-image">-</div>') + '</div>' if img_c_rel else ''}
+              <div class="panel-image-variant" data-variant="B" data-video-src="{vid_b_rel}" {'style="display:none"' if not vid_b_rel and not img_b_rel else ''}>
+                <div class="variant-label">B</div>
+                {'<video src="/' + vid_b_rel + '" muted loop playsinline></video>' if vid_b_rel else '<div class="no-image">-</div>'}
+              </div>
+              <div class="panel-image-variant" data-variant="C" data-video-src="{vid_c_rel}" {'style="display:none"' if not vid_c_rel and not img_c_rel else ''}>
+                <div class="variant-label">C</div>
+                {'<video src="/' + vid_c_rel + '" muted loop playsinline></video>' if vid_c_rel else '<div class="no-image">-</div>'}
+              </div>
             </div>
             <div class="panel-text"><p>« {line['text']} »</p></div>
           </div>
@@ -591,31 +603,26 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
     }});
     document.addEventListener('auxclick',(e)=>{{if(e.button===1)e.preventDefault();}});
 
-    // Selection system — click on variant to select it
-    function selectVariant(el,lineIdx,variant) {{
-      // Find all variants in this panel's row
-      const row=el.closest('.panel-images-row');
-      if(!row) return;
-      const wasSelected=el.classList.contains('variant-selected');
-      // Clear all selections in this row
-      row.querySelectorAll('.panel-image-variant').forEach(v=>v.classList.remove('variant-selected'));
-      // Toggle: if was selected, deselect (revert to default B). If not, select.
-      if(!wasSelected) el.classList.add('variant-selected');
+    // Selection system — event delegation on variant clicks
+    document.addEventListener('click',(e)=>{{
+      const variantEl=e.target.closest('.panel-image-variant');
+      if(!variantEl||!variantEl.dataset.variant) return;
+      const panel=variantEl.closest('.panel');
+      if(!panel) return;
+      const lineIdx=parseInt(panel.dataset.line);
+      const variant=variantEl.dataset.variant;
+      const wasSelected=variantEl.classList.contains('variant-selected');
       const selected=wasSelected?'B':variant;
-      // Also update the other mode's row (images ↔ videos)
-      const panel=el.closest('.panel');
-      if(panel) {{
-        panel.querySelectorAll('.panel-images-row').forEach(otherRow=>{{
-          otherRow.querySelectorAll('.panel-image-variant').forEach(v=>{{
-            v.classList.toggle('variant-selected',v.dataset.variant===selected&&selected!=='B');
-          }});
-        }});
-      }}
+      // Update ALL variant elements in this panel (both image and video rows)
+      panel.querySelectorAll('.panel-image-variant').forEach(v=>{{
+        v.classList.toggle('variant-selected',v.dataset.variant===selected&&selected!=='B');
+      }});
       // Save selection via API
       fetch('/api/select',{{method:'POST',headers:{{'Content-Type':'application/json'}},
         body:JSON.stringify({{project:'{project_id}',script:'{script_name}',line:lineIdx,variant:selected}})
       }});
-    }}
+      e.stopPropagation();  // Don't trigger panel audio play
+    }});
     // Apply initial selections from selection.json
     document.querySelectorAll('.panel').forEach(p=>{{
       const sel=p.dataset.selected;
@@ -623,17 +630,32 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         p.querySelectorAll('.panel-image-variant[data-variant="'+sel+'"]').forEach(v=>v.classList.add('variant-selected'));
       }}
     }});
-    // Right-click on panel = play video
-    document.querySelectorAll('.panel').forEach(p=>{{
-      p.addEventListener('contextmenu',(e)=>{{
+    // Right-click on variant = play THAT variant's video (not just A)
+    document.addEventListener('contextmenu',(e)=>{{
+      const variantEl=e.target.closest('.panel-image-variant');
+      if(variantEl) {{
         e.preventDefault();
-        const src=p.dataset.video; if(!src)return;
+        const src=variantEl.dataset.videoSrc;
+        if(!src) return;
         const overlay=document.getElementById('videoOverlay');
         const player=document.getElementById('videoPlayer');
         player.src='/'+src;
         overlay.style.display='flex';
         player.play();
-      }});
+        return;
+      }}
+      // Fallback: right-click on panel plays A video
+      const panel=e.target.closest('.panel');
+      if(panel) {{
+        e.preventDefault();
+        const src=panel.dataset.video;
+        if(!src) return;
+        const overlay=document.getElementById('videoOverlay');
+        const player=document.getElementById('videoPlayer');
+        player.src='/'+src;
+        overlay.style.display='flex';
+        player.play();
+      }}
     }});
     function closeVideo(){{
       const overlay=document.getElementById('videoOverlay');
