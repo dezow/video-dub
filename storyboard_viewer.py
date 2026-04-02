@@ -268,6 +268,17 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
             ln["_scene"] = None
 
     ltx_prompt_base = config.get("ltx_prompt", "")
+
+    # Load selection.json if exists
+    selection_path = assets_dir / "selection.json"
+    selection = {}
+    if selection_path.exists():
+        try:
+            sel_data = json.loads(selection_path.read_text(encoding="utf-8"))
+            selection = sel_data.get("selections", {})
+        except Exception:
+            pass
+    default_variant = "B"  # B is the recommended default
     colors = ["#ff6b6b", "#4ecdc4", "#ffe66d", "#a78bfa", "#f97316", "#06b6d4"]
     speaker_colors = {sid: colors[i % len(colors)] for i, sid in enumerate(speakers)}
 
@@ -392,12 +403,30 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         audio_exists = audio_path.exists()
         audio_rel = os.path.relpath(audio_path, ROOT) if audio_exists else ""
 
-        # Video (LTX rendered)
-        video_path = assets_dir / f"{i:03d}_{sid}_ltx.mp4"
+        # Video A (LTX rendered) — from base dir
+        video_path = base_assets_dir / f"{i:03d}_{sid}_ltx_hd.mp4"
         if not video_path.exists():
-            video_path = assets_dir / f"{i:03d}_{sid}.mp4"
+            video_path = base_assets_dir / f"{i:03d}_{sid}_ltx.mp4"
+        if not video_path.exists():
+            video_path = assets_dir / f"{i:03d}_{sid}_ltx_hd.mp4"
+        if not video_path.exists():
+            video_path = assets_dir / f"{i:03d}_{sid}_ltx.mp4"
         video_exists = video_path.exists()
         video_rel = os.path.relpath(video_path, ROOT) if video_exists else ""
+
+        # Videos B/C — from variant dirs
+        vid_b_rel = ""
+        vid_c_rel = ""
+        for variant, suffix in [("optionB_seeds", "B"), ("optionC_poses", "C")]:
+            variant_dir = pdir / "segments" / f"{base_ep}_{variant}"
+            for vid_suffix in ["_ltx_hd.mp4", "_ltx.mp4"]:
+                variant_vid = variant_dir / f"{i:03d}_{sid}{vid_suffix}"
+                if variant_vid.exists():
+                    if suffix == "B":
+                        vid_b_rel = os.path.relpath(variant_vid, ROOT)
+                    else:
+                        vid_c_rel = os.path.relpath(variant_vid, ROOT)
+                    break
 
         # LTX prompt
         if scene and scene.get("ltx_prompt"):
@@ -415,7 +444,7 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
 
         panels_html += f"""
         {scene_header}
-        <div class="panel" style="border-color: {color}" data-audio="{audio_rel}" data-video="{video_rel}">
+        <div class="panel" style="border-color: {color}" data-audio="{audio_rel}" data-video="{video_rel}" data-line="{i}" data-selected="{selection.get(str(i), default_variant)}" data-vid-a="{video_rel}" data-vid-b="{vid_b_rel}" data-vid-c="{vid_c_rel}" data-img-a="{img_rel}" data-img-b="{img_b_rel}" data-img-c="{img_c_rel}">
           <div class="panel-header" style="background: {color}20">
             <span class="speaker-name" style="color: {color}">{sp['name']}</span>
             <span class="panel-num">#{i+1}</span>
@@ -440,14 +469,25 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
               <div class="prompt-value prompt-text">{tts_instruct[:100]}{'...' if len(tts_instruct) > 100 else ''}</div>
             </div>
           </div>
-          <div class="mode-preview" style="display:none">
+          <div class="mode-preview-images" style="display:none">
             <div class="panel-images-row">
-              <div class="panel-image-variant">
+              <div class="panel-image-variant" data-variant="A" onclick="selectVariant(this,{i},'A')">
                 <div class="variant-label">A</div>
                 {'<img src="/' + img_rel + '">' if img_exists else '<div class="no-image">A</div>'}
               </div>
-              {'<div class="panel-image-variant"><div class="variant-label">B</div><img src="/' + img_b_rel + '"></div>' if img_b_rel else ''}
-              {'<div class="panel-image-variant"><div class="variant-label">C</div><img src="/' + img_c_rel + '"></div>' if img_c_rel else ''}
+              {'<div class="panel-image-variant" data-variant="B" onclick="selectVariant(this,' + str(i) + ',&#39;B&#39;)"><div class="variant-label">B</div><img src="/' + img_b_rel + '"></div>' if img_b_rel else ''}
+              {'<div class="panel-image-variant" data-variant="C" onclick="selectVariant(this,' + str(i) + ',&#39;C&#39;)"><div class="variant-label">C</div><img src="/' + img_c_rel + '"></div>' if img_c_rel else ''}
+            </div>
+            <div class="panel-text"><p>« {line['text']} »</p></div>
+          </div>
+          <div class="mode-preview-videos" style="display:none">
+            <div class="panel-images-row">
+              <div class="panel-image-variant" data-variant="A" onclick="selectVariant(this,{i},'A')">
+                <div class="variant-label">A</div>
+                {'<video src="/' + video_rel + '" muted loop playsinline></video>' if video_rel else '<div class="no-image">Pas de vidéo</div>'}
+              </div>
+              {'<div class="panel-image-variant" data-variant="B" onclick="selectVariant(this,' + str(i) + ',&#39;B&#39;)"><div class="variant-label">B</div>' + ('<video src="/' + vid_b_rel + '" muted loop playsinline></video>' if vid_b_rel else '<div class="no-image">-</div>') + '</div>' if img_b_rel else ''}
+              {'<div class="panel-image-variant" data-variant="C" onclick="selectVariant(this,' + str(i) + ',&#39;C&#39;)"><div class="variant-label">C</div>' + ('<video src="/' + vid_c_rel + '" muted loop playsinline></video>' if vid_c_rel else '<div class="no-image">-</div>') + '</div>' if img_c_rel else ''}
             </div>
             <div class="panel-text"><p>« {line['text']} »</p></div>
           </div>
@@ -491,6 +531,9 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
   .panel-image-variant {{ flex: 1; aspect-ratio: 9/16; overflow: hidden; background: #0a0a1a; position: relative; }}
   .panel-image-variant img {{ width: 100%; height: 100%; object-fit: cover; }}
   .variant-label {{ position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.6em; font-weight: 700; padding: 1px 6px; border-radius: 4px; z-index: 1; }}
+  .panel-image-variant {{ cursor: pointer; transition: border 0.2s, box-shadow 0.2s; border: 2px solid transparent; }}
+  .panel-image-variant.variant-selected {{ border: 3px solid #22c55e; box-shadow: 0 0 12px rgba(34,197,94,0.6); }}
+  .panel-image-variant video {{ width: 100%; height: 100%; object-fit: cover; }}
   .panel-image {{ width: 100%; aspect-ratio: 9/16; overflow: hidden; background: #0a0a1a; }}
   .panel-image img {{ width: 100%; height: 100%; object-fit: cover; }}
   .no-image {{ display: flex; align-items: center; justify-content: center; height: 100%; color: #444; font-size: 0.85em; }}
@@ -517,8 +560,9 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
     <div class="stats">{len(lines)} répliques · {len(set(l['speaker'] for l in lines))} personnages · ~{round(est_duration)}s · Assets: {assets_dir.name}</div>
   </div>
   <div class="mode-toggle">
-    <button class="mode-btn active" onclick="setMode('skeleton')">Squelette</button>
-    <button class="mode-btn" onclick="setMode('preview')">Preview</button>
+    <button class="mode-btn active" onclick="setMode('skeleton')">Prompts</button>
+    <button class="mode-btn" onclick="setMode('preview_images')">Images</button>
+    <button class="mode-btn" onclick="setMode('preview_videos')">Vidéos</button>
   </div>
   <div class="grid">{panels_html}</div>
   <div class="now-playing" id="np"></div>
@@ -527,18 +571,58 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
     <div class="video-close" onclick="closeVideo()">X</div>
   </div>
   <script>
-    let mode='skeleton', audio=null;
+    const modes=['skeleton','preview_images','preview_videos'];
+    let modeIdx=0, audio=null;
     function setMode(m) {{
-      mode=m;
-      document.querySelectorAll('.mode-btn').forEach((b,i)=>b.classList.toggle('active',(i===0&&m==='skeleton')||(i===1&&m==='preview')));
+      modeIdx=modes.indexOf(m);
+      document.querySelectorAll('.mode-btn').forEach((b,i)=>b.classList.toggle('active',i===modeIdx));
       document.querySelectorAll('.mode-skeleton').forEach(e=>e.style.display=m==='skeleton'?'block':'none');
-      document.querySelectorAll('.mode-preview').forEach(e=>e.style.display=m==='preview'?'block':'none');
+      document.querySelectorAll('.mode-preview-images').forEach(e=>e.style.display=m==='preview_images'?'block':'none');
+      document.querySelectorAll('.mode-preview-videos').forEach(e=>{{
+        e.style.display=m==='preview_videos'?'block':'none';
+        // Autoplay videos when entering video mode
+        if(m==='preview_videos') e.querySelectorAll('video').forEach(v=>v.play());
+        else e.querySelectorAll('video').forEach(v=>v.pause());
+      }});
     }}
-    // Middle-click anywhere toggles skeleton/preview
+    // Middle-click cycles through 3 modes
     document.addEventListener('mousedown',(e)=>{{
-      if(e.button===1){{e.preventDefault();setMode(mode==='skeleton'?'preview':'skeleton');}}
+      if(e.button===1){{e.preventDefault();modeIdx=(modeIdx+1)%modes.length;setMode(modes[modeIdx]);}}
     }});
     document.addEventListener('auxclick',(e)=>{{if(e.button===1)e.preventDefault();}});
+
+    // Selection system — click on variant to select it
+    function selectVariant(el,lineIdx,variant) {{
+      // Find all variants in this panel's row
+      const row=el.closest('.panel-images-row');
+      if(!row) return;
+      const wasSelected=el.classList.contains('variant-selected');
+      // Clear all selections in this row
+      row.querySelectorAll('.panel-image-variant').forEach(v=>v.classList.remove('variant-selected'));
+      // Toggle: if was selected, deselect (revert to default B). If not, select.
+      if(!wasSelected) el.classList.add('variant-selected');
+      const selected=wasSelected?'B':variant;
+      // Also update the other mode's row (images ↔ videos)
+      const panel=el.closest('.panel');
+      if(panel) {{
+        panel.querySelectorAll('.panel-images-row').forEach(otherRow=>{{
+          otherRow.querySelectorAll('.panel-image-variant').forEach(v=>{{
+            v.classList.toggle('variant-selected',v.dataset.variant===selected&&selected!=='B');
+          }});
+        }});
+      }}
+      // Save selection via API
+      fetch('/api/select',{{method:'POST',headers:{{'Content-Type':'application/json'}},
+        body:JSON.stringify({{project:'{project_id}',script:'{script_name}',line:lineIdx,variant:selected}})
+      }});
+    }}
+    // Apply initial selections from selection.json
+    document.querySelectorAll('.panel').forEach(p=>{{
+      const sel=p.dataset.selected;
+      if(sel&&sel!=='B') {{
+        p.querySelectorAll('.panel-image-variant[data-variant="'+sel+'"]').forEach(v=>v.classList.add('variant-selected'));
+      }}
+    }});
     // Right-click on panel = play video
     document.querySelectorAll('.panel').forEach(p=>{{
       p.addEventListener('contextmenu',(e)=>{{
@@ -607,6 +691,48 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         else:
             self.directory = str(ROOT)
             super().do_GET()
+
+    def do_POST(self):
+        parsed = urlparse(self.path)
+        if parsed.path == "/api/select":
+            content_length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(content_length)
+            try:
+                data = json.loads(body)
+                project = data["project"]
+                script_name = data["script"]
+                line = data["line"]
+                variant = data["variant"]
+
+                # Find assets dir to save selection.json
+                sel_dir = find_assets_dir(project, script_name)
+                sel_path = sel_dir / "selection.json"
+
+                # Load existing or create new
+                if sel_path.exists():
+                    sel_data = json.loads(sel_path.read_text(encoding="utf-8"))
+                else:
+                    sel_data = {"episode": script_name, "default_variant": "B", "selections": {}}
+
+                # Update selection
+                if variant == "B":
+                    sel_data["selections"].pop(str(line), None)  # B is default, remove explicit
+                else:
+                    sel_data["selections"][str(line)] = variant
+
+                sel_path.write_text(json.dumps(sel_data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": True}).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(str(e).encode())
+        else:
+            self.send_response(404)
+            self.end_headers()
 
     def _send_html(self, html):
         self.send_response(200)
