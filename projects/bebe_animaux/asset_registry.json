@@ -586,7 +586,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/voice_ref_luna.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 0,
       "variant": "",
@@ -604,7 +606,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/voice_ref_luna.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 1,
       "variant": "",
@@ -622,7 +626,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/voice_ref_luna.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 2,
       "variant": "",
@@ -640,7 +646,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/voice_ref_kiwi.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 3,
       "variant": "",
@@ -658,7 +666,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/voice_ref_kiwi.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 4,
       "variant": "",
@@ -676,7 +686,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/voice_ref_kiwi.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 5,
       "variant": "",
@@ -694,7 +706,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/voice_ref_pepper.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 6,
       "variant": "",
@@ -712,7 +726,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/voice_ref_pepper.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 7,
       "variant": "",
@@ -730,7 +746,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/voice_ref_pepper.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 8,
       "variant": "",
@@ -748,7 +766,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/voice_ref_mango.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 9,
       "variant": "",
@@ -766,7 +786,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/voice_ref_mango.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 10,
       "variant": "",
@@ -784,7 +806,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/voice_ref_mango.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 11,
       "variant": "",
@@ -802,7 +826,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/scene_01.png",
+        "segments/s00e01_presentation/000_luna_padded.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 0,
       "variant": "",
@@ -820,7 +847,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/scene_02.png",
+        "segments/s00e01_presentation/001_luna_padded.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 1,
       "variant": "",
@@ -838,7 +868,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/scene_03.png",
+        "segments/s00e01_presentation/002_luna_padded.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 2,
       "variant": "",
@@ -856,7 +889,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/scene_04.png",
+        "segments/s00e01_presentation/003_kiwi_padded.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 3,
       "variant": "",
@@ -874,7 +910,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/004_kiwi_padded.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 4,
       "variant": "",
@@ -892,7 +930,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/005_kiwi_padded.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 5,
       "variant": "",
@@ -910,7 +950,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/006_pepper_padded.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 6,
       "variant": "",
@@ -928,7 +970,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/007_pepper_padded.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 7,
       "variant": "",
@@ -946,7 +990,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/008_pepper_padded.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 8,
       "variant": "",
@@ -964,7 +1010,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/009_mango_padded.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 9,
       "variant": "",
@@ -982,7 +1030,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/010_mango_padded.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 10,
       "variant": "",
@@ -1000,7 +1050,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation/011_mango_padded.wav"
+      ],
       "episode": "s00e01_presentation",
       "line": 11,
       "variant": "",
@@ -1090,7 +1142,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/voice_ref_luna.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 0,
       "variant": "",
@@ -1108,7 +1162,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/voice_ref_luna.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 1,
       "variant": "",
@@ -1126,7 +1182,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/voice_ref_luna.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 2,
       "variant": "",
@@ -1144,7 +1202,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/voice_ref_kiwi.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 3,
       "variant": "",
@@ -1162,7 +1222,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/voice_ref_kiwi.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 4,
       "variant": "",
@@ -1180,7 +1242,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/voice_ref_kiwi.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 5,
       "variant": "",
@@ -1198,7 +1262,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/voice_ref_pepper.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 6,
       "variant": "",
@@ -1216,7 +1282,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/voice_ref_pepper.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 7,
       "variant": "",
@@ -1234,7 +1302,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/voice_ref_pepper.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 8,
       "variant": "",
@@ -1252,7 +1322,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/voice_ref_mango.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 9,
       "variant": "",
@@ -1270,7 +1342,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/voice_ref_mango.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 10,
       "variant": "",
@@ -1288,7 +1362,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/voice_ref_mango.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 11,
       "variant": "",
@@ -1306,7 +1382,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/000_luna_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 0,
       "variant": "",
@@ -1324,7 +1402,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/000_luna_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 0,
       "variant": "",
@@ -1342,7 +1422,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/001_luna_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 1,
       "variant": "",
@@ -1360,7 +1442,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/001_luna_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 1,
       "variant": "",
@@ -1378,7 +1462,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/002_luna_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 2,
       "variant": "",
@@ -1396,7 +1482,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/002_luna_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 2,
       "variant": "",
@@ -1414,7 +1502,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/003_kiwi_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 3,
       "variant": "",
@@ -1432,7 +1522,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/003_kiwi_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 3,
       "variant": "",
@@ -1450,7 +1542,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/004_kiwi_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 4,
       "variant": "",
@@ -1468,7 +1562,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/004_kiwi_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 4,
       "variant": "",
@@ -1486,7 +1582,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/005_kiwi_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 5,
       "variant": "",
@@ -1504,7 +1602,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/005_kiwi_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 5,
       "variant": "",
@@ -1522,7 +1622,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/006_pepper_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 6,
       "variant": "",
@@ -1540,7 +1642,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/006_pepper_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 6,
       "variant": "",
@@ -1558,7 +1662,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/007_pepper_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 7,
       "variant": "",
@@ -1576,7 +1682,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/007_pepper_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 7,
       "variant": "",
@@ -1594,7 +1702,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/008_pepper_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 8,
       "variant": "",
@@ -1612,7 +1722,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/008_pepper_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 8,
       "variant": "",
@@ -1630,7 +1742,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/009_mango_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 9,
       "variant": "",
@@ -1648,7 +1762,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/009_mango_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 9,
       "variant": "",
@@ -1666,7 +1782,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/010_mango_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 10,
       "variant": "",
@@ -1684,7 +1802,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/010_mango_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 10,
       "variant": "",
@@ -1702,7 +1822,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/011_mango_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 11,
       "variant": "",
@@ -1720,7 +1842,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s00e01_presentation_hd/011_mango_padded.wav"
+      ],
       "episode": "s00e01_presentation_hd",
       "line": 11,
       "variant": "",
@@ -1954,7 +2078,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_luna.wav"
+      ],
       "episode": "s01e01",
       "line": 0,
       "variant": "",
@@ -1972,7 +2098,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_luna.wav"
+      ],
       "episode": "s01e01",
       "line": 1,
       "variant": "",
@@ -1990,7 +2118,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_luna.wav"
+      ],
       "episode": "s01e01",
       "line": 2,
       "variant": "",
@@ -2008,7 +2138,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_luna.wav"
+      ],
       "episode": "s01e01",
       "line": 3,
       "variant": "",
@@ -2026,7 +2158,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_pepper.wav"
+      ],
       "episode": "s01e01",
       "line": 4,
       "variant": "",
@@ -2044,7 +2178,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_pepper.wav"
+      ],
       "episode": "s01e01",
       "line": 5,
       "variant": "",
@@ -2062,7 +2198,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_kiwi.wav"
+      ],
       "episode": "s01e01",
       "line": 6,
       "variant": "",
@@ -2080,7 +2218,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_kiwi.wav"
+      ],
       "episode": "s01e01",
       "line": 7,
       "variant": "",
@@ -2098,7 +2238,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_luna.wav"
+      ],
       "episode": "s01e01",
       "line": 8,
       "variant": "",
@@ -2116,7 +2258,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_mango.wav"
+      ],
       "episode": "s01e01",
       "line": 9,
       "variant": "",
@@ -2134,7 +2278,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_pepper.wav"
+      ],
       "episode": "s01e01",
       "line": 10,
       "variant": "",
@@ -2152,7 +2298,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_pepper.wav"
+      ],
       "episode": "s01e01",
       "line": 11,
       "variant": "",
@@ -2170,7 +2318,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_kiwi.wav"
+      ],
       "episode": "s01e01",
       "line": 12,
       "variant": "",
@@ -2188,7 +2338,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_kiwi.wav"
+      ],
       "episode": "s01e01",
       "line": 13,
       "variant": "",
@@ -2206,7 +2358,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_luna.wav"
+      ],
       "episode": "s01e01",
       "line": 14,
       "variant": "",
@@ -2224,7 +2378,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/voice_ref_luna.wav"
+      ],
       "episode": "s01e01",
       "line": 15,
       "variant": "",
@@ -2242,7 +2398,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_01.png",
+        "segments/s01e01/000_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 0,
       "variant": "",
@@ -2260,7 +2419,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_01.png",
+        "segments/s01e01/000_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 0,
       "variant": "",
@@ -2278,7 +2440,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_02.png",
+        "segments/s01e01/001_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 1,
       "variant": "",
@@ -2296,7 +2461,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_02.png",
+        "segments/s01e01/001_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 1,
       "variant": "",
@@ -2314,7 +2482,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_03.png",
+        "segments/s01e01/002_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 2,
       "variant": "",
@@ -2332,7 +2503,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_03.png",
+        "segments/s01e01/002_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 2,
       "variant": "",
@@ -2350,7 +2524,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_04.png",
+        "segments/s01e01/003_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 3,
       "variant": "",
@@ -2368,7 +2545,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_04.png",
+        "segments/s01e01/003_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 3,
       "variant": "",
@@ -2386,7 +2566,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_05.png",
+        "segments/s01e01/004_pepper_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 4,
       "variant": "",
@@ -2404,7 +2587,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_05.png",
+        "segments/s01e01/004_pepper_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 4,
       "variant": "",
@@ -2422,7 +2608,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_06.png",
+        "segments/s01e01/005_pepper_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 5,
       "variant": "",
@@ -2440,7 +2629,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_06.png",
+        "segments/s01e01/005_pepper_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 5,
       "variant": "",
@@ -2458,7 +2650,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_07.png",
+        "segments/s01e01/006_kiwi_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 6,
       "variant": "",
@@ -2476,7 +2671,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_07.png",
+        "segments/s01e01/006_kiwi_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 6,
       "variant": "",
@@ -2494,7 +2692,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_08.png",
+        "segments/s01e01/007_kiwi_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 7,
       "variant": "",
@@ -2512,7 +2713,10 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/scene_08.png",
+        "segments/s01e01/007_kiwi_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 7,
       "variant": "",
@@ -2530,7 +2734,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/008_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 8,
       "variant": "",
@@ -2548,7 +2754,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/008_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 8,
       "variant": "",
@@ -2566,7 +2774,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/009_mango_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 9,
       "variant": "",
@@ -2584,7 +2794,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/009_mango_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 9,
       "variant": "",
@@ -2602,7 +2814,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/010_pepper_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 10,
       "variant": "",
@@ -2620,7 +2834,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/010_pepper_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 10,
       "variant": "",
@@ -2638,7 +2854,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/011_pepper_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 11,
       "variant": "",
@@ -2656,7 +2874,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/011_pepper_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 11,
       "variant": "",
@@ -2674,7 +2894,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/012_kiwi_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 12,
       "variant": "",
@@ -2692,7 +2914,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/012_kiwi_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 12,
       "variant": "",
@@ -2710,7 +2934,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/013_kiwi_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 13,
       "variant": "",
@@ -2728,7 +2954,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/013_kiwi_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 13,
       "variant": "",
@@ -2746,7 +2974,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/014_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 14,
       "variant": "",
@@ -2764,7 +2994,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/014_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 14,
       "variant": "",
@@ -2782,7 +3014,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/015_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 15,
       "variant": "",
@@ -2800,7 +3034,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01/015_luna_padded_v3.wav"
+      ],
       "episode": "s01e01",
       "line": 15,
       "variant": "",
@@ -2890,7 +3126,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_luna.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 0,
       "variant": "",
@@ -2908,7 +3146,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_luna.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 1,
       "variant": "",
@@ -2926,7 +3166,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_luna.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 2,
       "variant": "",
@@ -2944,7 +3186,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_luna.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 3,
       "variant": "",
@@ -2962,7 +3206,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_pepper.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 4,
       "variant": "",
@@ -2980,7 +3226,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_pepper.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 5,
       "variant": "",
@@ -2998,7 +3246,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_kiwi.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 6,
       "variant": "",
@@ -3016,7 +3266,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_kiwi.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 7,
       "variant": "",
@@ -3034,7 +3286,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_luna.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 8,
       "variant": "",
@@ -3052,7 +3306,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_mango.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 9,
       "variant": "",
@@ -3070,7 +3326,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_pepper.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 10,
       "variant": "",
@@ -3088,7 +3346,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_pepper.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 11,
       "variant": "",
@@ -3106,7 +3366,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_kiwi.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 12,
       "variant": "",
@@ -3124,7 +3386,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_kiwi.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 13,
       "variant": "",
@@ -3142,7 +3406,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_luna.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 14,
       "variant": "",
@@ -3160,7 +3426,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/voice_ref_luna.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 15,
       "variant": "",
@@ -3178,7 +3446,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/000_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 0,
       "variant": "",
@@ -3196,7 +3466,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/000_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 0,
       "variant": "",
@@ -3214,7 +3486,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/001_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 1,
       "variant": "",
@@ -3232,7 +3506,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/001_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 1,
       "variant": "",
@@ -3250,7 +3526,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/002_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 2,
       "variant": "",
@@ -3268,7 +3546,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/002_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 2,
       "variant": "",
@@ -3286,7 +3566,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/003_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 3,
       "variant": "",
@@ -3304,7 +3586,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/003_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 3,
       "variant": "",
@@ -3322,7 +3606,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/004_pepper_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 4,
       "variant": "",
@@ -3340,7 +3626,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/004_pepper_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 4,
       "variant": "",
@@ -3358,7 +3646,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/005_pepper_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 5,
       "variant": "",
@@ -3376,7 +3666,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/005_pepper_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 5,
       "variant": "",
@@ -3394,7 +3686,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/006_kiwi_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 6,
       "variant": "",
@@ -3412,7 +3706,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/006_kiwi_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 6,
       "variant": "",
@@ -3430,7 +3726,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/007_kiwi_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 7,
       "variant": "",
@@ -3448,7 +3746,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/007_kiwi_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 7,
       "variant": "",
@@ -3466,7 +3766,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/008_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 8,
       "variant": "",
@@ -3484,7 +3786,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/008_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 8,
       "variant": "",
@@ -3502,7 +3806,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/009_mango_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 9,
       "variant": "",
@@ -3520,7 +3826,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/009_mango_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 9,
       "variant": "",
@@ -3538,7 +3846,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/010_pepper_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 10,
       "variant": "",
@@ -3556,7 +3866,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/010_pepper_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 10,
       "variant": "",
@@ -3574,7 +3886,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/011_pepper_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 11,
       "variant": "",
@@ -3592,7 +3906,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/011_pepper_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 11,
       "variant": "",
@@ -3610,7 +3926,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/012_kiwi_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 12,
       "variant": "",
@@ -3628,7 +3946,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/012_kiwi_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 12,
       "variant": "",
@@ -3646,7 +3966,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/013_kiwi_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 13,
       "variant": "",
@@ -3664,7 +3986,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/013_kiwi_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 13,
       "variant": "",
@@ -3682,7 +4006,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/014_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 14,
       "variant": "",
@@ -3700,7 +4026,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/014_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 14,
       "variant": "",
@@ -3718,7 +4046,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/015_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 15,
       "variant": "",
@@ -3736,7 +4066,9 @@
       "prompt": "",
       "seed": -1,
       "params": {},
-      "sources": [],
+      "sources": [
+        "segments/s01e01_hd/015_luna_padded.wav"
+      ],
       "episode": "s01e01_hd",
       "line": 15,
       "variant": "",
@@ -5097,5 +5429,5 @@
       "notes": "bootstrapped from scan"
     }
   ],
-  "last_updated": "2026-04-02T22:46:39.727071"
+  "last_updated": "2026-04-02T22:47:36.434377"
 }
