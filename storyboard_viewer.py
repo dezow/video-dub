@@ -239,6 +239,7 @@ def generate_index_html(projects: list) -> str:
   .empty {{ color: #555; font-size: 0.8em; font-style: italic; }}
 </style>
 </head><body>
+<div style="text-align:center;margin-bottom:20px"><a href="/status" style="color:#58a6ff;text-decoration:none;font-size:0.9em;padding:6px 16px;border:1px solid #30363d;border-radius:6px;">Pipeline Status</a></div>
 <h1>Storyboard Viewer</h1>
 <div class="grid">{cards}</div>
 </body></html>"""
@@ -662,9 +663,18 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         variantEl.classList.add(verdict==='approved'?'variant-approved':'variant-rejected');
       }}
       // Save via API with asset type
-      fetch('/api/verdict',{{method:'POST',headers:{{'Content-Type':'application/json'}},
-        body:JSON.stringify({{project:'{project_id}',episode:'{tracking_episode}',line:lineIdx,variant:variant,verdict:verdict,asset_type:assetType}})
-      }});
+      if(verdict==='rejected') {{
+        // Show notes prompt for rejection
+        const notes=prompt('Raison du rejet (optionnel):','');
+        const fixAction=notes?prompt('Action corrective (optionnel):',''):'';
+        fetch('/api/verdict',{{method:'POST',headers:{{'Content-Type':'application/json'}},
+          body:JSON.stringify({{project:'{project_id}',episode:'{tracking_episode}',line:lineIdx,variant:variant,verdict:verdict,asset_type:assetType,notes:notes||'',fix_action:fixAction||''}})
+        }});
+      }} else {{
+        fetch('/api/verdict',{{method:'POST',headers:{{'Content-Type':'application/json'}},
+          body:JSON.stringify({{project:'{project_id}',episode:'{tracking_episode}',line:lineIdx,variant:variant,verdict:verdict,asset_type:assetType}})
+        }});
+      }}
     }});
     // Apply initial verdicts from tracking.json — separate for images and videos
     document.querySelectorAll('.panel').forEach(p=>{{
@@ -749,11 +759,106 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
 </body></html>"""
 
 
+def generate_status_html() -> str:
+    """Generate global project status dashboard."""
+    from shared.project_state import get_global_state
+
+    state = get_global_state()
+    total_assets = sum(p["asset_stats"]["total_assets"] for p in state.values())
+    total_size = sum(p["asset_stats"]["total_size_mb"] for p in state.values())
+
+    projects_html = ""
+    for pid, pdata in state.items():
+        episodes_html = ""
+        for eid, edata in sorted(pdata["episodes"].items()):
+            c = edata["completion"]
+            seg = edata["segments"]
+            status_cls = {"in_progress": "status-wip", "completed": "status-done",
+                          "untracked": "status-unknown"}.get(edata["status"], "status-unknown")
+            fixes_html = ""
+            for fix in edata.get("fixes", []):
+                fixes_html += (
+                    f'<div class="fix-item">L{fix["line"]} {fix["variant"]}/{fix["asset_type"]}: '
+                    f'{fix["notes"][:80]}</div>'
+                )
+
+            episodes_html += f"""
+            <div class="episode-row">
+              <span class="ep-name {status_cls}">{eid}</span>
+              <div class="ep-bar">
+                <div class="ep-fill" style="width:{c['pct']}%"></div>
+                <span class="ep-pct">{c['pct']}%</span>
+              </div>
+              <span class="ep-stats">{c['approved']}/{c['total_lines']}</span>
+              <span class="ep-assets">img:{seg['images']} aud:{seg['audio']} vid:{seg['video']}</span>
+              {f'<span class="ep-fixes">{edata["pending_fixes"]} fixes</span>' if edata["pending_fixes"] else ''}
+            </div>
+            {f'<div class="fixes-list">{fixes_html}</div>' if fixes_html else ''}"""
+
+        outputs_html = ""
+        if pdata["outputs"]:
+            total_out_mb = sum(o["size_mb"] for o in pdata["outputs"])
+            outputs_html = f'<div class="project-outputs">{len(pdata["outputs"])} outputs ({total_out_mb:.0f} MB)</div>'
+
+        projects_html += f"""
+        <div class="project-card">
+          <div class="project-header">
+            <h2>{pdata['title']}</h2>
+            <div class="project-meta">
+              {pdata['asset_stats']['total_assets']} assets
+              ({pdata['asset_stats']['total_size_mb']} MB)
+              | {pdata['voices_locked']} voices locked
+            </div>
+          </div>
+          <div class="episodes">{episodes_html}</div>
+          {outputs_html}
+        </div>"""
+
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>Pipeline Status</title>
+<style>
+  body {{ background: #0d1117; color: #e6edf3; font-family: -apple-system, sans-serif; margin: 0; padding: 20px; }}
+  .nav {{ background: #161b22; padding: 10px 20px; margin: -20px -20px 20px; display: flex; gap: 15px; align-items: center; }}
+  .nav a {{ color: #58a6ff; text-decoration: none; }}
+  h1 {{ text-align: center; color: #58a6ff; }}
+  .summary {{ text-align: center; color: #8b949e; margin-bottom: 30px; }}
+  .project-card {{ background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 20px; margin-bottom: 20px; max-width: 900px; margin-left: auto; margin-right: auto; }}
+  .project-header h2 {{ margin: 0 0 5px; color: #f0f6fc; }}
+  .project-meta {{ color: #8b949e; font-size: 0.85em; }}
+  .project-outputs {{ color: #8b949e; font-size: 0.8em; margin-top: 8px; padding-top: 8px; border-top: 1px solid #21262d; }}
+  .episode-row {{ display: flex; align-items: center; gap: 10px; padding: 6px 0; }}
+  .ep-name {{ font-weight: 600; min-width: 100px; font-size: 0.9em; }}
+  .status-wip {{ color: #d29922; }}
+  .status-done {{ color: #3fb950; }}
+  .status-unknown {{ color: #8b949e; }}
+  .ep-bar {{ flex: 1; background: #21262d; border-radius: 6px; height: 20px; position: relative; overflow: hidden; }}
+  .ep-fill {{ background: #238636; height: 100%; border-radius: 6px; transition: width 0.3s; }}
+  .ep-pct {{ position: absolute; right: 8px; top: 2px; font-size: 0.75em; color: #e6edf3; }}
+  .ep-stats {{ font-size: 0.8em; color: #8b949e; min-width: 50px; }}
+  .ep-assets {{ font-size: 0.75em; color: #6e7681; font-family: monospace; }}
+  .ep-fixes {{ font-size: 0.75em; color: #f85149; font-weight: 600; }}
+  .fixes-list {{ padding: 4px 0 4px 110px; }}
+  .fix-item {{ font-size: 0.8em; color: #f85149; padding: 2px 0; }}
+</style>
+</head><body>
+<div class="nav">
+  <a href="/">Index</a>
+  <a href="/status" style="font-weight:bold">Status</a>
+</div>
+<h1>Pipeline Status</h1>
+<div class="summary">{total_assets} assets | {total_size:.0f} MB | {len(state)} projects</div>
+{projects_html}
+</body></html>"""
+
+
 class ViewerHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path)
         if parsed.path == "/" or parsed.path == "/index.html":
             html = generate_index_html(list_projects())
+            self._send_html(html)
+        elif parsed.path == "/status":
+            html = generate_status_html()
             self._send_html(html)
         elif parsed.path == "/storyboard":
             params = parse_qs(parsed.query)
@@ -781,17 +886,45 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 line = data["line"]
                 variant = data["variant"]
                 verdict = data.get("verdict")  # "approved" | "rejected" | null
+                notes = data.get("notes", "")
+                fix_action = data.get("fix_action", "")
 
-                from shared.tracking import load_tracking, save_tracking, update_verdict
+                from shared.tracking import (
+                    load_tracking, save_tracking, update_verdict, reject_with_notes,
+                )
                 asset_type = data.get("asset_type", "image")
                 tracking = load_tracking(project)
-                update_verdict(tracking, episode, line, variant, verdict, asset_type)
+
+                if verdict == "rejected" and (notes or fix_action):
+                    reject_with_notes(tracking, episode, line, variant,
+                                      asset_type, notes, fix_action)
+                else:
+                    update_verdict(tracking, episode, line, variant, verdict, asset_type)
+
                 save_tracking(project, tracking)
 
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
                 self.wfile.write(json.dumps({"ok": True}).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(str(e).encode())
+        elif parsed.path == "/api/pending_fixes":
+            try:
+                data = json.loads(body)
+                project = data.get("project", "")
+                episode = data.get("episode", "")
+
+                from shared.tracking import load_tracking, get_pending_fixes
+                tracking = load_tracking(project)
+                fixes = get_pending_fixes(tracking, episode)
+
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"fixes": fixes}).encode())
             except Exception as e:
                 self.send_response(400)
                 self.end_headers()

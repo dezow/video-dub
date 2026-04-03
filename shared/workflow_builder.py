@@ -1,9 +1,31 @@
 """
 shared/workflow_builder.py
 ──────────────────────────
-Builder pour construire des prompts API ComfyUI à partir de workflows sauvegardés.
+Builder pour construire des prompts API ComfyUI a partir de workflows sauvegardes.
 
-Abstrait les node IDs hardcodés et le wiring LTX/Flux2.
+Abstrait les node IDs hardcodes et le wiring LTX/Flux2.
+
+=== INTEROPERABILITE UI <-> CLI ===
+
+WORKFLOW SOURCE : comfyui/user/default/workflows/CC1_copy_and_present.json
+  - NE PAS re-sauvegarder depuis l'UI ComfyUI (les node IDs changeraient)
+  - Pour modifier le workflow : editer le JSON directement, puis tester via CLI
+  - Si les node IDs changent, mettre a jour les constantes _NODE_* ci-dessous
+
+MODELES REQUIS (dans workspace/.cache/comfyui/) :
+  - diffusion_models/flux2_dev_fp8mixed.safetensors  (Flux 2 Dev)
+  - clip/mistral_3_small_flux2_fp8.safetensors       (Flux 2 text encoder)
+  - vae/flux2-vae.safetensors                        (Flux 2 VAE)
+  - LTX models : inclus dans le workflow CC1 (pas de telechargement separe)
+
+INPUTS/OUTPUTS :
+  - CLI copie les inputs dans comfyui/input/ via ComfyUIClient.copy_to_input()
+  - L'UI utilise directement comfyui/input/ et comfyui/output/
+  - Les deux partagent le meme espace -> parfaitement interoperable
+
+NAMING :
+  - Utiliser shared/naming.py pour TOUS les noms de fichiers
+  - Ne jamais inventer de convention locale dans les scripts
 
 Usage :
     from shared.workflow_builder import LTXWorkflowBuilder, Flux2PromptBuilder
@@ -151,11 +173,34 @@ class Flux2PromptBuilder:
     _CLIP = "mistral_3_small_flux2_fp8.safetensors"
     _VAE = "flux2-vae.safetensors"
 
+    # Model location mapping for validation
+    _MODEL_DIRS = {
+        "flux2_dev_fp8mixed.safetensors": "diffusion_models",
+        "mistral_3_small_flux2_fp8.safetensors": "clip",
+        "flux2-vae.safetensors": "vae",
+    }
+
+    @classmethod
+    def validate_models(cls) -> list:
+        """Check that all required Flux2 models exist. Returns list of missing."""
+        cache_dir = ROOT / "workspace" / ".cache" / "comfyui"
+        missing = []
+        for model_file, subdir in cls._MODEL_DIRS.items():
+            path = cache_dir / subdir / model_file
+            if not path.exists():
+                missing.append(f"{subdir}/{model_file}")
+        return missing
+
     @classmethod
     def image(cls, text: str, width: int = 1024, height: int = 1024,
               seed: int = 42, steps: int = 28, cfg: float = 3.5,
               filename_prefix: str = "flux2_output") -> dict:
         """Build a complete Flux 2 image generation prompt."""
+        missing = cls.validate_models()
+        if missing:
+            raise FileNotFoundError(
+                f"Missing Flux2 models in workspace/.cache/comfyui/: {', '.join(missing)}"
+            )
         return {
             "1": {"class_type": "UNETLoader", "inputs": {
                 "unet_name": cls._UNET, "weight_dtype": "fp8_e4m3fn"}},

@@ -147,9 +147,30 @@ class ComfyUIClient:
 
         return output_path
 
+    def extract_video_from_result(self, result: dict,
+                                  output_path: Path) -> Path:
+        """Extract video from ComfyUI result using prompt_id tracking (reliable).
+
+        Preferred over extract_latest_video() — uses the actual result dict
+        to find the output file, not a time-based glob.
+        """
+        outputs = result.get("outputs", {})
+        for nid, node_out in outputs.items():
+            videos = node_out.get("videos") or node_out.get("gifs", [])
+            if videos:
+                info = videos[0]
+                src = COMFYUI_OUTPUT / info.get("subfolder", "") / info["filename"]
+                if src.exists():
+                    output_path.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(str(src), str(output_path))
+                    return output_path
+
+        # Fallback: glob-based (legacy behavior)
+        return self.extract_latest_video(output_path)
+
     def extract_latest_video(self, output_path: Path,
                              pattern: str = "LTX_2.3_ia2v_*.mp4") -> Path:
-        """Copy the most recently generated video."""
+        """Copy the most recently generated video (glob fallback)."""
         video_dir = COMFYUI_OUTPUT / "video"
         videos = sorted(
             video_dir.glob(pattern),
