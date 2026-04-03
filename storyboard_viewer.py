@@ -402,27 +402,36 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         audio_exists = audio_path.exists()
         audio_rel = os.path.relpath(audio_path, ROOT) if audio_exists else ""
 
-        # Video A (LTX rendered) — from base dir, check all naming variants
-        video_path = None
+        # Video A (LTX rendered) — collect ALL versions for version selector
+        video_versions_a = []  # list of (label, rel_path)
         for vdir in [base_assets_dir, assets_dir]:
-            for vsuffix in ["_ltx_v3.mp4", "_ltx_v4.mp4", "_ltx_hd.mp4", "_ltx.mp4"]:
+            for vsuffix, vlabel in [
+                ("_ltx_v6.mp4", "v6"), ("_ltx_v6a.mp4", "v6a"), ("_ltx_v6b.mp4", "v6b"), ("_ltx_v6c.mp4", "v6c"),
+                ("_ltx_v5_clean.mp4", "v5c"), ("_ltx_v5.mp4", "v5"),
+                ("_ltx_v4.mp4", "v4"), ("_ltx_v3_clean.mp4", "v3c"),
+                ("_ltx_v3.mp4", "v3"), ("_ltx_hd_clean.mp4", "hdc"),
+                ("_ltx_hd.mp4", "hd"), ("_ltx.mp4", "v1"),
+            ]:
                 candidate = vdir / f"{i:03d}_{sid}{vsuffix}"
                 if candidate.exists():
-                    video_path = candidate
-                    break
-            if video_path:
-                break
-        if video_path is None:
-            video_path = assets_dir / f"{i:03d}_{sid}_ltx.mp4"  # fallback
-        video_exists = video_path.exists()
-        video_rel = os.path.relpath(video_path, ROOT) if video_exists else ""
+                    rel = os.path.relpath(candidate, ROOT)
+                    # Avoid duplicates (same file found in both dirs)
+                    if not any(r == rel for _, r in video_versions_a):
+                        video_versions_a.append((vlabel, rel))
+        video_path = None
+        video_rel = ""
+        video_exists = False
+        if video_versions_a:
+            video_rel = video_versions_a[0][1]  # best version = first
+            video_path = ROOT / video_rel
+            video_exists = True
 
         # Videos B/C — from variant dirs
         vid_b_rel = ""
         vid_c_rel = ""
         for variant, suffix in [("optionB_seeds", "B"), ("optionC_poses", "C")]:
             variant_dir = pdir / "segments" / f"{base_ep}_{variant}"
-            for vid_suffix in ["_ltx_v3.mp4", "_ltx_v4.mp4", "_ltx_hd.mp4", "_ltx.mp4"]:
+            for vid_suffix in ["_ltx_v5.mp4", "_ltx_v4.mp4", "_ltx_v3.mp4", "_ltx_hd.mp4", "_ltx.mp4"]:
                 variant_vid = variant_dir / f"{i:03d}_{sid}{vid_suffix}"
                 if variant_vid.exists():
                     if suffix == "B":
@@ -497,6 +506,7 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
               <div class="panel-image-variant" data-variant="A" data-video-src="{video_rel}">
                 <div class="variant-label">A</div>
                 {'<video src="/' + video_rel + '" muted loop playsinline></video>' if video_rel else '<div class="no-image">-</div>'}
+                {'<div class="version-selector">' + ''.join(f'<button class="ver-btn{" active" if j==0 else ""}" data-src="{vrel}">{vlbl}</button>' for j,(vlbl,vrel) in enumerate(video_versions_a)) + '</div>' if len(video_versions_a) > 1 else ''}
                 <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
               </div>
               <div class="panel-image-variant" data-variant="B" data-video-src="{vid_b_rel}" {'style="display:none"' if not vid_b_rel and not img_b_rel else ''}>
@@ -563,6 +573,10 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
   .variant-btn-approve:hover {{ background: #22c55e; }}
   .variant-btn-reject {{ background: rgba(239,68,68,0.8); color: white; }}
   .variant-btn-reject:hover {{ background: #ef4444; }}
+  .version-selector {{ position: absolute; top: 4px; right: 4px; display: flex; gap: 2px; z-index: 3; flex-wrap: wrap; max-width: 120px; justify-content: flex-end; }}
+  .ver-btn {{ padding: 1px 5px; font-size: 0.55em; font-weight: 700; border: 1px solid rgba(255,255,255,0.3); border-radius: 3px; cursor: pointer; background: rgba(0,0,0,0.6); color: #aaa; }}
+  .ver-btn:hover {{ background: rgba(99,102,241,0.8); color: #fff; }}
+  .ver-btn.active {{ background: #6366f1; color: #fff; border-color: #6366f1; }}
   .panel-image {{ width: 100%; aspect-ratio: 9/16; overflow: hidden; background: #0a0a1a; }}
   .panel-image img {{ width: 100%; height: 100%; object-fit: cover; }}
   .no-image {{ display: flex; align-items: center; justify-content: center; height: 100%; color: #444; font-size: 0.85em; }}
@@ -619,6 +633,24 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
       if(e.button===1){{e.preventDefault();modeIdx=(modeIdx+1)%modes.length;setMode(modes[modeIdx]);}}
     }});
     document.addEventListener('auxclick',(e)=>{{if(e.button===1)e.preventDefault();}});
+
+    // Version selector — switch video source on click
+    document.addEventListener('click',(e)=>{{
+      const btn=e.target.closest('.ver-btn');
+      if(!btn) return;
+      e.stopPropagation(); e.stopImmediatePropagation(); e.preventDefault();
+      const container=btn.closest('.panel-image-variant');
+      if(!container) return;
+      const video=container.querySelector('video');
+      if(video) {{
+        video.src='/'+btn.dataset.src;
+        video.play();
+      }}
+      // Also update data-video-src for right-click fullscreen
+      container.dataset.videoSrc=btn.dataset.src;
+      container.querySelectorAll('.ver-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    }});
 
     // Verdict system — ✓/✗ buttons on each variant
     // Verdicts are per asset TYPE (image vs video), not shared
