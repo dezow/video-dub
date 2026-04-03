@@ -1,6 +1,6 @@
 {
   "project_id": "bebe_animaux",
-  "last_updated": "2026-04-02T19:19:41.176861",
+  "last_updated": "2026-04-02T22:30:28.029101",
   "voices": {},
   "episodes": {
     "s01e01": {
@@ -69,6 +69,21 @@
         "11": {
           "verdict_B_image": "approved",
           "selected_image": "B"
+        }
+      },
+      "global_status": "in_progress"
+    },
+    "s00e01": {
+      "title": "",
+      "lines": {
+        "0": {
+          "verdict_A_video": "approved",
+          "selected_video": "A"
+        },
+        "1": {
+          "verdict_B_image": null,
+          "selected_image": "C",
+          "verdict_C_image": "approved"
         }
       },
       "global_status": "in_progress"
