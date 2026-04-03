@@ -32,6 +32,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from shared.asset_registry import AssetRegistry
 from shared.comfyui_client import ComfyUIClient
 from shared.ffmpeg_utils import (
     extract_last_frame, concat_segments, pad_audio,
@@ -94,6 +95,8 @@ def main():
     output_dir.mkdir(parents=True, exist_ok=True)
     cut_dir = project_dir / "cut_segments"
     cut_dir.mkdir(parents=True, exist_ok=True)
+
+    registry = AssetRegistry("linkedin_talking_selfie")
 
     script = json.loads(script_path.read_text(encoding="utf-8"))
     full_text = " ".join(seg["text"] for seg in script["segments"])
@@ -169,6 +172,21 @@ def main():
                 continue
             info = sf.info(str(tts_path))
             print(f"    -> {info.duration:.1f}s")
+            registry.register_asset(
+                file_path=str(tts_path.relative_to(PROJECTS_DIR)),
+                asset_type="tts",
+                model="qwen3_clone",
+                prompt=seg["text"],
+                seed=42,
+                params={
+                    "temperature": 0.9,
+                    "repetition_penalty": 1.05,
+                    "ref_audio": voice_ref.name,
+                    "duration": info.duration,
+                    "segment_index": i,
+                },
+                sources=[voice_ref.name],
+            )
     else:
         print(f"\n[STEP 2] TTS: skipped")
 
@@ -180,6 +198,20 @@ def main():
         if not tts_path.exists():
             continue
         pad_audio(tts_path, padded_path, pad_start=args.pad_start, pad_end=args.pad_end)
+        if padded_path.exists():
+            padded_info = sf.info(str(padded_path))
+            registry.register_asset(
+                file_path=str(padded_path.relative_to(PROJECTS_DIR)),
+                asset_type="padded_audio",
+                model="ffmpeg",
+                params={
+                    "pad_start": args.pad_start,
+                    "pad_end": args.pad_end,
+                    "duration": padded_info.duration,
+                    "segment_index": i,
+                },
+                sources=[str(tts_path.relative_to(PROJECTS_DIR))],
+            )
 
     # ── Step 4: LTX video per segment ────────────────────────────────
     if not args.skip_ltx:
@@ -215,6 +247,22 @@ def main():
             result = client.queue(prompt, timeout=600)
             client.extract_latest_video(ltx_path)
             print(f"    -> {ltx_path.name} ({ltx_path.stat().st_size / 1e6:.1f} MB)")
+            registry.register_asset(
+                file_path=str(ltx_path.relative_to(PROJECTS_DIR)),
+                asset_type="ltx_video",
+                model="ltx_2.3_fp8",
+                prompt=ltx_prompt,
+                params={
+                    "width": w, "height": h, "fps": 30,
+                    "duration": audio_info.duration,
+                    "segment_index": i,
+                    "file_size_mb": round(ltx_path.stat().st_size / 1e6, 1),
+                },
+                sources=[
+                    str(current_frame.name),
+                    str(padded_path.relative_to(PROJECTS_DIR)),
+                ],
+            )
 
             # Relay frame for next segment
             frame = cut_dir / f"ltx_{i:03d}_lastframe.png"
@@ -237,6 +285,18 @@ def main():
         depadded_path = cut_dir / f"depadded_{i:03d}.mp4"
         depad_video(ltx_path, depadded_path,
                     pad_start=args.pad_start, pad_end=args.pad_end)
+        if depadded_path.exists():
+            registry.register_asset(
+                file_path=str(depadded_path.relative_to(PROJECTS_DIR)),
+                asset_type="depadded_video",
+                model="ffmpeg",
+                params={
+                    "pad_start": args.pad_start,
+                    "pad_end": args.pad_end,
+                    "segment_index": i,
+                },
+                sources=[str(ltx_path.relative_to(PROJECTS_DIR))],
+            )
         depadded.append(depadded_path)
         clean_audios.append(tts_path)
 
@@ -251,6 +311,23 @@ def main():
             capture_output=True, text=True,
         )
         dur = float(probe.stdout.strip()) if probe.returncode == 0 else 0
+        registry.register_asset(
+            file_path=str(final.relative_to(PROJECTS_DIR)),
+            asset_type="final_video",
+            model="ffmpeg",
+            params={
+                "duration": dur,
+                "num_segments": len(depadded),
+                "pad_start": args.pad_start,
+                "pad_end": args.pad_end,
+                "image_mode": args.image_mode,
+            },
+            sources=[
+                str(d.relative_to(PROJECTS_DIR)) for d in depadded
+            ] + [
+                str(a.relative_to(PROJECTS_DIR)) for a in clean_audios
+            ],
+        )
         print(f"\n{'=' * 70}")
         print(f"  MODE CUT TERMINÉ")
         print(f"  Fichier : {final}")

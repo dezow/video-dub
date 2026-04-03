@@ -22,6 +22,7 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from shared.asset_registry import AssetRegistry
 from shared.comfyui_client import ComfyUIClient
 from shared.ffmpeg_utils import extract_last_frame, concat_segments
 from shared.workflow_builder import LTXWorkflowBuilder, Flux2PromptBuilder
@@ -135,6 +136,8 @@ def main():
     output_dir = project_dir / "output"
     output_dir.mkdir(parents=True, exist_ok=True)
 
+    registry = AssetRegistry(args.project)
+
     lines = script["lines"]
     speakers = config["speakers"]
     fmt = config.get("format", {})
@@ -187,6 +190,15 @@ def main():
                 )
                 result = client.queue(prompt)
                 client.extract_image(result, "8", img_path)
+                registry.register_asset(
+                    file_path=str(img_path.relative_to(project_dir)),
+                    asset_type="image",
+                    model="flux2_dev_fp8",
+                    prompt=img_prompt,
+                    seed=img_seed,
+                    params={"width": w, "height": img_h},
+                    episode=args.episode,
+                )
                 print(f"    → {img_path.name}")
             speaker_images[sid] = img_path
 
@@ -194,6 +206,17 @@ def main():
         if is_split:
             composite_split_image(
                 speaker_images[top_sids[0]], speaker_images[bot_sids[0]], split_master)
+            registry.register_asset(
+                file_path=str(split_master.relative_to(project_dir)),
+                asset_type="image",
+                model="pillow_composite",
+                params={"width": w, "height": h, "type": "split_master"},
+                sources=[
+                    str(speaker_images[top_sids[0]].relative_to(project_dir)),
+                    str(speaker_images[bot_sids[0]].relative_to(project_dir)),
+                ],
+                episode=args.episode,
+            )
             print(f"[IMAGE] Split master: {split_master.name}")
     else:
         print("[IMAGE] (skip)")
@@ -206,6 +229,17 @@ def main():
         if is_split and not split_master.exists():
             composite_split_image(
                 speaker_images[top_sids[0]], speaker_images[bot_sids[0]], split_master)
+            registry.register_asset(
+                file_path=str(split_master.relative_to(project_dir)),
+                asset_type="image",
+                model="pillow_composite",
+                params={"width": w, "height": h, "type": "split_master"},
+                sources=[
+                    str(speaker_images[top_sids[0]].relative_to(project_dir)),
+                    str(speaker_images[bot_sids[0]].relative_to(project_dir)),
+                ],
+                episode=args.episode,
+            )
             print(f"[IMAGE] Split master rebuilt: {split_master.name}")
 
     # ── Step 2: Generate each line (TTS + LTX relay-frame) ──────────────
@@ -245,6 +279,23 @@ def main():
         print(f"    TTS...", end=" ", flush=True)
         generate_tts(text, speaker, audio_path)
         audio_info = sf.info(str(audio_path))
+        tts_cfg = speaker.get("tts", speaker)
+        registry.register_asset(
+            file_path=str(audio_path.relative_to(project_dir)),
+            asset_type="tts",
+            model="qwen3_tts_raw",
+            prompt=text,
+            seed=tts_cfg.get("seed", speaker.get("seed", -1)),
+            params={
+                "instruct": tts_cfg.get("instruct", speaker.get("instruct", "")),
+                "language": tts_cfg.get("language", speaker.get("language", "French")),
+                "temperature": tts_cfg.get("temperature", speaker.get("temperature", 1.0)),
+                "repetition_penalty": tts_cfg.get("repetition_penalty", speaker.get("repetition_penalty", 1.05)),
+                "duration_s": round(audio_info.duration, 2),
+            },
+            episode=args.episode,
+            line=i,
+        )
         print(f"({audio_info.duration:.1f}s)")
 
         # Choose input frame
@@ -288,10 +339,28 @@ def main():
             # Crop speaker's half for LTX input
             cropped_frame = segments_dir / f"{i:03d}_cropped.png"
             crop_half(current_frame, speaker_zone, w, half_h, cropped_frame)
+            registry.register_asset(
+                file_path=str(cropped_frame.relative_to(project_dir)),
+                asset_type="image",
+                model="pillow_crop",
+                params={"width": w, "height": half_h, "zone": speaker_zone},
+                sources=[str(current_frame.relative_to(project_dir))],
+                episode=args.episode,
+                line=i,
+            )
 
             # Crop static half
             static_img = segments_dir / f"{i:03d}_static.png"
             crop_half(current_frame, other_zone, w, half_h, static_img)
+            registry.register_asset(
+                file_path=str(static_img.relative_to(project_dir)),
+                asset_type="image",
+                model="pillow_crop",
+                params={"width": w, "height": half_h, "zone": other_zone},
+                sources=[str(current_frame.relative_to(project_dir))],
+                episode=args.episode,
+                line=i,
+            )
 
             # LTX at half height
             half_video = segments_dir / f"{i:03d}_{speaker_id}_half.mp4"
@@ -311,10 +380,35 @@ def main():
 
             result = client.queue(prompt)
             client.extract_latest_video(half_video)
+            registry.register_asset(
+                file_path=str(half_video.relative_to(project_dir)),
+                asset_type="ltx_video",
+                model="ltx_2.3_fp8",
+                prompt=ltx_prompt,
+                params={"width": w, "height": half_h, "duration_s": round(audio_info.duration, 2)},
+                sources=[
+                    str(cropped_frame.relative_to(project_dir)),
+                    str(audio_path.relative_to(project_dir)),
+                ],
+                episode=args.episode,
+                line=i,
+            )
 
             # Composite: animated half + static half → full 720×1280
             print(f"    Composite ({speaker_zone} animated + {other_zone} static)...")
             composite_split_video(half_video, static_img, seg_path, speaker_zone)
+            registry.register_asset(
+                file_path=str(seg_path.relative_to(project_dir)),
+                asset_type="ltx_video",
+                model="ffmpeg_split_composite",
+                params={"width": w, "height": h, "animated_zone": speaker_zone},
+                sources=[
+                    str(half_video.relative_to(project_dir)),
+                    str(static_img.relative_to(project_dir)),
+                ],
+                episode=args.episode,
+                line=i,
+            )
             segment_paths.append(seg_path)
 
         else:
@@ -335,11 +429,33 @@ def main():
 
             result = client.queue(prompt)
             client.extract_latest_video(seg_path)
+            registry.register_asset(
+                file_path=str(seg_path.relative_to(project_dir)),
+                asset_type="ltx_video",
+                model="ltx_2.3_fp8",
+                prompt=ltx_prompt,
+                params={"width": w, "height": h, "duration_s": round(audio_info.duration, 2)},
+                sources=[
+                    str(current_frame.relative_to(project_dir)),
+                    str(audio_path.relative_to(project_dir)),
+                ],
+                episode=args.episode,
+                line=i,
+            )
             segment_paths.append(seg_path)
 
         # Extract last frame for relay
         frame_path = segments_dir / f"{i:03d}_lastframe.png"
         extract_last_frame(seg_path, frame_path)
+        registry.register_asset(
+            file_path=str(frame_path.relative_to(project_dir)),
+            asset_type="image",
+            model="ffmpeg_extract_frame",
+            params={"type": "last_frame"},
+            sources=[str(seg_path.relative_to(project_dir))],
+            episode=args.episode,
+            line=i,
+        )
         current_frame = frame_path
         prev_speaker = speaker_id
 
@@ -359,6 +475,14 @@ def main():
         final_path = output_dir / f"{args.episode}_final.mp4"
         print(f"\n[CONCAT] {len(segment_paths)} segments → {final_path.name}")
         concat_segments(segment_paths, final_path)
+        registry.register_asset(
+            file_path=str(final_path.relative_to(project_dir)),
+            asset_type="final_video",
+            model="ffmpeg_concat",
+            params={"segment_count": len(segment_paths), "width": w, "height": h},
+            sources=[str(p.relative_to(project_dir)) for p in segment_paths],
+            episode=args.episode,
+        )
 
         probe = subprocess.run(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration",

@@ -17,11 +17,23 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from shared.asset_registry import AssetRegistry
 from shared.comfyui_client import ComfyUIClient
 
 VOICES_DIR = ROOT / "workspace" / "voices"
 SAMPLES_DIR = VOICES_DIR / "samples"
 REGISTRY_PATH = VOICES_DIR / "registry.json"
+
+asset_registry = None  # initialized in main()
+
+
+def _rel(path: Path) -> str:
+    """Return path relative to project dir (or ROOT fallback) for registry entries."""
+    project_dir = ROOT / "projects" / "voice_samples"
+    try:
+        return str(path.relative_to(project_dir))
+    except ValueError:
+        return str(path.relative_to(ROOT))
 
 DEFAULT_TEXT = (
     "Bonjour et bienvenue dans notre édition spéciale. "
@@ -125,12 +137,16 @@ def main():
     parser.add_argument("--language", default="French")
     args = parser.parse_args()
 
+    global asset_registry
+
     seeds = parse_seeds(args.seeds)
     instruct, temp, rep = _PRESETS.get(args.preset, (args.instruct, args.temperature, args.repetition_penalty))
 
     print(f"Preset: {args.preset}, Seeds: {seeds}")
     print(f"{'=' * 60}")
 
+    (ROOT / "projects" / "voice_samples").mkdir(parents=True, exist_ok=True)
+    asset_registry = AssetRegistry("voice_samples")
     client = ComfyUIClient()
     results = []
 
@@ -142,6 +158,21 @@ def main():
             info = sf.info(str(wav_path))
             entry = register_voice(seed, args.preset, instruct, temp, rep,
                                    args.language, str(wav_path), info.duration)
+            asset_registry.register_asset(
+                file_path=_rel(wav_path),
+                asset_type="voice_ref",
+                model="qwen3_voicedesign",
+                prompt=args.text,
+                seed=seed,
+                params={
+                    "preset": args.preset,
+                    "instruct": instruct,
+                    "temperature": temp,
+                    "repetition_penalty": rep,
+                    "language": args.language,
+                    "duration": info.duration,
+                },
+            )
             print(f"OK ({info.duration:.1f}s)")
             results.append(entry)
         except Exception as e:

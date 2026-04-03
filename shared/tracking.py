@@ -109,11 +109,12 @@ def get_verdict(tracking: dict, episode: str, line: int, variant: str,
     return line_data.get(f"verdict_{variant}_{asset_type}", "") or ""
 
 
-def get_selected_variant(tracking: dict, episode: str, line: int) -> str:
-    """Get selected variant for a line. Returns "A", "B", "C", or "" (default B)."""
+def get_selected_variant(tracking: dict, episode: str, line: int,
+                         asset_type: str = "image") -> str:
+    """Get selected variant for a line. Returns "A", "B", "C", or ""."""
     ep = tracking.get("episodes", {}).get(episode, {})
     line_data = ep.get("lines", {}).get(str(line), {})
-    return line_data.get("selected_variant", "")
+    return line_data.get(f"selected_{asset_type}", "")
 
 
 def get_completion(tracking: dict, episode: str) -> dict:

@@ -17,6 +17,7 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from shared.asset_registry import AssetRegistry
 from shared.comfyui_client import ComfyUIClient
 from shared.ffmpeg_utils import extract_last_frame, concat_segments
 from shared.workflow_builder import LTXWorkflowBuilder, Flux2PromptBuilder
@@ -24,6 +25,18 @@ from shared.workflow_builder import LTXWorkflowBuilder, Flux2PromptBuilder
 VENV_QWEN = str(ROOT / ".venv_qwen_tts" / "bin" / "python")
 TTS_QWEN_RAW = str(ROOT / "04_tts" / "tts_qwen_raw.py")
 OUTPUT_DIR = ROOT / "workspace" / "output" / "concepts"
+
+registry = None  # initialized in main()
+
+
+def _rel(path: Path) -> str:
+    """Return path relative to project dir (or ROOT fallback) for registry entries."""
+    project_dir = ROOT / "projects" / "concepts"
+    try:
+        return str(path.relative_to(project_dir))
+    except ValueError:
+        # File is outside project dir (e.g. workspace/output/) — use ROOT-relative
+        return str(path.relative_to(ROOT))
 
 
 def generate_image(client: ComfyUIClient, prompt_text: str,
@@ -41,6 +54,14 @@ def generate_image(client: ComfyUIClient, prompt_text: str,
     result = client.queue(prompt)
     client.extract_image(result, "8", output_path)
     print(f"    → {output_path.name}")
+    registry.register_asset(
+        file_path=_rel(output_path),
+        asset_type="image",
+        model="flux2_dev_fp8",
+        prompt=prompt_text,
+        seed=seed,
+        params={"width": width, "height": height},
+    )
     return output_path
 
 
@@ -64,6 +85,20 @@ def generate_tts(text: str, output_path: Path, instruct: str,
         raise RuntimeError(f"TTS failed: {result.stderr[-300:]}")
     info = sf.info(str(output_path))
     print(f"    → {output_path.name} ({info.duration:.1f}s)")
+    registry.register_asset(
+        file_path=_rel(output_path),
+        asset_type="tts",
+        model="qwen3_voicedesign",
+        prompt=text,
+        seed=seed,
+        params={
+            "instruct": instruct,
+            "temperature": temperature,
+            "repetition_penalty": rep_penalty,
+            "language": "French",
+            "duration": info.duration,
+        },
+    )
     return output_path
 
 
@@ -90,6 +125,19 @@ def generate_ltx_video(client: ComfyUIClient, image_path: Path,
     client.queue(prompt)
     client.extract_latest_video(output_path)
     print(f"    → {output_path.name}")
+    registry.register_asset(
+        file_path=_rel(output_path),
+        asset_type="ltx_video",
+        model="ltx_2.3_fp8",
+        prompt=ltx_prompt,
+        seed=-1,
+        params={
+            "width": width,
+            "height": height,
+            "duration": audio_info.duration,
+        },
+        sources=[_rel(image_path), _rel(audio_path)],
+    )
     return output_path
 
 
@@ -175,6 +223,15 @@ def concept_2_dialogue(client: ComfyUIClient):
     # Extract last frame
     last_frame = OUTPUT_DIR / "last_frame.png"
     extract_last_frame(video_a, last_frame)
+    registry.register_asset(
+        file_path=_rel(last_frame),
+        asset_type="image",
+        model="ffmpeg_extract",
+        prompt="",
+        seed=-1,
+        params={"operation": "extract_last_frame"},
+        sources=[_rel(video_a)],
+    )
 
     # Avocat responds
     audio_b = generate_tts(
@@ -192,15 +249,28 @@ def concept_2_dialogue(client: ComfyUIClient):
 
     final = OUTPUT_DIR / "fraise_vs_avocat_dialogue.mp4"
     concat_videos(video_a, video_b, final)
+    registry.register_asset(
+        file_path=_rel(final),
+        asset_type="final_video",
+        model="ffmpeg_concat",
+        prompt="",
+        seed=-1,
+        params={"operation": "concat_segments"},
+        sources=[_rel(video_a), _rel(video_b)],
+    )
     print(f"\n  ✅ CONCEPT 2 TERMINÉ : {final}")
 
 
 def main():
+    global registry
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--concept", default="both", choices=["1", "2", "both"])
     args = parser.parse_args()
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    (ROOT / "projects" / "concepts").mkdir(parents=True, exist_ok=True)
+    registry = AssetRegistry("concepts")
     client = ComfyUIClient()
 
     if args.concept in ("1", "both"):

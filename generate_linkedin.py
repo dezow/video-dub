@@ -21,6 +21,7 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from shared.asset_registry import AssetRegistry
 from shared.comfyui_client import ComfyUIClient
 from shared.ffmpeg_utils import extract_last_frame, concat_segments, pad_audio_start
 from shared.workflow_builder import LTXWorkflowBuilder
@@ -138,6 +139,8 @@ def main():
     output_dir = PROJECTS_DIR / "output"
     output_dir.mkdir(parents=True, exist_ok=True)
 
+    registry = AssetRegistry("linkedin_talking_selfie")
+
     script = json.loads(script_path.read_text(encoding="utf-8"))
     segments = script["segments"]
 
@@ -197,6 +200,20 @@ def main():
 
             info = sf.info(str(tts_path))
             print(f"  → {info.duration:.1f}s")
+            registry.register_asset(
+                file_path=str(tts_path.relative_to(PROJECTS_DIR)),
+                asset_type="tts",
+                model="qwen3_clone" if args.tts_backend == "qwen3" else "xtts2",
+                prompt=full_text,
+                seed=42 if args.tts_backend == "qwen3" else -1,
+                params={
+                    "temperature": 0.9 if args.tts_backend == "qwen3" else 0.0,
+                    "speed": args.speed if args.tts_backend == "xtts2" else 0.0,
+                    "ref_audio": str(voice_ref.name),
+                    "duration": info.duration,
+                },
+                sources=[str(voice_ref.name)],
+            )
     else:
         print(f"\n[PHASE 1] TTS skipped")
 
@@ -207,6 +224,13 @@ def main():
         pad_audio_start(tts_path, padded_path, pad_seconds=args.audio_pad)
     audio_info = sf.info(str(padded_path))
     print(f"  Padded: {audio_info.duration:.1f}s ({args.audio_pad}s silence + audio)")
+    registry.register_asset(
+        file_path=str(padded_path.relative_to(PROJECTS_DIR)),
+        asset_type="padded_audio",
+        model="ffmpeg",
+        params={"pad_seconds": args.audio_pad, "duration": audio_info.duration},
+        sources=[str(tts_path.relative_to(PROJECTS_DIR))],
+    )
 
     # ── Step 2: Generate LTX video (1 pass) ───────────────────────────
     video_path = output_dir / f"{args.project}_{args.tts_backend}.mp4"
@@ -234,6 +258,18 @@ def main():
         result = client.queue(prompt, timeout=1800)
         client.extract_latest_video(video_path)
         print(f"  → {video_path.name} ({video_path.stat().st_size / 1e6:.1f} MB)")
+        registry.register_asset(
+            file_path=str(video_path.relative_to(PROJECTS_DIR)),
+            asset_type="ltx_video",
+            model="ltx_2.3_fp8",
+            prompt=ltx_prompt,
+            params={
+                "width": w, "height": h, "fps": 30,
+                "duration": audio_info.duration,
+                "file_size_mb": round(video_path.stat().st_size / 1e6, 1),
+            },
+            sources=[selfie.name, str(padded_path.relative_to(PROJECTS_DIR))],
+        )
     else:
         print(f"\n[PHASE 2] LTX skipped")
 
@@ -281,6 +317,19 @@ def main():
         )
         duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
         print(f"  → {final_path.name} ({duration:.1f}s)")
+        registry.register_asset(
+            file_path=str(final_path.relative_to(PROJECTS_DIR)),
+            asset_type="final_video",
+            model="ffmpeg",
+            params={
+                "subtitle_style": args.subtitle_style,
+                "duration": duration,
+            },
+            sources=[
+                str(video_path.relative_to(PROJECTS_DIR)),
+                str(subs_path.relative_to(PROJECTS_DIR)) if subs_path else "",
+            ],
+        )
     else:
         final_path = video_path
 

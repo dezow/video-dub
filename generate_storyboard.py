@@ -30,6 +30,7 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from shared.asset_registry import AssetRegistry
 from shared.comfyui_client import ComfyUIClient
 from shared.workflow_builder import Flux2PromptBuilder
 
@@ -93,6 +94,7 @@ def main():
 
     project_dir = PROJECTS_DIR / args.project
     config = json.loads((project_dir / "config.json").read_text(encoding="utf-8"))
+    registry = AssetRegistry(args.project)
 
     # Find script: check scripts/ dir first, then root
     script_path = project_dir / "scripts" / f"script_{args.episode}.json"
@@ -199,9 +201,25 @@ def main():
                 ref_text += " Et franchement, moi j'en ai marre de tout ça, c'est incroyable."
 
             print(f"  {sp['name']}: generating ref ({len(ref_text)} chars)...")
+            tts_cfg = sp.get("tts", sp)
             generate_voice_ref(ref_text, sp, ref_path)
             info = sf.info(str(ref_path))
             print(f"    -> {info.duration:.1f}s")
+            registry.register_asset(
+                file_path=str(ref_path.relative_to(project_dir)),
+                asset_type="voice_ref",
+                model="qwen3_raw",
+                prompt=ref_text,
+                seed=tts_cfg.get("seed", sp.get("seed", -1)),
+                params={
+                    "instruct": tts_cfg.get("instruct", sp.get("instruct", "")),
+                    "language": tts_cfg.get("language", sp.get("language", "French")),
+                    "temperature": tts_cfg.get("temperature", sp.get("temperature", 1.0)),
+                    "repetition_penalty": tts_cfg.get("repetition_penalty", sp.get("repetition_penalty", 1.05)),
+                    "duration": info.duration,
+                },
+                episode=args.episode,
+            )
             voice_refs[sid] = ref_path
     else:
         for sid in speakers:
@@ -230,6 +248,23 @@ def main():
                     ln["text"], str(voice_refs[sid]), audio_path)
                 info = sf.info(str(audio_path))
                 print(f"    -> {info.duration:.1f}s")
+                registry.register_asset(
+                    file_path=str(audio_path.relative_to(project_dir)),
+                    asset_type="tts",
+                    model="qwen3_clone_xvector",
+                    prompt=ln["text"],
+                    seed=42,
+                    params={
+                        "temperature": 0.9,
+                        "repetition_penalty": 1.05,
+                        "language": "French",
+                        "ref_audio": str(voice_refs[sid].relative_to(project_dir)),
+                        "duration": info.duration,
+                    },
+                    sources=[str(voice_refs[sid].relative_to(project_dir))],
+                    episode=args.episode,
+                    line=i,
+                )
 
     # ── Phase 3: Scene images (Flux 2 via ComfyUI) ─────────────────
     if not args.skip_image:
@@ -260,6 +295,16 @@ def main():
             result = client.queue(prompt)
             client.extract_image(result, "8", img_path)
             print(f"    -> {img_path.name}")
+            registry.register_asset(
+                file_path=str(img_path.relative_to(project_dir)),
+                asset_type="image",
+                model="flux2_dev_fp8",
+                prompt=img_prompt,
+                seed=img_seed,
+                params={"width": img_w, "height": img_h},
+                sources=[str(script_path.relative_to(project_dir))],
+                episode=args.episode,
+            )
 
     # ── Summary ─────────────────────────────────────────────────────
     print(f"\n{'=' * 70}")
