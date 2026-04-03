@@ -98,11 +98,25 @@ class ComfyUIClient:
 
     def extract_image(self, result: dict, node_id: str,
                       output_path: Path) -> Path:
-        """Extract image output from ComfyUI result."""
-        outputs = result.get("outputs", {}).get(node_id, {})
-        images = outputs.get("images", [])
+        """Extract image output from ComfyUI result.
+
+        Tries the specified node_id first, then searches all output nodes
+        for any image (handles node ID remapping by ComfyUI).
+        """
+        outputs = result.get("outputs", {})
+
+        # Try exact node_id first
+        images = outputs.get(node_id, {}).get("images", [])
+
+        # Fallback: search all nodes for any image output
         if not images:
-            raise FileNotFoundError(f"No image output from node {node_id}")
+            for nid, node_out in outputs.items():
+                if "images" in node_out and node_out["images"]:
+                    images = node_out["images"]
+                    break
+
+        if not images:
+            raise FileNotFoundError(f"No image output from node {node_id} (or any node)")
 
         src = COMFYUI_OUTPUT / images[0].get("subfolder", "") / images[0]["filename"]
         if not src.exists():

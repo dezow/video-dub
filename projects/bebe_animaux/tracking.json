@@ -1,6 +1,6 @@
 {
   "project_id": "bebe_animaux",
-  "last_updated": "2026-04-03T03:26:07.231458",
+  "last_updated": "2026-04-03T07:05:23.338194",
   "voices": {},
   "episodes": {
     "s01e01": {
@@ -57,7 +57,8 @@
           "verdict_A_video_timestamp": "2026-04-03T03:26:07.231441",
           "verdict_A_video_notes": "Kiwi seul dans image source, devrait etre au premier plan avec Luna derriere",
           "verdict_A_video_fix_action": "Nouveau prompt image: Kiwi IN THE FOREGROUND speaking bravely, Luna behind on bench. Puis re-gen LTX.",
-          "verdict_A_video_fix_status": "pending"
+          "verdict_A_video_fix_status": "done",
+          "verdict_A_video_fix_done_at": "2026-04-03T07:05:23.338187"
         },
         "14": {
           "verdict_B_image": "approved",
@@ -70,7 +71,8 @@
           "verdict_A_video_timestamp": "2026-04-03T03:26:07.231452",
           "verdict_A_video_notes": "Relay-frame utilise au lieu de image C selectionnee pour le confessionnal Luna",
           "verdict_A_video_fix_action": "Forcer image C comme input LTX (pas relay-frame). Re-gen LTX.",
-          "verdict_A_video_fix_status": "pending"
+          "verdict_A_video_fix_status": "done",
+          "verdict_A_video_fix_done_at": "2026-04-03T07:05:23.338192"
         },
         "10": {
           "verdict_A_image": "approved",
@@ -100,7 +102,8 @@
           "verdict_A_video_timestamp": "2026-04-03T03:26:07.231455",
           "verdict_A_video_notes": "Audio et video coupent trop tot, manque padding fin",
           "verdict_A_video_fix_action": "Re-padder audio +0.5s fin, re-generer LTX avec audio padde",
-          "verdict_A_video_fix_status": "pending"
+          "verdict_A_video_fix_status": "done",
+          "verdict_A_video_fix_done_at": "2026-04-03T07:05:23.338193"
         }
       },
       "global_status": "in_progress"

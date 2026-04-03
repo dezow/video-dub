@@ -176,7 +176,7 @@ class Flux2PromptBuilder:
     # Model location mapping for validation
     _MODEL_DIRS = {
         "flux2_dev_fp8mixed.safetensors": "diffusion_models",
-        "mistral_3_small_flux2_fp8.safetensors": "clip",
+        "mistral_3_small_flux2_fp8.safetensors": "text_encoders",
         "flux2-vae.safetensors": "vae",
     }
 

@@ -17,10 +17,12 @@
       "image_prompt": "Vertical 9:16 close-up, hyper-cute 3D kawaii render, clay-like matte texture. A tiny baby koala with an oversized round fluffy gray head, enormous sparkly dark brown anime eyes slightly watery, big round black shiny nose, tiny round ears with pink insides. Small plump body with soft gray fur, clutching a heart-shaped eucalyptus leaf. Tiny yellow knitted scarf. Soft pastel pink and mint background with floating hearts. Warm soft lighting, shallow depth of field.",
       "image_seed": 801,
       "backend": "qwen3",
-      "instruct": "A very shy, soft-spoken young French boy, around 8 years old. Timid, stuttering slightly, voice trembling with emotion. Whispery, gentle, romantic. Like a child confessing a secret crush.",
-      "temperature": 0.95,
+      "instruct": "A very small French boy, 7 years old. Slightly raspy boyish voice, speaks in a shy whisper. Not smooth or sweet — rough edges like a real child. Timid, hesitant, pauses often. Clearly a little boy, not a little girl.",
+      "temperature": 0.90,
       "repetition_penalty": 1.05,
-      "seed": 400
+      "seed": 510,
+      "voice_ref": "segments/s01e01/voice_ref_kiwi.wav",
+      "voice_ref_text": "Je... je sais que je suis petit. Mais c'est pas parce qu'on est petit qu'on peut pas aimer fort, hein? Des fois je la regarde de loin et mon cœur il bat tellement fort que j'ai peur qu'elle l'entende."
     },
     "pepper": {
       "name": "Pepper le panda roux",
@@ -50,10 +52,12 @@
       "image_prompt": "Vertical 9:16 close-up, hyper-cute 3D kawaii render, clay-like matte texture. A cool baby fox with sleek orange-and-white face, sharp triangular snout, small black nose, half-closed confident teal anime eyes, large pointed ears tilted back. Lean angular body with bright orange fur and white chest patch. Tiny dark green hoodie with hood down. Cool leaning pose. Soft pastel green and teal background. Moody cool-toned lighting.",
       "image_seed": 804,
       "backend": "qwen3",
-      "instruct": "A warm, playful French boy, 10 years old, with a bright boyish voice full of energy. He sounds like a kid bragging to his friends at recess, casual and fun. Slight cheeky grin in the voice, mischievous. Definitely sounds like a child, not a teenager or adult.",
-      "temperature": 0.95,
-      "repetition_penalty": 1.0,
-      "seed": 403
+      "instruct": "A French boy, 12 years old. Childish voice full of swagger and confidence. Shows off but in a charming way. Speaks with the certainty of a kid who has never been told no. Mysterious without trying. Boyish, NOT adult, NOT deep.",
+      "temperature": 1.10,
+      "repetition_penalty": 1.05,
+      "seed": 443,
+      "voice_ref": "segments/s01e01/voice_ref_mango.wav",
+      "voice_ref_text": "Salut. C'est sympa ici. Ça dépend. Il y a des gens intéressants ici? Franchement? C'est pas moi du tout. Mais c'est marrant. En tout cas moi je suis Mango, et je suis pas là pour me faire des potes. Je suis là parce que c'est drôle."
     }
   }
 }
