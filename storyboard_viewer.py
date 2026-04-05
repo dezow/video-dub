@@ -465,6 +465,7 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         video_versions_a = []  # list of (label, rel_path)
         for vdir in [base_assets_dir, assets_dir]:
             for vsuffix, vlabel in [
+                ("_ltx_v9.mp4", "v9"), ("_ltx_v9_clean.mp4", "v9c"),
                 ("_ltx_v8.mp4", "v8"), ("_ltx_v8_clean.mp4", "v8c"),
                 ("_ltx_v7.mp4", "v7"), ("_ltx_v7_clean.mp4", "v7c"),
                 ("_ltx_v6.mp4", "v6"), ("_ltx_v6a.mp4", "v6a"), ("_ltx_v6b.mp4", "v6b"), ("_ltx_v6c.mp4", "v6c"),
@@ -1307,6 +1308,303 @@ def generate_linkedin_html(project_id: str, script_name: str) -> str:
 </body></html>"""
 
 
+def _generate_shots_storyboard(project_id: str, script_name: str, script: dict,
+                                config: dict, pdir: Path) -> str:
+    """Render a shots-based script as a storyboard with A-F variants per shot.
+    A/B/C/D = SDXL seeds, E/F = SVG variants. Same UX as the standard episode viewer."""
+    shots = script["shots"]
+    title = script.get("title", script_name)
+    assets_dir = find_assets_dir(project_id, script_name)
+
+    # ── Variant definitions (A-F) ────────────────────────────────────
+    # Map variant letter → (suffix_pattern, label)
+    VARIANTS = [
+        ("A", "doodle_s42", "Doodle s42"),
+        ("B", "doodle_s333", "Doodle s333"),
+        ("C", "doodle_s888", "Doodle s888"),
+        ("D", "doodle_s1234", "Doodle s1234"),
+        ("E", "svg_v1", "SVG v1"),
+        ("F", "svg_v2", "SVG v2"),
+    ]
+
+    # ── Discover voice samples ───────────────────────────────────────
+    voice_dir = pdir / "segments" / "voice_samples"
+    voice_files = sorted(f for f in voice_dir.glob("*.wav") if "_clone" not in f.name) if voice_dir.exists() else []
+
+    # ── Discover per-shot TTS clips ──────────────────────────────────
+    # Pattern: shot_NN_voice_{voicename}.wav in assets_dir
+    per_shot_voices = {}  # voicename → {shot_id → rel_path}
+    for wav in sorted(assets_dir.glob("shot_*_voice_*.wav")):
+        # Parse: shot_01_voice_podcast100.wav
+        parts = wav.stem.split("_voice_")
+        if len(parts) == 2:
+            vname = parts[1]
+            try:
+                shot_id = int(parts[0].replace("shot_", ""))
+            except ValueError:
+                continue
+            if vname not in per_shot_voices:
+                per_shot_voices[vname] = {}
+            per_shot_voices[vname][shot_id] = os.path.relpath(wav, ROOT)
+
+    # ── Load tracking ────────────────────────────────────────────────
+    sys.path.insert(0, str(ROOT))
+    from shared.tracking import load_tracking, get_verdict
+    tracking = load_tracking(project_id)
+
+    # ── Build panels ─────────────────────────────────────────────────
+    panels_html = ""
+    prev_section = None
+    for shot in shots:
+        sid = shot["id"]
+        section = shot.get("section", "")
+        text = shot.get("text", "")
+        img_prompt = shot.get("image_prompt", "")
+        dur = shot.get("duration_est", 0)
+
+        # Section header
+        section_header = ""
+        if section != prev_section:
+            section_label = section.upper().replace("TECHNIQUE", "TECHNIQUE ").strip()
+            section_header = f'<div class="shot-section-divider">{section_label}</div>'
+            prev_section = section
+
+        # Build variant columns
+        variants_html = ""
+        for var_letter, suffix, label in VARIANTS:
+            # Find image: shot_NN_{suffix}.png
+            img_path = assets_dir / f"shot_{sid:02d}_{suffix}.png"
+            img_rel = os.path.relpath(img_path, ROOT) if img_path.exists() else ""
+            img_exists = img_path.exists()
+
+            # Verdict
+            v = get_verdict(tracking, script_name, sid - 1, var_letter, "image") or ""
+            border_cls = f"variant-{v}" if v in ("approved", "passable", "rejected") else ("variant-new" if img_exists else "")
+
+            if img_exists:
+                img_tag = f'<img src="/{img_rel}" loading="lazy" class="shot-img">'
+            else:
+                img_tag = f'<div class="shot-no-img">{var_letter}</div>'
+
+            variants_html += f'''<div class="shot-variant {border_cls}" data-variant="{var_letter}">
+              <div class="shot-var-label">{var_letter}</div>
+              {img_tag}
+              <div class="shot-var-actions">
+                <button class="vbtn vbtn-approve" data-line="{sid-1}" data-var="{var_letter}">✓</button>
+                <button class="vbtn vbtn-passable" data-line="{sid-1}" data-var="{var_letter}">~</button>
+                <button class="vbtn vbtn-reject" data-line="{sid-1}" data-var="{var_letter}">✗</button>
+              </div>
+            </div>'''
+
+        # Per-shot audio map: {voicename: "/rel/path.wav"}
+        shot_audio_map = {}
+        for vname, shots_map in per_shot_voices.items():
+            if sid in shots_map:
+                shot_audio_map[vname] = "/" + shots_map[sid]
+        shot_audio_json = json.dumps(shot_audio_map).replace('"', "&quot;") if shot_audio_map else ""
+
+        text_escaped = text.replace('"', '&quot;').replace("'", "&#39;")
+        panels_html += f"""{section_header}
+        <div class="shot-panel" data-shot="{sid}" data-shot-text="{text_escaped}" data-shot-audio="{shot_audio_json}">
+          <div class="shot-header">
+            <span class="shot-num">#{sid}</span>
+            <span class="shot-dur">{dur}s</span>
+            <button class="reject-all-btn" data-shot="{sid}" title="Rejeter toutes les variantes">✗ tout</button>
+          </div>
+          <div class="shot-text">{text}</div>
+          <div class="shot-prompt">{img_prompt[:150]}</div>
+          <div class="shot-variants">{variants_html}</div>
+        </div>"""
+
+    # ── Voice selector ───────────────────────────────────────────────
+    voice_html = ""
+    if voice_files or per_shot_voices:
+        voice_opts = ""
+        # Prefer per-shot voices if available, fall back to global samples
+        if per_shot_voices:
+            for i, vname in enumerate(sorted(per_shot_voices.keys())):
+                display = vname.replace("_", " ").title()
+                # Find the global ref for fallback
+                ref_candidates = [vf for vf in voice_files if vname in vf.stem]
+                fallback = f"/{os.path.relpath(ref_candidates[0], ROOT)}" if ref_candidates else ""
+                checked = "checked" if i == 0 else ""
+                voice_opts += f'<label class="vsel-opt"><input type="radio" name="voice" value="{fallback}" data-voicename="{vname}" {checked}>{display}</label>'
+        else:
+            for i, vf in enumerate(voice_files):
+                display = vf.stem.replace("v3_design_", "").replace("_", " ").title()
+                vrel = os.path.relpath(vf, ROOT)
+                checked = "checked" if i == 0 else ""
+                voice_opts += f'<label class="vsel-opt"><input type="radio" name="voice" value="/{vrel}" {checked}>{display}</label>'
+        voice_html = f'<div class="vsel-bar"><span class="vsel-label">Voix :</span>{voice_opts}<audio id="voicePlayer" preload="auto"></audio></div>'
+
+    # ── Navigation sidebar ───────────────────────────────────────────
+    scripts_dir = pdir / "scripts"
+    nav_items = ""
+    if scripts_dir.exists():
+        for sf in sorted(scripts_dir.glob("*.json")):
+            sn = sf.stem.replace("script_", "")
+            try:
+                sd = json.loads(sf.read_text(encoding="utf-8"))
+                st = sd.get("title", sn)[:45]
+            except Exception:
+                st = sn
+            active = " active" if sn == script_name else ""
+            nav_items += f'<a href="/storyboard?project={project_id}&script={sn}" class="snav-item{active}">{st}</a>'
+
+    return f"""<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<title>{title}</title>
+<style>
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }}
+  .top-bar {{ padding: 8px 16px; background: #161b22; border-bottom: 1px solid #30363d; display: flex; align-items: center; gap: 16px; }}
+  .top-bar a {{ color: #58a6ff; text-decoration: none; font-size: 0.85em; }}
+  .top-bar h1 {{ font-size: 1.1em; color: #fff; flex: 1; }}
+  .top-bar .stats {{ font-size: 0.75em; color: #6e7681; }}
+
+  .vsel-bar {{ padding: 6px 16px; background: #0d1117; border-bottom: 1px solid #21262d; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; position: sticky; top: 0; z-index: 10; }}
+  .vsel-label {{ font-size: 0.75em; font-weight: 700; color: #6e7681; }}
+  .vsel-opt {{ font-size: 0.72em; color: #c9d1d9; cursor: pointer; padding: 2px 8px; border-radius: 5px; background: #21262d; }}
+  .vsel-opt:has(input:checked) {{ background: #1f6feb; color: #fff; }}
+  .vsel-opt input {{ display: none; }}
+
+  .layout {{ display: flex; }}
+  .sidebar {{ width: 220px; padding: 10px; background: #161b22; border-right: 1px solid #30363d; min-height: calc(100vh - 80px); overflow-y: auto; }}
+  .sidebar h3 {{ font-size: 0.7em; color: #6e7681; text-transform: uppercase; margin-bottom: 6px; }}
+  .snav-item {{ display: block; padding: 4px 8px; margin: 1px 0; border-radius: 4px; color: #c9d1d9; text-decoration: none; font-size: 0.75em; }}
+  .snav-item:hover {{ background: #21262d; }}
+  .snav-item.active {{ background: #1f6feb33; border-left: 3px solid #58a6ff; }}
+  .main {{ flex: 1; padding: 12px 16px; overflow-y: auto; }}
+
+  .shot-section-divider {{ background: #1a1a3e; color: #a78bfa; padding: 6px 14px; border-radius: 6px; font-size: 0.8em; font-weight: 700; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; }}
+
+  .shot-panel {{ background: #161b22; border: 1px solid #30363d; border-radius: 8px; margin-bottom: 10px; overflow: hidden; }}
+  .shot-header {{ display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: #21262d; }}
+  .reject-all-btn {{ margin-left: auto; padding: 2px 10px; border-radius: 4px; border: 1px solid #ef4444; background: rgba(239,68,68,0.15); color: #ef4444; cursor: pointer; font-size: 0.7em; font-weight: 600; }}
+  .reject-all-btn:hover {{ background: #ef4444; color: #fff; }}
+  .shot-num {{ font-weight: 700; color: #58a6ff; font-size: 0.9em; }}
+  .shot-dur {{ font-size: 0.7em; color: #6e7681; background: #0d1117; padding: 1px 6px; border-radius: 4px; }}
+  .shot-text {{ padding: 8px 12px; font-size: 0.85em; line-height: 1.5; color: #e6edf3; border-bottom: 1px solid #21262d; }}
+  .shot-prompt {{ padding: 4px 12px; font-size: 0.65em; font-family: monospace; color: #6e7681; border-bottom: 1px solid #21262d; max-height: 36px; overflow: hidden; }}
+
+  .shot-variants {{ display: flex; gap: 4px; padding: 6px; overflow-x: auto; }}
+  .shot-variant {{ flex: 0 0 auto; width: 180px; border-radius: 6px; overflow: hidden; transition: border 0.2s, box-shadow 0.2s; position: relative; border: 3px solid transparent; }}
+  .shot-variant.variant-new {{ border: 4px solid #d4a017; box-shadow: 0 0 8px rgba(212,160,23,0.4); }}
+  .shot-variant.variant-approved {{ border: 4px solid #22c55e; box-shadow: 0 0 10px rgba(34,197,94,0.5); }}
+  .shot-variant.variant-passable {{ border: 4px solid #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.4); opacity: 0.7; }}
+  .shot-variant.variant-rejected {{ border: 4px solid #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.3); opacity: 0.35; }}
+  .shot-var-label {{ position: absolute; top: 3px; left: 3px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.6em; font-weight: 700; padding: 1px 5px; border-radius: 3px; z-index: 1; }}
+  .shot-img {{ width: 100%; height: auto; display: block; cursor: pointer; }}
+  .shot-no-img {{ width: 100%; height: 100px; background: #21262d; display: flex; align-items: center; justify-content: center; color: #484f58; font-size: 1.2em; font-weight: 700; }}
+  .shot-var-actions {{ display: flex; gap: 3px; padding: 4px; background: #0d1117; justify-content: center; }}
+  .vbtn {{ width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); cursor: pointer; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }}
+  .vbtn:hover {{ transform: scale(1.2); }}
+  .vbtn-approve {{ background: rgba(34,197,94,0.8); color: white; }}
+  .vbtn-passable {{ background: rgba(245,158,11,0.8); color: white; }}
+  .vbtn-reject {{ background: rgba(239,68,68,0.8); color: white; }}
+
+  .lightbox {{ display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.92); z-index: 100; justify-content: center; align-items: center; cursor: pointer; }}
+  .lightbox img {{ max-width: 95vw; max-height: 95vh; border-radius: 8px; }}
+</style>
+</head><body>
+<div class="top-bar">
+  <a href="/">← Index</a>
+  <h1>{title}</h1>
+  <span class="stats">{len(shots)} plans · ~{sum(s.get('duration_est',0) for s in shots)}s · 6 variants (A-D SDXL, E-F SVG)</span>
+</div>
+{voice_html}
+<div class="layout">
+  <div class="sidebar">
+    <h3>Scripts</h3>
+    {nav_items}
+  </div>
+  <div class="main">
+    {panels_html}
+  </div>
+</div>
+<div class="lightbox" id="lightbox"><img id="lightboxImg"></div>
+<script>
+// Voice play/pause on image click — plays per-shot audio if available
+const vp=document.getElementById('voicePlayer');
+let currentShotPlaying=-1;
+document.addEventListener('click',(e)=>{{
+  const img=e.target.closest('.shot-img');
+  if(img) {{
+    e.preventDefault();
+    const panel=img.closest('.shot-panel');
+    const shotId=panel?parseInt(panel.dataset.shot):-1;
+    // If same shot is playing, toggle pause
+    if(vp && !vp.paused && !vp.ended && currentShotPlaying===shotId) {{
+      vp.pause();
+      return;
+    }}
+    // Find the right audio for this shot
+    const sel=document.querySelector('input[name=voice]:checked');
+    if(!sel || !vp) return;
+    const voiceName=sel.dataset.voicename||'';
+    // Try per-shot audio map first
+    let audioUrl='';
+    if(panel && panel.dataset.shotAudio) {{
+      try {{
+        const audioMap=JSON.parse(panel.dataset.shotAudio.replace(/&quot;/g,'"'));
+        if(voiceName && audioMap[voiceName]) {{
+          audioUrl=audioMap[voiceName];
+        }}
+      }} catch(ex) {{}}
+    }}
+    // Fallback to global voice sample
+    if(!audioUrl) audioUrl=sel.value;
+    vp.src=audioUrl;
+    currentShotPlaying=shotId;
+    vp.play();
+  }}
+}});
+// Double-click = lightbox
+document.addEventListener('dblclick',(e)=>{{
+  const img=e.target.closest('.shot-img');
+  if(img) {{ document.getElementById('lightboxImg').src=img.src; document.getElementById('lightbox').style.display='flex'; }}
+}});
+document.getElementById('lightbox').addEventListener('click',()=>{{ document.getElementById('lightbox').style.display='none'; }});
+// Reject-all button
+document.addEventListener('click',(e)=>{{
+  const rejectBtn=e.target.closest('.reject-all-btn');
+  if(rejectBtn) {{
+    const panel=rejectBtn.closest('.shot-panel');
+    if(!panel) return;
+    const shotLine=parseInt(panel.dataset.shot)-1;
+    panel.querySelectorAll('.shot-variant').forEach(v=>{{
+      v.classList.remove('variant-approved','variant-passable','variant-new');
+      v.classList.add('variant-rejected');
+      const variant=v.dataset.variant;
+      fetch('/api/verdict',{{method:'POST',headers:{{'Content-Type':'application/json'}},
+        body:JSON.stringify({{project:'{project_id}',episode:'{script_name}',line:shotLine,variant:variant,verdict:'rejected',asset_type:'image'}})
+      }});
+    }});
+  }}
+}});
+// Verdict buttons
+document.addEventListener('click',(e)=>{{
+  const btn=e.target.closest('.vbtn');
+  if(!btn) return;
+  const card=btn.closest('.shot-variant');
+  if(!card) return;
+  const isA=btn.classList.contains('vbtn-approve');
+  const isP=btn.classList.contains('vbtn-passable');
+  const verdict=isA?'approved':isP?'passable':'rejected';
+  card.classList.remove('variant-approved','variant-passable','variant-rejected','variant-new');
+  card.classList.add('variant-'+verdict);
+  // Persist
+  const line=parseInt(btn.dataset.line);
+  const variant=btn.dataset.var;
+  fetch('/api/verdict',{{method:'POST',headers:{{'Content-Type':'application/json'}},
+    body:JSON.stringify({{project:'{project_id}',episode:'{script_name}',line:line,variant:variant,verdict:verdict,asset_type:'image'}})
+  }});
+}});
+</script>
+</body></html>"""
+
+
 def generate_microlearning_html(project_id: str, script_name: str) -> str:
     """Generate micro-learning viewer page. If script has scenes, use the standard storyboard.
     Otherwise show a project overview with guide and script metadata."""
@@ -1319,6 +1617,10 @@ def generate_microlearning_html(project_id: str, script_name: str) -> str:
     # If script has scenes with lines, render using the standard storyboard engine
     if script.get("scenes") and any(sc.get("lines") for sc in script["scenes"]):
         return generate_storyboard_html(project_id, script_name)
+
+    # If script has shots[], render storyboard with A-F variants per shot
+    if script.get("shots"):
+        return _generate_shots_storyboard(project_id, script_name, script, config, pdir)
 
     # Otherwise show overview page
     title = script.get("title", script_name)
@@ -1425,6 +1727,270 @@ def generate_microlearning_html(project_id: str, script_name: str) -> str:
 </body></html>"""
 
 
+def generate_ab_test_html(project_id: str, folder: str) -> str:
+    """Generate A/B test page: each tab = 1 complete video proposal.
+    Shows all scenes in order with narration text, image prompt, and matched image.
+    Voice selector plays audio on image click (no new tab)."""
+    pdir = PROJECTS_DIR / project_id
+    test_dir = pdir / folder
+
+    if not test_dir.exists():
+        return f"<h1>Folder not found: {project_id}/{folder}</h1>"
+
+    from collections import OrderedDict
+    from datetime import datetime as _dt
+    from urllib.parse import parse_qs, urlparse
+
+    # ── Load script to get scene narration + image prompts ───────────
+    # Try to find the script from folder name (e.g., segments/v02_dopamine/ab_test_v2 → v02_dopamine)
+    folder_parts = folder.strip("/").split("/")
+    script_name = ""
+    for part in folder_parts:
+        if part.startswith("v0") or part.startswith("s0"):
+            script_name = part
+            break
+    script = find_script(project_id, script_name) if script_name else {}
+    scenes_data = []
+    if script.get("shots"):
+        # New format: flat array of shots with per-shot image_prompt
+        for shot in script["shots"]:
+            scenes_data.append({
+                "text": shot.get("text", ""),
+                "speaker": shot.get("section", ""),
+                "image_prompt": shot.get("image_prompt", ""),
+                "scene_id": shot.get("id", 0),
+                "scene_desc": shot.get("section", ""),
+            })
+    elif script.get("scenes"):
+        for sc in script["scenes"]:
+            for ln in sc.get("lines", []):
+                scenes_data.append({
+                    "text": ln.get("text", ""),
+                    "speaker": ln.get("speaker", ""),
+                    "image_prompt": sc.get("image_prompt", ""),
+                    "scene_id": sc.get("scene_id", 0),
+                    "scene_desc": sc.get("description", ""),
+                })
+
+    # ── Discover images, group by concept_lora_seed ──────────────────
+    images = sorted(test_dir.glob("*.png"))
+    # Parse: {concept}_{lora}_s{seed}.png
+    concepts = OrderedDict()  # concept → {lora → [images]}
+    loras_seen = OrderedDict()
+    for img in images:
+        name = img.stem
+        # Parse seed
+        parts = name.rsplit("_s", 1)
+        if len(parts) == 2 and parts[1].isdigit():
+            base = parts[0]
+            seed = parts[1]
+        else:
+            base = name
+            seed = "0"
+        # Parse lora from base: concept_lora
+        for lora_key in ["doodle", "sketch", "raw", "svg"]:
+            if base.endswith(f"_{lora_key}"):
+                concept = base[: -len(f"_{lora_key}")]
+                lora = lora_key
+                break
+        else:
+            # SVG scenes or unknown
+            concept = base
+            lora = "svg" if base.startswith("svg_") else "other"
+            if lora == "svg":
+                concept = base[4:]  # strip "svg_"
+        if concept not in concepts:
+            concepts[concept] = OrderedDict()
+        if lora not in concepts[concept]:
+            concepts[concept][lora] = []
+        loras_seen[lora] = True
+        concepts[concept][lora].append({
+            "rel": os.path.relpath(img, ROOT),
+            "seed": seed,
+            "name": img.name,
+        })
+
+    lora_list = list(loras_seen.keys())
+
+    # ── Discover voice samples ───────────────────────────────────────
+    voice_dir = pdir / "segments" / "voice_samples"
+    voice_files = sorted(voice_dir.glob("*.wav")) if voice_dir.exists() else []
+    voice_rels = [(vf.stem.replace("voice_", "").replace("_", " ").title(),
+                   os.path.relpath(vf, ROOT)) for vf in voice_files]
+
+    # ── Build proposal tabs ──────────────────────────────────────────
+    # Each tab = 1 lora + 1 seed = complete video storyboard
+    proposals = []
+    for lora in lora_list:
+        # Collect all seeds available for this lora
+        all_seeds = set()
+        for concept, lora_imgs in concepts.items():
+            for img in lora_imgs.get(lora, []):
+                all_seeds.add(img["seed"])
+        for seed in sorted(all_seeds):
+            label = f"{lora.upper()} s{seed}" if seed != "0" else lora.upper()
+            proposals.append({"lora": lora, "seed": seed, "label": label})
+
+    # Build tab buttons
+    tabs_html = ""
+    for pi, prop in enumerate(proposals):
+        active = "active" if pi == 0 else ""
+        tabs_html += f'<button class="prop-tab {active}" data-tab="{pi}">{prop["label"]}</button>'
+
+    # Build tab content (one per proposal)
+    panels_html = ""
+    concept_list = list(concepts.keys())
+    for pi, prop in enumerate(proposals):
+        display = "block" if pi == 0 else "none"
+        scenes_html = ""
+        for ci, concept in enumerate(concept_list):
+            # Find image for this concept + lora + seed
+            imgs = concepts[concept].get(prop["lora"], [])
+            matched = [im for im in imgs if im["seed"] == prop["seed"]]
+            if not matched and imgs:
+                matched = [imgs[0]]  # fallback to first available seed
+            img_tag = f'<img src="/{matched[0]["rel"]}" class="prop-img" loading="lazy">' if matched else '<div class="prop-no-img">pas d\'image</div>'
+
+            # Scene text from script
+            narration = ""
+            img_prompt = ""
+            scene_desc = ""
+            if ci < len(scenes_data):
+                narration = scenes_data[ci]["text"]
+                img_prompt = scenes_data[ci]["image_prompt"]
+                scene_desc = scenes_data[ci]["scene_desc"]
+
+            scenes_html += f'''<div class="prop-scene" data-scene="{ci}">
+              <div class="prop-scene-header">Scene {ci+1}{(' — ' + scene_desc[:60]) if scene_desc else ''}</div>
+              <div class="prop-scene-body">
+                <div class="prop-scene-visual">{img_tag}</div>
+                <div class="prop-scene-info">
+                  <div class="prop-narration">
+                    <div class="prop-info-label">NARRATION</div>
+                    <div class="prop-info-text">{narration[:300] if narration else '<em>pas de texte</em>'}</div>
+                  </div>
+                  <div class="prop-prompt">
+                    <div class="prop-info-label">PROMPT IMAGE</div>
+                    <div class="prop-info-text prompt-text">{img_prompt[:200] if img_prompt else (matched[0]["name"] if matched else '')}</div>
+                  </div>
+                </div>
+              </div>
+            </div>'''
+
+        panels_html += f'<div class="prop-panel" data-panel="{pi}" style="display:{display}">{scenes_html}</div>'
+
+    return f"""<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<title>A/B Test — Propositions complètes</title>
+<style>
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }}
+  .top-bar {{ padding: 8px 16px; background: #161b22; border-bottom: 1px solid #30363d; display: flex; align-items: center; gap: 16px; }}
+  .top-bar a {{ color: #58a6ff; text-decoration: none; font-size: 0.85em; }}
+  .top-bar h1 {{ font-size: 1.1em; color: #fff; flex: 1; }}
+
+  .voice-bar {{ padding: 8px 16px; background: #0d1117; border-bottom: 1px solid #21262d; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 10; }}
+  .voice-label {{ font-size: 0.8em; font-weight: 700; color: #6e7681; }}
+  .voice-opt {{ font-size: 0.78em; color: #c9d1d9; cursor: pointer; padding: 3px 10px; border-radius: 6px; background: #21262d; }}
+  .voice-opt:has(input:checked) {{ background: #1f6feb; color: #fff; }}
+  .voice-opt input {{ display: none; }}
+
+  .tabs-bar {{ padding: 8px 16px; background: #161b22; border-bottom: 1px solid #30363d; display: flex; gap: 4px; overflow-x: auto; }}
+  .prop-tab {{ padding: 6px 14px; border: 1px solid #30363d; border-radius: 6px; background: #21262d; color: #8b949e; cursor: pointer; font-size: 0.8em; font-weight: 600; white-space: nowrap; }}
+  .prop-tab:hover {{ background: #30363d; color: #fff; }}
+  .prop-tab.active {{ background: #1f6feb; color: #fff; border-color: #1f6feb; }}
+
+  .prop-panel {{ padding: 16px; max-width: 1200px; margin: 0 auto; }}
+  .prop-scene {{ margin-bottom: 16px; background: #161b22; border-radius: 10px; border: 1px solid #30363d; overflow: hidden; }}
+  .prop-scene-header {{ padding: 8px 14px; font-size: 0.8em; font-weight: 700; color: #8b949e; background: #21262d; text-transform: uppercase; letter-spacing: 0.03em; }}
+  .prop-scene-body {{ display: flex; gap: 16px; padding: 12px; align-items: flex-start; }}
+  .prop-scene-visual {{ flex: 0 0 380px; }}
+  .prop-img {{ width: 380px; height: auto; border-radius: 6px; cursor: pointer; transition: transform 0.15s; }}
+  .prop-img:hover {{ transform: scale(1.02); }}
+  .prop-no-img {{ width: 380px; height: 250px; background: #21262d; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #484f58; }}
+  .prop-scene-info {{ flex: 1; display: flex; flex-direction: column; gap: 10px; }}
+  .prop-info-label {{ font-size: 0.65em; font-weight: 700; color: #6e7681; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }}
+  .prop-info-text {{ font-size: 0.85em; line-height: 1.5; color: #c9d1d9; }}
+  .prompt-text {{ font-family: monospace; font-size: 0.72em; color: #8b949e; max-height: 60px; overflow-y: auto; }}
+
+  /* Lightbox overlay */
+  .lightbox {{ display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.9); z-index: 100; justify-content: center; align-items: center; cursor: pointer; }}
+  .lightbox img {{ max-width: 95vw; max-height: 95vh; border-radius: 8px; }}
+</style>
+</head><body>
+<div class="top-bar">
+  <a href="/">← Index</a>
+  <h1>Propositions V02 — Dopamine</h1>
+  <span style="font-size:0.75em;color:#6e7681">{len(proposals)} propositions · {len(concept_list)} scènes · cliquer image = voix</span>
+</div>
+
+<div class="voice-bar">
+  <span class="voice-label">Voix :</span>
+  {''.join(f'<label class="voice-opt"><input type="radio" name="voice" value="/{vrel}" {"checked" if i==0 else ""}> {vname}</label>' for i,(vname,vrel) in enumerate(voice_rels))}
+  <audio id="voicePlayer" preload="auto"></audio>
+</div>
+
+<div class="tabs-bar">{tabs_html}</div>
+{panels_html}
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg"></div>
+
+<script>
+// Tab switching
+document.querySelectorAll('.prop-tab').forEach(tab=>{{
+  tab.addEventListener('click',()=>{{
+    document.querySelectorAll('.prop-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.prop-panel').forEach(p=>p.style.display='none');
+    const panel=document.querySelector('.prop-panel[data-panel="'+tab.dataset.tab+'"]');
+    if(panel) panel.style.display='block';
+  }});
+}});
+
+// Click image = play voice (NO new tab), double-click = lightbox
+const voicePlayer=document.getElementById('voicePlayer');
+const lightbox=document.getElementById('lightbox');
+const lightboxImg=document.getElementById('lightboxImg');
+document.addEventListener('click',(e)=>{{
+  const img=e.target.closest('.prop-img');
+  if(img) {{
+    e.preventDefault();
+    if(voicePlayer && !voicePlayer.paused && !voicePlayer.ended) {{
+      voicePlayer.pause();
+    }} else {{
+      const sel=document.querySelector('input[name=voice]:checked');
+      if(sel && voicePlayer) {{
+        if(voicePlayer.src !== location.origin+'/'+sel.value.replace(/^\\//, '')) {{
+          voicePlayer.src=sel.value;
+        }}
+        voicePlayer.play();
+      }}
+    }}
+  }}
+}});
+document.addEventListener('dblclick',(e)=>{{
+  const img=e.target.closest('.prop-img');
+  if(img) {{
+    lightboxImg.src=img.src;
+    lightbox.style.display='flex';
+  }}
+}});
+lightbox.addEventListener('click',()=>{{ lightbox.style.display='none'; }});
+
+// Keyboard: left/right to switch tabs
+document.addEventListener('keydown',(e)=>{{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft') {{
+    const tabs=[...document.querySelectorAll('.prop-tab')];
+    const active=tabs.findIndex(t=>t.classList.contains('active'));
+    const next=e.key==='ArrowRight'?Math.min(active+1,tabs.length-1):Math.max(active-1,0);
+    tabs[next].click();
+  }}
+}});
+</script>
+</body></html>"""
+
+
 def generate_status_html() -> str:
     """Generate global project status dashboard."""
     from shared.project_state import get_global_state
@@ -1526,6 +2092,15 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         elif parsed.path == "/status":
             html = generate_status_html()
             self._send_html(html)
+        elif parsed.path == "/ab_test":
+            params = parse_qs(parsed.query)
+            project = params.get("project", [""])[0]
+            folder = params.get("folder", [""])[0]
+            if project and folder:
+                html = generate_ab_test_html(project, folder)
+                self._send_html(html)
+            else:
+                self._send_html("<h1>Usage: /ab_test?project=...&folder=...</h1>")
         elif parsed.path == "/storyboard":
             params = parse_qs(parsed.query)
             project = params.get("project", [""])[0]

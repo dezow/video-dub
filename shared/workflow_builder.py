@@ -222,3 +222,104 @@ class Flux2PromptBuilder:
             "8": {"class_type": "SaveImage", "inputs": {
                 "images": ["7", 0], "filename_prefix": filename_prefix}},
         }
+
+
+class SDXLTurboPromptBuilder:
+    """
+    Build ComfyUI API prompts for SDXL Turbo image generation.
+
+    SDXL Turbo uses Adversarial Diffusion Distillation — generates in 1-4 steps.
+    CFG must be 1.0. Negative prompts are not used.
+    Native resolution: 512x512 (higher works but quality degrades).
+
+    Models (in workspace/.cache/comfyui/):
+      - checkpoints/sd_xl_turbo_1.0_fp16.safetensors
+      - loras/DoodleRedmond-Doodle-DoodleRedm.safetensors  (optional)
+      - loras/sketch-style-xl.safetensors                   (optional)
+
+    Usage:
+        prompt = SDXLTurboPromptBuilder.image("stick figure on beige paper, doodle style")
+        prompt = SDXLTurboPromptBuilder.image("...", lora="doodle", lora_strength=0.85)
+    """
+    _CHECKPOINT = "sd_xl_turbo_1.0_fp16.safetensors"
+
+    _LORAS = {
+        "doodle": ("DoodleRedmond-Doodle-DoodleRedm.safetensors", "doodle, doodleredm, "),
+        "sketch": ("sketch-style-xl.safetensors", "monochrome, greyscale, sketch, traditional media, "),
+        None: (None, ""),
+    }
+
+    @classmethod
+    def validate_models(cls, lora: str = None) -> list:
+        """Check that required models exist. Returns list of missing."""
+        cache_dir = ROOT / "workspace" / ".cache" / "comfyui"
+        missing = []
+        ckpt = cache_dir / "checkpoints" / cls._CHECKPOINT
+        if not ckpt.exists():
+            missing.append(f"checkpoints/{cls._CHECKPOINT}")
+        if lora and lora in cls._LORAS:
+            lora_file = cls._LORAS[lora][0]
+            if lora_file and not (cache_dir / "loras" / lora_file).exists():
+                missing.append(f"loras/{lora_file}")
+        return missing
+
+    @classmethod
+    def image(cls, text: str, width: int = 512, height: int = 512,
+              seed: int = 42, steps: int = 4,
+              lora: str = None, lora_strength: float = 0.85,
+              filename_prefix: str = "sdxl_turbo") -> dict:
+        """Build a complete SDXL Turbo image generation prompt.
+
+        Args:
+            text: The prompt text
+            width/height: Image dimensions (512x512 native, up to 768 OK)
+            seed: Random seed
+            steps: Number of steps (1-4, default 4)
+            lora: Optional LoRA name ("doodle", "sketch", or None)
+            lora_strength: LoRA weight (0.0-1.5, default 0.85)
+            filename_prefix: Output filename prefix
+        """
+        missing = cls.validate_models(lora)
+        if missing:
+            raise FileNotFoundError(
+                f"Missing SDXL Turbo models: {', '.join(missing)}"
+            )
+
+        # Prepend LoRA trigger words
+        lora_info = cls._LORAS.get(lora, cls._LORAS[None])
+        full_prompt = lora_info[1] + text
+
+        # Base nodes: checkpoint + CLIP encode + latent + sampler + decode + save
+        prompt = {
+            "1": {"class_type": "CheckpointLoaderSimple", "inputs": {
+                "ckpt_name": cls._CHECKPOINT}},
+            "3": {"class_type": "CLIPTextEncode", "inputs": {
+                "text": full_prompt, "clip": ["1", 1]}},
+            "4": {"class_type": "CLIPTextEncode", "inputs": {
+                "text": "", "clip": ["1", 1]}},
+            "5": {"class_type": "EmptyLatentImage", "inputs": {
+                "width": width, "height": height, "batch_size": 1}},
+            "6": {"class_type": "KSampler", "inputs": {
+                "model": ["1", 0], "positive": ["3", 0], "negative": ["4", 0],
+                "latent_image": ["5", 0], "seed": seed, "steps": steps,
+                "cfg": 1.0, "sampler_name": "euler_ancestral",
+                "scheduler": "sgm_uniform", "denoise": 1.0}},
+            "7": {"class_type": "VAEDecode", "inputs": {
+                "samples": ["6", 0], "vae": ["1", 2]}},
+            "8": {"class_type": "SaveImage", "inputs": {
+                "images": ["7", 0], "filename_prefix": filename_prefix}},
+        }
+
+        # Insert LoRA loader between checkpoint and sampler
+        if lora and lora_info[0]:
+            prompt["2"] = {"class_type": "LoraLoader", "inputs": {
+                "model": ["1", 0], "clip": ["1", 1],
+                "lora_name": lora_info[0],
+                "strength_model": lora_strength,
+                "strength_clip": lora_strength}}
+            # Rewire: CLIP encodes use LoRA clip, sampler uses LoRA model
+            prompt["3"]["inputs"]["clip"] = ["2", 1]
+            prompt["4"]["inputs"]["clip"] = ["2", 1]
+            prompt["6"]["inputs"]["model"] = ["2", 0]
+
+        return prompt

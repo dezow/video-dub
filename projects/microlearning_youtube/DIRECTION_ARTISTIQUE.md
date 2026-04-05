@@ -1,0 +1,161 @@
+# Direction Artistique — Chaîne Micro-Learning YouTube
+
+## PRINCIPES FONDAMENTAUX
+
+1. **Rétention > tout** — chaque choix (visuel, voix, rythme) est évalué sur "est-ce que ça donne envie de revenir ?"
+2. **1 idée = 1 image** — jamais de scène complexe multi-concepts. Une image doit être comprise en < 2 secondes
+3. **Le texte est overlay** — les modèles IA ne savent pas écrire. Labels, titres, chiffres = ajoutés en post-prod
+4. **Fond BLANC préféré** — plus propre, plus lisible, plus pro que le beige papier
+5. **Rythme dynamique** — l'image change toutes les 3-5 secondes. Pas de plan fixe > 8 secondes
+
+## STYLE VISUEL
+
+### Illustrations
+- **Bonhommes bâtons** en situations simples (1 action par image)
+- **Infographies minimalistes** : flèches, icônes, listes, avant/après
+- Style "dessin à main levée" / "tablette graphique" — pas parfait = authentique
+- Couleurs : **noir** (traits) + **rouge** (négatif) + **vert** (positif) + **jaune** (highlight)
+- Fond : **BLANC** (pas beige/kraft — trop sale à l'écran)
+
+### Ce qui marche (AB test du 05/04)
+- Prompts SDXL atomiques : 1 concept, 1 personnage, 1 action
+- LoRA "doodle" (DoodleRedmond) : le plus proche du style voulu
+- LoRA "sketch" : trop détaillé, trop "sérieux"
+- SDXL raw (sans LoRA) : trop réaliste, perd le côté hand-drawn
+- SVG programmatique : structure propre, utile pour les layouts complexes (checklists, avant/après)
+
+### Ce qui ne marche PAS
+- Prompts multi-éléments → résultat fouillis et illisible
+- Texte dans le prompt → lettres aléatoires, toujours raté
+- Trop d'éléments dans une image → perte de lisibilité
+- Fond beige/kraft → fait sale sur écran, réduit le contraste
+
+### Prompts SDXL — bonnes pratiques
+```
+STRUCTURE : [sujet simple] + [style] + [fond] + [qualité]
+
+BON :  "A stick figure slumped on a couch holding a phone, simple doodle, white background, black ink drawing, minimalist"
+BON :  "A smiling brain with sparkles, simple hand-drawn doodle, white background, clean lines"
+BON :  "Two stick figures - sad one on left, happy one on right, simple before and after doodle, white background"
+
+MAUVAIS : "Left side labeled DOPAMINE FACILE in red: stressed stick figure with phone, brain icon saturated, surrounded by TikTok Netflix icons..."
+```
+
+### Template de prompt validé
+```
+[SUJET en 1 phrase], simple hand-drawn doodle, white background, black ink, minimalist, clean educational illustration
+```
+
+## VOIX
+
+### Critères validés par l'user
+- Masculine, grave, profonde, calme, met en confiance
+- Ton rapide et dynamique, surtout CLAIR
+- Style podcast intellectuel
+
+### Rounds rejetés
+- Round 1 (Ryan/Aiden/Dylan CustomVoice warm/energetic/calm) : toutes rejetées sauf Aiden "ok"
+- Round 2 (pote/youtuber/soeur/science/radio) : toutes rejetées
+- CustomVoice seul ne suffit pas — VoiceDesign + Clone est nécessaire pour la qualité voulue
+
+### 3 VOIX VALIDÉES (user approved 06/04/2026)
+
+#### VOIX PAR DÉFAUT : V3 Design Podcast S100
+```
+Méthode   : Qwen3 VoiceDesign (tts_qwen_raw.py) → puis Clone (tts_qwen_clone.py) pour usage
+Fichier   : segments/voice_samples/v3_design_podcast_s100.wav
+Script    : .venv_qwen_tts/bin/python 04_tts/tts_qwen_raw.py
+Instruct  : "A deep-voiced French male podcast host in his 30s. Baritone register, calm and confident, but speaks at a brisk dynamic pace. Crystal clear diction. Like a late-night intellectual podcast. Warm low timbre."
+Language  : French
+Seed      : 100
+Temperature    : 0.9
+Top-p          : 1.0
+Repetition-pen : 1.05
+Max-tokens     : 2048
+```
+
+#### VOIX ALTERNATIVE 1 : V3 Design Podcast S200
+```
+Même config que S100 sauf :
+Seed      : 200
+Fichier   : segments/voice_samples/v3_design_podcast_s200.wav
+```
+
+#### VOIX ALTERNATIVE 2 : V3 Design Docu S150
+```
+Méthode   : Qwen3 VoiceDesign (tts_qwen_raw.py) → Clone
+Fichier   : segments/voice_samples/v3_design_docu_s150.wav
+Instruct  : "Deep masculine French voice, like a science documentary narrator. Rich bass timbre. Speaks at a fast engaged pace while remaining perfectly clear. Reassuring and authoritative. Zero hesitation."
+Language  : French
+Seed      : 150
+Temperature    : 0.9
+Top-p          : 1.0
+Repetition-pen : 1.05
+Max-tokens     : 2048
+```
+
+### Pipeline de clonage (pour générer les TTS de production)
+```bash
+# 1. La voix VoiceDesign (v3_design_podcast_s100.wav) sert de RÉFÉRENCE
+# 2. On clone cette référence sur chaque texte de shot :
+.venv_qwen_tts/bin/python 04_tts/tts_qwen_clone.py \
+  --text "Le texte du shot à narrer" \
+  --ref-audio segments/voice_samples/v3_design_podcast_s100.wav \
+  --language French \
+  --output segments/v02_dopamine/shot_01_voice_podcast100.wav
+```
+
+### IMPORTANT — reproduction
+- Les fichiers WAV de référence (`v3_design_*.wav`) sont les **sources de vérité**
+- Ne JAMAIS les supprimer ou les écraser
+- Pour reproduire la voix : relancer VoiceDesign avec le même seed + instruct
+- Pour générer du contenu : cloner la référence avec tts_qwen_clone.py
+
+## RYTHME / MONTAGE
+
+### Durée par image
+- **Cible : 3-5 secondes par image**
+- Hook (0-5s) : 1-2 images rapides
+- Explication : 5s par concept
+- Techniques : 4-5s par point
+- Récap : 3s par item de checklist
+- CTA : 5s plan final
+
+### Structure vidéo (4-5 min)
+```
+[0:00-0:05]  HOOK — 2 images percutantes (problème relatable)
+[0:05-0:15]  CONTEXTE — 2-3 images (pourquoi c'est un problème)
+[0:15-0:30]  EXPLICATION SCIENCE — 3-4 images (le cerveau, les mécanismes)
+[0:30-3:30]  TECHNIQUES — 4 techniques x (3-4 images chacune) = 12-16 images
+[3:30-4:00]  RÉCAP — checklist visuelle (1 image avec tous les points)
+[4:00-4:30]  CTA — 1 image finale (abonne-toi)
+```
+
+**Total : ~25-30 images par vidéo de 4-5 min**
+
+## PIPELINE TECHNIQUE
+
+### Génération d'images
+1. **SDXL Turbo + Doodle LoRA** : 3-4s/image, 768x512, upscale en post
+2. Prompt atomique (1 idée), fond blanc, style doodle
+3. 3+ seeds par concept pour A/B testing
+4. Labels/texte ajoutés en overlay (Pillow ou FFmpeg drawtext)
+
+### Modèle installé
+- Checkpoint : `sd_xl_turbo_1.0_fp16.safetensors` (6.5 GB) dans `workspace/.cache/comfyui/checkpoints/`
+- LoRA doodle : `DoodleRedmond-Doodle-DoodleRedm.safetensors` (228 MB) dans `workspace/.cache/comfyui/loras/`
+- LoRA sketch : `sketch-style-xl.safetensors` (47 MB) — backup
+- Builder : `SDXLTurboPromptBuilder` dans `shared/workflow_builder.py`
+
+### Voix
+- Qwen3 CustomVoice via `.venv_qwen_tts/`
+- Script : `04_tts/tts_qwen_customvoice.py`
+- Venv séparé (ne pas mélanger avec le .venv principal)
+
+## FEEDBACK LOG
+
+- 05/04 : Premières images SDXL trop chargées → prompts atomiques = résolution
+- 05/04 : Fond beige → fond BLANC préféré par l'user
+- 05/04 : SVG "surprenamment OK" mais pas YouTube-ready → garder pour wireframing
+- 05/04 : "Beaucoup de bonnes choses" dans les visuels SDXL atomiques
+- 05/04 : Besoin de A/B test massif avec variations de prompts, dans le viewer

@@ -3,89 +3,180 @@
   "title": "Pourquoi t'as plus envie de rien (et comment relancer ta dopamine)",
   "status": "draft",
   "duration_target": "4-5 min",
-  "thumbnail_concept": "AVANT/APRÈS — gauche: bonhomme bâton avachi sur canapé, téléphone à la main, cerveau gris éteint (rouge). Droite: bonhomme bâton debout énergique, cerveau avec éclairs jaunes (vert). Texte 'DOPAMINE' surligné jaune au centre.",
+  "format": "shots",
 
-  "description_template": "Tu scrolles pendant des heures.\nTu commences un truc, tu lâches au bout de 5 minutes.\nEt même les choses que t'aimais avant... bof.\n\nTon cerveau n'est pas cassé. Il est juste saturé de dopamine facile.\n\nDans cette vidéo, je t'explique pourquoi ton système de motivation est en panne, et 4 techniques pour le remettre en marche :\n\n✅ Le jeûne dopaminergique (version réaliste)\n✅ La règle des micro-victoires\n✅ Le hack du « juste 2 minutes »\n✅ L'alternance effort-récompense\n\n🧠 La dopamine, c'est pas l'hormone du plaisir. C'est l'hormone de l'ANTICIPATION. Et c'est ça qui change tout.\n\n💬 Dis-moi en commentaire : quel est ton plus gros piège à dopamine facile ?\n\n🔔 Abonne-toi pour hacker ton cerveau chaque semaine !",
-
+  "thumbnail_concept": "AVANT/APRÈS — gauche: bonhomme bâton avachi, cerveau gris (rouge). Droite: bonhomme debout énergique, cerveau jaune (vert). Texte 'DOPAMINE' surligné.",
+  "description_template": "Tu scrolles pendant des heures.\nTu commences un truc, tu lâches au bout de 5 minutes.\nEt même les choses que t'aimais avant... bof.\n\nTon cerveau n'est pas cassé. Il est juste saturé de dopamine facile.\n\n✅ Le jeûne dopaminergique\n✅ Les micro-victoires\n✅ Le hack du « juste 2 minutes »\n✅ L'alternance effort-récompense\n\n💬 Dis-moi en commentaire : quel est ton plus gros piège à dopamine facile ?\n🔔 Abonne-toi pour hacker ton cerveau chaque semaine !",
   "hashtags": "#dopamine #motivation #brainhack #santementale #procrastination #bienetre #discipline #microlearning #psychologie #neurosciences",
 
-  "scenes": [
+  "shots": [
     {
-      "scene_id": 1,
-      "description": "HOOK — Bonhomme bâton avachi sur canapé, yeux vitreux, entouré d'icônes (TikTok, Netflix, snacks)",
-      "image_prompt": "Simple hand-drawn stick figure slumped on a couch, eyes half-closed, phone in hand. Around him: tiny icons of social media, pizza, TV. Gray cloud above head. Black ink on beige paper texture. Minimalist doodle. Red text: 'PIÈGE' with arrow pointing at phone.",
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "Tu te réveilles, t'as pas envie. Tu regardes ton téléphone, tu scrolles. Tu te dis 'allez, je m'y mets dans 5 minutes'. Et 2 heures plus tard, t'as toujours rien fait. T'es pas paresseux. Ton cerveau est en panne de motivation. Et dans cette vidéo, je vais t'expliquer exactement pourquoi, et comment le réparer."
-        }
-      ]
+      "id": 1,
+      "section": "hook",
+      "text": "Tu te réveilles, t'as pas envie. Tu regardes ton téléphone, tu scrolles.",
+      "image_prompt": "A tired stick figure lying in bed with eyes half closed reaching for a phone on the nightstand, simple doodle, white background, black ink, minimalist",
+      "duration_est": 4
     },
     {
-      "scene_id": 2,
-      "description": "EXPLICATION — Cerveau avec récepteurs dopamine, comparaison 'dopamine facile' vs 'dopamine effort'",
-      "image_prompt": "Hand-drawn brain cross-section on beige paper. Left side: many tiny reward icons (phone, candy, likes) flooding into brain, labeled 'DOPAMINE FACILE' in red. Right side: one mountain path with flag at top, labeled 'DOPAMINE EFFORT' in green. Stick figure scratching head below. Clean infographic doodle style.",
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "La dopamine, c'est pas l'hormone du plaisir. C'est l'hormone de l'anticipation. C'est elle qui te donne envie de faire quelque chose. Le problème, c'est que ton cerveau ne fait pas la différence entre scroller TikTok et travailler sur un projet. Sauf que TikTok donne de la dopamine en 0.5 seconde, et un projet en prend des jours. Donc ton cerveau choisit toujours la voie facile. Et plus tu prends de dopamine facile, plus tes récepteurs se désensibilisent. Et un jour, même les trucs qui te passionnaient... bof."
-        }
-      ]
+      "id": 2,
+      "section": "hook",
+      "text": "Et 2 heures plus tard, t'as toujours rien fait.",
+      "image_prompt": "A stick figure slumped on a couch holding a phone with a clock showing 2 hours passed, simple doodle, white background, black ink, minimalist",
+      "duration_est": 3
     },
     {
-      "scene_id": 3,
-      "description": "TECHNIQUE 1 — Bonhomme bâton avec un téléphone dans un coffre-fort, timer 2h",
-      "image_prompt": "Hand-drawn stick figure putting a smartphone into a small safe/lock box. Timer showing '2H' above. Brain above head with green '+' signs appearing. Beige paper, minimalist doodle. Text: 'JEÛNE DOPAMINE' highlighted in yellow. Green checkmark.",
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "Technique numéro un : le jeûne dopaminergique réaliste. Non, t'as pas besoin de passer un week-end entier dans le noir sans ton téléphone. Juste 2 heures par jour sans stimulation facile. Pas de réseaux, pas de vidéos, pas de notifications. Ton cerveau va s'ennuyer. Et c'est exactement le but. Parce que l'ennui, c'est le signal qui dit à ton cerveau : va chercher de la dopamine ailleurs. Et là, bizarrement, tu vas avoir envie de faire des trucs."
-        }
-      ]
+      "id": 3,
+      "section": "hook",
+      "text": "Même les trucs qui te passionnaient avant... bof.",
+      "image_prompt": "A stick figure shrugging with abandoned hobbies around (guitar, book, basketball) all grayed out, simple doodle, white background, black ink, minimalist",
+      "duration_est": 3
     },
     {
-      "scene_id": 4,
-      "description": "TECHNIQUE 2 — Escalier avec des petites marches, chaque marche = une mini-victoire, confetti",
-      "image_prompt": "Hand-drawn staircase with 5 small steps, each step labeled with a tiny checkmark. Stick figure climbing with happy face. Confetti at each step. Brain above with dopamine sparkles. Beige paper doodle. Text: 'MICRO-VICTOIRES' highlighted in yellow.",
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "Technique numéro deux : les micro-victoires. Ton cerveau produit de la dopamine à chaque fois que tu termines quelque chose. Pas besoin que ce soit énorme. Range ton bureau. Fais 10 pompes. Écris 3 phrases. Chaque mini-tâche complétée envoie un signal : t'es capable, continue. Et ça crée un effet boule de neige. La motivation vient après l'action, pas avant."
-        }
-      ]
+      "id": 4,
+      "section": "hook",
+      "text": "T'es pas paresseux. Ton cerveau est en panne de motivation. Et dans cette vidéo, je vais t'expliquer pourquoi et comment le réparer.",
+      "image_prompt": "A brain with a power switch in the OFF position, simple doodle, white background, black ink, minimalist, clean lines",
+      "duration_est": 5
     },
     {
-      "scene_id": 5,
-      "description": "TECHNIQUE 3 — Timer 2 minutes, bonhomme bâton qui commence une tâche, puis continue car 'lancé'",
-      "image_prompt": "Hand-drawn stick figure at a desk with timer showing '2 MIN'. First frame: starting reluctantly. Second frame (arrow): fully engaged, smiling, multiple pages done. Text: 'JUSTE 2 MINUTES' in yellow highlight. Beige paper doodle style.",
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "Technique numéro trois : le hack du 'juste 2 minutes'. Tu te dis : je fais cette tâche pendant 2 minutes, c'est tout. Pas 30 minutes, pas 1 heure. Juste 2 minutes. Et après, j'arrête si j'ai pas envie de continuer. Le secret, c'est que dans 80% des cas, tu continues. Parce que le plus dur, c'est de commencer. Une fois que t'es lancé, ton cerveau passe en mode pilote automatique."
-        }
-      ]
+      "id": 5,
+      "section": "explication",
+      "text": "La dopamine, c'est pas l'hormone du plaisir. C'est l'hormone de l'anticipation. C'est elle qui te donne envie de faire quelque chose.",
+      "image_prompt": "A brain with an arrow pointing forward labeled with an exclamation mark, excited expression, simple doodle, white background, black ink, minimalist",
+      "duration_est": 5
     },
     {
-      "scene_id": 6,
-      "description": "TECHNIQUE 4 — Balance effort/récompense, alternance travail-plaisir structurée",
-      "image_prompt": "Hand-drawn balance scale on beige paper. Left pan: book and dumbbell (labeled 'EFFORT'). Right pan: game controller and coffee (labeled 'RÉCOMPENSE'). Scale is balanced. Stick figure below managing the balance. Green checkmarks on both sides. Clean infographic doodle.",
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "Et technique numéro quatre : l'alternance effort-récompense. Le problème, c'est pas le plaisir. C'est le plaisir sans effort. Donc la règle, c'est simple : pour chaque bloc d'effort, tu t'offres un bloc de plaisir. 45 minutes de travail, 15 minutes de ce que tu veux. Ton cerveau apprend que l'effort mène à la récompense. Et petit à petit, l'effort lui-même devient satisfaisant."
-        }
-      ]
+      "id": 6,
+      "section": "explication",
+      "text": "Le problème, c'est que ton cerveau ne fait pas la différence entre scroller TikTok et travailler sur un projet.",
+      "image_prompt": "Two paths diverging from a brain - a short easy path to a phone and a long winding path to a mountain peak, simple doodle, white background, black ink, minimalist",
+      "duration_est": 4
     },
     {
-      "scene_id": 7,
-      "description": "RÉCAP + CTA — Les 4 techniques en liste, cerveau qui se rallume",
-      "image_prompt": "Hand-drawn checklist on beige paper. 4 items with green checkmarks: 'JEÛNE 2H', 'MICRO-VICTOIRES', '2 MINUTES', 'EFFORT ↔ RÉCOMPENSE'. Happy brain with sparkles above. Stick figure giving thumbs up. Clean doodle infographic.",
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "On récap. Un : 2 heures par jour sans dopamine facile. Deux : des micro-victoires pour lancer la machine. Trois : le hack du 'juste 2 minutes' pour vaincre l'inertie. Et quatre : alterner effort et récompense pour rééduquer ton cerveau. T'es pas paresseux. T'as juste un cerveau qui a pris de mauvaises habitudes. Et ça, ça se change. Dis-moi en commentaire quel est ton plus gros piège à dopamine. Et abonne-toi si tu veux hacker ton cerveau chaque semaine."
-        }
-      ]
+      "id": 7,
+      "section": "explication",
+      "text": "Sauf que TikTok donne de la dopamine en 0.5 seconde, et un projet en prend des jours.",
+      "image_prompt": "A simple comparison - left side a phone with instant sparks, right side a mountain with a distant flag, simple doodle, white background, black ink, minimalist",
+      "duration_est": 4
+    },
+    {
+      "id": 8,
+      "section": "explication",
+      "text": "Donc ton cerveau choisit toujours la voie facile. Et plus tu prends de dopamine facile, plus tes récepteurs se désensibilisent.",
+      "image_prompt": "A gauge or meter going from full to empty, with small reward icons flooding in, simple doodle, white background, black ink, minimalist",
+      "duration_est": 5
+    },
+    {
+      "id": 9,
+      "section": "explication",
+      "text": "Et un jour, même les trucs qui te passionnaient... bof.",
+      "image_prompt": "A stick figure sitting alone looking bored surrounded by things that used to be fun now shown as dull, simple doodle, white background, black ink, minimalist",
+      "duration_est": 3
+    },
+    {
+      "id": 10,
+      "section": "technique1",
+      "text": "Technique numéro un : le jeûne dopaminergique réaliste.",
+      "image_prompt": "Large bold number 1 in a circle with a brain icon, clean and simple, white background, black ink, minimalist doodle",
+      "duration_est": 3
+    },
+    {
+      "id": 11,
+      "section": "technique1",
+      "text": "Non, t'as pas besoin de passer un week-end entier dans le noir sans ton téléphone. Juste 2 heures par jour sans stimulation facile. Pas de réseaux, pas de vidéos, pas de notifications.",
+      "image_prompt": "A phone locked in a box with a simple padlock and a clock showing 2 hours, simple doodle, white background, black ink, minimalist",
+      "duration_est": 6
+    },
+    {
+      "id": 12,
+      "section": "technique1",
+      "text": "Ton cerveau va s'ennuyer. Et c'est exactement le but. Parce que l'ennui, c'est le signal qui dit à ton cerveau : va chercher de la dopamine ailleurs. Et là, bizarrement, tu vas avoir envie de faire des trucs.",
+      "image_prompt": "A bored stick figure with an empty thought bubble that slowly fills with a lightbulb, simple doodle, white background, black ink, minimalist",
+      "duration_est": 7
+    },
+    {
+      "id": 13,
+      "section": "technique2",
+      "text": "Technique numéro deux : les micro-victoires.",
+      "image_prompt": "Large bold number 2 in a circle with a small trophy icon, clean and simple, white background, black ink, minimalist doodle",
+      "duration_est": 2
+    },
+    {
+      "id": 14,
+      "section": "technique2",
+      "text": "Ton cerveau produit de la dopamine à chaque fois que tu termines quelque chose. Pas besoin que ce soit énorme. Range ton bureau. Fais 10 pompes. Écris 3 phrases.",
+      "image_prompt": "Three small tasks with checkmarks - a tidy desk, a stick figure doing pushups, a notebook with writing, simple doodle, white background, black ink, minimalist",
+      "duration_est": 6
+    },
+    {
+      "id": 15,
+      "section": "technique2",
+      "text": "Chaque mini-tâche complétée envoie un signal : t'es capable, continue. Et ça crée un effet boule de neige. La motivation vient après l'action, pas avant.",
+      "image_prompt": "A snowball rolling downhill getting bigger with each checkmark it passes, a happy stick figure running alongside, simple doodle, white background, black ink, minimalist",
+      "duration_est": 6
+    },
+    {
+      "id": 16,
+      "section": "technique3",
+      "text": "Technique numéro trois : le hack du 'juste 2 minutes'.",
+      "image_prompt": "Large bold number 3 in a circle with a small timer icon, clean and simple, white background, black ink, minimalist doodle",
+      "duration_est": 2
+    },
+    {
+      "id": 17,
+      "section": "technique3",
+      "text": "Tu te dis : je fais cette tâche pendant 2 minutes, c'est tout. Pas 30 minutes, pas 1 heure. Juste 2 minutes. Et après, j'arrête si j'ai pas envie de continuer.",
+      "image_prompt": "A stick figure at a desk looking reluctant with a tiny timer showing 2 minutes, simple doodle, white background, black ink, minimalist",
+      "duration_est": 6
+    },
+    {
+      "id": 18,
+      "section": "technique3",
+      "text": "Le secret, c'est que dans 80% des cas, tu continues. Parce que le plus dur, c'est de commencer. Une fois que t'es lancé, ton cerveau passe en mode pilote automatique.",
+      "image_prompt": "A stick figure happily working at a desk with a pile of completed pages, looking focused and smiling, simple doodle, white background, black ink, minimalist",
+      "duration_est": 6
+    },
+    {
+      "id": 19,
+      "section": "technique4",
+      "text": "Et technique numéro quatre : l'alternance effort-récompense.",
+      "image_prompt": "Large bold number 4 in a circle with a yin-yang style icon, clean and simple, white background, black ink, minimalist doodle",
+      "duration_est": 2
+    },
+    {
+      "id": 20,
+      "section": "technique4",
+      "text": "Le problème, c'est pas le plaisir. C'est le plaisir sans effort. Donc la règle, c'est simple : pour chaque bloc d'effort, tu t'offres un bloc de plaisir. 45 minutes de travail, 15 minutes de ce que tu veux.",
+      "image_prompt": "Alternating blocks in a row - work block then play block then work block then play block, simple and clean, simple doodle, white background, black ink, minimalist",
+      "duration_est": 7
+    },
+    {
+      "id": 21,
+      "section": "technique4",
+      "text": "Ton cerveau apprend que l'effort mène à la récompense. Et petit à petit, l'effort lui-même devient satisfaisant.",
+      "image_prompt": "A smiling brain with a connection forming between effort and reward icons, sparkles around, simple doodle, white background, black ink, minimalist",
+      "duration_est": 5
+    },
+    {
+      "id": 22,
+      "section": "recap",
+      "text": "On récap. Un : 2 heures par jour sans dopamine facile. Deux : des micro-victoires pour lancer la machine. Trois : le hack du 'juste 2 minutes' pour vaincre l'inertie. Et quatre : alterner effort et récompense pour rééduquer ton cerveau.",
+      "image_prompt": "A checklist with four items and checkmarks, clean organized layout, simple doodle, white background, black ink, minimalist",
+      "duration_est": 8
+    },
+    {
+      "id": 23,
+      "section": "cta",
+      "text": "T'es pas paresseux. T'as juste un cerveau qui a pris de mauvaises habitudes. Et ça, ça se change.",
+      "image_prompt": "A confident stick figure standing tall with arms crossed and a glowing brain above, simple doodle, white background, black ink, minimalist",
+      "duration_est": 4
+    },
+    {
+      "id": 24,
+      "section": "cta",
+      "text": "Dis-moi en commentaire quel est ton plus gros piège à dopamine. Et abonne-toi si tu veux hacker ton cerveau chaque semaine.",
+      "image_prompt": "A stick figure waving at the viewer with a subscribe bell icon, friendly and inviting, simple doodle, white background, black ink, minimalist",
+      "duration_est": 4
     }
   ]
 }
