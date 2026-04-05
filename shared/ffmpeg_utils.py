@@ -123,14 +123,38 @@ def replace_audio_per_segment(ltx_segments: list, audio_segments: list,
 
 
 def concat_segments(segment_paths: list, output_path: Path) -> Path:
-    """Concatenate a list of video files using FFmpeg concat demuxer."""
-    # Use absolute paths to avoid relative path issues
-    abs_paths = [Path(p).resolve() for p in segment_paths]
-    list_file = output_path.parent / "concat_list.txt"
-    list_file.write_text("\n".join(f"file '{p}'" for p in abs_paths))
-    _run_ffmpeg([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-        "-i", str(list_file), "-c", "copy", str(output_path),
-    ])
-    list_file.unlink()
+    """Concatenate a list of video files using FFmpeg.
+
+    Normalizes each segment to uniform H264 + AAC 44100Hz mono first,
+    then concat-demuxes with stream copy. This avoids audio/video format
+    mismatches between segments (clean vs raw LTX output).
+    """
+    import shutil
+    import subprocess
+
+    tmp_dir = output_path.parent / "_tmp_concat"
+    tmp_dir.mkdir(exist_ok=True)
+
+    try:
+        for i, seg in enumerate(segment_paths):
+            dst = tmp_dir / f"{i:03d}.mp4"
+            _run_ffmpeg([
+                "ffmpeg", "-y", "-i", str(Path(seg).resolve()),
+                "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+                "-c:a", "aac", "-ar", "44100", "-ac", "1", "-b:a", "128k",
+                "-shortest",
+                str(dst),
+            ])
+
+        list_file = tmp_dir / "list.txt"
+        list_file.write_text(
+            "\n".join(f"file '{(tmp_dir / f'{i:03d}.mp4').resolve()}'" for i in range(len(segment_paths)))
+        )
+        _run_ffmpeg([
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+            "-i", str(list_file), "-c", "copy", str(output_path),
+        ])
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
     return output_path

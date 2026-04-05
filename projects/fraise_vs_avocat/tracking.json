@@ -1,0 +1,98 @@
+{
+  "project_id": "fraise_vs_avocat",
+  "last_updated": "2026-04-05T21:54:01.673430",
+  "voices": {},
+  "episodes": {
+    "s01e01": {
+      "title": "",
+      "lines": {
+        "7": {
+          "verdict_A_video": "rejected",
+          "verdict_A_video_timestamp": "2026-04-03T04:01:31.249953"
+        },
+        "2": {
+          "verdict_B_image": "rejected",
+          "verdict_B_image_timestamp": "2026-04-03T04:12:24.081919",
+          "selected_image": "B",
+          "verdict_B_image_notes": "Il faut voir la bouche de l'avocat au premier plan en gros",
+          "verdict_C_image": "rejected",
+          "verdict_C_image_timestamp": "2026-04-03T04:12:28.190017",
+          "verdict_C_image_notes": "Il faut voir la bouche de l'avocat au premier plan en gros",
+          "verdict_C_image_fix_action": "Il faut voir la bouche de l'avocat au premier plan en gros",
+          "verdict_C_image_fix_status": "pending",
+          "verdict_A_image": "rejected",
+          "verdict_A_image_timestamp": "2026-04-03T04:12:33.729725",
+          "verdict_A_image_notes": "Il faut voir la bouche de l'avocat au premier plan en gros",
+          "verdict_A_image_fix_action": "Il faut voir la bouche de l'avocat au premier plan en gros",
+          "verdict_A_image_fix_status": "pending"
+        },
+        "3": {
+          "verdict_A_image_notes": "fraise doit etre au premier plan bouche évidente ",
+          "verdict_A_image_fix_action": "fraise doit etre au premier plan bouche évidente",
+          "verdict_A_image_fix_status": "pending",
+          "verdict_B_image": "rejected",
+          "verdict_B_image_timestamp": "2026-04-03T04:12:57.974523",
+          "verdict_B_image_notes": "fraise doit etre au premier plan bouche évidente",
+          "verdict_B_image_fix_action": "fraise doit etre au premier plan bouche évidente",
+          "verdict_B_image_fix_status": "pending",
+          "verdict_C_image": "rejected",
+          "verdict_C_image_timestamp": "2026-04-03T04:13:03.579137",
+          "verdict_C_image_notes": "fraise doit etre au premier plan bouche évidente",
+          "verdict_C_image_fix_action": "fraise doit etre au premier plan bouche évidente",
+          "verdict_C_image_fix_status": "pending"
+        },
+        "1": {
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-05T21:51:05.056074",
+          "verdict_A_video_notes": "hallucination la rose devient un humain",
+          "selected_video": "A",
+          "verdict_A_video_version": "v5",
+          "verdict_A_video_file": "projects/fraise_vs_avocat/segments/s01e01/001_fraise_ltx_v5.mp4",
+          "selected_video_version": "v5",
+          "selected_video_file": "projects/fraise_vs_avocat/segments/s01e01/001_fraise_ltx_v5.mp4"
+        },
+        "6": {
+          "verdict_A_video": "rejected",
+          "verdict_A_video_timestamp": "2026-04-03T12:04:20.916694",
+          "verdict_A_video_notes": "avocat devrait parler",
+          "verdict_A_video_fix_action": "avocat devrait parler",
+          "verdict_A_video_fix_status": "pending"
+        },
+        "9": {
+          "verdict_A_video": "passable",
+          "verdict_A_video_timestamp": "2026-04-05T21:54:01.671050",
+          "verdict_A_video_notes": "Hallucination, la scène dévie sur autre chose",
+          "selected_video": "A",
+          "verdict_A_video_version": "v5",
+          "verdict_A_video_file": "projects/fraise_vs_avocat/segments/s01e01/009_fraise_ltx_v5.mp4",
+          "selected_video_version": "v5",
+          "selected_video_file": "projects/fraise_vs_avocat/segments/s01e01/009_fraise_ltx_v5.mp4"
+        },
+        "8": {
+          "verdict_A_video": "rejected",
+          "verdict_A_video_timestamp": "2026-04-05T21:53:38.996214",
+          "verdict_A_video_notes": "Mauvais personnage qui parle",
+          "verdict_A_video_fix_action": "On doit seulement voir la bouche du personnage avocat en évidence",
+          "verdict_A_video_fix_status": "pending",
+          "verdict_A_video_version": "v5",
+          "verdict_A_video_file": "projects/fraise_vs_avocat/segments/s01e01/008_avocat_ltx_v5.mp4"
+        }
+      },
+      "global_status": "in_progress"
+    },
+    "s01e02": {
+      "title": "",
+      "lines": {
+        "9": {
+          "verdict_A_image": "rejected",
+          "verdict_A_image_timestamp": "2026-04-03T12:38:21.064777"
+        },
+        "8": {
+          "verdict_A_image": "rejected",
+          "verdict_A_image_timestamp": "2026-04-03T12:38:23.732573"
+        }
+      },
+      "global_status": "in_progress"
+    }
+  }
+}

@@ -5427,7 +5427,872 @@
       "file_size": 73004,
       "status": "generated",
       "notes": "bootstrapped from scan"
+    },
+    {
+      "id": "segments/s01e01/000_luna_ltx_v5.mp4@20260403_044559",
+      "file_path": "segments/s01e01/000_luna_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The baby bunny sits in the confessional and speaks directly to camera with sweet excitement. Her mouth opens and closes with visible lip movements synchronized with speech. Her enormous violet eyes sparkle. Her long ears bounce as she talks. The pink heart light glows softly above. Intimate warm energy. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01_optionB_seeds/scene_01.png",
+        "segments/s01e01/000_luna_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-03T04:45:59.535581",
+      "file_hash": "4b05dfe0",
+      "file_size": 2615566,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/001_luna_ltx_v5.mp4@20260403_045049",
+      "file_path": "segments/s01e01/001_luna_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The baby bunny sits in the confessional and speaks directly to camera with sweet excitement. Her mouth opens and closes with visible lip movements synchronized with speech. Her enormous violet eyes sparkle. Her long ears bounce as she talks. The pink heart light glows softly above. Intimate warm energy. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01_optionC_poses/scene_02.png",
+        "segments/s01e01/001_luna_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 1,
+      "variant": "",
+      "timestamp": "2026-04-03T04:50:49.860467",
+      "file_hash": "45ae219a",
+      "file_size": 1225055,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/002_luna_ltx_v5.mp4@20260403_045816",
+      "file_path": "segments/s01e01/002_luna_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The baby bunny stands at her locker holding a heart-shaped note. Her mouth opens and closes with visible lip movements. Her violet eyes widen with wonder. She turns the note over carefully in her paws. Golden morning light shifts gently. Heart confetti sits still on the ground. Her ears perk up with excitement. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01_optionB_seeds/scene_03.png",
+        "segments/s01e01/002_luna_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 2,
+      "variant": "",
+      "timestamp": "2026-04-03T04:58:16.406677",
+      "file_hash": "361abfe0",
+      "file_size": 1789997,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/003_luna_ltx_v5.mp4@20260403_050327",
+      "file_path": "segments/s01e01/003_luna_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The baby bunny stands at her locker holding a heart-shaped note. Her mouth opens and closes with visible lip movements. Her violet eyes widen with wonder. She turns the note over carefully in her paws. Golden morning light shifts gently. Heart confetti sits still on the ground. Her ears perk up with excitement. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01_optionB_seeds/scene_04.png",
+        "segments/s01e01/003_luna_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 3,
+      "variant": "",
+      "timestamp": "2026-04-03T05:03:27.547598",
+      "file_hash": "ca08c6bc",
+      "file_size": 1341557,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/004_pepper_ltx_v5.mp4@20260403_050850",
+      "file_path": "segments/s01e01/004_pepper_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The grumpy baby red panda peeks from behind the slide and speaks to himself with jealous fury. His mouth opens and closes with visible lip movements. His golden eyes burn. His massive tail bristles and puffs. His paws grip tighter. Moody green-tinted shadows shift on his face. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01_optionC_poses/scene_05.png",
+        "segments/s01e01/004_pepper_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 4,
+      "variant": "",
+      "timestamp": "2026-04-03T05:08:50.723419",
+      "file_hash": "ce52d150",
+      "file_size": 1857206,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/005_pepper_ltx_v5.mp4@20260403_051423",
+      "file_path": "segments/s01e01/005_pepper_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The grumpy baby red panda peeks from behind the slide and speaks to himself with jealous fury. His mouth opens and closes with visible lip movements. His golden eyes burn. His massive tail bristles and puffs. His paws grip tighter. Moody green-tinted shadows shift on his face. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01_optionC_poses/scene_06.png",
+        "segments/s01e01/005_pepper_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 5,
+      "variant": "",
+      "timestamp": "2026-04-03T05:14:23.072380",
+      "file_hash": "8c235c00",
+      "file_size": 1973782,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/006_kiwi_ltx_v5.mp4@20260403_052022",
+      "file_path": "segments/s01e01/006_kiwi_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The tiny baby koala hides behind a bush and whispers to camera with terrified sincerity. His mouth barely opens with trembling lip movements. His enormous watery brown eyes blink nervously. His eucalyptus leaf heart trembles against his chest. Dappled leaf shadows sway gently on his fur. A sparkly tear forms in the corner of his eye. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01_optionB_seeds/scene_07.png",
+        "segments/s01e01/006_kiwi_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 6,
+      "variant": "",
+      "timestamp": "2026-04-03T05:20:22.185271",
+      "file_hash": "18678b03",
+      "file_size": 2174225,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/007_kiwi_ltx_v5.mp4@20260403_052557",
+      "file_path": "segments/s01e01/007_kiwi_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The tiny baby koala hides behind a bush and whispers to camera with terrified sincerity. His mouth barely opens with trembling lip movements. His enormous watery brown eyes blink nervously. His eucalyptus leaf heart trembles against his chest. Dappled leaf shadows sway gently on his fur. A sparkly tear forms in the corner of his eye. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01_optionC_poses/scene_08.png",
+        "segments/s01e01/007_kiwi_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 7,
+      "variant": "",
+      "timestamp": "2026-04-03T05:25:57.448844",
+      "file_hash": "cf7533d5",
+      "file_size": 1974897,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/008_luna_ltx_v5.mp4@20260403_053156",
+      "file_path": "segments/s01e01/008_luna_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The baby fox walks in casually and the baby bunny bounces toward him waving a note. Both have visible mouth movements. The fox responds with calm half-closed eyes. The bunny gestures excitedly with the note. Bright playground colors. Swings sway gently in background. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01/scene_retouche_line08.png",
+        "segments/s01e01/008_luna_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 8,
+      "variant": "",
+      "timestamp": "2026-04-03T05:31:56.830488",
+      "file_hash": "d4ced9cd",
+      "file_size": 1661110,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/009_mango_ltx_v5.mp4@20260403_053552",
+      "file_path": "segments/s01e01/009_mango_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The baby fox walks in casually and the baby bunny bounces toward him waving a note. Both have visible mouth movements. The fox responds with calm half-closed eyes. The bunny gestures excitedly with the note. Bright playground colors. Swings sway gently in background. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01/scene_retouche_line09.png",
+        "segments/s01e01/009_mango_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 9,
+      "variant": "",
+      "timestamp": "2026-04-03T05:35:52.886353",
+      "file_hash": "08f77b19",
+      "file_size": 1014120,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/010_pepper_ltx_v5.mp4@20260403_054128",
+      "file_path": "segments/s01e01/010_pepper_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The baby red panda sits in the confessional fuming with jealous rage. His mouth opens and closes with visible angry lip movements. His golden eyes blaze. His massive tail bristles and swishes. His arms are crossed tight. The neon sign flickers between pink and orange. Red-orange lighting pulses with his anger. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01/scene_05.png",
+        "segments/s01e01/010_pepper_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 10,
+      "variant": "",
+      "timestamp": "2026-04-03T05:41:28.154368",
+      "file_hash": "d58f203a",
+      "file_size": 1750504,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/011_pepper_ltx_v5.mp4@20260403_054809",
+      "file_path": "segments/s01e01/011_pepper_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The baby red panda sits in the confessional fuming with jealous rage. His mouth opens and closes with visible angry lip movements. His golden eyes blaze. His massive tail bristles and swishes. His arms are crossed tight. The neon sign flickers between pink and orange. Red-orange lighting pulses with his anger. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01_optionB_seeds/scene_12.png",
+        "segments/s01e01/011_pepper_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 11,
+      "variant": "",
+      "timestamp": "2026-04-03T05:48:09.670140",
+      "file_hash": "449747be",
+      "file_size": 3494659,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/012_kiwi_ltx_v5.mp4@20260403_055508",
+      "file_path": "segments/s01e01/012_kiwi_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The tiny baby koala steps forward with trembling courage. His mouth opens and closes with visible lip movements in a shaky but determined voice. His enormous teary eyes sparkle with bravery. His eucalyptus leaf trembles in his paw. Golden sunset light halos his fluffy gray head. His tiny yellow scarf flutters. Three blurred shapes watch from background. His shadow stretches long behind him. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01_optionB_seeds/scene_13.png",
+        "segments/s01e01/012_kiwi_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 12,
+      "variant": "",
+      "timestamp": "2026-04-03T05:55:08.963587",
+      "file_hash": "7df236b8",
+      "file_size": 3985050,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/013_kiwi_ltx_v5.mp4@20260403_060147",
+      "file_path": "segments/s01e01/013_kiwi_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The tiny baby koala steps forward with trembling courage. His mouth opens and closes with visible lip movements in a shaky but determined voice. His enormous teary eyes sparkle with bravery. His eucalyptus leaf trembles in his paw. Golden sunset light halos his fluffy gray head. His tiny yellow scarf flutters. Three blurred shapes watch from background. His shadow stretches long behind him. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01/scene_retouche_line13_v2.png",
+        "segments/s01e01/013_kiwi_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 13,
+      "variant": "",
+      "timestamp": "2026-04-03T06:01:47.459620",
+      "file_hash": "ebacc730",
+      "file_size": 2702202,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/014_luna_ltx_v5.mp4@20260403_060834",
+      "file_path": "segments/s01e01/014_luna_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The baby bunny sits in the confessional genuinely moved. Her mouth opens and closes with visible lip movements, voice slightly trembling with emotion. Her violet eyes glisten with tender tears. Her paws press against her heart. Her usually confident expression is replaced by genuine vulnerability. The neon heart glows warm gold. Emotional warm lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01_optionB_seeds/scene_15.png",
+        "segments/s01e01/014_luna_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 14,
+      "variant": "",
+      "timestamp": "2026-04-03T06:08:34.858250",
+      "file_hash": "e7c502bf",
+      "file_size": 2222102,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/015_luna_ltx_v5.mp4@20260403_061425",
+      "file_path": "segments/s01e01/015_luna_ltx_v5.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The baby bunny sits in the confessional genuinely moved. Her mouth opens and closes with visible lip movements, voice slightly trembling with emotion. Her violet eyes glisten with tender tears. Her paws press against her heart. Her usually confident expression is replaced by genuine vulnerability. The neon heart glows warm gold. Emotional warm lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [
+        "segments/s01e01_optionC_poses/scene_16.png",
+        "segments/s01e01/015_luna_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 15,
+      "variant": "",
+      "timestamp": "2026-04-03T06:14:25.236842",
+      "file_hash": "3aa52c47",
+      "file_size": 1885813,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e01/scene_05_v2.png@20260403_135349",
+      "file_path": "segments/s01e01/scene_05_v2.png",
+      "asset_type": "image",
+      "model": "flux2_dev_fp8",
+      "prompt": "Vertical 9:16 close-up shot... Luna foreground mouth open, Mango background back turned",
+      "seed": 864,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [],
+      "episode": "s01e01",
+      "line": 8,
+      "variant": "",
+      "timestamp": "2026-04-03T13:53:49.406405",
+      "file_hash": "938bf217",
+      "file_size": 1105502,
+      "status": "generated",
+      "notes": "v2: Luna dominant foreground, Mango petit de dos sans bouche"
+    },
+    {
+      "id": "segments/s01e01/008_luna_ltx_v7.mp4@20260403_135349",
+      "file_path": "segments/s01e01/008_luna_ltx_v7.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The baby bunny in the foreground speaks excitedly...",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 10.0
+      },
+      "sources": [
+        "segments/s01e01/scene_05_v2.png",
+        "segments/s01e01/008_luna_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 8,
+      "variant": "",
+      "timestamp": "2026-04-03T13:53:49.416671",
+      "file_hash": "67daf26c",
+      "file_size": 1968908,
+      "status": "generated",
+      "notes": "v7: Luna-only lip-sync, Mango de dos"
+    },
+    {
+      "id": "segments/s01e01/scene_05_v3.png@20260403_140944",
+      "file_path": "segments/s01e01/scene_05_v3.png",
+      "asset_type": "image",
+      "model": "flux2_dev_fp8",
+      "prompt": "Vertical 9:16 medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, bright cheerful daylight. A colorful pastel playground. On the left in the foreground, a glamorous baby bunny with white fluffy head, impossibly long upright ears bouncing, enormous sparkly violet anime eyes wide with excitement, long curled eyelashes, tiny pink heart-shaped nose, mouth wide open calling out excitedly, sparkling silver tiara, miniature pink tutu — facing camera, waving a pink heart note. On the ",
+      "seed": 864,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [],
+      "episode": "s01e01",
+      "line": 8,
+      "variant": "",
+      "timestamp": "2026-04-03T14:09:44.963042",
+      "file_hash": "1abae5d1",
+      "file_size": 1111128,
+      "status": "generated",
+      "notes": "v3: Luna foreground left mouth open, Mango foreground right 3/4 back view immobile"
+    },
+    {
+      "id": "segments/s01e01/scene_05_v4.png@20260403_141412",
+      "file_path": "segments/s01e01/scene_05_v4.png",
+      "asset_type": "image",
+      "model": "flux2_dev_fp8",
+      "prompt": "Vertical 9:16 medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, bright cheerful daylight. A colorful pastel playground. On the left in the foreground, a glamorous baby bunny with white fluffy head, impossibly long upright ears bouncing, enormous sparkly violet anime eyes wide with excitement, long curled eyelashes, tiny pink heart-shaped nose, mouth wide open calling out excitedly, sparkling silver tiara, miniature pink tutu — facing camera, waving a pink heart note. On the ",
+      "seed": 865,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [],
+      "episode": "s01e01",
+      "line": 8,
+      "variant": "",
+      "timestamp": "2026-04-03T14:14:12.361621",
+      "file_hash": "b6b7826f",
+      "file_size": 1239202,
+      "status": "generated",
+      "notes": "v4: Luna foreground left mouth open, Mango foreground right 3/4 back view immobile"
+    },
+    {
+      "id": "segments/s01e01/scene_05_v5.png@20260403_141845",
+      "file_path": "segments/s01e01/scene_05_v5.png",
+      "asset_type": "image",
+      "model": "flux2_dev_fp8",
+      "prompt": "Vertical 9:16 medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, bright cheerful daylight. A colorful pastel playground. On the left in the foreground, a glamorous baby bunny with white fluffy head, impossibly long upright ears bouncing, enormous sparkly violet anime eyes wide with excitement, long curled eyelashes, tiny pink heart-shaped nose, mouth wide open calling out excitedly, sparkling silver tiara, miniature pink tutu — facing camera, waving a pink heart note. On the ",
+      "seed": 866,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [],
+      "episode": "s01e01",
+      "line": 8,
+      "variant": "",
+      "timestamp": "2026-04-03T14:18:45.766047",
+      "file_hash": "e591eb8d",
+      "file_size": 1216736,
+      "status": "generated",
+      "notes": "v5: Luna foreground left mouth open, Mango foreground right 3/4 back view immobile"
+    },
+    {
+      "id": "segments/s01e01/008_luna_ltx_v8.mp4@20260403_143302",
+      "file_path": "segments/s01e01/008_luna_ltx_v8.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The baby bunny on the left speaks excitedly to the fox, mouth opening and closing with visible lip movements, waving a pink note with expressive gestures. The baby fox on the right stands still, listening, seen from behind in three-quarter back view, no mouth visible, completely immobile. Swings sway gently in background. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 10.0
+      },
+      "sources": [
+        "segments/s01e01/scene_05_v5.png",
+        "segments/s01e01/008_luna_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 8,
+      "variant": "",
+      "timestamp": "2026-04-03T14:33:02.855904",
+      "file_hash": "1ca418a9",
+      "file_size": 1908703,
+      "status": "generated",
+      "notes": "v8: from approved image v5, Luna-only lip-sync, Mango 3/4 back immobile"
+    },
+    {
+      "id": "segments/s01e01/scene_07_v2.png@20260403_144155",
+      "file_path": "segments/s01e01/scene_07_v2.png",
+      "asset_type": "image",
+      "model": "flux2_dev_fp8",
+      "prompt": "Vertical 9:16 low-angle medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, golden hour heroic lighting. On the left, a tiny baby koala with oversized round fluffy gray head, enormous sparkly dark brown anime eyes wide with determination, big round black shiny nose quivering, tiny round ears perked forward, small plump body with soft gray fur, heart-shaped eucalyptus leaf clutched in one trembling paw, tiny yellow knitted scarf slightly askew — stepping forward bravely, mouth ",
+      "seed": 866,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [],
+      "episode": "s01e01",
+      "line": 13,
+      "variant": "",
+      "timestamp": "2026-04-03T14:41:55.971469",
+      "file_hash": "edf01c71",
+      "file_size": 1280195,
+      "status": "generated",
+      "notes": "v2: Kiwi left foreground mouth open, Luna right 3/4 back listening (seed 866)"
+    },
+    {
+      "id": "segments/s01e01/scene_07_v3.png@20260403_144647",
+      "file_path": "segments/s01e01/scene_07_v3.png",
+      "asset_type": "image",
+      "model": "flux2_dev_fp8",
+      "prompt": "Vertical 9:16 low-angle medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, golden hour heroic lighting. On the left, a tiny baby koala with oversized round fluffy gray head, enormous sparkly dark brown anime eyes wide with determination, big round black shiny nose quivering, tiny round ears perked forward, small plump body with soft gray fur, heart-shaped eucalyptus leaf clutched in one trembling paw, tiny yellow knitted scarf slightly askew — stepping forward bravely, mouth ",
+      "seed": 867,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [],
+      "episode": "s01e01",
+      "line": 13,
+      "variant": "",
+      "timestamp": "2026-04-03T14:46:47.427830",
+      "file_hash": "6adf7e40",
+      "file_size": 1276850,
+      "status": "generated",
+      "notes": "v3: Kiwi left foreground mouth open, Luna right 3/4 back listening (seed 867)"
+    },
+    {
+      "id": "segments/s01e01/scene_07_v4.png@20260403_145138",
+      "file_path": "segments/s01e01/scene_07_v4.png",
+      "asset_type": "image",
+      "model": "flux2_dev_fp8",
+      "prompt": "Vertical 9:16 low-angle medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, golden hour heroic lighting. On the left, a tiny baby koala with oversized round fluffy gray head, enormous sparkly dark brown anime eyes wide with determination, big round black shiny nose quivering, tiny round ears perked forward, small plump body with soft gray fur, heart-shaped eucalyptus leaf clutched in one trembling paw, tiny yellow knitted scarf slightly askew — stepping forward bravely, mouth ",
+      "seed": 868,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [],
+      "episode": "s01e01",
+      "line": 13,
+      "variant": "",
+      "timestamp": "2026-04-03T14:51:38.900755",
+      "file_hash": "be75ddfb",
+      "file_size": 1248552,
+      "status": "generated",
+      "notes": "v4: Kiwi left foreground mouth open, Luna right 3/4 back listening (seed 868)"
+    },
+    {
+      "id": "segments/s01e01/013_kiwi_ltx_v6.mp4@20260403_150813",
+      "file_path": "segments/s01e01/013_kiwi_ltx_v6.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The tiny baby koala on the left speaks with trembling emotion, mouth opening and closing with visible lip movements, his eucalyptus leaf shaking in his paw. His enormous teary eyes sparkle with bravery. The baby bunny on the right listens intently, completely still, seen from behind in three-quarter back view, no mouth visible, one paw on her chest moved with emotion. Golden sunset light. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 11.36
+      },
+      "sources": [
+        "segments/s01e01/scene_07_v4.png",
+        "segments/s01e01/013_kiwi_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 13,
+      "variant": "",
+      "timestamp": "2026-04-03T15:08:13.288321",
+      "file_hash": "12413b8f",
+      "file_size": 2304070,
+      "status": "generated",
+      "notes": "v6: from approved image v4, Kiwi speaks + Luna 3/4 back listening"
+    },
+    {
+      "id": "segments/s01e01/scene_05_v6.png@20260403_151450",
+      "file_path": "segments/s01e01/scene_05_v6.png",
+      "asset_type": "image",
+      "model": "flux2_dev_fp8",
+      "prompt": "Vertical 9:16 medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, bright cheerful daylight. A colorful pastel playground. On the left in the foreground, a glamorous baby bunny with white fluffy head, impossibly long upright ears, enormous sparkly violet anime eyes, long curled eyelashes, tiny pink heart-shaped nose, sparkling silver tiara, miniature pink tutu — seen from three-quarter back view, turned away from camera, no mouth visible, standing still holding the pink heart n",
+      "seed": 864,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [],
+      "episode": "s01e01",
+      "line": 9,
+      "variant": "",
+      "timestamp": "2026-04-03T15:14:50.005265",
+      "file_hash": "18b46013",
+      "file_size": 1211131,
+      "status": "generated",
+      "notes": "v6: Mango right facing camera mouth open, Luna left 3/4 back listening (seed 864)"
+    },
+    {
+      "id": "segments/s01e01/009_mango_ltx_v7.mp4@20260403_153532",
+      "file_path": "segments/s01e01/009_mango_ltx_v7.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The cool baby fox on the right speaks casually with a smirk, mouth opening and closing with visible lip movements synchronized with speech audio. He shrugs nonchalantly with half-closed confident eyes. The baby bunny on the left is completely still, her back turned to camera in three-quarter back view, no mouth visible, listening curiously, holding a pink note. Bright playground colors. Swings sway gently in background. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 7.04
+      },
+      "sources": [
+        "segments/s01e01/scene_05_v6.png",
+        "segments/s01e01/009_mango_padded_v5.wav"
+      ],
+      "episode": "s01e01",
+      "line": 9,
+      "variant": "",
+      "timestamp": "2026-04-03T15:35:32.457402",
+      "file_hash": "fc5840c0",
+      "file_size": 913805,
+      "status": "generated",
+      "notes": "v7: Mango speaks from approved image v6, Luna 3/4 back"
+    },
+    {
+      "id": "segments/s01e01/scene_07_v5.png@20260403_155734",
+      "file_path": "segments/s01e01/scene_07_v5.png",
+      "asset_type": "image",
+      "model": "flux2_dev_fp8",
+      "prompt": "Vertical 9:16 low-angle medium close-up, hyper-cute 3D kawaii render, clay-like matte texture, golden hour heroic lighting. On the left, a tiny baby koala with oversized round fluffy gray head, enormous sparkly dark brown anime eyes wide with determination, big round black shiny nose, tiny round ears perked forward — his mouth is WIDE OPEN showing inside, clearly visible large open mouth taking up a big part of his face, speaking passionately with emotion. Heart-shaped eucalyptus leaf clutched i",
+      "seed": 866,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [],
+      "episode": "s01e01",
+      "line": 13,
+      "variant": "",
+      "timestamp": "2026-04-03T15:57:34.354382",
+      "file_hash": "9370f5ef",
+      "file_size": 1394817,
+      "status": "generated",
+      "notes": "v5: Kiwi WIDE OPEN mouth prominent, Luna 3/4 back (seed 866)"
+    },
+    {
+      "id": "segments/s00e01_presentation/003_kiwi_ltx_v2.mp4@20260403_160859",
+      "file_path": "segments/s00e01_presentation/003_kiwi_ltx_v2.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The tiny baby koala peeks from behind a bush and speaks to camera in a shy whisper. His mouth opens and closes with barely visible lip movements. His enormous watery brown eyes blink nervously. His eucalyptus leaf trembles against his chest. Dappled leaf shadows move gently across his gray fur. He ducks slightly behind the bush then peeks back out. Warm golden light. Extremely cute and pathetic energy. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 10.0
+      },
+      "sources": [
+        "segments/s00e01_presentation/scene_02.png",
+        "segments/s00e01_presentation/003_kiwi_padded_v2.wav"
+      ],
+      "episode": "s00e01",
+      "line": 3,
+      "variant": "",
+      "timestamp": "2026-04-03T16:08:59.815517",
+      "file_hash": "2972b0ab",
+      "file_size": 1546682,
+      "status": "generated",
+      "notes": "v2: new voice, image A"
+    },
+    {
+      "id": "segments/s00e01_presentation/004_kiwi_ltx_v2.mp4@20260403_162136",
+      "file_path": "segments/s00e01_presentation/004_kiwi_ltx_v2.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The tiny baby koala peeks from behind a bush and speaks to camera in a shy whisper. His mouth opens and closes with barely visible lip movements. His enormous watery brown eyes blink nervously. His eucalyptus leaf trembles against his chest. Dappled leaf shadows move gently across his gray fur. He ducks slightly behind the bush then peeks back out. Warm golden light. Extremely cute and pathetic energy. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 9.52
+      },
+      "sources": [
+        "segments/s00e01_optionC_poses/scene_05.png",
+        "segments/s00e01_presentation/004_kiwi_padded_v2.wav"
+      ],
+      "episode": "s00e01",
+      "line": 4,
+      "variant": "",
+      "timestamp": "2026-04-03T16:21:36.539237",
+      "file_hash": "44280105",
+      "file_size": 1502292,
+      "status": "generated",
+      "notes": "v2: new voice, image C"
+    },
+    {
+      "id": "segments/s00e01_presentation/005_kiwi_ltx_v2.mp4@20260403_162713",
+      "file_path": "segments/s00e01_presentation/005_kiwi_ltx_v2.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The tiny baby koala peeks from behind a bush and speaks to camera in a shy whisper. His mouth opens and closes with barely visible lip movements. His enormous watery brown eyes blink nervously. His eucalyptus leaf trembles against his chest. Dappled leaf shadows move gently across his gray fur. He ducks slightly behind the bush then peeks back out. Warm golden light. Extremely cute and pathetic energy. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 9.92
+      },
+      "sources": [
+        "segments/s00e01_optionC_poses/scene_06.png",
+        "segments/s00e01_presentation/005_kiwi_padded_v2.wav"
+      ],
+      "episode": "s00e01",
+      "line": 5,
+      "variant": "",
+      "timestamp": "2026-04-03T16:27:13.214991",
+      "file_hash": "fda93e74",
+      "file_size": 1710066,
+      "status": "generated",
+      "notes": "v2: new voice, image C"
+    },
+    {
+      "id": "segments/s00e01_presentation/009_mango_ltx_v2.mp4@20260403_163037",
+      "file_path": "segments/s00e01_presentation/009_mango_ltx_v2.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The cool baby fox leans against a tree and speaks to camera with laid-back charm. His mouth opens and closes with visible lip movements. His half-closed teal eyes convey effortless confidence. He shrugs one shoulder casually. His pointed ears tilt. Cool teal-green ambient light shifts softly. He looks away briefly then back at camera with a slight smile. Mysterious cool energy. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 6.88
+      },
+      "sources": [
+        "segments/s00e01_optionB_seeds/scene_10.png",
+        "segments/s00e01_presentation/009_mango_padded_v2.wav"
+      ],
+      "episode": "s00e01",
+      "line": 9,
+      "variant": "",
+      "timestamp": "2026-04-03T16:30:37.673249",
+      "file_hash": "c48300b8",
+      "file_size": 1013433,
+      "status": "generated",
+      "notes": "v2: new voice, image B"
+    },
+    {
+      "id": "segments/s00e01_presentation/010_mango_ltx_v2.mp4@20260403_163423",
+      "file_path": "segments/s00e01_presentation/010_mango_ltx_v2.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The cool baby fox leans against a tree and speaks to camera with laid-back charm. His mouth opens and closes with visible lip movements. His half-closed teal eyes convey effortless confidence. He shrugs one shoulder casually. His pointed ears tilt. Cool teal-green ambient light shifts softly. He looks away briefly then back at camera with a slight smile. Mysterious cool energy. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 7.52
+      },
+      "sources": [
+        "segments/s00e01_presentation/scene_04.png",
+        "segments/s00e01_presentation/010_mango_padded_v2.wav"
+      ],
+      "episode": "s00e01",
+      "line": 10,
+      "variant": "",
+      "timestamp": "2026-04-03T16:34:23.155534",
+      "file_hash": "fbef4eb0",
+      "file_size": 1116226,
+      "status": "generated",
+      "notes": "v2: new voice, image A"
+    },
+    {
+      "id": "segments/s00e01_presentation/011_mango_ltx_v2.mp4@20260403_163805",
+      "file_path": "segments/s00e01_presentation/011_mango_ltx_v2.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The cool baby fox leans against a tree and speaks to camera with laid-back charm. His mouth opens and closes with visible lip movements. His half-closed teal eyes convey effortless confidence. He shrugs one shoulder casually. His pointed ears tilt. Cool teal-green ambient light shifts softly. He looks away briefly then back at camera with a slight smile. Mysterious cool energy. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 7.6
+      },
+      "sources": [
+        "segments/s00e01_optionC_poses/scene_12.png",
+        "segments/s00e01_presentation/011_mango_padded_v2.wav"
+      ],
+      "episode": "s00e01",
+      "line": 11,
+      "variant": "",
+      "timestamp": "2026-04-03T16:38:05.648226",
+      "file_hash": "cd30c665",
+      "file_size": 978673,
+      "status": "generated",
+      "notes": "v2: new voice, image C"
+    },
+    {
+      "id": "segments/s01e01/scene_07_v6.png@20260403_164635",
+      "file_path": "segments/s01e01/scene_07_v6.png",
+      "asset_type": "image",
+      "model": "flux2_dev_fp8",
+      "prompt": "Vertical 9:16 low-angle close-up, hyper-cute 3D kawaii render, clay-like matte texture, golden hour heroic lighting. Dominating the foreground and taking up two thirds of the frame, a tiny baby koala with oversized round fluffy gray head, enormous sparkly dark brown anime eyes wide with determination, big round black shiny nose, tiny round ears perked forward — his mouth is EXTREMELY WIDE OPEN showing inside, the biggest most visible open mouth, speaking passionately with raw emotion, tears form",
+      "seed": 869,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [],
+      "episode": "s01e01",
+      "line": 13,
+      "variant": "",
+      "timestamp": "2026-04-03T16:46:35.520872",
+      "file_hash": "333b8bac",
+      "file_size": 1181198,
+      "status": "generated",
+      "notes": "v6: Kiwi 2/3 frame dominant, VERY wide mouth, Luna smaller behind (seed 869)"
+    },
+    {
+      "id": "segments/s01e01/scene_07_v7.png@20260403_165047",
+      "file_path": "segments/s01e01/scene_07_v7.png",
+      "asset_type": "image",
+      "model": "flux2_dev_fp8",
+      "prompt": "Vertical 9:16 low-angle close-up, hyper-cute 3D kawaii render, clay-like matte texture, golden hour heroic lighting. Dominating the foreground and taking up two thirds of the frame, a tiny baby koala with oversized round fluffy gray head, enormous sparkly dark brown anime eyes wide with determination, big round black shiny nose, tiny round ears perked forward — his mouth is EXTREMELY WIDE OPEN showing inside, the biggest most visible open mouth, speaking passionately with raw emotion, tears form",
+      "seed": 871,
+      "params": {
+        "width": 720,
+        "height": 1280
+      },
+      "sources": [],
+      "episode": "s01e01",
+      "line": 13,
+      "variant": "",
+      "timestamp": "2026-04-03T16:50:47.920795",
+      "file_hash": "6cb97874",
+      "file_size": 1424771,
+      "status": "generated",
+      "notes": "v7: Kiwi 2/3 frame dominant, VERY wide mouth, Luna smaller behind (seed 871)"
     }
   ],
-  "last_updated": "2026-04-02T22:47:36.434377"
+  "last_updated": "2026-04-03T16:50:47.920814"
 }

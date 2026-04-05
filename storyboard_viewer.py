@@ -67,12 +67,20 @@ def list_projects() -> list:
             seen.add(name)
             try:
                 data = json.loads(sf_path.read_text(encoding="utf-8"))
-                title = data.get("title", "")
+                title = data.get("title", data.get("author", ""))
                 scenes = data.get("scenes", [])
                 lines = data.get("lines", [])
+                segments = data.get("segments", [])
                 n_scenes = len(scenes)
-                n_lines = sum(len(sc.get("lines", [])) for sc in scenes) if scenes else len(lines)
-                fmt = "scenes" if scenes else "lines"
+                if scenes:
+                    n_lines = sum(len(sc.get("lines", [])) for sc in scenes)
+                    fmt = "scenes"
+                elif segments:
+                    n_lines = len(segments)
+                    fmt = "segments"
+                else:
+                    n_lines = len(lines)
+                    fmt = "lines"
             except Exception:
                 title, n_scenes, n_lines, fmt = "", 0, 0, "?"
             mtime = sf_path.stat().st_mtime
@@ -272,7 +280,7 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
 
     # Load tracking.json for verdicts
     sys.path.insert(0, str(ROOT))
-    from shared.tracking import load_tracking, get_verdict
+    from shared.tracking import load_tracking, get_verdict, get_line_data
     tracking = load_tracking(project_id)
     # Extract base episode for tracking lookup
     import re as _re_track
@@ -334,6 +342,22 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         for p in all_projects
     )
 
+    # ── Voice references bar (top of page) ──────────────────────────
+    voice_refs_bar = ""
+    vref_files = sorted(assets_dir.glob("voice_ref_*.wav"))
+    if vref_files:
+        vref_items = ""
+        for vf in vref_files:
+            char_name = vf.stem.replace("voice_ref_", "").replace("_", " ").title()
+            vf_rel = os.path.relpath(vf, ROOT)
+            try:
+                vf_dur = f"{sf.info(str(vf)).duration:.1f}s"
+            except Exception:
+                vf_dur = ""
+            char_color = speaker_colors.get(vf.stem.replace("voice_ref_", ""), "#888")
+            vref_items += f'<div class="vref-item"><span class="vref-name" style="color:{char_color}">{char_name}</span><audio controls preload="none" src="/{vf_rel}"></audio><span class="vref-dur">{vf_dur}</span></div>'
+        voice_refs_bar = f'<div class="vref-bar"><div class="vref-title">Voice References</div>{vref_items}</div>'
+
     # Build panels
     panels_html = ""
     prev_scene_id = None
@@ -375,12 +399,47 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
             img_prompt = sp.get("image_prompt", "N/A")
             img_seed = sp.get("image_seed", "?")
 
-        # Column A: always from base dir
-        img_path = base_assets_dir / img_filename
-        if not img_path.exists():
-            img_path = assets_dir / img_filename  # fallback to current dir
-        img_exists = img_path.exists()
-        img_rel = os.path.relpath(img_path, ROOT) if img_exists else ""
+        # Get tracking data for this line (used by both image and video version selectors)
+        line_trk = get_line_data(tracking, tracking_episode, i)
+
+        # Column A: collect ALL image versions for version selector
+        img_base = img_filename.replace(".png", "")  # e.g. "scene_05"
+        image_versions_a = []  # list of (label, rel_path)
+        for idir in [base_assets_dir, assets_dir]:
+            for isuffix, ilabel in [
+                ("_v7.png", "v7"), ("_v6.png", "v6"), ("_v5.png", "v5"),
+                ("_v4.png", "v4"), ("_v3.png", "v3"), ("_v2.png", "v2"),
+                (".png", "v1"),
+            ]:
+                candidate = idir / f"{img_base}{isuffix}"
+                if candidate.exists():
+                    rel = os.path.relpath(candidate, ROOT)
+                    if not any(r == rel for _, r in image_versions_a):
+                        image_versions_a.append((ilabel, rel))
+
+        # Determine which image version to pre-select (from tracking)
+        saved_img_version = line_trk.get("selected_image_version", "")
+        active_img_idx = 0
+        if saved_img_version and image_versions_a:
+            for idx, (lbl, _) in enumerate(image_versions_a):
+                if lbl == saved_img_version:
+                    active_img_idx = idx
+                    break
+
+        img_path = None
+        img_exists = False
+        img_rel = ""
+        if image_versions_a:
+            img_rel = image_versions_a[active_img_idx][1]
+            img_path = ROOT / img_rel
+            img_exists = True
+        else:
+            # Fallback: direct file lookup
+            img_path = base_assets_dir / img_filename
+            if not img_path.exists():
+                img_path = assets_dir / img_filename
+            img_exists = img_path.exists()
+            img_rel = os.path.relpath(img_path, ROOT) if img_exists else ""
 
         # Columns B/C: from variant dirs, indexed by LINE number (1 scene per line in B/C)
         img_b_rel = ""
@@ -406,10 +465,13 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         video_versions_a = []  # list of (label, rel_path)
         for vdir in [base_assets_dir, assets_dir]:
             for vsuffix, vlabel in [
+                ("_ltx_v8.mp4", "v8"), ("_ltx_v8_clean.mp4", "v8c"),
+                ("_ltx_v7.mp4", "v7"), ("_ltx_v7_clean.mp4", "v7c"),
                 ("_ltx_v6.mp4", "v6"), ("_ltx_v6a.mp4", "v6a"), ("_ltx_v6b.mp4", "v6b"), ("_ltx_v6c.mp4", "v6c"),
                 ("_ltx_v5_clean.mp4", "v5c"), ("_ltx_v5.mp4", "v5"),
                 ("_ltx_v4.mp4", "v4"), ("_ltx_v3_clean.mp4", "v3c"),
-                ("_ltx_v3.mp4", "v3"), ("_ltx_hd_clean.mp4", "hdc"),
+                ("_ltx_v3.mp4", "v3"), ("_ltx_v2_clean.mp4", "v2c"),
+                ("_ltx_v2.mp4", "v2"), ("_ltx_hd_clean.mp4", "hdc"),
                 ("_ltx_hd.mp4", "hd"), ("_ltx.mp4", "v1"),
             ]:
                 candidate = vdir / f"{i:03d}_{sid}{vsuffix}"
@@ -418,11 +480,20 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
                     # Avoid duplicates (same file found in both dirs)
                     if not any(r == rel for _, r in video_versions_a):
                         video_versions_a.append((vlabel, rel))
+        # Determine which video version to pre-select (from tracking, or first by default)
+        saved_vid_version = line_trk.get("selected_video_version", "")
+        active_ver_idx = 0
+        if saved_vid_version and video_versions_a:
+            for idx, (lbl, _) in enumerate(video_versions_a):
+                if lbl == saved_vid_version:
+                    active_ver_idx = idx
+                    break
+
         video_path = None
         video_rel = ""
         video_exists = False
         if video_versions_a:
-            video_rel = video_versions_a[0][1]  # best version = first
+            video_rel = video_versions_a[active_ver_idx][1]  # saved version or first
             video_path = ROOT / video_rel
             video_exists = True
 
@@ -454,9 +525,35 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         if show_scene_header:
             scene_header = f'<div class="scene-divider"><span>Scene {scene_id}</span> {scene_desc}</div>'
 
+        # Compute verdicts — only show if version matches what's currently displayed
+        def _verdict_for_display(variant, asset_type, displayed_ver):
+            """Return verdict only if it was given on the currently displayed version."""
+            v = get_verdict(tracking, tracking_episode, i, variant, asset_type)
+            if not v:
+                return ""
+            verdict_ver = line_trk.get(f"verdict_{variant}_{asset_type}_version", "")
+            if displayed_ver and (not verdict_ver or verdict_ver != displayed_ver):
+                return ""  # verdict is for a different version — don't show
+            return v
+
+        # Get displayed versions for A
+        displayed_vid_ver = video_versions_a[active_ver_idx][0] if video_versions_a else ""
+        displayed_img_ver = image_versions_a[active_img_idx][0] if image_versions_a else ""
+
+        # Build verdict JSON per variant+type for JS version switching
+        import json as _json
+        verdict_map = {}
+        for vrt in ("A", "B", "C"):
+            for atype in ("image", "video"):
+                vrd = get_verdict(tracking, tracking_episode, i, vrt, atype)
+                vrd_ver = line_trk.get(f"verdict_{vrt}_{atype}_version", "")
+                if vrd:
+                    verdict_map[f"{vrt}_{atype}"] = {"verdict": vrd, "version": vrd_ver}
+        verdict_json = _json.dumps(verdict_map).replace('"', "&quot;") if verdict_map else ""
+
         panels_html += f"""
         {scene_header}
-        <div class="panel" style="border-color: {color}" data-audio="{audio_rel}" data-video="{video_rel}" data-line="{i}" data-vimg-a="{get_verdict(tracking, tracking_episode, i, 'A', 'image')}" data-vimg-b="{get_verdict(tracking, tracking_episode, i, 'B', 'image')}" data-vimg-c="{get_verdict(tracking, tracking_episode, i, 'C', 'image')}" data-vvid-a="{get_verdict(tracking, tracking_episode, i, 'A', 'video')}" data-vvid-b="{get_verdict(tracking, tracking_episode, i, 'B', 'video')}" data-vvid-c="{get_verdict(tracking, tracking_episode, i, 'C', 'video')}">
+        <div class="panel" style="border-color: {color}" data-audio="{audio_rel}" data-video="{video_rel}" data-line="{i}" data-vimg-a="{_verdict_for_display('A', 'image', displayed_img_ver)}" data-vimg-b="{get_verdict(tracking, tracking_episode, i, 'B', 'image')}" data-vimg-c="{get_verdict(tracking, tracking_episode, i, 'C', 'image')}" data-vvid-a="{_verdict_for_display('A', 'video', displayed_vid_ver)}" data-vvid-b="{get_verdict(tracking, tracking_episode, i, 'B', 'video')}" data-vvid-c="{get_verdict(tracking, tracking_episode, i, 'C', 'video')}" data-verdict-map="{verdict_json}">
           <div class="panel-header" style="background: {color}20">
             <span class="speaker-name" style="color: {color}">{sp['name']}</span>
             <span class="panel-num">#{i+1}</span>
@@ -486,17 +583,26 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
               <div class="panel-image-variant" data-variant="A" data-video-src="{video_rel}">
                 <div class="variant-label">A</div>
                 {'<img src="/' + img_rel + '">' if img_exists else '<div class="no-image">A</div>'}
-                <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
+                <div class="variant-toolbar">
+                  {'<div class="version-selector">' + ''.join(f'<button class="ver-btn img-ver-btn{" active" if j==active_img_idx else ""}" data-img-src="{irel}">{ilbl}</button>' for j,(ilbl,irel) in enumerate(image_versions_a)) + '</div>' if len(image_versions_a) > 1 else '<div></div>'}
+                  <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-passable" title="Passable">~</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
+                </div>
               </div>
               <div class="panel-image-variant" data-variant="B" data-video-src="{vid_b_rel}" {'style="display:none"' if not img_b_rel else ''}>
                 <div class="variant-label">B</div>
                 {'<img src="/' + img_b_rel + '">' if img_b_rel else ''}
-                <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
+                <div class="variant-toolbar">
+                  <div></div>
+                  <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-passable" title="Passable">~</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
+                </div>
               </div>
               <div class="panel-image-variant" data-variant="C" data-video-src="{vid_c_rel}" {'style="display:none"' if not img_c_rel else ''}>
                 <div class="variant-label">C</div>
                 {'<img src="/' + img_c_rel + '">' if img_c_rel else ''}
-                <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
+                <div class="variant-toolbar">
+                  <div></div>
+                  <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-passable" title="Passable">~</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
+                </div>
               </div>
             </div>
             <div class="panel-text"><p>« {line['text']} »</p></div>
@@ -506,18 +612,26 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
               <div class="panel-image-variant" data-variant="A" data-video-src="{video_rel}">
                 <div class="variant-label">A</div>
                 {'<video src="/' + video_rel + '" muted loop playsinline></video>' if video_rel else '<div class="no-image">-</div>'}
-                {'<div class="version-selector">' + ''.join(f'<button class="ver-btn{" active" if j==0 else ""}" data-src="{vrel}">{vlbl}</button>' for j,(vlbl,vrel) in enumerate(video_versions_a)) + '</div>' if len(video_versions_a) > 1 else ''}
-                <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
+                <div class="variant-toolbar">
+                  {'<div class="version-selector">' + ''.join(f'<button class="ver-btn{" active" if j==active_ver_idx else ""}" data-src="{vrel}">{vlbl}</button>' for j,(vlbl,vrel) in enumerate(video_versions_a)) + '</div>' if len(video_versions_a) > 1 else '<div></div>'}
+                  <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-passable" title="Passable">~</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
+                </div>
               </div>
               <div class="panel-image-variant" data-variant="B" data-video-src="{vid_b_rel}" {'style="display:none"' if not vid_b_rel and not img_b_rel else ''}>
                 <div class="variant-label">B</div>
                 {'<video src="/' + vid_b_rel + '" muted loop playsinline></video>' if vid_b_rel else '<div class="no-image">-</div>'}
-                <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
+                <div class="variant-toolbar">
+                  <div></div>
+                  <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-passable" title="Passable">~</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
+                </div>
               </div>
               <div class="panel-image-variant" data-variant="C" data-video-src="{vid_c_rel}" {'style="display:none"' if not vid_c_rel and not img_c_rel else ''}>
                 <div class="variant-label">C</div>
                 {'<video src="/' + vid_c_rel + '" muted loop playsinline></video>' if vid_c_rel else '<div class="no-image">-</div>'}
-                <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
+                <div class="variant-toolbar">
+                  <div></div>
+                  <div class="variant-actions"><button class="variant-btn variant-btn-approve" title="Garder">✓</button><button class="variant-btn variant-btn-passable" title="Passable">~</button><button class="variant-btn variant-btn-reject" title="Rejeter">✗</button></div>
+                </div>
               </div>
             </div>
             <div class="panel-text"><p>« {line['text']} »</p></div>
@@ -543,6 +657,12 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
   .mode-btn:first-child {{ border-radius: 8px 0 0 8px; }}
   .mode-btn:last-child {{ border-radius: 0 8px 8px 0; }}
   .mode-btn.active {{ background: #6366f1; color: #fff; }}
+  .vref-bar {{ background: #1a1a2e; border: 1px solid #30363d; border-radius: 8px; padding: 8px 14px; margin-bottom: 12px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }}
+  .vref-title {{ font-size: 0.7em; font-weight: 700; color: #6e7681; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 8px; }}
+  .vref-item {{ display: flex; align-items: center; gap: 6px; }}
+  .vref-name {{ font-size: 0.8em; font-weight: 600; }}
+  .vref-item audio {{ height: 28px; max-width: 180px; }}
+  .vref-dur {{ font-size: 0.7em; color: #6e7681; }}
   .scene-divider {{ background: #2a1a4e; color: #c4b5fd; padding: 8px 14px; border-radius: 8px; font-size: 0.85em; font-weight: 600; margin: 12px 0 6px; grid-column: 1 / -1; }}
   .scene-divider span {{ background: #6366f1; color: #fff; padding: 2px 8px; border-radius: 4px; margin-right: 8px; }}
   .grid {{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 1200px; margin: 0 auto; }}
@@ -559,21 +679,26 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
   .prompt-value.dialogue {{ font-size: 0.95em; font-style: italic; color: #fff; padding: 3px 0; }}
   .prompt-value.prompt-text {{ color: #8b8fa3; font-family: monospace; font-size: 0.68em; max-height: 60px; overflow-y: auto; line-height: 1.3; }}
   .panel-images-row {{ display: flex; gap: 2px; width: 100%; }}
-  .panel-image-variant {{ flex: 1; aspect-ratio: 9/16; overflow: hidden; background: #0a0a1a; position: relative; }}
-  .panel-image-variant img {{ width: 100%; height: 100%; object-fit: cover; }}
+  .panel-image-variant {{ flex: 1; overflow: visible; background: #0a0a1a; position: relative; display: flex; flex-direction: column; }}
+  .panel-image-variant img {{ width: 100%; aspect-ratio: 9/16; object-fit: cover; }}
   .variant-label {{ position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.6em; font-weight: 700; padding: 1px 6px; border-radius: 4px; z-index: 1; }}
-  .panel-image-variant {{ position: relative; transition: border 0.2s, box-shadow 0.2s, opacity 0.2s; border: 2px solid transparent; }}
-  .panel-image-variant.variant-approved {{ border: 3px solid #22c55e; box-shadow: 0 0 12px rgba(34,197,94,0.6); }}
-  .panel-image-variant.variant-rejected {{ border: 3px solid #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.4); opacity: 0.4; }}
-  .panel-image-variant video {{ width: 100%; height: 100%; object-fit: cover; }}
-  .variant-actions {{ position: absolute; bottom: 6px; right: 6px; display: flex; gap: 4px; z-index: 2; }}
-  .variant-btn {{ width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); cursor: pointer; font-size: 13px; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }}
+  .panel-image-variant {{ position: relative; transition: border 0.2s, box-shadow 0.2s, opacity 0.2s; border: 3px solid transparent; }}
+  .panel-image-variant.variant-approved {{ border: 4px solid #22c55e; box-shadow: 0 0 12px rgba(34,197,94,0.6); }}
+  .panel-image-variant.variant-passable {{ border: 4px solid #f59e0b; box-shadow: 0 0 10px rgba(245,158,11,0.5); opacity: 0.7; }}
+  .panel-image-variant.variant-rejected {{ border: 4px solid #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.4); opacity: 0.4; }}
+  .panel-image-variant.variant-new {{ border: 4px solid #d4a017; box-shadow: 0 0 10px rgba(212,160,23,0.5); }}
+  .panel-image-variant video {{ width: 100%; aspect-ratio: 9/16; object-fit: cover; }}
+  .variant-toolbar {{ display: flex; align-items: center; justify-content: space-between; padding: 3px 6px; background: #0d1117; min-height: 28px; }}
+  .variant-actions {{ display: flex; gap: 4px; }}
+  .variant-btn {{ width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); cursor: pointer; font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }}
   .variant-btn:hover {{ transform: scale(1.2); }}
   .variant-btn-approve {{ background: rgba(34,197,94,0.8); color: white; }}
   .variant-btn-approve:hover {{ background: #22c55e; }}
+  .variant-btn-passable {{ background: rgba(245,158,11,0.8); color: white; }}
+  .variant-btn-passable:hover {{ background: #f59e0b; }}
   .variant-btn-reject {{ background: rgba(239,68,68,0.8); color: white; }}
   .variant-btn-reject:hover {{ background: #ef4444; }}
-  .version-selector {{ position: absolute; top: 4px; right: 4px; display: flex; gap: 2px; z-index: 3; flex-wrap: wrap; max-width: 120px; justify-content: flex-end; }}
+  .version-selector {{ display: flex; gap: 2px; flex-wrap: wrap; }}
   .ver-btn {{ padding: 1px 5px; font-size: 0.55em; font-weight: 700; border: 1px solid rgba(255,255,255,0.3); border-radius: 3px; cursor: pointer; background: rgba(0,0,0,0.6); color: #aaa; }}
   .ver-btn:hover {{ background: rgba(99,102,241,0.8); color: #fff; }}
   .ver-btn.active {{ background: #6366f1; color: #fff; border-color: #6366f1; }}
@@ -602,6 +727,7 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
     <h2>{script.get('title', script_name)}</h2>
     <div class="stats">{len(lines)} répliques · {len(set(l['speaker'] for l in lines))} personnages · ~{round(est_duration)}s · Assets: {assets_dir.name}</div>
   </div>
+  {voice_refs_bar}
   <div class="mode-toggle">
     <button class="mode-btn active" onclick="setMode('skeleton')">Prompts</button>
     <button class="mode-btn" onclick="setMode('preview_images')">Images</button>
@@ -634,22 +760,54 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
     }});
     document.addEventListener('auxclick',(e)=>{{if(e.button===1)e.preventDefault();}});
 
-    // Version selector — switch video source on click
+    // Helper: update verdict display based on version match
+    function updateVerdictForVersion(container, variant, assetType, newVersion) {{
+      const panel=container.closest('.panel');
+      if(!panel) return;
+      const mapStr=panel.dataset.verdictMap;
+      container.classList.remove('variant-approved','variant-passable','variant-rejected','variant-new');
+      if(!mapStr) {{ if(container.querySelector('img,video')) container.classList.add('variant-new'); return; }}
+      try {{
+        const map=JSON.parse(mapStr.replace(/&quot;/g,'"'));
+        const key=variant+'_'+assetType;
+        const entry=map[key];
+        if(entry && entry.version && entry.version===newVersion) {{
+          const cls=entry.verdict==='approved'?'variant-approved':entry.verdict==='passable'?'variant-passable':entry.verdict==='rejected'?'variant-rejected':'';
+          if(cls) container.classList.add(cls);
+        }} else if(container.querySelector('img,video')) {{
+          container.classList.add('variant-new');
+        }}
+      }} catch(e) {{}}
+    }}
+
+    // Version selector — switch video OR image source on click
     document.addEventListener('click',(e)=>{{
       const btn=e.target.closest('.ver-btn');
       if(!btn) return;
       e.stopPropagation(); e.stopImmediatePropagation(); e.preventDefault();
       const container=btn.closest('.panel-image-variant');
       if(!container) return;
+      const variant=container.dataset.variant||'A';
+      const newVersion=btn.textContent;
+      // Image version button (has data-img-src)
+      if(btn.dataset.imgSrc) {{
+        const img=container.querySelector('img');
+        if(img) img.src='/'+btn.dataset.imgSrc;
+        container.querySelectorAll('.img-ver-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        updateVerdictForVersion(container, variant, 'image', newVersion);
+        return;
+      }}
+      // Video version button (has data-src)
       const video=container.querySelector('video');
       if(video) {{
         video.src='/'+btn.dataset.src;
         video.play();
       }}
-      // Also update data-video-src for right-click fullscreen
       container.dataset.videoSrc=btn.dataset.src;
-      container.querySelectorAll('.ver-btn').forEach(b=>b.classList.remove('active'));
+      container.querySelectorAll('.ver-btn:not(.img-ver-btn)').forEach(b=>b.classList.remove('active'));
       btn.classList.add('active');
+      updateVerdictForVersion(container, variant, 'video', newVersion);
     }});
 
     // Verdict system — ✓/✗ buttons on each variant
@@ -669,10 +827,13 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
       const modeSection=variantEl.closest('.mode-preview-images,.mode-preview-videos');
       const assetType=modeSection&&modeSection.classList.contains('mode-preview-videos')?'video':'image';
       const isApprove=btn.classList.contains('variant-btn-approve');
+      const isPassable=btn.classList.contains('variant-btn-passable');
       const isReject=btn.classList.contains('variant-btn-reject');
       let verdict=null;
       if(isApprove) {{
         verdict=variantEl.classList.contains('variant-approved')?null:'approved';
+      }} else if(isPassable) {{
+        verdict=variantEl.classList.contains('variant-passable')?null:'passable';
       }} else if(isReject) {{
         verdict=variantEl.classList.contains('variant-rejected')?null:'rejected';
       }}
@@ -681,30 +842,42 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
       if(sameSection) {{
         // Clear this variant in this section only
         sameSection.querySelectorAll('.panel-image-variant[data-variant="'+variant+'"]').forEach(v=>{{
-          v.classList.remove('variant-approved','variant-rejected');
+          v.classList.remove('variant-approved','variant-passable','variant-rejected','variant-new');
         }});
-        // If approving, clear other approvals in same section (1 approved per line per asset type)
-        if(verdict==='approved') {{
+        // If approving or passable, clear other approvals in same section (1 selected per line per asset type)
+        if(verdict==='approved'||verdict==='passable') {{
           sameSection.querySelectorAll('.panel-image-variant').forEach(v=>{{
-            if(v.dataset.variant!==variant) v.classList.remove('variant-approved');
+            if(v.dataset.variant!==variant) v.classList.remove('variant-approved','variant-passable');
           }});
         }}
       }}
       // Apply verdict to THIS element only
       if(verdict) {{
-        variantEl.classList.add(verdict==='approved'?'variant-approved':'variant-rejected');
+        const cls=verdict==='approved'?'variant-approved':verdict==='passable'?'variant-passable':'variant-rejected';
+        variantEl.classList.add(cls);
       }}
-      // Save via API with asset type
+      // Detect active version (from ver-btn.active in this variant)
+      // For videos: .ver-btn.active (not .img-ver-btn), for images: .img-ver-btn.active
+      let activeVerBtn, activeVersion, activeFile;
+      if(assetType==='image') {{
+        activeVerBtn=variantEl.querySelector('.img-ver-btn.active');
+        activeVersion=activeVerBtn?activeVerBtn.textContent:'';
+        activeFile=activeVerBtn?activeVerBtn.dataset.imgSrc:'';
+      }} else {{
+        activeVerBtn=variantEl.querySelector('.ver-btn.active:not(.img-ver-btn)');
+        activeVersion=activeVerBtn?activeVerBtn.textContent:'';
+        activeFile=activeVerBtn?activeVerBtn.dataset.src:'';
+      }}
+      // Save via API with asset type + version
       if(verdict==='rejected') {{
-        // Show notes prompt for rejection
         const notes=prompt('Raison du rejet (optionnel):','');
         const fixAction=notes?prompt('Action corrective (optionnel):',''):'';
         fetch('/api/verdict',{{method:'POST',headers:{{'Content-Type':'application/json'}},
-          body:JSON.stringify({{project:'{project_id}',episode:'{tracking_episode}',line:lineIdx,variant:variant,verdict:verdict,asset_type:assetType,notes:notes||'',fix_action:fixAction||''}})
+          body:JSON.stringify({{project:'{project_id}',episode:'{tracking_episode}',line:lineIdx,variant:variant,verdict:verdict,asset_type:assetType,version:activeVersion,version_file:activeFile,notes:notes||'',fix_action:fixAction||''}})
         }});
       }} else {{
         fetch('/api/verdict',{{method:'POST',headers:{{'Content-Type':'application/json'}},
-          body:JSON.stringify({{project:'{project_id}',episode:'{tracking_episode}',line:lineIdx,variant:variant,verdict:verdict,asset_type:assetType}})
+          body:JSON.stringify({{project:'{project_id}',episode:'{tracking_episode}',line:lineIdx,variant:variant,verdict:verdict,asset_type:assetType,version:activeVersion,version_file:activeFile}})
         }});
       }}
     }});
@@ -715,14 +888,20 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
         // Image verdicts (data-vimg-a, data-vimg-b, data-vimg-c)
         const imgVal=p.getAttribute('data-vimg-'+v);
         if(imgVal) {{
-          const cls=imgVal==='approved'?'variant-approved':imgVal==='rejected'?'variant-rejected':'';
+          const cls=imgVal==='approved'?'variant-approved':imgVal==='passable'?'variant-passable':imgVal==='rejected'?'variant-rejected':'';
           if(cls) p.querySelectorAll('.mode-preview-images .panel-image-variant[data-variant="'+variant+'"]').forEach(el=>el.classList.add(cls));
+          else p.querySelectorAll('.mode-preview-images .panel-image-variant[data-variant="'+variant+'"]').forEach(el=>{{ if(el.querySelector('img')) el.classList.add('variant-new'); }});
+        }} else {{
+          p.querySelectorAll('.mode-preview-images .panel-image-variant[data-variant="'+variant+'"]').forEach(el=>{{ if(el.querySelector('img')) el.classList.add('variant-new'); }});
         }}
         // Video verdicts (data-vvid-a, data-vvid-b, data-vvid-c)
         const vidVal=p.getAttribute('data-vvid-'+v);
         if(vidVal) {{
-          const cls=vidVal==='approved'?'variant-approved':vidVal==='rejected'?'variant-rejected':'';
+          const cls=vidVal==='approved'?'variant-approved':vidVal==='passable'?'variant-passable':vidVal==='rejected'?'variant-rejected':'';
           if(cls) p.querySelectorAll('.mode-preview-videos .panel-image-variant[data-variant="'+variant+'"]').forEach(el=>el.classList.add(cls));
+          else p.querySelectorAll('.mode-preview-videos .panel-image-variant[data-variant="'+variant+'"]').forEach(el=>{{ if(el.querySelector('video')) el.classList.add('variant-new'); }});
+        }} else {{
+          p.querySelectorAll('.mode-preview-videos .panel-image-variant[data-variant="'+variant+'"]').forEach(el=>{{ if(el.querySelector('video')) el.classList.add('variant-new'); }});
         }}
       }}
     }});
@@ -764,8 +943,10 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
     }});
     // Left-click on panel = play audio
     // Left-click = play/pause audio (toggle)
+    // SKIP if click came from a button (verdict, version selector)
     let currentPanel=null;
-    document.querySelectorAll('.panel').forEach(p=>p.addEventListener('click',()=>{{
+    document.querySelectorAll('.panel').forEach(p=>p.addEventListener('click',(e)=>{{
+      if(e.target.closest('.variant-btn,.ver-btn,.variant-toolbar')) return;
       const src=p.dataset.audio; if(!src)return;
       // If clicking same panel that's playing, toggle pause
       if(audio && currentPanel===p && !audio.paused){{
@@ -788,6 +969,459 @@ def generate_storyboard_html(project_id: str, script_name: str) -> str:
       audio.onended=()=>{{document.getElementById('np').style.display='none';document.querySelectorAll('.panel').forEach(x=>x.classList.remove('playing'));currentPanel=null;}}
     }}));
   </script>
+</body></html>"""
+
+
+def generate_linkedin_html(project_id: str, script_name: str) -> str:
+    """Generate LinkedIn-specific viewer page for a person/post."""
+    pdir = PROJECTS_DIR / project_id
+    config = json.loads((pdir / "config.json").read_text(encoding="utf-8"))
+    script = find_script(project_id, script_name)
+    if not script:
+        return f"<h1>Script not found: {project_id}/{script_name}</h1>"
+
+    assets_dir = find_assets_dir(project_id, script_name)
+    author = script.get("author", script_name.replace("_", " ").title())
+    source_url = script.get("source_url", "")
+    segments = script.get("segments", [])
+    ltx_prompt = script.get("ltx_prompt", config.get("ltx_prompt_default", ""))
+
+    # Load tracking
+    sys.path.insert(0, str(ROOT))
+    from shared.tracking import load_tracking, get_verdict, get_line_data
+    tracking = load_tracking(project_id)
+
+    # ── Discover assets ──────────────────────────────────────────────────
+    # Selfie
+    selfie_files = []
+    for pattern in ["selfie*.jpeg", "selfie*.jpg", "selfie*.png"]:
+        selfie_files.extend(assets_dir.glob(pattern))
+    selfie_files = [f for f in selfie_files if "_ltx" not in f.name]
+    selfie_ltx = list(assets_dir.glob("selfie*_ltx.png"))
+    # Per-segment images
+    seg_images = {}
+    for seg_i, seg in enumerate(segments):
+        if seg.get("image"):
+            img_path = assets_dir / seg["image"]
+            if img_path.exists():
+                seg_images[seg_i] = img_path
+
+    # Voice reference
+    voice_refs = sorted(assets_dir.glob("voice_ref*.*"))
+    voice_refs = [f for f in voice_refs if f.suffix in (".wav", ".mp3", ".flac")]
+
+    # TTS variants (root level, not cut_segments)
+    tts_root = sorted(assets_dir.glob("tts_*.wav"))
+    tts_root = [f for f in tts_root if "padded" not in f.name and "cut_segments" not in str(f)]
+
+    # Videos (root level)
+    videos_root = sorted(assets_dir.glob("seg_*.mp4"))
+
+    # Cut segments
+    cut_dir = assets_dir / "cut_segments"
+    cut_segments_data = []
+    if cut_dir.exists():
+        cut_json = cut_dir / "segments.json"
+        if cut_json.exists():
+            cut_segments_data = json.loads(cut_json.read_text(encoding="utf-8"))
+        # Discover per-cut-segment assets
+        cut_tts = sorted(cut_dir.glob("tts_*.wav"))
+        cut_tts = [f for f in cut_tts if "padded" not in f.name]
+        cut_ltx = sorted(cut_dir.glob("ltx_*.mp4"))
+        cut_depadded = sorted(cut_dir.glob("depadded_*_clean.mp4"))
+        if not cut_depadded:
+            cut_depadded = sorted(cut_dir.glob("depadded_*.mp4"))
+
+    # Final outputs
+    output_dir = pdir / "output"
+    finals = sorted(output_dir.glob(f"{script_name}*.*")) if output_dir.exists() else []
+    finals = [f for f in finals if f.suffix in (".mp4", ".wav")]
+
+    # ── Helper: relative path for serving ─────────────────────────────
+    def rel(p):
+        return os.path.relpath(p, ROOT)
+
+    # ── Helper: audio duration ────────────────────────────────────────
+    def audio_dur(p):
+        try:
+            import soundfile as _sf
+            return f"{_sf.info(str(p)).duration:.1f}s"
+        except Exception:
+            return "?"
+
+    # ── Helper: file modification date ────────────────────────────────
+    def file_date(p):
+        try:
+            from datetime import datetime as _dt
+            return _dt.fromtimestamp(p.stat().st_mtime).strftime("%d/%m %H:%M")
+        except Exception:
+            return ""
+
+    # ── Build HTML ────────────────────────────────────────────────────
+    # Selfie section — group JPEG + LTX pairs, avoid duplicates
+    selfie_html = ""
+    shown_stems = set()
+    for sf_path in selfie_files:
+        stem = sf_path.stem  # e.g. "selfie_2"
+        if stem in shown_stems:
+            continue
+        shown_stems.add(stem)
+        ltx_path = assets_dir / f"{stem}_ltx.png"
+        if ltx_path.exists():
+            selfie_html += f'<img src="/{rel(ltx_path)}" class="li-selfie" title="{stem} (LTX-ready)">'
+        else:
+            selfie_html += f'<img src="/{rel(sf_path)}" class="li-selfie" title="{stem}">'
+
+    # Segments text
+    text_html = ""
+    for si, seg in enumerate(segments):
+        emotion = seg.get("emotion", "")
+        em_badge = f' <span class="li-emotion">{emotion}</span>' if emotion else ""
+        img_tag = ""
+        if si in seg_images:
+            img_tag = f'<img src="/{rel(seg_images[si])}" class="li-seg-img">'
+        text_html += f'<div class="li-segment"><span class="li-seg-num">§{si+1}</span> {seg["text"]}{em_badge}{img_tag}</div>'
+
+    # Voice references
+    voiceref_html = ""
+    for vr in voice_refs:
+        voiceref_html += f'''<div class="li-asset-row">
+            <span class="li-asset-name">{vr.name}</span>
+            <audio controls preload="none" src="/{rel(vr)}"></audio>
+            <span class="li-dur">{audio_dur(vr)}</span>
+            <span class="li-date">{file_date(vr)}</span>
+        </div>'''
+
+    # Root TTS variants
+    tts_html = ""
+    for tf in tts_root:
+        tts_html += f'''<div class="li-asset-row">
+            <span class="li-asset-name">{tf.name}</span>
+            <audio controls preload="none" src="/{rel(tf)}"></audio>
+            <span class="li-dur">{audio_dur(tf)}</span>
+            <span class="li-date">{file_date(tf)}</span>
+        </div>'''
+
+    # Root videos
+    vid_html = ""
+    for vf in videos_root:
+        sz = vf.stat().st_size / (1024 * 1024)
+        vid_html += f'''<div class="li-asset-row li-video-row">
+            <span class="li-asset-name">{vf.name} <span class="li-dur">({sz:.1f} MB)</span></span>
+            <video controls preload="none" src="/{rel(vf)}" class="li-video-inline"></video>
+            <span class="li-date">{file_date(vf)}</span>
+        </div>'''
+
+    # Cut segments
+    cut_html = ""
+    if cut_dir.exists() and cut_segments_data:
+        for ci, cseg in enumerate(cut_segments_data):
+            text_preview = cseg.get("text", "")[:120] + ("..." if len(cseg.get("text", "")) > 120 else "")
+            est = cseg.get("est_duration", 0)
+
+            # Find matching assets
+            tts_file = cut_dir / f"tts_{ci:03d}.wav"
+            ltx_file = cut_dir / f"ltx_{ci:03d}.mp4"
+            dep_file = cut_dir / f"depadded_{ci:03d}_clean.mp4"
+            if not dep_file.exists():
+                dep_file = cut_dir / f"depadded_{ci:03d}.mp4"
+
+            tts_tag = f'<audio controls preload="none" src="/{rel(tts_file)}"></audio> <span class="li-dur">{audio_dur(tts_file)}</span>' if tts_file.exists() else '<span class="li-missing">pas de TTS</span>'
+            ltx_tag = f'<video controls preload="none" src="/{rel(ltx_file)}" class="li-cut-video"></video>' if ltx_file.exists() else ''
+            dep_tag = f'<video controls preload="none" src="/{rel(dep_file)}" class="li-cut-video"></video>' if dep_file.exists() else ''
+
+            # Verdict from tracking
+            v_tts = get_verdict(tracking, script_name, ci, "A", "image") or ""
+            v_vid = get_verdict(tracking, script_name, ci, "A", "video") or ""
+            tts_cls = f"variant-{v_tts}" if v_tts in ("approved", "passable", "rejected") else "variant-new" if tts_file.exists() else ""
+            vid_cls = f"variant-{v_vid}" if v_vid in ("approved", "passable", "rejected") else "variant-new" if (ltx_file.exists() or dep_file.exists()) else ""
+
+            cut_html += f'''<div class="li-cut-seg">
+                <div class="li-cut-header">
+                    <span class="li-seg-num">Seg {ci+1}</span>
+                    <span class="li-cut-text">{text_preview}</span>
+                    <span class="li-dur">(~{est:.0f}s)</span>
+                </div>
+                <div class="li-cut-assets">
+                    <div class="li-cut-col {tts_cls}" data-line="{ci}" data-asset="tts">
+                        <div class="li-cut-label">TTS</div>
+                        {tts_tag}
+                        <div class="li-verdict-btns" data-line="{ci}" data-type="image">
+                            <button class="variant-btn variant-btn-approve" title="Approuver">✓</button>
+                            <button class="variant-btn variant-btn-passable" title="Passable">~</button>
+                            <button class="variant-btn variant-btn-reject" title="Rejeter">✗</button>
+                        </div>
+                    </div>
+                    <div class="li-cut-col {vid_cls}" data-line="{ci}" data-asset="video">
+                        <div class="li-cut-label">LTX</div>
+                        {dep_tag or ltx_tag}
+                        <div class="li-verdict-btns" data-line="{ci}" data-type="video">
+                            <button class="variant-btn variant-btn-approve" title="Approuver">✓</button>
+                            <button class="variant-btn variant-btn-passable" title="Passable">~</button>
+                            <button class="variant-btn variant-btn-reject" title="Rejeter">✗</button>
+                        </div>
+                    </div>
+                </div>
+            </div>'''
+
+    # Final outputs
+    final_html = ""
+    for ff in finals:
+        sz = ff.stat().st_size / (1024 * 1024)
+        if ff.suffix == ".mp4":
+            final_html += f'''<div class="li-asset-row li-video-row">
+                <span class="li-asset-name">{ff.name} ({sz:.1f} MB)</span>
+                <video controls preload="none" src="/{rel(ff)}" class="li-video-inline"></video>
+            </div>'''
+
+    # ── Assemble page ─────────────────────────────────────────────────
+    return f"""<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<title>LinkedIn — {author}</title>
+<style>
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }}
+  .nav {{ padding: 8px 16px; background: #161b22; display: flex; gap: 16px; align-items: center; border-bottom: 1px solid #30363d; }}
+  .nav a {{ color: #58a6ff; text-decoration: none; font-size: 0.85em; }}
+  .nav a:hover {{ text-decoration: underline; }}
+  .li-page {{ max-width: 1100px; margin: 0 auto; padding: 16px; }}
+  .li-header {{ display: flex; gap: 20px; margin-bottom: 20px; align-items: flex-start; }}
+  .li-selfies {{ display: flex; gap: 8px; flex-shrink: 0; }}
+  .li-selfie {{ width: 160px; height: auto; border-radius: 8px; border: 2px solid #30363d; }}
+  .li-seg-img {{ width: 80px; height: auto; border-radius: 4px; margin-left: 8px; vertical-align: middle; }}
+  .li-info {{ flex: 1; }}
+  .li-author {{ font-size: 1.4em; font-weight: 700; color: #fff; margin-bottom: 4px; }}
+  .li-source {{ font-size: 0.75em; color: #58a6ff; word-break: break-all; }}
+  .li-prompt {{ font-size: 0.7em; color: #6e7681; font-family: monospace; margin-top: 8px; padding: 6px 8px; background: #161b22; border-radius: 4px; max-height: 60px; overflow-y: auto; }}
+  .li-segment {{ padding: 8px 12px; margin: 4px 0; background: #161b22; border-radius: 6px; font-size: 0.9em; line-height: 1.5; border-left: 3px solid #58a6ff; }}
+  .li-seg-num {{ font-weight: 700; color: #58a6ff; margin-right: 6px; }}
+  .li-emotion {{ font-size: 0.75em; color: #f59e0b; background: rgba(245,158,11,0.15); padding: 1px 6px; border-radius: 8px; margin-left: 6px; }}
+
+  .li-section {{ margin: 16px 0; padding: 12px; background: #161b22; border-radius: 8px; border: 1px solid #30363d; }}
+  .li-section-title {{ font-size: 0.85em; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #21262d; }}
+  .li-asset-row {{ display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #21262d; }}
+  .li-asset-row:last-child {{ border-bottom: none; }}
+  .li-asset-name {{ font-family: monospace; font-size: 0.8em; color: #c9d1d9; min-width: 220px; }}
+  .li-dur {{ font-size: 0.75em; color: #6e7681; }}
+  .li-missing {{ font-size: 0.75em; color: #f85149; font-style: italic; }}
+  .li-date {{ font-size: 0.7em; color: #484f58; font-family: monospace; margin-left: auto; }}
+  audio {{ height: 32px; max-width: 300px; }}
+  .li-video-inline {{ max-width: 200px; max-height: 360px; border-radius: 4px; }}
+  .li-video-row {{ align-items: flex-start; }}
+
+  /* Cut segments */
+  .li-cut-seg {{ margin: 8px 0; padding: 10px; background: #0d1117; border-radius: 6px; border: 1px solid #21262d; }}
+  .li-cut-header {{ display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }}
+  .li-cut-text {{ font-size: 0.8em; color: #8b949e; flex: 1; }}
+  .li-cut-assets {{ display: flex; gap: 12px; }}
+  .li-cut-col {{ flex: 1; padding: 8px; border-radius: 6px; border: 3px solid transparent; transition: border 0.2s, box-shadow 0.2s; }}
+  .li-cut-col.variant-approved {{ border: 4px solid #22c55e; box-shadow: 0 0 10px rgba(34,197,94,0.4); }}
+  .li-cut-col.variant-passable {{ border: 4px solid #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.4); opacity: 0.7; }}
+  .li-cut-col.variant-rejected {{ border: 4px solid #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.3); opacity: 0.4; }}
+  .li-cut-col.variant-new {{ border: 4px solid #d4a017; box-shadow: 0 0 8px rgba(212,160,23,0.4); }}
+  .li-cut-label {{ font-size: 0.7em; font-weight: 700; color: #6e7681; text-transform: uppercase; margin-bottom: 4px; }}
+  .li-cut-video {{ width: 100%; max-width: 280px; border-radius: 4px; }}
+
+  /* Verdict buttons */
+  .li-verdict-btns {{ display: flex; gap: 4px; margin-top: 6px; }}
+  .variant-btn {{ width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); cursor: pointer; font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }}
+  .variant-btn:hover {{ transform: scale(1.2); }}
+  .variant-btn-approve {{ background: rgba(34,197,94,0.8); color: white; }}
+  .variant-btn-approve:hover {{ background: #22c55e; }}
+  .variant-btn-passable {{ background: rgba(245,158,11,0.8); color: white; }}
+  .variant-btn-passable:hover {{ background: #f59e0b; }}
+  .variant-btn-reject {{ background: rgba(239,68,68,0.8); color: white; }}
+  .variant-btn-reject:hover {{ background: #ef4444; }}
+</style>
+</head><body>
+<div class="nav">
+  <a href="/">← Index</a>
+  <a href="/storyboard?project={project_id}&script={script_name}" style="font-weight:bold; color:#fff">LinkedIn: {author}</a>
+  <a href="/status">Status</a>
+</div>
+<div class="li-page">
+  <div class="li-header">
+    <div class="li-selfies">{selfie_html}</div>
+    <div class="li-info">
+      <div class="li-author">{author}</div>
+      {'<a class="li-source" href="' + source_url + '" target="_blank">' + source_url[:80] + '...</a>' if source_url else ''}
+      <div style="margin-top:10px">{text_html}</div>
+      <div class="li-prompt">LTX: {ltx_prompt[:200]}</div>
+    </div>
+  </div>
+
+  {'<div class="li-section"><div class="li-section-title">Voice Reference</div>' + voiceref_html + '</div>' if voiceref_html else ''}
+
+  {'<div class="li-section"><div class="li-section-title">TTS Variants (' + str(len(tts_root)) + ')</div>' + tts_html + '</div>' if tts_html else ''}
+
+  {'<div class="li-section"><div class="li-section-title">Videos</div>' + vid_html + '</div>' if vid_html else ''}
+
+  {'<div class="li-section"><div class="li-section-title">Cut Segments (' + str(len(cut_segments_data)) + ' segments)</div>' + cut_html + '</div>' if cut_html else ''}
+
+  {'<div class="li-section"><div class="li-section-title">Final Output</div>' + final_html + '</div>' if final_html else ''}
+</div>
+<script>
+    // Verdict system for LinkedIn cut segments
+    document.querySelectorAll('.li-verdict-btns').forEach(btns=>{{
+      btns.addEventListener('click',(e)=>{{
+        const btn=e.target.closest('.variant-btn');
+        if(!btn) return;
+        const lineIdx=parseInt(btns.dataset.line);
+        const assetType=btns.dataset.type;
+        const isApprove=btn.classList.contains('variant-btn-approve');
+        const isPassable=btn.classList.contains('variant-btn-passable');
+        const isReject=btn.classList.contains('variant-btn-reject');
+        let verdict=null;
+        if(isApprove) verdict='approved';
+        else if(isPassable) verdict='passable';
+        else if(isReject) verdict='rejected';
+        // Update visual
+        const col=btns.closest('.li-cut-col');
+        if(col) {{
+          col.classList.remove('variant-approved','variant-passable','variant-rejected','variant-new');
+          if(verdict) col.classList.add('variant-'+verdict);
+        }}
+        // Persist
+        let notes='';
+        let fixAction='';
+        if(verdict==='rejected') {{
+          notes=prompt('Raison du rejet (optionnel):','');
+          fixAction=notes?prompt('Action corrective (optionnel):',''):'';
+        }}
+        const payload={{project:'{project_id}',episode:'{script_name}',line:lineIdx,variant:'A',verdict:verdict,asset_type:assetType}};
+        if(notes) payload.notes=notes;
+        if(fixAction) payload.fix_action=fixAction;
+        fetch('/api/verdict',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(payload)}});
+      }});
+    }});
+    // Stop all audio/video when clicking play on another
+    document.querySelectorAll('audio, video').forEach(el=>{{
+      el.addEventListener('play',()=>{{
+        document.querySelectorAll('audio, video').forEach(other=>{{
+          if(other!==el && !other.paused) other.pause();
+        }});
+      }});
+    }});
+</script>
+</body></html>"""
+
+
+def generate_microlearning_html(project_id: str, script_name: str) -> str:
+    """Generate micro-learning viewer page. If script has scenes, use the standard storyboard.
+    Otherwise show a project overview with guide and script metadata."""
+    pdir = PROJECTS_DIR / project_id
+    config = json.loads((pdir / "config.json").read_text(encoding="utf-8"))
+    script = find_script(project_id, script_name)
+    if not script:
+        return f"<h1>Script not found: {project_id}/{script_name}</h1>"
+
+    # If script has scenes with lines, render using the standard storyboard engine
+    if script.get("scenes") and any(sc.get("lines") for sc in script["scenes"]):
+        return generate_storyboard_html(project_id, script_name)
+
+    # Otherwise show overview page
+    title = script.get("title", script_name)
+    status = script.get("status", "draft")
+    duration = script.get("duration_target", "?")
+    thumb = script.get("thumbnail_concept", "")
+    desc = script.get("description_template", "")
+    hashtags = script.get("hashtags", "")
+    segments = script.get("segments", [])
+
+    # Read guide if exists
+    guide_path = pdir / "GUIDE_PRODUCTION.md"
+    guide_excerpt = ""
+    if guide_path.exists():
+        raw = guide_path.read_text(encoding="utf-8")
+        # First 3000 chars as excerpt
+        guide_excerpt = raw[:3000].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+    # List all scripts for navigation
+    scripts_dir = pdir / "scripts"
+    all_scripts = []
+    if scripts_dir.exists():
+        for sf in sorted(scripts_dir.glob("*.json")):
+            sname = sf.stem.replace("script_", "")
+            try:
+                sdata = json.loads(sf.read_text(encoding="utf-8"))
+                stitle = sdata.get("title", sname)
+                sstatus = sdata.get("status", "")
+            except Exception:
+                stitle, sstatus = sname, ""
+            active = "active" if sname == script_name else ""
+            badge_cls = "ml-status-ready" if sstatus == "ready" else "ml-status-wip" if sstatus == "wip" else "ml-status-draft"
+            all_scripts.append(f'<a href="/storyboard?project={project_id}&script={sname}" class="ml-nav-item {active}"><span class="{badge_cls}">{sstatus or "draft"}</span> {stitle[:50]}</a>')
+    nav_html = "\n".join(all_scripts)
+
+    # Segments text preview
+    seg_html = ""
+    for si, seg in enumerate(segments):
+        seg_html += f'<div class="ml-seg">§{si+1} — {seg.get("text", "")[:200]}</div>'
+
+    status_color = "#22c55e" if status == "ready" else "#f59e0b" if status == "wip" else "#6e7681"
+
+    return f"""<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<title>Micro-Learning — {title}</title>
+<style>
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }}
+  .nav {{ padding: 8px 16px; background: #161b22; display: flex; gap: 16px; align-items: center; border-bottom: 1px solid #30363d; }}
+  .nav a {{ color: #58a6ff; text-decoration: none; font-size: 0.85em; }}
+  .ml-layout {{ display: flex; max-width: 1400px; margin: 0 auto; }}
+  .ml-sidebar {{ width: 280px; padding: 12px; background: #161b22; border-right: 1px solid #30363d; min-height: calc(100vh - 40px); overflow-y: auto; }}
+  .ml-sidebar h3 {{ font-size: 0.8em; color: #8b949e; text-transform: uppercase; margin-bottom: 8px; }}
+  .ml-nav-item {{ display: block; padding: 6px 10px; margin: 2px 0; border-radius: 6px; color: #c9d1d9; text-decoration: none; font-size: 0.8em; }}
+  .ml-nav-item:hover {{ background: #21262d; }}
+  .ml-nav-item.active {{ background: #1f6feb33; border-left: 3px solid #58a6ff; }}
+  .ml-status-draft {{ font-size: 0.65em; padding: 1px 5px; border-radius: 4px; background: #30363d; color: #8b949e; margin-right: 6px; }}
+  .ml-status-wip {{ font-size: 0.65em; padding: 1px 5px; border-radius: 4px; background: #f59e0b33; color: #f59e0b; margin-right: 6px; }}
+  .ml-status-ready {{ font-size: 0.65em; padding: 1px 5px; border-radius: 4px; background: #22c55e33; color: #22c55e; margin-right: 6px; }}
+  .ml-main {{ flex: 1; padding: 20px; overflow-y: auto; }}
+  .ml-header {{ margin-bottom: 20px; }}
+  .ml-title {{ font-size: 1.6em; font-weight: 700; color: #fff; }}
+  .ml-meta {{ display: flex; gap: 16px; margin-top: 8px; font-size: 0.8em; color: #8b949e; }}
+  .ml-meta span {{ padding: 2px 8px; border-radius: 4px; background: #21262d; }}
+  .ml-section {{ margin: 16px 0; padding: 14px; background: #161b22; border-radius: 8px; border: 1px solid #30363d; }}
+  .ml-section-title {{ font-size: 0.85em; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; border-bottom: 1px solid #21262d; padding-bottom: 6px; }}
+  .ml-thumb {{ font-size: 0.85em; color: #f59e0b; line-height: 1.5; }}
+  .ml-desc {{ font-size: 0.8em; color: #c9d1d9; white-space: pre-line; line-height: 1.6; max-height: 300px; overflow-y: auto; }}
+  .ml-tags {{ font-size: 0.75em; color: #58a6ff; margin-top: 8px; }}
+  .ml-seg {{ padding: 6px 10px; margin: 4px 0; background: #0d1117; border-radius: 4px; font-size: 0.8em; border-left: 3px solid #58a6ff; }}
+  .ml-guide {{ font-family: monospace; font-size: 0.72em; color: #8b949e; white-space: pre-wrap; line-height: 1.5; max-height: 500px; overflow-y: auto; }}
+</style>
+</head><body>
+<div class="nav">
+  <a href="/">← Index</a>
+  <a href="/storyboard?project={project_id}&script={script_name}" style="font-weight:bold; color:#fff">Micro-Learning</a>
+  <a href="/status">Status</a>
+</div>
+<div class="ml-layout">
+  <div class="ml-sidebar">
+    <h3>Épisodes</h3>
+    {nav_html}
+  </div>
+  <div class="ml-main">
+    <div class="ml-header">
+      <div class="ml-title">{title}</div>
+      <div class="ml-meta">
+        <span style="color:{status_color}">{status}</span>
+        <span>Durée: {duration}</span>
+        <span>Script: {script_name}</span>
+      </div>
+    </div>
+
+    {'<div class="ml-section"><div class="ml-section-title">Concept Thumbnail</div><div class="ml-thumb">' + thumb + '</div></div>' if thumb else ''}
+
+    {'<div class="ml-section"><div class="ml-section-title">Description YouTube</div><div class="ml-desc">' + desc.replace(chr(10), "<br>") + '</div><div class="ml-tags">' + hashtags + '</div></div>' if desc else ''}
+
+    {'<div class="ml-section"><div class="ml-section-title">Segments (' + str(len(segments)) + ')</div>' + seg_html + '</div>' if seg_html else ''}
+
+    {'<div class="ml-section"><div class="ml-section-title">Guide de Production (extrait)</div><div class="ml-guide">' + guide_excerpt + '</div></div>' if guide_excerpt else ''}
+  </div>
+</div>
 </body></html>"""
 
 
@@ -897,7 +1531,15 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             project = params.get("project", [""])[0]
             script = params.get("script", [""])[0]
             if project and script:
-                html = generate_storyboard_html(project, script)
+                # Route to LinkedIn viewer if project_type is "linkedin"
+                pdir = PROJECTS_DIR / project
+                config = json.loads((pdir / "config.json").read_text(encoding="utf-8")) if (pdir / "config.json").exists() else {}
+                if config.get("project_type") == "linkedin":
+                    html = generate_linkedin_html(project, script)
+                elif config.get("project_type") == "microlearning":
+                    html = generate_microlearning_html(project, script)
+                else:
+                    html = generate_storyboard_html(project, script)
                 self._send_html(html)
             else:
                 self._send_html("<h1>Missing project or script parameter</h1>")
@@ -932,6 +1574,31 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                                       asset_type, notes, fix_action)
                 else:
                     update_verdict(tracking, episode, line, variant, verdict, asset_type)
+
+                # Save version info on EVERY verdict (approved + rejected)
+                version = data.get("version", "")
+                version_file = data.get("version_file", "")
+                from shared.tracking import get_line_data
+                line_data = get_line_data(tracking, episode, line)
+                if version and verdict:
+                    vkey = f"verdict_{variant}_{asset_type}"
+                    line_data[f"{vkey}_version"] = version
+                    line_data[f"{vkey}_file"] = version_file
+                    if verdict in ("approved", "passable"):
+                        line_data[f"selected_{asset_type}_version"] = version
+                        line_data[f"selected_{asset_type}_file"] = version_file
+
+                # Save lineage (sources) from asset_registry on video approval/passable
+                if verdict in ("approved", "passable") and asset_type == "video" and version_file:
+                    try:
+                        from shared.asset_registry import AssetRegistry
+                        registry = AssetRegistry(project)
+                        rel = version_file.replace(f"projects/{project}/", "")
+                        asset_entry = registry.get_latest(rel)
+                        if asset_entry and asset_entry.get("sources"):
+                            line_data[f"selected_{asset_type}_sources"] = asset_entry["sources"]
+                    except Exception:
+                        pass  # registry lookup is best-effort
 
                 save_tracking(project, tracking)
 

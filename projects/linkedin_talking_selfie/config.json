@@ -1,5 +1,6 @@
 {
   "project_id": "linkedin_talking_selfie",
+  "project_type": "linkedin",
   "title": "LinkedIn Talking Selfie",
   "description": "Takes a LinkedIn post (selfie image + text) and makes the person 'say' the text in a video via LTX audio-conditioned generation.",
 

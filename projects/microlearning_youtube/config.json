@@ -1,0 +1,39 @@
+{
+  "project_id": "microlearning_youtube",
+  "project_type": "microlearning",
+  "title": "Micro-Learning YouTube",
+  "description": "Chaîne YouTube de micro-learning sur la santé mentale, le bien-être et les life-hacks cérébraux. Illustrations bonhommes bâtons + infographies dessin tablette. Vidéos 3-6 min. Style 'Chaque jour compte'.",
+
+  "format": "horizontal",
+  "resolution": "1920x1080",
+
+  "inspiration": {
+    "channel": "Chaque jour compte",
+    "url": "https://www.youtube.com/@Chaquejourcompte-t7q7s",
+    "style": "Stick-figure whiteboard animation, narration voiceover, no face"
+  },
+
+  "pipeline": [
+    "1. Script: hook + 3-10 points + conclusion + CTA",
+    "2. Storyboard: 1 illustration par point clé (stick-figure style)",
+    "3. TTS: voix française naturelle, tutoiement, rythme podcast",
+    "4. Animation: whiteboard / doodle (images + transitions)",
+    "5. Thumbnail: AVANT/APRES ou contraste, 3 couleurs max",
+    "6. Export: 1080p, 3-6 min, sous-titres FR hardcoded"
+  ],
+
+  "tts_default": {
+    "backend": "qwen3",
+    "instruct": "Un jeune homme français de 25 ans, voix chaude et engageante, comme s'il parlait à un ami. Ton direct, tutoiement systématique, rythme naturel avec pauses. Pas de ton 'prof' ni corporate — authentique et bienveillant.",
+    "temperature": 0.95,
+    "seed": 500
+  },
+
+  "notes": [
+    "Style visuel: stick-figures dessinés, fond beige/papier, noir + rouge (négatif) + vert (positif) + jaune (highlight)",
+    "Durée cible: 3-6 minutes (sweet spot pour completion rate + algorithme)",
+    "Fréquence: 2 vidéos/semaine minimum pour la croissance",
+    "Audience: 16-28 ans francophones, étudiants et jeunes pros",
+    "Titres: listes numérotées + promesse concrète + tutoiement"
+  ]
+}

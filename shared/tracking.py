@@ -94,10 +94,10 @@ def update_verdict(
     line_data = ep["lines"][line_key]
     verdict_key = f"verdict_{variant}_{asset_type}"
 
-    # Clear other approvals for this line+asset_type if approving (only 1 approved per type)
-    if verdict == "approved":
+    # Clear other approvals/passables for this line+asset_type if selecting (only 1 selected per type)
+    if verdict in ("approved", "passable"):
         for key in list(line_data.keys()):
-            if key.endswith(f"_{asset_type}") and key.startswith("verdict_") and line_data[key] == "approved":
+            if key.endswith(f"_{asset_type}") and key.startswith("verdict_") and line_data[key] in ("approved", "passable"):
                 line_data[key] = None
 
     if verdict:
@@ -107,8 +107,8 @@ def update_verdict(
         line_data.pop(verdict_key, None)
         line_data.pop(f"{verdict_key}_timestamp", None)
 
-    # Update selection based on verdict
-    if verdict == "approved":
+    # Update selection based on verdict (approved or passable both select the variant)
+    if verdict in ("approved", "passable"):
         line_data[f"selected_{asset_type}"] = variant
 
     return tracking
@@ -225,6 +225,12 @@ def get_pending_fixes(tracking: dict, episode: str = "") -> list:
                         })
 
     return sorted(fixes, key=lambda f: (f["episode"], f["line"]))
+
+
+def get_line_data(tracking: dict, episode: str, line: int) -> dict:
+    """Get the full line data dict for a line."""
+    ep = tracking.get("episodes", {}).get(episode, {})
+    return ep.get("lines", {}).get(str(line), {})
 
 
 def mark_fix_done(

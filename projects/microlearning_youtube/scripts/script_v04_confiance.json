@@ -1,0 +1,91 @@
+{
+  "episode": "v04",
+  "title": "Pourquoi ton cerveau te dit que tu es nul (et comment le faire taire)",
+  "status": "draft",
+  "duration_target": "4-5 min",
+  "thumbnail_concept": "Bonhomme bâton avec un mini-bonhomme bâton sur son épaule qui lui crie dessus (rouge, bulle 'NUL!'). De l'autre côté, un bouclier vert. Texte 'IMPOSTEUR' barré en jaune.",
+
+  "description_template": "T'as réussi un truc.\nMais au fond de toi, tu te dis que c'est de la chance.\nQue bientôt, tout le monde va se rendre compte que t'es pas à la hauteur.\n\nC'est pas de l'humilité. C'est le syndrome de l'imposteur.\nEt 70% des gens le vivent au moins une fois dans leur vie.\n\nDans cette vidéo, je t'explique pourquoi ton cerveau fait ça, et 4 techniques pour reprendre confiance :\n\n✅ Le journal de preuves\n✅ La technique du 'et alors ?'\n✅ Le recadrage de l'échec\n✅ La règle du 10-10-10\n\n🧠 Ton cerveau a un biais de négativité : il retient 1 échec et oublie 10 succès. C'est un mécanisme de survie, pas la réalité.\n\n💬 Dis-moi en commentaire : dans quel domaine tu te sens imposteur ?\n\n🔔 Abonne-toi pour hacker ton cerveau chaque semaine !",
+
+  "hashtags": "#confianceensoi #syndromeimposteur #santementale #brainhack #estime #psychologie #bienetre #mindset #developpementpersonnel #microlearning",
+
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "HOOK — Bonhomme bâton sur un podium, trophée à la main, mais bulle de pensée 'je mérite pas d'être là'",
+      "image_prompt": "Hand-drawn stick figure standing on a winner's podium with a trophy, but looking terrified. Thought bubble: 'Ils vont découvrir que je suis nul'. Crowd of stick figures below clapping. Contrast: external success vs internal terror. Beige paper doodle. Red thought bubble, green podium.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "T'as été promu, ou t'as réussi un exam, ou quelqu'un t'a fait un compliment. Et au lieu d'être content, t'as cette petite voix qui dit : 'c'est de la chance, bientôt ils vont se rendre compte'. Ça s'appelle le syndrome de l'imposteur. Et 70% des gens le vivent. Dans cette vidéo, je vais te montrer pourquoi ton cerveau te fait ça, et comment le faire taire."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "EXPLICATION — Le biais de négativité, balance avec 1 échec (lourd) vs 10 succès (légers)",
+      "image_prompt": "Hand-drawn balance scale on beige paper. Left pan: one heavy stone labeled 'ÉCHEC' in red, weighing down heavily. Right pan: ten small trophies labeled 'SUCCÈS' in green, floating up light. Stick figure confused below. Title: 'BIAIS DE NÉGATIVITÉ' in bold. Arrow: 'x5 impact'. Clean infographic doodle.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ton cerveau a un biais de négativité. C'est prouvé : une expérience négative a 5 fois plus d'impact qu'une positive. C'est un mécanisme de survie. Il y a 100 000 ans, retenir l'échec te sauvait la vie. Aujourd'hui, ça te donne juste l'impression d'être nul. Résultat : tu oublies tes 50 succès et tu te focalises sur le seul truc qui a pas marché. C'est pas la réalité. C'est un bug de ton logiciel."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "TECHNIQUE 1 — Journal de preuves, bonhomme bâton qui écrit ses succès dans un carnet",
+      "image_prompt": "Hand-drawn stick figure writing in a notebook labeled 'MES PREUVES'. The notebook shows a list: checkmarks with 'Exam réussi', 'Projet livré', 'Compliment du boss'. Brain above with green '+' appearing. Beige paper doodle. Title: 'JOURNAL DE PREUVES' highlighted yellow.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Technique numéro un : le journal de preuves. Chaque soir, tu notes 3 choses que t'as bien faites dans la journée. Pas des trucs incroyables. Juste des preuves que t'es compétent. T'as aidé un collègue. T'as fini un exercice. T'as tenu ton engagement. Ton cerveau oublie tes succès ? OK, tu les notes. Et quand la petite voix revient, tu ouvres le carnet et tu lui montres les preuves."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "TECHNIQUE 2 — Le 'et alors ?', cascade de peurs qui diminuent à chaque 'et alors ?'",
+      "image_prompt": "Hand-drawn cascade/waterfall diagram on beige paper. Top: big scary thought 'ILS VONT VOIR QUE JE SUIS NUL' (red, big). Arrow down: 'Et alors?' → 'Ils me jugeront' (smaller, orange). Arrow: 'Et alors?' → 'Je chercherai autre chose' (smaller, yellow). Arrow: 'Et alors?' → 'Ça ira' (small, green). Stick figure calming down at each step.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Technique numéro deux : la cascade du 'et alors ?'. Quand la peur arrive, tu te poses la question : et alors ? 'Ils vont découvrir que je suis pas aussi bon.' Et alors ? 'Ils vont me juger.' Et alors ? 'Je devrai prouver que je peux m'améliorer.' Et alors ? 'Je m'améliorerai.' Tu vois ? À chaque étape, la peur diminue. Parce que le scénario catastrophe dans ta tête est toujours 10 fois pire que la réalité."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "TECHNIQUE 3 — L'échec comme data, bonhomme bâton scientifique qui analyse ses échecs au microscope",
+      "image_prompt": "Hand-drawn stick figure in a lab coat looking at 'ÉCHEC' through a magnifying glass. What he sees: 'LEÇON 1', 'LEÇON 2', 'LEÇON 3' (green labels). Beige paper doodle. Title: 'ÉCHEC = DATA' highlighted yellow. Red X transforming into green lightbulb.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Technique numéro trois : recadrer l'échec en data. Un échec, c'est pas une preuve que t'es nul. C'est de l'information. Le scientifique qui rate une expérience, il dit pas 'je suis nul'. Il dit 'OK, ça marche pas comme ça, essayons autrement'. Chaque échec te donne des données que le succès ne te donnera jamais. Les gens qui réussissent n'échouent pas moins. Ils analysent mieux."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "TECHNIQUE 4 — Le 10-10-10, trois horloges montrant 10 minutes, 10 mois, 10 ans",
+      "image_prompt": "Hand-drawn three clocks in a row on beige paper. First: '10 MINUTES' with stressed stick figure (red). Second: '10 MOIS' with neutral stick figure (yellow). Third: '10 ANS' with laughing stick figure (green). Arrow flowing left to right: 'PERSPECTIVE'. Title: '10-10-10' highlighted yellow.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Et technique numéro quatre : la règle du 10-10-10. Quand t'as peur de te planter, demande-toi : est-ce que ça comptera dans 10 minutes ? Probablement. Dans 10 mois ? Peut-être un peu. Dans 10 ans ? Certainement pas. La plupart des trucs qui te paralysent aujourd'hui, tu ne t'en souviendras même pas dans un an. Et cette perspective, elle libère."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "RÉCAP + CTA — Les 4 techniques en liste, bonhomme bâton confiant avec cape",
+      "image_prompt": "Hand-drawn checklist on beige paper. 4 items with green checkmarks: 'JOURNAL DE PREUVES', 'ET ALORS ?', 'ÉCHEC = DATA', '10-10-10'. Confident stick figure with tiny cape, standing tall. Brain glowing green above. Text: 'TU ES À TA PLACE' in bold green. Clean doodle.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "On récap. Un : note tes preuves de compétence chaque soir. Deux : la cascade du 'et alors ?' pour dégonfler la peur. Trois : traite tes échecs comme de la data, pas comme des verdicts. Et quatre : le 10-10-10 pour retrouver la perspective. La petite voix qui te dit que t'es nul, c'est pas la vérité. C'est un vieux logiciel de survie qui tourne encore. Et maintenant, tu sais comment le mettre à jour. Dis-moi en commentaire dans quel domaine tu te sens imposteur. Et abonne-toi pour hacker ton cerveau chaque semaine."
+        }
+      ]
+    }
+  ]
+}

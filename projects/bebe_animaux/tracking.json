@@ -1,6 +1,6 @@
 {
   "project_id": "bebe_animaux",
-  "last_updated": "2026-04-03T07:05:23.338194",
+  "last_updated": "2026-04-05T23:09:24.180890",
   "voices": {},
   "episodes": {
     "s01e01": {
@@ -8,79 +8,199 @@
       "lines": {
         "0": {
           "verdict_B_image": "approved",
-          "selected_image": "B"
+          "selected_image": "B",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T12:53:46.556285",
+          "selected_video": "A",
+          "selected_video_version": "v5c",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/000_luna_ltx_v5_clean.mp4"
         },
         "1": {
           "verdict_C_image": "approved",
-          "selected_image": "C"
+          "selected_image": "C",
+          "verdict_A_video_notes": "Luna a une montre qui apparait, hallucination",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T13:00:27.430476",
+          "selected_video": "A",
+          "selected_video_version": "v3c",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/001_luna_ltx_v3_clean.mp4"
         },
         "2": {
           "verdict_B_image": "approved",
-          "selected_image": "B"
+          "selected_image": "B",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T12:54:16.696894",
+          "selected_video": "A",
+          "selected_video_version": "v5c",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/002_luna_ltx_v5_clean.mp4"
         },
         "3": {
           "verdict_B_image": "approved",
-          "selected_image": "B"
+          "selected_image": "B",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T12:54:43.268002",
+          "selected_video": "A",
+          "selected_video_version": "v4",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/003_luna_ltx_v4.mp4"
         },
         "4": {
           "verdict_C_image": "approved",
-          "selected_image": "C"
+          "selected_image": "C",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T12:56:08.618561",
+          "selected_video": "A",
+          "selected_video_version": "v5c",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/004_pepper_ltx_v5_clean.mp4"
         },
         "5": {
           "verdict_C_image": "approved",
-          "selected_image": "C"
+          "selected_image": "C",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T12:57:18.875518",
+          "selected_video": "A",
+          "selected_video_version": "v3",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/005_pepper_ltx_v3.mp4"
         },
         "6": {
           "verdict_B_image": "approved",
-          "selected_image": "B"
+          "selected_image": "B",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T13:23:31.226917",
+          "selected_video": "A",
+          "verdict_A_video_version": "v5c",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s01e01/006_kiwi_ltx_v5_clean.mp4",
+          "selected_video_version": "v5c",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/006_kiwi_ltx_v5_clean.mp4"
         },
         "7": {
           "verdict_C_image": "approved",
-          "selected_image": "C"
+          "selected_image": "C",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T13:23:32.081885",
+          "selected_video": "A",
+          "verdict_A_video_version": "v5c",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s01e01/007_kiwi_ltx_v5_clean.mp4",
+          "selected_video_version": "v5c",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/007_kiwi_ltx_v5_clean.mp4"
         },
         "8": {
           "verdict_B_image": "approved",
-          "selected_image": "B"
+          "selected_image": "B",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T14:38:32.547635",
+          "verdict_A_video_version": "v8",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s01e01/008_luna_ltx_v8.mp4",
+          "selected_video": "A",
+          "selected_video_version": "v8",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/008_luna_ltx_v8.mp4",
+          "selected_video_sources": [
+            "segments/s01e01/scene_05_v5.png",
+            "segments/s01e01/008_luna_padded_v5.wav"
+          ]
         },
         "9": {
-          "verdict_C_image": "approved",
-          "selected_image": "C"
+          "verdict_C_image": null,
+          "selected_image": "A",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T15:37:29.733765",
+          "selected_video": "A",
+          "verdict_A_video_version": "v7",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s01e01/009_mango_ltx_v7.mp4",
+          "selected_video_version": "v7",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/009_mango_ltx_v7.mp4",
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-03T15:21:21.971121",
+          "verdict_A_image_version": "v6",
+          "verdict_A_image_file": "projects/bebe_animaux/segments/s01e01/scene_05_v6.png",
+          "selected_image_version": "v6",
+          "selected_image_file": "projects/bebe_animaux/segments/s01e01/scene_05_v6.png",
+          "selected_video_sources": [
+            "segments/s01e01/scene_05_v6.png",
+            "segments/s01e01/009_mango_padded_v5.wav"
+          ]
         },
         "12": {
           "verdict_B_image": "approved",
-          "selected_image": "B"
+          "selected_image": "B",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T13:23:50.456217",
+          "selected_video": "A",
+          "verdict_A_video_version": "v5c",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s01e01/012_kiwi_ltx_v5_clean.mp4",
+          "selected_video_version": "v5c",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/012_kiwi_ltx_v5_clean.mp4"
         },
         "13": {
-          "verdict_C_image": "approved",
-          "selected_image": "C",
-          "verdict_A_video": "rejected",
-          "verdict_A_video_timestamp": "2026-04-03T03:26:07.231441",
-          "verdict_A_video_notes": "Kiwi seul dans image source, devrait etre au premier plan avec Luna derriere",
+          "verdict_C_image": null,
+          "selected_image": "A",
+          "verdict_A_video_notes": "bouche kiwi ne bouge pas assez, refaire image avec bouche plus evidente",
           "verdict_A_video_fix_action": "Nouveau prompt image: Kiwi IN THE FOREGROUND speaking bravely, Luna behind on bench. Puis re-gen LTX.",
           "verdict_A_video_fix_status": "done",
-          "verdict_A_video_fix_done_at": "2026-04-03T07:05:23.338187"
+          "verdict_A_video_fix_done_at": "2026-04-03T07:05:23.338187",
+          "verdict_A_video": "passable",
+          "verdict_A_video_timestamp": "2026-04-03T15:10:48.865090",
+          "selected_video": "A",
+          "verdict_A_video_version": "v6",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s01e01/013_kiwi_ltx_v6.mp4",
+          "selected_video_version": "v5c",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/013_kiwi_ltx_v5_clean.mp4",
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-05T21:46:52.516958",
+          "verdict_A_image_version": "v5",
+          "verdict_A_image_file": "projects/bebe_animaux/segments/s01e01/scene_07_v5.png",
+          "selected_image_version": "v5",
+          "selected_image_file": "projects/bebe_animaux/segments/s01e01/scene_07_v5.png"
         },
         "14": {
           "verdict_B_image": "approved",
-          "selected_image": "B"
+          "selected_image": "B",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T13:23:54.193638",
+          "selected_video": "A",
+          "verdict_A_video_version": "v5c",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s01e01/014_luna_ltx_v5_clean.mp4",
+          "selected_video_version": "v5c",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/014_luna_ltx_v5_clean.mp4"
         },
         "15": {
           "verdict_C_image": "approved",
           "selected_image": "C",
-          "verdict_A_video": "rejected",
-          "verdict_A_video_timestamp": "2026-04-03T03:26:07.231452",
           "verdict_A_video_notes": "Relay-frame utilise au lieu de image C selectionnee pour le confessionnal Luna",
           "verdict_A_video_fix_action": "Forcer image C comme input LTX (pas relay-frame). Re-gen LTX.",
           "verdict_A_video_fix_status": "done",
-          "verdict_A_video_fix_done_at": "2026-04-03T07:05:23.338192"
+          "verdict_A_video_fix_done_at": "2026-04-03T07:05:23.338192",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T13:24:11.180468",
+          "selected_video": "A",
+          "verdict_A_video_version": "v5c",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s01e01/015_luna_ltx_v5_clean.mp4",
+          "selected_video_version": "v5c",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/015_luna_ltx_v5_clean.mp4"
         },
         "10": {
           "verdict_A_image": "approved",
-          "selected_image": "A"
+          "selected_image": "A",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T13:23:45.215101",
+          "selected_video": "A",
+          "verdict_A_video_version": "v3c",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s01e01/010_pepper_ltx_v3_clean.mp4",
+          "selected_video_version": "v3c",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/010_pepper_ltx_v3_clean.mp4",
+          "selected_video_sources": [
+            "segments/s01e01/010_pepper_padded_v3.wav"
+          ]
         },
         "11": {
           "verdict_B_image": "approved",
-          "selected_image": "B"
+          "selected_image": "B",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T13:23:47.113456",
+          "selected_video": "A",
+          "verdict_A_video_version": "v5c",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s01e01/011_pepper_ltx_v5_clean.mp4",
+          "selected_video_version": "v5c",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/011_pepper_ltx_v5_clean.mp4"
         }
       },
       "global_status": "in_progress"
@@ -90,20 +210,233 @@
       "lines": {
         "0": {
           "verdict_A_video": "approved",
-          "selected_video": "A"
+          "selected_video": "A",
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-03T15:25:12.013405",
+          "selected_image": "A",
+          "verdict_A_video_timestamp": "2026-04-05T23:00:50.730594"
         },
         "1": {
           "verdict_B_image": null,
           "selected_image": "C",
-          "verdict_C_image": "approved"
+          "verdict_C_image": "approved",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-05T23:09:24.180865",
+          "selected_video": "A",
+          "verdict_A_video_version": "v3",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s00e01_presentation/001_luna_ltx_v3.mp4",
+          "selected_video_version": "v3",
+          "selected_video_file": "projects/bebe_animaux/segments/s00e01_presentation/001_luna_ltx_v3.mp4"
         },
         "9": {
-          "verdict_A_video": "rejected",
-          "verdict_A_video_timestamp": "2026-04-03T03:26:07.231455",
-          "verdict_A_video_notes": "Audio et video coupent trop tot, manque padding fin",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-05T21:42:03.931958",
+          "verdict_A_video_notes": "ancienne voix",
           "verdict_A_video_fix_action": "Re-padder audio +0.5s fin, re-generer LTX avec audio padde",
           "verdict_A_video_fix_status": "done",
-          "verdict_A_video_fix_done_at": "2026-04-03T07:05:23.338193"
+          "verdict_A_video_fix_done_at": "2026-04-03T07:05:23.338193",
+          "selected_video": "A",
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-03T15:24:15.086151",
+          "selected_image": "B",
+          "verdict_A_video_version": "v2",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s00e01_presentation/009_mango_ltx_v2.mp4",
+          "selected_video_version": "v2",
+          "selected_video_file": "projects/bebe_animaux/segments/s00e01_presentation/009_mango_ltx_v2.mp4",
+          "selected_video_sources": [
+            "segments/s00e01_optionB_seeds/scene_10.png",
+            "segments/s00e01_presentation/009_mango_padded_v2.wav"
+          ]
+        },
+        "2": {
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-03T14:12:38.158248",
+          "selected_image": "B",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-05T23:09:24.180888",
+          "selected_video": "A",
+          "verdict_A_video_version": "v3",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s00e01_presentation/002_luna_ltx_v3.mp4",
+          "selected_video_version": "v3",
+          "selected_video_file": "projects/bebe_animaux/segments/s00e01_presentation/002_luna_ltx_v3.mp4"
+        },
+        "6": {
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T14:23:03.559919",
+          "selected_video": "A",
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-03T15:24:38.837703",
+          "selected_image": "B"
+        },
+        "7": {
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T14:23:10.223371",
+          "selected_video": "A",
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-03T15:24:40.549764",
+          "selected_image": "C"
+        },
+        "8": {
+          "verdict_B_video": null,
+          "verdict_B_video_timestamp": "2026-04-03T14:23:11.002411",
+          "selected_video": "A",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-03T14:23:14.578902",
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-03T15:24:36.402667",
+          "selected_image": "C"
+        },
+        "10": {
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-05T21:42:25.322628",
+          "verdict_A_video_notes": "ancienne voix",
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-03T15:24:20.741722",
+          "selected_image": "A",
+          "selected_video": "A",
+          "verdict_A_video_version": "v2",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s00e01_presentation/010_mango_ltx_v2.mp4",
+          "selected_video_version": "v2",
+          "selected_video_file": "projects/bebe_animaux/segments/s00e01_presentation/010_mango_ltx_v2.mp4",
+          "selected_video_sources": [
+            "segments/s00e01_presentation/scene_04.png",
+            "segments/s00e01_presentation/010_mango_padded_v2.wav"
+          ]
+        },
+        "11": {
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-05T21:42:34.813543",
+          "verdict_A_video_notes": "ancienne voix",
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-03T15:24:24.697757",
+          "selected_image": "C",
+          "selected_video": "A",
+          "verdict_A_video_version": "v2",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s00e01_presentation/011_mango_ltx_v2.mp4",
+          "selected_video_version": "v2",
+          "selected_video_file": "projects/bebe_animaux/segments/s00e01_presentation/011_mango_ltx_v2.mp4",
+          "selected_video_sources": [
+            "segments/s00e01_optionC_poses/scene_12.png",
+            "segments/s00e01_presentation/011_mango_padded_v2.wav"
+          ]
+        },
+        "5": {
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-03T15:24:48.257747",
+          "selected_image": "C",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-05T21:40:09.693220",
+          "verdict_A_video_notes": "ancienne voix",
+          "selected_video": "A",
+          "verdict_A_video_version": "v2",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s00e01_presentation/005_kiwi_ltx_v2.mp4",
+          "selected_video_version": "v2",
+          "selected_video_file": "projects/bebe_animaux/segments/s00e01_presentation/005_kiwi_ltx_v2.mp4",
+          "selected_video_sources": [
+            "segments/s00e01_optionC_poses/scene_06.png",
+            "segments/s00e01_presentation/005_kiwi_padded_v2.wav"
+          ]
+        },
+        "3": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-03T15:25:02.438988",
+          "selected_image": "A",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-05T21:41:21.983914",
+          "verdict_A_video_notes": "ancienne voix",
+          "selected_video": "A",
+          "verdict_A_video_version": "v2",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s00e01_presentation/003_kiwi_ltx_v2.mp4",
+          "selected_video_version": "v2",
+          "selected_video_file": "projects/bebe_animaux/segments/s00e01_presentation/003_kiwi_ltx_v2.mp4",
+          "selected_video_sources": [
+            "segments/s00e01_presentation/scene_02.png",
+            "segments/s00e01_presentation/003_kiwi_padded_v2.wav"
+          ]
+        },
+        "4": {
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-03T15:25:05.790344",
+          "selected_image": "C",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-05T21:41:54.822241",
+          "verdict_A_video_notes": "ancienne voix",
+          "selected_video": "A",
+          "verdict_A_video_version": "v2",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s00e01_presentation/004_kiwi_ltx_v2.mp4",
+          "selected_video_version": "v2",
+          "selected_video_file": "projects/bebe_animaux/segments/s00e01_presentation/004_kiwi_ltx_v2.mp4",
+          "selected_video_sources": [
+            "segments/s00e01_optionC_poses/scene_05.png",
+            "segments/s00e01_presentation/004_kiwi_padded_v2.wav"
+          ]
+        }
+      },
+      "global_status": "in_progress"
+    },
+    "s01e02": {
+      "title": "",
+      "lines": {
+        "10": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-05T21:48:15.321413",
+          "selected_image": "A"
+        },
+        "11": {
+          "verdict_A_image": "passable",
+          "verdict_A_image_timestamp": "2026-04-05T22:02:34.388556",
+          "selected_image": "A"
+        },
+        "8": {
+          "selected_image": "A",
+          "verdict_A_image": "passable",
+          "verdict_A_image_timestamp": "2026-04-05T22:02:29.062075"
+        },
+        "6": {
+          "verdict_A_image": "rejected",
+          "verdict_A_image_timestamp": "2026-04-05T22:02:20.203034",
+          "verdict_A_image_notes": "Luna doit être une lapine, c'est une humaine sur cette proposition"
+        },
+        "7": {
+          "verdict_A_image": "rejected",
+          "verdict_A_image_timestamp": "2026-04-05T22:02:23.282700",
+          "verdict_A_image_notes": "Luna doit être une lapine, c'est une humaine sur cette proposition"
+        },
+        "9": {
+          "verdict_A_image": "passable",
+          "verdict_A_image_timestamp": "2026-04-05T22:02:29.875722",
+          "selected_image": "A"
+        },
+        "12": {
+          "verdict_A_image": "rejected",
+          "verdict_A_image_timestamp": "2026-04-05T22:02:40.341769",
+          "verdict_A_image_notes": "Luna doit être une lapine, c'est une humaine sur cette proposition"
+        },
+        "13": {
+          "verdict_A_image": "rejected",
+          "verdict_A_image_timestamp": "2026-04-05T22:02:43.488397",
+          "verdict_A_image_notes": "Luna doit être une lapine, c'est une humaine sur cette proposition"
+        },
+        "0": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-05T22:03:34.654909",
+          "selected_image": "A",
+          "verdict_A_video": "approved",
+          "verdict_A_video_timestamp": "2026-04-05T22:34:09.021532",
+          "selected_video": "A"
+        },
+        "2": {
+          "verdict_A_image": "rejected",
+          "verdict_A_image_timestamp": "2026-04-05T22:04:43.820251",
+          "verdict_A_image_notes": "Luna doit être une lapine, c'est une humaine sur cette proposition. Le reste est excellent (positions des autres personnages autour de luna) mais on peut les mettre un peux plus de dos pour moins voir leur bouche (et voir uniquement celle de Luna)."
+        },
+        "4": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-05T22:04:49.748450",
+          "selected_image": "A",
+          "verdict_A_video": "passable",
+          "verdict_A_video_timestamp": "2026-04-05T22:33:54.208032",
+          "selected_video": "A"
         }
       },
       "global_status": "in_progress"

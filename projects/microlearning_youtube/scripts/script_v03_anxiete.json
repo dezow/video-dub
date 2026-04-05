@@ -1,0 +1,91 @@
+{
+  "episode": "v03",
+  "title": "Tu penses trop ? Ton cerveau te piège (voici comment l'arrêter)",
+  "status": "draft",
+  "duration_target": "4-5 min",
+  "thumbnail_concept": "Bonhomme bâton avec une tête énorme remplie de spirales et de texte chaotique (rouge). À côté, un cerveau calme avec un interrupteur OFF (vert). Texte 'STOP' surligné jaune.",
+
+  "description_template": "Tu te couches et ton cerveau s'emballe.\nTu repenses à ce truc que t'as dit il y a 3 ans.\nTu imagines le pire pour demain.\n\nC'est pas de l'anxiété. C'est de la rumination.\nEt ton cerveau est littéralement programmé pour faire ça.\n\nDans cette vidéo, je t'explique pourquoi tu penses trop, et 4 techniques neuroscientifiques pour calmer ta tête :\n\n✅ La technique du 5-4-3-2-1 (ancrage sensoriel)\n✅ Le 'brain dump' de 5 minutes\n✅ La dissociation cognitive\n✅ Le paradoxe de l'acceptation\n\n🧠 Ton cerveau croit que ruminer = résoudre un problème. En réalité, c'est une boucle qui ne mène nulle part.\n\n💬 Dis-moi en commentaire : c'est quoi ton déclencheur de rumination ?\n\n🔔 Abonne-toi pour reprendre le contrôle de ton cerveau !",
+
+  "hashtags": "#anxiete #rumination #santementale #brainhack #bienetre #psychologie #pensees #meditation #stress #microlearning",
+
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "HOOK — Bonhomme bâton au lit dans le noir, cerveau en feu avec des pensées en spirale",
+      "image_prompt": "Hand-drawn stick figure lying in bed at night, eyes wide open. Above head: a chaotic spiral of small text, question marks, exclamation marks, swirling thoughts. Dark background (darker beige). Red glow around the thought spiral. Text: '3H DU MATIN' in small. Black ink doodle style on beige paper.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Il est 3 heures du matin. Tu devrais dormir. Mais ton cerveau, lui, il a décidé de repasser en boucle cette conversation d'il y a 6 mois. Et de t'imaginer tous les scénarios catastrophe possibles pour demain. T'es pas fou. Ton cerveau fait exactement ce pour quoi il est programmé. Et dans cette vidéo, je vais t'expliquer pourquoi il fait ça, et surtout, comment l'arrêter."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "EXPLICATION — Cerveau primitif vs cerveau moderne, le mode 'détection de menaces'",
+      "image_prompt": "Hand-drawn split image on beige paper. Left: caveman stick figure with small brain, running from a tiger. Right: modern stick figure with big brain, sitting at desk with laptop but same 'alert' face. Arrow between them labeled '100,000 ANS, MÊME CERVEAU'. Red danger triangles around both. Clean infographic doodle.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ton cerveau, il a 100 000 ans de design. Il a été conçu pour détecter les menaces. Un bruit dans les buissons ? Danger. Une ombre qui bouge ? Danger. Sauf qu'aujourd'hui, les menaces c'est plus des tigres. C'est un mail de ton boss, une remarque de ta pote, une deadline dans 3 semaines. Mais ton cerveau réagit pareil : il scanne, il analyse, il tourne en boucle. Ça s'appelle la rumination. Et ton cerveau croit qu'il résout un problème. Mais en réalité, c'est une boucle sans sortie."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "TECHNIQUE 1 — Le 5-4-3-2-1, bonhomme bâton qui touche, regarde, écoute",
+      "image_prompt": "Hand-drawn stick figure standing with eyes closed, then opening eyes. Five numbered circles around: '5 CHOSES que tu VOIS', '4 que tu TOUCHES', '3 que tu ENTENDS', '2 que tu SENS', '1 que tu GOÛTES'. Green arrows pointing from circles to stick figure. Beige paper, clean doodle. Title: '5-4-3-2-1' highlighted yellow.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Technique numéro un : l'ancrage sensoriel 5-4-3-2-1. Quand les pensées s'emballent, tu forces ton cerveau à revenir dans le présent. Tu nommes 5 choses que tu vois. 4 choses que tu peux toucher. 3 sons que tu entends. 2 odeurs. Et 1 goût. C'est simple, mais ça marche parce que ton cerveau ne peut pas ruminer ET observer en même temps. Tu le forces à changer de canal."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "TECHNIQUE 2 — Brain dump, bonhomme bâton qui vide sa tête sur papier, timer 5 min",
+      "image_prompt": "Hand-drawn stick figure with thought cloud pouring out onto a notepad through a funnel. Timer shows '5 MIN'. The notepad has messy scribbles. The head becomes lighter (yellow glow replacing red chaos). Beige paper doodle. Title: 'BRAIN DUMP' highlighted yellow.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Technique numéro deux : le brain dump de 5 minutes. Tu prends une feuille, tu mets un timer, et tu écris tout ce qui te passe par la tête. Sans filtre, sans structure, sans relire. L'idée c'est de vider le cache de ton cerveau. Tant que les pensées restent dans ta tête, elles tournent en rond. Quand tu les poses sur papier, ton cerveau les considère comme 'traitées'. Et il lâche prise."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "TECHNIQUE 3 — Dissociation cognitive, bonhomme bâton qui observe ses pensées comme des nuages",
+      "image_prompt": "Hand-drawn stick figure sitting on a hill, watching thought-clouds float by in the sky. Each cloud contains a worry word ('TRAVAIL', 'ARGENT', 'FUTUR'). The figure watches calmly, not grabbing. Arrow: 'OBSERVER ≠ CROIRE'. Beige paper, zen doodle style. Title: 'OBSERVER' highlighted yellow.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Technique numéro trois : la dissociation cognitive. Au lieu de lutter contre tes pensées, tu les observes. Comme des nuages qui passent dans le ciel. Tu te dis : 'tiens, je suis en train de penser que je vais rater mon exam'. Tu ne dis pas 'je VAIS rater mon exam'. La nuance est énorme. Tu passes de 'je suis mes pensées' à 'j'observe mes pensées'. Et quand tu observes, tu ne souffres plus."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "TECHNIQUE 4 — Le paradoxe, bonhomme bâton qui essaie de NE PAS penser à un éléphant rose vs qui accepte",
+      "image_prompt": "Hand-drawn split on beige paper. Left: stick figure pushing away a pink elephant thought bubble, sweating, 'NE PAS PENSER' in red — elephant gets BIGGER. Right: stick figure calmly saying 'OK tu es là', elephant shrinks and fades. Title: 'PARADOXE' highlighted yellow. Arrows showing the contrast.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Et technique numéro quatre : le paradoxe de l'acceptation. Essaie de ne PAS penser à un éléphant rose. Tu viens d'y penser. C'est le paradoxe : plus tu essaies de bloquer une pensée, plus elle revient fort. La solution contre-intuitive, c'est de l'accepter. Tu te dis : OK, cette pensée est là, je la note, et je continue. T'as pas besoin de la combattre pour qu'elle parte. Tu as juste besoin de ne pas la nourrir."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "RÉCAP + CTA — Les 4 techniques en liste, cerveau apaisé avec onde calme",
+      "image_prompt": "Hand-drawn checklist on beige paper. 4 items with green checkmarks: '5-4-3-2-1', 'BRAIN DUMP', 'OBSERVER', 'ACCEPTER'. Calm brain with gentle waves above (blue/green). Stick figure sleeping peacefully. Text: '3H DU MATIN → 😴' in green. Clean doodle.",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "On récap. Un : l'ancrage 5-4-3-2-1 pour revenir au présent. Deux : le brain dump pour vider le cache. Trois : observer tes pensées au lieu de les croire. Et quatre : accepter au lieu de combattre. Ton cerveau n'est pas ton ennemi. Il essaie de te protéger. Mais parfois, il a besoin que tu lui dises : c'est bon, on est en sécurité, tu peux te reposer. Dis-moi en commentaire quelle technique tu vas essayer ce soir. Et abonne-toi pour reprendre le contrôle de ta tête."
+        }
+      ]
+    }
+  ]
+}
