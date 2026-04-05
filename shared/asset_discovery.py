@@ -1,0 +1,484 @@
+"""
+shared/asset_discovery.py
+─────────────────────────
+Unified asset discovery for all project types.
+
+Scans directories with glob patterns — no hardcoded filenames.
+Auto-detects the highest version. Works for all project types.
+
+Usage:
+    from shared.asset_discovery import AssetDiscovery
+    disco = AssetDiscovery("bebe_animaux", "s01e01")
+    shots = disco.get_shots()
+    images = disco.get_images(shot_id=1)
+    voice_refs = disco.get_voice_refs()
+"""
+import json
+import os
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Optional
+
+from shared.script_schema import Shot, normalize_script
+
+ROOT = Path(__file__).resolve().parent.parent
+PROJECTS_DIR = ROOT / "projects"
+
+
+# ── Asset dataclasses ────────────────────────────────────────────────
+
+@dataclass
+class ImageAsset:
+    path: Path
+    rel: str  # relative to ROOT for serving
+    variant: str  # A, B, C, D, E, F...
+    version: str = ""  # v1, v2, v3...
+    seed: str = ""
+    style: str = ""  # doodle, notebook, svg...
+
+
+@dataclass
+class VideoAsset:
+    path: Path
+    rel: str
+    variant: str
+    version: str = ""
+    is_clean: bool = False
+
+
+@dataclass
+class AudioAsset:
+    path: Path
+    rel: str
+    name: str = ""
+    duration: float = 0
+
+
+@dataclass
+class VoiceRef:
+    path: Path
+    rel: str
+    character: str
+    color: str = "#888"
+
+
+@dataclass
+class Voice:
+    name: str
+    display: str
+    global_sample: Optional[str] = None  # rel path to global sample
+    has_per_shot: bool = False
+
+
+# ── Version sorting ──────────────────────────────────────────────────
+
+def _version_sort_key(version_str: str) -> tuple:
+    """Sort versions: v9c > v9 > v8c > v8 > ... > v1 > hdc > hd > '' """
+    m = re.match(r"v(\d+)(c?)", version_str)
+    if m:
+        return (int(m.group(1)), 1 if m.group(2) == "c" else 0)
+    if version_str == "hdc":
+        return (-1, 1)
+    if version_str == "hd":
+        return (-1, 0)
+    return (-2, 0)
+
+
+# ── Main discovery class ────────────────────────────────────────────
+
+class AssetDiscovery:
+    """Unified asset discovery for any project type."""
+
+    def __init__(self, project_id: str, script_name: str):
+        self.project_id = project_id
+        self.script_name = script_name
+        self.pdir = PROJECTS_DIR / project_id
+
+        # Load config
+        config_path = self.pdir / "config.json"
+        self.config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
+        self.project_type = self.config.get("project_type", "episode")
+        self.speakers = self.config.get("speakers", {})
+
+        # Load script
+        self.script = self._find_script()
+        self.format = "unknown"
+
+        # Find assets directory
+        self.assets_dir = self._find_assets_dir()
+
+        # Cache
+        self._shots = None
+
+    def _find_script(self) -> dict:
+        """Find and load script JSON, checking multiple locations."""
+        for path in [
+            self.pdir / "scripts" / f"{self.script_name}.json",
+            self.pdir / "scripts" / f"script_{self.script_name}.json",
+            self.pdir / f"script_{self.script_name}.json",
+            self.pdir / f"{self.script_name}.json",
+        ]:
+            if path.exists():
+                return json.loads(path.read_text(encoding="utf-8"))
+        return {}
+
+    def _find_assets_dir(self) -> Path:
+        """Find the assets directory for this script."""
+        # Check storyboards/ first, then segments/
+        for parent in ["storyboards", "segments"]:
+            d = self.pdir / parent / self.script_name
+            if d.exists():
+                return d
+        # Try extracting episode prefix (s01e01 from s01e01_v3_xxx)
+        m = re.match(r"(s\d+e\d+)", self.script_name)
+        if m:
+            for suffix in ["", "_presentation"]:
+                d = self.pdir / "segments" / f"{m.group(1)}{suffix}"
+                if d.exists():
+                    return d
+        return self.pdir / "segments" / self.script_name
+
+    # ── Shots ────────────────────────────────────────────────────────
+
+    def get_shots(self) -> list[Shot]:
+        """Normalize script into Shot list. Cached."""
+        if self._shots is None:
+            from shared.script_schema import detect_format
+            self._shots = normalize_script(self.script)
+            self.format = detect_format(self.script)
+        return self._shots
+
+    # ── Images ───────────────────────────────────────────────────────
+
+    def get_images(self, shot_id: int) -> dict[str, list[ImageAsset]]:
+        """Find all image variants for a shot.
+        Returns dict of variant_letter → list of ImageAsset.
+        Auto-discovers by scanning for matching file patterns."""
+
+        shots = self.get_shots()
+        if shot_id < 1 or shot_id > len(shots):
+            return {}
+
+        shot_idx = shot_id - 1  # 0-based
+        result = {}
+
+        if self.format == "shots":
+            # Microlearning: shot_NN_{style}_s{seed}.png
+            result = self._discover_shot_images(shot_id)
+        elif self.format in ("scenes", "lines"):
+            # Episode: {NNN}_{speaker}_*.png or scene_{NN}_*.png
+            result = self._discover_episode_images(shot_idx, shots[shot_idx])
+        elif self.format == "segments":
+            # LinkedIn: selfie images
+            result = self._discover_linkedin_images(shot_idx)
+
+        return result
+
+    def _discover_shot_images(self, shot_id: int) -> dict[str, list[ImageAsset]]:
+        """Discover images for microlearning shots: shot_NN_*.png"""
+        variants = {}
+        pattern = f"shot_{shot_id:02d}_*.png"
+        for img in sorted(self.assets_dir.glob(pattern)):
+            name = img.stem
+            # Parse: shot_NN_{style}_s{seed}
+            rest = name[len(f"shot_{shot_id:02d}_"):]
+            parts = rest.rsplit("_s", 1)
+            style = parts[0] if parts else rest
+            seed = parts[1] if len(parts) == 2 and parts[1].isdigit() else ""
+
+            # Assign variant letter based on style+seed combo
+            key = f"{style}_s{seed}" if seed else style
+            if key not in variants:
+                # Auto-assign next letter
+                letter = chr(ord("A") + len(variants))
+                variants[key] = letter
+            else:
+                letter = variants[key]
+
+            if letter not in [a.variant for group in [variants] for a in []]:
+                pass  # just collecting
+
+        # Rebuild properly
+        result = {}
+        seen_keys = {}
+        for img in sorted(self.assets_dir.glob(pattern)):
+            name = img.stem
+            rest = name[len(f"shot_{shot_id:02d}_"):]
+            parts = rest.rsplit("_s", 1)
+            style = parts[0] if parts else rest
+            seed = parts[1] if len(parts) == 2 and parts[1].isdigit() else ""
+            key = f"{style}_s{seed}" if seed else style
+
+            if key not in seen_keys:
+                seen_keys[key] = chr(ord("A") + len(seen_keys))
+
+            letter = seen_keys[key]
+            if letter not in result:
+                result[letter] = []
+            result[letter].append(ImageAsset(
+                path=img, rel=os.path.relpath(img, ROOT),
+                variant=letter, seed=seed, style=style,
+            ))
+        return result
+
+    def _discover_episode_images(self, idx: int, shot: Shot) -> dict[str, list[ImageAsset]]:
+        """Discover images for episode shots: scene_NN*.png"""
+        result = {}
+        sid = shot.speaker
+
+        # Image A: base dir — scene_{scene_id}.png or scene_{scene_id}_v*.png
+        scene_id = shot.scene_id
+        base_dir = self.assets_dir
+
+        # Find all versions of the scene image
+        versions = []
+        for img in sorted(base_dir.glob(f"scene_{scene_id:02d}*.png")):
+            ver_match = re.search(r"_v(\d+)", img.stem)
+            ver = f"v{ver_match.group(1)}" if ver_match else "v1"
+            versions.append((ver, img))
+        # Sort by version descending
+        versions.sort(key=lambda x: _version_sort_key(x[0]), reverse=True)
+
+        if versions:
+            for ver, img in versions:
+                if "A" not in result:
+                    result["A"] = []
+                result["A"].append(ImageAsset(
+                    path=img, rel=os.path.relpath(img, ROOT),
+                    variant="A", version=ver,
+                ))
+
+        # Image B/C: optionB_seeds and optionC_poses dirs
+        ep_match = re.match(r"(s\d+e\d+)", self.script_name)
+        base_ep = ep_match.group(1) if ep_match else self.script_name
+        for var_letter, dir_suffix in [("B", "optionB_seeds"), ("C", "optionC_poses")]:
+            var_dir = self.pdir / "segments" / f"{base_ep}_{dir_suffix}"
+            if var_dir.exists():
+                # scene numbers are 1-indexed in option dirs
+                for img in sorted(var_dir.glob(f"scene_{idx + 1:02d}*.png")):
+                    if var_letter not in result:
+                        result[var_letter] = []
+                    result[var_letter].append(ImageAsset(
+                        path=img, rel=os.path.relpath(img, ROOT),
+                        variant=var_letter,
+                    ))
+
+        return result
+
+    def _discover_linkedin_images(self, idx: int) -> dict[str, list[ImageAsset]]:
+        """Discover selfie images for LinkedIn."""
+        result = {}
+        selfies = sorted(self.assets_dir.glob("selfie*.jpeg")) + \
+                  sorted(self.assets_dir.glob("selfie*.jpg")) + \
+                  sorted(self.assets_dir.glob("selfie*.png"))
+        selfies = [f for f in selfies if "_ltx" not in f.name]
+        for i, sf in enumerate(selfies):
+            letter = chr(ord("A") + i)
+            # Prefer LTX version if exists
+            ltx = self.assets_dir / f"{sf.stem}_ltx.png"
+            img = ltx if ltx.exists() else sf
+            result[letter] = [ImageAsset(
+                path=img, rel=os.path.relpath(img, ROOT), variant=letter,
+            )]
+        return result
+
+    # ── Videos ───────────────────────────────────────────────────────
+
+    def get_videos(self, shot_id: int) -> dict[str, list[VideoAsset]]:
+        """Find video variants for a shot. Episode projects only."""
+        shots = self.get_shots()
+        if shot_id < 1 or shot_id > len(shots):
+            return {}
+        idx = shot_id - 1
+        shot = shots[idx]
+        sid = shot.speaker
+
+        result = {}
+        # Scan for {NNN}_{speaker}_ltx_*.mp4
+        prefix = f"{idx:03d}_{sid}"
+        for vid in sorted(self.assets_dir.glob(f"{prefix}*.mp4")):
+            # Extract version
+            ver_match = re.search(r"_ltx_(v\d+c?|hdc?)", vid.stem)
+            if not ver_match and "_ltx." in vid.name:
+                ver = "v1"
+            elif ver_match:
+                ver = ver_match.group(1)
+            else:
+                continue
+            is_clean = "_clean" in vid.stem
+            if "A" not in result:
+                result["A"] = []
+            result["A"].append(VideoAsset(
+                path=vid, rel=os.path.relpath(vid, ROOT),
+                variant="A", version=ver, is_clean=is_clean,
+            ))
+
+        # Sort each variant's videos by version descending
+        for letter in result:
+            result[letter].sort(key=lambda v: _version_sort_key(v.version), reverse=True)
+
+        return result
+
+    # ── Audio ────────────────────────────────────────────────────────
+
+    def get_audio(self, shot_id: int, voice_name: str = None) -> Optional[AudioAsset]:
+        """Find audio for a shot. Per-shot if available, else per-line."""
+        shots = self.get_shots()
+        if shot_id < 1 or shot_id > len(shots):
+            return None
+        idx = shot_id - 1
+        shot = shots[idx]
+
+        # Per-shot audio (microlearning): shot_NN_voice_{name}.wav
+        if voice_name:
+            f = self.assets_dir / f"shot_{shot_id:02d}_voice_{voice_name}.wav"
+            if f.exists():
+                return AudioAsset(path=f, rel=os.path.relpath(f, ROOT), name=voice_name)
+
+        # Episode audio: {NNN}_{speaker}.wav
+        sid = shot.speaker
+        f = self.assets_dir / f"{idx:03d}_{sid}.wav"
+        if f.exists():
+            return AudioAsset(path=f, rel=os.path.relpath(f, ROOT), name=sid)
+
+        return None
+
+    # ── Voice references ─────────────────────────────────────────────
+
+    def get_voice_refs(self) -> list[VoiceRef]:
+        """Find all voice reference files in the assets directory."""
+        refs = []
+        speaker_colors = {}
+        colors = ["#ff6b6b", "#ffe66d", "#a78bfa", "#4ecdc4", "#f59e0b", "#58a6ff"]
+        for i, sid in enumerate(self.speakers):
+            speaker_colors[sid] = colors[i % len(colors)]
+
+        for f in sorted(self.assets_dir.glob("voice_ref_*.wav")):
+            char = f.stem.replace("voice_ref_", "")
+            refs.append(VoiceRef(
+                path=f, rel=os.path.relpath(f, ROOT),
+                character=char,
+                color=speaker_colors.get(char, "#888"),
+            ))
+        return refs
+
+    # ── Voices (global samples + per-shot detection) ─────────────────
+
+    def get_voices(self) -> list[Voice]:
+        """Find all available voice options."""
+        voices = []
+        voice_dir = self.pdir / "segments" / "voice_samples"
+        if not voice_dir.exists():
+            return voices
+
+        # Find global samples (excluding clones and archived)
+        for f in sorted(voice_dir.glob("*.wav")):
+            if "_clone" in f.name:
+                continue
+            vname_raw = f.stem
+            # Derive a short voicename for per-shot lookup
+            # e.g., v3_design_podcast_s100 → podcast100
+            voicename = vname_raw
+            for prefix in ["v3_design_", "v2_", "voice_"]:
+                if voicename.startswith(prefix):
+                    voicename = voicename[len(prefix):]
+            voicename = voicename.replace("_s", "").replace("_", "")
+
+            # Check if per-shot audio exists for this voice
+            has_per_shot = (self.assets_dir / f"shot_01_voice_{voicename}.wav").exists()
+            # Also try the raw name as voicename
+            if not has_per_shot:
+                # Try matching by scanning
+                for candidate in self.assets_dir.glob("shot_01_voice_*.wav"):
+                    cname = candidate.stem.split("_voice_")[1] if "_voice_" in candidate.stem else ""
+                    if cname and cname in vname_raw:
+                        voicename = cname
+                        has_per_shot = True
+                        break
+
+            voices.append(Voice(
+                name=voicename,
+                display=voicename.replace("_", " ").title(),
+                global_sample=os.path.relpath(f, ROOT),
+                has_per_shot=has_per_shot,
+            ))
+        return voices
+
+    def get_per_shot_audio_map(self, voice_name: str) -> dict[int, str]:
+        """Return {shot_id: rel_path} for all per-shot clips of a voice."""
+        result = {}
+        for f in sorted(self.assets_dir.glob(f"shot_*_voice_{voice_name}.wav")):
+            m = re.match(r"shot_(\d+)_voice_", f.name)
+            if m:
+                result[int(m.group(1))] = os.path.relpath(f, ROOT)
+        return result
+
+    # ── LinkedIn cut segments ────────────────────────────────────────
+
+    def get_cut_segments(self) -> list[dict]:
+        """For LinkedIn cut mode: return cut segment data with asset paths."""
+        cut_dir = self.assets_dir / "cut_segments"
+        if not cut_dir.exists():
+            return []
+
+        segments_json = cut_dir / "segments.json"
+        if not segments_json.exists():
+            return []
+
+        segments = json.loads(segments_json.read_text(encoding="utf-8"))
+        result = []
+        for i, seg in enumerate(segments):
+            tts = cut_dir / f"tts_{i:03d}.wav"
+            # Prefer v2_clean > clean > raw for depadded videos
+            dep = cut_dir / f"depadded_{i:03d}_v2_clean.mp4"
+            if not dep.exists():
+                dep = cut_dir / f"depadded_{i:03d}_clean.mp4"
+            if not dep.exists():
+                dep = cut_dir / f"depadded_{i:03d}.mp4"
+            ltx = cut_dir / f"ltx_{i:03d}.mp4"
+
+            result.append({
+                "index": i,
+                "text": seg.get("text", "")[:120],
+                "est_duration": seg.get("est_duration", 0),
+                "tts": os.path.relpath(tts, ROOT) if tts.exists() else None,
+                "video": os.path.relpath(dep, ROOT) if dep.exists() else (
+                    os.path.relpath(ltx, ROOT) if ltx.exists() else None),
+                "tts_exists": tts.exists(),
+                "video_exists": dep.exists() or ltx.exists(),
+            })
+        return result
+
+    # ── Script listing (for sidebar navigation) ──────────────────────
+
+    def list_scripts(self) -> list[dict]:
+        """List all scripts in this project for navigation."""
+        scripts = []
+        seen = set()
+        scripts_dir = self.pdir / "scripts"
+        files = list(scripts_dir.glob("*.json")) if scripts_dir.exists() else []
+        files += list(self.pdir.glob("script_*.json"))
+
+        for sf in sorted(files):
+            name = sf.stem.replace("script_", "")
+            if name in seen or "optionB" in name or "optionC" in name:
+                continue
+            # Skip version variants if base exists
+            vm = re.match(r"(s\d+e\d+)_v\d+", name)
+            if vm and (self.pdir / f"script_{vm.group(1)}.json").exists():
+                continue
+            seen.add(name)
+            try:
+                data = json.loads(sf.read_text(encoding="utf-8"))
+                title = data.get("title", data.get("author", name))
+                status = data.get("status", "")
+            except Exception:
+                title, status = name, ""
+            scripts.append({
+                "name": name,
+                "title": title,
+                "status": status,
+                "active": name == self.script_name,
+            })
+        return scripts

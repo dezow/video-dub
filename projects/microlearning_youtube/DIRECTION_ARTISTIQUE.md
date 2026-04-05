@@ -17,12 +17,44 @@
 - Couleurs : **noir** (traits) + **rouge** (négatif) + **vert** (positif) + **jaune** (highlight)
 - Fond : **BLANC** (pas beige/kraft — trop sale à l'écran)
 
-### Ce qui marche (AB test du 05/04)
+### Ce qui marche (AB test du 05-06/04)
 - Prompts SDXL atomiques : 1 concept, 1 personnage, 1 action
 - LoRA "doodle" (DoodleRedmond) : le plus proche du style voulu
-- LoRA "sketch" : trop détaillé, trop "sérieux"
-- SDXL raw (sans LoRA) : trop réaliste, perd le côté hand-drawn
+- **Style "sketchnote sur bureau"** : bord de carnet visible à gauche, livre ouvert vu de dessus, dessins dans le carnet. Donne un côté "présentation" / "dessin main levée" très apprécié (ref: balance_scale_doodle et balance_scale_raw)
 - SVG programmatique : structure propre, utile pour les layouts complexes (checklists, avant/après)
+
+### Style visuel VALIDÉ : "CAHIER SUR BUREAU" — marque distinctive de la chaîne
+
+**Concept** : Chaque image montre un cahier/carnet ouvert vu de dessus posé sur un bureau. Le dessin (doodle) est DANS le cahier. Le cahier, le bureau et le stylo sont des éléments RÉCURRENTS qui forment l'identité visuelle de la chaîne.
+
+**Éléments fixes (identité reconnaissable) :**
+- Toujours le MÊME cahier (reliure spirale ou couture visible)
+- Toujours la MÊME table/bureau en bois derrière
+- Toujours le MÊME stylo posé à côté (noir, fin, type feutre/Pilot)
+- Le stylo ne fait PAS partie du dessin — il est posé à côté
+
+**Variations autorisées (pas de copier-coller) :**
+- Le stylo peut être posé à différents endroits (haut, bas, côté)
+- On peut voir la page de gauche OU de droite du cahier
+- Les pages peuvent être tournées (plus ou moins avancé dans le cahier)
+- La table peut montrer d'autres éléments de bureau (gomme, tasse, trombones)
+- L'angle de vue peut varier légèrement (toujours top-down mais pas identique)
+
+**Ce qui ne change JAMAIS :**
+- Vue de dessus (top-down)
+- Cahier ouvert au centre
+- Bureau en bois/surface derrière
+- Stylo visible quelque part
+
+**Prompt SDXL validé :**
+```
+[SUJET DU DESSIN], hand-drawn doodle in an open spiral notebook on a wooden desk seen from above, black ink drawing on white notebook page, a black pen lying beside the notebook, top-down flat lay view, minimalist clean sketch, notebook binding visible
+```
+
+**Exemple concret :**
+```
+A tired stick figure lying in bed reaching for a phone, hand-drawn doodle in an open spiral notebook on a wooden desk seen from above, black ink drawing on white notebook page, a black pen lying beside the notebook, top-down flat lay view, minimalist clean sketch, notebook binding visible
+```
 
 ### Ce qui ne marche PAS
 - Prompts multi-éléments → résultat fouillis et illisible
