@@ -1384,8 +1384,38 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             else:
                 self._send_html("<h1>Usage: /ab_test?project=...&folder=...</h1>")
         else:
+            # Serve static files with Range request support (needed for audio seek)
             self.directory = str(ROOT)
-            super().do_GET()
+            range_header = self.headers.get("Range")
+            if range_header and range_header.startswith("bytes="):
+                self._serve_range(range_header)
+            else:
+                super().do_GET()
+
+    def _serve_range(self, range_header):
+        """Serve partial content for audio/video seek support."""
+        path = self.translate_path(self.path)
+        try:
+            file_size = os.path.getsize(path)
+            range_spec = range_header.replace("bytes=", "")
+            start_str, end_str = range_spec.split("-")
+            start = int(start_str) if start_str else 0
+            end = int(end_str) if end_str else file_size - 1
+            end = min(end, file_size - 1)
+            length = end - start + 1
+
+            self.send_response(206)
+            self.send_header("Content-Type", self.guess_type(path))
+            self.send_header("Content-Range", f"bytes {start}-{end}/{file_size}")
+            self.send_header("Content-Length", str(length))
+            self.send_header("Accept-Ranges", "bytes")
+            self.end_headers()
+
+            with open(path, "rb") as f:
+                f.seek(start)
+                self.wfile.write(f.read(length))
+        except Exception:
+            self.send_error(416, "Range Not Satisfiable")
 
     def do_POST(self):
         parsed = urlparse(self.path)

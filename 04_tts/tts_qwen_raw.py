@@ -45,7 +45,7 @@ def main():
     parser.add_argument("--temperature",        type=float, default=0.9,  help="Créativité / variation (0.1–2.0)")
     parser.add_argument("--top-p",              type=float, default=1.0,  help="Nucleus sampling (0.1–1.0)")
     parser.add_argument("--repetition-penalty", type=float, default=1.05, help="Pénalité répétition (0.9–1.5)")
-    parser.add_argument("--max-tokens",         type=int,   default=2048, help="Tokens max générés")
+    parser.add_argument("--max-tokens",         type=int,   default=4096, help="Tokens max générés (12Hz: 4096 tokens ≈ 341s audio)")
     parser.add_argument("--seed",               type=int,   default=-1,   help="Seed pour reproductibilité (-1=aléatoire)")
     args = parser.parse_args()
 
