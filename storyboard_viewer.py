@@ -52,7 +52,10 @@ body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMac
 
 /* ── Layout: sidebar + main ────────────────────────────── */
 .layout { display: flex; }
-.sidebar { width: 220px; padding: 10px; background: #161b22; border-right: 1px solid #30363d; min-height: calc(100vh - 80px); overflow-y: auto; }
+.sidebar { width: 220px; padding: 10px; background: #161b22; border-right: 1px solid #30363d; min-height: calc(100vh - 80px); overflow-y: auto; transition: width 0.2s, padding 0.2s, opacity 0.2s; }
+.sidebar.collapsed { width: 0; padding: 0; overflow: hidden; opacity: 0; border: none; }
+.sidebar-toggle { position: absolute; left: 220px; top: 50%; transform: translateY(-50%); z-index: 10; background: #21262d; border: 1px solid #30363d; color: #8b949e; cursor: pointer; padding: 8px 4px; border-radius: 0 6px 6px 0; font-size: 14px; transition: left 0.2s; }
+.sidebar.collapsed + .sidebar-toggle { left: 0; }
 .sidebar h3 { font-size: 0.7em; color: #6e7681; text-transform: uppercase; margin-bottom: 6px; }
 .snav-item { display: block; padding: 4px 8px; margin: 1px 0; border-radius: 4px; color: #c9d1d9; text-decoration: none; font-size: 0.75em; }
 .snav-item:hover { background: #21262d; }
@@ -215,28 +218,30 @@ function setMode(m) {{
     else e.querySelectorAll('video').forEach(v=>v.pause());
   }});
 }}
-// Middle-click cycles prompt display modes
-// Microlearning (shots format): 2 modes — minimal (text only) vs full (all)
-// Episode projects: 5 modes — all → SDXL → Flux → text → hidden
-const isShots=document.querySelector('.shot-panel[data-shot]')!==null&&!document.querySelector('[data-mode]');
-const promptModes=isShots?['text','all']:['all','sdxl','flux','text','hidden'];
-let promptModeIdx=0;
-function setPromptMode(mode) {{
-  document.querySelectorAll('.shot-text').forEach(el=>el.style.display=(mode==='all'||mode==='text')?'':'none');
-  document.querySelectorAll('.shot-prompt:not(.flux-prompt)').forEach(el=>el.style.display=(mode==='all'||mode==='sdxl')?'':'none');
-  document.querySelectorAll('.flux-prompt').forEach(el=>el.style.display=(mode==='all'||mode==='flux')?'':'none');
-  // Show mode indicator
-  const ind=document.getElementById('prompt-mode-indicator');
-  if(ind) ind.textContent='Affichage: '+mode.toUpperCase();
-}}
-document.addEventListener('mousedown',e=>{{
-  if(e.button===1){{
-    e.preventDefault();
-    promptModeIdx=(promptModeIdx+1)%promptModes.length;
-    setPromptMode(promptModes[promptModeIdx]);
+// Middle-click cycles prompt display — ONLY for microlearning (shots without episode modes)
+const isEpisodeProject=document.querySelector('[data-mode]')!==null;
+const isMicrolearning=document.querySelector('.shot-panel[data-shot]')!==null&&!isEpisodeProject;
+if(isMicrolearning) {{
+  const promptModes=['text','all'];
+  let promptModeIdx=0;
+  function setPromptMode(mode) {{
+    document.querySelectorAll('.shot-text').forEach(el=>el.style.display=(mode==='all'||mode==='text')?'':'none');
+    document.querySelectorAll('.shot-prompt:not(.flux-prompt)').forEach(el=>el.style.display=(mode==='all')?'':'none');
+    document.querySelectorAll('.flux-prompt').forEach(el=>el.style.display=(mode==='all')?'':'none');
+    const ind=document.getElementById('prompt-mode-indicator');
+    if(ind) ind.textContent=mode==='all'?'Complet':'Minimal';
   }}
-}});
-document.addEventListener('auxclick',e=>{{if(e.button===1)e.preventDefault();}});
+  setPromptMode('text');
+  document.addEventListener('mousedown',e=>{{
+    if(e.button===1){{
+      e.preventDefault();
+      promptModeIdx=(promptModeIdx+1)%promptModes.length;
+      setPromptMode(promptModes[promptModeIdx]);
+    }}
+  }});
+  document.addEventListener('auxclick',e=>{{if(e.button===1)e.preventDefault();}});
+}}
+// Episode projects: middle-click does nothing — use the mode buttons instead
 
 // ── Version selector ────────────────────────────────────
 function updateVerdictForVersion(container, variant, assetType, newVersion) {{
@@ -728,11 +733,12 @@ def generate_page_html(project_id: str, script_name: str) -> str:
 {voice_sel}
 {vref_bar}
 {mode_toggle}
-<div class="layout">
-  <div class="sidebar">
+<div class="layout" style="position:relative;">
+  <div class="sidebar" id="sidebar">
     <h3>Scripts</h3>
     {nav_html}
   </div>
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="const s=document.getElementById('sidebar');s.classList.toggle('collapsed');this.textContent=s.classList.contains('collapsed')?'\u25B6':'\u25C0';this.style.left=s.classList.contains('collapsed')?'0':'220px';">\u25C0</button>
   <div class="main">
     {linkedin_html}
     {panels_html}

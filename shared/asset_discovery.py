@@ -238,9 +238,13 @@ class AssetDiscovery:
         base_dir = self.assets_dir
 
         # Find all versions of the scene image
+        # Pattern: scene_01.png (base), scene_01_v2.png, scene_01_v3.png
+        # The _v must come AFTER the scene number, not BE the scene number
         versions = []
         for img in sorted(base_dir.glob(f"scene_{scene_id:02d}*.png")):
-            ver_match = re.search(r"_v(\d+)", img.stem)
+            # Match _v{N} only at the end of stem, after the scene number
+            rest = img.stem[len(f"scene_{scene_id:02d}"):]
+            ver_match = re.search(r"_v(\d+)$", rest)
             ver = f"v{ver_match.group(1)}" if ver_match else "v1"
             versions.append((ver, img))
         # Sort by version descending
