@@ -4,112 +4,134 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Local video dubbing pipeline (TikTok/YouTube Shorts) — no Docker. Six independent Python bricks, each testable standalone, coordinated by `orchestrator.py`.
+Multi-project content production pipeline. Four project types: episode-based dialogue videos (bebe_animaux, fraise_vs_avocat), LinkedIn talking selfies, and YouTube micro-learning. Unified viewer for all project types.
 
 **Target hardware:** RTX 3090 24 GB, CUDA 12.4, Ubuntu 22.04, 64 GB RAM.
 
-## Installation
+## Key Architecture Principles
 
-**Always use the install script for TTS** — it pins torch/transformers in the correct order to avoid dependency conflicts:
+1. **AssetDiscovery** (`shared/asset_discovery.py`) — ALWAYS use this for finding assets. Never hardcode file paths or glob patterns in viewer/generator code.
+2. **Script normalization** (`shared/script_schema.py`) — All 4 script formats (scenes, shots, segments, lines) are normalized to `Shot` dataclass. Use `normalize_script()`.
+3. **Unified viewer** (`storyboard_viewer.py`) — ONE `generate_page_html()` function handles ALL project types. Never add project-type-specific generators.
+4. **Lineage tracking** — Every validated asset MUST have its generation parameters documented (seed, prompt, model, CLI command). See `DIRECTION_ARTISTIQUE.md` in each project.
+5. **Voice refs are LOCKED** — Validated voice references must NEVER be overwritten. Version instead.
+
+## Project Structure
+
+```
+├── orchestrator.py              # Main dubbing pipeline (6 bricks)
+├── storyboard_viewer.py         # Unified web viewer
+├── 01_separator/ → 06_renderer/ # Processing bricks (standalone)
+├── 04_tts/                      # TTS engines (VoiceDesign, Clone, CustomVoice)
+├── shared/                      # Shared modules (discovery, tracking, comfyui, ffmpeg)
+├── scripts/generators/          # Content generation scripts
+├── scripts/batch/               # Batch/overnight processing
+├── projects/                    # All project data + configs + scripts + segments
+├── comfyui/                     # ComfyUI installation
+└── workspace/.cache/            # Model cache (checkpoints, loras, vae)
+```
+
+## Running
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-bash 04_tts/install_chatterbox.sh   # installs PyTorch → Chatterbox → bricks 01-03 → repins transformers
-pip install -r 05_aligner/requirements.txt
-pip install -r 06_renderer/requirements.txt
+# Viewer (all projects)
+python storyboard_viewer.py --port 8765
+
+# ComfyUI
+bash launch_comfyui.sh
+
+# Dubbing pipeline
+python orchestrator.py --input video.mp4 --voice ref.wav --src-lang fr --tgt-lang en
+
+# Generators (now in scripts/)
+python scripts/generators/generate_project.py --project bebe_animaux
+python scripts/generators/generate_linkedin.py --project julien_song
 ```
 
-System deps: `ffmpeg sox libsox-dev`
+## Virtual Environments
 
-## Running the Pipeline
+| Venv | Purpose | Key constraint |
+|------|---------|----------------|
+| `.venv/` | Main (viewer, generators, bricks) | Default |
+| `.venv_comfyui/` | ComfyUI server | Separate torch build |
+| `.venv_qwen_tts/` | Qwen3 TTS | STRICT transformers==4.57.3 |
+| `.venv_avatar/` | MuseTalk lip-sync | Separate deps |
 
-```bash
-# Full pipeline (fr → en)
-python orchestrator.py \
-  --input workspace/input/video.mp4 \
-  --voice workspace/input/reference_voice.wav \
-  --src-lang fr --tgt-lang en
+**Critical:** Never mix venvs. TTS scripts MUST run under `.venv_qwen_tts/`. ComfyUI MUST run under `.venv_comfyui/`.
 
-# Resume from step N using an existing job_id (avoids reprocessing heavy models)
-python orchestrator.py \
-  --input workspace/input/video.mp4 \
-  --voice workspace/input/reference_voice.wav \
-  --job-id <id> --start-from 4
+## Script Formats (4 types, all JSON)
+
+```python
+from shared.script_schema import normalize_script
+shots = normalize_script(script_dict)  # → list[Shot] regardless of format
 ```
 
-Key orchestrator options: `--subtitle-style tiktok|youtube|minimal`, `--bgm-volume`, `--voice-volume`, `--exaggeration` (Chatterbox 0.3-0.7), `--cfg-weight` (Chatterbox 0.4-0.7), `--no-pause`.
+| Format | Key | Projects | Example |
+|--------|-----|----------|---------|
+| `scenes[].lines[]` | Episode dialogue | bebe_animaux, fraise_vs_avocat | scenes with image_prompt + lines with speaker+text |
+| `shots[]` | Micro-learning | microlearning_youtube | flat shots with section, image_prompt, duration_est |
+| `segments[]` | LinkedIn | linkedin_talking_selfie | text blocks with emotion |
+| `lines[]` | Legacy flat | — | simple speaker+text list |
 
-## Testing Individual Bricks
+## Asset Discovery
 
-Each brick exposes a `main()` CLI and a callable function. Run standalone:
-
-```bash
-python 01_separator/separator.py --video workspace/input/video.mp4 --job-id test01
-python 02_asr/asr.py --audio workspace/intermediate/test01/vocals.wav --lang fr --job-id test01
-python 03_translator/translator.py --transcript workspace/intermediate/test01/source_transcript.json --src-lang fr --tgt-lang en --job-id test01
-python 04_tts/tts.py --translated workspace/intermediate/test01/translated_en.json --reference workspace/input/reference_voice.wav --tgt-lang en --job-id test01
-python 05_aligner/aligner.py --audio workspace/intermediate/test01/dubbed_audio.wav --text workspace/intermediate/test01/translated_en.json --lang en --job-id test01
-python 06_renderer/renderer.py --video workspace/input/video.mp4 --dubbed workspace/intermediate/test01/dubbed_audio.wav --background workspace/intermediate/test01/background.wav --subs workspace/intermediate/test01/subtitles.ass --job-id test01
+```python
+from shared.asset_discovery import AssetDiscovery
+disco = AssetDiscovery("bebe_animaux", "s01e01")
+shots = disco.get_shots()           # Normalized Shot list
+images = disco.get_images(1)        # {A: [...], B: [...], ...}
+videos = disco.get_videos(1)        # {A: [...]}
+voices = disco.get_voices()         # Available voice options
+voice_refs = disco.get_voice_refs() # Character voice references
 ```
 
-## Architecture
+## Naming Conventions
 
-### Data Flow
+| Project type | Images | Audio | Video |
+|-------------|--------|-------|-------|
+| Episode | `scene_{NN}_v{N}.png` | `{NNN}_{speaker}.wav` | `{NNN}_{speaker}_ltx_v{N}.mp4` |
+| Microlearning | `shot_{NN}_{style}_s{seed}.png` | `shot_{NN}_voice_{name}.wav` | — |
+| LinkedIn | `selfie.jpeg` / `selfie_ltx.png` | `tts_{backend}_full.wav` | `seg_{NNN}_ltx.mp4` |
 
-```
-video.mp4 → [01] → vocals.wav + background.wav
-vocals.wav → [02] → source_transcript.json   [{text, start, end, words:[{word, start, end}]}]
-source_transcript.json → [03] → translated_<lang>.json   (same schema, words:[])
-translated_<lang>.json + reference_voice.wav → [04] → dubbed_audio.wav
-dubbed_audio.wav + translated_<lang>.json → [05] → subtitles.ass + subtitles.srt
-video.mp4 + dubbed_audio.wav + background.wav + subtitles.ass → [06] → <job_id>_dubbed.mp4
-```
+## Model Cache
 
-All intermediate files live under `workspace/intermediate/<job_id>/`. Output goes to `workspace/output/`.
+ALL models in `workspace/.cache/`:
+- `comfyui/checkpoints/` — Flux 2 Dev, SDXL Turbo
+- `comfyui/loras/` — DoodleRedmond, SketchStyle
+- `comfyui/diffusion_models/` — LTX video
+- `huggingface/` — Whisper, NLLB, Qwen3
 
-### Brick → Orchestrator Contract
+**Never download models to other locations.**
 
-Each brick exposes a public function with a consistent signature:
+## Critical Rules
 
-| File | Function | Returns |
-|------|----------|---------|
-| `01_separator/separator.py` | `separate(video_path, job_id)` | `SeparateResult` |
-| `02_asr/asr.py` | `transcribe(audio_path, job_id, language)` | `TranscribeResult` |
-| `03_translator/translator.py` | `translate(transcript_path, job_id, src_lang, tgt_lang)` | `TranslateResult` |
-| `04_tts/tts.py` | `synthesize(translated_path, job_id, reference_voice_path, tgt_lang, ...)` | `SynthesizeResult` |
-| `05_aligner/aligner.py` | `align(audio_path, text_path, job_id, language, subtitle_style)` | `AlignResult` |
-| `06_renderer/renderer.py` | `render(video_path, dubbed_audio_path, background_audio_path, subtitles_ass_path, job_id, ...)` | `RenderResult` |
+- **Never delete validated outputs** — version instead (v1, v2, v3...)
+- **Validated voice refs are LOCKED** — never regenerate, never overwrite
+- **Document lineage** — every validated asset needs seed, prompt, params, CLI command documented
+- **All model caches under `workspace/.cache/`** — respect disk constraints
+- **Test before commit** — verify viewer pages render correctly for ALL project types
+- **Viewer must auto-discover** — no manual path patching. If a new file exists, the viewer finds it.
 
-Return types are dataclasses defined in `shared/models.py`.
+## Brick → Orchestrator Contract
 
-### Orchestrator State Persistence
+Each brick exposes a public function:
 
-`orchestrator.py` loads modules dynamically via `importlib.util` (the `XX_name/` directory naming prevents direct imports). After each step, it writes `workspace/intermediate/<job_id>/state.json` containing paths from completed steps. `--start-from N` skips steps 1..N-1 and reads state from that JSON.
+| Brick | Function | Returns |
+|-------|----------|---------|
+| `01_separator` | `separate(video_path, job_id)` | `SeparateResult` |
+| `02_asr` | `transcribe(audio_path, job_id, language)` | `TranscribeResult` |
+| `03_translator` | `translate(transcript_path, job_id, src, tgt)` | `TranslateResult` |
+| `04_tts` | `synthesize(translated_path, job_id, ref, tgt, ...)` | `SynthesizeResult` |
+| `05_aligner` | `align(audio_path, text_path, job_id, lang, style)` | `AlignResult` |
+| `06_renderer` | `render(video, dubbed, bg, subs, job_id, ...)` | `RenderResult` |
 
-### Model Caching
+## Configuration
 
-Each brick caches its model as a module-level `_model` singleton (e.g., `_model = None` / `get_model()`). Whisper/NLLB download to `workspace/.cache/`. CUDA memory is explicitly freed with `gc.collect()` + `torch.cuda.empty_cache()` after each brick completes.
+`shared/config.py` — env var overrides:
 
-### Configuration
-
-`shared/config.py` is the single source of truth. All values can be overridden with environment variables:
-
-| Env var | Default | Effect |
-|---------|---------|--------|
-| `ASR_MODEL` | `large-v3` | Whisper model size |
-| `TRANSLATOR_BACKEND` | `nllb` | `nllb` or `ollama` |
-| `NLLB_MODEL` | `facebook/nllb-200-3.3B` | HuggingFace model ID |
-| `OLLAMA_MODEL` | `llama3.1:8b` | Ollama model name |
-| `TTS_MAX_CHARS_PER_CHUNK` | `220` | Chatterbox anti-hallucination chunk size |
+| Var | Default | Purpose |
+|-----|---------|---------|
+| `ASR_MODEL` | `large-v3` | Whisper model |
+| `TRANSLATOR_BACKEND` | `nllb` | nllb or ollama |
+| `TTS_MAX_CHARS_PER_CHUNK` | `220` | Chatterbox chunk size |
 | `BGM_VOLUME` | `0.07` | Background music gain |
-| `VOICE_VOLUME` | `1.15` | Dubbed voice gain |
-
-Language codes are ISO 639-1 (`fr`, `en`, `zh`, etc.). `NLLB_LANG_MAP` in `shared/config.py` maps them to BCP-47 NLLB tokens.
-
-### TTS Anti-Hallucination Strategy (Chatterbox)
-
-Chatterbox degrades above ~220 characters. `04_tts/tts.py` applies: segment-by-segment synthesis, text chunking at sentence/clause boundaries (`_split_text()`), proportional silence gaps between segments, and post-filtering of audio chunks < 50 ms.
-
-### Renderer
-
-FFmpeg burns in subtitles (hardcoded ASS, compatible with TikTok/Reels upload). Audio is mixed as `amix` of voiced dub + background music, truncated to dubbed audio length (`duration=first`).

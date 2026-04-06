@@ -347,8 +347,14 @@ document.addEventListener('click',e=>{{
 }});
 
 // ── Audio playback (click image = play per-shot audio) ──
-let audioEl=null, currentShotPlaying=-1;
+let currentShotPlaying=-1;
 const voicePlayer=document.getElementById('voicePlayer');
+// Pre-build audio URL map from data attributes for reliability
+const shotAudioMaps={{}};
+document.querySelectorAll('.shot-panel[data-shot-audio]').forEach(p=>{{
+  try {{ shotAudioMaps[p.dataset.shot]=JSON.parse(p.dataset.shotAudio); }} catch(e) {{}}
+}});
+
 document.addEventListener('click',e=>{{
   if(e.target.closest('.variant-btn,.ver-btn,.variant-toolbar,.reject-all-btn')) return;
   const img=e.target.closest('.variant-card img');
@@ -356,40 +362,30 @@ document.addEventListener('click',e=>{{
   e.preventDefault();
   const panel=img.closest('.shot-panel');
   if(!panel) return;
-  const shotId=parseInt(panel.dataset.shot||-1);
+  const shotId=panel.dataset.shot;
 
-  // Find audio source: per-shot map or global voice selector or panel data-audio
-  let audioUrl='';
+  // Toggle pause on same shot
+  if(voicePlayer && !voicePlayer.paused && currentShotPlaying===shotId) {{ voicePlayer.pause(); return; }}
+  if(voicePlayer && voicePlayer.paused && currentShotPlaying===shotId) {{ voicePlayer.play(); return; }}
+
+  // Find audio URL for this shot
   const sel=document.querySelector('input[name=voice]:checked');
   const voiceName=sel?sel.dataset.voicename:'';
-  if(panel.dataset.shotAudio) {{
-    try {{
-      const audioMap=JSON.parse(panel.dataset.shotAudio.replace(/&quot;/g,'"'));
-      if(voiceName && audioMap[voiceName]) audioUrl=audioMap[voiceName];
-    }} catch(ex) {{}}
-  }}
-  if(!audioUrl && panel.dataset.audio) audioUrl='/'+panel.dataset.audio;
-  if(!audioUrl && sel) audioUrl=sel.value;
-  if(!audioUrl) return;
+  let url='';
+  // 1. Per-shot audio map
+  const map=shotAudioMaps[shotId];
+  if(map && voiceName && map[voiceName]) url=map[voiceName];
+  // 2. Panel data-audio (episode projects)
+  if(!url && panel.dataset.audio) url='/'+panel.dataset.audio;
+  // 3. Global voice sample fallback
+  if(!url && sel) url=sel.value;
+  if(!url) return;
 
-  const player=voicePlayer||audioEl;
-  // Toggle pause on same shot
-  if(player && !player.paused && currentShotPlaying===shotId) {{ player.pause(); return; }}
-  if(player && player.paused && currentShotPlaying===shotId) {{ player.play(); return; }}
-  // New audio
-  if(audioEl) audioEl.pause();
-  if(voicePlayer) {{
-    voicePlayer.src=audioUrl.startsWith('/')?audioUrl:'/'+audioUrl;
-    currentShotPlaying=shotId;
-    voicePlayer.play();
-  }} else {{
-    audioEl=new Audio(audioUrl.startsWith('/')?audioUrl:'/'+audioUrl);
-    currentShotPlaying=shotId;
-    audioEl.play();
-    const np=document.getElementById('np');
-    if(np) {{ np.style.display='block'; np.textContent=audioUrl.split('/').pop(); }}
-    audioEl.onended=()=>{{ if(np) np.style.display='none'; currentShotPlaying=-1; }};
-  }}
+  // Play new shot
+  if(!url.startsWith('/')) url='/'+url;
+  voicePlayer.src=url;
+  currentShotPlaying=shotId;
+  voicePlayer.play();
 }});
 
 // ── Lightbox (double-click) ─────────────────────────────
@@ -611,8 +607,14 @@ def generate_page_html(project_id: str, script_name: str) -> str:
     voice_sel = ""
     if voices:
         opts = ""
+        # Default to podcast100 if available, else first
+        default_idx = 0
         for i, v in enumerate(voices):
-            checked = "checked" if i == 0 else ""
+            if "podcast100" in v.name:
+                default_idx = i
+                break
+        for i, v in enumerate(voices):
+            checked = "checked" if i == default_idx else ""
             sample_url = f"/{v.global_sample}" if v.global_sample else ""
             opts += (
                 f'<label class="vsel-opt">'
