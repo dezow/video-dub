@@ -241,7 +241,17 @@ if(isMicrolearning) {{
   }});
   document.addEventListener('auxclick',e=>{{if(e.button===1)e.preventDefault();}});
 }}
-// Episode projects: middle-click does nothing — use the mode buttons instead
+// Episode projects (bebe_animaux, fraise_vs_avocat): middle-click cycles modes
+if(isEpisodeProject) {{
+  document.addEventListener('mousedown',e=>{{
+    if(e.button===1){{
+      e.preventDefault();
+      modeIdx=(modeIdx+1)%modes.length;
+      setMode(modes[modeIdx]);
+    }}
+  }});
+  document.addEventListener('auxclick',e=>{{if(e.button===1)e.preventDefault();}});
+}}
 
 // ── Version selector ────────────────────────────────────
 function updateVerdictForVersion(container, variant, assetType, newVersion) {{
@@ -414,6 +424,8 @@ document.addEventListener('click',e=>{{
   voicePlayer.src=url;
   currentShotPlaying=shotId;
   voicePlayer.play();
+  const np=document.getElementById('nowPlaying');
+  if(np) np.textContent='Shot '+shotId+(voiceName?' · '+voiceName:'');
 }});
 
 // ── Lightbox (double-click) ─────────────────────────────
@@ -691,7 +703,14 @@ def generate_page_html(project_id: str, script_name: str) -> str:
                 f'data-voicename="{v.name}" {checked}>{v.display}'
                 f'</label>'
             )
-        voice_sel = f'<div class="vsel-bar"><span class="vsel-label">Voix :</span>{opts}<audio id="voicePlayer" preload="auto"></audio></div>'
+        voice_sel = (
+            f'<div class="vsel-bar">'
+            f'<span class="vsel-label">Voix :</span>{opts}'
+            f'<audio id="voicePlayer" preload="auto" controls '
+            f'style="height:28px; flex:1; min-width:200px; max-width:400px;"></audio>'
+            f'<span id="nowPlaying" style="font-size:0.65em;color:#6e7681;"></span>'
+            f'</div>'
+        )
 
     # ── LinkedIn-specific: selfies + segments text + cut segments ────
     linkedin_html = ""
