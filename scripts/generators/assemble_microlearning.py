@@ -27,8 +27,8 @@ sys.path.insert(0, str(ROOT))
 from shared.ffmpeg_utils import get_assembly_image
 
 
-def _run(cmd, desc=""):
-    """Run a command, raise on failure."""
+def _run(cmd: list, desc: str = "") -> subprocess.CompletedProcess:
+    """Run a subprocess command and raise RuntimeError on non-zero exit."""
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(f"{desc or cmd[0]} failed: {r.stderr[-500:]}")
@@ -36,8 +36,27 @@ def _run(cmd, desc=""):
 
 
 def assemble(project: str, episode: str, voice: str,
-             output: Path, resolution: str = "1920x1080", fps: int = 30):
-    """Main assembly pipeline."""
+             output: Path, resolution: str = "1920x1080", fps: int = 30) -> Path:
+    """Assemble a microlearning video from continuous audio + timed images.
+
+    Pipeline:
+      1. Load voice_timings_{voice}.json for shot start/end timestamps
+      2. Load tracking.json for selected image variant + zoom level per shot
+      3. For each shot: get image, apply zoom crop if locked, create video segment
+      4. Concatenate segments into video-only MP4
+      5. Mux with full_voice_{voice}.wav (continuous, no cuts)
+
+    Args:
+        project: Project ID (e.g. 'microlearning_youtube')
+        episode: Episode ID (e.g. 'v02_dopamine')
+        voice: Voice name matching full_voice_{voice}.wav and voice_timings_{voice}.json
+        output: Output MP4 path
+        resolution: Target resolution as 'WxH' (default 1920x1080 for YouTube 16:9)
+        fps: Frame rate (default 30)
+
+    Returns:
+        Path to the generated MP4 file.
+    """
     w, h = [int(x) for x in resolution.split("x")]
     seg_dir = ROOT / f"projects/{project}/segments/{episode}"
     tmp_dir = seg_dir / "_assembly_tmp"

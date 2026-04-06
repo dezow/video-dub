@@ -36,6 +36,18 @@ import soundfile as sf
 
 
 def main():
+    """Clone a voice from a reference WAV and synthesize text using Qwen3 TTS.
+
+    Two modes:
+      - X-vector (default): uses voice embedding from ref audio, no transcription needed.
+      - ICL (if --ref-text provided): uses in-context learning for better quality.
+
+    Loads Qwen3-TTS-12Hz-1.7B-Base model. Output is WAV at 24kHz.
+    Model runs in .venv_qwen_tts with bfloat16 on CUDA (4-6 GB VRAM).
+
+    IMPORTANT: max_tokens must be >= audio_duration_seconds * 12 (codec rate).
+    Default 4096 tokens ≈ 341s max audio. Insufficient tokens cause hallucination.
+    """
     parser = argparse.ArgumentParser(description="Qwen3 TTS CustomVoice — voice cloning (subprocess)")
     parser.add_argument("--text",       required=True, help="Texte à synthétiser")
     parser.add_argument("--ref-audio",  required=True, help="Chemin WAV de la voix de référence")

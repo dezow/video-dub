@@ -37,6 +37,12 @@ import soundfile as sf
 
 
 def main():
+    """Generate speech from text using Qwen3 VoiceDesign (text description → voice).
+
+    Loads Qwen3-TTS-12Hz-1.7B-VoiceDesign model, generates audio from text + voice
+    description prompt. Supports deterministic output via seed. Output is WAV.
+    Model runs in .venv_qwen_tts with bfloat16 on CUDA (4-6 GB VRAM).
+    """
     parser = argparse.ArgumentParser(description="Qwen3 TTS VoiceDesign (subprocess)")
     parser.add_argument("--text",               required=True,  help="Texte à synthétiser")
     parser.add_argument("--instruct",           required=True,  help="Description de la voix en anglais")

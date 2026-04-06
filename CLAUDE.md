@@ -19,17 +19,48 @@ Multi-project content production pipeline. Four project types: episode-based dia
 ## Project Structure
 
 ```
-├── orchestrator.py              # Main dubbing pipeline (6 bricks)
+├── orchestrator.py              # Main dubbing pipeline
 ├── storyboard_viewer.py         # Unified web viewer
-├── 01_separator/ → 06_renderer/ # Processing bricks (standalone)
+├── 00_downloader/               # TikTok/YouTube batch downloader
+├── 01_separator/ → 06_renderer/ # Core dubbing bricks (standalone)
 ├── 04_tts/                      # TTS engines (VoiceDesign, Clone, CustomVoice)
-├── shared/                      # Shared modules (discovery, tracking, comfyui, ffmpeg)
+├── 07_videowizard/              # Remotion video templates
+├── 08_avatar/                   # MuseTalk face lip-sync
+├── 09_echomimic/                # EchoMimic V2 semi-body avatar (draft)
+├── shared/                      # 23 shared modules (see below)
 ├── scripts/generators/          # Content generation scripts
 ├── scripts/batch/               # Batch/overnight processing
 ├── projects/                    # All project data + configs + scripts + segments
 ├── comfyui/                     # ComfyUI installation
 └── workspace/.cache/            # Model cache (checkpoints, loras, vae)
 ```
+
+### Shared Modules (`shared/*.py`)
+
+| Module | Purpose |
+|--------|---------|
+| `asset_discovery` | Asset finding (images, audio, video) — ALWAYS use this |
+| `asset_registry` | Complete asset tracking registry |
+| `audio_segmenter` | Segment narration audio into per-shot clips (Whisper) |
+| `blur_detect` | Automatic blur zone detection in vertical video |
+| `comfyui_client` | Unified ComfyUI API client |
+| `config` | Central configuration, env var overrides, cache paths |
+| `ffmpeg_utils` | extract_last_frame, concat_segments, etc. |
+| `frame_extractor` | Frame extraction (time/dialogue modes) |
+| `guidelines` | Production rules with validators (raises on violation) |
+| `intro_outro` | Intro/outro generation for episodes |
+| `models` | Lightweight dataclasses for inter-brick exchange |
+| `music_mixer` | Music selection and mixing |
+| `naming` | Single source of truth for asset file naming |
+| `post_effects` | Transitions, zoom, color grading |
+| `project_state` | Global project state aggregation |
+| `script_schema` | Script normalization (4 formats → Shot dataclass) |
+| `sfx_mixer` | Sound effect placement and mixing |
+| `take_scorer` | Automatic quality scoring for video take variants |
+| `text_splitter` | Text → timed segments for cut video generation |
+| `tracking` | Generation tracking / lineage metadata |
+| `vision_describer` | Ollama vision for frame descriptions |
+| `workflow_builder` | LTX + Flux2 workflow builders |
 
 ## Running
 
@@ -146,16 +177,20 @@ ALL models in `workspace/.cache/`:
 
 ## Brick → Orchestrator Contract
 
-Each brick exposes a public function:
+10 bricks total (00-09). Core dubbing bricks (01-06) expose public functions:
 
 | Brick | Function | Returns |
 |-------|----------|---------|
+| `00_downloader` | `download(url, registry_path)` | Downloaded video path |
 | `01_separator` | `separate(video_path, job_id)` | `SeparateResult` |
 | `02_asr` | `transcribe(audio_path, job_id, language)` | `TranscribeResult` |
 | `03_translator` | `translate(transcript_path, job_id, src, tgt)` | `TranslateResult` |
 | `04_tts` | `synthesize(translated_path, job_id, ref, tgt, ...)` | `SynthesizeResult` |
 | `05_aligner` | `align(audio_path, text_path, job_id, lang, style)` | `AlignResult` |
 | `06_renderer` | `render(video, dubbed, bg, subs, job_id, ...)` | `RenderResult` |
+| `07_videowizard` | Remotion video templates | — |
+| `08_avatar` | MuseTalk face lip-sync (`.venv_avatar`) | — |
+| `09_echomimic` | EchoMimic V2 semi-body avatar (draft) | — |
 
 ## Configuration
 
@@ -165,5 +200,5 @@ Each brick exposes a public function:
 |-----|---------|---------|
 | `ASR_MODEL` | `large-v3` | Whisper model |
 | `TRANSLATOR_BACKEND` | `nllb` | nllb or ollama |
-| `TTS_MAX_CHARS_PER_CHUNK` | `220` | Chatterbox chunk size |
+| `TTS_MAX_CHARS_PER_CHUNK` | `120` | Chatterbox chunk size |
 | `BGM_VOLUME` | `0.07` | Background music gain |

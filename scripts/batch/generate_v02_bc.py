@@ -34,7 +34,21 @@ TIMEOUT = 900
 
 def generate_image(client: ComfyUIClient, prompt_text: str, seed: int,
                    output_path: Path, label: str) -> bool:
-    """Generate a single Flux 2 image with queue management."""
+    """Generate a single Flux 2 image via ComfyUI with queue management.
+
+    Clears the ComfyUI queue and frees VRAM before each generation to prevent
+    orphan prompts and OOM. Skips if output file already exists.
+
+    Args:
+        client: ComfyUIClient instance connected to ComfyUI server
+        prompt_text: Full Flux 2 prompt text for the image
+        seed: Deterministic seed (500 for B, 700 for C)
+        output_path: Where to save the PNG (1024x576)
+        label: Human-readable label for logging
+
+    Returns:
+        True if image was generated or already existed, False on failure.
+    """
     if output_path.exists():
         size_kb = output_path.stat().st_size // 1024
         print(f"  SKIP {label}: already exists ({size_kb}K)")
