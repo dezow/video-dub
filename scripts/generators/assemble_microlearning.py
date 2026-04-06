@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""
+Assemble a microlearning YouTube video from continuous audio + timed images.
+
+Uses the full_voice WAV as a single continuous audio track (no cuts = natural voice).
+Images change at timestamps from voice_timings JSON. Zoom from tracking is applied.
+
+Usage:
+  python scripts/generators/assemble_microlearning.py \
+    --project microlearning_youtube \
+    --episode v02_dopamine \
+    --voice deep800 \
+    [--output output/v02_dopamine_deep800.mp4] \
+    [--resolution 1920x1080] \
+    [--fps 30]
+"""
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT))
+
+from shared.ffmpeg_utils import get_assembly_image
+
+
+def _run(cmd, desc=""):
+    """Run a command, raise on failure."""
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"{desc or cmd[0]} failed: {r.stderr[-500:]}")
+    return r
+
+
+def assemble(project: str, episode: str, voice: str,
+             output: Path, resolution: str = "1920x1080", fps: int = 30):
+    """Main assembly pipeline."""
+    w, h = [int(x) for x in resolution.split("x")]
+    seg_dir = ROOT / f"projects/{project}/segments/{episode}"
+    tmp_dir = seg_dir / "_assembly_tmp"
+
+    # ── 1. Load timings ──
+    timings_path = seg_dir / f"voice_timings_{voice}.json"
+    if not timings_path.exists():
+        raise FileNotFoundError(f"Timings not found: {timings_path}")
+    timings = json.loads(timings_path.read_text())
+    shots = timings["shots"]
+    print(f"[assemble] {len(shots)} shots, voice={voice}")
+
+    # ── 2. Load tracking (image selections + zoom) ──
+    tracking_path = ROOT / f"projects/{project}/tracking.json"
+    tracking = json.loads(tracking_path.read_text()) if tracking_path.exists() else {}
+    ep_lines = tracking.get("episodes", {}).get(episode, {}).get("lines", {})
+
+    # ── 3. Full audio ──
+    full_audio = seg_dir / f"full_voice_{voice}.wav"
+    if not full_audio.exists():
+        raise FileNotFoundError(f"Full audio not found: {full_audio}")
+    print(f"[assemble] Audio: {full_audio.name} ({timings['shots'][-1]['end']:.1f}s)")
+
+    # ── 4. Prepare images + create per-shot video segments ──
+    if tmp_dir.exists():
+        shutil.rmtree(tmp_dir)
+    tmp_dir.mkdir()
+
+    segment_paths = []
+    for i, shot in enumerate(shots):
+        sid = shot["id"]
+        start = shot["start"]
+        end = shot["end"]
+        duration = end - start
+
+        if duration <= 0:
+            # Skip zero-duration shots (merge with previous)
+            print(f"  Shot {sid}: skip (0s)")
+            continue
+
+        line_idx = str(sid - 1)
+        line_data = ep_lines.get(line_idx, {})
+
+        # Find selected image
+        selected_variant = line_data.get("selected_image", "A")
+        img_file = line_data.get("selected_image_file", "")
+
+        if img_file:
+            img_path = ROOT / img_file
+        else:
+            img_path = seg_dir / f"shot_{sid:02d}_flux_{selected_variant}.png"
+
+        if not img_path.exists():
+            # Fallback: any flux image for this shot
+            fallbacks = sorted(seg_dir.glob(f"shot_{sid:02d}_flux_*.png"))
+            fallbacks = [f for f in fallbacks if "_v" not in f.stem]  # Skip versioned
+            if fallbacks:
+                img_path = fallbacks[0]
+            else:
+                print(f"  Shot {sid}: NO IMAGE FOUND, skipping")
+                continue
+
+        # Apply zoom if locked
+        zoom_key = f"zoom_{selected_variant}_image"
+        zoom_level = float(line_data.get(zoom_key, 1.0))
+        final_img = get_assembly_image(img_path, zoom_level)
+
+        # Create video segment from static image
+        seg_path = tmp_dir / f"seg_{i:03d}.mp4"
+        _run([
+            "ffmpeg", "-y",
+            "-loop", "1", "-i", str(final_img),
+            "-t", f"{duration:.3f}",
+            "-vf", f"scale={w}:{h}:force_original_aspect_ratio=decrease,"
+                   f"pad={w}:{h}:-1:-1:color=black,"
+                   f"setsar=1",
+            "-c:v", "libx264", "-crf", "18", "-preset", "fast",
+            "-pix_fmt", "yuv420p", "-r", str(fps),
+            "-an",
+            str(seg_path),
+        ], f"Shot {sid} segment")
+
+        segment_paths.append(seg_path)
+        zoom_tag = f" [z{zoom_level:.1f}]" if zoom_level > 1.0 else ""
+        print(f"  Shot {sid}: {duration:.1f}s | {img_path.name}{zoom_tag}")
+
+    # ── 5. Concat all segments ──
+    print(f"[assemble] Concatenating {len(segment_paths)} segments...")
+    concat_list = tmp_dir / "concat.txt"
+    concat_list.write_text(
+        "\n".join(f"file '{p.resolve()}'" for p in segment_paths)
+    )
+    video_only = tmp_dir / "video_only.mp4"
+    _run([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+        "-i", str(concat_list),
+        "-c", "copy",
+        str(video_only),
+    ], "Concat segments")
+
+    # ── 6. Mux with full audio ──
+    print(f"[assemble] Muxing audio...")
+    _run([
+        "ffmpeg", "-y",
+        "-i", str(video_only),
+        "-i", str(full_audio),
+        "-c:v", "copy",
+        "-c:a", "aac", "-b:a", "192k",
+        "-shortest",
+        str(output),
+    ], "Mux audio")
+
+    # ── 7. Cleanup ──
+    shutil.rmtree(tmp_dir, ignore_errors=True)
+
+    # ── 8. Report ──
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration,size",
+         "-of", "csv=p=0", str(output)],
+        capture_output=True, text=True,
+    )
+    parts = probe.stdout.strip().split(",")
+    dur = float(parts[0]) if parts else 0
+    size_mb = int(parts[1]) / 1024 / 1024 if len(parts) > 1 else 0
+
+    print(f"\n[assemble] ✅ {output.name}")
+    print(f"  Duration: {dur:.1f}s | Size: {size_mb:.1f} MB")
+    print(f"  Resolution: {w}x{h} | FPS: {fps}")
+    print(f"  Voice: {voice} | Shots: {len(segment_paths)}")
+    return output
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Assemble microlearning video")
+    parser.add_argument("--project", default="microlearning_youtube")
+    parser.add_argument("--episode", required=True)
+    parser.add_argument("--voice", required=True)
+    parser.add_argument("--output", default=None)
+    parser.add_argument("--resolution", default="1920x1080")
+    parser.add_argument("--fps", type=int, default=30)
+    args = parser.parse_args()
+
+    if args.output:
+        out = Path(args.output)
+    else:
+        out_dir = ROOT / f"projects/{args.project}/output"
+        out_dir.mkdir(exist_ok=True)
+        out = out_dir / f"{args.episode}_{args.voice}.mp4"
+
+    assemble(args.project, args.episode, args.voice, out, args.resolution, args.fps)
+
+
+if __name__ == "__main__":
+    main()
