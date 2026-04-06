@@ -8,6 +8,15 @@
 4. **Fond BLANC préféré** — plus propre, plus lisible, plus pro que le beige papier
 5. **Rythme dynamique** — l'image change toutes les 3-5 secondes. Pas de plan fixe > 8 secondes
 
+## RÈGLES D'ÉCRITURE DES SCRIPTS
+
+1. **ZÉRO RÉPÉTITION** — jamais deux shots qui disent la même chose, même reformulée. Relire le script entier avant de valider.
+2. **Chaque phrase doit apporter une information NOUVELLE** — pas de redites, pas de "résumé de ce qu'on vient de dire"
+3. **Ton viral / attention-catcher** — le viewer doit se sentir plus intelligent après chaque shot. Donner l'impression d'apprendre quelque chose d'utile et peu connu.
+4. **Style micro-learning** — formulations directes, percutantes, pas de blabla. "Ton cerveau fait X parce que Y" > "En fait, il se trouve que..."
+5. **Accroches chiffrées** — utiliser des stats, des %, des durées concrètes. "5 fois plus d'impact" > "beaucoup plus d'impact"
+6. **Tutoiement systématique** — parler directement au viewer, pas de "on" générique
+
 ## STYLE VISUEL
 
 ### Illustrations
@@ -210,3 +219,23 @@ Max-tokens     : 2048
 - 05/04 : SVG "surprenamment OK" mais pas YouTube-ready → garder pour wireframing
 - 05/04 : "Beaucoup de bonnes choses" dans les visuels SDXL atomiques
 - 05/04 : Besoin de A/B test massif avec variations de prompts, dans le viewer
+
+### Images Flux 2 (haute qualité, 1 par shot)
+
+En plus des 6 variantes SDXL Turbo (rapides, style doodle), chaque shot a une variante Flux 2 :
+- **Modèle** : Flux 2 Dev FP8
+- **Résolution** : 1280x720 (16:9 horizontal YouTube)
+- **Steps** : 28
+- **CFG** : 3.5
+- **Seeds** : 3 propositions par shot (s42, s100, s200)
+- **Nommage** : `shot_{NN}_flux_s{seed}.png`
+- **Prompt** : `flux_prompt` dans le script JSON (ultra-détaillé, hyper-réaliste 3D du cahier)
+
+**Flux prompt template** :
+```
+Hyper-realistic 3D render, top-down view of an open spiral notebook on a clean wooden desk. On the white notebook page, a hand-drawn black ink doodle shows: [CONTENU DU SHOT]. A black fine-tip pen lies beside the notebook. Warm natural lighting from the left. Shallow depth of field on the desk edges. 16:9 horizontal composition, 1280x720.
+```
+
+**Différence SDXL vs Flux** :
+- SDXL Turbo : 3-4s/image, 768x512, style doodle LoRA, 6 variants → exploration rapide
+- Flux 2 : 30-40s/image, 1280x720, photo-réaliste du cahier, 3 variants → qualité finale
