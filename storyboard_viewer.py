@@ -213,15 +213,22 @@ function setMode(m) {{
     else e.querySelectorAll('video').forEach(v=>v.pause());
   }});
 }}
-// Middle-click toggles prompt visibility
-let promptsVisible=true;
+// Middle-click cycles: all visible → SDXL only → Flux only → text only → all hidden
+const promptModes=['all','sdxl','flux','text','hidden'];
+let promptModeIdx=0;
+function setPromptMode(mode) {{
+  document.querySelectorAll('.shot-text').forEach(el=>el.style.display=(mode==='all'||mode==='text')?'':'none');
+  document.querySelectorAll('.shot-prompt:not(.flux-prompt)').forEach(el=>el.style.display=(mode==='all'||mode==='sdxl')?'':'none');
+  document.querySelectorAll('.flux-prompt').forEach(el=>el.style.display=(mode==='all'||mode==='flux')?'':'none');
+  // Show mode indicator
+  const ind=document.getElementById('prompt-mode-indicator');
+  if(ind) ind.textContent='Affichage: '+mode.toUpperCase();
+}}
 document.addEventListener('mousedown',e=>{{
   if(e.button===1){{
     e.preventDefault();
-    promptsVisible=!promptsVisible;
-    document.querySelectorAll('.shot-prompt,.shot-text').forEach(el=>{{
-      el.style.display=promptsVisible?'':'none';
-    }});
+    promptModeIdx=(promptModeIdx+1)%promptModes.length;
+    setPromptMode(promptModes[promptModeIdx]);
   }}
 }});
 document.addEventListener('auxclick',e=>{{if(e.button===1)e.preventDefault();}});
@@ -663,6 +670,7 @@ def generate_page_html(project_id: str, script_name: str) -> str:
   <a href="/status">Status</a>
   <h1>{title} — {script_title}</h1>
   <span class="stats">{len(shots)} shots · {n_speakers} speakers · ~{round(total_dur)}s</span>
+  <span class="stats" id="prompt-mode-indicator" style="color:#a78bfa">Molette: toggle prompts</span>
 </div>
 {voice_sel}
 {vref_bar}
@@ -702,6 +710,12 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     # Image style prefix/suffix from script (for full prompt display)
     img_prefix = disco.script.get("image_style_prefix", "")
     img_suffix = disco.script.get("image_style_suffix", "")
+
+    # Build flux_prompt lookup from script shots (Shot dataclass doesn't carry flux_prompt)
+    flux_prompts = {}
+    for s in disco.script.get("shots", []):
+        if s.get("flux_prompt"):
+            flux_prompts[s.get("id", 0)] = s["flux_prompt"]
 
     html = ""
     prev_section = None
@@ -864,7 +878,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
               </div>
               <div class="shot-text">{shot.text}</div>
               {'<div class="shot-prompt"><span class="prompt-prefix">' + img_prefix + '</span>' + shot.image_prompt + '<span class="prompt-suffix">' + img_suffix + '</span></div>' if shot.image_prompt else ''}
-              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX:</span> ' + disco.script.get("flux_style_prefix","")[:30] + '... ' + shot.image_prompt + ' ...' + disco.script.get("flux_style_suffix","")[-30:] + '</div>' if hasattr(shot, "flux_prompt") or disco.script.get("flux_style_prefix") else ''}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX:</span> ' + flux_prompts.get(shot.id, '') + '</div>' if flux_prompts.get(shot.id) else ''}
               <div class="variants-row">{img_cards}</div>
             </div>"""
 
