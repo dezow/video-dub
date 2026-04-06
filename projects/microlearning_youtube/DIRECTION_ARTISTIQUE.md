@@ -224,7 +224,7 @@ Max-tokens     : 2048
 
 En plus des 6 variantes SDXL Turbo (rapides, style doodle), chaque shot a une variante Flux 2 :
 - **Modèle** : Flux 2 Dev FP8
-- **Résolution** : 1280x720 (16:9 horizontal YouTube)
+- **Résolution** : 1024x576 (16:9 horizontal YouTube)
 - **Steps** : 28
 - **CFG** : 3.5
 - **Seeds** : 3 propositions par shot (s42, s100, s200)
@@ -233,9 +233,44 @@ En plus des 6 variantes SDXL Turbo (rapides, style doodle), chaque shot a une va
 
 **Flux prompt template** :
 ```
-Hyper-realistic 3D render, top-down view of an open spiral notebook on a clean wooden desk. On the white notebook page, a hand-drawn black ink doodle shows: [CONTENU DU SHOT]. A black fine-tip pen lies beside the notebook. Warm natural lighting from the left. Shallow depth of field on the desk edges. 16:9 horizontal composition, 1280x720.
+Hyper-realistic 3D render, top-down view of an open spiral notebook on a clean wooden desk. On the white notebook page, a hand-drawn black ink doodle shows: [CONTENU DU SHOT]. A black fine-tip pen lies beside the notebook. Warm natural lighting from the left. Shallow depth of field on the desk edges. 16:9 horizontal composition, 1024x576.
 ```
 
 **Différence SDXL vs Flux** :
 - SDXL Turbo : 3-4s/image, 768x512, style doodle LoRA, 6 variants → exploration rapide
-- Flux 2 : 30-40s/image, 1280x720, photo-réaliste du cahier, 3 variants → qualité finale
+- Flux 2 : 30-40s/image, 1024x576, photo-réaliste du cahier, 3 variants → qualité finale
+
+## RÈGLES DE SEGMENTATION AUDIO (CUT)
+
+1. **NE JAMAIS couper au milieu d'une liste/énumération** — la liste complète reste dans UN segment
+2. **Lire le texte ENTIÈREMENT** avant de segmenter — identifier les blocs logiques
+3. **Points de coupure autorisés** : entre phrases complètes, entre paragraphes, après une conclusion de section
+4. **Points de coupure INTERDITS** : milieu d'une phrase, milieu d'une liste, entre un sujet et son verbe
+5. **Vérifier manuellement** chaque point de coupure avant de générer les TTS/vidéos
+
+## RÈGLES POUR LES TEXTES DANS LES IMAGES
+
+1. **Tout texte visible dans une image DOIT être en français** (jamais d'anglais)
+2. Les modèles de diffusion ne savent pas bien écrire → éviter les textes longs dans les prompts
+3. Si un prompt demande du texte visible (labels, annotations), le formuler en français
+4. Le texte final sera ajouté en overlay post-prod (pas généré par le modèle)
+
+## RÈGLES DE CADRAGE FLUX (3 variantes)
+
+1. **Variante A** : Vue d'ensemble — cahier complet visible, table en fond, stylo à côté. Le "plan large".
+2. **Variante B** : Macro close-up — la page blanche remplit TOUT le cadre. Seuls les anneaux spirale sont visibles sur le bord gauche. Le stylo apparaît en bord de cadre. AUCUNE table visible. Le "gros plan".
+3. **Variante C** : Cahier retourné — anneaux spirale à DROITE au lieu de gauche (cahier flippé 180°). Angle incliné ~25°. Même stylo au-dessus. Fine bande de table visible aux bords.
+4. **Identité constante** : MÊME cahier spirale, MÊME stylo noir fin, MÊME table en bois chaud. Seul l'angle/cadrage change.
+5. **Seeds** : A=42, B=500, C=700 (pour cohérence du décor entre les shots d'un même épisode)
+
+## MÉTHODE "CONTINUESPLIT" (audio narration)
+
+Pipeline pour une voix continue et naturelle :
+1. Concaténer TOUS les shot.text en un texte continu
+2. Cloner depuis la voix de référence → UN fichier audio complet
+3. Transcrire avec Whisper (word-level timestamps)
+4. Matcher chaque shot au transcript → déterminer les bornes
+5. Découper l'audio aux bornes → fichiers per-shot
+6. Le résultat : voix continue sans changement de timbre entre shots
+
+**Outil** : `shared/audio_segmenter.py`
