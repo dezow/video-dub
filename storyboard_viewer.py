@@ -878,7 +878,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
               </div>
               <div class="shot-text">{shot.text}</div>
               {'<div class="shot-prompt"><span class="prompt-prefix">' + img_prefix + '</span>' + shot.image_prompt + '<span class="prompt-suffix">' + img_suffix + '</span></div>' if shot.image_prompt else ''}
-              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX:</span> ' + flux_prompts.get(shot.id, '') + '</div>' if flux_prompts.get(shot.id) else ''}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX:</span> ' + flux_prompts.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts.get(shot.id) else ''}
               <div class="variants-row">{img_cards}</div>
             </div>"""
 
