@@ -46,14 +46,33 @@
 - Bureau en bois/surface derrière
 - Stylo visible quelque part
 
+**Style FINAL validé (06/04/2026) : "cahier spiral discret"**
+
+Le rendu idéal est obtenu avec les seeds 500-650. Caractéristiques :
+- Reliure spirale visible mais discrète sur le côté gauche
+- Bout de stylo/crayon qui dépasse sur le bord (NE fait PAS partie du dessin)
+- Très peu de table/bureau visible — le cahier remplit la majeure partie du cadre
+- Moins d'hallucinations que les seeds plus éloignées
+- Seeds de référence : 500 (H) et 600 (I) comme best-of
+
+**Seeds de production** : 500, 550, 575, 600, 625, 650 (6 propositions par shot)
+
 **Prompt SDXL validé :**
 ```
-[SUJET DU DESSIN], hand-drawn doodle in an open spiral notebook on a wooden desk seen from above, black ink drawing on white notebook page, a black pen lying beside the notebook, top-down flat lay view, minimalist clean sketch, notebook binding visible
+doodle, doodleredm, [SUJET DU DESSIN], hand-drawn doodle in an open spiral notebook on a wooden desk seen from above, black ink drawing on white notebook page, a black pen lying beside the notebook, top-down flat lay view, minimalist clean sketch, notebook binding visible
 ```
+
+**Paramètres SDXL Turbo :**
+- Checkpoint : sd_xl_turbo_1.0_fp16.safetensors
+- LoRA : DoodleRedmond (strength 0.85)
+- Steps : 4
+- CFG : 1.0
+- Dimensions : 768x512
+- Sampler : euler_ancestral / sgm_uniform
 
 **Exemple concret :**
 ```
-A tired stick figure lying in bed reaching for a phone, hand-drawn doodle in an open spiral notebook on a wooden desk seen from above, black ink drawing on white notebook page, a black pen lying beside the notebook, top-down flat lay view, minimalist clean sketch, notebook binding visible
+doodle, doodleredm, A tired stick figure lying in bed reaching for a phone, hand-drawn doodle in an open spiral notebook on a wooden desk seen from above, black ink drawing on white notebook page, a black pen lying beside the notebook, top-down flat lay view, minimalist clean sketch, notebook binding visible
 ```
 
 ### Ce qui ne marche PAS
