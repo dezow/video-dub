@@ -445,7 +445,7 @@ class AssetDiscovery:
 
             result.append({
                 "index": i,
-                "text": seg.get("text", "")[:120],
+                "text": seg.get("text", ""),
                 "est_duration": seg.get("est_duration", 0),
                 "tts": os.path.relpath(tts, ROOT) if tts.exists() else None,
                 "video": os.path.relpath(dep, ROOT) if dep.exists() else (

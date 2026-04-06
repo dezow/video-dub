@@ -137,7 +137,7 @@ body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMac
 /* ── Cut segments (LinkedIn) ───────────────────────────── */
 .cut-seg { margin: 8px 0; padding: 10px; background: #0d1117; border-radius: 6px; border: 1px solid #21262d; }
 .cut-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.cut-text { font-size: 0.8em; color: #8b949e; flex: 1; }
+.cut-text { font-size: 0.8em; color: #8b949e; flex: 1; line-height: 1.4; }
 .cut-assets { display: flex; gap: 12px; }
 .cut-col { flex: 1; padding: 8px; border-radius: 6px; border: 3px solid transparent; transition: border 0.2s, box-shadow 0.2s; }
 .cut-col.variant-approved { border: 4px solid #22c55e; box-shadow: 0 0 10px rgba(34,197,94,0.4); }
@@ -711,11 +711,18 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     img_prefix = disco.script.get("image_style_prefix", "")
     img_suffix = disco.script.get("image_style_suffix", "")
 
-    # Build flux_prompt lookup from script shots (Shot dataclass doesn't carry flux_prompt)
+    # Build flux_prompt lookups from script shots (Shot dataclass doesn't carry flux_prompt)
     flux_prompts = {}
+    flux_prompts_B = {}
+    flux_prompts_C = {}
     for s in disco.script.get("shots", []):
+        sid = s.get("id", 0)
         if s.get("flux_prompt"):
-            flux_prompts[s.get("id", 0)] = s["flux_prompt"]
+            flux_prompts[sid] = s["flux_prompt"]
+        if s.get("flux_prompt_B"):
+            flux_prompts_B[sid] = s["flux_prompt_B"]
+        if s.get("flux_prompt_C"):
+            flux_prompts_C[sid] = s["flux_prompt_C"]
 
     html = ""
     prev_section = None
@@ -878,7 +885,9 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
               </div>
               <div class="shot-text">{shot.text}</div>
               {'<div class="shot-prompt"><span class="prompt-prefix">' + img_prefix + '</span>' + shot.image_prompt + '<span class="prompt-suffix">' + img_suffix + '</span></div>' if shot.image_prompt else ''}
-              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX:</span> ' + flux_prompts.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts.get(shot.id) else ''}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX A:</span> ' + flux_prompts.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts.get(shot.id) else ''}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX B:</span> ' + flux_prompts_B.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts_B.get(shot.id) else ''}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX C:</span> ' + flux_prompts_C.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts_C.get(shot.id) else ''}
               <div class="variants-row">{img_cards}</div>
             </div>"""
 
