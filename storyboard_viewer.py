@@ -686,15 +686,19 @@ def generate_page_html(project_id: str, script_name: str) -> str:
 
     # ── Voice selector (microlearning) ───────────────────────────────
     voice_sel = ""
-    if voices:
+    # Filter: only show voices that have per-shot clips (active voices)
+    active_voices = [v for v in voices if v.has_per_shot]
+    if not active_voices:
+        active_voices = voices  # Fallback: show all if none have clips
+    if active_voices:
         opts = ""
-        # Default to podcast100 if available, else first
+        # Default to deep800 if available, else first
         default_idx = 0
-        for i, v in enumerate(voices):
-            if "podcast100" in v.name:
+        for i, v in enumerate(active_voices):
+            if "deep800" in v.name:
                 default_idx = i
                 break
-        for i, v in enumerate(voices):
+        for i, v in enumerate(active_voices):
             checked = "checked" if i == default_idx else ""
             sample_url = f"/{v.global_sample}" if v.global_sample else ""
             opts += (

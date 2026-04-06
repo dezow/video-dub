@@ -390,15 +390,19 @@ class AssetDiscovery:
         if not voice_dir.exists():
             return voices
 
-        # Find global samples (excluding clones and archived)
+        # Find global samples (excluding clones, archived, and versioned _v1/_v2)
         for f in sorted(voice_dir.glob("*.wav")):
             if "_clone" in f.name:
+                continue
+            if re.search(r"_v\d+\.wav$", f.name):
                 continue
             vname_raw = f.stem
             # Derive a short voicename for per-shot lookup
             # e.g., v3_design_podcast_s100 → podcast100
             voicename = vname_raw
-            for prefix in ["v3_design_", "v2_", "voice_"]:
+            # Strip versioned prefixes: v3_design_, v4_design_, v5_design_, etc.
+            voicename = re.sub(r"^v\d+_design_", "", voicename)
+            for prefix in ["voice_"]:
                 if voicename.startswith(prefix):
                     voicename = voicename[len(prefix):]
             voicename = voicename.replace("_s", "").replace("_", "")
