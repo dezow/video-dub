@@ -428,6 +428,25 @@ document.addEventListener('click',e=>{{
   if(np) np.textContent='Shot '+shotId+(voiceName?' · '+voiceName:'');
 }});
 
+// ── Play full audio (button in voice bar) ─────────────
+function playFullAudio() {{
+  const btn=document.getElementById('playFullBtn');
+  if(!btn) return;
+  const urls=JSON.parse(btn.dataset.fullUrls.replace(/&quot;/g,'"'));
+  const sel=document.querySelector('input[name=voice]:checked');
+  const voiceName=sel?sel.dataset.voicename:'';
+  const url=urls[voiceName];
+  if(!url) return;
+  const vp=document.getElementById('voicePlayer');
+  if(vp) {{
+    vp.src=url;
+    vp.play();
+    const np=document.getElementById('nowPlaying');
+    if(np) np.textContent='Full · '+voiceName;
+    currentShotPlaying=-1;
+  }}
+}}
+
 // ── Lightbox (double-click) ─────────────────────────────
 document.addEventListener('dblclick',e=>{{
   const img=e.target.closest('.variant-card img');
@@ -707,9 +726,22 @@ def generate_page_html(project_id: str, script_name: str) -> str:
                 f'data-voicename="{v.name}" {checked}>{v.display}'
                 f'</label>'
             )
+        # Build full audio URLs for each voice
+        full_audio_urls = {}
+        for v in active_voices:
+            full_path = self.pdir / "segments" / script_name / f"full_voice_{v.name}.wav" if hasattr(self, 'pdir') else None
+            fa = disco.assets_dir / f"full_voice_{v.name}.wav"
+            if fa.exists():
+                full_audio_urls[v.name] = "/" + os.path.relpath(fa, ROOT)
+        full_audio_json = json.dumps(full_audio_urls).replace('"', "&quot;")
+
         voice_sel = (
             f'<div class="vsel-bar">'
             f'<span class="vsel-label">Voix :</span>{opts}'
+            f'<button id="playFullBtn" onclick="playFullAudio()" '
+            f'style="padding:2px 8px;font-size:0.65em;border-radius:4px;border:1px solid #58a6ff;'
+            f'background:rgba(88,166,255,0.15);color:#58a6ff;cursor:pointer;" '
+            f'data-full-urls="{full_audio_json}">Full</button>'
             f'<audio id="voicePlayer" preload="auto" controls '
             f'style="height:28px; flex:1; min-width:200px; max-width:400px;"></audio>'
             f'<span id="nowPlaying" style="font-size:0.65em;color:#6e7681;"></span>'
