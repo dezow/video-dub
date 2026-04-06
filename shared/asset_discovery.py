@@ -176,50 +176,56 @@ class AssetDiscovery:
         return result
 
     def _discover_shot_images(self, shot_id: int) -> dict[str, list[ImageAsset]]:
-        """Discover images for microlearning shots: shot_NN_*.png"""
-        variants = {}
+        """Discover images for microlearning shots: shot_NN_*.png
+        Handles versioning: shot_01_flux_B.png and shot_01_flux_B_v1.png
+        are the SAME variant B with different versions, not separate variants."""
+        import re
+
         pattern = f"shot_{shot_id:02d}_*.png"
+        # First pass: collect all files and extract variant key + version
+        file_info = []
         for img in sorted(self.assets_dir.glob(pattern)):
             name = img.stem
-            # Parse: shot_NN_{style}_s{seed}
             rest = name[len(f"shot_{shot_id:02d}_"):]
+
+            # Extract version suffix (_v1, _v2, etc.) BEFORE variant key assignment
+            version = ""
+            ver_match = re.search(r"_v(\d+)$", rest)
+            if ver_match:
+                version = f"v{ver_match.group(1)}"
+                rest = rest[: ver_match.start()]  # strip _vN from rest
+
+            # Parse: {style}_s{seed}
             parts = rest.rsplit("_s", 1)
             style = parts[0] if parts else rest
             seed = parts[1] if len(parts) == 2 and parts[1].isdigit() else ""
-
-            # Assign variant letter based on style+seed combo
             key = f"{style}_s{seed}" if seed else style
-            if key not in variants:
-                # Auto-assign next letter
-                letter = chr(ord("A") + len(variants))
-                variants[key] = letter
-            else:
-                letter = variants[key]
 
-            if letter not in [a.variant for group in [variants] for a in []]:
-                pass  # just collecting
+            file_info.append((img, key, style, seed, version))
 
-        # Rebuild properly
-        result = {}
+        # Assign variant letters based on UNIQUE keys (ignoring version)
         seen_keys = {}
-        for img in sorted(self.assets_dir.glob(pattern)):
-            name = img.stem
-            rest = name[len(f"shot_{shot_id:02d}_"):]
-            parts = rest.rsplit("_s", 1)
-            style = parts[0] if parts else rest
-            seed = parts[1] if len(parts) == 2 and parts[1].isdigit() else ""
-            key = f"{style}_s{seed}" if seed else style
-
+        for _, key, _, _, _ in file_info:
             if key not in seen_keys:
                 seen_keys[key] = chr(ord("A") + len(seen_keys))
 
+        # Build result: versions are grouped under the same variant letter
+        result = {}
+        for img, key, style, seed, version in file_info:
             letter = seen_keys[key]
             if letter not in result:
                 result[letter] = []
+            # Current (no version suffix) sorts last so it's the default
             result[letter].append(ImageAsset(
                 path=img, rel=os.path.relpath(img, ROOT),
                 variant=letter, seed=seed, style=style,
+                version=version or "current",
             ))
+
+        # Sort each variant's versions: current last (active by default)
+        for letter in result:
+            result[letter].sort(key=lambda a: (a.version == "current", a.version))
+
         return result
 
     def _discover_episode_images(self, idx: int, shot: Shot) -> dict[str, list[ImageAsset]]:
@@ -331,10 +337,18 @@ class AssetDiscovery:
         shot = shots[idx]
 
         # Per-shot audio (microlearning): shot_NN_voice_{name}.wav
+        # Also handles versioned files: shot_NN_voice_{name}_v1.wav
         if voice_name:
             f = self.assets_dir / f"shot_{shot_id:02d}_voice_{voice_name}.wav"
             if f.exists():
                 return AudioAsset(path=f, rel=os.path.relpath(f, ROOT), name=voice_name)
+            # Fallback: find versioned files and use the latest
+            versioned = sorted(self.assets_dir.glob(
+                f"shot_{shot_id:02d}_voice_{voice_name}_v*.wav"))
+            if versioned:
+                latest = versioned[-1]  # _v2 > _v1 alphabetically
+                return AudioAsset(path=latest, rel=os.path.relpath(latest, ROOT),
+                                  name=voice_name)
 
         # Episode audio: {NNN}_{speaker}.wav
         sid = shot.speaker

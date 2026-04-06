@@ -107,10 +107,42 @@ ALL models in `workspace/.cache/`:
 
 - **Never delete validated outputs** — version instead (v1, v2, v3...)
 - **Validated voice refs are LOCKED** — never regenerate, never overwrite
-- **Document lineage** — every validated asset needs seed, prompt, params, CLI command documented
 - **All model caches under `workspace/.cache/`** — respect disk constraints
 - **Test before commit** — verify viewer pages render correctly for ALL project types
 - **Viewer must auto-discover** — no manual path patching. If a new file exists, the viewer finds it.
+
+## LINEAGE (CRITICAL — read this every time)
+
+**Every asset must have traceable lineage AT ALL TIMES.** This is non-negotiable.
+
+### What lineage means:
+- For every generated file (image, audio, video), you MUST be able to answer:
+  - What prompt/text was used?
+  - What model/script generated it?
+  - What seed/parameters?
+  - What source files were inputs?
+  - When was it generated?
+  - Does it match the CURRENT version of the script?
+
+### How to maintain lineage:
+1. **Manifests** : `voice_manifest_{voice}.json` for every full TTS audio
+2. **Timings** : `voice_timings_{voice}.json` for every segmentation
+3. **Script match** : manifest `full_text_chars` MUST equal current script chars. If not, regenerate.
+4. **Prompts in scripts** : `flux_prompt`, `flux_prompt_B`, `flux_prompt_C` stored per-shot — the EXACT prompt sent to the model
+5. **Seeds in filenames** : `shot_01_flux_A.png` = seed 42, `_B` = seed 500, `_C` = seed 700
+6. **Style in scripts** : `flux_style_prefix/suffix`, `image_style_prefix/suffix` stored at script level
+7. **Pen description** : `pen_description` stored at script level
+
+### Before EVERY generation:
+- Verify manifest matches current script
+- If mismatch → regenerate the full TTS first, then segment
+- Check the DIRECTION_ARTISTIQUE.md for current guidelines
+- Never generate with stale prompts/parameters
+
+### After EVERY generation:
+- Save/update the manifest
+- Verify the output exists and has reasonable size
+- Log what was generated in the batch log
 
 ## Brick → Orchestrator Contract
 

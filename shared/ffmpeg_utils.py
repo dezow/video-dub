@@ -11,6 +11,8 @@ Provides:
   - depad_video: remove padding from start and end of a video (mode cut)
   - replace_audio: swap audio track of a video
   - replace_audio_per_segment: fix desync by replacing audio per-segment before concat
+  - apply_zoom_crop: center crop + scale to apply viewer zoom level
+  - get_assembly_image: get final image for assembly (with zoom if locked)
 """
 import subprocess
 from pathlib import Path
@@ -120,6 +122,73 @@ def replace_audio_per_segment(ltx_segments: list, audio_segments: list,
         replace_audio(vid, aud, clean)
         clean_segments.append(clean)
     return concat_segments(clean_segments, output_path)
+
+
+def apply_zoom_crop(image_path: Path, output_path: Path, zoom_level: float) -> Path:
+    """Apply a center crop + scale to simulate the zoom locked in the viewer.
+
+    The zoom level (e.g. 1.5) means the viewer showed the image at 150% scale,
+    cropping the edges. We replicate this by extracting the center portion
+    and scaling back to the original resolution.
+
+    Args:
+        image_path: Source image (e.g. 1024x576 Flux render)
+        output_path: Destination for the cropped/scaled image
+        zoom_level: Float > 1.0 (1.0 = no crop, 2.0 = 50% center crop)
+    """
+    if zoom_level <= 1.0:
+        import shutil
+        shutil.copy2(str(image_path), str(output_path))
+        return output_path
+
+    # Probe original dimensions
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x",
+         str(image_path)],
+        capture_output=True, text=True,
+    )
+    if probe.returncode != 0:
+        raise RuntimeError(f"ffprobe failed on {image_path}: {probe.stderr}")
+    orig_w, orig_h = [int(x) for x in probe.stdout.strip().split("x")]
+
+    crop_w = int(orig_w / zoom_level)
+    crop_h = int(orig_h / zoom_level)
+    # Ensure even dimensions (required by many codecs)
+    crop_w = crop_w - (crop_w % 2)
+    crop_h = crop_h - (crop_h % 2)
+    offset_x = (orig_w - crop_w) // 2
+    offset_y = (orig_h - crop_h) // 2
+
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-i", str(image_path),
+        "-vf", f"crop={crop_w}:{crop_h}:{offset_x}:{offset_y},scale={orig_w}:{orig_h}",
+        "-q:v", "2", str(output_path),
+    ])
+    return output_path
+
+
+def get_assembly_image(image_path: Path, zoom_level: float,
+                       cache_dir: Path = None) -> Path:
+    """Get the final image for assembly, applying zoom crop if needed.
+
+    Returns the original image if zoom_level <= 1.0, otherwise returns
+    a cached cropped version. Cached files are named with the zoom level
+    to avoid regeneration.
+    """
+    if zoom_level <= 1.0:
+        return image_path
+
+    if cache_dir is None:
+        cache_dir = image_path.parent / "_zoomed"
+    cache_dir.mkdir(exist_ok=True)
+
+    zoom_tag = f"z{zoom_level:.2f}".replace(".", "")
+    cached = cache_dir / f"{image_path.stem}_{zoom_tag}{image_path.suffix}"
+    if cached.exists():
+        return cached
+
+    return apply_zoom_crop(image_path, cached, zoom_level)
 
 
 def concat_segments(segment_paths: list, output_path: Path) -> Path:

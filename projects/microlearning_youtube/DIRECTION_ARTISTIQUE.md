@@ -257,11 +257,23 @@ Hyper-realistic 3D render, top-down view of an open spiral notebook on a clean w
 
 ## RÈGLES DE CADRAGE FLUX (3 variantes)
 
-1. **Variante A** : Vue d'ensemble — cahier complet visible, table en fond, stylo à côté. Le "plan large".
-2. **Variante B** : Macro close-up — la page blanche remplit TOUT le cadre. Seuls les anneaux spirale sont visibles sur le bord gauche. Le stylo apparaît en bord de cadre. AUCUNE table visible. Le "gros plan".
-3. **Variante C** : Cahier retourné — anneaux spirale à DROITE au lieu de gauche (cahier flippé 180°). Angle incliné ~25°. Même stylo au-dessus. Fine bande de table visible aux bords.
+1. **Variante A** (seed=42) : Vue d'ensemble — cahier complet visible, table en fond, stylo diagonal à droite. Spiral binding visible bord gauche. Shallow DOF sur les bords. Le "plan large".
+2. **Variante B** (seed=500) : Extreme close-up — le cahier remplit 90% du cadre. Spiral binding visible bord GAUCHE uniquement. Page blanche domine. Stylo en bas du cadre, partiellement hors-champ. AUCUNE table visible. Ultra-sharp focus sur l'encre. Le "gros plan intime".
+3. **Variante C** (seed=700) : Cahier retourné — spiral binding à DROITE (cahier flippé 180°). Incliné ~25° counter-clockwise sur le bureau. Stylo au-dessus du cahier. Fine bande de table aux bords. Lumière après-midi chaude. Le "plan alternatif décontracté".
 4. **Identité constante** : MÊME cahier spirale, MÊME stylo noir fin, MÊME table en bois chaud. Seul l'angle/cadrage change.
 5. **Seeds** : A=42, B=500, C=700 (pour cohérence du décor entre les shots d'un même épisode)
+
+### Templates de prompts Flux VALIDÉS
+
+**Template B** (validé 06/04/2026 — 14 images produites et approuvées) :
+```
+Extreme close-up hyper-realistic photograph of an open spiral-bound notebook, shot from directly above. The notebook fills 90 percent of the frame. Only the spiral binding rings are visible along the left edge, the white page dominates the image. A black fine-tip pen lies at the very bottom edge, partially out of frame. On the white page, a bold hand-drawn black ink sketch shows: [CONTENU DU SHOT]. The drawing is centered with clean white space around it. Ultra-sharp focus on the ink lines. The spiral rings cast a tiny shadow. No desk visible. Intimate close framing. 16:9 horizontal composition.
+```
+
+**Template C** (validé 06/04/2026 — prêt pour génération) :
+```
+Hyper-realistic photograph looking down at an open spiral-bound notebook that has been flipped so the spiral binding runs along the RIGHT edge of the frame instead of the left. The notebook is rotated about 25 degrees counter-clockwise on a warm wooden desk. a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel lies horizontally above the notebook. On the white page, a hand-drawn black ink doodle shows: [CONTENU DU SHOT]. Only a thin strip of wooden desk is visible at the very top and bottom edges. The spiral rings on the right side catch a glint of warm light. Afternoon sunlight creates soft shadows. The drawing has a casual spontaneous quality. 16:9 horizontal composition.
+```
 
 ## MÉTHODE "CONTINUESPLIT" (audio narration)
 
@@ -274,3 +286,26 @@ Pipeline pour une voix continue et naturelle :
 6. Le résultat : voix continue sans changement de timbre entre shots
 
 **Outil** : `shared/audio_segmenter.py`
+
+## STYLO — RÈGLE DE PRÉSENCE (mise à jour 06/04/2026)
+
+Le stylo est un élément d'identité visuelle OPTIONNEL. Il ne doit PAS apparaître dans chaque image (effet copier-coller irréaliste).
+
+### Règles par cadrage :
+- **B (close-up)** : JAMAIS de stylo — le close-up ne montre que la page, le stylo prendrait de la place inutilement
+- **A (plan large) et C (retourné)** : stylo présent dans **~30% des shots** (~7 sur 24), absent des autres
+- **Distribution** : répartir les shots avec stylo sur la durée (hook, milieu, fin) pour une variation naturelle
+
+### Quand le stylo est présent (A et C uniquement) :
+- **Type** : stylo-feutre noir à pointe fine (type Pilot V5 ou Staedtler triplus)
+- **Couleur** : corps noir mat avec un clip argenté
+- **Capuchon** : retiré (pointe visible)
+- **Position** : variable (pas toujours au même endroit)
+
+**Prompt fragment (à inclure UNIQUEMENT dans les shots sélectionnés) :**
+```
+a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel
+```
+
+### V02 Dopamine — shots avec stylo (A/C) :
+1, 5, 10, 14, 18, 22, 24

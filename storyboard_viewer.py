@@ -110,7 +110,9 @@ body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMac
 .variant-card.variant-passable { border: 4px solid #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.4); opacity: 0.7; }
 .variant-card.variant-rejected { border: 4px solid #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.3); opacity: 0.35; }
 .variant-label { position: absolute; top: 3px; left: 3px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.6em; font-weight: 700; padding: 1px 5px; border-radius: 3px; z-index: 1; }
-.variant-card img { width: 100%; display: block; cursor: pointer; }
+.variant-card img { width: 100%; display: block; cursor: pointer; transform-origin: center center; transition: transform 0.15s ease-out; }
+.zoom-badge { position: absolute; top: 3px; right: 3px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.55em; font-weight: 700; padding: 1px 5px; border-radius: 3px; z-index: 2; pointer-events: none; display: none; }
+.variant-card.has-locked-zoom .zoom-badge { display: block; background: rgba(34,197,94,0.8); }
 .variant-card video { width: 100%; display: block; }
 .variant-no-asset { width: 100%; height: 100px; background: #21262d; display: flex; align-items: center; justify-content: center; color: #484f58; font-size: 1.2em; font-weight: 700; }
 
@@ -213,8 +215,11 @@ function setMode(m) {{
     else e.querySelectorAll('video').forEach(v=>v.pause());
   }});
 }}
-// Middle-click cycles: all visible → SDXL only → Flux only → text only → all hidden
-const promptModes=['all','sdxl','flux','text','hidden'];
+// Middle-click cycles prompt display modes
+// Microlearning (shots format): 2 modes — minimal (text only) vs full (all)
+// Episode projects: 5 modes — all → SDXL → Flux → text → hidden
+const isShots=document.querySelector('.shot-panel[data-shot]')!==null&&!document.querySelector('[data-mode]');
+const promptModes=isShots?['text','all']:['all','sdxl','flux','text','hidden'];
 let promptModeIdx=0;
 function setPromptMode(mode) {{
   document.querySelectorAll('.shot-text').forEach(el=>el.style.display=(mode==='all'||mode==='text')?'':'none');
@@ -331,8 +336,15 @@ document.addEventListener('click',e=>{{
     activeFile=activeVerBtn?activeVerBtn.dataset.src:'';
   }}
 
-  // Persist
+  // Persist (include zoom level if zoomed)
   const payload={{project:'{project_id}',episode:'{tracking_episode}',line:lineIdx,variant:variant,verdict:verdict,asset_type:assetType,version:activeVersion,version_file:activeFile}};
+  const cardZoom=parseFloat(card.dataset.zoomLevel||'1.0');
+  if(cardZoom>1.0) payload.zoom_level=cardZoom;
+  if(verdict==='approved'||verdict==='passable') {{
+    // Lock zoom on approval
+    card.dataset.lockedZoom=card.dataset.zoomLevel||'1.0';
+    if(cardZoom>1.0) {{ card.classList.add('has-locked-zoom'); const zb=card.querySelector('.zoom-badge'); if(zb){{zb.style.display='block';zb.textContent=cardZoom.toFixed(1)+'x';}} }}
+  }}
   if(verdict==='rejected') {{
     const notes=prompt('Raison du rejet (optionnel):','');
     if(notes) {{ payload.notes=notes; const fix=prompt('Action corrective (optionnel):',''); if(fix) payload.fix_action=fix; }}
@@ -453,6 +465,39 @@ document.querySelectorAll('.cut-col:not([data-initial-verdict])').forEach(c=>{{
   if(c.querySelector('audio,video')) c.classList.add('variant-new');
 }});
 
+// ── Zoom on hover (mousewheel) ────────────────────────────
+document.addEventListener('wheel',e=>{{
+  const card=e.target.closest('.variant-card');
+  if(!card) return;
+  const img=card.querySelector('img');
+  if(!img) return;
+  e.preventDefault();
+  let zoom=parseFloat(card.dataset.zoomLevel||'1.0');
+  const step=0.05;
+  zoom=e.deltaY<0?Math.min(zoom+step,3.0):Math.max(zoom-step,1.0);
+  card.dataset.zoomLevel=zoom.toFixed(2);
+  img.style.transform='scale('+zoom.toFixed(2)+')';
+  const badge=card.querySelector('.zoom-badge');
+  if(badge){{badge.textContent=zoom.toFixed(1)+'x';badge.style.display='block';}}
+}},{{passive:false}});
+
+// ── Zoom reset on mouseleave (revert to locked level) ─────
+document.querySelectorAll('.variant-card').forEach(card=>{{
+  card.addEventListener('mouseleave',()=>{{
+    const locked=parseFloat(card.dataset.lockedZoom||'1.0');
+    card.dataset.zoomLevel=locked.toFixed(2);
+    const img=card.querySelector('img');
+    if(img) img.style.transform=locked>1.0?'scale('+locked.toFixed(2)+')':'';
+    const badge=card.querySelector('.zoom-badge');
+    if(badge){{
+      badge.style.display=locked>1.0?'block':'none';
+      badge.textContent=locked.toFixed(1)+'x';
+    }}
+    if(locked>1.0) card.classList.add('has-locked-zoom');
+    else card.classList.remove('has-locked-zoom');
+  }});
+}});
+
 // ── Stop all audio/video when clicking play on another ──
 document.querySelectorAll('audio, video').forEach(el=>{{
   el.addEventListener('play',()=>{{
@@ -488,18 +533,25 @@ def _html_variant_card(
     active_ver_idx: int = 0,
     video_src: str = "",
     extra_css: str = "",
+    zoom_level: float = 1.0,
 ) -> str:
     """One variant card: image/video + label + version selector + verdict buttons."""
     # Initial verdict data attribute
     verdict_attr = f' data-initial-verdict="{verdict}"' if verdict else ""
     video_attr = f' data-video-src="{video_src}"' if video_src else ""
 
+    # Zoom data attributes
+    zoom_attr = f' data-zoom-level="{zoom_level:.2f}" data-locked-zoom="{zoom_level:.2f}"'
+    zoom_css = " has-locked-zoom" if zoom_level > 1.0 else ""
+    zoom_style = f' style="transform: scale({zoom_level:.2f})"' if zoom_level > 1.0 else ""
+    zoom_badge_text = f"{zoom_level:.1f}x" if zoom_level > 1.0 else "1.0x"
+
     # Asset tag
     if rel_path:
         if is_video:
             asset_tag = f'<video src="/{rel_path}" muted loop playsinline></video>'
         else:
-            asset_tag = f'<img src="/{rel_path}" loading="lazy">'
+            asset_tag = f'<img src="/{rel_path}" loading="lazy"{zoom_style}>'
     else:
         asset_tag = f'<div class="variant-no-asset">{variant_letter}</div>'
 
@@ -517,11 +569,12 @@ def _html_variant_card(
     else:
         ver_html = '<div></div>'
 
-    card_css = f"variant-card {extra_css}".strip()
+    card_css = f"variant-card {extra_css}{zoom_css}".strip()
 
     return (
-        f'<div class="{card_css}" data-variant="{variant_letter}"{verdict_attr}{video_attr}>'
+        f'<div class="{card_css}" data-variant="{variant_letter}"{verdict_attr}{video_attr}{zoom_attr}>'
         f'<div class="variant-label">{variant_letter}</div>'
+        f'<span class="zoom-badge">{zoom_badge_text}</span>'
         f'{asset_tag}'
         f'<div class="variant-toolbar">{ver_html}{_html_verdict_buttons()}</div>'
         f'</div>'
@@ -801,6 +854,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
             initial_verdict = v if (v and (not verdict_ver or not displayed_ver or verdict_ver == displayed_ver)) else ""
 
             extra_css = "episode-card" if has_any_video else ""
+            saved_zoom = float(line_trk.get(f"zoom_{letter}_image", 1.0))
             img_cards += _html_variant_card(
                 rel_path=versions[active_idx][1] if versions else "",
                 variant_letter=letter,
@@ -809,6 +863,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 versions=versions,
                 active_ver_idx=active_idx,
                 extra_css=extra_css,
+                zoom_level=saved_zoom,
             )
 
         # ── Video variant cards ──────────────────────────────────────
@@ -1347,6 +1402,14 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                     if verdict in ("approved", "passable"):
                         line_data[f"selected_{asset_type}_version"] = version
                         line_data[f"selected_{asset_type}_file"] = version_file
+
+                # Save zoom level if provided
+                zoom_level = data.get("zoom_level")
+                if zoom_level and float(zoom_level) > 1.0:
+                    line_data[f"zoom_{variant}_{asset_type}"] = round(float(zoom_level), 2)
+                elif verdict and f"zoom_{variant}_{asset_type}" in line_data and not zoom_level:
+                    # Clear zoom if re-approving without zoom
+                    pass  # Keep existing zoom — user must explicitly reset
 
                 # Save lineage from asset_registry on video approval
                 if verdict in ("approved", "passable") and asset_type == "video" and version_file:
