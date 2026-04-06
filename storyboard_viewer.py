@@ -96,7 +96,10 @@ body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMac
 .reject-all-btn { margin-left: auto; padding: 2px 10px; border-radius: 4px; border: 1px solid #ef4444; background: rgba(239,68,68,0.15); color: #ef4444; cursor: pointer; font-size: 0.7em; font-weight: 600; }
 .reject-all-btn:hover { background: #ef4444; color: #fff; }
 .shot-text { padding: 8px 12px; font-size: 0.85em; line-height: 1.5; color: #e6edf3; border-bottom: 1px solid #21262d; }
-.shot-prompt { padding: 4px 12px; font-size: 0.65em; font-family: monospace; color: #6e7681; border-bottom: 1px solid #21262d; max-height: 36px; overflow: hidden; }
+.shot-prompt { padding: 4px 12px; font-size: 0.65em; font-family: monospace; color: #c9d1d9; border-bottom: 1px solid #21262d; max-height: 36px; overflow: hidden; cursor: pointer; }
+.shot-prompt:hover { max-height: none; }
+.prompt-prefix, .prompt-suffix { color: #484f58; }
+.prompt-prefix::after, .prompt-suffix::before { content: ''; }
 
 /* ── Variant cards (images/videos in a row) ────────────── */
 .variants-row { display: flex; gap: 4px; padding: 6px; overflow-x: auto; }
@@ -695,6 +698,10 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     colors_list = ["#ff6b6b", "#4ecdc4", "#ffe66d", "#a78bfa", "#f97316", "#06b6d4"]
     speaker_colors = {sid: colors_list[i % len(colors_list)] for i, sid in enumerate(speakers)}
 
+    # Image style prefix/suffix from script (for full prompt display)
+    img_prefix = disco.script.get("image_style_prefix", "")
+    img_suffix = disco.script.get("image_style_suffix", "")
+
     html = ""
     prev_section = None
 
@@ -854,7 +861,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 <button class="reject-all-btn" data-shot="{shot.id}" title="Rejeter tout">&#10007; tout</button>
               </div>
               <div class="shot-text">{shot.text}</div>
-              {'<div class="shot-prompt">' + shot.image_prompt[:150] + '</div>' if shot.image_prompt else ''}
+              {'<div class="shot-prompt"><span class="prompt-prefix">' + img_prefix + '</span>' + shot.image_prompt + '<span class="prompt-suffix">' + img_suffix + '</span></div>' if shot.image_prompt else ''}
               <div class="variants-row">{img_cards}</div>
             </div>"""
 
