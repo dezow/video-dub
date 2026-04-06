@@ -6,9 +6,6 @@
 ClaudeCode_video-dub/
 ├── orchestrator.py              # Main dubbing pipeline (chains bricks 01-06)
 ├── storyboard_viewer.py         # Unified web viewer for all project types
-├── deep_video_analysis.py       # Video -> storyboard (ASR + frames + vision)
-├── run_all_variants.py          # Batch variant runner
-├── test_all_models.py           # Model testing utility
 ├── launch_comfyui.sh            # ComfyUI launch script
 │
 ├── 00_downloader/               # TikTok/YouTube batch downloader
