@@ -17,6 +17,21 @@
 5. **Accroches chiffrées** — utiliser des stats, des %, des durées concrètes. "5 fois plus d'impact" > "beaucoup plus d'impact"
 6. **Tutoiement systématique** — parler directement au viewer, pas de "on" générique
 
+### BIAIS PSYCHOLOGIQUES POUR LA VIRALITÉ (CRITIQUE)
+
+Exploiter systématiquement les biais cognitifs dans l'écriture des scripts :
+
+- **Biais de confirmation** — Commencer par ce que l'auditeur croit déjà ("Tu sens que t'es pas comme les autres..."), puis renforcer. L'auditeur se sent compris → partage.
+- **Biais de négativité** — Le négatif accroche 3x plus que le positif. Hook = problème douloureux, pas solution. "Pourquoi t'as PLUS envie de rien" > "Comment retrouver la motivation"
+- **Biais d'ancrage** — Poser un chiffre choc en premier ("73% des gens"), tout le reste est évalué par rapport à cet ancre.
+- **Biais émotionnel** — Toucher l'émotion AVANT la logique. Le viewer doit ressentir avant de comprendre. "T'es pas paresseux" (soulagement) → explication scientifique.
+- **Biais d'autorité** — Citer la science, les études, le cerveau. "Des chercheurs de Stanford ont montré que..." = crédibilité instantanée.
+- **Biais de rareté** — "Ce que personne ne te dit", "Le secret que...", "La technique que 90% des gens ignorent"
+- **Biais de complétude** — "4 techniques" → l'auditeur DOIT voir les 4. Structurer en listes numérotées pour maximiser la rétention.
+- **Biais de réciprocité** — Donner de la valeur gratuite ("Je vais t'expliquer exactement comment...") → l'auditeur se sent redevable → abonnement.
+
+**Règle** : chaque script doit utiliser AU MINIMUM 4 de ces biais, identifiés explicitement dans les notes de production.
+
 ## STYLE VISUEL
 
 ### Illustrations
