@@ -120,7 +120,7 @@ def run_tts_phase():
             result = subprocess.run(
                 [VENV_QWEN, CLONE_SCRIPT, "--text", full_text, "--ref-audio", voice_ref,
                  "--language", "French", "--output", str(full_wav)],
-                capture_output=True, text=True, cwd=str(ROOT), timeout=600
+                capture_output=True, text=True, cwd=str(ROOT), timeout=900
             )
 
             if full_wav.exists() and full_wav.stat().st_size > 10000:
@@ -301,15 +301,28 @@ def run_flux_phase():
                     continue
 
                 try:
+                    # Clear any orphaned queue items before each prompt
+                    import urllib.request
+                    try:
+                        req = urllib.request.Request(
+                            "http://127.0.0.1:8188/queue",
+                            data=b'{"clear": true}',
+                            headers={"Content-Type": "application/json"},
+                            method="POST")
+                        urllib.request.urlopen(req, timeout=5)
+                    except Exception:
+                        pass
+                    time.sleep(2)
                     client.free_memory()
-                    time.sleep(1)
+                    time.sleep(3)
                     wf = Flux2PromptBuilder.image(
-                        text=flux_prompt, width=1280, height=720,
-                        seed=seed, steps=28, cfg=3.5,
+                        text=flux_prompt, width=1024, height=576,
+                        seed=seed, steps=20, cfg=3.5,
                         filename_prefix=f"{ep_name}_{fname}")
-                    result = client.queue(wf, timeout=300)
+                    result = client.queue(wf, timeout=900)
                     client.extract_image(result, "8", png)
                     done += 1
+                    log(f"    OK {fname} ({png.stat().st_size // 1024}K)")
                 except Exception as e:
                     done += 1
                     log(f"    FAILED {fname}: {e}")
