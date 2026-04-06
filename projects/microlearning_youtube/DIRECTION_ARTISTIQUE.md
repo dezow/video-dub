@@ -165,8 +165,18 @@ Max-tokens     : 2048
   --output segments/v02_dopamine/shot_01_voice_podcast100.wav
 ```
 
+### VOIX ROUND 2 — VoiceDesign "YouTube podcast" (06/04/2026)
+
+Prompt : "Deep-voiced French male in his early 30s. Grave, calm and confident baritone, but speaks with dynamic engaging rhythm like a popular YouTube podcast host. Crystal clear diction, warm resonant timbre. Slightly faster pace than conversational, with natural emphasis on key words."
+
+| Voix | Fichier | Seed | Verdict |
+|------|---------|------|---------|
+| youtube500 | `v4_design_youtube_s500.wav` | 500 | ✅ EXCELLENT |
+| youtube300 | `v4_design_youtube_s300.wav` | 300 | ✅ BON |
+| youtube400 | `v4_design_youtube_s400.wav` | 400 | ❌ REJETÉ |
+
 ### IMPORTANT — reproduction
-- Les fichiers WAV de référence (`v3_design_*.wav`) sont les **sources de vérité**
+- Les fichiers WAV de référence (`v3_design_*.wav`, `v4_design_*.wav`) sont les **sources de vérité**
 - Ne JAMAIS les supprimer ou les écraser
 - Pour reproduire la voix : relancer VoiceDesign avec le même seed + instruct
 - Pour générer du contenu : cloner la référence avec tts_qwen_clone.py
