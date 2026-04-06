@@ -98,8 +98,9 @@ body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMac
 .shot-text { padding: 8px 12px; font-size: 0.85em; line-height: 1.5; color: #e6edf3; border-bottom: 1px solid #21262d; }
 .shot-prompt { padding: 4px 12px; font-size: 0.65em; font-family: monospace; color: #c9d1d9; border-bottom: 1px solid #21262d; max-height: 36px; overflow: hidden; cursor: pointer; }
 .shot-prompt:hover { max-height: none; }
+.shot-prompt.flux-prompt { color: #a78bfa; border-left: 2px solid #a78bfa; }
 .prompt-prefix, .prompt-suffix { color: #484f58; }
-.prompt-prefix::after, .prompt-suffix::before { content: ''; }
+.prompt-label-flux { color: #a78bfa; font-weight: 700; }
 
 /* ── Variant cards (images/videos in a row) ────────────── */
 .variants-row { display: flex; gap: 4px; padding: 6px; overflow-x: auto; }
@@ -863,6 +864,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
               </div>
               <div class="shot-text">{shot.text}</div>
               {'<div class="shot-prompt"><span class="prompt-prefix">' + img_prefix + '</span>' + shot.image_prompt + '<span class="prompt-suffix">' + img_suffix + '</span></div>' if shot.image_prompt else ''}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX:</span> ' + disco.script.get("flux_style_prefix","")[:30] + '... ' + shot.image_prompt + ' ...' + disco.script.get("flux_style_suffix","")[-30:] + '</div>' if hasattr(shot, "flux_prompt") or disco.script.get("flux_style_prefix") else ''}
               <div class="variants-row">{img_cards}</div>
             </div>"""
 
