@@ -713,7 +713,8 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
         # Section divider
         if shot.section and shot.section != prev_section:
             label = shot.section.upper().replace("_", " ")
-            if shot.scene_desc:
+            # Only append scene_desc if it's different from section name
+            if shot.scene_desc and shot.scene_desc.lower().replace("_", " ") != shot.section.lower().replace("_", " "):
                 label += f" — {shot.scene_desc}"
             html += f'<div class="section-divider"><span>{label}</span></div>'
             prev_section = shot.section
@@ -772,10 +773,10 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                         break
             # Displayed version for verdict matching
             displayed_ver = versions[active_idx][0] if versions else ""
-            # Verdict
+            # Verdict — show if: no version tracking, or versions match
             v = get_verdict(tracking, tracking_episode, line_idx, letter, "image")
             verdict_ver = line_trk.get(f"verdict_{letter}_image_version", "")
-            initial_verdict = v if (v and (not displayed_ver or verdict_ver == displayed_ver)) else ""
+            initial_verdict = v if (v and (not verdict_ver or not displayed_ver or verdict_ver == displayed_ver)) else ""
 
             extra_css = "episode-card" if has_any_video else ""
             img_cards += _html_variant_card(
@@ -805,7 +806,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
             displayed_ver = versions[active_idx][0] if versions else ""
             v = get_verdict(tracking, tracking_episode, line_idx, letter, "video")
             verdict_ver = line_trk.get(f"verdict_{letter}_video_version", "")
-            initial_verdict = v if (v and (not displayed_ver or verdict_ver == displayed_ver)) else ""
+            initial_verdict = v if (v and (not verdict_ver or not displayed_ver or verdict_ver == displayed_ver)) else ""
 
             vid_cards += _html_variant_card(
                 rel_path=versions[active_idx][1] if versions else "",

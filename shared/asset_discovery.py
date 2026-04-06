@@ -430,9 +430,14 @@ class AssetDiscovery:
         result = []
         for i, seg in enumerate(segments):
             tts = cut_dir / f"tts_{i:03d}.wav"
-            # Prefer v2_clean > clean > raw for depadded videos
-            dep = cut_dir / f"depadded_{i:03d}_v2_clean.mp4"
-            if not dep.exists():
+            # Auto-discover highest version depadded video
+            dep = None
+            for v in range(9, -1, -1):
+                candidate = cut_dir / f"depadded_{i:03d}_v{v}_clean.mp4"
+                if candidate.exists():
+                    dep = candidate
+                    break
+            if not dep or not dep.exists():
                 dep = cut_dir / f"depadded_{i:03d}_clean.mp4"
             if not dep.exists():
                 dep = cut_dir / f"depadded_{i:03d}.mp4"
