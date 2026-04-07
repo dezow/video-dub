@@ -1,317 +1,1034 @@
 {
   "episode": "v03",
-  "title": "Tu penses trop ? Ton cerveau te piège (voici comment l'arrêter)",
+  "title": "Tu penses trop ? Ton cerveau te piège — voici comment l'arrêter (5 techniques)",
   "status": "draft",
   "format": "shots",
-  "duration_target": "4-5 min",
-  "thumbnail_concept": "Bonhomme bâton avec tête remplie de spirales chaotiques (rouge). À côté, cerveau calme avec interrupteur OFF (vert). Texte 'STOP' surligné jaune.",
-  "description_template": "Tu te couches et ton cerveau s'emballe.\nTu repenses à ce truc que t'as dit il y a 3 ans.\n\n✅ La technique du 5-4-3-2-1\n✅ Le brain dump de 5 minutes\n✅ La dissociation cognitive\n✅ Le paradoxe de l'acceptation\n\n💬 C'est quoi ton déclencheur de rumination ?\n🔔 Abonne-toi !",
-  "hashtags": "#anxiete #rumination #santementale #brainhack #psychologie #microlearning",
+  "duration_target": "10 min",
+  "thumbnail_concept": "Cerveau en boucle avec spirales, un interrupteur OFF à côté. Contraste chaos vs calme.",
+  "description_template": "Il est 3h du matin. Tu devrais dormir.\nMais ton cerveau refuse de s'arrêter.\n\n70% des gens vivent ça chaque semaine.\n\n✅ L'ancrage 5-4-3-2-1\n✅ Le brain dump\n✅ La dissociation cognitive\n✅ Le paradoxe de l'acceptation\n✅ La respiration physiologique\n\n💬 C'est quoi ton déclencheur de rumination ?\n🔔 Abonne-toi !",
+  "hashtags": "#anxiete #rumination #santementale #brainhack #psychologie #microlearning #neurosciences",
   "shots": [
     {
       "id": 1,
       "section": "hook",
-      "text": "Il est 3 heures du matin. Tu devrais dormir.",
-      "image_prompt": "A stick figure lying in bed with wide open eyes in the dark, a clock showing 3 AM",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure lying in bed with wide open eyes in the dark, a clock showing 3 AM. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "text": "Il est 3 heures du matin.",
+      "image_prompt": "Stick figure lying in bed in the dark, wide awake, clock showing 3 AM",
+      "duration_est": 2
     },
     {
       "id": 2,
       "section": "hook",
-      "text": "Mais ton cerveau a décidé de repasser en boucle cette conversation d'il y a 6 mois.",
-      "image_prompt": "A brain with circular arrows going in loops, thought bubbles swirling around it",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain with circular arrows going in loops, thought bubbles swirling around it. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "text": "Tu devrais dormir.",
+      "image_prompt": "Same stick figure with closed eyes trying to sleep, thought bubbles appearing",
+      "duration_est": 2
     },
     {
       "id": 3,
       "section": "hook",
-      "text": "Et de t'imaginer tous les scénarios catastrophe possibles pour demain.",
-      "image_prompt": "A stick figure with multiple dark storm clouds above containing exclamation marks and question marks",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure with multiple dark storm clouds above containing exclamation marks and question marks. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "text": "Mais ton cerveau a décidé de repasser en boucle cette conversation d'il y a 6 mois.",
+      "image_prompt": "Stick figure with a giant replay button in their head, spiral arrows going in circles",
+      "duration_est": 2
     },
     {
       "id": 4,
       "section": "hook",
-      "text": "T'es pas fou. Ton cerveau fait exactement ce pour quoi il est programmé.",
-      "image_prompt": "A brain with a power button and the word OFF, simple clean drawing",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain with a power button and the word OFF, simple clean drawing. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "text": "Tu te souviens de chaque mot. De chaque silence.",
+      "image_prompt": "Close-up of a stick figure face with wide stressed eyes, speech bubbles floating around",
+      "duration_est": 2
     },
     {
       "id": 5,
       "section": "hook",
-      "text": "Et dans cette vidéo, je vais t'expliquer comment l'arrêter.",
-      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "text": "Et maintenant il invente des scénarios catastrophe pour demain.",
+      "image_prompt": "Stick figure in bed with dark storm clouds of thought above showing exclamation marks",
+      "duration_est": 2
     },
     {
       "id": 6,
-      "section": "explication",
-      "text": "Ton cerveau a 100 000 ans de design. Il a été conçu pour détecter les menaces.",
-      "image_prompt": "A caveman stick figure next to a modern stick figure, both with the same brain, an arrow between them",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A caveman stick figure next to a modern stick figure, both with the same brain, an arrow between them. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "hook",
+      "text": "Tu te retournes. T'essaies de penser à autre chose.",
+      "image_prompt": "Stick figure tossing and turning in bed, pillow over head",
+      "duration_est": 2
     },
     {
       "id": 7,
-      "section": "explication",
-      "text": "Un bruit dans les buissons ? Danger. Une ombre qui bouge ? Danger.",
-      "image_prompt": "A simple bush with eyes peeking out, a stick figure looking alert and scared",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A simple bush with eyes peeking out, a stick figure looking alert and scared. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "hook",
+      "text": "Mais c'est comme essayer d'éteindre un feu avec de l'essence.",
+      "image_prompt": "A small fire getting bigger when someone pours liquid on it, stick figure panicking",
+      "duration_est": 2
     },
     {
       "id": 8,
-      "section": "explication",
-      "text": "Sauf qu'aujourd'hui, les menaces c'est un mail de ton boss, une remarque de ta pote, une deadline dans 3 semaines.",
-      "image_prompt": "A stick figure surrounded by floating notification icons, email envelope, and calendar",
-      "duration_est": 3,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure surrounded by floating notification icons, email envelope, and calendar. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "hook",
+      "text": "70% des gens vivent ça chaque semaine.",
+      "image_prompt": "Large crowd of stick figures, 7 out of 10 highlighted with stress symbols above their heads",
+      "duration_est": 2
     },
     {
       "id": 9,
-      "section": "explication",
-      "text": "Mais ton cerveau réagit pareil : il scanne, il analyse, il tourne en boucle.",
-      "image_prompt": "A hamster wheel with a brain running inside it, going nowhere, circular arrows",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A hamster wheel with a brain running inside it, going nowhere, circular arrows. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "hook",
+      "text": "T'es pas fou. Ton cerveau fait exactement ce pour quoi il est programmé.",
+      "image_prompt": "A brain with gears and circuits, functioning as designed, neutral expression",
+      "duration_est": 2
     },
     {
       "id": 10,
-      "section": "explication",
-      "text": "Et il croit qu'il résout un problème. Mais c'est une boucle sans sortie.",
-      "image_prompt": "A stick figure facing a challenge, determined expression, obstacle ahead",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure facing a challenge, determined expression, obstacle ahead. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "hook",
+      "text": "Et dans cette vidéo, je vais te montrer comment le débrancher.",
+      "image_prompt": "A hand reaching to unplug a cable from an overheating brain, calm gesture",
+      "duration_est": 2
     },
     {
       "id": 11,
-      "section": "technique1",
-      "text": "Technique numéro un : l'ancrage sensoriel 5-4-3-2-1.",
-      "image_prompt": "Large bold number 1 in a circle with a hand icon",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Large bold number 1 in a circle with a hand icon. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "hook",
+      "text": "5 techniques validées par les neurosciences. Applicables ce soir.",
+      "image_prompt": "Five simple tool icons in a row, each distinct and minimal",
+      "duration_est": 2
     },
     {
       "id": 12,
-      "section": "technique1",
-      "text": "Quand les pensées s'emballent, tu forces ton cerveau à revenir dans le présent.",
-      "image_prompt": "Five senses drawn as simple icons in a row: eye, hand, ear, nose, mouth, with numbers 5 4 3 2 1 above each",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Five senses drawn as simple icons in a row: eye, hand, ear, nose, mouth, with numbers 5 4 3 2 1 above each. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "D'abord, comprends ce qui se passe dans ta tête.",
+      "image_prompt": "Cross-section of a head with a brain visible, magnifying glass zooming in",
+      "duration_est": 2
     },
     {
       "id": 13,
-      "section": "technique1",
-      "text": "Tu nommes 5 choses que tu vois. 4 choses que tu touches. 3 sons. 2 odeurs. 1 goût.",
-      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Ton cerveau a un système d'alerte ultra puissant.",
+      "image_prompt": "A brain with a large alarm bell on top, ringing intensely",
+      "duration_est": 2
     },
     {
       "id": 14,
-      "section": "technique1",
-      "text": "Ton cerveau ne peut pas ruminer ET observer en même temps.",
-      "image_prompt": "A brain with two channels: one static and chaotic crossed out, another clear and calm with a checkmark",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain with two channels: one static and chaotic crossed out, another clear and calm with a checkmark. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Il y a 100 000 ans, il te sauvait la vie.",
+      "image_prompt": "A caveman stick figure running from a predator shadow, brain in alert mode",
+      "duration_est": 2
     },
     {
       "id": 15,
-      "section": "technique1",
-      "text": "Tu le forces à changer de canal.",
-      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Un bruit dans les buissons ? Danger.",
+      "image_prompt": "A simple bush with eyes peeking out, stick figure frozen in fear",
+      "duration_est": 2
     },
     {
       "id": 16,
-      "section": "technique2",
-      "text": "Technique numéro deux : le brain dump de 5 minutes.",
-      "image_prompt": "Large bold number 2 in a circle with a notebook icon",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Large bold number 2 in a circle with a notebook icon. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Une ombre qui bouge ? Danger.",
+      "image_prompt": "A dark shadow on the ground, stick figure jumping back startled",
+      "duration_est": 2
     },
     {
       "id": 17,
-      "section": "technique2",
-      "text": "Tu prends une feuille, tu mets un timer, et tu écris tout ce qui te passe par la tête.",
-      "image_prompt": "A stick figure writing frantically on paper, a timer showing 5 minutes, messy scribbles on the page",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure writing frantically on paper, a timer showing 5 minutes, messy scribbles on the page. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Ceux qui ne réagissaient pas assez vite, ils mourraient.",
+      "image_prompt": "A caveman lying on the ground with an X, while the alert caveman runs away safe",
+      "duration_est": 2
     },
     {
       "id": 18,
-      "section": "technique2",
-      "text": "Sans filtre, sans structure.",
-      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Ton cerveau a retenu la leçon. Toujours en alerte.",
+      "image_prompt": "A brain with radar dishes scanning in all directions, hypervigilant",
+      "duration_est": 2
     },
     {
       "id": 19,
-      "section": "technique2",
-      "text": "Tant que les pensées restent dans ta tête, elles tournent en rond.",
-      "image_prompt": "A head pouring thoughts like water through a funnel onto a notebook, the head becomes lighter and clearer",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A head pouring thoughts like water through a funnel onto a notebook, the head becomes lighter and clearer. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Sauf qu'aujourd'hui les menaces ont changé.",
+      "image_prompt": "Modern city skyline replacing a prehistoric landscape, same brain scanning",
+      "duration_est": 2
     },
     {
       "id": 20,
-      "section": "technique2",
-      "text": "Quand tu les poses sur papier, ton cerveau les considère comme traitées. Et il lâche prise.",
-      "image_prompt": "A detailed brain with dynamic elements showing mental activity",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A detailed brain with dynamic elements showing mental activity. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Un mail de ton boss. Une remarque de ta pote. Une deadline dans 3 semaines.",
+      "image_prompt": "Three modern stress sources in a row: envelope, speech bubble, calendar",
+      "duration_est": 2
     },
     {
       "id": 21,
-      "section": "technique3",
-      "text": "Technique numéro trois : la dissociation cognitive.",
-      "image_prompt": "Large bold number 3 in a circle with a cloud icon",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Large bold number 3 in a circle with a cloud icon. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Ton cerveau ne fait pas la différence entre un lion et un email.",
+      "image_prompt": "A lion and an email envelope side by side, brain reacting identically to both",
+      "duration_est": 2
     },
     {
       "id": 22,
-      "section": "technique3",
-      "text": "Au lieu de lutter contre tes pensées, tu les observes.",
-      "image_prompt": "A stick figure sitting on a hill watching thought clouds drift by calmly in the sky",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure sitting on a hill watching thought clouds drift by calmly in the sky. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Pour lui, c'est la même chose : une menace.",
+      "image_prompt": "Brain with alarm going off equally for both the lion and the email",
+      "duration_est": 2
     },
     {
       "id": 23,
-      "section": "technique3",
-      "text": "Comme des nuages qui passent dans le ciel.",
-      "image_prompt": "A stick figure facing a challenge, determined expression, obstacle ahead",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure facing a challenge, determined expression, obstacle ahead. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Résultat : il scanne en permanence.",
+      "image_prompt": "A brain scanning like a radar, 360 degrees, never stopping",
+      "duration_est": 2
     },
     {
       "id": 24,
-      "section": "technique3",
-      "text": "Tu te dis : 'tiens, je suis en train de penser que je vais rater mon exam'.",
-      "image_prompt": "Two speech bubbles: one says I AM my thoughts crossed out, the other says I OBSERVE my thoughts with a checkmark",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Two speech bubbles: one says I AM my thoughts crossed out, the other says I OBSERVE my thoughts with a checkmark. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Il analyse chaque conversation.",
+      "image_prompt": "Brain replaying a conversation scene, zooming into details",
+      "duration_est": 2
     },
     {
       "id": 25,
-      "section": "technique3",
-      "text": "Tu ne dis pas 'je VAIS rater'. La nuance est énorme.",
-      "image_prompt": "A stick figure facing a challenge, determined expression, obstacle ahead",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure facing a challenge, determined expression, obstacle ahead. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Il anticipe chaque problème possible.",
+      "image_prompt": "Brain generating multiple branching scenarios, each worse than the last",
+      "duration_est": 2
     },
     {
       "id": 26,
-      "section": "technique3",
-      "text": "Quand tu observes, tu ne souffres plus.",
-      "image_prompt": "A peaceful stick figure with a gentle smile, calm waves around, zen atmosphere",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A peaceful stick figure with a gentle smile, calm waves around, zen atmosphere. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Et il croit qu'il résout un problème.",
+      "image_prompt": "Brain looking proud and busy, surrounded by spinning gears",
+      "duration_est": 2
     },
     {
       "id": 27,
-      "section": "technique4",
-      "text": "Et technique numéro quatre : le paradoxe de l'acceptation.",
-      "image_prompt": "Large bold number 4 in a circle with a yin-yang icon",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Large bold number 4 in a circle with a yin-yang icon. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Mais c'est un piège.",
+      "image_prompt": "The same brain now caught in a hamster wheel, running but going nowhere",
+      "duration_est": 2
     },
     {
       "id": 28,
-      "section": "technique4",
-      "text": "Essaie de ne PAS penser à un éléphant rose. Tu viens d'y penser.",
-      "image_prompt": "A stick figure pushing away a large elephant shape that keeps getting bigger with each push",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure pushing away a large elephant shape that keeps getting bigger with each push. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "C'est ce que les chercheurs appellent la rumination.",
+      "image_prompt": "A brain going in circles, a loop arrow around it, stuck in a cycle",
+      "duration_est": 2
     },
     {
       "id": 29,
-      "section": "technique4",
-      "text": "Plus tu essaies de bloquer une pensée, plus elle revient fort.",
-      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Plus tu rumines, plus ton amygdale s'active.",
+      "image_prompt": "Cross-section of brain with a small part glowing hot and growing",
+      "duration_est": 2
     },
     {
       "id": 30,
-      "section": "technique4",
-      "text": "La solution contre-intuitive, c'est de l'accepter. Tu te dis : OK, cette pensée est là, je la note, et je continue.",
-      "image_prompt": "A stick figure calmly saying OK to a small thought cloud, which shrinks and fades away peacefully",
-      "duration_est": 3,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure calmly saying OK to a small thought cloud, which shrinks and fades away peacefully. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "C'est la zone de la peur.",
+      "image_prompt": "The amygdala highlighted in the brain, pulsing with waves",
+      "duration_est": 2
     },
     {
       "id": 31,
-      "section": "technique4",
-      "text": "Tu n'as pas besoin de la combattre pour qu'elle parte.",
-      "image_prompt": "A stick figure facing a challenge, determined expression, obstacle ahead",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure facing a challenge, determined expression, obstacle ahead. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Et plus ton amygdale s'active, plus tu rumines.",
+      "image_prompt": "A vicious cycle diagram: amygdala arrow to rumination arrow back to amygdala",
+      "duration_est": 2
     },
     {
       "id": 32,
-      "section": "recap",
-      "text": "On récap. Un : l'ancrage 5-4-3-2-1 pour revenir au présent. Deux : le brain dump pour vider le cache.",
-      "image_prompt": "A checklist with four items and checkmarks, clean organized layout",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A checklist with four items and checkmarks, clean organized layout. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "C'est une boucle auto-alimentée.",
+      "image_prompt": "A circular loop getting tighter and tighter, a stick figure trapped inside",
+      "duration_est": 2
     },
     {
       "id": 33,
-      "section": "recap",
-      "text": "Trois : observer tes pensées au lieu de les croire. Et quatre : accepter au lieu de combattre.",
-      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Les chercheurs de l'université de Stanford ont scanné des cerveaux de ruminateurs chroniques.",
+      "image_prompt": "A scientist looking at brain scan images on a screen, pointing at highlighted areas",
+      "duration_est": 3
     },
     {
       "id": 34,
-      "section": "cta",
-      "text": "Ton cerveau n'est pas ton ennemi. Il essaie de te protéger.",
-      "image_prompt": "A stick figure gently patting a brain with a smile, both looking peaceful and friendly",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure gently patting a brain with a smile, both looking peaceful and friendly. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Leur amygdale est 40% plus réactive que la moyenne.",
+      "image_prompt": "Two brains side by side, one glowing much brighter than the other",
+      "duration_est": 2
     },
     {
       "id": 35,
-      "section": "cta",
-      "text": "Mais parfois, il a besoin que tu lui dises : c'est bon, on est en sécurité, tu peux te reposer.",
-      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Ça veut pas dire que t'es faible.",
+      "image_prompt": "A strong stick figure flexing muscles, but with a stressed brain above",
+      "duration_est": 2
     },
     {
       "id": 36,
-      "section": "cta",
-      "text": "Dis-moi en commentaire quelle technique tu vas essayer ce soir.",
-      "image_prompt": "A stick figure waving at the viewer with a subscribe bell icon nearby",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure waving at the viewer with a subscribe bell icon nearby. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "section": "explication",
+      "text": "Ça veut dire que ton cerveau est câblé pour surréagir.",
+      "image_prompt": "A brain with amplified signal arrows, overreacting to small inputs",
+      "duration_est": 2
     },
     {
       "id": 37,
+      "section": "explication",
+      "text": "Et la bonne nouvelle, c'est que le câblage, ça se change.",
+      "image_prompt": "A brain with new wires being connected, old ones being rerouted",
+      "duration_est": 2
+    },
+    {
+      "id": 38,
+      "section": "explication",
+      "text": "Neuroplasticité. Ton cerveau se reconfigure chaque jour.",
+      "image_prompt": "A brain with branches growing and changing, new pathways forming",
+      "duration_est": 2
+    },
+    {
+      "id": 39,
+      "section": "explication",
+      "text": "Il suffit de lui donner les bons outils.",
+      "image_prompt": "A toolbox opening with five tools inside, ready to use",
+      "duration_est": 2
+    },
+    {
+      "id": 40,
+      "section": "technique_1",
+      "text": "Technique numéro un : l'ancrage sensoriel.",
+      "image_prompt": "Large bold number 1 next to an anchor symbol",
+      "duration_est": 2
+    },
+    {
+      "id": 41,
+      "section": "technique_1",
+      "text": "Le 5-4-3-2-1.",
+      "image_prompt": "The numbers 5 4 3 2 1 descending in a staircase pattern",
+      "duration_est": 2
+    },
+    {
+      "id": 42,
+      "section": "technique_1",
+      "text": "Quand tes pensées s'emballent, ton cerveau est parti dans le futur.",
+      "image_prompt": "A brain flying forward into dark clouds, leaving the body behind",
+      "duration_est": 2
+    },
+    {
+      "id": 43,
+      "section": "technique_1",
+      "text": "Ou coincé dans le passé.",
+      "image_prompt": "A brain chained to an anchor, looking backwards at old scenes",
+      "duration_est": 2
+    },
+    {
+      "id": 44,
+      "section": "technique_1",
+      "text": "L'astuce, c'est de le ramener ICI.",
+      "image_prompt": "A hand gently pulling a brain back to the center, to the present moment",
+      "duration_est": 2
+    },
+    {
+      "id": 45,
+      "section": "technique_1",
+      "text": "Tu nommes 5 choses que tu vois.",
+      "image_prompt": "A stick figure looking around, pointing at 5 objects: lamp, window, cup, book, plant",
+      "duration_est": 2
+    },
+    {
+      "id": 46,
+      "section": "technique_1",
+      "text": "4 choses que tu touches.",
+      "image_prompt": "Hands touching 4 different textures: fabric, wood, skin, cold glass",
+      "duration_est": 2
+    },
+    {
+      "id": 47,
+      "section": "technique_1",
+      "text": "3 sons que tu entends.",
+      "image_prompt": "An ear with 3 sound waves entering: birds, ticking, wind",
+      "duration_est": 2
+    },
+    {
+      "id": 48,
+      "section": "technique_1",
+      "text": "2 odeurs.",
+      "image_prompt": "A nose with 2 scent lines coming in",
+      "duration_est": 2
+    },
+    {
+      "id": 49,
+      "section": "technique_1",
+      "text": "1 goût.",
+      "image_prompt": "A tongue tasting something, simple and direct",
+      "duration_est": 2
+    },
+    {
+      "id": 50,
+      "section": "technique_1",
+      "text": "En 30 secondes, t'as forcé ton cerveau à revenir dans le présent.",
+      "image_prompt": "A brain that was floating now back inside a head, grounded, calm expression",
+      "duration_est": 2
+    },
+    {
+      "id": 51,
+      "section": "technique_1",
+      "text": "Pourquoi ça marche ?",
+      "image_prompt": "A question mark next to a brain with gears turning",
+      "duration_est": 2
+    },
+    {
+      "id": 52,
+      "section": "technique_1",
+      "text": "Parce que ton cerveau ne peut pas ruminer ET observer en même temps.",
+      "image_prompt": "A brain split in two: left side ruminating in circles, right side calmly observing objects",
+      "duration_est": 2
+    },
+    {
+      "id": 53,
+      "section": "technique_1",
+      "text": "C'est neurologique. Les deux circuits utilisent les mêmes ressources.",
+      "image_prompt": "Two pathways in a brain converging on the same node, only one can be active",
+      "duration_est": 2
+    },
+    {
+      "id": 54,
+      "section": "technique_1",
+      "text": "Quand tu forces l'observation sensorielle, la rumination s'éteint.",
+      "image_prompt": "The rumination side of the brain going dark while the observation side lights up",
+      "duration_est": 2
+    },
+    {
+      "id": 55,
+      "section": "technique_1",
+      "text": "C'est comme changer de chaîne.",
+      "image_prompt": "A TV remote clicking, screen switching from static to a calm nature scene",
+      "duration_est": 2
+    },
+    {
+      "id": 56,
+      "section": "technique_1",
+      "text": "Une étude de 2023 montre que cette technique réduit l'anxiété de 62% en moins de 2 minutes.",
+      "image_prompt": "A bar chart dropping from high to low, dramatic reduction",
+      "duration_est": 3
+    },
+    {
+      "id": 57,
+      "section": "technique_1",
+      "text": "Pas en semaines. En minutes.",
+      "image_prompt": "A clock showing just 2 minutes passing, with a stress meter dropping rapidly",
+      "duration_est": 2
+    },
+    {
+      "id": 58,
+      "section": "technique_1",
+      "text": "Utilise-la la prochaine fois que tu sens la spirale commencer.",
+      "image_prompt": "A stick figure at the top of a spiral, using the technique to stop the descent",
+      "duration_est": 2
+    },
+    {
+      "id": 59,
+      "section": "technique_2",
+      "text": "Technique numéro deux : le brain dump.",
+      "image_prompt": "Large bold number 2 next to a brain pouring content into a container",
+      "duration_est": 2
+    },
+    {
+      "id": 60,
+      "section": "technique_2",
+      "text": "Tu prends une feuille. Tu mets un timer de 5 minutes.",
+      "image_prompt": "A blank sheet of paper next to a timer showing 5 minutes",
+      "duration_est": 2
+    },
+    {
+      "id": 61,
+      "section": "technique_2",
+      "text": "Et tu écris tout ce qui te passe par la tête.",
+      "image_prompt": "A hand writing frantically on paper, words flowing out",
+      "duration_est": 2
+    },
+    {
+      "id": 62,
+      "section": "technique_2",
+      "text": "Sans filtre. Sans structure. Sans réfléchir.",
+      "image_prompt": "Messy handwriting on paper, chaotic but flowing freely",
+      "duration_est": 2
+    },
+    {
+      "id": 63,
+      "section": "technique_2",
+      "text": "Tout ce qui te stresse. Tout ce que tu rumines.",
+      "image_prompt": "Dark thought bubbles flowing from a head onto paper, transforming into words",
+      "duration_est": 2
+    },
+    {
+      "id": 64,
+      "section": "technique_2",
+      "text": "Quand le timer sonne, tu t'arrêtes.",
+      "image_prompt": "Timer going off, hand putting pen down",
+      "duration_est": 2
+    },
+    {
+      "id": 65,
+      "section": "technique_2",
+      "text": "Et là, un truc bizarre se passe.",
+      "image_prompt": "A surprised stick figure looking at the paper with wide eyes",
+      "duration_est": 2
+    },
+    {
+      "id": 66,
+      "section": "technique_2",
+      "text": "Tu te sens plus léger.",
+      "image_prompt": "Same stick figure but now floating slightly, weight lifted off shoulders",
+      "duration_est": 2
+    },
+    {
+      "id": 67,
+      "section": "technique_2",
+      "text": "Pourquoi ?",
+      "image_prompt": "Question mark next to a relaxed brain",
+      "duration_est": 2
+    },
+    {
+      "id": 68,
+      "section": "technique_2",
+      "text": "Tant que les pensées restent dans ta tête, elles tournent en rond.",
+      "image_prompt": "A brain with thoughts going in circles inside, trapped, no exit",
+      "duration_est": 2
+    },
+    {
+      "id": 69,
+      "section": "technique_2",
+      "text": "Ton cerveau les garde en mémoire de travail.",
+      "image_prompt": "A brain juggling too many balls, struggling to keep them all up",
+      "duration_est": 2
+    },
+    {
+      "id": 70,
+      "section": "technique_2",
+      "text": "Comme des onglets ouverts dans un navigateur.",
+      "image_prompt": "A browser with 47 tabs open, computer struggling, fan spinning",
+      "duration_est": 2
+    },
+    {
+      "id": 71,
+      "section": "technique_2",
+      "text": "Quand tu les poses sur papier, ton cerveau les considère comme traitées.",
+      "image_prompt": "Thoughts moving from brain to paper, brain becoming lighter and calmer",
+      "duration_est": 2
+    },
+    {
+      "id": 72,
+      "section": "technique_2",
+      "text": "Il ferme l'onglet.",
+      "image_prompt": "A browser tab closing with a click, relief",
+      "duration_est": 2
+    },
+    {
+      "id": 73,
+      "section": "technique_2",
+      "text": "Et il peut enfin se reposer.",
+      "image_prompt": "A calm peaceful brain resting, eyes closed, gentle breathing waves",
+      "duration_est": 2
+    },
+    {
+      "id": 74,
+      "section": "technique_2",
+      "text": "Les psychologues appellent ça l'externalisation cognitive.",
+      "image_prompt": "A brain offloading content to an external storage: paper, notebook",
+      "duration_est": 2
+    },
+    {
+      "id": 75,
+      "section": "technique_2",
+      "text": "C'est simple, c'est gratuit, et ça marche en 5 minutes.",
+      "image_prompt": "A stick figure happily writing, timer counting down, smile forming",
+      "duration_est": 2
+    },
+    {
+      "id": 76,
+      "section": "technique_2",
+      "text": "Fais-le ce soir avant de dormir.",
+      "image_prompt": "A stick figure in bed writing in a notebook on the nightstand, calm expression",
+      "duration_est": 2
+    },
+    {
+      "id": 77,
+      "section": "technique_3",
+      "text": "Technique numéro trois : la dissociation cognitive.",
+      "image_prompt": "Large bold number 3 next to a person stepping back from their own thoughts",
+      "duration_est": 2
+    },
+    {
+      "id": 78,
+      "section": "technique_3",
+      "text": "Celle-ci va te paraître bizarre.",
+      "image_prompt": "A stick figure with a confused expression and a question mark",
+      "duration_est": 2
+    },
+    {
+      "id": 79,
+      "section": "technique_3",
+      "text": "Au lieu de lutter contre tes pensées, tu les observes.",
+      "image_prompt": "A stick figure sitting calmly watching thought bubbles float past like clouds",
+      "duration_est": 2
+    },
+    {
+      "id": 80,
+      "section": "technique_3",
+      "text": "Comme des nuages qui passent dans le ciel.",
+      "image_prompt": "Clouds drifting across a sky, a person watching them pass peacefully",
+      "duration_est": 2
+    },
+    {
+      "id": 81,
+      "section": "technique_3",
+      "text": "Tu ne les attrapes pas. Tu ne les repousses pas.",
+      "image_prompt": "A stick figure with hands at sides, letting clouds pass without grabbing",
+      "duration_est": 2
+    },
+    {
+      "id": 82,
+      "section": "technique_3",
+      "text": "Tu les regardes passer.",
+      "image_prompt": "Same stick figure watching calmly as dark clouds drift by and disappear",
+      "duration_est": 2
+    },
+    {
+      "id": 83,
+      "section": "technique_3",
+      "text": "Concrètement, quand une pensée anxieuse arrive, tu te dis :",
+      "image_prompt": "A thought bubble approaching a stick figure who is calm and prepared",
+      "duration_est": 2
+    },
+    {
+      "id": 84,
+      "section": "technique_3",
+      "text": "Tiens, je suis en train de penser que je vais rater.",
+      "image_prompt": "A stick figure observing their own thought bubble from outside, detached",
+      "duration_est": 2
+    },
+    {
+      "id": 85,
+      "section": "technique_3",
+      "text": "Pas : je VAIS rater.",
+      "image_prompt": "Crossed out statement, replaced by the observation version",
+      "duration_est": 2
+    },
+    {
+      "id": 86,
+      "section": "technique_3",
+      "text": "La nuance est énorme.",
+      "image_prompt": "Two stick figures side by side: one drowning in the thought, one observing it from above",
+      "duration_est": 2
+    },
+    {
+      "id": 87,
+      "section": "technique_3",
+      "text": "Dans le premier cas, tu es la pensée.",
+      "image_prompt": "A stick figure merged with a dark cloud, consumed by it",
+      "duration_est": 2
+    },
+    {
+      "id": 88,
+      "section": "technique_3",
+      "text": "Dans le deuxième, tu es celui qui observe la pensée.",
+      "image_prompt": "A stick figure standing separate from a dark cloud, watching it calmly",
+      "duration_est": 2
+    },
+    {
+      "id": 89,
+      "section": "technique_3",
+      "text": "Et quand tu observes, tu ne souffres plus.",
+      "image_prompt": "The observing stick figure smiling while the dark cloud shrinks and fades",
+      "duration_est": 2
+    },
+    {
+      "id": 90,
+      "section": "technique_3",
+      "text": "C'est la base de la thérapie ACT.",
+      "image_prompt": "A book or certificate with a check mark, representing validated therapy",
+      "duration_est": 2
+    },
+    {
+      "id": 91,
+      "section": "technique_3",
+      "text": "Acceptance and Commitment Therapy.",
+      "image_prompt": "Two hands shaking: one representing acceptance, one representing action",
+      "duration_est": 2
+    },
+    {
+      "id": 92,
+      "section": "technique_3",
+      "text": "Utilisée par des milliers de psychologues dans le monde.",
+      "image_prompt": "A globe with small figures of therapists around it, helping people",
+      "duration_est": 2
+    },
+    {
+      "id": 93,
+      "section": "technique_3",
+      "text": "Des études montrent qu'elle réduit l'anxiété chronique de 58% en 8 semaines.",
+      "image_prompt": "A graph showing anxiety levels dropping steadily over 8 weeks",
+      "duration_est": 2
+    },
+    {
+      "id": 94,
+      "section": "technique_3",
+      "text": "Le secret : tu ne contrôles pas tes pensées.",
+      "image_prompt": "A stick figure trying to grab floating thoughts and failing, then letting go",
+      "duration_est": 2
+    },
+    {
+      "id": 95,
+      "section": "technique_3",
+      "text": "Tu contrôles ta relation avec tes pensées.",
+      "image_prompt": "A stick figure adjusting a dial between attached and detached",
+      "duration_est": 2
+    },
+    {
+      "id": 96,
+      "section": "technique_3",
+      "text": "Et ça change absolument tout.",
+      "image_prompt": "A before-after: chaotic stressed face becoming calm peaceful face",
+      "duration_est": 2
+    },
+    {
+      "id": 97,
+      "section": "technique_4",
+      "text": "Technique numéro quatre : le paradoxe de l'acceptation.",
+      "image_prompt": "Large bold number 4 next to a yin-yang symbol",
+      "duration_est": 2
+    },
+    {
+      "id": 98,
+      "section": "technique_4",
+      "text": "Essaie de ne PAS penser à un éléphant rose.",
+      "image_prompt": "A stick figure with eyes squeezed shut, giant pink elephant appearing in thought bubble",
+      "duration_est": 2
+    },
+    {
+      "id": 99,
+      "section": "technique_4",
+      "text": "Tu viens d'y penser.",
+      "image_prompt": "Same stick figure opening eyes, elephant still there, frustrated expression",
+      "duration_est": 2
+    },
+    {
+      "id": 100,
+      "section": "technique_4",
+      "text": "C'est l'effet rebond.",
+      "image_prompt": "A ball bouncing back harder after being pushed down, getting bigger each bounce",
+      "duration_est": 2
+    },
+    {
+      "id": 101,
+      "section": "technique_4",
+      "text": "Plus tu essaies de bloquer une pensée, plus elle revient fort.",
+      "image_prompt": "A stick figure pushing a door shut but thoughts bursting through the cracks",
+      "duration_est": 2
+    },
+    {
+      "id": 102,
+      "section": "technique_4",
+      "text": "C'est prouvé par Daniel Wegner, chercheur à Harvard.",
+      "image_prompt": "A scientist pointing at brain scan showing suppression backfiring",
+      "duration_est": 2
+    },
+    {
+      "id": 103,
+      "section": "technique_4",
+      "text": "Quand tu réprimes une pensée, ton cerveau crée un processus de surveillance.",
+      "image_prompt": "A brain with a watchman searching for the forbidden thought",
+      "duration_est": 2
+    },
+    {
+      "id": 104,
+      "section": "technique_4",
+      "text": "Et ce processus ramène constamment la pensée à la surface.",
+      "image_prompt": "The watchman accidentally pulling the forbidden thought back up each time",
+      "duration_est": 2
+    },
+    {
+      "id": 105,
+      "section": "technique_4",
+      "text": "C'est un bug de design.",
+      "image_prompt": "A brain with a visible error symbol, design flaw highlighted",
+      "duration_est": 2
+    },
+    {
+      "id": 106,
+      "section": "technique_4",
+      "text": "Donc la solution, c'est contre-intuitif.",
+      "image_prompt": "A stick figure at a crossroads, choosing the unexpected path",
+      "duration_est": 2
+    },
+    {
+      "id": 107,
+      "section": "technique_4",
+      "text": "Au lieu de combattre la pensée, tu l'acceptes.",
+      "image_prompt": "A stick figure opening arms wide, welcoming a dark cloud instead of running",
+      "duration_est": 2
+    },
+    {
+      "id": 108,
+      "section": "technique_4",
+      "text": "Tu te dis : OK, cette pensée est là.",
+      "image_prompt": "A stick figure nodding calmly to a thought bubble, acknowledging it",
+      "duration_est": 2
+    },
+    {
+      "id": 109,
+      "section": "technique_4",
+      "text": "Je la note. Et je continue.",
+      "image_prompt": "A stick figure writing something down briefly, then walking forward",
+      "duration_est": 2
+    },
+    {
+      "id": 110,
+      "section": "technique_4",
+      "text": "Tu ne la combats pas. Tu ne la nourris pas.",
+      "image_prompt": "A thought bubble sitting quietly, neither growing nor shrinking, just existing",
+      "duration_est": 2
+    },
+    {
+      "id": 111,
+      "section": "technique_4",
+      "text": "Tu la laisses exister sans lui donner du pouvoir.",
+      "image_prompt": "A dark cloud floating next to a calm stick figure, both coexisting peacefully",
+      "duration_est": 2
+    },
+    {
+      "id": 112,
+      "section": "technique_4",
+      "text": "Et naturellement, elle part.",
+      "image_prompt": "The dark cloud slowly fading and dissolving, stick figure still calm",
+      "duration_est": 2
+    },
+    {
+      "id": 113,
+      "section": "technique_4",
+      "text": "Comme un invité à qui tu n'offres pas de café.",
+      "image_prompt": "A person at a door with an unwelcome visitor who eventually leaves on their own",
+      "duration_est": 2
+    },
+    {
+      "id": 114,
+      "section": "technique_4",
+      "text": "Il finit par s'en aller tout seul.",
+      "image_prompt": "The visitor walking away, the person closing the door calmly",
+      "duration_est": 2
+    },
+    {
+      "id": 115,
+      "section": "technique_5",
+      "text": "Et technique numéro cinq : la respiration physiologique.",
+      "image_prompt": "Large bold number 5 next to a pair of lungs with calm waves",
+      "duration_est": 2
+    },
+    {
+      "id": 116,
+      "section": "technique_5",
+      "text": "C'est la technique la plus rapide.",
+      "image_prompt": "A stopwatch showing just seconds, ultrafast icon",
+      "duration_est": 2
+    },
+    {
+      "id": 117,
+      "section": "technique_5",
+      "text": "Découverte par des chercheurs de Stanford en 2023.",
+      "image_prompt": "A university building with researchers, official and credible",
+      "duration_est": 2
+    },
+    {
+      "id": 118,
+      "section": "technique_5",
+      "text": "Le protocole : une double inspiration par le nez, puis une longue expiration par la bouche.",
+      "image_prompt": "A face inhaling twice through the nose, then slowly exhaling through the mouth",
+      "duration_est": 3
+    },
+    {
+      "id": 119,
+      "section": "technique_5",
+      "text": "Inspire. Inspire encore. Expire lentement.",
+      "image_prompt": "Three stages: short inhale, second inhale, long slow exhale with timing arrows",
+      "duration_est": 2
+    },
+    {
+      "id": 120,
+      "section": "technique_5",
+      "text": "Juste ça. En boucle.",
+      "image_prompt": "A simple loop showing the breathing pattern repeating",
+      "duration_est": 2
+    },
+    {
+      "id": 121,
+      "section": "technique_5",
+      "text": "En 30 secondes, ton rythme cardiaque baisse.",
+      "image_prompt": "A heart rate monitor line becoming slower and more regular",
+      "duration_est": 2
+    },
+    {
+      "id": 122,
+      "section": "technique_5",
+      "text": "Ton cortisol chute.",
+      "image_prompt": "A stress hormone molecule falling downward, levels dropping",
+      "duration_est": 2
+    },
+    {
+      "id": 123,
+      "section": "technique_5",
+      "text": "Et ton cerveau reçoit le signal : on est en sécurité.",
+      "image_prompt": "A brain receiving a green check mark signal, muscles relaxing",
+      "duration_est": 2
+    },
+    {
+      "id": 124,
+      "section": "technique_5",
+      "text": "C'est la seule technique qui agit sur le système nerveux autonome.",
+      "image_prompt": "A spine and nervous system diagram with a calming wave traveling through",
+      "duration_est": 2
+    },
+    {
+      "id": 125,
+      "section": "technique_5",
+      "text": "Tu ne peux pas contrôler ton anxiété par la pensée.",
+      "image_prompt": "A stick figure trying to think calm but still stressed, head approach failing",
+      "duration_est": 2
+    },
+    {
+      "id": 126,
+      "section": "technique_5",
+      "text": "Mais tu peux la contrôler par le corps.",
+      "image_prompt": "Same stick figure breathing, body relaxing, calm spreading from chest to head",
+      "duration_est": 2
+    },
+    {
+      "id": 127,
+      "section": "technique_5",
+      "text": "Ton corps calme ton esprit même quand ton esprit refuse.",
+      "image_prompt": "A relaxed body dragging a stressed brain into calmness",
+      "duration_est": 2
+    },
+    {
+      "id": 128,
+      "section": "technique_5",
+      "text": "Teste-la maintenant. Pendant que tu regardes cette vidéo.",
+      "image_prompt": "A stick figure in front of a screen practicing the breathing technique right now",
+      "duration_est": 2
+    },
+    {
+      "id": 129,
+      "section": "technique_5",
+      "text": "Double inspiration. Longue expiration.",
+      "image_prompt": "Close-up of a face doing the technique, peaceful expression forming",
+      "duration_est": 2
+    },
+    {
+      "id": 130,
+      "section": "recap",
+      "text": "On récap.",
+      "image_prompt": "A notebook being opened to a summary page",
+      "duration_est": 2
+    },
+    {
+      "id": 131,
+      "section": "recap",
+      "text": "5 armes contre l'anxiété et la rumination.",
+      "image_prompt": "Five tool icons in a row, each glowing",
+      "duration_est": 2
+    },
+    {
+      "id": 132,
+      "section": "recap",
+      "text": "Un : l'ancrage 5-4-3-2-1 pour ramener ton cerveau au présent.",
+      "image_prompt": "Number 1 and an anchor icon, grounding to the present",
+      "duration_est": 2
+    },
+    {
+      "id": 133,
+      "section": "recap",
+      "text": "Deux : le brain dump pour vider le cache de ta tête.",
+      "image_prompt": "Number 2 and a brain pouring into a notebook",
+      "duration_est": 2
+    },
+    {
+      "id": 134,
+      "section": "recap",
+      "text": "Trois : la dissociation cognitive pour observer au lieu de subir.",
+      "image_prompt": "Number 3 and a stick figure watching clouds pass",
+      "duration_est": 2
+    },
+    {
+      "id": 135,
+      "section": "recap",
+      "text": "Quatre : le paradoxe de l'acceptation pour désarmer les pensées.",
+      "image_prompt": "Number 4 and a yin-yang symbol",
+      "duration_est": 2
+    },
+    {
+      "id": 136,
+      "section": "recap",
+      "text": "Cinq : la respiration physiologique pour calmer le système nerveux.",
+      "image_prompt": "Number 5 and a pair of lungs with calm waves",
+      "duration_est": 2
+    },
+    {
+      "id": 137,
+      "section": "recap",
+      "text": "Aucune de ces techniques ne demande de matériel.",
+      "image_prompt": "Empty hands held open, nothing needed",
+      "duration_est": 2
+    },
+    {
+      "id": 138,
+      "section": "recap",
+      "text": "Aucune ne prend plus de 5 minutes.",
+      "image_prompt": "A clock showing 5 minutes with a check mark",
+      "duration_est": 2
+    },
+    {
+      "id": 139,
+      "section": "recap",
+      "text": "Mais elles changent la chimie de ton cerveau.",
+      "image_prompt": "A brain with new chemical pathways lighting up, transformation",
+      "duration_est": 2
+    },
+    {
+      "id": 140,
+      "section": "recap",
+      "text": "Et chaque fois que tu les pratiques, le circuit se renforce.",
+      "image_prompt": "A pathway in a brain getting wider and stronger with each use",
+      "duration_est": 2
+    },
+    {
+      "id": 141,
+      "section": "recap",
+      "text": "Ton cerveau apprend à se calmer tout seul.",
+      "image_prompt": "A brain sitting peacefully with a graduation cap, having learned to self-regulate",
+      "duration_est": 2
+    },
+    {
+      "id": 142,
       "section": "cta",
-      "text": "Et abonne-toi pour reprendre le contrôle de ta tête.",
-      "image_prompt": "A bell notification icon with a thumbs up and a waving stick figure",
-      "duration_est": 2,
-      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A bell notification icon with a thumbs up and a waving stick figure. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+      "text": "Ton cerveau n'est pas ton ennemi.",
+      "image_prompt": "A stick figure and a brain standing side by side as friends",
+      "duration_est": 2
+    },
+    {
+      "id": 143,
+      "section": "cta",
+      "text": "Il essaie de te protéger.",
+      "image_prompt": "A brain holding a shield in front of a stick figure, protective gesture",
+      "duration_est": 2
+    },
+    {
+      "id": 144,
+      "section": "cta",
+      "text": "Mais parfois, il a besoin que tu lui dises : c'est bon, on est en sécurité, tu peux lâcher.",
+      "image_prompt": "A stick figure gently placing a hand on a brain, reassuring it, brain relaxing",
+      "duration_est": 3
+    },
+    {
+      "id": 145,
+      "section": "cta",
+      "text": "Dis-moi en commentaire quelle technique tu vas tester ce soir.",
+      "image_prompt": "A thought bubble with a question mark, inviting engagement",
+      "duration_est": 2
+    },
+    {
+      "id": 146,
+      "section": "cta",
+      "text": "Et abonne-toi pour reprendre le contrôle de ta tête, une technique à la fois.",
+      "image_prompt": "A bell icon with a thumbs up, warm inviting gesture",
+      "duration_est": 2
     }
-  ],
-  "image_style_prefix": "doodle, doodleredm, ",
-  "image_style_suffix": ", hand-drawn doodle in an open spiral notebook on a wooden desk seen from above, black ink drawing on white notebook page, a black pen lying beside the notebook, top-down flat lay view, minimalist clean sketch, notebook binding visible",
-  "flux_style_prefix": "Hyper-realistic photograph, top-down flat lay view of an open spiral-bound notebook on a warm wooden desk. Natural soft daylight from the left creates gentle shadows. The notebook page is white with faint blue lines. a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel lies diagonally near the right edge of the notebook. On the notebook page, a hand-drawn black ink doodle depicts: ",
-  "flux_style_suffix": ". The drawing style is simple and clean like a quick sketch made during a lecture — bold confident lines, no shading, pure black ink on white paper. The spiral binding is visible on the left edge. Shallow depth of field blurs the desk edges. 16:9 horizontal composition.",
-  "flux_prompt_B_prefix": "Ultra close-up hyper-realistic macro photograph shot perfectly straight down. An open spiral-bound notebook is rotated 90 degrees clockwise so the spiral metal binding rings run horizontally along the TOP edge of the frame. The white notebook page fills the ENTIRE image from edge to edge with absolutely NO desk, NO table, NO background visible — only the white page and the spiral rings at the top. The notebook lies perfectly flat and straight, not tilted or angled. a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel is placed horizontally along the very bottom edge of the frame, partially cropped out. On the white page, a hand-drawn black ink sketch shows: ",
-  "flux_prompt_B_suffix": ". The drawing is centered on the page with generous white space. Crisp sharp focus on every ink stroke. The spiral rings are slightly out of focus at the top edge. Pure white paper with faint ruled lines. 16:9 horizontal composition.",
-  "flux_prompt_C_prefix": "Hyper-realistic photograph looking down at an open spiral-bound notebook that has been flipped so the spiral binding runs along the RIGHT edge of the frame instead of the left. The notebook is rotated about 25 degrees counter-clockwise on a warm wooden desk. a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel lies horizontally above the notebook. On the white page, a hand-drawn black ink doodle shows: ",
-  "flux_prompt_C_suffix": ". Only a thin strip of wooden desk is visible at the very top and bottom edges. The spiral rings on the right side catch a glint of warm light. Afternoon sunlight creates soft shadows. The drawing has a casual spontaneous quality. 16:9 horizontal composition.",
-  "pen_description": "a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel"
+  ]
 }
