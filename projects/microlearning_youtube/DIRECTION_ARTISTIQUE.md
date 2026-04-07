@@ -1,5 +1,38 @@
 # Direction Artistique — Chaîne Micro-Learning YouTube
 
+## PROCESSUS DE PRODUCTION D'UN ÉPISODE
+
+Le pipeline est toujours le même, dans cet ordre :
+
+### Étape 1 : Script viral
+1. Écrire le script (~12000 chars, ~150 shots) selon les guidelines d'écriture ci-dessous
+2. Chaque shot = 1 phrase de narration (2-5s) + 1 image_prompt + 1 flux_prompt_D
+3. Ton : expert confiant, proche, bienveillant, tutoiement, biais cognitifs (min 6/script)
+4. Durée cible : **10 minutes minimum**
+5. Structure : hook (30s) → contexte neuro (1-2 min) → 4-5 techniques détaillées (6-7 min) → récap (30s) → CTA (30s)
+
+### Étape 2 : Voix complète
+1. Pipeline ICL Chunked — voir section VOIX ci-dessous
+2. Split le texte en N chunks de ~700-800 chars à frontière de shot
+3. Clone ICL chaque chunk (max_tokens=2048, `--ref-text`)
+4. **Trim 0.4s** au début de CHAQUE chunk (artefact TTS en attaque)
+5. Concat les chunks trimés → `full_voice_{voice}.wav`
+6. **Garder les chunks** (`_chunk_{voice}_{N}.wav`) — JAMAIS supprimer
+7. Voix par défaut : deep600 (#1), deep800 (#2), youtube500 (#3)
+8. Script : `scripts/batch/clone_icl_all.py --episode {ep}`
+
+### Étape 3 : Images
+1. Générer les images D (page blanche, illustration encre) pour TOUS les shots
+2. Style favori actuel : **channel D** — fond blanc pur, illustration éditoriale détaillée
+3. Modèle : Flux 2 Dev FP8 (10 steps = 3x plus rapide, qualité quasi identique)
+4. Exploration en cours : Flux.2 Klein 4B (potentiellement 15-20x plus rapide)
+5. Channels B (close-up cahier) : quand GPU libre, pas prioritaire
+6. Channels A + C : premier + dernier shot seulement
+
+### État actuel
+- **ep02 dopamine** : pilote terminé. Validation du pipeline complet (viewer, voix, images, rendu). Trop court (2.5 min) et pas assez rythmé — sert de référence technique, pas de référence créative.
+- **ep03 anxiété** : en cours de réécriture format 10 min. C'est le premier épisode dans la nouvelle DA longue et dynamique.
+
 ## PRINCIPES FONDAMENTAUX
 
 1. **Rétention > tout** — chaque choix (visuel, voix, rythme) est évalué sur "est-ce que ça donne envie de revenir ?"
@@ -223,20 +256,21 @@ warm resonant timbre. Slightly faster pace than conversational, with natural emp
 ## RYTHME / MONTAGE
 
 ### Durée par image
-- **Cible : 3-5 secondes par image**
-- Hook (0-5s) : 1-2 images rapides
-- Explication : 5s par concept
-- Techniques : 4-5s par point
-- Récap : 3s par item de checklist
-- CTA : 5s plan final
+- **Cible : 2-5 secondes par image** (moyenne ~3.5s)
+- Hook : 2-3s par plan (rapide, accrocheur)
+- Explication/narration : 3-5s par plan
+- Techniques : 2-4s par plan (dynamique)
+- Récap : 2-3s par plan
+- CTA : 4-5s plan final
 
-### Structure vidéo (4-5 min)
+### Structure vidéo (10 min minimum)
 ```
-[0:00-0:05]  HOOK — 2 images percutantes (problème relatable)
-[0:05-0:15]  CONTEXTE — 2-3 images (pourquoi c'est un problème)
-[0:15-0:30]  EXPLICATION SCIENCE — 3-4 images (le cerveau, les mécanismes)
-[0:30-3:30]  TECHNIQUES — 4 techniques x (3-4 images chacune) = 12-16 images
-[3:30-4:00]  RÉCAP — checklist visuelle (1 image avec tous les points)
+[0:00-0:30]  HOOK — 8-10 images percutantes (problème relatable, chiffres choc)
+[0:30-2:00]  CONTEXTE NEURO — 15-20 images (cerveau, mécanismes, études)
+[2:00-8:30]  TECHNIQUES — 4-5 techniques x (15-20 images chacune) = 80-100 images
+             Chaque technique : intro → mini-histoire → science → application → résultat
+[8:30-9:30]  RÉCAP — 10-15 images (résumé des techniques, visuels forts)
+[9:30-10:00] CTA — 3-4 images (engagement, abonnement, teaser prochain épisode)
 [4:00-4:30]  CTA — 1 image finale (abonne-toi)
 ```
 
