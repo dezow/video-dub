@@ -8,7 +8,7 @@ Le pipeline est toujours le même, dans cet ordre :
 1. Écrire le script (~12000 chars, ~150 shots) selon les guidelines d'écriture ci-dessous
 2. Chaque shot = 1 phrase de narration (2-5s) + 1 image_prompt + 1 flux_prompt_D
 3. Ton : expert confiant, proche, bienveillant, tutoiement, biais cognitifs (min 6/script)
-4. Durée cible : **10 minutes minimum**
+4. Durée cible : **5 minutes minimum**
 5. Structure : hook (30s) → contexte neuro (1-2 min) → 4-5 techniques détaillées (6-7 min) → récap (30s) → CTA (30s)
 
 ### Étape 2 : Voix complète
@@ -263,14 +263,14 @@ warm resonant timbre. Slightly faster pace than conversational, with natural emp
 - Récap : 2-3s par plan
 - CTA : 4-5s plan final
 
-### Structure vidéo (10 min minimum)
+### Structure vidéo (5 min minimum)
 ```
-[0:00-0:30]  HOOK — 8-10 images percutantes (problème relatable, chiffres choc)
-[0:30-2:00]  CONTEXTE NEURO — 15-20 images (cerveau, mécanismes, études)
-[2:00-8:30]  TECHNIQUES — 4-5 techniques x (15-20 images chacune) = 80-100 images
+[0:00-0:20]  HOOK — 8-10 images percutantes (problème relatable, chiffres choc)
+[0:20-1:00]  CONTEXTE NEURO — 15-20 images (cerveau, mécanismes, études)
+[1:00-4:00]  TECHNIQUES — 4-5 techniques x (15-20 images chacune) = 60-100 images
              Chaque technique : intro → mini-histoire → science → application → résultat
-[8:30-9:30]  RÉCAP — 10-15 images (résumé des techniques, visuels forts)
-[9:30-10:00] CTA — 3-4 images (engagement, abonnement, teaser prochain épisode)
+[4:00-4:30]  RÉCAP — 8-12 images (résumé des techniques, visuels forts)
+[4:30-5:00]  CTA — 3-4 images (engagement, abonnement, teaser prochain épisode)
 [4:00-4:30]  CTA — 1 image finale (abonne-toi)
 ```
 
