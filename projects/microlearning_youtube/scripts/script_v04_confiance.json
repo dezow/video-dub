@@ -12,883 +12,1036 @@
       "id": 1,
       "section": "hook",
       "text": "T'as réussi un truc.",
-      "image_prompt": "A stick figure with round head standing on a small podium holding a simple trophy cup shape above its head with both hands",
+      "image_prompt": "A stick figure standing on a small podium holding a trophy cup above its head with both hands, wide smile",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands on a small rectangular podium shape. Both arms raised high holding a simple trophy cup shape. The figure's mouth is a wide upward curve showing pride. Small star shapes float near the trophy. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure with round head standing on a small podium holding a simple trophy cup shape above its head with both hands, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands on a small rectangular podium shape. Both arms raised holding a simple trophy cup shape. Mouth is a wide upward curve. Small star shapes near the trophy. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A stick figure standing on a small podium holding a trophy cup above its head with both hands, wide smile, black ink on white"
     },
     {
       "id": 2,
       "section": "hook",
-      "text": "Un exam, une promo, un projet.",
-      "image_prompt": "Three icons in a row: a diploma scroll, an upward arrow, and a completed document with a checkmark",
+      "text": "Un exam, une promo, un projet bouclé.",
+      "image_prompt": "Three icons in a row: diploma scroll, upward arrow, document with checkmark",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three simple icons in a horizontal row evenly spaced. Left: a rectangle scroll shape with a small circle seal. Center: a bold upward-pointing arrow. Right: a rectangle document shape with a bold checkmark on it. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Three icons in a row: a diploma scroll, an upward arrow, and a completed document with a checkmark, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three simple icons in a horizontal row evenly spaced. Left: rectangle scroll with circle seal. Center: bold upward arrow. Right: rectangle document with checkmark. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Three icons in a row: diploma scroll, upward arrow, document with checkmark, black ink on white"
     },
     {
       "id": 3,
       "section": "hook",
-      "text": "Quelqu'un t'a fait un compliment.",
-      "image_prompt": "A stick figure receiving a speech bubble with a heart from another stick figure, looking surprised",
+      "text": "Et au lieu de te sentir fier, t'as cette petite voix.",
+      "image_prompt": "A stick figure with a small dark shadow whispering in its ear from behind",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures with round heads facing each other. The left figure extends one arm toward the right figure with a rounded speech bubble shape containing a small heart. The right figure has wide circle eyes and an open O mouth showing surprise. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure receiving a speech bubble with a heart from another stick figure, looking surprised, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head in center. Behind it a smaller darker shadow outline leans close to the ear. Small wavy lines between shadow mouth and ear show whispering. Main figure has tight wavy uncomfortable mouth. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A stick figure with a small dark shadow whispering in its ear from behind, black ink on white"
     },
     {
       "id": 4,
       "section": "hook",
-      "text": "Et au lieu d'être content, t'as cette petite voix.",
-      "image_prompt": "A stick figure with a small dark shadow figure whispering into its ear from behind",
+      "text": "C'est de la chance.",
+      "image_prompt": "A thought bubble containing a horseshoe and dice, luck symbols, above a worried stick figure",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head in the center. Behind and slightly above, a smaller darker stick figure outline leans in close to the first figure's ear. Small wavy lines between the dark figure's mouth and the ear suggest whispering. The main figure looks uncomfortable with a tight wavy mouth line. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure with a small dark shadow figure whispering into its ear from behind, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head looking down with furrowed brows. Above the head a large oval thought bubble. Inside the bubble a simple horseshoe shape and two small square dice shapes. Symbols of luck not skill. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A thought bubble containing a horseshoe and dice, luck symbols, above a worried stick figure, black ink on white"
     },
     {
       "id": 5,
       "section": "hook",
-      "text": "C'est de la chance. Bientôt ils vont se rendre compte.",
-      "image_prompt": "A thought bubble above a worried stick figure containing a mask that is falling off revealing nothing behind it",
+      "text": "Bientôt ils vont se rendre compte que t'es pas à la hauteur.",
+      "image_prompt": "A stick figure wearing a mask that is cracking and about to fall off, panicked eyes",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head in the center looking down with furrowed eyebrow lines. Above the head a large oval thought bubble. Inside the bubble a simple circle mask shape with eye holes is cracking and falling apart into pieces. Small downward lines show the pieces falling. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A thought bubble above a worried stick figure containing a mask that is falling off revealing nothing behind it, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head in center. Over the round face a simple oval mask shape with eye holes. The mask has visible crack lines spreading across it. Small pieces chip off the edges. The real eyes behind are wide panicked circles. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A stick figure wearing a mask that is cracking and about to fall off, panicked eyes, black ink on white"
     },
     {
       "id": 6,
       "section": "hook",
-      "text": "T'es pas à ta place. T'es un imposteur.",
-      "image_prompt": "A stick figure sitting at a desk that is way too big for it, looking tiny and lost",
+      "text": "Ça, c'est le syndrome de l'imposteur.",
+      "image_prompt": "A brain wearing a detective hat examining itself with suspicion in a mirror",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A very small stick figure with round head sits in a tiny chair at a very large rectangle desk that takes up most of the frame. The desk towers over the figure. The figure's feet dangle far above the ground. Wide scared circle eyes, shoulders hunched up. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure sitting at a desk that is way too big for it, looking tiny and lost, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline on the left with a triangle detective hat on top. It faces a rectangle mirror on the right. The reflection shows the brain smaller and darker. Brain eyes are narrow suspicious lines examining its own reflection. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain wearing a detective hat examining itself with suspicion in a mirror, black ink on white"
     },
     {
       "id": 7,
       "section": "hook",
-      "text": "70% des gens ressentent ça régulièrement.",
-      "image_prompt": "Seven out of ten stick figures in a row highlighted with a shadow figure behind each of them",
+      "text": "70% des gens le vivent.",
+      "image_prompt": "Seven out of ten stick figures highlighted with shadow figures behind them",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Ten stick figures with round heads in a horizontal row, evenly spaced. Seven of them have a smaller darker shadow figure outline standing directly behind them. The other three have nothing behind them. All figures are the same size. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Seven out of ten stick figures in a row highlighted with a shadow figure behind each of them, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Ten stick figures with round heads in a horizontal row. Seven have a smaller darker shadow outline standing behind them. Three have nothing behind. All same size evenly spaced. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Seven out of ten stick figures highlighted with shadow figures behind them, black ink on white"
     },
     {
       "id": 8,
       "section": "hook",
-      "text": "Des chirurgiens. Des PDG. Des artistes. Des étudiants.",
-      "image_prompt": "Four stick figures in different contexts: one in scrubs, one at a big desk, one with a paintbrush, one with books, all with the same worried expression",
+      "text": "Des chirurgiens, des artistes, des PDG, des étudiants.",
+      "image_prompt": "Four stick figures in different roles all with the same worried expression",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Four stick figures with round heads in a row. First wears a simple V-neck scrubs shape. Second stands behind a large rectangle desk. Third holds a thin paintbrush shape. Fourth carries rectangle books. All four have identical furrowed brows and tight wavy worried mouths. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Four stick figures in different contexts: one in scrubs, one at a big desk, one with a paintbrush, one with books, all with the same worried expression, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Four stick figures in a row. First in V-neck scrubs. Second holds a paintbrush. Third behind a large desk. Fourth carries books. All four have identical furrowed brows and tight worried mouths. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Four stick figures in different roles all with the same worried expression, black ink on white"
     },
     {
       "id": 9,
       "section": "hook",
-      "text": "Plus tu es compétent, plus tu doutes.",
-      "image_prompt": "A graph where the competence bar goes up but the confidence bar goes down, crossing paths",
+      "text": "Einstein disait qu'il se sentait comme un escroc involontaire.",
+      "image_prompt": "A stick figure with wild hair at a desk, looking at its own work with doubt and a question mark",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two vertical rectangle bars side by side. Left bar labeled with an upward arrow starts short at the bottom and grows tall to the top. Right bar starts tall at the top and shrinks going down. The two bars form an X cross pattern. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A graph where the competence bar goes up but the confidence bar goes down, crossing paths, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head and wild scribbly hair lines sits at a rectangle desk. On the desk papers with scribbled formulas. The figure looks at the papers with raised confused eyebrow dots and a downturned mouth. A bold question mark floats above. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A stick figure with wild hair at a desk, looking at its own work with doubt and a question mark, black ink on white"
     },
     {
       "id": 10,
       "section": "hook",
-      "text": "C'est ce qu'on appelle le syndrome de l'imposteur.",
-      "image_prompt": "A brain wearing a detective hat looking at itself in a mirror with suspicion",
+      "text": "Plus tu es compétent, plus tu doutes.",
+      "image_prompt": "A graph where competence goes up but confidence goes down, crossing like an X",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline on the left wearing a simple triangle detective hat shape on top. The brain faces a rectangle mirror shape on the right. In the mirror's reflection the brain appears smaller and darker. The brain's eyes are narrowed suspicious line shapes looking at its own reflection. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain wearing a detective hat looking at itself in a mirror with suspicion, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two vertical bars side by side. Left bar with upward arrow grows tall. Right bar with downward arrow shrinks small. They cross in the middle forming an X shape. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A graph where competence goes up but confidence goes down, crossing like an X, black ink on white"
     },
     {
       "id": 11,
       "section": "hook",
-      "text": "Et dans cette vidéo, je vais te montrer exactement comment le neutraliser.",
-      "image_prompt": "A hand pressing a large OFF button on the shadow figure's head",
+      "text": "C'est un paradoxe cruel.",
+      "image_prompt": "A brain trapped in a loop: success feeds doubt, doubt minimizes success",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a small dark shadow stick figure outline. On top of its round head a large circle button shape. From the right a stick figure hand reaches over and presses down on the button with a bold downward arrow. Small radiating lines from the button show impact. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A hand pressing a large OFF button on the shadow figure's head, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in center. Two curved arrows form a loop. Top arrow goes from a small trophy on the right back to a small question mark on the left. Bottom arrow goes from the question mark back to the trophy. The brain sits in the middle of this vicious cycle with confused eyes. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain trapped in a loop: success feeds doubt, doubt minimizes success, black ink on white"
     },
     {
       "id": 12,
       "section": "hook",
-      "text": "5 techniques. Basées sur la psychologie cognitive. Applicables demain matin.",
-      "image_prompt": "Five simple shield icons in a row, each with a different symbol inside",
+      "text": "Et dans cette vidéo, je vais te montrer comment en sortir. 5 techniques.",
+      "image_prompt": "A hand pressing OFF on the shadow figure, five tool icons below",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Five simple shield shapes in a horizontal row evenly spaced. Each shield contains a different simple symbol: a checkmark, a question mark, a magnifying glass, a clock circle, and a star. All shields are the same size with bold outlines. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Five simple shield icons in a row, each with a different symbol inside, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Top half: a stick hand presses a circle button on a dark shadow figure's head with a downward arrow. Bottom half: five simple tool icons in a row evenly spaced: notebook, question mark, magnifying glass, clock, funnel. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A hand pressing OFF on the shadow figure, five tool icons below, black ink on white"
     },
     {
       "id": 13,
       "section": "explication",
-      "text": "D'abord, comprends pourquoi ton cerveau fait ça.",
-      "image_prompt": "A magnifying glass zooming into a brain, revealing gears and wiring inside",
+      "text": "D'abord, comprends ce qui se passe dans ta tête.",
+      "image_prompt": "A magnifying glass zooming into a brain revealing gears inside",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large magnifying glass shape on the right with its circle lens positioned over a brain outline on the left. Through the lens small gear shapes and connecting lines are visible inside the brain. The magnifying glass handle extends to the right edge. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A magnifying glass zooming into a brain, revealing gears and wiring inside, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large magnifying glass on the right with its circle lens over a brain outline on the left. Through the lens small gear shapes and connecting lines visible inside. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A magnifying glass zooming into a brain revealing gears inside, black ink on white"
     },
     {
       "id": 14,
       "section": "explication",
       "text": "Ton cerveau a un biais de négativité.",
-      "image_prompt": "A balance scale with one small dark stone outweighing five light trophies",
+      "image_prompt": "A balance scale with one dark stone outweighing five light trophies",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple balance scale shape in the center: a triangle base with a horizontal beam. On the left side hanging lower, one small circle stone shape with cross-hatch shading. On the right side hanging higher, five small trophy cup shapes lined up. The dark stone outweighs all five trophies. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A balance scale with one small dark stone outweighing five light trophies, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A balance scale in center. Left side hanging lower has one small circle stone with cross-hatch shading. Right side hanging higher has five small trophy shapes. Dark stone outweighs all trophies. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A balance scale with one dark stone outweighing five light trophies, black ink on white"
     },
     {
       "id": 15,
       "section": "explication",
-      "text": "Une seule critique pèse plus lourd que 50 compliments.",
-      "image_prompt": "A stick figure holding one dark ball that pulls them down while 50 small bright circles float above unnoticed",
+      "text": "C'est prouvé : une expérience négative a 5 fois plus d'impact qu'une positive.",
+      "image_prompt": "Five plus signs versus one minus sign, the minus glows larger",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head in the center, both arms pulled downward holding one large heavy circle with cross-hatch shading. The figure bends under the weight. Above the figure's head fifty tiny circles float in a cluster, all ignored and unnoticed. The figure only looks at the heavy one. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure holding one dark ball that pulls them down while 50 small bright circles float above unnoticed, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left five small plus signs in a row same size. On right one minus sign three times bigger with bold radiating lines. A colon between shows the 5 to 1 ratio. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Five plus signs versus one minus sign, the minus glows larger, black ink on white"
     },
     {
       "id": 16,
       "section": "explication",
-      "text": "C'est prouvé. Les chercheurs appellent ça le ratio de Losada.",
-      "image_prompt": "A simple 5:1 ratio visualization: five plus signs versus one minus sign, the minus sign glowing larger",
+      "text": "C'est un mécanisme de survie.",
+      "image_prompt": "A caveman stick figure remembering danger, surviving because of it",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left five small plus signs in a row, each the same small size. On the right one large minus sign three times bigger than each plus, with bold radiating lines around it. A colon shape between them shows the ratio 5 to 1. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A simple 5:1 ratio visualization: five plus signs versus one minus sign, the minus sign glowing larger, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A caveman stick figure on the right running away from a dark shadow on the left. Above the figure's head a small thought bubble with a triangle warning sign. The figure survives by remembering danger. Motion lines trail behind. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A caveman stick figure remembering danger, surviving because of it, black ink on white"
     },
     {
       "id": 17,
       "section": "explication",
-      "text": "Il faut 5 expériences positives pour compenser 1 seule négative.",
-      "image_prompt": "Five smiling stick figures on one side of a scale, one crying stick figure on the other side, perfectly balanced",
+      "text": "Il y a 100 000 ans, celui qui oubliait ses erreurs ne survivait pas.",
+      "image_prompt": "A caveman ignoring a warning sign, walking into danger, X mark over him",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A balance scale in the center perfectly level. On the left side five small stick figures with round heads and curved smile mouths. On the right side one single stick figure with round head and downturned mouth with a tear drop line on the cheek. Both sides weigh the same. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Five smiling stick figures on one side of a scale, one crying stick figure on the other side, perfectly balanced, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A caveman stick figure walking forward past a triangle warning sign without looking. Ahead a dark danger shadow. A bold X mark over the figure. Lesson: ignoring past failures is fatal. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A caveman ignoring a warning sign, walking into danger, X mark over him, black ink on white"
     },
     {
       "id": 18,
       "section": "explication",
-      "text": "Pourquoi ? Parce que ton cerveau est un détecteur de menaces.",
-      "image_prompt": "A brain with antenna dishes and radar beams scanning for danger signs",
+      "text": "Ton cerveau a gardé cette habitude.",
+      "image_prompt": "A brain clutching a scroll of failures, ignoring trophies behind it",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. On each side a small triangular antenna dish shape points outward. From each dish curved dotted scanning beam lines sweep outward in arcs. The brain's eyes are wide open circles in alert mode scanning left and right. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain with antenna dishes and radar beams scanning for danger signs, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain with stick arms grips a long scroll with X marks unrolling downward. Behind the brain a pile of trophy shapes sits faded with dashed outlines, ignored. Brain stares at the scroll. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain clutching a scroll of failures, ignoring trophies behind it, black ink on white"
     },
     {
       "id": 19,
       "section": "explication",
-      "text": "Il y a 100 000 ans, celui qui oubliait son échec, il mourrait.",
-      "image_prompt": "A caveman stick figure ignoring a danger sign and walking into trouble, versus one who remembers and avoids it",
+      "text": "Tu oublies tes 50 succès.",
+      "image_prompt": "A massive pile of faded checkmarks barely visible in the background",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two scenes side by side. Left: a caveman stick figure with a round head walks forward past a triangle warning sign without looking. A dark shadow looms ahead. Right: another caveman stick figure stops at the same warning sign remembering, and turns around with a bold curved arrow. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A caveman stick figure ignoring a danger sign and walking into trouble, versus one who remembers and avoids it, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Background: dense cluster of many small checkmark shapes packed together drawn with faint thin dashed lines barely visible. Foreground: empty space. The successes fade from memory. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A massive pile of faded checkmarks barely visible in the background, black ink on white"
     },
     {
       "id": 20,
       "section": "explication",
-      "text": "Ton cerveau a gardé cette habitude.",
-      "image_prompt": "A brain holding onto a long scroll of failures, ignoring a pile of trophies behind it",
+      "text": "Et tu te focalises sur le seul truc qui a raté.",
+      "image_prompt": "One bold X mark glowing in the foreground while everything else fades",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline on the left with two small stick arms. The arms grip a long rectangle scroll shape that unrolls downward with several X marks on it. Behind the brain on the right a pile of small trophy cup shapes sits ignored and faded with dashed outlines. The brain looks intently at the scroll. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain holding onto a long scroll of failures, ignoring a pile of trophies behind it, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Center foreground: one large bold X mark with thick lines and radiating emphasis lines dominating attention. Background: faded barely visible checkmarks scattered. All focus on the single failure. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. One bold X mark glowing in the foreground while everything else fades, black ink on white"
     },
     {
       "id": 21,
       "section": "explication",
-      "text": "Résultat : tu te souviens de ton unique échec en CM2.",
-      "image_prompt": "A stick figure adult thinking about a childhood memory bubble showing a small child at a desk with an X on their paper",
+      "text": "C'est pas la réalité.",
+      "image_prompt": "A split view: what the brain sees (one X) versus reality (50 checkmarks and 1 X)",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A tall stick figure adult on the left with a round head looking upward at a large oval thought bubble on the right. Inside the bubble a very small stick figure child sits at a tiny desk shape. On the desk a rectangle paper with a bold X mark. The adult's face shows concerned furrowed brows. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure adult thinking about a childhood memory bubble showing a small child at a desk with an X on their paper, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Frame split vertically. Left half labeled brain vision: one large X mark filling the space. Right half labeled reality: many checkmarks filling most of the space with one tiny X in the corner. Completely different pictures. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A split view: what the brain sees (one X) versus reality (50 checkmarks and 1 X), black ink on white"
     },
     {
       "id": 22,
       "section": "explication",
-      "text": "Mais tu oublies les 10 000 trucs que t'as réussis depuis.",
-      "image_prompt": "A massive pile of checkmarks fading into the background, barely visible, while one X mark glows in the foreground",
+      "text": "C'est un filtre déformant.",
+      "image_prompt": "A brain looking through a dark lens that distorts everything to look negative",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. In the background covering most of the frame a dense cluster of many small checkmark shapes packed together, all drawn with faint thin dashed lines barely visible. In the foreground center one large bold X mark with thick lines and radiating emphasis lines around it dominates attention. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A massive pile of checkmarks fading into the background, barely visible, while one X mark glows in the foreground, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain on the left looks through a circle lens shape held in front. On the other side of the lens a normal happy scene with a trophy and checkmarks appears distorted: trophy looks broken, checkmarks look like X marks. The lens warps reality. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain looking through a dark lens that distorts everything to look negative, black ink on white"
     },
     {
       "id": 23,
       "section": "explication",
-      "text": "Et quand tu réussis quelque chose, ton cerveau dit : c'est de la chance.",
-      "image_prompt": "A brain shrugging while holding a trophy, dismissing it casually",
+      "text": "Et il y a un deuxième piège.",
+      "image_prompt": "A trap door opening in the ground, a stick figure about to step on it",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center with two small stick arms. One arm holds a small trophy cup shape at arm's length. The brain's shoulders are raised in a shrug gesture. Its mouth is a dismissive sideways line. The other arm waves the trophy away. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain shrugging while holding a trophy, dismissing it casually, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure walking forward from the left toward a rectangle trap door on the ground that is slightly open. The figure doesn't see it. A bold exclamation mark above. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A trap door opening in the ground, a stick figure about to step on it, black ink on white"
     },
     {
       "id": 24,
       "section": "explication",
-      "text": "Quand tu échoues, il dit : tu vois, je savais que t'étais nul.",
-      "image_prompt": "A brain pointing an accusatory finger at a sad stick figure who just dropped something",
+      "text": "Quand tu réussis, ton cerveau attribue ça à la chance.",
+      "image_prompt": "A brain shrugging while holding a trophy, dismissing it",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the right a brain outline with one stick arm extended pointing a finger accusingly at a stick figure on the left. The stick figure has round head hanging down, shoulders slumped. On the ground between them a small broken circle shape that was dropped. The brain has stern narrow eye lines. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain pointing an accusatory finger at a sad stick figure who just dropped something, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain with stick arms holds a small trophy at arm's length. Shoulders raised in a shrug. Mouth a dismissive sideways line. Other arm waves trophy away. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain shrugging while holding a trophy, dismissing it, black ink on white"
     },
     {
       "id": 25,
       "section": "explication",
-      "text": "C'est un double standard.",
-      "image_prompt": "A split frame: left side shows success being minimized with a shrinking arrow, right side shows failure being maximized with a growing arrow",
+      "text": "Quand tu échoues, il attribue ça à toi.",
+      "image_prompt": "A brain pointing accusingly at a sad stick figure who dropped something",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Frame split vertically by a bold center line. Left half: a small trophy at the top with a downward shrinking arrow below it, the trophy gets smaller going down. Right half: a small X mark at the top with an upward growing arrow below it, the X gets bigger going down. Opposite directions. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A split frame: left side shows success being minimized with a shrinking arrow, right side shows failure being maximized with a growing arrow, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Brain on right with stick arm pointing accusingly at stick figure on left. Figure has head hanging slumped shoulders. Broken circle on ground between them. Brain has stern narrow eyes. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain pointing accusingly at a sad stick figure who dropped something, black ink on white"
     },
     {
       "id": 26,
       "section": "explication",
-      "text": "Et il est complètement automatique.",
-      "image_prompt": "A brain on autopilot: eyes closed, hands on a steering wheel, driving without thinking",
+      "text": "Succès : externe. Échec : interne.",
+      "image_prompt": "Two arrows: success arrow points outward away from the self, failure arrow points inward at the self",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center with two small stick arms gripping a simple circle steering wheel shape. The brain's eyes are closed horizontal lines. Small Z letters float above suggesting automatic behavior. The brain drives without awareness. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain on autopilot: eyes closed, hands on a steering wheel, driving without thinking, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in center. An arrow labeled with a star for success points outward away from figure to the right. An arrow labeled with an X for failure points inward straight at the figure's chest from the left. Double standard visualized. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Two arrows: success arrow points outward away from the self, failure arrow points inward at the self, black ink on white"
     },
     {
       "id": 27,
       "section": "explication",
-      "text": "La bonne nouvelle : ce qui est automatique peut être reprogrammé.",
-      "image_prompt": "A brain with its back panel open, a hand reaching in to rewire connections",
+      "text": "C'est ce que les psychologues appellent le style attributionnel négatif.",
+      "image_prompt": "A brain with a built-in negative filter, everything positive gets minimized going through it",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline seen from a slight angle. On the back side a small rectangle panel is hinged open. A stick figure hand reaches in from the right holding a small line representing a wire. Inside the brain visible through the panel a few connection points show where old wires are being replaced with new ones. Sparkle marks at the new connections. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain with its back panel open, a hand reaching in to rewire connections, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A triangle funnel shape in center. Entering the top: large trophy shapes and star shapes. Exiting the bottom: tiny shrunken versions of the same shapes now barely visible. The funnel shrinks everything positive. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain with a built-in negative filter, everything positive gets minimized going through it, black ink on white"
     },
     {
       "id": 28,
       "section": "explication",
-      "text": "Neuroplasticité. Ton cerveau change chaque jour.",
-      "image_prompt": "A brain with new branches growing, flowers blooming at the tips",
+      "text": "Ton cerveau minimise tes victoires.",
+      "image_prompt": "A trophy being shrunk by a magnifying glass held backwards",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. From the top and sides small branch lines grow outward like a plant sprouting. At the tip of each branch a small simple flower shape with five petals blooms. The brain is alive and growing with about eight branches visible. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain with new branches growing, flowers blooming at the tips, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A magnifying glass held backwards from the right makes a trophy on the left appear smaller through the lens. The real trophy is normal size but through the reversed lens it looks tiny. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A trophy being shrunk by a magnifying glass held backwards, black ink on white"
     },
     {
       "id": 29,
       "section": "explication",
-      "text": "Et je vais te montrer comment le guider.",
-      "image_prompt": "A stick figure holding a compass, pointing confidently forward with a brain following behind",
+      "text": "Et il amplifie tes échecs.",
+      "image_prompt": "An X mark being magnified by a magnifying glass to look enormous",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head on the left holding a small circle compass shape in one hand. The other arm points forward to the right with a bold arrow. Behind the figure a brain outline follows walking on two small stick legs. The figure leads confidently, the brain follows obediently. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure holding a compass, pointing confidently forward with a brain following behind, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A magnifying glass from the right makes a small X mark on the left appear enormous through the lens. The real X is small but through the lens it dominates. Opposite of the previous shot. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. An X mark being magnified by a magnifying glass to look enormous, black ink on white"
     },
     {
       "id": 30,
-      "section": "technique_1",
-      "text": "Technique numéro un : le journal de preuves.",
-      "image_prompt": "A bold number 1 in a circle next to an open notebook with checkmarks on the pages",
+      "section": "explication",
+      "text": "C'est automatique. Tu ne le choisis pas.",
+      "image_prompt": "A brain on autopilot with closed eyes, hands on steering wheel, driving without awareness",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle containing the number 1 in thick lines. On the right a simple rectangle notebook shape shown slightly open. On the visible page three horizontal lines each with a bold checkmark at the left end. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A bold number 1 in a circle next to an open notebook with checkmarks on the pages, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain with stick arms gripping a circle steering wheel. Eyes are closed horizontal lines. Small Z letters float above. Drives without awareness on autopilot. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain on autopilot with closed eyes, hands on steering wheel, driving without awareness, black ink on white"
     },
     {
       "id": 31,
-      "section": "technique_1",
-      "text": "L'idée est simple.",
-      "image_prompt": "A lightbulb with a simple clean glow, nothing complicated",
+      "section": "explication",
+      "text": "Mais ce qui est automatique peut être reprogrammé.",
+      "image_prompt": "A brain with back panel open, hand reaching in to rewire connections, new sparkles forming",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large simple lightbulb shape in the center with a round bulb top and a small rectangle base. Short straight lines radiate outward from the bulb in all directions showing a clean glow. Nothing else in the frame. Simple and centered. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A lightbulb with a simple clean glow, nothing complicated, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain seen from slight angle. Back side has rectangle panel hinged open. Stick hand reaches in holding a wire. Inside visible connection points where old wires replaced with new. Sparkle marks at new connections. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain with back panel open, hand reaching in to rewire connections, new sparkles forming, black ink on white"
     },
     {
       "id": 32,
-      "section": "technique_1",
-      "text": "Chaque soir, tu notes 3 choses que t'as bien faites dans la journée.",
-      "image_prompt": "A stick figure sitting at a desk writing in a notebook, three checkmarks visible on the page, evening shown by a moon in the corner",
+      "section": "explication",
+      "text": "C'est la neuroplasticité.",
+      "image_prompt": "A brain with new branches growing, pathways forming",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head sits at a simple rectangle desk. One hand holds a pen writing on a rectangle notebook. On the notebook three bold checkmarks in a vertical column are visible. In the upper right corner a small crescent moon shape and two dot stars indicate evening. The figure has a slight content smile. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure sitting at a desk writing in a notebook, three checkmarks visible on the page, evening shown by a moon in the corner, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with small branch lines growing upward from top like plant sprouting new growth. At tip of each branch small shapes bloom. About eight branches visible. Brain is alive and changing. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain with new branches growing, pathways forming, black ink on white"
     },
     {
       "id": 33,
-      "section": "technique_1",
-      "text": "Pas des trucs extraordinaires.",
-      "image_prompt": "Three simple everyday items with checkmarks: a made bed, a sent email icon, a completed conversation bubble",
+      "section": "explication",
+      "text": "Ton cerveau se reconfigure chaque jour en fonction de ce que tu répètes.",
+      "image_prompt": "A path in the brain getting wider with each footstep, well-worn trail",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three simple scenes in a horizontal row. Left: a small rectangle bed neatly made with a checkmark above. Center: a small rectangle envelope with a checkmark above. Right: a small rounded speech bubble with a checkmark above. All three are everyday simple things. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Three simple everyday items with checkmarks: a made bed, a sent email icon, a completed conversation bubble, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Inside a brain outline a single path runs left to right. The path starts thin on the left and gets wider toward the right. Small footprint marks line the path. More footprints means wider path. Well-worn trail. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A path in the brain getting wider with each footstep, well-worn trail, black ink on white"
     },
     {
       "id": 34,
-      "section": "technique_1",
-      "text": "T'as fini un rapport. T'as aidé un collègue. T'as tenu ta routine.",
-      "image_prompt": "Three more everyday checkmark scenes: a document, two stick figures, an alarm clock",
+      "section": "explication",
+      "text": "Répète le doute, il se renforce.",
+      "image_prompt": "A dark pathway in the brain getting wider and deeper",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three scenes in a row. Left: a rectangle document shape with lines on it and a checkmark. Center: two stick figures, one handing something to the other, with a checkmark above. Right: a circle alarm clock with a checkmark. Simple everyday accomplishments. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Three more everyday checkmark scenes: a document, two stick figures, an alarm clock, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Inside a brain outline a dark cross-hatched path runs left to right getting wider and deeper with denser shading. Small X marks line this dark path. It grows stronger with repetition. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A dark pathway in the brain getting wider and deeper, black ink on white"
     },
     {
       "id": 35,
-      "section": "technique_1",
-      "text": "Des micro-preuves.",
-      "image_prompt": "A hand placing a small stone on a growing pile of evidence stones",
+      "section": "explication",
+      "text": "Répète la confiance, elle se renforce.",
+      "image_prompt": "A bright clean pathway in the brain getting wider, with stars along it",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure hand from the right places a small circle stone shape on top of a triangular pile of similar small circle stones. The pile is about ten stones high. Each stone has a tiny checkmark on it. The pile grows one stone at a time. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A hand placing a small stone on a growing pile of evidence stones, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Inside a brain outline a clean bold path runs left to right getting wider. Small star shapes line this path. It grows stronger and brighter with use. Opposite of the dark path. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A bright clean pathway in the brain getting wider, with stars along it, black ink on white"
     },
     {
       "id": 36,
-      "section": "technique_1",
-      "text": "Pourquoi ça marche ?",
-      "image_prompt": "A question mark next to a brain with gears turning",
+      "section": "explication",
+      "text": "Le choix t'appartient.",
+      "image_prompt": "A stick figure at a crossroads: dark path left, bright path right, choosing the bright one",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large bold question mark on the left side. On the right a brain outline with three small gear shapes visible inside turning shown by small curved arrow motion lines. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A question mark next to a brain with gears turning, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure at a fork. Left path is dark with cross-hatch and X marks leading into shadow. Right path is clean bold with star shapes leading into open space. The figure steps toward the right bright path. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A stick figure at a crossroads: dark path left, bright path right, choosing the bright one, black ink on white"
     },
     {
       "id": 37,
-      "section": "technique_1",
-      "text": "Parce que ton cerveau oublie tes succès.",
-      "image_prompt": "A brain with memories falling out of the bottom like sand through fingers",
+      "section": "explication",
+      "text": "Voici les outils.",
+      "image_prompt": "An open toolbox with five distinct tools ready to use",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center tilted slightly. From the bottom of the brain small star shapes and checkmark shapes fall downward like sand through fingers. The brain's expression is oblivious with half-closed eyes not noticing the loss. The falling items scatter at the bottom of the frame. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain with memories falling out of the bottom like sand through fingers, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle toolbox shape open with lid at angle. Inside five simple tool shapes standing upright: notebook, question mark, magnifying glass, clock, funnel. Each clearly separated. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. An open toolbox with five distinct tools ready to use, black ink on white"
     },
     {
       "id": 38,
       "section": "technique_1",
-      "text": "Le journal les capture avant qu'ils disparaissent.",
-      "image_prompt": "A net catching falling stars before they hit the ground, the net is shaped like an open notebook",
+      "text": "Technique numéro un : le journal de preuves.",
+      "image_prompt": "Bold number 1 in circle next to open notebook with checkmarks",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle notebook shape open like a net or basket at the bottom center. Small star shapes and checkmarks fall from above. The notebook catches them before they hit the ground. Several stars are already safely inside the notebook. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A net catching falling stars before they hit the ground, the net is shaped like an open notebook, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left a large bold circle containing number 1. On right a rectangle notebook slightly open with three checkmarks on visible page. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Bold number 1 in circle next to open notebook with checkmarks, black ink on white"
     },
     {
       "id": 39,
       "section": "technique_1",
-      "text": "Et quand la petite voix revient, tu ouvres le carnet.",
-      "image_prompt": "A stick figure holding an open notebook toward a dark shadow figure, the shadow recoils",
+      "text": "L'idée est simple mais puissante.",
+      "image_prompt": "A lightbulb glowing with clean radiating lines",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head on the left holds an open rectangle notebook outward toward the right. On the right a smaller dark shadow stick figure outline recoils backward with arms raised defensively. The notebook has small checkmarks visible on its pages. Bold lines from the notebook push the shadow back. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure holding an open notebook toward a dark shadow figure, the shadow recoils, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large lightbulb shape centered with round bulb and rectangle base. Short straight lines radiate outward in all directions. Simple centered glow. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A lightbulb glowing with clean radiating lines, black ink on white"
     },
     {
       "id": 40,
       "section": "technique_1",
-      "text": "Tu lui montres les preuves.",
-      "image_prompt": "The open notebook with three bright checkmarks glowing, the shadow figure shrinking",
+      "text": "Chaque soir, tu notes 3 choses que t'as bien faites.",
+      "image_prompt": "Stick figure at desk writing in notebook at night, moon in corner, three checkmarks visible",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large open rectangle notebook in the center of the frame. On its pages three large bold checkmarks with radiating glow lines. On the right a small dark shadow figure outline is noticeably smaller than before, shrinking with dashed edges. The checkmarks' glow pushes the shadow back. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. The open notebook with three bright checkmarks glowing, the shadow figure shrinking, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure at rectangle desk writing in notebook with pen. Three checkmarks in vertical column on page. Upper right corner has crescent moon and two dot stars. Figure has slight content smile. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Stick figure at desk writing in notebook at night, moon in corner, three checkmarks visible, black ink on white"
     },
     {
       "id": 41,
       "section": "technique_1",
-      "text": "Et elle n'a plus rien à dire.",
-      "image_prompt": "The shadow figure dissolved into nothing, only faint dots remaining where it was",
+      "text": "Pas des exploits. Des micro-preuves.",
+      "image_prompt": "Three tiny everyday scenes with checkmarks: tidy desk, sent message, held door",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the right where the shadow figure was, now only a few scattered small dots remain floating in space. The figure has completely dissolved. On the left the stick figure stands confidently with hands on hips and a clear smile. The notebook tucked under one arm. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. The shadow figure dissolved into nothing, only faint dots remaining where it was, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three small scenes in a row. Left: a tidy desk with checkmark. Center: a rectangle phone with sent arrow and checkmark. Right: a door being held open for someone with checkmark. Small everyday things. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Three tiny everyday scenes with checkmarks: tidy desk, sent message, held door, black ink on white"
     },
     {
       "id": 42,
       "section": "technique_1",
-      "text": "Des chercheurs de l'université de Manchester ont testé cette technique sur 200 personnes.",
-      "image_prompt": "A simple bar chart showing before and after results, dramatic improvement",
+      "text": "T'as fini un rapport ? Note.",
+      "image_prompt": "A completed document with a checkmark being written into a notebook",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple bar chart with two vertical rectangle bars. Left bar is tall reaching near the top labeled with a small sad face. Right bar is short about one quarter height labeled with a small happy face. A bold downward arrow between them shows dramatic improvement in impostor feelings. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A simple bar chart showing before and after results, dramatic improvement, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left a rectangle document with lines and a bold checkmark. An arrow points right to a notebook where a hand writes the same checkmark. Capturing the proof. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A completed document with a checkmark being written into a notebook, black ink on white"
     },
     {
       "id": 43,
       "section": "technique_1",
-      "text": "Résultat : le syndrome de l'imposteur a baissé de 45% en 4 semaines.",
-      "image_prompt": "A stress meter dropping dramatically, a calendar showing 4 weeks",
+      "text": "T'as aidé un collègue ? Note.",
+      "image_prompt": "Two stick figures, one helping the other, being recorded in a notebook",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a vertical rectangle meter with a pointer. The pointer starts at the top with a dashed line showing where it was, and drops to below the middle with a bold line where it is now. On the right a small rectangle calendar shape with four rows of small squares. A bold downward arrow emphasizes the drop. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stress meter dropping dramatically, a calendar showing 4 weeks, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left two stick figures, one extending hand helping the other up. An arrow points right to a notebook where this scene is captured as a small checkmark entry. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Two stick figures, one helping the other, being recorded in a notebook, black ink on white"
     },
     {
       "id": 44,
-      "section": "technique_2",
-      "text": "Technique numéro deux : la cascade du 'et alors ?'.",
-      "image_prompt": "A bold number 2 in a circle next to a waterfall of question marks cascading down",
+      "section": "technique_1",
+      "text": "T'as tenu ta routine ? Note.",
+      "image_prompt": "An alarm clock with a checkmark, being recorded",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle containing the number 2. On the right a cascading staircase of three question marks descending from top-left to bottom-right. Each question mark is slightly smaller than the previous one. Small downward arrows connect them. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A bold number 2 in a circle next to a waterfall of question marks cascading down, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left a circle alarm clock with a bold checkmark next to it. Arrow right to notebook capturing it. Each small victory recorded. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. An alarm clock with a checkmark, being recorded, black ink on white"
     },
     {
       "id": 45,
-      "section": "technique_2",
-      "text": "Quand une peur te paralyse, tu te poses la question.",
-      "image_prompt": "A stick figure frozen in place with a thought bubble containing a large question mark",
+      "section": "technique_1",
+      "text": "Ton cerveau oublie tes succès ? Tu les captures.",
+      "image_prompt": "A brain with memories falling out, but a net-shaped notebook catches them below",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands stiff with arms tight at sides and legs together, frozen. Above the head a large oval thought bubble contains a single bold question mark. The figure's eyes are wide circles. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure frozen in place with a thought bubble containing a large question mark, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Brain outline tilted with small star and checkmark shapes falling from bottom. Below a rectangle notebook open like a net catches them before they vanish. Several stars already caught inside. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain with memories falling out, but a net-shaped notebook catches them below, black ink on white"
     },
     {
       "id": 46,
-      "section": "technique_2",
-      "text": "Ils vont me juger. Et alors ?",
-      "image_prompt": "First step of a descending staircase with a small fear cloud getting smaller",
+      "section": "technique_1",
+      "text": "Au bout d'une semaine, tu as 21 preuves.",
+      "image_prompt": "A notebook with many checkmarks filling the pages, thick and full",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal staircase of three rectangle steps descending from left to right. On the top step a dark scribble cloud shape at full size. On the middle step the same cloud but visibly smaller. On the bottom step the cloud is tiny. A stick figure walks down the steps calmly. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. First step of a descending staircase with a small fear cloud getting smaller, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle notebook open showing two full pages. Both pages filled with rows of bold checkmarks packed closely. The notebook looks thick and full of evidence. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A notebook with many checkmarks filling the pages, thick and full, black ink on white"
     },
     {
       "id": 47,
-      "section": "technique_2",
-      "text": "Ils vont penser que je suis nul. Et alors ?",
-      "image_prompt": "Second step down, the fear cloud is smaller, the stick figure more relaxed",
+      "section": "technique_1",
+      "text": "Au bout d'un mois, plus de 90.",
+      "image_prompt": "An even thicker notebook overflowing with checkmarks",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same descending staircase. The stick figure is now on the middle step. The dark cloud above is medium-sized and lighter. The figure's posture is slightly more relaxed: arms loosened, shoulders dropping. A question mark floats next to the cloud. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Second step down, the fear cloud is smaller, the stick figure more relaxed, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A very thick rectangle notebook bursting open with pages fanning out. Checkmarks overflow from the edges. The evidence pile is massive and undeniable. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. An even thicker notebook overflowing with checkmarks, black ink on white"
     },
     {
       "id": 48,
-      "section": "technique_2",
-      "text": "Je devrai m'améliorer. Et alors ?",
-      "image_prompt": "Third step, the cloud is tiny, the stick figure shrugs casually",
+      "section": "technique_1",
+      "text": "Et quand la petite voix revient, tu ouvres le carnet.",
+      "image_prompt": "Stick figure holding open notebook toward a dark shadow, shadow recoils",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. The stick figure now on the bottom step. The dark cloud is now tiny, almost a small dot above. The figure shrugs with palms up and a slight smile. The posture is casual and unbothered. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Third step, the cloud is tiny, the stick figure shrugs casually, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure on left holds open notebook outward toward right. Dark shadow outline on right recoils backward arms raised defensively. Checkmarks visible on notebook pages. Bold lines from notebook push shadow back. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Stick figure holding open notebook toward a dark shadow, shadow recoils, black ink on white"
     },
     {
       "id": 49,
-      "section": "technique_2",
-      "text": "Je m'améliorerai. Point.",
-      "image_prompt": "The stick figure at the bottom of the stairs, standing confidently, no more cloud",
+      "section": "technique_1",
+      "text": "Tu lui montres les preuves. Noir sur blanc.",
+      "image_prompt": "Open notebook with bright checkmarks glowing, shadow shrinking",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. The stick figure stands at the bottom of the staircase on solid ground. No cloud anywhere. The figure stands tall with straight confident posture, slight smile, hands relaxed at sides. A small bold dot or period mark sits next to the figure representing finality. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. The stick figure at the bottom of the stairs, standing confidently, no more cloud, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Large open notebook centered. Three large bold checkmarks with radiating glow lines on pages. On right a small dark shadow figure noticeably smaller with dashed fading edges. Checkmarks overpower the shadow. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Open notebook with bright checkmarks glowing, shadow shrinking, black ink on white"
     },
     {
       "id": 50,
-      "section": "technique_2",
-      "text": "À chaque 'et alors ?', la peur rétrécit.",
-      "image_prompt": "A series of shrinking dark clouds connected by arrows, getting smaller with each step",
+      "section": "technique_1",
+      "text": "Et elle n'a plus rien à dire.",
+      "image_prompt": "Shadow completely dissolved, only faint dots remaining",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Four dark scribble clouds in a horizontal row from left to right connected by bold arrows between them. Each cloud is visibly smaller than the previous. The leftmost is large and dark. The rightmost is tiny and faint. Arrows point right showing the progression of shrinking. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A series of shrinking dark clouds connected by arrows, getting smaller with each step, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On right where shadow was only scattered dots remain floating. Figure dissolved completely. On left stick figure stands confidently hands on hips clear smile. Notebook tucked under arm. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Shadow completely dissolved, only faint dots remaining, black ink on white"
     },
     {
       "id": 51,
-      "section": "technique_2",
-      "text": "Parce que le scénario catastrophe dans ta tête est toujours 10 fois pire que la réalité.",
-      "image_prompt": "Split scene: left a giant monster in a thought bubble, right the same thing in reality as a tiny mouse",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Frame split vertically. Left half: inside a thought bubble a large menacing spiky monster shape with sharp triangle teeth takes up the whole space. Right half: the same scene in reality shows a tiny simple mouse shape in the center of an empty space. A bold not-equal sign between the halves. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Split scene: left a giant monster in a thought bubble, right the same thing in reality as a tiny mouse, black ink on white"
+      "section": "technique_1",
+      "text": "Une étude de l'université de Manchester : moins 45% de syndrome de l'imposteur en 4 semaines.",
+      "image_prompt": "Bar chart showing dramatic drop, calendar with 4 weeks",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Left: two vertical bars, first tall second less than half height. Bold downward arrow between. Right: small calendar shape with four rows. Dramatic measurable improvement. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Bar chart showing dramatic drop, calendar with 4 weeks, black ink on white"
     },
     {
       "id": 52,
-      "section": "technique_2",
-      "text": "Ton cerveau est un scénariste catastrophe.",
-      "image_prompt": "A brain sitting at a typewriter, writing dramatic scripts with exclamation marks flying off the pages",
+      "section": "technique_1",
+      "text": "Juste en notant 3 trucs par jour.",
+      "image_prompt": "Three checkmarks next to a setting sun, simple daily habit",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline sitting at a simple rectangle desk with a rectangle typewriter shape on it. Small stick arms type rapidly shown by motion lines. From the typewriter rectangle pages fly upward and outward. Each page has a bold exclamation mark on it. The brain looks intensely focused. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain sitting at a typewriter, writing dramatic scripts with exclamation marks flying off the pages, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three bold checkmarks in a vertical column on the left. On right a simple half-circle sun setting behind a horizontal line. Daily habit as the sun goes down. Simple and powerful. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Three checkmarks next to a setting sun, simple daily habit, black ink on white"
     },
     {
       "id": 53,
       "section": "technique_2",
-      "text": "Mais c'est un très mauvais prédicteur.",
-      "image_prompt": "A brain holding a crystal ball that shows the wrong prediction, with an X through it",
+      "text": "Technique numéro deux : la cascade du 'et alors ?'.",
+      "image_prompt": "Bold number 2 in circle next to descending staircase of shrinking question marks",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline holding a circle crystal ball shape with both stick arms. Inside the ball a dark scary scene is shown. A large bold X mark is drawn over the entire ball. Below the brain a small checkmark next to a calm simple scene shows reality is nothing like the prediction. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain holding a crystal ball that shows the wrong prediction, with an X through it, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left large bold circle with number 2. On right three question marks descending from top-left to bottom-right like stairs. Each smaller than previous. Small downward arrows connect them. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Bold number 2 in circle next to descending staircase of shrinking question marks, black ink on white"
     },
     {
       "id": 54,
-      "section": "technique_3",
-      "text": "Technique numéro trois : recadrer l'échec.",
-      "image_prompt": "A bold number 3 in a circle next to a picture frame being rotated to a new angle",
+      "section": "technique_2",
+      "text": "Quand une peur te paralyse, tu poses la question.",
+      "image_prompt": "Stick figure frozen stiff with a large question mark in thought bubble",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle containing the number 3. On the right a simple rectangle frame shape being rotated at an angle shown by a curved arrow. Inside the frame a small X mark transforms into a magnifying glass shape. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A bold number 3 in a circle next to a picture frame being rotated to a new angle, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure stands stiff arms tight legs together frozen. Above head large oval thought bubble with single bold question mark. Eyes wide circles. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Stick figure frozen stiff with a large question mark in thought bubble, black ink on white"
     },
     {
       "id": 55,
-      "section": "technique_3",
-      "text": "Un échec, c'est pas une preuve que t'es nul.",
-      "image_prompt": "A large X mark being crossed out, replaced by a magnifying glass icon",
+      "section": "technique_2",
+      "text": "Ils vont me juger.",
+      "image_prompt": "A stick figure surrounded by pointing fingers from all sides, feeling exposed",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large X mark in the center with a second even larger X drawn over it crossing it out. Next to it on the right a magnifying glass shape appears with small sparkle lines showing it replaces the negative symbol. An arrow points from the crossed-out X to the magnifying glass. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A large X mark being crossed out, replaced by a magnifying glass icon, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure in center looking small and hunched. From all four sides hands with pointing index fingers aim at the figure. The figure shrinks inward with raised shoulders and worried frown. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A stick figure surrounded by pointing fingers from all sides, feeling exposed, black ink on white"
     },
     {
       "id": 56,
+      "section": "technique_2",
+      "text": "Et alors ?",
+      "image_prompt": "The question mark appearing, the pointing fingers starting to seem less threatening",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Same scene but now a bold question mark appears above the figure's head. The pointing hands seem slightly further away. The figure looks up at the question mark with a hint of curiosity. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. The question mark appearing, the pointing fingers starting to seem less threatening, black ink on white"
+    },
+    {
+      "id": 57,
+      "section": "technique_2",
+      "text": "Ils vont penser que je suis incompétent.",
+      "image_prompt": "The worry cloud slightly smaller, the stick figure standing slightly straighter",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. The pointing hands now noticeably smaller and further away. The stick figure stands slightly straighter. A smaller worry cloud above. Another question mark appears. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. The worry cloud slightly smaller, the stick figure standing slightly straighter, black ink on white"
+    },
+    {
+      "id": 58,
+      "section": "technique_2",
+      "text": "Et alors ?",
+      "image_prompt": "Question mark again, fear shrinking more",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Bold question mark large and prominent. The pointing hands now tiny at the edges of frame barely visible. The figure's posture more relaxed shoulders dropping. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Question mark again, fear shrinking more, black ink on white"
+    },
+    {
+      "id": 59,
+      "section": "technique_2",
+      "text": "Je devrai apprendre. Et alors ? J'apprendrai.",
+      "image_prompt": "The stick figure at the bottom of the staircase, confident, no more fear clouds",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure at bottom of the staircase standing tall confident slight smile. No clouds no pointing hands. Clean open space around. A small bold dot represents finality. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. The stick figure at the bottom of the staircase, confident, no more fear clouds, black ink on white"
+    },
+    {
+      "id": 60,
+      "section": "technique_2",
+      "text": "À chaque étape, la peur rétrécit.",
+      "image_prompt": "Four dark clouds connected by arrows, each smaller and more faded than the last",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Four scribble clouds in a horizontal row connected by arrows pointing right. Each cloud visibly smaller and lighter than previous. Leftmost large and dark rightmost tiny and faint. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Four dark clouds connected by arrows, each smaller and more faded than the last, black ink on white"
+    },
+    {
+      "id": 61,
+      "section": "technique_2",
+      "text": "Parce que le scénario catastrophe est toujours 100 fois pire que la réalité.",
+      "image_prompt": "Split scene: giant monster in thought bubble versus tiny harmless mouse in reality",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Frame split vertically. Left inside thought bubble: large spiky monster shape with triangle teeth filling space. Right in reality: tiny simple mouse shape in center of empty space. Bold not-equal sign between. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Split scene: giant monster in thought bubble versus tiny harmless mouse in reality, black ink on white"
+    },
+    {
+      "id": 62,
+      "section": "technique_2",
+      "text": "Ton cerveau est un très mauvais prédicteur de catastrophes.",
+      "image_prompt": "Brain holding a crystal ball showing wrong prediction, X through it",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Brain holding circle crystal ball with stick arms. Inside ball dark scary scene. Large X over entire ball. Below a calm simple scene shows reality. The prediction was completely wrong. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Brain holding a crystal ball showing wrong prediction, X through it, black ink on white"
+    },
+    {
+      "id": 63,
+      "section": "technique_2",
+      "text": "Mais il est très bon pour te faire peur.",
+      "image_prompt": "Brain with a megaphone shouting alarm waves at a stick figure who jumps back scared",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Brain on left holds a cone megaphone shape. Bold zigzag alarm waves blast out to right. Stick figure on right jumps backward arms thrown up in fright. The brain amplifies fear. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Brain with a megaphone shouting alarm waves at a stick figure who jumps back scared, black ink on white"
+    },
+    {
+      "id": 64,
+      "section": "technique_2",
+      "text": "La cascade du 'et alors ?' désarme le mégaphone.",
+      "image_prompt": "The megaphone shrinking and going silent after each question mark",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Left: a megaphone shape getting smaller in three stages connected by question marks. First stage full size with waves. Second medium size with smaller waves. Third tiny with no waves. The question marks disarm it. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. The megaphone shrinking and going silent after each question mark, black ink on white"
+    },
+    {
+      "id": 65,
+      "section": "technique_3",
+      "text": "Technique numéro trois : recadrer l'échec.",
+      "image_prompt": "Bold number 3 in circle next to X mark transforming into magnifying glass",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left large bold circle with number 3. On right an X mark with arrow pointing to a magnifying glass. Transformation from failure to analysis tool. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Bold number 3 in circle next to X mark transforming into magnifying glass, black ink on white"
+    },
+    {
+      "id": 66,
+      "section": "technique_3",
+      "text": "Un échec, c'est pas un verdict.",
+      "image_prompt": "A gavel about to strike, but a hand stops it mid-swing",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On right a triangle gavel shape mid-swing coming down. On left a stick hand reaching up to stop it, palm flat blocking the strike. The gavel is halted. No verdict delivered. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A gavel about to strike, but a hand stops it mid-swing, black ink on white"
+    },
+    {
+      "id": 67,
       "section": "technique_3",
       "text": "C'est de l'information.",
       "image_prompt": "A clipboard with data points and a small graph, neutral and analytical",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle clipboard shape in the center with a small clip at the top. On the clipboard surface three horizontal lines of data represented by small dots and dashes. At the bottom of the clipboard a small simple line graph showing data points connected by lines. Neutral analytical presentation. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Rectangle clipboard in center with clip at top. On surface three horizontal data lines of dots and dashes. At bottom a small line graph with connected data points. Neutral analytical. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Simple stick figure drawing. A clipboard with data points and a small graph, neutral and analytical, black ink on white"
     },
     {
-      "id": 57,
-      "section": "technique_3",
-      "text": "Le scientifique qui rate une expérience ne dit pas 'je suis nul'.",
-      "image_prompt": "A stick figure scientist looking at a failed experiment with curiosity, not sadness",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head wearing a rectangle lab coat stands at a simple table. On the table a broken flask shape with spilled content. The figure leans forward with a slight tilt of the head examining it closely. The expression is curious with raised dot eyebrows and a neutral straight mouth. Not sad. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure scientist looking at a failed experiment with curiosity, not sadness, black ink on white"
-    },
-    {
-      "id": 58,
-      "section": "technique_3",
-      "text": "Il dit : intéressant, essayons autrement.",
-      "image_prompt": "Same scientist now smiling, writing notes, new flask ready",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure scientist at the table. The broken flask is pushed aside. The figure writes on a rectangle notepad with one hand. The other hand gestures toward a new clean flask shape ready to go. The expression is a slight engaged smile. Small lightbulb shape above the head. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Same scientist now smiling, writing notes, new flask ready, black ink on white"
-    },
-    {
-      "id": 59,
-      "section": "technique_3",
-      "text": "Les gens qui réussissent ne ratent pas moins.",
-      "image_prompt": "A row of five famous silhouettes, each with a tall stack of X marks behind them",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Five stick figures in a row each standing on a small podium. Behind each figure a tall vertical stack of small X marks piled high. Some stacks are very tall. Despite all the failures each figure stands confidently on the podium with straight posture and slight smile. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A row of five famous silhouettes, each with a tall stack of X marks behind them, black ink on white"
-    },
-    {
-      "id": 60,
-      "section": "technique_3",
-      "text": "Ils analysent mieux.",
-      "image_prompt": "A stick figure with a magnifying glass examining an X mark, finding useful information inside it",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head on the left holds a large magnifying glass shape over a medium X mark on the right. Through the lens the X mark reveals small useful symbols inside: a checkmark, a lightbulb, an arrow pointing forward. The figure looks focused and engaged. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure with a magnifying glass examining an X mark, finding useful information inside it, black ink on white"
-    },
-    {
-      "id": 61,
-      "section": "technique_3",
-      "text": "Chaque échec contient un signal.",
-      "image_prompt": "An X mark being split open to reveal a glowing lightbulb inside",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large X mark in the center cracked open in the middle like an egg splitting in two halves. From the crack a simple lightbulb shape emerges glowing with radiating lines. The two halves of the X fall to each side. The lightbulb rises from the center. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. An X mark being split open to reveal a glowing lightbulb inside, black ink on white"
-    },
-    {
-      "id": 62,
-      "section": "technique_3",
-      "text": "La question n'est pas : pourquoi j'ai raté.",
-      "image_prompt": "A crossed-out thought bubble showing 'why did I fail' frustration, replaced by curiosity",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left an oval thought bubble with a bold X through it. Inside the bubble a frustrated face with downward eyebrows. On the right a new thought bubble without X. Inside this bubble an curious face with raised eyebrows and a slight forward lean. Arrow from left to right. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A crossed-out thought bubble showing 'why did I fail' frustration, replaced by curiosity, black ink on white"
-    },
-    {
-      "id": 63,
-      "section": "technique_3",
-      "text": "C'est : qu'est-ce que j'apprends.",
-      "image_prompt": "A stick figure collecting small gems from the ground after a fall, each gem labeled with a tiny lightbulb",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head kneeling on the ground. Both hands collect small diamond gem shapes scattered on the ground. Each gem has a tiny lightbulb symbol inside it. The figure's expression is focused and positive with a slight smile. About five gems on the ground three already collected. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure collecting small gems from the ground after a fall, each gem labeled with a tiny lightbulb, black ink on white"
-    },
-    {
-      "id": 64,
-      "section": "technique_4",
-      "text": "Technique numéro quatre : la règle du dix-dix-dix.",
-      "image_prompt": "A bold number 4 in a circle next to three clock icons showing different time scales",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle containing the number 4. On the right three circle clock shapes in a row getting slightly larger. The first is small, the second medium, the third large. Each shows different hand positions representing minutes, months, years. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A bold number 4 in a circle next to three clock icons showing different time scales, black ink on white"
-    },
-    {
-      "id": 65,
-      "section": "technique_4",
-      "text": "Quand t'as peur de te planter, pose-toi trois questions.",
-      "image_prompt": "A stick figure with three question marks floating at different heights above their head",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head in the center. Above the head three question marks of different sizes float at three different heights: small one low, medium one middle, large one high. The figure looks upward at them with a thoughtful expression, one hand on chin. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure with three question marks floating at different heights above their head, black ink on white"
-    },
-    {
-      "id": 66,
-      "section": "technique_4",
-      "text": "Est-ce que ça comptera dans dix minutes ?",
-      "image_prompt": "A small clock showing 10 minutes with a medium-sized worry cloud next to it",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a small circle clock shape with hands showing a short time passed. On the right a medium-sized scribble worry cloud. The cloud is noticeable but not huge. A question mark between them. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A small clock showing 10 minutes with a medium-sized worry cloud next to it, black ink on white"
-    },
-    {
-      "id": 67,
-      "section": "technique_4",
-      "text": "Probablement.",
-      "image_prompt": "The stick figure nods slightly with a balanced neutral expression",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head nodding slightly shown by a small curved motion line at the chin. Expression is neutral with a straight mouth and level dot eyes. One hand makes a small balancing gesture palm flat. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. The stick figure nods slightly with a balanced neutral expression, black ink on white"
-    },
-    {
       "id": 68,
-      "section": "technique_4",
-      "text": "Dans dix mois ?",
-      "image_prompt": "A calendar showing 10 months with a smaller worry cloud",
+      "section": "technique_3",
+      "text": "Thomas Edison a échoué 10 000 fois avant d'inventer l'ampoule.",
+      "image_prompt": "A stick figure surrounded by a massive pile of broken lightbulbs, one working lightbulb finally glowing on top",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a rectangle calendar shape with ten rows of small squares. On the right a visibly smaller scribble worry cloud than before. The cloud is shrinking. A question mark between them. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A calendar showing 10 months with a smaller worry cloud, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure in center standing on a mountain of small broken lightbulb shapes piled high. At the very top one single lightbulb glows with radiating lines. The pile is the foundation of success. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A stick figure surrounded by a massive pile of broken lightbulbs, one working lightbulb finally glowing on top, black ink on white"
     },
     {
       "id": 69,
-      "section": "technique_4",
-      "text": "Peut-être.",
-      "image_prompt": "The stick figure tilts head with an uncertain but calmer expression, shrugging one shoulder",
+      "section": "technique_3",
+      "text": "Il a pas dit 'j'ai échoué 10 000 fois'.",
+      "image_prompt": "A crossed-out speech bubble showing defeat, being replaced",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head tilting slightly with one shoulder raised in a half-shrug. Expression is uncertain but calmer: one eyebrow dot raised, mouth a slight sideways tilt. Less worried than before. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. The stick figure tilts head with an uncertain but calmer expression, shrugging one shoulder, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left an oval speech bubble with X through it and a sad face inside. Bold X crossing it out. On right a clean speech bubble with curious face and lightbulb appearing. Arrow from left to right. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A crossed-out speech bubble showing defeat, being replaced, black ink on white"
     },
     {
       "id": 70,
-      "section": "technique_4",
-      "text": "Dans dix ans ?",
-      "image_prompt": "A long timeline stretching far into the distance with the worry cloud now barely a speck",
+      "section": "technique_3",
+      "text": "Il a dit 'j'ai trouvé 10 000 façons qui marchent pas'.",
+      "image_prompt": "Same stick figure now smiling, holding a notebook full of data, one glowing lightbulb in the other hand",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A long horizontal line stretching across the full width of the frame representing a timeline. At the far left end a small circle marks the present. At the far right end a tiny barely visible dot represents the worry. The distance between them is vast. The worry has almost vanished. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A long timeline stretching far into the distance with the worry cloud now barely a speck, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure with smile holds notebook in left hand full of small X entries. Right hand holds one glowing lightbulb. The figure sees all the X marks as valuable data that led to the success. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Same stick figure now smiling, holding a notebook full of data, one glowing lightbulb in the other hand, black ink on white"
     },
     {
       "id": 71,
-      "section": "technique_4",
-      "text": "Certainement pas.",
-      "image_prompt": "The stick figure standing confidently, arms crossed, slight smile, no worry cloud anywhere",
+      "section": "technique_3",
+      "text": "C'est exactement le même événement. Mais un cadrage différent.",
+      "image_prompt": "Split scene: same broken flask viewed as disaster on left versus as data on right",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head standing tall with arms crossed over chest. Chin slightly raised. A confident slight smile. No clouds anywhere in the frame. The figure stands alone in clean open space. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. The stick figure standing confidently, arms crossed, slight smile, no worry cloud anywhere, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Frame split vertically. Left: broken flask with sad face above and dark mood lines. Right: same broken flask with curious face above and magnifying glass examining it. Same event opposite framing. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Split scene: same broken flask viewed as disaster on left versus as data on right, black ink on white"
     },
     {
       "id": 72,
-      "section": "technique_4",
-      "text": "La plupart des trucs qui te paralysent, tu ne t'en souviendras même pas.",
-      "image_prompt": "A brain trying to search for old worries but finding empty filing cabinets",
+      "section": "technique_3",
+      "text": "Les gens qui réussissent ne ratent pas moins que toi.",
+      "image_prompt": "A row of successful stick figures each with tall stacks of X marks behind them",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with small stick arms opening a simple rectangle filing cabinet drawer. Inside the drawer is completely empty. The brain looks surprised with wide circle eyes. Three other drawers below are also pulled open and empty. The old worries are simply gone. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain trying to search for old worries but finding empty filing cabinets, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Five stick figures on podiums. Behind each a tall stack of small X marks piled high. Despite all failures each stands confidently with straight posture and smile. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A row of successful stick figures each with tall stacks of X marks behind them, black ink on white"
     },
     {
       "id": 73,
-      "section": "technique_4",
-      "text": "Cette perspective libère.",
-      "image_prompt": "A stick figure stepping out of a small cage that was never locked, walking freely into open space",
+      "section": "technique_3",
+      "text": "Ils analysent mieux.",
+      "image_prompt": "A stick figure with magnifying glass examining an X, finding lightbulbs and arrows inside",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a simple rectangle cage shape with vertical bar lines. The door of the cage is wide open. A stick figure with round head steps out through the open door to the right into wide open empty white space. The figure's posture shows relief: arms slightly spread, face upturned. The cage was never actually locked. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure stepping out of a small cage that was never locked, walking freely into open space, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure holds large magnifying glass over a medium X mark. Through lens the X reveals: a checkmark, a lightbulb, a forward arrow. Useful information extracted from failure. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A stick figure with magnifying glass examining an X, finding lightbulbs and arrows inside, black ink on white"
     },
     {
       "id": 74,
-      "section": "technique_5",
-      "text": "Et technique numéro cinq : le filtre d'identité.",
-      "image_prompt": "A bold number 5 in a circle next to a filter funnel shape",
+      "section": "technique_3",
+      "text": "Chaque échec contient un signal caché.",
+      "image_prompt": "An X mark cracking open to reveal a glowing lightbulb inside",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle containing the number 5. On the right a simple triangle funnel shape pointing downward. Above the funnel small mixed shapes enter: circles and X marks. Below the funnel only clean circles come out. The filter removes the negative. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A bold number 5 in a circle next to a filter funnel shape, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Large X mark in center cracked open like an egg. From crack a lightbulb emerges glowing with radiating lines. Two halves of X fall to sides. Lightbulb rises from center. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. An X mark cracking open to reveal a glowing lightbulb inside, black ink on white"
     },
     {
       "id": 75,
-      "section": "technique_5",
-      "text": "Quand tu réussis, ton imposteur interne dit : c'était facile, n'importe qui pouvait le faire.",
-      "image_prompt": "A dark shadow figure pointing dismissively at a trophy, minimizing it",
-      "duration_est": 3,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the right a small trophy cup shape on a surface. On the left a dark shadow stick figure outline with one arm extended pointing at the trophy dismissively. The shadow's posture is casual and unimpressed. A small downward arrow near the trophy suggests minimizing. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A dark shadow figure pointing dismissively at a trophy, minimizing it, black ink on white"
+      "section": "technique_3",
+      "text": "La prochaine fois que tu rates quelque chose, demande-toi : qu'est-ce que j'apprends ?",
+      "image_prompt": "A stick figure kneeling, collecting glowing gems from the ground after a fall",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure kneeling on ground. Both hands collect small diamond gem shapes scattered around. Each gem has tiny lightbulb inside. About five gems on ground three collected. Expression focused and positive. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A stick figure kneeling, collecting glowing gems from the ground after a fall, black ink on white"
     },
     {
       "id": 76,
-      "section": "technique_5",
-      "text": "Le filtre, c'est de te demander : est-ce que je dirais ça à un ami ?",
-      "image_prompt": "A stick figure talking to another stick figure, the speaker would never say those harsh words to their friend",
+      "section": "technique_4",
+      "text": "Technique numéro quatre : la règle du dix-dix-dix.",
+      "image_prompt": "Bold number 4 in circle next to three clocks of different sizes",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures facing each other. The left figure has a speech bubble with a bold checkmark inside representing kind words. Between them and slightly above a thought bubble with an X represents the harsh self-talk that would never be said to a friend. The right figure smiles. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure talking to another stick figure, the speaker would never say those harsh words to their friend, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left bold circle with number 4. On right three circle clocks getting larger left to right representing minutes months years. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Bold number 4 in circle next to three clocks of different sizes, black ink on white"
     },
     {
       "id": 77,
-      "section": "technique_5",
-      "text": "Si ton ami te disait 'j'ai eu une promo', tu dirais pas : bah c'est de la chance.",
-      "image_prompt": "Two stick figures, one sharing good news with a star, the other responding with a thumbs up, not dismissal",
+      "section": "technique_4",
+      "text": "Quand une peur te bloque, pose-toi trois questions.",
+      "image_prompt": "Stick figure with three question marks at different heights above head",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Left stick figure with round head has a small star shape above the head representing good news. Right stick figure gives a bold thumbs-up hand gesture. Between them a speech bubble from the right figure contains a checkmark. No dismissal, only support. Both figures smile. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Two stick figures, one sharing good news with a star, the other responding with a thumbs up, not dismissal, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure in center. Above head three question marks at three heights: small low, medium middle, large high. Figure looks up thoughtfully hand on chin. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Stick figure with three question marks at different heights above head, black ink on white"
     },
     {
       "id": 78,
-      "section": "technique_5",
-      "text": "Tu dirais : bravo, t'as bossé pour ça.",
-      "image_prompt": "The same two stick figures, one patting the other on the back encouragingly",
+      "section": "technique_4",
+      "text": "Est-ce que ça comptera dans dix minutes ?",
+      "image_prompt": "Small clock showing 10 minutes with a medium worry cloud",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures side by side. The right figure extends one arm to pat the left figure on the back shown by the hand touching the shoulder area. The left figure stands a bit taller from the encouragement with a growing smile. Small upward arrows near the left figure. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. The same two stick figures, one patting the other on the back encouragingly, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Small circle clock with hands showing short time. Next to it medium scribble worry cloud. Cloud noticeable but not huge. Question mark between. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Small clock showing 10 minutes with a medium worry cloud, black ink on white"
     },
     {
       "id": 79,
-      "section": "technique_5",
-      "text": "Alors pourquoi tu te parles différemment ?",
-      "image_prompt": "A stick figure looking in a mirror, saying harsh words to their reflection that they would never say to others",
+      "section": "technique_4",
+      "text": "Sûrement.",
+      "image_prompt": "Stick figure nodding with neutral expression",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure on the left faces a rectangle mirror on the right. The reflection in the mirror shows the same figure but smaller and darker. A harsh speech bubble with X marks comes from the figure toward the mirror. A large question mark above the scene questions this behavior. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure looking in a mirror, saying harsh words to their reflection that they would never say to others, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure nodding shown by small motion line at chin. Neutral expression straight mouth level eyes. One hand makes balancing gesture palm flat. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Stick figure nodding with neutral expression, black ink on white"
     },
     {
       "id": 80,
-      "section": "technique_5",
-      "text": "À partir de maintenant, chaque fois que la voix critique arrive.",
-      "image_prompt": "A dark shadow figure approaching, the stick figure raises a hand in a stop gesture",
+      "section": "technique_4",
+      "text": "Dans dix mois ?",
+      "image_prompt": "Calendar showing 10 months with a smaller worry cloud",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the right a dark shadow stick figure outline approaches. On the left the main stick figure with round head raises one hand in a bold stop gesture palm facing the shadow. The figure's posture is firm and upright. The shadow is halted at a distance. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A dark shadow figure approaching, the stick figure raises a hand in a stop gesture, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Rectangle calendar with ten rows of small squares. Next to it visibly smaller scribble cloud. Cloud shrinking. Question mark between. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Calendar showing 10 months with a smaller worry cloud, black ink on white"
     },
     {
       "id": 81,
-      "section": "technique_5",
-      "text": "Tu te demandes : est-ce que je dirais ça à quelqu'un que j'aime ?",
-      "image_prompt": "A thought bubble showing the kind words that would be said to a loved one, replacing the harsh self-talk",
+      "section": "technique_4",
+      "text": "Peut-être pas.",
+      "image_prompt": "Stick figure tilting head, calmer, half-shrugging",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head in the center. Above the head two thought bubbles. The left bubble has an X through it showing harsh words being rejected. The right bubble has a bold checkmark and a small heart shape showing kind words accepted. An arrow from left bubble to right bubble shows the switch. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A thought bubble showing the kind words that would be said to a loved one, replacing the harsh self-talk, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure tilting head one shoulder raised half-shrug. Expression calmer: one eyebrow raised mouth slight sideways tilt. Less worried. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Stick figure tilting head, calmer, half-shrugging, black ink on white"
     },
     {
       "id": 82,
-      "section": "technique_5",
-      "text": "Si la réponse est non, tu reformules.",
-      "image_prompt": "A dark harsh speech bubble being erased and rewritten as a kind supportive one",
+      "section": "technique_4",
+      "text": "Dans dix ans ?",
+      "image_prompt": "Long timeline stretching far, worry cloud now a tiny speck at the end",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two speech bubbles side by side. The left one is dark with scribbles inside and an eraser shape at the bottom rubbing it out with small eraser debris. The right one is clean with simple kind horizontal lines and a small heart. An arrow points from erased left to clean right. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A dark harsh speech bubble being erased and rewritten as a kind supportive one, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Long horizontal line full width representing timeline. Left end small circle for present. Far right end tiny barely visible dot for the worry. Vast distance between. Almost vanished. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Long timeline stretching far, worry cloud now a tiny speck at the end, black ink on white"
     },
     {
       "id": 83,
-      "section": "technique_5",
-      "text": "Tu remplaces 'je suis nul' par 'j'apprends'.",
-      "image_prompt": "A before-after: a heavy dark word being replaced by a lighter bright word",
+      "section": "technique_4",
+      "text": "Certainement pas.",
+      "image_prompt": "Stick figure standing tall confident, no clouds anywhere",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Left side: a large heavy bold rectangle block with cross-hatch shading pulling downward with gravity arrows. Right side: a light clean rectangle outline floating slightly upward with small upward arrows. A bold right-pointing arrow between them shows the transformation from heavy to light. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A before-after: a heavy dark word being replaced by a lighter bright word, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure standing tall arms crossed chin raised. Confident slight smile. No clouds in frame. Clean open space. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Stick figure standing tall confident, no clouds anywhere, black ink on white"
     },
     {
       "id": 84,
-      "section": "recap",
-      "text": "On récap.",
-      "image_prompt": "An open notebook with a summary page",
+      "section": "technique_4",
+      "text": "La plupart des trucs qui te terrorisent aujourd'hui, dans un an t'auras oublié.",
+      "image_prompt": "A brain searching through empty filing cabinets, old worries gone",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle notebook shape in the center slightly open with the cover lifted. On the visible page five horizontal lines each with a small icon at the left end. A hand from the right opens the notebook. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. An open notebook with a summary page, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Brain with stick arms opens rectangle filing cabinet drawer. Inside completely empty. Brain looks surprised wide circle eyes. Three other drawers also open and empty. Old worries simply gone. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain searching through empty filing cabinets, old worries gone, black ink on white"
     },
     {
       "id": 85,
+      "section": "technique_4",
+      "text": "Tu te souviens de ce qui te stressait il y a 3 ans ? Non.",
+      "image_prompt": "Stick figure scratching head trying to remember, thought bubble completely empty",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure with one hand scratching top of round head. Above a thought bubble that is completely empty inside. Expression is confused but calm. Cannot remember what was so scary. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Stick figure scratching head trying to remember, thought bubble completely empty, black ink on white"
+    },
+    {
+      "id": 86,
+      "section": "technique_4",
+      "text": "C'est la preuve que le stress du moment est toujours exagéré.",
+      "image_prompt": "A huge dark fear cloud next to a tiny real outcome, comically different in size",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Left: enormous dark scribble cloud filling half the frame with bold exclamation marks. Right: a tiny circle pebble on the ground barely visible. A bold not-equal sign between. The fear versus reality. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A huge dark fear cloud next to a tiny real outcome, comically different in size, black ink on white"
+    },
+    {
+      "id": 87,
+      "section": "technique_4",
+      "text": "Cette perspective libère.",
+      "image_prompt": "Stick figure stepping out of an unlocked cage into open space, arms spread",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left rectangle cage with vertical bars. Door wide open. Stick figure steps out to right into open white space. Arms slightly spread face upturned. Relief and freedom. Cage was never locked. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Stick figure stepping out of an unlocked cage into open space, arms spread, black ink on white"
+    },
+    {
+      "id": 88,
+      "section": "technique_5",
+      "text": "Technique numéro cinq : le filtre d'identité.",
+      "image_prompt": "Bold number 5 next to a funnel filter shape",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left bold circle with number 5. On right triangle funnel shape pointing down. Mixed shapes enter top: circles and X marks. Only clean circles come out bottom. Filter removes negative. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Bold number 5 next to a funnel filter shape, black ink on white"
+    },
+    {
+      "id": 89,
+      "section": "technique_5",
+      "text": "Quand tu te parles, tu es brutal.",
+      "image_prompt": "A stick figure yelling at its own reflection in a mirror, aggressive posture",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure on left yelling at rectangle mirror on right. Harsh zigzag speech lines from mouth toward mirror. Fists clenched aggressive leaning forward posture. The reflection cowers. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A stick figure yelling at its own reflection in a mirror, aggressive posture, black ink on white"
+    },
+    {
+      "id": 90,
+      "section": "technique_5",
+      "text": "T'es nul. T'as eu de la chance. Bientôt on va te démasquer.",
+      "image_prompt": "Three harsh speech bubbles stacked, each getting darker",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three oval speech bubbles stacked vertically. Each filled with scribble darkness. Each one darker and heavier than the one above. Small downward arrows between them. Escalating self-criticism. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Three harsh speech bubbles stacked, each getting darker, black ink on white"
+    },
+    {
+      "id": 91,
+      "section": "technique_5",
+      "text": "Maintenant imagine que ton meilleur ami te dit : j'ai eu une promo.",
+      "image_prompt": "Two stick figures facing each other, one sharing happy news with a star above",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures facing each other. Left figure has small star above head representing good news. Right figure listens with open attentive posture. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Two stick figures facing each other, one sharing happy news with a star above, black ink on white"
+    },
+    {
+      "id": 92,
+      "section": "technique_5",
+      "text": "Tu lui dirais jamais : bah c'est de la chance.",
+      "image_prompt": "The listening stick figure with a speech bubble containing a bold X through dismissive words",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Right stick figure with speech bubble containing bold X through it. The dismissive words are crossed out rejected. The figure would never say that to a friend. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. The listening stick figure with a speech bubble containing a bold X through dismissive words, black ink on white"
+    },
+    {
+      "id": 93,
+      "section": "technique_5",
+      "text": "Tu dirais : bravo, t'as bossé pour ça, tu mérites.",
+      "image_prompt": "The friend figure giving thumbs up with warm supportive speech bubble",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Right stick figure gives bold thumbs up. Speech bubble contains checkmark and small heart. Left figure stands taller from encouragement with growing smile. Small upward arrows. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. The friend figure giving thumbs up with warm supportive speech bubble, black ink on white"
+    },
+    {
+      "id": 94,
+      "section": "technique_5",
+      "text": "Alors pourquoi tu te parles différemment ?",
+      "image_prompt": "Stick figure looking in mirror, harsh words to itself versus kind words to friend, bold question mark",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure faces mirror. Harsh scribble speech toward mirror. But to the side a friend figure gets kind clean speech. Large bold question mark above the scene. Double standard exposed. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Stick figure looking in mirror, harsh words to itself versus kind words to friend, bold question mark, black ink on white"
+    },
+    {
+      "id": 95,
+      "section": "technique_5",
+      "text": "Le filtre : chaque fois que la voix critique arrive.",
+      "image_prompt": "Dark shadow approaching, stick figure raises hand in stop gesture",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Dark shadow outline approaches from right. Main stick figure raises one hand in bold stop gesture palm facing shadow. Firm upright posture. Shadow halted at distance. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Dark shadow approaching, stick figure raises hand in stop gesture, black ink on white"
+    },
+    {
+      "id": 96,
+      "section": "technique_5",
+      "text": "Tu te demandes : est-ce que je dirais ça à quelqu'un que j'aime ?",
+      "image_prompt": "Thought bubble showing the kind version replacing the harsh version",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two thought bubbles above stick figure head. Left bubble has X through it with scribble harsh words rejected. Right bubble has checkmark and heart with kind words accepted. Arrow from left to right showing the switch. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Thought bubble showing the kind version replacing the harsh version, black ink on white"
+    },
+    {
+      "id": 97,
+      "section": "technique_5",
+      "text": "Si c'est non, tu reformules.",
+      "image_prompt": "Harsh speech bubble being erased, kind one being written",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two speech bubbles side by side. Left dark with scribbles and eraser rubbing it out with debris. Right clean with kind lines and small heart. Arrow from erased to clean. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Harsh speech bubble being erased, kind one being written, black ink on white"
+    },
+    {
+      "id": 98,
+      "section": "technique_5",
+      "text": "Tu remplaces 'je suis nul' par 'j'apprends'.",
+      "image_prompt": "Heavy dark block being replaced by light floating block",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Left: large heavy rectangle block with cross-hatch pulling down with gravity arrows. Right: light clean rectangle outline floating slightly up with upward arrows. Bold arrow between shows transformation. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Heavy dark block being replaced by light floating block, black ink on white"
+    },
+    {
+      "id": 99,
+      "section": "technique_5",
+      "text": "Tu remplaces 'c'est de la chance' par 'j'ai travaillé pour ça'.",
+      "image_prompt": "Another dark block replaced by bright one, the pattern continues",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Same pattern: left heavy dark block sinking. Right light clean block rising. The stick figure actively pushes the dark block away and lifts the light one. Active choice. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Another dark block replaced by bright one, the pattern continues, black ink on white"
+    },
+    {
+      "id": 100,
+      "section": "technique_5",
+      "text": "Petit à petit, la voix intérieure change de ton.",
+      "image_prompt": "The dark shadow figure getting smaller across three frames, the confident figure growing",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three stages left to right. Left: large dark shadow next to small stick figure. Center: medium shadow next to medium figure. Right: tiny fading shadow next to large confident figure. Progressive transformation. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. The dark shadow figure getting smaller across three frames, the confident figure growing, black ink on white"
+    },
+    {
+      "id": 101,
+      "section": "technique_5",
+      "text": "Et un jour, tu te rends compte que la voix critique a disparu.",
+      "image_prompt": "A stick figure alone in clean space, no shadow anywhere, peaceful confident posture",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure standing alone in clean empty space. No shadow no dark clouds nothing. Just the figure with confident straight posture slight smile hands relaxed. Complete peace. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A stick figure alone in clean space, no shadow anywhere, peaceful confident posture, black ink on white"
+    },
+    {
+      "id": 102,
+      "section": "recap",
+      "text": "On récap.",
+      "image_prompt": "Notebook opening to summary page",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Rectangle notebook in center slightly open cover lifted. Five horizontal lines on visible page each with small icon at left end. Hand from right opens it. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Notebook opening to summary page, black ink on white"
+    },
+    {
+      "id": 103,
       "section": "recap",
       "text": "5 armes contre le syndrome de l'imposteur.",
       "image_prompt": "Five shield icons in a row glowing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Five simple shield shapes in a horizontal row evenly spaced. Each with small radiating lines showing they are active. Each shield has a different simple symbol inside: checkmark, question mark, magnifying glass, clock, funnel. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Five shield shapes in a row evenly spaced each with radiating lines. Different symbol inside each: checkmark, question mark, magnifying glass, clock, funnel. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Simple stick figure drawing. Five shield icons in a row glowing, black ink on white"
     },
     {
-      "id": 86,
+      "id": 104,
       "section": "recap",
-      "text": "Un : le journal de preuves pour rappeler à ton cerveau ce que tu vaux.",
-      "image_prompt": "Number 1 and an open notebook with checkmarks",
+      "text": "Un : le journal de preuves.",
+      "image_prompt": "Number 1 and open notebook with checkmarks",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a bold number 1 in a circle. On the right an open rectangle notebook with three checkmarks on the page. Simple and direct. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Number 1 and an open notebook with checkmarks, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 1 in circle on left. Open notebook with three checkmarks on right. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Number 1 and open notebook with checkmarks, black ink on white"
     },
     {
-      "id": 87,
+      "id": 105,
       "section": "recap",
-      "text": "Deux : la cascade du 'et alors ?' pour réduire les peurs à leur vraie taille.",
-      "image_prompt": "Number 2 and a series of shrinking clouds",
+      "text": "Deux : la cascade du 'et alors ?'.",
+      "image_prompt": "Number 2 and shrinking clouds",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a bold number 2 in a circle. On the right three scribble clouds in a row connected by arrows, each smaller than the previous. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Number 2 and a series of shrinking clouds, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 2 in circle on left. Three shrinking clouds connected by arrows on right. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Number 2 and shrinking clouds, black ink on white"
     },
     {
-      "id": 88,
+      "id": 106,
       "section": "recap",
-      "text": "Trois : recadrer l'échec en information utile.",
-      "image_prompt": "Number 3 and a magnifying glass examining an X mark revealing a lightbulb",
+      "text": "Trois : recadrer l'échec en data.",
+      "image_prompt": "Number 3 and magnifying glass revealing lightbulb in X mark",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a bold number 3 in a circle. On the right a magnifying glass over an X mark, through the lens a lightbulb is visible. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Number 3 and a magnifying glass examining an X mark revealing a lightbulb, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 3 in circle on left. Magnifying glass over X mark revealing lightbulb through lens on right. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Number 3 and magnifying glass revealing lightbulb in X mark, black ink on white"
     },
     {
-      "id": 89,
+      "id": 107,
       "section": "recap",
-      "text": "Quatre : le dix-dix-dix pour reprendre la perspective.",
-      "image_prompt": "Number 4 and three clocks showing different time scales",
+      "text": "Quatre : le dix-dix-dix.",
+      "image_prompt": "Number 4 and three clocks getting larger",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a bold number 4 in a circle. On the right three circle clocks getting larger left to right representing minutes months years. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Number 4 and three clocks showing different time scales, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 4 in circle on left. Three circle clocks getting larger left to right on right. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Number 4 and three clocks getting larger, black ink on white"
     },
     {
-      "id": 90,
+      "id": 108,
       "section": "recap",
-      "text": "Cinq : le filtre d'identité pour te parler comme tu parlerais à un ami.",
-      "image_prompt": "Number 5 and a filter funnel with kind words coming out",
+      "text": "Cinq : le filtre d'identité.",
+      "image_prompt": "Number 5 and funnel filter",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a bold number 5 in a circle. On the right a triangle funnel shape with mixed shapes entering the top and only clean circles with hearts coming out the bottom. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Number 5 and a filter funnel with kind words coming out, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 5 in circle on left. Triangle funnel with clean circles coming out bottom on right. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Number 5 and funnel filter, black ink on white"
     },
     {
-      "id": 91,
+      "id": 109,
       "section": "recap",
-      "text": "Aucune de ces techniques n'est compliquée.",
-      "image_prompt": "Empty hands held open showing nothing is needed",
+      "text": "C'est pas compliqué. C'est juste un entraînement.",
+      "image_prompt": "A brain doing simple exercises like a workout, getting stronger",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figure hands in the center palms up fingers spread holding nothing. Completely empty. Centered composition showing simplicity. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Empty hands held open showing nothing is needed, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with small stick arms doing a simple exercise: lifting a small dumbbell shape with one arm. Small effort lines near the arm. The brain is training itself. Getting stronger rep by rep. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain doing simple exercises like a workout, getting stronger, black ink on white"
     },
     {
-      "id": 92,
+      "id": 110,
       "section": "recap",
-      "text": "Mais elles changent la conversation dans ta tête.",
-      "image_prompt": "A brain with the dark shadow figure shrinking and a bright confident figure growing inside",
+      "text": "Et chaque jour, l'imposteur perd du terrain.",
+      "image_prompt": "Dark shadow retreating in three stages getting smaller",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Inside a brain outline two figures. On the left a small fading dark shadow figure getting smaller with dashed edges. On the right a bright bold stick figure growing larger with straight confident posture. The balance shifts from dark to bright. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain with the dark shadow figure shrinking and a bright confident figure growing inside, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Dark shadow outline retreating right in three stages. Each stage smaller and more faded. Small footprints on ground show retreat. Leftmost position nearly gone as scattered dots. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Dark shadow retreating in three stages getting smaller, black ink on white"
     },
     {
-      "id": 93,
-      "section": "recap",
-      "text": "Et chaque jour où tu les pratiques, la voix de l'imposteur perd du terrain.",
-      "image_prompt": "A retreating dark shadow figure getting smaller and more transparent with each step backward",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A dark shadow stick figure outline stepping backward to the right in three stages. Each stage the figure is smaller and more faded with lighter lines. Small footprints on the ground show the retreat. The leftmost position is nearly gone as scattered dots. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A retreating dark shadow figure getting smaller and more transparent with each step backward, black ink on white"
-    },
-    {
-      "id": 94,
+      "id": 111,
       "section": "cta",
-      "text": "La petite voix qui te dit que t'es nul, c'est pas la vérité.",
-      "image_prompt": "A dark speech bubble with harsh words being crumpled up and thrown away",
+      "text": "La voix qui te dit que t'es nul, c'est pas la vérité.",
+      "image_prompt": "Dark speech bubble crumpled and thrown in trash",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A dark scribble-filled speech bubble being crumpled into a ball shape. Motion arc lines show it being thrown to the right toward a simple waste bin shape. The crumpled ball is mid-flight. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A dark speech bubble with harsh words being crumpled up and thrown away, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Dark scribble speech bubble crumpled into ball shape. Motion arc lines show it thrown right toward simple waste bin shape. Ball mid-flight. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Dark speech bubble crumpled and thrown in trash, black ink on white"
     },
     {
-      "id": 95,
+      "id": 112,
       "section": "cta",
-      "text": "C'est un vieux logiciel qui a besoin d'une mise à jour.",
-      "image_prompt": "A brain with a download progress bar showing an update installing",
+      "text": "C'est un vieux logiciel de survie qui a besoin d'une mise à jour.",
+      "image_prompt": "Brain with update progress bar installing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. Above the brain a horizontal rectangle progress bar. The bar is about 80 percent filled from left to right with a bold fill. A small circular loading arrow sits at the filling edge. The brain's eyes look upward watching the update. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain with a download progress bar showing an update installing, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Brain in center. Above it horizontal rectangle progress bar about 80 percent filled. Small circular loading arrow at filling edge. Brain eyes look upward watching update. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Brain with update progress bar installing, black ink on white"
     },
     {
-      "id": 96,
+      "id": 113,
       "section": "cta",
-      "text": "Et maintenant, tu as les outils.",
-      "image_prompt": "A stick figure confidently holding a toolbox, standing tall",
+      "text": "Et maintenant, tu as les outils pour le mettre à jour.",
+      "image_prompt": "Stick figure confidently holding toolbox, standing tall",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head standing tall in the center with straight confident posture. One hand holds a rectangle toolbox shape at the side. The other hand is on the hip. Chin slightly raised. Clear confident smile. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure confidently holding a toolbox, standing tall, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure standing tall confident. One hand holds rectangle toolbox at side. Other hand on hip. Chin raised. Clear confident smile. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Stick figure confidently holding toolbox, standing tall, black ink on white"
     },
     {
-      "id": 97,
+      "id": 114,
       "section": "cta",
       "text": "Dis-moi en commentaire : dans quel domaine tu te sens imposteur.",
-      "image_prompt": "A thought bubble with a question mark, inviting engagement",
+      "image_prompt": "Thought bubble with question mark, inviting engagement",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large oval thought bubble in the center containing a bold question mark. Below the bubble a stick figure looks up with curious tilted head and hand on chin. Inviting and open composition. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A thought bubble with a question mark, inviting engagement, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Large oval thought bubble with bold question mark. Below stick figure looks up curious tilted head hand on chin. Inviting open. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Thought bubble with question mark, inviting engagement, black ink on white"
     },
     {
-      "id": 98,
+      "id": 115,
       "section": "cta",
-      "text": "Et abonne-toi pour reprendre confiance en toi, une technique à la fois.",
-      "image_prompt": "A bell icon ringing next to a thumbs up, warm final shot",
+      "text": "Et abonne-toi pour reprendre confiance, une technique à la fois.",
+      "image_prompt": "Bell ringing next to thumbs up, warm inviting",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple bell shape on the left with small motion lines showing it ringing. On the right a bold thumbs-up hand shape pointing upward. Both elements are large simple and centered vertically. Warm inviting final shot. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A bell icon ringing next to a thumbs up, warm final shot, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Bell shape on left with motion lines ringing. Bold thumbs-up hand on right pointing up. Both large simple centered. Warm inviting final shot. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Bell ringing next to thumbs up, warm inviting, black ink on white"
     }
   ]
 }
