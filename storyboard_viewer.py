@@ -710,7 +710,7 @@ def generate_page_html(project_id: str, script_name: str) -> str:
     _deprecated_voices = {"youtube300", "podcast100", "podcast200", "docu150"}
     active_voices = [v for v in voices if v.has_per_shot and v.name not in _deprecated_voices]
     if not active_voices:
-        active_voices = voices  # Fallback: show all if none have clips
+        active_voices = [v for v in voices if v.name not in _deprecated_voices]
     if active_voices:
         opts = ""
         # Default to deep600 if available, else first
