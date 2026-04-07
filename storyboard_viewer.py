@@ -711,10 +711,10 @@ def generate_page_html(project_id: str, script_name: str) -> str:
         active_voices = voices  # Fallback: show all if none have clips
     if active_voices:
         opts = ""
-        # Default to deep800 if available, else first
+        # Default to deep600 if available, else first
         default_idx = 0
         for i, v in enumerate(active_voices):
-            if "deep800" in v.name:
+            if "deep600" in v.name:
                 default_idx = i
                 break
         for i, v in enumerate(active_voices):

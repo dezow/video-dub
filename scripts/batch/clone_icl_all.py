@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Clone ICL voices for any microlearning episode — chunked method (validated).
+
+Pipeline per voice per episode:
+  1. Load/transcribe 14s ref WAV -> ref_text (persisted to .txt)
+  2. Split script into 4 chunks at shot boundaries (~600-800 chars each)
+  3. Clone ICL each chunk (max_tokens=2048)
+  4. Concatenate -> full audio
+  5. Segment via Whisper -> per-shot clips + manifest
+
+Usage:
+  python scripts/batch/clone_icl_all.py --episode v03_anxiete
+  python scripts/batch/clone_icl_all.py --episode v04_confiance
+  python scripts/batch/clone_icl_all.py  # does both v03 + v04
+
+Requires: .venv_qwen_tts/ for Clone, .venv/ for faster-whisper. ~8GB VRAM.
+"""
+import json
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT))
+
+PROJECTS = ROOT / "projects/microlearning_youtube"
+VENV_QWEN = str(ROOT / ".venv_qwen_tts/bin/python")
+CLONE_SCRIPT = str(ROOT / "04_tts/tts_qwen_clone.py")
+
+MAX_TOKENS = 2048
+N_CHUNKS = 4
+
+# Voice refs — all paths relative to ROOT
+VOICES = {
+    "deep600": {
+        "ref": PROJECTS / "segments/v02_dopamine/_voice_tests/_ref_deep600_14s.wav",
+    },
+    "deep800": {
+        "ref": PROJECTS / "segments/voice_samples/ref_deep800_14s.wav",
+    },
+    "youtube500": {
+        "ref": PROJECTS / "segments/v02_dopamine/_voice_tests/_ref_youtube500_14s.wav",
+    },
+}
+
+EPISODES = {
+    "v03_anxiete": PROJECTS / "scripts/script_v03_anxiete.json",
+    "v04_confiance": PROJECTS / "scripts/script_v04_confiance.json",
+}
+
+
+def log(msg):
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def get_ref_text(ref_path: Path) -> str:
+    """Get or create transcription of a ref WAV."""
+    txt_path = ref_path.with_suffix(".txt")
+    if txt_path.exists() and txt_path.stat().st_size > 10:
+        return txt_path.read_text().strip()
+
+    log(f"  Transcribing {ref_path.name}...")
+    from shared.audio_segmenter import _transcribe_with_timestamps
+    words = _transcribe_with_timestamps(str(ref_path), language="fr")
+    ref_text = " ".join(w["word"] for w in words)
+    txt_path.write_text(ref_text)
+    log(f"  Saved: {txt_path.name} ({len(ref_text)} chars)")
+    return ref_text
+
+
+def split_into_chunks(shots, n_chunks=4):
+    """Split shots into N chunks at shot boundaries."""
+    chunk_size = len(shots) // n_chunks
+    chunks = []
+    for i in range(n_chunks):
+        start = i * chunk_size
+        end = (i + 1) * chunk_size if i < n_chunks - 1 else len(shots)
+        text = " ".join(s["text"] for s in shots[start:end])
+        chunks.append({"text": text, "from": start + 1, "to": end})
+    return chunks
+
+
+def clone_icl_chunk(text, ref_audio, ref_text, output):
+    """Clone a single chunk via ICL."""
+    result = subprocess.run(
+        [VENV_QWEN, CLONE_SCRIPT,
+         "--text", text,
+         "--ref-audio", str(ref_audio),
+         "--ref-text", ref_text,
+         "--language", "French",
+         "--max-tokens", str(MAX_TOKENS),
+         "--temperature", "0.9",
+         "--repetition-penalty", "1.05",
+         "--output", str(output)],
+        capture_output=True, text=True,
+        cwd=str(ROOT), timeout=600,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(f"Clone failed: {result.stderr[-500:]}")
+
+
+def concat_wavs(parts, output):
+    """Concatenate WAV files."""
+    list_file = output.parent / "_concat_list.txt"
+    list_file.write_text("\n".join(f"file '{p.resolve()}'" for p in parts))
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0",
+         "-i", str(list_file), "-c", "copy", str(output)],
+        capture_output=True, text=True, check=True,
+    )
+    list_file.unlink()
+
+
+def process_episode(episode_name, script_path):
+    """Generate all 3 voices for one episode."""
+    import soundfile as sf
+
+    script = json.loads(script_path.read_text())
+    shots = script["shots"]
+    full_text = " ".join(s["text"] for s in shots)
+    chunks = split_into_chunks(shots, N_CHUNKS)
+
+    seg_dir = PROJECTS / "segments" / episode_name
+    seg_dir.mkdir(parents=True, exist_ok=True)
+
+    log(f"\n{'#' * 60}")
+    log(f"# Episode: {episode_name} ({len(shots)} shots, {len(full_text)} chars)")
+    log(f"{'#' * 60}")
+    for i, c in enumerate(chunks):
+        log(f"  Chunk {i+1}: shots {c['from']}-{c['to']}, {len(c['text'])} chars")
+
+    for voice_name, voice_cfg in VOICES.items():
+        ref_path = voice_cfg["ref"]
+        log(f"\n{'=' * 50}")
+        log(f"Voice: {voice_name} | Episode: {episode_name}")
+
+        if not ref_path.exists():
+            log(f"  ERROR: ref not found: {ref_path}")
+            continue
+
+        full_wav = seg_dir / f"full_voice_{voice_name}.wav"
+        if full_wav.exists():
+            info = sf.info(str(full_wav))
+            log(f"  Already exists: {full_wav.name} ({info.duration:.1f}s) — skipping")
+            # Still check if clips exist
+            clip_count = sum(1 for s in shots
+                             if (seg_dir / f"shot_{s['id']:02d}_voice_{voice_name}.wav").exists())
+            if clip_count < len(shots):
+                log(f"  But only {clip_count}/{len(shots)} clips — re-segmenting...")
+            else:
+                continue
+
+        ref_text = get_ref_text(ref_path)
+        log(f"  Ref text: {len(ref_text)} chars")
+
+        # Clone chunks
+        chunk_paths = []
+        t_total = time.time()
+        for i, chunk in enumerate(chunks):
+            chunk_path = seg_dir / f"_chunk_{voice_name}_{i+1}.wav"
+            log(f"  Chunk {i+1}/{N_CHUNKS}: {len(chunk['text'])} chars...")
+            t0 = time.time()
+            clone_icl_chunk(chunk["text"], ref_path, ref_text, chunk_path)
+            info = sf.info(str(chunk_path))
+            log(f"    -> {info.duration:.1f}s in {time.time() - t0:.0f}s")
+            chunk_paths.append(chunk_path)
+
+        # Concatenate
+        log(f"  Concatenating...")
+        concat_wavs(chunk_paths, full_wav)
+        info = sf.info(str(full_wav))
+        log(f"  Full: {info.duration:.1f}s in {time.time() - t_total:.0f}s")
+
+        # Cleanup chunks
+        for p in chunk_paths:
+            p.unlink(missing_ok=True)
+
+        # Segment
+        log(f"  Segmenting...")
+        from shared.audio_segmenter import segment_narration
+        shot_dicts = [{"id": s["id"], "text": s["text"]} for s in shots]
+        segment_narration(str(full_wav), shot_dicts, str(seg_dir), voice_name, "fr")
+
+        # Rename generic timings
+        generic = seg_dir / "voice_timings.json"
+        named = seg_dir / f"voice_timings_{voice_name}.json"
+        if generic.exists():
+            shutil.move(str(generic), str(named))
+
+        # Manifest
+        manifest = {
+            "source_method": "qwen3_clone_icl_chunked",
+            "ref_audio": str(ref_path.relative_to(PROJECTS)),
+            "ref_text_file": str(ref_path.with_suffix(".txt").relative_to(PROJECTS)),
+            "episode": episode_name,
+            "voice_name": voice_name,
+            "n_shots": len(shots),
+            "n_chunks": N_CHUNKS,
+            "full_text_chars": len(full_text),
+            "max_tokens_per_chunk": MAX_TOKENS,
+            "total_duration": round(info.duration, 2),
+            "sample_rate": info.samplerate,
+            "generated_at": datetime.now().isoformat(),
+        }
+        (seg_dir / f"voice_manifest_{voice_name}.json").write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False))
+
+        ok = sum(1 for s in shots
+                 if (seg_dir / f"shot_{s['id']:02d}_voice_{voice_name}.wav").exists()
+                 and (seg_dir / f"shot_{s['id']:02d}_voice_{voice_name}.wav").stat().st_size > 1000)
+        log(f"  ✅ {ok}/{len(shots)} clips | {info.duration:.1f}s total")
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--episode", help="Episode name (e.g. v03_anxiete)")
+    args = parser.parse_args()
+
+    # Check ComfyUI
+    try:
+        r = subprocess.run(["pgrep", "-f", "comfyui/main.py"], capture_output=True, text=True)
+        if r.stdout.strip():
+            log("ERROR: ComfyUI running — kill it first")
+            sys.exit(1)
+    except Exception:
+        pass
+
+    if args.episode:
+        if args.episode not in EPISODES:
+            log(f"Unknown episode: {args.episode}. Available: {list(EPISODES.keys())}")
+            sys.exit(1)
+        process_episode(args.episode, EPISODES[args.episode])
+    else:
+        for ep_name, ep_path in EPISODES.items():
+            process_episode(ep_name, ep_path)
+
+    log("\n=== ALL DONE ===")
+
+
+if __name__ == "__main__":
+    main()

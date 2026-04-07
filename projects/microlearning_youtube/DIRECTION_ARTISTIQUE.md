@@ -132,9 +132,9 @@ MAUVAIS : "Left side labeled DOPAMINE FACILE in red: stressed stick figure with 
 
 | # | Nom | Ref source | Ref crop 14s | Transcription | Verdict |
 |---|-----|-----------|-------------|---------------|---------|
-| 1 | **deep800** | `voice_samples/v5_design_deep_s800.wav` | `voice_samples/ref_deep800_14s.wav` | `_voice_tests/_ref_deep800_14s.txt` | PREFERRED |
-| 2 | **youtube500** | `voice_samples/v4_design_youtube_s500.wav` | `_voice_tests/_ref_youtube500_14s.wav` | `_voice_tests/_ref_youtube500_14s.txt` | EXCELLENT |
-| 3 | **deep600** | `voice_samples/v5_design_deep_s600.wav` | `_voice_tests/_ref_deep600_14s.wav` | `_voice_tests/_ref_deep600_14s.txt` | EXCELLENT |
+| 1 | **deep600** | `voice_samples/v5_design_deep_s600.wav` | `_voice_tests/_ref_deep600_14s.wav` | `_voice_tests/_ref_deep600_14s.txt` | **PREFERRED (DEFAULT)** |
+| 2 | **deep800** | `voice_samples/v5_design_deep_s800.wav` | `voice_samples/ref_deep800_14s.wav` | `_voice_tests/_ref_deep800_14s.txt` | EXCELLENT |
+| 3 | **youtube500** | `voice_samples/v4_design_youtube_s500.wav` | `_voice_tests/_ref_youtube500_14s.wav` | `_voice_tests/_ref_youtube500_14s.txt` | EXCELLENT |
 
 #### Instruct "deep confident" (deep800, deep600)
 ```
