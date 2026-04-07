@@ -114,7 +114,7 @@
       "image_prompt": "Cross-section of a head with a brain visible, magnifying glass zooming in",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A large circle representing a head shown from the side in cross-section. Inside, a brain outline with fold lines fills the upper half. A large magnifying glass shape overlaps the head from the right side, its circle lens centered on the brain. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A head shown in cross-section with a brain visible inside, a magnifying glass zooming in from the right, black ink on white"
+      "flux_prompt_E": "Magnifying glass zooming into brain cross-section revealing gears inside, black ink on white"
     },
     {
       "id": 13,
@@ -132,7 +132,7 @@
       "image_prompt": "A caveman stick figure running from a predator shadow, brain in alert mode",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left, a simple stick figure with round head wearing a rough triangle shape as primitive clothing, running to the right with bent knees and pumping arms. Behind the figure on the right, a large dark shadow shape of a four-legged animal looms. Motion lines trail behind the running figure. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A caveman stick figure running from a large predator shadow behind it, motion lines trailing, brain in alert mode, black ink on white"
+      "flux_prompt_E": "Caveman stick figure running from predator shadow, brain on alert, black ink on white"
     },
     {
       "id": 15,
@@ -141,7 +141,7 @@
       "image_prompt": "A simple bush with eyes peeking out, stick figure frozen in fear",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. In the center, a simple bush shape made of a wide scribbled oval on top of a short rectangle trunk. Two small circles peek out from inside the bush like eyes. On the right, a stick figure with round head stands frozen stiff with arms straight at sides, legs together, eyes wide open circles. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A simple bush shape with two small circle eyes peeking out, a stick figure standing frozen stiff nearby with wide eyes, black ink on white"
+      "flux_prompt_E": "Bush with two eyes peeking out, stick figure frozen stiff in fear nearby, black ink on white"
     },
     {
       "id": 16,
@@ -195,7 +195,7 @@
       "image_prompt": "A lion and an email envelope side by side, brain reacting identically to both",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left, a simple four-legged lion shape with a mane of short lines around its head. On the right, a rectangle envelope shape with a triangle flap. Between them, a brain outline with identical alarm wave lines pointing at both objects equally. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A lion shape and a rectangle envelope side by side. Between them a brain with identical alarm lines pointing at both, black ink on white"
+      "flux_prompt_E": "Lion and envelope side by side, brain reacting identically to both with alarm lines, black ink on white"
     },
     {
       "id": 22,
@@ -285,7 +285,7 @@
       "image_prompt": "A vicious cycle diagram: amygdala arrow to rumination arrow back to amygdala",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two shapes connected by two curved arrows forming a loop. On the left, a small oval labeled shape representing the amygdala. On the right, a brain outline with circular arrows inside representing rumination. The two curved arrows connect them in both directions making a vicious cycle. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Two shapes connected by curved arrows forming a loop: a small oval on the left and a brain with circular arrows on the right, vicious cycle, black ink on white"
+      "flux_prompt_E": "Two shapes connected by looping arrows forming vicious cycle, amygdala and rumination, black ink on white"
     },
     {
       "id": 32,
@@ -375,7 +375,7 @@
       "image_prompt": "The numbers 5 4 3 2 1 descending in a staircase pattern",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. The numbers 5, 4, 3, 2, 1 arranged in descending staircase pattern from top-left to bottom-right. Each number sits on a horizontal rectangle step. The steps get lower from left to right. Bold thick numbers. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. The numbers 5 4 3 2 1 arranged in descending staircase steps from top-left to bottom-right, bold thick numbers, black ink on white"
+      "flux_prompt_E": "Numbers 5 4 3 2 1 descending in staircase steps from top-left to bottom-right, bold, black ink on white"
     },
     {
       "id": 42,
@@ -393,7 +393,7 @@
       "image_prompt": "A brain chained to an anchor, looking backwards at old scenes",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline on the right side chained to a heavy anchor shape at the bottom by a thick curved chain of oval links. The brain looks backward to the left where faded rectangular frames represent old memories. The chain pulls the brain down. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain chained to a heavy anchor by oval chain links, the brain looks backward at faded rectangular memory frames, black ink on white"
+      "flux_prompt_E": "Brain chained to heavy anchor, looking backwards at faded memory frames, black ink on white"
     },
     {
       "id": 44,
@@ -411,7 +411,7 @@
       "image_prompt": "A stick figure looking around, pointing at 5 objects: lamp, window, cup, book, plant",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands on the left, one arm extended pointing to the right. In front of the figure, five simple objects in a row: a rectangle lamp shape, a square window shape, a circle cup shape, a rectangle book shape, and a triangle plant shape. A dotted line connects the figure's eyes to each object. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure pointing at five objects in a row: a lamp, a window, a cup, a book, and a plant, dotted lines from eyes to each object, black ink on white"
+      "flux_prompt_E": "Stick figure pointing at five objects in row: lamp, window, cup, book, plant, dotted eye lines, black ink on white"
     },
     {
       "id": 46,
@@ -429,7 +429,7 @@
       "image_prompt": "An ear with 3 sound waves entering: birds, ticking, wind",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A large simple ear shape in the center. Three wavy sound lines enter the ear from the right side. Each wave has a different pattern: small short waves, medium waves, and long slow waves. They represent different sounds. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A large ear shape with three different wavy sound lines entering it from the right: short waves, medium waves, and long waves, black ink on white"
+      "flux_prompt_E": "Large ear with three different wavy sound lines entering from the right, black ink on white"
     },
     {
       "id": 48,
@@ -447,7 +447,7 @@
       "image_prompt": "A tongue tasting something, simple and direct",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A simple open mouth shape shown from the front in the center. A small circle sits on the tongue inside the mouth. Simple and direct composition. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A simple open mouth with a small circle on the tongue, centered and direct, black ink on white"
+      "flux_prompt_E": "Simple open mouth with small circle on tongue, centered direct, black ink on white"
     },
     {
       "id": 50,
@@ -546,7 +546,7 @@
       "image_prompt": "A blank sheet of paper next to a timer showing 5 minutes",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two objects side by side. On the left, a blank rectangle sheet of paper shape, tall and narrow. On the right, a small square timer shape with a bold circle on its face and two small lines for hands pointing to show 5 minutes. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Two objects side by side: on the left a tall blank rectangle sheet of paper, on the right a small square timer with a circle face and two lines for hands showing 5 minutes, black ink on white"
+      "flux_prompt_E": "Blank sheet of paper next to small timer showing 5 minutes, side by side, black ink on white"
     },
     {
       "id": 61,
@@ -573,7 +573,7 @@
       "image_prompt": "Dark thought bubbles flowing from a head onto paper, transforming into words",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left, a round head with three dark scribble cloud shapes above it. Curved arrows point from the clouds downward toward a rectangle paper on the right. On the paper, the same scribble shapes appear but smaller and flatter. The head looks relieved. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A round head on the left with three dark scribble cloud shapes above it. Curved arrows flow from the clouds downward to a rectangle paper on the right where the same shapes appear smaller and flatter. The head looks relieved, black ink on white"
+      "flux_prompt_E": "Round head with dark scribble clouds above, curved arrows flowing down to paper where clouds flatten, relieved face, black ink on white"
     },
     {
       "id": 64,
@@ -645,7 +645,7 @@
       "image_prompt": "Thoughts moving from brain to paper, brain becoming lighter and calmer",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left, a brain outline with several small circle shapes inside it. Curved arrows show the circles moving to the right and out of the brain. They land on a rectangle paper shape on the right. The brain on the left gets lighter with fewer circles remaining. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain outline on the left with small circle shapes inside. Curved arrows show the circles moving rightward out of the brain onto a rectangle paper on the right. The brain gets lighter with fewer circles remaining, black ink on white"
+      "flux_prompt_E": "Brain with circle thoughts moving out via arrows onto paper on the right, brain getting lighter, black ink on white"
     },
     {
       "id": 72,
@@ -771,7 +771,7 @@
       "image_prompt": "Crossed out statement, replaced by the observation version",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two lines of content stacked vertically. The top line has a bold X mark drawn through it. Below it, a second line is circled with a bold outline. An arrow points from the crossed-out top line down to the circled bottom line. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Two lines stacked vertically. Top line has a bold X drawn through it. Bottom line is circled with bold outline. Arrow points from crossed-out top to circled bottom, black ink on white"
+      "flux_prompt_E": "Two lines stacked: top line crossed out with X, bottom line circled, arrow from top to bottom, black ink on white"
     },
     {
       "id": 86,
@@ -852,7 +852,7 @@
       "image_prompt": "A stick figure trying to grab floating thoughts and failing, then letting go",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head on the left reaches both arms upward trying to grab three small oval shapes floating above. The ovals drift away. On the right, the same figure stands with arms relaxed at sides, letting the ovals float freely. An arrow points from left scene to right. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Left scene: stick figure reaching up trying to grab floating oval shapes that drift away. Right scene: same figure with arms relaxed letting ovals float freely. Arrow from left to right, black ink on white"
+      "flux_prompt_E": "Left: stick figure reaching for floating ovals that drift away. Right: same figure arms relaxed letting ovals float, arrow between, black ink on white"
     },
     {
       "id": 95,
@@ -861,7 +861,7 @@
       "image_prompt": "A stick figure adjusting a dial between attached and detached",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head in the center. One arm reaches forward to adjust a simple dial shape on a vertical panel. The dial is a circle with a small line indicator that can rotate between two positions marked at the bottom and top. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure in the center reaching forward to adjust a dial on a vertical panel. The dial is a circle with a line indicator that rotates between two positions, black ink on white"
+      "flux_prompt_E": "Stick figure adjusting a dial on a panel between two positions, black ink on white"
     },
     {
       "id": 96,
@@ -996,7 +996,7 @@
       "image_prompt": "A thought bubble sitting quietly, neither growing nor shrinking, just existing",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A simple oval thought bubble shape floating in the center of the frame. It is neither big nor small, just sitting there quietly. No arrows pointing to it, no motion lines. It simply exists in space, neutral and static. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A simple oval thought bubble floating alone in the center of the frame. No arrows no motion lines. It just sits there quietly neutral and static in empty space, black ink on white"
+      "flux_prompt_E": "Simple oval thought bubble floating alone in center of frame, neutral static, nothing else, black ink on white"
     },
     {
       "id": 111,
@@ -1068,7 +1068,7 @@
       "image_prompt": "A face inhaling twice through the nose, then slowly exhaling through the mouth",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. A simple round face shown from the side. Two short curved arrow lines enter the nose area from the left one after another showing double inhale. Then one long curved arrow exits the mouth area extending far to the right showing slow exhale. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A round face from the side. Two short curved arrows enter the nose one after another for double inhale. One long curved arrow exits the mouth extending far right for slow exhale, black ink on white"
+      "flux_prompt_E": "Round face from side: two short arrows entering nose for double inhale, one long arrow exiting mouth for slow exhale, black ink on white"
     },
     {
       "id": 119,
@@ -1077,7 +1077,7 @@
       "image_prompt": "Three stages: short inhale, second inhale, long slow exhale with timing arrows",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Three stages arranged left to right. Left: a small upward arrow at the nose. Center: another small upward arrow at the nose slightly bigger. Right: a long downward curving arrow from the mouth extending far down. Labels below each: small, small, long. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Three stages left to right: small upward arrow at nose, another small upward arrow at nose slightly bigger, then a long downward curving arrow from the mouth extending far down, black ink on white"
+      "flux_prompt_E": "Three stages left to right: small nose arrow, another nose arrow, then long mouth arrow going down, black ink on white"
     },
     {
       "id": 120,
@@ -1130,8 +1130,8 @@
       "text": "Tu ne peux pas contrôler ton anxiété par la pensée.",
       "image_prompt": "A stick figure trying to think calm but still stressed, head approach failing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head on the left with a thought bubble above containing the word-free concept of calm represented by horizontal wavy lines. But the figure's body remains tense with raised shoulders and clenched fists. The thought approach fails, body still stressed. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A stick figure with a thought bubble of horizontal calm wavy lines above. But the body is still tense: raised shoulders clenched fists. The thought approach fails, body still stressed, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head reaching both hands up toward its own brain outline floating above. The hands grab at the brain but cannot hold it. The brain has zigzag agitation lines around it vibrating and resisting. The figure strains with effort lines near the arms but cannot calm the brain by force. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure reaching up trying to grab its own buzzing agitated brain above its head but cannot hold it, effort lines, brain resists, black ink on white"
     },
     {
       "id": 126,
@@ -1149,7 +1149,7 @@
       "image_prompt": "A relaxed body dragging a stressed brain into calmness",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left, a relaxed body: stick figure with dropped shoulders, open hands, slight knee bend. On the right, a stressed brain outline with scribble agitation lines. The body reaches one arm and pulls the brain toward it with a gentle curved arrow. The brain begins to calm. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A relaxed body stick figure on the left with dropped shoulders and open hands. A stressed brain with scribble lines on the right. The body reaches one arm pulling the brain toward calm with a gentle arrow, black ink on white"
+      "flux_prompt_E": "Relaxed body stick figure pulling stressed brain toward calm with gentle arrow, body leads mind, black ink on white"
     },
     {
       "id": 128,
@@ -1185,7 +1185,7 @@
       "image_prompt": "Five tool icons in a row, each glowing",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Five simple icons in a horizontal row evenly spaced. From left to right: a small anchor shape, a rectangle notepad, an oval cloud, a yin-yang circle, and a pair of lung outlines. Each icon has small radiating lines around it suggesting it is glowing or active. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Five icons in a horizontal row evenly spaced: anchor, notepad, cloud, yin-yang circle, lungs. Each has small radiating lines around it glowing and active, black ink on white"
+      "flux_prompt_E": "Five icons in row each glowing: anchor, notepad, cloud, yin-yang, lungs, black ink on white"
     },
     {
       "id": 132,
@@ -1266,7 +1266,7 @@
       "image_prompt": "A pathway in a brain getting wider and stronger with each use",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Inside a brain outline, a single path line runs from left to right. The path is thick and bold with smooth edges. Small footprint marks line the path showing it has been walked many times. The path is wide and well-worn. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Inside a brain a single thick bold path runs left to right with smooth edges. Small footprint marks along the path showing it has been walked many times. Wide and well-worn, black ink on white"
+      "flux_prompt_E": "Path in brain getting wider and stronger with footprint marks, well-worn trail, black ink on white"
     },
     {
       "id": 141,

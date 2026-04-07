@@ -914,10 +914,12 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     img_prefix = disco.script.get("image_style_prefix", "")
     img_suffix = disco.script.get("image_style_suffix", "")
 
-    # Build flux_prompt lookups from script shots (Shot dataclass doesn't carry flux_prompt)
+    # Build prompt lookups from script shots for all channels
     flux_prompts = {}
     flux_prompts_B = {}
     flux_prompts_C = {}
+    flux_prompts_E = {}
+    klein_prompts_F = {}
     for s in disco.script.get("shots", []):
         sid = s.get("id", 0)
         if s.get("flux_prompt"):
@@ -926,6 +928,10 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
             flux_prompts_B[sid] = s["flux_prompt_B"]
         if s.get("flux_prompt_C"):
             flux_prompts_C[sid] = s["flux_prompt_C"]
+        if s.get("flux_prompt_E"):
+            flux_prompts_E[sid] = s["flux_prompt_E"]
+        if s.get("klein_prompt"):
+            klein_prompts_F[sid] = s["klein_prompt"]
 
     html = ""
     prev_section = None
@@ -1092,6 +1098,8 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
               {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX A:</span> ' + flux_prompts.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts.get(shot.id) else ''}
               {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX B:</span> ' + flux_prompts_B.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts_B.get(shot.id) else ''}
               {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX C:</span> ' + flux_prompts_C.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts_C.get(shot.id) else ''}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux" style="color:#22c55e;">E (Flux):</span> ' + flux_prompts_E.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts_E.get(shot.id) else ''}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux" style="color:#f59e0b;">F (Klein):</span> ' + klein_prompts_F.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if klein_prompts_F.get(shot.id) else ''}
               <div class="variants-row">{img_cards}</div>
             </div>"""
 
