@@ -177,58 +177,83 @@ class AssetDiscovery:
 
     def _discover_shot_images(self, shot_id: int) -> dict[str, list[ImageAsset]]:
         """Discover images for microlearning shots: shot_NN_*.png
-        Handles versioning: shot_01_flux_B.png and shot_01_flux_B_v1.png
-        are the SAME variant B with different versions, not separate variants."""
+
+        Fixed channel mapping:
+          - flux_A, flux (no letter), flux_s{seed} → channel A
+          - flux_B → channel B
+          - flux_C → channel C
+          - flux_D → channel D
+          - Other styles (sdxl, svg, etc.) → dynamic letters starting after D
+        Versioning: shot_01_flux_B.png and shot_01_flux_B_v1.png are the SAME
+        channel B with different versions.
+        """
         import re
 
+        # Fixed channel names for Flux variants
+        _FIXED_CHANNELS = {"flux_A": "A", "flux_B": "B", "flux_C": "C", "flux_D": "D"}
+
         pattern = f"shot_{shot_id:02d}_*.png"
-        # First pass: collect all files and extract variant key + version
-        file_info = []
+        # First pass: collect all files and extract channel + version
+        file_info = []  # (img, channel, style, seed, version)
         for img in sorted(self.assets_dir.glob(pattern)):
             name = img.stem
             rest = name[len(f"shot_{shot_id:02d}_"):]
 
-            # Extract version suffix (_v1, _v2, etc.) BEFORE variant key assignment
+            # Extract version suffix (_v1, _v2, etc.)
             version = ""
             ver_match = re.search(r"_v(\d+)$", rest)
             if ver_match:
                 version = f"v{ver_match.group(1)}"
-                rest = rest[: ver_match.start()]  # strip _vN from rest
+                rest = rest[: ver_match.start()]
 
             # Parse: {style}_s{seed}
             parts = rest.rsplit("_s", 1)
             style = parts[0] if parts else rest
             seed = parts[1] if len(parts) == 2 and parts[1].isdigit() else ""
-            key = f"{style}_s{seed}" if seed else style
 
-            file_info.append((img, key, style, seed, version))
+            # Determine channel letter
+            if style in _FIXED_CHANNELS:
+                channel = _FIXED_CHANNELS[style]
+            elif style == "flux" or (style == "flux" and seed):
+                # Old format: flux_s42, flux_s100 → channel A
+                channel = "A"
+            else:
+                channel = None  # Will be assigned dynamically below
 
-        # Assign variant letters based on UNIQUE keys (ignoring version)
-        seen_keys = {}
-        for _, key, _, _, _ in file_info:
-            if key not in seen_keys:
-                seen_keys[key] = chr(ord("A") + len(seen_keys))
+            file_info.append((img, channel, style, seed, version))
 
-        # For files without _vN suffix, compute the next version number
-        # based on siblings with the same key
-        max_ver_by_key = {}
-        for _, key, _, _, version in file_info:
-            if version:
+        # Assign dynamic letters for non-flux styles (SDXL, SVG, etc.)
+        # Start after 'D' to avoid collisions with fixed channels
+        used_letters = {"A", "B", "C", "D"}
+        dynamic_keys = {}
+        for i, (img, channel, style, seed, version) in enumerate(file_info):
+            if channel is None:
+                key = f"{style}_s{seed}" if seed else style
+                if key not in dynamic_keys:
+                    next_letter = chr(ord("A") + len(used_letters))
+                    dynamic_keys[key] = next_letter
+                    used_letters.add(next_letter)
+                file_info[i] = (img, dynamic_keys[key], style, seed, version)
+
+        # Compute version numbers for files without _vN suffix
+        max_ver_by_channel = {}
+        for _, channel, _, _, version in file_info:
+            if channel and version:
                 n = int(version.lstrip("v"))
-                max_ver_by_key[key] = max(max_ver_by_key.get(key, 0), n)
+                max_ver_by_channel[channel] = max(max_ver_by_channel.get(channel, 0), n)
 
-        # Build result: versions are grouped under the same variant letter
+        # Build result
         result = {}
-        for img, key, style, seed, version in file_info:
-            letter = seen_keys[key]
-            if letter not in result:
-                result[letter] = []
+        for img, channel, style, seed, version in file_info:
+            if not channel:
+                continue
+            if channel not in result:
+                result[channel] = []
             if not version:
-                # No _vN suffix: assign next version number (or v1 if no siblings)
-                version = f"v{max_ver_by_key.get(key, 0) + 1}"
-            result[letter].append(ImageAsset(
+                version = f"v{max_ver_by_channel.get(channel, 0) + 1}"
+            result[channel].append(ImageAsset(
                 path=img, rel=os.path.relpath(img, ROOT),
-                variant=letter, seed=seed, style=style,
+                variant=channel, seed=seed, style=style,
                 version=version,
             ))
 
