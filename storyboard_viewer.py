@@ -706,7 +706,9 @@ def generate_page_html(project_id: str, script_name: str) -> str:
     # ── Voice selector (microlearning) ───────────────────────────────
     voice_sel = ""
     # Filter: only show voices that have per-shot clips (active voices)
-    active_voices = [v for v in voices if v.has_per_shot]
+    # Exclude deprecated voices (old VoiceDesign 2-pass, replaced by ICL chunked)
+    _deprecated_voices = {"youtube300", "podcast100", "podcast200", "docu150"}
+    active_voices = [v for v in voices if v.has_per_shot and v.name not in _deprecated_voices]
     if not active_voices:
         active_voices = voices  # Fallback: show all if none have clips
     if active_voices:
