@@ -487,6 +487,60 @@
     },
     {
       "id": 54,
+      "section": "technique_1",
+      "text": "Un truc que personne te dit : les cycles varient d'une personne à l'autre.",
+      "image_prompt": "Two brains side by side with different cycle lengths: one 85 min, one 95 min",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two brain outlines side by side. Under the left brain a wave cycle shape slightly shorter than the one under the right brain. Each person's cycle length varies slightly. Not everyone is exactly 90 minutes. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two brains side by side with different cycle lengths: one 85 min, one 95 min, black ink on white"
+    },
+    {
+      "id": 55,
+      "section": "technique_1",
+      "text": "Certains ont des cycles de 80 minutes, d'autres de 100.",
+      "image_prompt": "A range bar from 80 to 100 with 90 in the middle, showing variation",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal bar from left to right. Left end marked 80, center marked 90, right end marked 100. A bold bracket spans the range. Most people fall somewhere in this range. Individual variation is normal. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A range bar from 80 to 100 with 90 in the middle, showing variation, black ink on white"
+    },
+    {
+      "id": 56,
+      "section": "technique_1",
+      "text": "Comment trouver le tien ? Pendant une semaine, note l'heure où tu t'endors naturellement.",
+      "image_prompt": "A stick figure writing sleep times in a notebook for 7 days, a week of data",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure at a desk writing in a rectangle notebook. On the notebook seven rows representing seven days each with a small clock drawing. The figure collects personal sleep data over a week. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure writing sleep times in a notebook for 7 days, a week of data, black ink on white"
+    },
+    {
+      "id": 57,
+      "section": "technique_1",
+      "text": "Et l'heure où tu te réveilles SANS alarme.",
+      "image_prompt": "A stick figure waking up naturally without alarm, peaceful, noting the time",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure sitting up in bed with no alarm clock buzzing. Eyes open naturally with a calm expression. One hand reaches for a notebook on the nightstand to note the time. Natural wake-up. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure waking up naturally without alarm, peaceful, noting the time, black ink on white"
+    },
+    {
+      "id": 58,
+      "section": "technique_1",
+      "text": "La différence te donne ta durée de cycle personnelle.",
+      "image_prompt": "A simple subtraction: wake time minus sleep time divided by number of cycles equals personal cycle",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple visual equation from left to right. A sun clock minus a moon clock, divided by a number of wave shapes, equals one single wave with a question mark revealing the personal cycle length. Visual math. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A simple subtraction: wake time minus sleep time divided by number of cycles equals personal cycle, black ink on white"
+    },
+    {
+      "id": 59,
+      "section": "technique_1",
+      "text": "Et une fois que tu connais ton cycle, tu deviens inarrêtable.",
+      "image_prompt": "A confident stick figure with a personalized sleep schedule, bright and energetic every morning",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing tall and confident with a bright smile. Above the head a personalized clock with cycle arrows fitted perfectly. A full battery icon above. Small radiating energy lines. Optimized sleep. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A confident stick figure with a personalized sleep schedule, bright and energetic every morning, black ink on white"
+    },
+    {
+      "id": 60,
       "section": "technique_2",
       "text": "Technique numéro deux : le hack de la température.",
       "image_prompt": "Bold number 2 next to a thermometer going down",
@@ -495,7 +549,7 @@
       "flux_prompt_E": "Bold number 2 next to a thermometer going down, black ink on white"
     },
     {
-      "id": 55,
+      "id": 61,
       "section": "technique_2",
       "text": "Pour t'endormir, ton corps doit baisser de 1 à 2 degrés.",
       "image_prompt": "A body outline with a thermometer showing a slight temperature drop, downward arrow",
@@ -504,7 +558,7 @@
       "flux_prompt_E": "A body outline with a thermometer showing a slight temperature drop, downward arrow, black ink on white"
     },
     {
-      "id": 56,
+      "id": 62,
       "section": "technique_2",
       "text": "C'est non négociable. C'est biologique.",
       "image_prompt": "A brain with a temperature dial that must go down, no override possible",
@@ -513,7 +567,7 @@
       "flux_prompt_E": "A brain with a temperature dial that must go down, no override possible, black ink on white"
     },
     {
-      "id": 57,
+      "id": 63,
       "section": "technique_2",
       "text": "Chambre à 18-19 degrés.",
       "image_prompt": "A bedroom with a thermometer on the wall showing 18 degrees, window slightly open",
@@ -522,7 +576,7 @@
       "flux_prompt_E": "A bedroom with a thermometer on the wall showing 18 degrees, window slightly open, black ink on white"
     },
     {
-      "id": 58,
+      "id": 64,
       "section": "technique_2",
       "text": "Pieds hors de la couette si t'as trop chaud.",
       "image_prompt": "A stick figure in bed with feet sticking out from under the blanket, cooling trick",
@@ -531,7 +585,7 @@
       "flux_prompt_E": "A stick figure in bed with feet sticking out from under the blanket, cooling trick, black ink on white"
     },
     {
-      "id": 59,
+      "id": 65,
       "section": "technique_2",
       "text": "Mais le vrai hack, c'est la douche chaude.",
       "image_prompt": "A stick figure in a shower with hot water, counterintuitive lightbulb moment",
@@ -540,7 +594,52 @@
       "flux_prompt_E": "A stick figure in a shower with hot water, counterintuitive lightbulb moment, black ink on white"
     },
     {
-      "id": 60,
+      "id": 66,
+      "section": "technique_2",
+      "text": "Le timing idéal : 1 à 2 heures avant de te coucher.",
+      "image_prompt": "A timeline showing shower at 9 PM, bedtime at 11 PM, with optimal window marked",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline. A shower icon at the left end marked 9 PM. A bed icon at the right end marked 11 PM. Between them a bold bracket marks the optimal 1-2 hour window. The timing matters more than the temperature. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A timeline showing shower at 9 PM, bedtime at 11 PM, with optimal window marked, black ink on white"
+    },
+    {
+      "id": 67,
+      "section": "technique_2",
+      "text": "Trop tôt et l'effet se dissipe. Trop tard et t'as pas le temps de refroidir.",
+      "image_prompt": "Two crossed-out scenarios: shower 4 hours before and shower right before bed, both wrong",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two shower scenarios side by side both with X marks. Left: shower at 7 PM four hours too early, effect faded. Right: shower at 10:55 PM five minutes before bed, no cooling time. Both wrong. The middle timing is key. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two crossed-out scenarios: shower 4 hours before and shower right before bed, both wrong, black ink on white"
+    },
+    {
+      "id": 68,
+      "section": "technique_2",
+      "text": "Si t'as pas le temps pour une douche, trempe juste tes pieds dans l'eau chaude.",
+      "image_prompt": "A stick figure soaking feet in a basin of warm water, simple hack",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure sitting in a chair with both feet in a simple rectangle basin shape below. Small heat wave lines rise from the water. The figure reads a book peacefully. A quick easy alternative to a full shower. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure soaking feet in a basin of warm water, simple hack, black ink on white"
+    },
+    {
+      "id": 69,
+      "section": "technique_2",
+      "text": "Ça suffit pour déclencher la vasodilatation et le refroidissement.",
+      "image_prompt": "Blood vessels in feet dilating, heat escaping through feet, body cooling",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two simple foot outlines at the bottom. Inside the feet tube shapes representing blood vessels expand wider. Heat arrow lines rise upward and outward from the feet. The body cools through the extremities. Same mechanism simpler method. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Blood vessels in feet dilating, heat escaping through feet, body cooling, black ink on white"
+    },
+    {
+      "id": 70,
+      "section": "technique_2",
+      "text": "Et évite les chaussettes au lit. Tes pieds sont des radiateurs naturels.",
+      "image_prompt": "Feet sticking out from blanket acting as heat radiators, small heat waves rising from them",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A bed with a stick figure under a blanket. Both feet stick out from the bottom of the blanket. Small upward heat wave lines rise from each foot. The feet act as natural cooling radiators. A crossed-out sock shape nearby. No socks in bed. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Feet sticking out from blanket acting as heat radiators, small heat waves rising from them, black ink on white"
+    },
+    {
+      "id": 71,
       "section": "technique_2",
       "text": "Oui, chaude. Pas froide.",
       "image_prompt": "A hot water droplet with a checkmark next to it, cold droplet with an X",
@@ -549,7 +648,7 @@
       "flux_prompt_E": "A hot water droplet with a checkmark next to it, cold droplet with an X, black ink on white"
     },
     {
-      "id": 61,
+      "id": 72,
       "section": "technique_2",
       "text": "La douche chaude dilate tes vaisseaux sanguins.",
       "image_prompt": "A cross-section of a blood vessel expanding wider from heat",
@@ -558,7 +657,7 @@
       "flux_prompt_E": "A cross-section of a blood vessel expanding wider from heat, black ink on white"
     },
     {
-      "id": 62,
+      "id": 73,
       "section": "technique_2",
       "text": "En sortant, ta chaleur corporelle s'évacue d'un coup.",
       "image_prompt": "A stick figure stepping out of shower, heat radiating outward from body rapidly, body cooling",
@@ -567,7 +666,7 @@
       "flux_prompt_E": "A stick figure stepping out of shower, heat radiating outward from body rapidly, body cooling, black ink on white"
     },
     {
-      "id": 63,
+      "id": 74,
       "section": "technique_2",
       "text": "Ton cerveau reçoit le signal : on dort.",
       "image_prompt": "A brain receiving a sleep signal, eyes closing, melatonin releasing",
@@ -576,7 +675,7 @@
       "flux_prompt_E": "A brain receiving a sleep signal, eyes closing, melatonin releasing, black ink on white"
     },
     {
-      "id": 64,
+      "id": 75,
       "section": "technique_2",
       "text": "Résultat : tu t'endors 36% plus vite.",
       "image_prompt": "A bar chart showing faster sleep onset, dramatic improvement",
@@ -585,7 +684,7 @@
       "flux_prompt_E": "A bar chart showing faster sleep onset, dramatic improvement, black ink on white"
     },
     {
-      "id": 65,
+      "id": 76,
       "section": "technique_2",
       "text": "Une étude de 2019 le confirme sur 5000 participants.",
       "image_prompt": "A simple document with a large checkmark and '5000' number, validated science",
@@ -594,7 +693,7 @@
       "flux_prompt_E": "A simple document with a large checkmark and '5000' number, validated science, black ink on white"
     },
     {
-      "id": 66,
+      "id": 77,
       "section": "technique_3",
       "text": "Technique numéro trois : la fenêtre de caféine.",
       "image_prompt": "Bold number 3 next to a coffee cup with a clock, timing is everything",
@@ -603,7 +702,7 @@
       "flux_prompt_E": "Bold number 3 next to a coffee cup with a clock, timing is everything, black ink on white"
     },
     {
-      "id": 67,
+      "id": 78,
       "section": "technique_3",
       "text": "Le matin, ton cortisol est au maximum naturellement.",
       "image_prompt": "A graph showing cortisol peaking at wake-up time, natural energy",
@@ -612,7 +711,7 @@
       "flux_prompt_E": "A graph showing cortisol peaking at wake-up time, natural energy, black ink on white"
     },
     {
-      "id": 68,
+      "id": 79,
       "section": "technique_3",
       "text": "Si tu bois du café à ce moment-là, tu gaspilles l'effet.",
       "image_prompt": "A coffee cup being poured at the peak of the cortisol curve, wasted on top of existing energy",
@@ -621,7 +720,52 @@
       "flux_prompt_E": "A coffee cup being poured at the peak of the cortisol curve, wasted on top of existing energy, black ink on white"
     },
     {
-      "id": 69,
+      "id": 80,
+      "section": "technique_3",
+      "text": "Et c'est pas que le café. Le thé, le chocolat, certains sodas contiennent de la caféine.",
+      "image_prompt": "Four items in a row with caffeine molecule: coffee cup, tea cup, chocolate bar, soda can",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Four items in a horizontal row each with a small triangle caffeine molecule icon above. Left to right: coffee cup, tea cup, rectangle chocolate bar, cylinder soda can. All contain caffeine. Not just coffee. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Four items in a row with caffeine molecule: coffee cup, tea cup, chocolate bar, soda can, black ink on white"
+    },
+    {
+      "id": 81,
+      "section": "technique_3",
+      "text": "Un thé vert à 17h, c'est l'équivalent d'un demi-café à 23h.",
+      "image_prompt": "A tea cup at 5 PM equals half a coffee cup at 11 PM, timeline showing",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Left: a tea cup at a 5 PM clock. Right: half a coffee cup at an 11 PM clock. An equals sign between them. The tea consumed in the afternoon is still active at bedtime. Surprising equivalence. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A tea cup at 5 PM equals half a coffee cup at 11 PM, timeline showing, black ink on white"
+    },
+    {
+      "id": 82,
+      "section": "technique_3",
+      "text": "Le décaféiné ? Il contient encore 15 à 30% de caféine.",
+      "image_prompt": "A decaf coffee cup with a small but visible caffeine amount remaining inside, not zero",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A coffee cup shape with the label decaf crossed out. Inside the cup a small but visible amount of liquid remains representing 15-30 percent caffeine. Not zero. A surprised exclamation mark above. Even decaf has caffeine. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A decaf coffee cup with a small but visible caffeine amount remaining inside, not zero, black ink on white"
+    },
+    {
+      "id": 83,
+      "section": "technique_3",
+      "text": "Si tu es sensible, coupe tout à midi.",
+      "image_prompt": "A bold boundary line at noon, all caffeine sources crossed out after it",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline with a bold vertical boundary at noon. Before noon: coffee tea chocolate all with checkmarks. After noon: all the same items with bold X marks. For sensitive people cut everything at noon. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A bold boundary line at noon, all caffeine sources crossed out after it, black ink on white"
+    },
+    {
+      "id": 84,
+      "section": "technique_3",
+      "text": "Remplace par de la tisane, de l'eau, ou du rooibos.",
+      "image_prompt": "Three alternative drinks with checkmarks: herbal tea, water glass, rooibos cup",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three drink shapes in a row each with a bold checkmark above. Left: a teacup with a leaf shape for herbal tea. Center: a simple glass of water. Right: a cup with rooibos label. Caffeine-free alternatives. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Three alternative drinks with checkmarks: herbal tea, water glass, rooibos cup, black ink on white"
+    },
+    {
+      "id": 85,
       "section": "technique_3",
       "text": "Et tu crées de la tolérance.",
       "image_prompt": "A brain with caffeine receptors getting used to it, needing more and more",
@@ -630,7 +774,7 @@
       "flux_prompt_E": "A brain with caffeine receptors getting used to it, needing more and more, black ink on white"
     },
     {
-      "id": 70,
+      "id": 86,
       "section": "technique_3",
       "text": "Attends 90 minutes après le réveil pour ton premier café.",
       "image_prompt": "A timeline: wake up, wait 90 minutes, then coffee, with checkmark",
@@ -639,7 +783,7 @@
       "flux_prompt_E": "A timeline: wake up, wait 90 minutes, then coffee, with checkmark, black ink on white"
     },
     {
-      "id": 71,
+      "id": 87,
       "section": "technique_3",
       "text": "Ton cortisol descend naturellement. Et là, le café prend le relais.",
       "image_prompt": "The cortisol curve descending, coffee kicks in right where it dips, perfect timing",
@@ -648,7 +792,7 @@
       "flux_prompt_E": "The cortisol curve descending, coffee kicks in right where it dips, perfect timing, black ink on white"
     },
     {
-      "id": 72,
+      "id": 88,
       "section": "technique_3",
       "text": "Tu as le même boost avec moins de café.",
       "image_prompt": "Two coffee cups: big cup with X, small cup with checkmark, same energy",
@@ -657,7 +801,7 @@
       "flux_prompt_E": "Two coffee cups: big cup with X, small cup with checkmark, same energy, black ink on white"
     },
     {
-      "id": 73,
+      "id": 89,
       "section": "technique_3",
       "text": "Et le soir, c'est simple.",
       "image_prompt": "A bold boundary line at 2 PM, coffee on left allowed, coffee on right forbidden",
@@ -666,7 +810,7 @@
       "flux_prompt_E": "A bold boundary line at 2 PM, coffee on left allowed, coffee on right forbidden, black ink on white"
     },
     {
-      "id": 74,
+      "id": 90,
       "section": "technique_3",
       "text": "Zéro caféine après 14h.",
       "image_prompt": "A coffee cup with a bold X, a clock showing 2 PM, simple rule",
@@ -675,7 +819,7 @@
       "flux_prompt_E": "A coffee cup with a bold X, a clock showing 2 PM, simple rule, black ink on white"
     },
     {
-      "id": 75,
+      "id": 91,
       "section": "technique_3",
       "text": "La demi-vie c'est 6 heures.",
       "image_prompt": "A coffee cup slowly shrinking over 6 hours to half its size",
@@ -684,7 +828,7 @@
       "flux_prompt_E": "A coffee cup slowly shrinking over 6 hours to half its size, black ink on white"
     },
     {
-      "id": 76,
+      "id": 92,
       "section": "technique_3",
       "text": "Ton café de 16h, à 22h t'en as encore la moitié dans le sang.",
       "image_prompt": "A bed with half a coffee cup hovering above, preventing deep sleep",
@@ -693,7 +837,7 @@
       "flux_prompt_E": "A bed with half a coffee cup hovering above, preventing deep sleep, black ink on white"
     },
     {
-      "id": 77,
+      "id": 93,
       "section": "technique_3",
       "text": "Et ton cerveau ne peut pas entrer en sommeil profond.",
       "image_prompt": "A brain trying to descend into deep waves but blocked by a caffeine barrier",
@@ -702,7 +846,7 @@
       "flux_prompt_E": "A brain trying to descend into deep waves but blocked by a caffeine barrier, black ink on white"
     },
     {
-      "id": 78,
+      "id": 94,
       "section": "technique_3",
       "text": "C'est la cause numéro un d'insomnie invisible.",
       "image_prompt": "A stick figure sleeping but poorly, brain stuck in light waves, not truly resting",
@@ -711,7 +855,70 @@
       "flux_prompt_E": "A stick figure sleeping but poorly, brain stuck in light waves, not truly resting, black ink on white"
     },
     {
-      "id": 79,
+      "id": 95,
+      "section": "technique_4",
+      "text": "Andrew Huberman, neuroscientifique à Stanford, fait ça tous les matins.",
+      "image_prompt": "A stick figure scientist walking outside in morning light, simple credible authority",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head walks outside in morning light from a low sun on the left. The figure wears a simple rectangle coat. A small university building shape in the background. Credible authority figure practices what he preaches. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure scientist walking outside in morning light, simple credible authority, black ink on white"
+    },
+    {
+      "id": 96,
+      "section": "technique_4",
+      "text": "Il dit que c'est le hack numéro un pour le sommeil.",
+      "image_prompt": "A podium with number 1, a sun on top, crowned as the most important sleep hack",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple podium shape with the number 1 on it. On top of the podium a sun shape with a small crown. The most important sleep hack sits on the first-place podium. Radiating emphasis lines. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A podium with number 1, a sun on top, crowned as the most important sleep hack, black ink on white"
+    },
+    {
+      "id": 97,
+      "section": "technique_4",
+      "text": "Les jours nuageux ? Ça marche quand même. La lumière naturelle est 50 fois plus forte que la lumière intérieure.",
+      "image_prompt": "Split: outdoor cloudy day still bright versus indoor lamp looking dim by comparison",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two scenes side by side. Left: outdoors with cloud shapes but still many light ray lines filling the space representing strong natural light. Right: indoors with a small lamp giving tiny weak light lines. Bold numbers show 50x difference. Even cloudy days win. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Split: outdoor cloudy day still bright versus indoor lamp looking dim by comparison, black ink on white"
+    },
+    {
+      "id": 98,
+      "section": "technique_4",
+      "text": "Le soir, les lunettes anti-lumière bleue aident un peu.",
+      "image_prompt": "A stick figure wearing simple glasses in the evening, minor help",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head wearing simple rectangle glasses shape in the evening indicated by a moon. A small checkmark but small suggesting minor help. Better than nothing but not the main solution. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure wearing simple glasses in the evening, minor help, black ink on white"
+    },
+    {
+      "id": 99,
+      "section": "technique_4",
+      "text": "Mais le mieux, c'est le mode nuit sur tous tes écrans.",
+      "image_prompt": "A phone and laptop both with warm orange screens, night mode activated",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle phone and a rectangle laptop side by side. Both screens have a warm tint shown by a small sun-setting icon on each. Night mode activated. Small checkmarks above both. Easy to do every evening. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A phone and laptop both with warm orange screens, night mode activated, black ink on white"
+    },
+    {
+      "id": 100,
+      "section": "technique_4",
+      "text": "Et si possible, pas d'écran du tout dans la dernière heure.",
+      "image_prompt": "A phone placed in a drawer, a book in hand instead, peaceful evening routine",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a rectangle phone being placed inside a simple drawer which closes. On the right a stick figure sitting comfortably holding a rectangle book. Peaceful relaxed expression. The best option: no screen at all in the last hour. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A phone placed in a drawer, a book in hand instead, peaceful evening routine, black ink on white"
+    },
+    {
+      "id": 101,
+      "section": "technique_4",
+      "text": "Lis un livre. Médite. Étire-toi. Ton cerveau te remerciera.",
+      "image_prompt": "A stick figure doing three calm evening activities: reading, stretching, meditating, brain happy above",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three small scenes in a row. Left: stick figure reading a book. Center: stick figure stretching with arms up. Right: stick figure sitting cross-legged meditating. Above all three a happy brain with closed peaceful eyes and a smile. The brain appreciates the calm evening routine. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure doing three calm evening activities: reading, stretching, meditating, brain happy above, black ink on white"
+    },
+    {
+      "id": 102,
       "section": "technique_3",
       "text": "Tu dors, mais tu récupères pas.",
       "image_prompt": "Same stick figure waking up exhausted despite having slept, the caffeine trap",
@@ -720,7 +927,7 @@
       "flux_prompt_E": "Same stick figure waking up exhausted despite having slept, the caffeine trap, black ink on white"
     },
     {
-      "id": 80,
+      "id": 103,
       "section": "technique_4",
       "text": "Technique numéro quatre : le reset circadien.",
       "image_prompt": "Bold number 4 next to a sun and moon cycle icon",
@@ -729,7 +936,7 @@
       "flux_prompt_E": "Bold number 4 next to a sun and moon cycle icon, black ink on white"
     },
     {
-      "id": 81,
+      "id": 104,
       "section": "technique_4",
       "text": "Ton corps a une horloge interne.",
       "image_prompt": "A brain with a small clock embedded in it, ticking on its own rhythm",
@@ -738,7 +945,7 @@
       "flux_prompt_E": "A brain with a small clock embedded in it, ticking on its own rhythm, black ink on white"
     },
     {
-      "id": 82,
+      "id": 105,
       "section": "technique_4",
       "text": "Elle contrôle quand tu as sommeil et quand tu es alerte.",
       "image_prompt": "A 24-hour cycle: energy peaks during day, sleepiness at night, natural rhythm",
@@ -747,7 +954,7 @@
       "flux_prompt_E": "A 24-hour cycle: energy peaks during day, sleepiness at night, natural rhythm, black ink on white"
     },
     {
-      "id": 83,
+      "id": 106,
       "section": "technique_4",
       "text": "Et elle se synchronise avec la lumière.",
       "image_prompt": "An eye receiving light rays from the sun, signal traveling to the brain clock",
@@ -756,7 +963,7 @@
       "flux_prompt_E": "An eye receiving light rays from the sun, signal traveling to the brain clock, black ink on white"
     },
     {
-      "id": 84,
+      "id": 107,
       "section": "technique_4",
       "text": "Le matin, 10 minutes de lumière naturelle dans les 30 minutes après le réveil.",
       "image_prompt": "A stick figure standing outside in morning sunlight, sun low on horizon, face turned to light",
@@ -765,7 +972,7 @@
       "flux_prompt_E": "A stick figure standing outside in morning sunlight, sun low on horizon, face turned to light, black ink on white"
     },
     {
-      "id": 85,
+      "id": 108,
       "section": "technique_4",
       "text": "Pas à travers une vitre. Dehors.",
       "image_prompt": "Two scenes: left stick figure behind window with X, right same figure outside with checkmark",
@@ -774,7 +981,7 @@
       "flux_prompt_E": "Two scenes: left stick figure behind window with X, right same figure outside with checkmark, black ink on white"
     },
     {
-      "id": 86,
+      "id": 109,
       "section": "technique_4",
       "text": "Ça synchronise ton horloge et lance le compte à rebours vers la mélatonine.",
       "image_prompt": "A brain clock being set by morning light, a 14-hour countdown timer starting",
@@ -783,7 +990,7 @@
       "flux_prompt_E": "A brain clock being set by morning light, a 14-hour countdown timer starting, black ink on white"
     },
     {
-      "id": 87,
+      "id": 110,
       "section": "technique_4",
       "text": "14 heures après ton exposition à la lumière, ton cerveau commence à produire la mélatonine.",
       "image_prompt": "A timeline from morning sun to evening moon, melatonin molecules appearing at the 14-hour mark",
@@ -792,7 +999,7 @@
       "flux_prompt_E": "A timeline from morning sun to evening moon, melatonin molecules appearing at the 14-hour mark, black ink on white"
     },
     {
-      "id": 88,
+      "id": 111,
       "section": "technique_4",
       "text": "C'est l'hormone du sommeil.",
       "image_prompt": "A melatonin molecule with sleepy peaceful expression, gentle calming waves around it",
@@ -801,7 +1008,7 @@
       "flux_prompt_E": "A melatonin molecule with sleepy peaceful expression, gentle calming waves around it, black ink on white"
     },
     {
-      "id": 89,
+      "id": 112,
       "section": "technique_4",
       "text": "Le soir, inverse.",
       "image_prompt": "A toggle switch flipping from sun to moon position",
@@ -810,7 +1017,7 @@
       "flux_prompt_E": "A toggle switch flipping from sun to moon position, black ink on white"
     },
     {
-      "id": 90,
+      "id": 113,
       "section": "technique_4",
       "text": "Lumière tamisée 2 heures avant de dormir.",
       "image_prompt": "A room with dim warm light, stick figure relaxing, harsh lights off",
@@ -819,7 +1026,7 @@
       "flux_prompt_E": "A room with dim warm light, stick figure relaxing, harsh lights off, black ink on white"
     },
     {
-      "id": 91,
+      "id": 114,
       "section": "technique_4",
       "text": "Ton cerveau produit la mélatonine dans le noir.",
       "image_prompt": "A brain in a dark environment with melatonin molecules being produced and released",
@@ -828,7 +1035,7 @@
       "flux_prompt_E": "A brain in a dark environment with melatonin molecules being produced and released, black ink on white"
     },
     {
-      "id": 92,
+      "id": 115,
       "section": "technique_4",
       "text": "Si ta chambre est éclairée comme un stade, ton cerveau croit qu'il est midi.",
       "image_prompt": "A bedroom with harsh bright lights, brain confused with question marks, thinking it's daytime",
@@ -837,7 +1044,7 @@
       "flux_prompt_E": "A bedroom with harsh bright lights, brain confused with question marks, thinking it's daytime, black ink on white"
     },
     {
-      "id": 93,
+      "id": 116,
       "section": "technique_4",
       "text": "Résultat : zéro mélatonine. Et tu mets 45 minutes à t'endormir.",
       "image_prompt": "A melatonin meter at zero, a clock showing 45 minutes of tossing and turning",
@@ -846,7 +1053,7 @@
       "flux_prompt_E": "A melatonin meter at zero, a clock showing 45 minutes of tossing and turning, black ink on white"
     },
     {
-      "id": 94,
+      "id": 117,
       "section": "technique_4",
       "text": "La lumière du matin et l'obscurité du soir. C'est le combo le plus puissant.",
       "image_prompt": "Split scene: left morning sun hitting face, right dark bedroom with moon, both with checkmarks",
@@ -855,7 +1062,7 @@
       "flux_prompt_E": "Split scene: left morning sun hitting face, right dark bedroom with moon, both with checkmarks, black ink on white"
     },
     {
-      "id": 95,
+      "id": 118,
       "section": "recap",
       "text": "On récap.",
       "image_prompt": "Notebook opening to summary page",
@@ -864,7 +1071,7 @@
       "flux_prompt_E": "Notebook opening to summary page, black ink on white"
     },
     {
-      "id": 96,
+      "id": 119,
       "section": "recap",
       "text": "4 hacks pour transformer ton sommeil.",
       "image_prompt": "Four tool icons glowing in a row",
@@ -873,7 +1080,7 @@
       "flux_prompt_E": "Four tool icons glowing in a row, black ink on white"
     },
     {
-      "id": 97,
+      "id": 120,
       "section": "recap",
       "text": "Un : cale ton réveil sur des cycles de 90 minutes.",
       "image_prompt": "Number 1 and a clock with cycle wave arrows",
@@ -882,7 +1089,7 @@
       "flux_prompt_E": "Number 1 and a clock with cycle wave arrows, black ink on white"
     },
     {
-      "id": 98,
+      "id": 121,
       "section": "recap",
       "text": "Deux : refroidis ton corps avec une douche chaude et une chambre à 18 degrés.",
       "image_prompt": "Number 2 and a thermometer going down next to a shower",
@@ -891,7 +1098,7 @@
       "flux_prompt_E": "Number 2 and a thermometer going down next to a shower, black ink on white"
     },
     {
-      "id": 99,
+      "id": 122,
       "section": "recap",
       "text": "Trois : zéro café après 14h et pas dans les 90 premières minutes.",
       "image_prompt": "Number 3 and a coffee cup with clock timing markers",
@@ -900,7 +1107,7 @@
       "flux_prompt_E": "Number 3 and a coffee cup with clock timing markers, black ink on white"
     },
     {
-      "id": 100,
+      "id": 123,
       "section": "recap",
       "text": "Quatre : lumière naturelle le matin, obscurité le soir.",
       "image_prompt": "Number 4 and a sun-moon split icon",
@@ -909,7 +1116,7 @@
       "flux_prompt_E": "Number 4 and a sun-moon split icon, black ink on white"
     },
     {
-      "id": 101,
+      "id": 124,
       "section": "recap",
       "text": "C'est pas compliqué. C'est de la biologie.",
       "image_prompt": "A brain with a simple operating manual being read, straightforward",
@@ -918,7 +1125,7 @@
       "flux_prompt_E": "A brain with a simple operating manual being read, straightforward, black ink on white"
     },
     {
-      "id": 102,
+      "id": 125,
       "section": "recap",
       "text": "Répare ton sommeil et tout le reste suit.",
       "image_prompt": "A domino effect: sleep domino knocking over energy, mood, memory, creativity dominoes",
@@ -927,7 +1134,7 @@
       "flux_prompt_E": "A domino effect: sleep domino knocking over energy, mood, memory, creativity dominoes, black ink on white"
     },
     {
-      "id": 103,
+      "id": 126,
       "section": "cta",
       "text": "Ton sommeil, c'est le fondement de tout.",
       "image_prompt": "A pyramid with sleep as the base supporting energy, mood, memory, creativity stacked above",
@@ -936,7 +1143,7 @@
       "flux_prompt_E": "A pyramid with sleep as the base supporting energy, mood, memory, creativity stacked above, black ink on white"
     },
     {
-      "id": 104,
+      "id": 127,
       "section": "cta",
       "text": "Mémoire, humeur, énergie, créativité. Tout repose dessus.",
       "image_prompt": "Same pyramid emphasized, the base glowing with importance",
@@ -945,7 +1152,7 @@
       "flux_prompt_E": "Same pyramid emphasized, the base glowing with importance, black ink on white"
     },
     {
-      "id": 105,
+      "id": 128,
       "section": "cta",
       "text": "Dis-moi en commentaire à quelle heure tu te couches vraiment.",
       "image_prompt": "Thought bubble with question mark, inviting engagement",
@@ -954,7 +1161,7 @@
       "flux_prompt_E": "Thought bubble with question mark, inviting engagement, black ink on white"
     },
     {
-      "id": 106,
+      "id": 129,
       "section": "cta",
       "text": "Et abonne-toi pour hacker ton cerveau chaque semaine.",
       "image_prompt": "Bell ringing next to thumbs up, warm inviting",
@@ -963,7 +1170,7 @@
       "flux_prompt_E": "Bell ringing next to thumbs up, warm inviting, black ink on white"
     },
     {
-      "id": 107,
+      "id": 130,
       "section": "cta",
       "text": "La semaine prochaine : comment retenir absolument tout ce que tu apprends.",
       "image_prompt": "A brain absorbing information like a sponge, teaser for next episode",
