@@ -138,6 +138,7 @@ ALL models in `workspace/.cache/`:
 
 ## Critical Rules
 
+- **INTERDICTION ABSOLUE de supprimer des assets** — jamais de rm, unlink, ou suppression de PNG, WAV, ou tout fichier généré sans permission EXPLICITE de l'utilisateur. Les images ne sont JAMAIS corrompues — si le viewer montre la mauvaise image, c'est un problème de mapping, pas du fichier. Toujours copier, jamais déplacer ou supprimer.
 - **Never delete validated outputs** — version instead (v1, v2, v3...)
 - **Validated voice refs are LOCKED** — never regenerate, never overwrite
 - **All model caches under `workspace/.cache/`** — respect disk constraints
