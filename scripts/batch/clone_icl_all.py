@@ -177,9 +177,8 @@ def process_episode(episode_name, script_path):
         info = sf.info(str(full_wav))
         log(f"  Full: {info.duration:.1f}s in {time.time() - t_total:.0f}s")
 
-        # Cleanup chunks
-        for p in chunk_paths:
-            p.unlink(missing_ok=True)
+        # Keep chunks for artifact investigation (don't delete)
+        # They stay as _chunk_{voice}_{N}.wav in the segments dir
 
         # Segment
         log(f"  Segmenting...")

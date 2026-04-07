@@ -47,6 +47,30 @@ Exploiter systématiquement les biais cognitifs dans l'écriture des scripts :
 - **Style "sketchnote sur bureau"** : bord de carnet visible à gauche, livre ouvert vu de dessus, dessins dans le carnet. Donne un côté "présentation" / "dessin main levée" très apprécié (ref: balance_scale_doodle et balance_scale_raw)
 - SVG programmatique : structure propre, utile pour les layouts complexes (checklists, avant/après)
 
+### RÈGLES ANTI-HALLUCINATION FLUX (CRITIQUE — mis à jour 07/04/2026)
+
+Flux 2 hallucine systématiquement sur certains types d'éléments. Les prompts doivent être **simples, concrets, centrés sur des personnages humains**.
+
+**CE QUI CAUSE DES HALLUCINATIONS (INTERDIT) :**
+- Boutons, interrupteurs, jauges, compteurs, thermomètres → déformés ou illisibles
+- Verrous, cadenas, serrures, mécanismes → formes aléatoires
+- Horloges avec heures précises → chiffres hallucinés
+- Checklists, listes numérotées → nombre d'items faux, texte halluciné
+- Concepts abstraits ("stuck/glued", "alternance") → Flux simplifie ou invente
+- Cerveaux avec des éléments mécaniques (bouton ON/OFF, levier) → déformés
+- Texte/mots/labels dans les dessins → TOUJOURS hallucinés en anglais
+
+**CE QUI FONCTIONNE (À PRIVILÉGIER) :**
+- **Personnages avec émotions claires** : posture, expression faciale, geste
+- **Objets et décors simples** : livre, téléphone, bureau, canapé, parc, arbre, maison — TOUS OK tant qu'ils sont décrits précisément et simplement
+- **Métaphores physiques concrètes** : boule de neige, escalier, chemin, rocher, balance
+- **Scènes du quotidien** : personne au bureau, dans un lit, sur un banc
+- **Comparaisons côte à côte** : avant/après, gauche/droite, 2 personnages contrastés
+- **Chiffres seuls** (1, 2, 3, 4) sans texte autour — OK
+- **Max 2-3 éléments visuels** par image
+
+**RÈGLE D'OR : décrire EXACTEMENT et PRÉCISÉMENT ce qui doit apparaître visuellement. Pas de concept abstrait — une description physique complète de chaque élément, sa position, sa taille, son apparence. Si tu ne peux pas le dessiner toi-même en lisant le prompt, c'est trop abstrait.**
+
 ### Style visuel VALIDÉ : "CAHIER SUR BUREAU" — marque distinctive de la chaîne
 
 **Concept** : Chaque image montre un cahier/carnet ouvert vu de dessus posé sur un bureau. Le dessin (doodle) est DANS le cahier. Le cahier, le bureau et le stylo sont des éléments RÉCURRENTS qui forment l'identité visuelle de la chaîne.
@@ -289,6 +313,17 @@ Hyper-realistic 3D render, top-down view of an open spiral notebook on a clean w
 5. **Identité constante A/B/C** : MÊME cahier spirale, MÊME stylo noir fin, MÊME table en bois chaud. Seul l'angle/cadrage change.
 6. **Identité D** : PAS d'accessoires. Seule l'illustration compte — style éditorial professionnel, cross-hatching, détails fins.
 7. **Seeds** : A=42, B=500, C=700, D=900
+
+### STRATÉGIE DE GÉNÉRATION (mise à jour 07/04/2026)
+
+**Priorité de production par variante :**
+1. **D** — TOUJOURS, pour TOUS les shots. C'est le standard de production.
+2. **B** — quand le GPU est libre, pour tous les shots. Deuxième choix.
+3. **A et C** — UNIQUEMENT pour le premier et le dernier shot de chaque épisode. Pas pour les shots intermédiaires.
+
+**Ordre de génération :** D complet → B complet → A/C (premier + dernier shot uniquement)
+
+**Format étendu (dynamique) :** Les scripts passent de ~24 à ~35-42 shots via découpage des répliques longues. Le rythme cible est 2-3s par image. Les versions 24-shot sont archivées mais la production utilise les versions étendues.
 
 ### Templates de prompts Flux VALIDÉS
 

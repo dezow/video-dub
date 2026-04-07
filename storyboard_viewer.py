@@ -709,12 +709,15 @@ def generate_page_html(project_id: str, script_name: str) -> str:
 
     # ── Voice selector (microlearning) ───────────────────────────────
     voice_sel = ""
-    # Filter: only show voices that have per-shot clips (active voices)
-    # Exclude deprecated voices (old VoiceDesign 2-pass, replaced by ICL chunked)
+    # Show voices that have a full_voice WAV (no more per-shot clips)
     _deprecated_voices = {"youtube300", "podcast100", "podcast200", "docu150"}
-    active_voices = [v for v in voices if v.has_per_shot and v.name not in _deprecated_voices]
-    if not active_voices:
-        active_voices = [v for v in voices if v.name not in _deprecated_voices]
+    active_voices = []
+    for v in voices:
+        if v.name in _deprecated_voices:
+            continue
+        fa = disco.assets_dir / f"full_voice_{v.name}.wav"
+        if fa.exists():
+            active_voices.append(v)
     if active_voices:
         opts = ""
         # Default to deep600 if available, else first
@@ -723,15 +726,6 @@ def generate_page_html(project_id: str, script_name: str) -> str:
             if "deep600" in v.name:
                 default_idx = i
                 break
-        for i, v in enumerate(active_voices):
-            checked = "checked" if i == default_idx else ""
-            sample_url = f"/{v.global_sample}" if v.global_sample else ""
-            opts += (
-                f'<label class="vsel-opt">'
-                f'<input type="radio" name="voice" value="{sample_url}" '
-                f'data-voicename="{v.name}" {checked}>{v.display}'
-                f'</label>'
-            )
         # Build full audio URLs for each voice
         full_audio_urls = {}
         for v in active_voices:
@@ -740,15 +734,22 @@ def generate_page_html(project_id: str, script_name: str) -> str:
                 full_audio_urls[v.name] = "/" + os.path.relpath(fa, ROOT)
         full_audio_json = json.dumps(full_audio_urls).replace('"', "&quot;")
 
+        for i, v in enumerate(active_voices):
+            checked = "checked" if i == default_idx else ""
+            full_url = full_audio_urls.get(v.name, "")
+            opts += (
+                f'<label class="vsel-opt">'
+                f'<input type="radio" name="voice" value="{full_url}" '
+                f'data-voicename="{v.name}" {checked}>{v.display}'
+                f'</label>'
+            )
+
         voice_sel = (
             f'<div class="vsel-bar">'
             f'<span class="vsel-label">Voix :</span>{opts}'
-            f'<button id="playFullBtn" onclick="playFullAudio()" '
-            f'style="padding:2px 8px;font-size:0.65em;border-radius:4px;border:1px solid #58a6ff;'
-            f'background:rgba(88,166,255,0.15);color:#58a6ff;cursor:pointer;" '
-            f'data-full-urls="{full_audio_json}">Full</button>'
             f'<audio id="voicePlayer" preload="auto" controls '
-            f'style="height:28px; flex:1; min-width:200px; max-width:400px;"></audio>'
+            f'style="height:28px; flex:1; min-width:200px; max-width:400px;" '
+            f'data-full-urls="{full_audio_json}"></audio>'
             f'<span id="nowPlaying" style="font-size:0.65em;color:#6e7681;"></span>'
             f'</div>'
         )
