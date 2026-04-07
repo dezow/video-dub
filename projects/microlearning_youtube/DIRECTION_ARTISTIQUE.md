@@ -346,8 +346,17 @@ Hyper-realistic 3D render, top-down view of an open spiral notebook on a clean w
 4. **Variante D** (seed=900, à partir de V03/V04) : Page blanche pure — NI cahier, NI spirale, NI table, NI stylo. Illustration très détaillée encre noire directement sur fond blanc. Le "plan pure illustration éditoriale".
 5. **Identité constante A/B/C** : MÊME cahier spirale, MÊME stylo noir fin, MÊME table en bois chaud. Seul l'angle/cadrage change.
 6. **Identité D** : PAS d'accessoires. Seule l'illustration compte — style éditorial professionnel, cross-hatching, détails fins.
-7. **Variante E** (seed=900, Flux 10 steps) : Style SIMPLE — bonhomme bâton minimaliste, encre noire, fond blanc pur, prompts courts et directs. Le plus rapide (~80s/img) tout en restant cohérent. **STYLE DE PRODUCTION RECOMMANDÉ.**
-8. **Seeds** : A=42, B=500, C=700, D=900, E=900
+7. **Variante E** (seed=900, Flux Dev 10 steps, ~80s/img) : Style stick-figure, encre noire, fond blanc pur. Prompts courts descriptifs. Qualité haute, fallback quand F insuffisant.
+8. **Variante F** (seed=900, Klein 4B 4 steps CFG 1.0, ~6s/img) : Même style stick-figure que E, mais prompts ultra-détaillés géométriques (chaque forme nommée, positions précises). **STYLE DE PRODUCTION PAR DÉFAUT** — 13x plus rapide que E. Fallback vers E si hallucinations.
+9. **Seeds** : A=42, B=500, C=700, D=900, E=900, F=900
+
+### Stratégie de production F-first
+- **F (Klein)** : production par défaut, 146 images en ~7 min
+- **E (Flux Dev)** : fallback pour les shots où F hallucine, ~80s/img
+- **Prompts F** : `klein_prompt` dans le script JSON — description géométrique précise de chaque élément
+- **Prompts E** : `flux_prompt_E` dans le script JSON — description plus courte, même style visuel
+- **Modèle F** : `flux-2-klein-4b-fp8.safetensors` + `qwen_3_4b.safetensors` + `flux2-vae.safetensors`
+- **Settings F** : steps=4, CFG=1.0, sampler=euler, scheduler=simple
 
 ### STRATÉGIE DE GÉNÉRATION (mise à jour 07/04/2026)
 
