@@ -346,7 +346,8 @@ Hyper-realistic 3D render, top-down view of an open spiral notebook on a clean w
 4. **Variante D** (seed=900, à partir de V03/V04) : Page blanche pure — NI cahier, NI spirale, NI table, NI stylo. Illustration très détaillée encre noire directement sur fond blanc. Le "plan pure illustration éditoriale".
 5. **Identité constante A/B/C** : MÊME cahier spirale, MÊME stylo noir fin, MÊME table en bois chaud. Seul l'angle/cadrage change.
 6. **Identité D** : PAS d'accessoires. Seule l'illustration compte — style éditorial professionnel, cross-hatching, détails fins.
-7. **Seeds** : A=42, B=500, C=700, D=900
+7. **Variante E** (seed=900, Flux 10 steps) : Style SIMPLE — bonhomme bâton minimaliste, encre noire, fond blanc pur, prompts courts et directs. Le plus rapide (~80s/img) tout en restant cohérent. **STYLE DE PRODUCTION RECOMMANDÉ.**
+8. **Seeds** : A=42, B=500, C=700, D=900, E=900
 
 ### STRATÉGIE DE GÉNÉRATION (mise à jour 07/04/2026)
 
