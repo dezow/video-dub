@@ -1,0 +1,357 @@
+{
+  "episode": "v07",
+  "title": "Comment retenir n'importe quoi (4 hacks de neurosciences)",
+  "status": "draft",
+  "format": "shots",
+  "duration_target": "4-5 min",
+  "thumbnail_concept": "Un cerveau-éponge qui absorbe des livres, des formules et des icônes de savoir. Flèche ascendante verte. Fond violet/bleu.",
+  "description_template": "Tu lis un truc, tu le comprends.\nEt 3 jours plus tard, t'as tout oublié.\n\nC'est pas ta mémoire qui est nulle. C'est ta méthode.\n\nTon cerveau efface 80% de ce que tu apprends en 48h.\nMais il y a des techniques pour inverser ça.\n\n✅ L'active recall\n✅ La répétition espacée\n✅ Le chunking\n✅ Le palais de la mémoire\n\n💬 Dis-moi en commentaire : c'est quoi ton plus gros problème de mémoire ?\n🔔 Abonne-toi pour hacker ton cerveau chaque semaine !",
+  "hashtags": "#mémoire #apprentissage #brainhack #étudier #neurosciences #productivité #microlearning #psychologie #revision #mémorisation",
+  "shots": [
+    {
+      "id": 1,
+      "section": "hook",
+      "text": "Tu lis un chapitre entier. Tu le comprends parfaitement. Et 3 jours plus tard, t'as tout oublié. Comme si t'avais jamais lu.",
+      "image_prompt": "A stick figure reading a book with information flowing in, then 3 days later the same figure with an empty thought bubble and a question mark",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure reading a book with information flowing in, then 3 days later the same figure with an empty thought bubble and a question mark. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 2,
+      "section": "hook",
+      "text": "C'est pas ta mémoire qui est nulle. C'est ta méthode.",
+      "image_prompt": "A brain acting like a sieve with information falling through, only 20 percent staying at the top",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain acting like a sieve with information falling through, only 20 percent staying at the top. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 3,
+      "section": "hook",
+      "text": "Ton cerveau efface 80% de ce que tu apprends en 48 heures.",
+      "image_prompt": "A detailed brain with dynamic elements showing mental activity",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A detailed brain with dynamic elements showing mental activity. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 4,
+      "section": "hook",
+      "text": "C'est la courbe de l'oubli d'Ebbinghaus.",
+      "image_prompt": "A steep downward curve on a graph showing memory declining rapidly over days, with a crack forming in the curve",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A steep downward curve on a graph showing memory declining rapidly over days, with a crack forming in the curve. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 5,
+      "section": "hook",
+      "text": "Découverte en 1885 et toujours aussi brutale. Mais il y a un moyen de la casser.",
+      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 6,
+      "section": "hook",
+      "text": "Dans cette vidéo, 4 techniques basées sur les neurosciences pour retenir n'importe quoi. Pour de vrai.",
+      "image_prompt": "A brain with 4 keys being inserted, each unlocking a different section, the brain glowing brighter with each key",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain with 4 keys being inserted, each unlocking a different section, the brain glowing brighter with each key. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 7,
+      "section": "explication",
+      "text": "Ton cerveau stocke les souvenirs en renforçant les connexions entre neurones.",
+      "image_prompt": "Two neurons connected by a synapse, the connection getting thicker and stronger with repeated use, shown in 3 progressive stages",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Two neurons connected by a synapse, the connection getting thicker and stronger with repeated use, shown in 3 progressive stages. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 8,
+      "section": "explication",
+      "text": "Plus une connexion est activée, plus elle devient solide. C'est la potentialisation à long terme.",
+      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 9,
+      "section": "explication",
+      "text": "Le problème, c'est que relire tes notes ne renforce presque rien. Ton cerveau reconnaît l'info mais il ne la rappelle pas activement.",
+      "image_prompt": "A stick figure reading notes with a fake confidence bubble, but when tested the bubble pops and the figure looks confused",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure reading notes with a fake confidence bubble, but when tested the bubble pops and the figure looks confused. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 10,
+      "section": "explication",
+      "text": "C'est l'illusion de compétence : tu crois savoir parce que ça te semble familier.",
+      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 11,
+      "section": "explication",
+      "text": "Les étudiants qui relisent leurs cours 5 fois retiennent moins que ceux qui se testent une seule fois.",
+      "image_prompt": "Two stick figures side by side, one reading a stack of books 5 times looking stressed, the other taking one quiz and looking confident with a trophy",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Two stick figures side by side, one reading a stack of books 5 times looking stressed, the other taking one quiz and looking confident with a trophy. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 12,
+      "section": "explication",
+      "text": "C'est le testing effect, prouvé par des centaines d'études.",
+      "image_prompt": "A person quizzing themselves with flashcards, brain actively working",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person quizzing themselves with flashcards, brain actively working. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 13,
+      "section": "explication",
+      "text": "Ton hippocampe, c'est le disque dur temporaire de ton cerveau.",
+      "image_prompt": "A brain with the hippocampus highlighted, sending data packets to the outer cortex during sleep, some packets falling and getting lost",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain with the hippocampus highlighted, sending data packets to the outer cortex during sleep, some packets falling and getting lost. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 14,
+      "section": "explication",
+      "text": "Pendant la nuit, il transfère les souvenirs vers le cortex pour le stockage long terme. Si tu révises mal ou tu dors mal, le transfert échoue.",
+      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
+      "duration_est": 4,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 15,
+      "section": "technique_1",
+      "text": "Technique numéro un : l'active recall.",
+      "image_prompt": "Large bold number 1 in a circle with a brain lifting a dumbbell icon",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Large bold number 1 in a circle with a brain lifting a dumbbell icon. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 16,
+      "section": "technique_1",
+      "text": "Au lieu de relire, ferme ton livre et essaie de te rappeler ce que tu viens de lire.",
+      "image_prompt": "A stick figure with a closed book, writing from memory on a blank page, neural connections lighting up in the brain above",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure with a closed book, writing from memory on a blank page, neural connections lighting up in the brain above. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 17,
+      "section": "technique_1",
+      "text": "Écris-le de mémoire. L'effort de rappel renforce la connexion neuronale 3 fois plus que la relecture.",
+      "image_prompt": "A brain acting as a filing cabinet, organizing and storing information",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain acting as a filing cabinet, organizing and storing information. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 18,
+      "section": "technique_1",
+      "text": "Pose-toi des questions. Fais-toi des quiz. Explique le concept à voix haute comme si tu l'enseignais.",
+      "image_prompt": "A stick figure standing at a whiteboard teaching to an imaginary audience, with lightbulbs appearing above their head",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure standing at a whiteboard teaching to an imaginary audience, with lightbulbs appearing above their head. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 19,
+      "section": "technique_1",
+      "text": "Si tu galères, c'est bon signe : c'est là que ton cerveau apprend vraiment.",
+      "image_prompt": "A detailed brain with dynamic elements showing mental activity",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A detailed brain with dynamic elements showing mental activity. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 20,
+      "section": "technique_2",
+      "text": "Technique numéro deux : la répétition espacée.",
+      "image_prompt": "Large bold number 2 in a circle with a calendar icon showing spaced intervals",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Large bold number 2 in a circle with a calendar icon showing spaced intervals. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 21,
+      "section": "technique_2",
+      "text": "Au lieu de tout réviser la veille de l'exam, espace tes révisions. Jour 1, jour 3, jour 7, jour 21.",
+      "image_prompt": "A declining memory curve being pushed back up at intervals of 1, 3, 7, and 21 days, each boost making the curve flatter",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A declining memory curve being pushed back up at intervals of 1, 3, 7, and 21 days, each boost making the curve flatter. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 22,
+      "section": "technique_2",
+      "text": "Chaque rappel au moment où tu commences à oublier cimente le souvenir.",
+      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 23,
+      "section": "technique_2",
+      "text": "Des applis comme Anki font ça automatiquement.",
+      "image_prompt": "A phone screen showing flashcards with a smart algorithm arrow deciding which card to show next, a brain getting stronger",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A phone screen showing flashcards with a smart algorithm arrow deciding which card to show next, a brain getting stronger. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 24,
+      "section": "technique_2",
+      "text": "Tu crées des cartes, et l'algorithme te les montre pile quand tu vas les oublier. C'est comme un coach personnel pour ta mémoire.",
+      "image_prompt": "A brain acting as a filing cabinet, organizing and storing information",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain acting as a filing cabinet, organizing and storing information. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 25,
+      "section": "technique_3",
+      "text": "Technique numéro trois : le chunking.",
+      "image_prompt": "Large bold number 3 in a circle with scattered dots being grouped into organized clusters",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Large bold number 3 in a circle with scattered dots being grouped into organized clusters. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 26,
+      "section": "technique_3",
+      "text": "Ta mémoire de travail peut retenir 4 éléments à la fois. Pas 10, pas 20. Quatre.",
+      "image_prompt": "A brain juggling exactly 4 balls, with scattered items being packaged into 4 neat boxes",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain juggling exactly 4 balls, with scattered items being packaged into 4 neat boxes. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 27,
+      "section": "technique_3",
+      "text": "Mais si tu regroupes les infos en blocs logiques, chaque bloc ne compte que pour un seul élément.",
+      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 28,
+      "section": "technique_3",
+      "text": "C'est pour ça que les numéros de téléphone sont découpés en blocs. 0612345678 c'est impossible.",
+      "image_prompt": "A long string of random numbers being broken into small groups of 2-3, with a stick figure easily memorizing the groups",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A long string of random numbers being broken into small groups of 2-3, with a stick figure easily memorizing the groups. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 29,
+      "section": "technique_3",
+      "text": "06 12 34 56 78, c'est facile. Fais pareil avec tout ce que tu apprends : regroupe, catégorise, structure.",
+      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 30,
+      "section": "technique_4",
+      "text": "Technique numéro quatre : le palais de la mémoire.",
+      "image_prompt": "Large bold number 4 in a circle with a classical building with rooms icon",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Large bold number 4 in a circle with a classical building with rooms icon. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 31,
+      "section": "technique_4",
+      "text": "C'est la technique des champions de mémoire. Tu visualises un lieu que tu connais bien, ta maison par exemple.",
+      "image_prompt": "A cutaway view of a house with different rooms, each containing a bizarre memorable object like a giant fish in the kitchen and a dancing skeleton in the bathroom",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A cutaway view of a house with different rooms, each containing a bizarre memorable object like a giant fish in the kitchen and a dancing skeleton in the bathroom. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 32,
+      "section": "technique_4",
+      "text": "Et tu places chaque info dans une pièce différente avec une image absurde.",
+      "image_prompt": "A stick figure in an active scene illustrating the concept being discussed",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure in an active scene illustrating the concept being discussed. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 33,
+      "section": "technique_4",
+      "text": "Plus l'image est bizarre, mieux tu retiens. Ton cerveau est câblé pour se souvenir de ce qui est inhabituel, émotionnel ou spatial.",
+      "image_prompt": "A brain with three sections lighting up simultaneously, showing icons for spatial awareness, emotion, and novelty",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain with three sections lighting up simultaneously, showing icons for spatial awareness, emotion, and novelty. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 34,
+      "section": "technique_4",
+      "text": "Le palais de la mémoire active les trois en même temps.",
+      "image_prompt": "A brain acting as a filing cabinet, organizing and storing information",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain acting as a filing cabinet, organizing and storing information. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 35,
+      "section": "technique_4",
+      "text": "Des champions de mémoire retiennent un jeu de 52 cartes en moins de 30 secondes avec cette technique.",
+      "image_prompt": "A stick figure with a normal brain holding up a fanned deck of 52 cards, looking confident, a stopwatch showing 30 seconds",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure with a normal brain holding up a fanned deck of 52 cards, looking confident, a stopwatch showing 30 seconds. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 36,
+      "section": "technique_4",
+      "text": "Et ils ont un cerveau normal. C'est la méthode qui fait la différence, pas le talent.",
+      "image_prompt": "A detailed brain with dynamic elements showing mental activity",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A detailed brain with dynamic elements showing mental activity. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 37,
+      "section": "recap",
+      "text": "On récap. Un : l'active recall, teste-toi au lieu de relire. Deux : la répétition espacée, révise à jour 1, 3, 7 et 21.",
+      "image_prompt": "A checklist with four items and checkmarks, clean organized layout with small icons next to each item",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A checklist with four items and checkmarks, clean organized layout with small icons next to each item. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 38,
+      "section": "recap",
+      "text": "Trois : le chunking, regroupe les infos en blocs de 4. Et quatre : le palais de la mémoire pour ancrer tes souvenirs dans l'espace.",
+      "image_prompt": "A brain acting as a filing cabinet, organizing and storing information",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain acting as a filing cabinet, organizing and storing information. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 39,
+      "section": "cta",
+      "text": "Ta mémoire est pas nulle. Elle est juste mal utilisée.",
+      "image_prompt": "A confident stick figure with a glowing upgraded brain, surrounded by floating knowledge icons, looking empowered",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A confident stick figure with a glowing upgraded brain, surrounded by floating knowledge icons, looking empowered. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 40,
+      "section": "cta",
+      "text": "Avec les bonnes techniques, tu peux retenir 2 à 5 fois plus en étudiant moins longtemps.",
+      "image_prompt": "A bold number in a circle with relevant tool icons around it",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A bold number in a circle with relevant tool icons around it. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 41,
+      "section": "cta",
+      "text": "Dis-moi en commentaire quelle technique tu vas essayer en premier.",
+      "image_prompt": "A stick figure waving at the viewer with a subscribe bell icon, friendly and inviting",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A stick figure waving at the viewer with a subscribe bell icon, friendly and inviting. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 42,
+      "section": "cta",
+      "text": "Et abonne-toi pour hacker ton cerveau chaque semaine.",
+      "image_prompt": "A detailed brain with dynamic elements showing mental activity",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A detailed brain with dynamic elements showing mental activity. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    }
+  ],
+  "image_style_prefix": "doodle, doodleredm, ",
+  "image_style_suffix": ", hand-drawn doodle in an open spiral notebook on a wooden desk seen from above, black ink drawing on white notebook page, a black pen lying beside the notebook, top-down flat lay view, minimalist clean sketch, notebook binding visible",
+  "flux_style_prefix": "Hyper-realistic photograph, top-down flat lay view of an open spiral-bound notebook on a warm wooden desk. Natural soft daylight from the left creates gentle shadows. The notebook page is white with faint blue lines. a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel lies diagonally near the right edge of the notebook. On the notebook page, a hand-drawn black ink doodle depicts: ",
+  "flux_style_suffix": ". The drawing style is simple and clean like a quick sketch made during a lecture — bold confident lines, no shading, pure black ink on white paper. The spiral binding is visible on the left edge. Shallow depth of field blurs the desk edges. 16:9 horizontal composition.",
+  "flux_prompt_B_prefix": "Ultra close-up hyper-realistic macro photograph shot perfectly straight down. An open spiral-bound notebook is rotated 90 degrees clockwise so the spiral metal binding rings run horizontally along the TOP edge of the frame. The white notebook page fills the ENTIRE image from edge to edge with absolutely NO desk, NO table, NO background visible — only the white page and the spiral rings at the top. The notebook lies perfectly flat and straight, not tilted or angled. a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel is placed horizontally along the very bottom edge of the frame, partially cropped out. On the white page, a hand-drawn black ink sketch shows: ",
+  "flux_prompt_B_suffix": ". The drawing is centered on the page with generous white space. Crisp sharp focus on every ink stroke. The spiral rings are slightly out of focus at the top edge. Pure white paper with faint ruled lines. 16:9 horizontal composition.",
+  "flux_prompt_C_prefix": "Hyper-realistic photograph looking down at an open spiral-bound notebook that has been flipped so the spiral binding runs along the RIGHT edge of the frame instead of the left. The notebook is rotated about 25 degrees counter-clockwise on a warm wooden desk. a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel lies horizontally above the notebook. On the white page, a hand-drawn black ink doodle shows: ",
+  "flux_prompt_C_suffix": ". Only a thin strip of wooden desk is visible at the very top and bottom edges. The spiral rings on the right side catch a glint of warm light. Afternoon sunlight creates soft shadows. The drawing has a casual spontaneous quality. 16:9 horizontal composition.",
+  "pen_description": "a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel"
+}
