@@ -681,12 +681,37 @@ def generate_page_html(project_id: str, script_name: str) -> str:
         total_dur = sum(len(s.text) for s in shots) / 15
     n_speakers = len(set(s.speaker for s in shots if s.speaker))
 
-    # ── Sidebar nav ──────────────────────────────────────────────────
+    # ── Sidebar nav (grouped by episode) ────────────────────────────
     nav_html = ""
+    # Group scripts by episode prefix (v02_, v03_, etc.)
+    import re as _re
+    ep_groups = {}
     for ns in nav_scripts:
-        active = " active" if ns["active"] else ""
-        label = ns["title"][:45] if ns["title"] else ns["name"]
-        nav_html += f'<a href="/storyboard?project={project_id}&script={ns["name"]}" class="snav-item{active}">{label}</a>'
+        m = _re.match(r"(v\d+)_", ns["name"])
+        ep_key = m.group(1) if m else "other"
+        ep_groups.setdefault(ep_key, []).append(ns)
+
+    for ep_key in sorted(ep_groups.keys()):
+        group = ep_groups[ep_key]
+        # Episode header from the first script's title
+        ep_label = ep_key.upper()
+        # Find the "main" script (shortest name = no suffix like _24shots)
+        main = sorted(group, key=lambda x: len(x["name"]))[0]
+        topic = main.get("title", main["name"]).split("(")[0].split("—")[0].strip()
+        if len(topic) > 30:
+            topic = topic[:27] + "..."
+        nav_html += f'<h3 style="margin-top:8px">{ep_label} — {topic}</h3>'
+        for ns in sorted(group, key=lambda x: len(x["name"])):
+            active = " active" if ns["active"] else ""
+            # Show shot count if available
+            shots_info = ""
+            try:
+                _s = json.loads((PROJECTS_DIR / project_id / "scripts" / f"script_{ns['name']}.json").read_text())
+                shots_info = f" ({len(_s['shots'])})"
+            except Exception:
+                pass
+            label = ns["name"].replace(ep_key + "_", "") + shots_info
+            nav_html += f'<a href="/storyboard?project={project_id}&script={ns["name"]}" class="snav-item{active}">{label}</a>'
 
     # ── Voice refs bar ───────────────────────────────────────────────
     vref_bar = ""
@@ -1011,6 +1036,35 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
               {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX C:</span> ' + flux_prompts_C.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts_C.get(shot.id) else ''}
               <div class="variants-row">{img_cards}</div>
             </div>"""
+
+    # ── Orphan images (images on disk with no matching shot in script) ──
+    shot_ids = {s.id for s in shots}
+    orphan_files = []
+    for f in sorted(disco.assets_dir.glob("shot_*_flux_*.png")):
+        try:
+            fid = int(f.name.split("_")[1])
+            if fid not in shot_ids:
+                orphan_files.append(f)
+        except (ValueError, IndexError):
+            pass
+    if orphan_files:
+        html += '<div style="margin-top:30px;padding:20px;border-top:2px solid #30363d;">'
+        html += '<h2 style="color:#f0883e;font-size:1em;margin-bottom:12px;">Images orphelines</h2>'
+        html += '<p style="font-size:0.7em;color:#6e7681;margin-bottom:10px;">Images sur disque sans shot correspondant dans le script actuel. Réassignables.</p>'
+        html += '<div class="variants-row" style="flex-wrap:wrap;">'
+        for f in orphan_files:
+            rel = os.path.relpath(f, ROOT)
+            try:
+                _mtime = int(os.path.getmtime(f))
+            except OSError:
+                _mtime = 0
+            html += (
+                f'<div class="variant-card" style="max-width:180px;">'
+                f'<img src="/{rel}?t={_mtime}" loading="lazy" style="max-width:100%">'
+                f'<div style="font-size:0.6em;color:#8b949e;text-align:center;">{f.name}</div>'
+                f'</div>'
+            )
+        html += '</div></div>'
 
     return html
 
