@@ -1,6 +1,6 @@
 {
   "project_id": "bebe_animaux",
-  "last_updated": "2026-04-05T23:09:24.180890",
+  "last_updated": "2026-04-07T02:08:24.543653",
   "voices": {},
   "episodes": {
     "s01e01": {
@@ -170,12 +170,16 @@
           "verdict_A_video_fix_status": "done",
           "verdict_A_video_fix_done_at": "2026-04-03T07:05:23.338192",
           "verdict_A_video": "approved",
-          "verdict_A_video_timestamp": "2026-04-03T13:24:11.180468",
+          "verdict_A_video_timestamp": "2026-04-07T02:08:24.541331",
           "selected_video": "A",
-          "verdict_A_video_version": "v5c",
-          "verdict_A_video_file": "projects/bebe_animaux/segments/s01e01/015_luna_ltx_v5_clean.mp4",
-          "selected_video_version": "v5c",
-          "selected_video_file": "projects/bebe_animaux/segments/s01e01/015_luna_ltx_v5_clean.mp4"
+          "verdict_A_video_version": "v5",
+          "verdict_A_video_file": "projects/bebe_animaux/segments/s01e01/015_luna_ltx_v5.mp4",
+          "selected_video_version": "v5",
+          "selected_video_file": "projects/bebe_animaux/segments/s01e01/015_luna_ltx_v5.mp4",
+          "selected_video_sources": [
+            "segments/s01e01_optionC_poses/scene_16.png",
+            "segments/s01e01/015_luna_padded_v5.wav"
+          ]
         },
         "10": {
           "verdict_A_image": "approved",
