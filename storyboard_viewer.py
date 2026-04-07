@@ -636,6 +636,20 @@ def _file_date(path) -> str:
         return ""
 
 
+def _channel_checkboxes():
+    """Generate channel filter checkboxes HTML."""
+    channels = ['A', 'B', 'C', 'D', 'E', 'F']
+    parts = []
+    for ch in channels:
+        sq = "'"
+        parts.append(
+            f'<label style="font-size:0.75em;cursor:pointer;">'
+            f'<input type="checkbox" id="ch_{ch}" checked '
+            f'onchange="toggleChannel({sq}{ch}{sq},this.checked)"> {ch}</label>'
+        )
+    return "".join(parts)
+
+
 # ═══════════════════════════════════════════════════════════════════════
 #  generate_page_html — SINGLE entry point for all project types
 # ═══════════════════════════════════════════════════════════════════════
@@ -827,9 +841,31 @@ def generate_page_html(project_id: str, script_name: str) -> str:
   <button class="sidebar-toggle" id="sidebarToggle" onclick="const s=document.getElementById('sidebar');s.classList.toggle('collapsed');this.textContent=s.classList.contains('collapsed')?'\u25B6':'\u25C0';this.style.left=s.classList.contains('collapsed')?'0':'220px';">\u25C0</button>
   <div class="main">
     {linkedin_html}
+    <div id="channelFilter" style="padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span style="font-size:0.7em;color:#6e7681;">Channels:</span>
+      <script>
+        function toggleChannel(ch, checked) {{
+          document.querySelectorAll('.variant-card[data-variant="'+ch+'"]').forEach(c => {{
+            c.style.display = checked ? '' : 'none';
+          }});
+          localStorage.setItem('channel_'+ch, checked ? '1' : '0');
+        }}
+        function initChannelFilters() {{
+          ['A','B','C','D','E','F'].forEach(ch => {{
+            const cb = document.getElementById('ch_'+ch);
+            if (cb) {{
+              const saved = localStorage.getItem('channel_'+ch);
+              if (saved === '0') {{ cb.checked = false; toggleChannel(ch, false); }}
+            }}
+          }});
+        }}
+      </script>
+      {_channel_checkboxes()}
+    </div>
     {panels_html}
   </div>
 </div>
+<script>initChannelFilters();</script>
 <div class="now-playing" id="np"></div>
 <div class="lightbox" id="lightbox">
   <img id="lightboxImg">

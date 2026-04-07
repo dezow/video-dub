@@ -31,7 +31,7 @@ VENV_QWEN = str(ROOT / ".venv_qwen_tts/bin/python")
 CLONE_SCRIPT = str(ROOT / "04_tts/tts_qwen_clone.py")
 
 MAX_TOKENS = 2048
-N_CHUNKS = 4
+MAX_CHARS_PER_CHUNK = 800  # ~800 chars per chunk to avoid TTS hallucinations
 
 # Voice refs — all paths relative to ROOT
 VOICES = {
@@ -125,7 +125,8 @@ def process_episode(episode_name, script_path):
     script = json.loads(script_path.read_text())
     shots = script["shots"]
     full_text = " ".join(s["text"] for s in shots)
-    chunks = split_into_chunks(shots, N_CHUNKS)
+    n_chunks = max(4, len(full_text) // MAX_CHARS_PER_CHUNK + 1)
+    chunks = split_into_chunks(shots, n_chunks)
 
     seg_dir = PROJECTS / "segments" / episode_name
     seg_dir.mkdir(parents=True, exist_ok=True)
@@ -165,16 +166,27 @@ def process_episode(episode_name, script_path):
         t_total = time.time()
         for i, chunk in enumerate(chunks):
             chunk_path = seg_dir / f"_chunk_{voice_name}_{i+1}.wav"
-            log(f"  Chunk {i+1}/{N_CHUNKS}: {len(chunk['text'])} chars...")
+            log(f"  Chunk {i+1}/{n_chunks}: {len(chunk['text'])} chars...")
             t0 = time.time()
             clone_icl_chunk(chunk["text"], ref_path, ref_text, chunk_path)
             info = sf.info(str(chunk_path))
             log(f"    -> {info.duration:.1f}s in {time.time() - t0:.0f}s")
             chunk_paths.append(chunk_path)
 
-        # Concatenate
-        log(f"  Concatenating...")
-        concat_wavs(chunk_paths, full_wav)
+        # Trim 0.4s from start of each chunk (TTS attack artifact)
+        import numpy as np
+        TRIM_S = 0.4
+        trimmed_chunks = []
+        for cp in chunk_paths:
+            data, sr = sf.read(str(cp))
+            trim_samples = int(TRIM_S * sr)
+            trimmed = data[trim_samples:]
+            trimmed_chunks.append(trimmed)
+
+        # Concatenate trimmed chunks
+        log(f"  Concatenating (trimmed {TRIM_S}s per chunk)...")
+        full_data = np.concatenate(trimmed_chunks)
+        sf.write(str(full_wav), full_data, sr)
         info = sf.info(str(full_wav))
         log(f"  Full: {info.duration:.1f}s in {time.time() - t_total:.0f}s")
 
@@ -192,7 +204,7 @@ def process_episode(episode_name, script_path):
             "episode": episode_name,
             "voice_name": voice_name,
             "n_shots": len(shots),
-            "n_chunks": N_CHUNKS,
+            "n_chunks": n_chunks,
             "full_text_chars": len(full_text),
             "max_tokens_per_chunk": MAX_TOKENS,
             "total_duration": round(info.duration, 2),
