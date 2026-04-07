@@ -49,6 +49,9 @@ VOICES = {
 EPISODES = {
     "v03_anxiete": PROJECTS / "scripts/script_v03_anxiete.json",
     "v04_confiance": PROJECTS / "scripts/script_v04_confiance.json",
+    "v05_procrastination": PROJECTS / "scripts/script_v05_procrastination.json",
+    "v06_sommeil": PROJECTS / "scripts/script_v06_sommeil.json",
+    "v07_memoire": PROJECTS / "scripts/script_v07_memoire.json",
 }
 
 
