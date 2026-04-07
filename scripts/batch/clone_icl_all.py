@@ -87,21 +87,22 @@ def split_into_chunks(shots, n_chunks=4):
     return chunks
 
 
-def clone_icl_chunk(text, ref_audio, ref_text, output):
+def clone_icl_chunk(text, ref_audio, ref_text, output, seed=-1):
     """Clone a single chunk via ICL."""
-    result = subprocess.run(
-        [VENV_QWEN, CLONE_SCRIPT,
-         "--text", text,
-         "--ref-audio", str(ref_audio),
-         "--ref-text", ref_text,
-         "--language", "French",
-         "--max-tokens", str(MAX_TOKENS),
-         "--temperature", "0.9",
-         "--repetition-penalty", "1.05",
-         "--output", str(output)],
-        capture_output=True, text=True,
-        cwd=str(ROOT), timeout=600,
-    )
+    cmd = [
+        VENV_QWEN, CLONE_SCRIPT,
+        "--text", text,
+        "--ref-audio", str(ref_audio),
+        "--ref-text", ref_text,
+        "--language", "French",
+        "--max-tokens", str(MAX_TOKENS),
+        "--temperature", "0.9",
+        "--repetition-penalty", "1.05",
+        "--output", str(output),
+    ]
+    if seed >= 0:
+        cmd.extend(["--seed", str(seed)])
+    result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT), timeout=600)
     if result.returncode != 0:
         raise RuntimeError(f"Clone failed: {result.stderr[-500:]}")
 
@@ -161,16 +162,46 @@ def process_episode(episode_name, script_path):
         ref_text = get_ref_text(ref_path)
         log(f"  Ref text: {len(ref_text)} chars")
 
-        # Clone chunks
+        # Clone chunks with hallucination detection + auto-retry
         chunk_paths = []
         t_total = time.time()
+        MAX_RETRIES = 3
         for i, chunk in enumerate(chunks):
             chunk_path = seg_dir / f"_chunk_{voice_name}_{i+1}.wav"
-            log(f"  Chunk {i+1}/{n_chunks}: {len(chunk['text'])} chars...")
+            chunk_text = chunk["text"]
+            expected_dur = len(chunk_text) / 20  # ~20 chars/s FR speech
+            max_dur = expected_dur * 2.5
+
+            log(f"  Chunk {i+1}/{n_chunks}: {len(chunk_text)} chars (expect ~{expected_dur:.0f}s)...")
             t0 = time.time()
-            clone_icl_chunk(chunk["text"], ref_path, ref_text, chunk_path)
-            info = sf.info(str(chunk_path))
-            log(f"    -> {info.duration:.1f}s in {time.time() - t0:.0f}s")
+
+            best_path = None
+            best_dur = float("inf")
+            for attempt in range(MAX_RETRIES):
+                seed = attempt  # seed 0, 1, 2
+                clone_icl_chunk(chunk_text, ref_path, ref_text, chunk_path, seed=seed)
+                info = sf.info(str(chunk_path))
+                actual_dur = info.duration
+
+                if actual_dur <= max_dur:
+                    log(f"    -> {actual_dur:.1f}s in {time.time() - t0:.0f}s")
+                    break
+                else:
+                    log(f"    ⚠ {actual_dur:.1f}s TOO LONG (max {max_dur:.0f}s), retry seed={seed+1}")
+                    if actual_dur < best_dur:
+                        best_dur = actual_dur
+                        # Keep this one as backup in case all retries fail
+                        import shutil as _sh
+                        backup = seg_dir / f"_chunk_{voice_name}_{i+1}_best.wav"
+                        _sh.copy2(str(chunk_path), str(backup))
+                        best_path = backup
+            else:
+                # All retries failed — use the shortest one
+                if best_path and best_path.exists():
+                    import shutil as _sh
+                    _sh.copy2(str(best_path), str(chunk_path))
+                    log(f"    ⚠ All {MAX_RETRIES} retries too long, using best ({best_dur:.1f}s)")
+
             chunk_paths.append(chunk_path)
 
         # Trim 0.4s from start of each chunk (TTS attack artifact)
