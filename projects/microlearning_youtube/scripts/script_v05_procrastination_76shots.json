@@ -1,0 +1,620 @@
+{
+  "episode": "v05",
+  "title": "Pourquoi ton cerveau préfère scroller que bosser (et comment le recâbler)",
+  "status": "draft",
+  "format": "shots",
+  "duration_target": "4-5 min",
+  "thumbnail_concept": "Un cerveau coupé en deux: à gauche chaos de notifications et téléphone, à droite calme et focus avec des outils. Contraste fort.",
+  "description_template": "T'as 47 trucs à faire.\nTu ouvres ton ordi... et tu finis sur YouTube.\n\nT'es pas fainéant. Ton cerveau est câblé pour fuir l'inconfort.\n\n✅ La règle des 2 minutes\n✅ Le temptation bundling\n✅ Le body doubling\n✅ Le Pomodoro hacké\n✅ Le hack du premier pas\n\n💬 C'est quoi ta technique anti-procrastination ?\n🔔 Abonne-toi !",
+  "hashtags": "#procrastination #productivite #focus #brainhack #psychologie #motivation #microlearning #neurosciences",
+  "shots": [
+    {
+      "id": 1,
+      "section": "hook",
+      "text": "T'as une liste de trucs à faire longue comme le bras.",
+      "image_prompt": "A person staring at a very long scroll of paper trailing down to the floor, overwhelmed expression",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person staring at a very long scroll of paper trailing down to the floor, overwhelmed expression. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 2,
+      "section": "hook",
+      "text": "T'ouvres ton ordi. Et 2 heures plus tard, t'as regardé 14 vidéos sur des chats qui tombent de tables.",
+      "image_prompt": "A person at a desk watching a laptop screen with a cat falling, surrounded by empty coffee cups and wasted time",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person at a desk watching a laptop screen with a cat falling, surrounded by empty coffee cups and wasted time. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 3,
+      "section": "hook",
+      "text": "Le pire ? Tu le sais. Tu le fais quand même.",
+      "image_prompt": "A person face-palming with a thought bubble showing their to-do list, guilt visible on their face",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person face-palming with a thought bubble showing their to-do list, guilt visible on their face. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 4,
+      "section": "hook",
+      "text": "Et après tu te sens coupable. Donc tu procrastines ta culpabilité en scrollant encore.",
+      "image_prompt": "A person curled up on a couch scrolling a phone with a dark cloud of guilt above them, a vicious circle arrow",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person curled up on a couch scrolling a phone with a dark cloud of guilt above them, a vicious circle arrow. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 5,
+      "section": "hook",
+      "text": "95% des étudiants procrastinent régulièrement. C'est pas un problème de discipline.",
+      "image_prompt": "A lecture hall full of students, most of them looking at their phones under the desks instead of the teacher",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A lecture hall full of students, most of them looking at their phones under the desks instead of the teacher. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 6,
+      "section": "hook",
+      "text": "C'est un bug du cerveau. Un bug qu'on peut hacker.",
+      "image_prompt": "A brain with a visible crack or glitch, and a small person approaching it with tools ready to fix it",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain with a visible crack or glitch, and a small person approaching it with tools ready to fix it. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 7,
+      "section": "hook",
+      "text": "Dans cette vidéo, je vais te montrer exactement pourquoi tu procrastines.",
+      "image_prompt": "A magnifying glass zooming into a brain revealing gears and mechanisms inside",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A magnifying glass zooming into a brain revealing gears and mechanisms inside. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 8,
+      "section": "hook",
+      "text": "Et je vais te donner 5 techniques que la science a validées pour en sortir.",
+      "image_prompt": "A hand holding up 5 fingers, each finger connected to a small tool icon, confident determined pose",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A hand holding up 5 fingers, each finger connected to a small tool icon, confident determined pose. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 9,
+      "section": "explication",
+      "text": "Dans ton crâne, y'a deux pilotes qui se battent pour le volant.",
+      "image_prompt": "Two small figures inside a head, fighting over a steering wheel, one calm and one wild",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Two small figures inside a head, fighting over a steering wheel, one calm and one wild. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 10,
+      "section": "explication",
+      "text": "Le premier, c'est ton cortex préfrontal. C'est le manager rationnel.",
+      "image_prompt": "A serious businessman in a suit sitting at a desk inside a brain, organized papers and plans",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A serious businessman in a suit sitting at a desk inside a brain, organized papers and plans. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 11,
+      "section": "explication",
+      "text": "Il planifie. Il sait que bosser maintenant, c'est mieux pour toi demain.",
+      "image_prompt": "The same businessman pointing at a calendar with future dates circled, calm confident expression",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: The same businessman pointing at a calendar with future dates circled, calm confident expression. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 12,
+      "section": "explication",
+      "text": "Le problème, c'est qu'il fatigue vite. Et il est lent.",
+      "image_prompt": "The businessman now slumped in his chair, yawning, papers falling from his hands",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: The businessman now slumped in his chair, yawning, papers falling from his hands. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 13,
+      "section": "explication",
+      "text": "L'autre pilote, c'est ton système limbique. L'ado impulsif.",
+      "image_prompt": "A rebellious teenager with a skateboard and headphones sitting on top of a brain, carefree pose",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A rebellious teenager with a skateboard and headphones sitting on top of a brain, carefree pose. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 14,
+      "section": "explication",
+      "text": "Lui, il veut du plaisir. Maintenant. Pas dans 3 mois.",
+      "image_prompt": "The teenager grabbing candy from a jar with both hands, wild excited expression",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: The teenager grabbing candy from a jar with both hands, wild excited expression. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 15,
+      "section": "explication",
+      "text": "Et il est rapide. Beaucoup plus rapide que le manager.",
+      "image_prompt": "The teenager racing past the businessman on the skateboard, leaving him in the dust",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: The teenager racing past the businessman on the skateboard, leaving him in the dust. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 16,
+      "section": "explication",
+      "text": "Quand ton alarme sonne et que tu prends ton téléphone au lieu de te lever, c'est lui qui a gagné.",
+      "image_prompt": "A person in bed hitting snooze and grabbing their phone, the teenager cheering in victory inside their head",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person in bed hitting snooze and grabbing their phone, the teenager cheering in victory inside their head. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 17,
+      "section": "explication",
+      "text": "Mais c'est pas tout. Y'a un piège encore plus vicieux.",
+      "image_prompt": "A hidden trap door in the floor with a person about to step on it, danger signs",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A hidden trap door in the floor with a person about to step on it, danger signs. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 18,
+      "section": "explication",
+      "text": "Ton cerveau a un biais de gratification instantanée.",
+      "image_prompt": "A person choosing between a small candy now and a giant cake in the distance, reaching for the candy",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person choosing between a small candy now and a giant cake in the distance, reaching for the candy. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 19,
+      "section": "explication",
+      "text": "Il dévalorise les récompenses futures. Un plaisir dans 3 mois, pour lui ça vaut presque rien.",
+      "image_prompt": "A balance scale with a tiny weight labeled now outweighing a huge weight labeled later",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A balance scale with a tiny weight labeled now outweighing a huge weight labeled later. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 20,
+      "section": "explication",
+      "text": "Scroller donne du plaisir en une demi-seconde. Ton projet, c'est des semaines. Le choix est déjà fait avant que tu réfléchisses.",
+      "image_prompt": "A split scene — left: person instantly happy scrolling phone, right: person working alone at desk for weeks",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A split scene — left: person instantly happy scrolling phone, right: person working alone at desk for weeks. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 21,
+      "section": "explication",
+      "text": "Mais attends. Le vrai carburant de la procrastination, c'est pas la paresse.",
+      "image_prompt": "A crossed-out sign saying laziness, revealing the word fear underneath",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A crossed-out sign saying laziness, revealing the word fear underneath. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 22,
+      "section": "explication",
+      "text": "C'est la peur. Peur de rater. Peur de pas être assez bien. Peur d'être jugé.",
+      "image_prompt": "A person frozen in front of a door, with dark shadow hands reaching toward them from behind",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person frozen in front of a door, with dark shadow hands reaching toward them from behind. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 23,
+      "section": "explication",
+      "text": "Des chercheurs de l'université de Sheffield ont scanné le cerveau de procrastinateurs chroniques.",
+      "image_prompt": "A scientist looking at brain scan images on a screen, pointing at a highlighted area",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A scientist looking at brain scan images on a screen, pointing at a highlighted area. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 24,
+      "section": "explication",
+      "text": "Résultat : leur amygdale, la zone de la peur, est plus grosse et plus réactive.",
+      "image_prompt": "A cross-section of a brain with one part enlarged and glowing intensely, emitting waves",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A cross-section of a brain with one part enlarged and glowing intensely, emitting waves. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 25,
+      "section": "explication",
+      "text": "Donc tu procrastines pas parce que t'es fainéant. Tu procrastines parce que ton cerveau fuit l'inconfort.",
+      "image_prompt": "A person running away from a dark storm cloud toward a cozy couch with a phone on it",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person running away from a dark storm cloud toward a cozy couch with a phone on it. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 26,
+      "section": "explication",
+      "text": "Et le téléphone, c'est l'abri parfait. Zéro risque, zéro effort, plaisir immédiat.",
+      "image_prompt": "A person hiding under a phone-shaped umbrella while rain of responsibilities falls around them",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person hiding under a phone-shaped umbrella while rain of responsibilities falls around them. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 27,
+      "section": "technique_1",
+      "text": "Technique numéro un : la règle des 2 minutes.",
+      "image_prompt": "A large bold number 1 next to a tiny hourglass showing very little sand",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A large bold number 1 next to a tiny hourglass showing very little sand. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 28,
+      "section": "technique_1",
+      "text": "Si une tâche te paralyse, dis-toi juste : 2 minutes et j'arrête.",
+      "image_prompt": "A person at a desk with a calm expression, hands on keyboard, tiny timer on the desk",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person at a desk with a calm expression, hands on keyboard, tiny timer on the desk. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 29,
+      "section": "technique_1",
+      "text": "Pas 30 minutes. Pas une heure. Juste 2 petites minutes.",
+      "image_prompt": "A person shrugging casually with a relaxed face, no pressure",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person shrugging casually with a relaxed face, no pressure. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 30,
+      "section": "technique_1",
+      "text": "Tu ouvres le fichier. Tu écris une phrase. Tu ranges 3 trucs.",
+      "image_prompt": "A person writing one line in a notebook, then organizing objects on a desk, simple actions",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person writing one line in a notebook, then organizing objects on a desk, simple actions. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 31,
+      "section": "technique_1",
+      "text": "Et là, un truc magique se passe. Dans 80% des cas, tu continues.",
+      "image_prompt": "A small flame that has been lit growing into a larger confident fire, momentum building",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A small flame that has been lit growing into a larger confident fire, momentum building. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 32,
+      "section": "technique_1",
+      "text": "Parce que le cerveau déteste les tâches inachevées. C'est l'effet Zeigarnik.",
+      "image_prompt": "A jigsaw puzzle with one piece missing, a brain staring at the empty spot intensely wanting to complete it",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A jigsaw puzzle with one piece missing, a brain staring at the empty spot intensely wanting to complete it. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 33,
+      "section": "technique_1",
+      "text": "Une fois que t'as commencé, ton cerveau veut finir. L'inertie travaille pour toi.",
+      "image_prompt": "A person running downhill effortlessly, gravity pulling them forward, big smile",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person running downhill effortlessly, gravity pulling them forward, big smile. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 34,
+      "section": "technique_2",
+      "text": "Technique numéro deux : le temptation bundling.",
+      "image_prompt": "A large bold number 2 next to a gift box being combined with a dumbbell",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A large bold number 2 next to a gift box being combined with a dumbbell. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 35,
+      "section": "technique_2",
+      "text": "Le principe est simple : tu colles un truc que t'adores avec un truc que tu détestes.",
+      "image_prompt": "Two objects being tied together with a ribbon — headphones and a broom",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Two objects being tied together with a ribbon — headphones and a broom. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 36,
+      "section": "technique_2",
+      "text": "Tu détestes faire du sport ? Autorise-toi ton podcast préféré UNIQUEMENT pendant l'entraînement.",
+      "image_prompt": "A person running happily on a treadmill wearing headphones with music notes, a locked podcast icon",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person running happily on a treadmill wearing headphones with music notes, a locked podcast icon. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 37,
+      "section": "technique_2",
+      "text": "Tu dois faire ta compta ? Netflix en fond. Ménage à faire ? Ta playlist préférée.",
+      "image_prompt": "A person doing paperwork with a screen showing a movie next to them, content expression",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person doing paperwork with a screen showing a movie next to them, content expression. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 38,
+      "section": "technique_2",
+      "text": "Une étude de l'université de Wharton a testé ça. Résultat : 51% de régularité en plus.",
+      "image_prompt": "A bar chart showing a dramatic increase from baseline to 51 percent higher, simple and bold",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A bar chart showing a dramatic increase from baseline to 51 percent higher, simple and bold. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 39,
+      "section": "technique_2",
+      "text": "Pourquoi ça marche ? Parce que ton cerveau associe l'effort au plaisir.",
+      "image_prompt": "A brain with a new connection forming between a dumbbell icon and a heart icon, sparkles",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain with a new connection forming between a dumbbell icon and a heart icon, sparkles. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 40,
+      "section": "technique_2",
+      "text": "Après quelques semaines, la tâche chiante devient presque agréable toute seule. C'est du Pavlov.",
+      "image_prompt": "A person happily doing chores without headphones anymore, genuinely smiling, a bell icon nearby",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person happily doing chores without headphones anymore, genuinely smiling, a bell icon nearby. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 41,
+      "section": "technique_3",
+      "text": "Technique numéro trois : le body doubling.",
+      "image_prompt": "A large bold number 3 next to two people sitting side by side at desks",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A large bold number 3 next to two people sitting side by side at desks. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 42,
+      "section": "technique_3",
+      "text": "C'est un truc utilisé par les personnes TDAH depuis des années. Et ça marche pour tout le monde.",
+      "image_prompt": "Two people working at separate desks in the same room, both focused",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Two people working at separate desks in the same room, both focused. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 43,
+      "section": "technique_3",
+      "text": "Le principe : tu travailles à côté de quelqu'un. Même en silence.",
+      "image_prompt": "Two people at a table, both working quietly, no talking, peaceful productive atmosphere",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Two people at a table, both working quietly, no talking, peaceful productive atmosphere. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 44,
+      "section": "technique_3",
+      "text": "Juste la présence d'un autre humain active ton cortex préfrontal par pression sociale implicite.",
+      "image_prompt": "A brain lighting up in the front area because another person is sitting nearby",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain lighting up in the front area because another person is sitting nearby. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 45,
+      "section": "technique_3",
+      "text": "Une étude montre que ça augmente la productivité de 32%.",
+      "image_prompt": "Two people working productively with an upward arrow showing improvement",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Two people working productively with an upward arrow showing improvement. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 46,
+      "section": "technique_3",
+      "text": "Pas d'ami disponible ? Mets un live study with me sur YouTube.",
+      "image_prompt": "A laptop screen showing a video call of someone studying, the person next to it working productively",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A laptop screen showing a video call of someone studying, the person next to it working productively. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 47,
+      "section": "technique_3",
+      "text": "Ou un appel FaceTime silencieux avec quelqu'un qui bosse aussi.",
+      "image_prompt": "Two phone screens side by side, both showing people working in silence, connected",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Two phone screens side by side, both showing people working in silence, connected. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 48,
+      "section": "technique_3",
+      "text": "Des milliers de gens font ça chaque jour. Et les résultats sont réels.",
+      "image_prompt": "A large group of people all working at their desks simultaneously, productive energy",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A large group of people all working at their desks simultaneously, productive energy. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 49,
+      "section": "technique_4",
+      "text": "Technique numéro quatre : le Pomodoro hacké.",
+      "image_prompt": "A large bold number 4 next to a tomato timer with a small lightning bolt",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A large bold number 4 next to a tomato timer with a small lightning bolt. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 50,
+      "section": "technique_4",
+      "text": "Le Pomodoro classique c'est 25 minutes de travail, 5 minutes de pause.",
+      "image_prompt": "A simple sequence of blocks: work block then small pause block, repeating",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A simple sequence of blocks: work block then small pause block, repeating. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 51,
+      "section": "technique_4",
+      "text": "Mais la vraie astuce, c'est ce que tu fais JUSTE AVANT la pause.",
+      "image_prompt": "A person working at a desk suddenly stopping mid-action, hand frozen above the keyboard",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person working at a desk suddenly stopping mid-action, hand frozen above the keyboard. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 52,
+      "section": "technique_4",
+      "text": "Tu t'arrêtes en plein milieu d'une tâche facile. Pas à la fin. Au milieu.",
+      "image_prompt": "A person mid-sentence in writing, pen hovering over paper, deliberately stopping",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person mid-sentence in writing, pen hovering over paper, deliberately stopping. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 53,
+      "section": "technique_4",
+      "text": "Pourquoi ? Encore l'effet Zeigarnik. Ton cerveau va ruminer la tâche inachevée pendant la pause.",
+      "image_prompt": "A brain during a break, unable to relax, thinking about the unfinished task with an arrow pulling it back",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A brain during a break, unable to relax, thinking about the unfinished task with an arrow pulling it back. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 54,
+      "section": "technique_4",
+      "text": "Et quand la pause finit, tu reprends instantanément. Zéro friction.",
+      "image_prompt": "A person immediately jumping back to work after the break, no hesitation, energized",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person immediately jumping back to work after the break, no hesitation, energized. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 55,
+      "section": "technique_4",
+      "text": "La plupart des gens s'arrêtent quand ils sont fatigués. Toi, tu t'arrêtes quand c'est facile. Et ça change tout.",
+      "image_prompt": "Two contrasting figures: one exhausted stopping after hard work, one energized stopping mid-easy-task",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Two contrasting figures: one exhausted stopping after hard work, one energized stopping mid-easy-task. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 56,
+      "section": "technique_5",
+      "text": "Technique numéro cinq : le hack du premier pas.",
+      "image_prompt": "A large bold number 5 next to a tiny footprint at the base of a mountain",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A large bold number 5 next to a tiny footprint at the base of a mountain. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 57,
+      "section": "technique_5",
+      "text": "Ton cerveau ne résiste pas aux petites tâches. C'est les grosses qui le paralysent.",
+      "image_prompt": "A person looking terrified at a giant boulder, but calmly picking up a small pebble",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person looking terrified at a giant boulder, but calmly picking up a small pebble. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 58,
+      "section": "technique_5",
+      "text": "Écrire un mémoire de 50 pages, ça fait peur. Écrire le titre, ça prend 10 secondes.",
+      "image_prompt": "A person easily writing one line on an otherwise empty page, relaxed expression",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person easily writing one line on an otherwise empty page, relaxed expression. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 59,
+      "section": "technique_5",
+      "text": "Ranger ta chambre, c'est un cauchemar. Mettre 3 t-shirts dans le tiroir, ça prend 30 secondes.",
+      "image_prompt": "A person casually folding 3 shirts with a tidy drawer, simple small action",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person casually folding 3 shirts with a tidy drawer, simple small action. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 60,
+      "section": "technique_5",
+      "text": "Faire ton dossier d'impôts, impossible. Ouvrir le site, faisable.",
+      "image_prompt": "A person clicking a mouse button, simple action, calm face, just one click",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person clicking a mouse button, simple action, calm face, just one click. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 61,
+      "section": "technique_5",
+      "text": "Chaque micro-action déclenche un micro-boost de dopamine. Et les micro-boosts s'enchaînent.",
+      "image_prompt": "A chain of small explosions of energy, each one triggering the next, building momentum",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A chain of small explosions of energy, each one triggering the next, building momentum. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 62,
+      "section": "technique_5",
+      "text": "Au bout de 5 minutes, t'es lancé. Et t'as même plus envie d'arrêter.",
+      "image_prompt": "A person fully engaged at their desk, papers flying, productive chaos, huge smile",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person fully engaged at their desk, papers flying, productive chaos, huge smile. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 63,
+      "section": "mindset",
+      "text": "Maintenant, je vais te dire un truc que personne dit sur la procrastination.",
+      "image_prompt": "A person leaning forward with a secretive expression, about to share something important",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person leaning forward with a secretive expression, about to share something important. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 64,
+      "section": "mindset",
+      "text": "La motivation, ça existe pas. Pas comme tu crois.",
+      "image_prompt": "The word motivation being erased by a hand, revealing the word action underneath",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: The word motivation being erased by a hand, revealing the word action underneath. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 65,
+      "section": "mindset",
+      "text": "Tu n'attends pas d'être motivé pour te brosser les dents. Tu le fais, c'est tout.",
+      "image_prompt": "A person brushing their teeth with a neutral bored expression, just doing it automatically",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person brushing their teeth with a neutral bored expression, just doing it automatically. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 66,
+      "section": "mindset",
+      "text": "La motivation vient APRÈS l'action. Pas avant.",
+      "image_prompt": "A sequence: person reluctantly starting, then gradually becoming energized and enthusiastic",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A sequence: person reluctantly starting, then gradually becoming energized and enthusiastic. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 67,
+      "section": "mindset",
+      "text": "Chaque fois que tu fais un premier pas malgré la résistance, tu renforces un circuit neuronal.",
+      "image_prompt": "A person taking a step forward with a visible neural pathway lighting up in their brain",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person taking a step forward with a visible neural pathway lighting up in their brain. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 68,
+      "section": "mindset",
+      "text": "Et plus ce circuit est fort, moins tu as besoin de volonté. Ça devient automatique.",
+      "image_prompt": "A well-worn path through a forest, easy to walk, flowers growing alongside it",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A well-worn path through a forest, easy to walk, flowers growing alongside it. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 69,
+      "section": "recap",
+      "text": "On récap. 5 armes contre la procrastination.",
+      "image_prompt": "Five tools laid out neatly in a row, each distinct and simple",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Five tools laid out neatly in a row, each distinct and simple. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 70,
+      "section": "recap",
+      "text": "Un : la règle des 2 minutes pour briser l'inertie.",
+      "image_prompt": "A tiny timer next to a door being pushed open, simple visual",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A tiny timer next to a door being pushed open, simple visual. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 71,
+      "section": "recap",
+      "text": "Deux : le temptation bundling pour transformer la corvée en plaisir. Trois : le body doubling pour activer le mode social.",
+      "image_prompt": "Two scenes side by side: headphones plus broom, and two people working together",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Two scenes side by side: headphones plus broom, and two people working together. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 72,
+      "section": "recap",
+      "text": "Quatre : le Pomodoro hacké avec l'effet Zeigarnik. Et cinq : le hack du premier pas pour neutraliser la peur.",
+      "image_prompt": "Two scenes: a tomato timer with a lightning bolt, and a small footstep on a mountain base",
+      "duration_est": 3,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: Two scenes: a tomato timer with a lightning bolt, and a small footstep on a mountain base. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 73,
+      "section": "recap",
+      "text": "La procrastination, c'est pas un défaut de caractère. C'est un mécanisme de protection de ton cerveau. Et maintenant tu sais comment le désactiver.",
+      "image_prompt": "A confident person standing tall with arms crossed, brain glowing above their head, looking determined",
+      "duration_est": 4,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A confident person standing tall with arms crossed, brain glowing above their head, looking determined. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 74,
+      "section": "cta",
+      "text": "Dis-moi en commentaire : c'est quoi la tâche que tu repousses depuis le plus longtemps ?",
+      "image_prompt": "A person with a thought bubble containing a giant question mark, curious inviting expression",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A person with a thought bubble containing a giant question mark, curious inviting expression. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 75,
+      "section": "cta",
+      "text": "Si cette vidéo t'a aidé, like et abonne-toi.",
+      "image_prompt": "A thumbs up icon next to a bell notification, simple and bold",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A thumbs up icon next to a bell notification, simple and bold. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    },
+    {
+      "id": 76,
+      "section": "cta",
+      "text": "La semaine prochaine, on parle de sommeil. Et crois-moi, ce que tu vas apprendre va tout changer.",
+      "image_prompt": "A sleeping brain with waves around it and a teaser arrow pointing forward",
+      "duration_est": 2,
+      "flux_prompt_D": "Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: A sleeping brain with waves around it and a teaser arrow pointing forward. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition."
+    }
+  ]
+}

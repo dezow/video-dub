@@ -861,6 +861,28 @@ def generate_page_html(project_id: str, script_name: str) -> str:
         }}
       </script>
       {_channel_checkboxes()}
+      <span style="margin-left:16px;font-size:0.7em;color:#6e7681;">|</span>
+      <label style="font-size:0.75em;cursor:pointer;margin-left:8px;">
+        <input type="checkbox" id="filterUnvalidated" onchange="toggleUnvalidated(this.checked)"> Non validés uniquement
+      </label>
+      <script>
+        function toggleUnvalidated(checked) {{
+          document.querySelectorAll('.shot-panel').forEach(panel => {{
+            if (checked) {{
+              const hasApproved = panel.querySelector('.variant-approved');
+              panel.style.display = hasApproved ? 'none' : '';
+            }} else {{
+              panel.style.display = '';
+            }}
+          }});
+          localStorage.setItem('filter_unvalidated', checked ? '1' : '0');
+        }}
+        // Restore on load
+        if (localStorage.getItem('filter_unvalidated') === '1') {{
+          const cb = document.getElementById('filterUnvalidated');
+          if (cb) {{ cb.checked = true; setTimeout(() => toggleUnvalidated(true), 100); }}
+        }}
+      </script>
     </div>
     {panels_html}
   </div>
