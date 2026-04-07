@@ -190,7 +190,7 @@ class AssetDiscovery:
         import re
 
         # Fixed channel names for Flux variants
-        _FIXED_CHANNELS = {"flux_A": "A", "flux_B": "B", "flux_C": "C", "flux_D": "D"}
+        _FIXED_CHANNELS = {"flux_A": "A", "flux_B": "B", "flux_C": "C", "flux_D": "D", "flux_E": "E", "flux_F": "F"}
 
         pattern = f"shot_{shot_id:02d}_*.png"
         # First pass: collect all files and extract channel + version
