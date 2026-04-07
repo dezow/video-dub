@@ -83,11 +83,11 @@
     {
       "id": 9,
       "section": "hook",
-      "text": "C'est un bug du cerveau.",
-      "image_prompt": "A brain with visible glitch lines and an error triangle symbol",
+      "text": "C'est un glitch du cerveau. Un défaut de paramétrage.",
+      "image_prompt": "A brain with small glitch lines and a settings gear showing wrong configuration",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center with small zigzag glitch lines across its surface. A triangle warning sign with an exclamation mark sits on top. The brain looks like malfunctioning software. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with visible glitch lines and an error triangle symbol, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with small zigzag glitch lines on the surface. Next to it a gear shape with a small wrench indicating wrong settings. Not broken just misconfigured. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain with small glitch lines and a settings gear showing wrong configuration, black ink on white"
     },
     {
       "id": 10,
@@ -218,11 +218,11 @@
     {
       "id": 24,
       "section": "explication",
-      "text": "Mais y'a un piège encore plus vicieux.",
-      "image_prompt": "A hidden trap door slightly open in the floor, a stick figure about to step on it",
+      "text": "Mais y'a un mécanisme encore plus sournois.",
+      "image_prompt": "A hidden gear mechanism under the surface, invisible but controlling everything",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head walks forward from left toward a rectangle trap door shape in the ground that is slightly open on the right. The figure doesn't see it. A bold exclamation mark floats above the trap door. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A hidden trap door slightly open in the floor, a stick figure about to step on it, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple surface line with a hidden gear mechanism underneath revealed by a cutaway view. The gears run silently controlling behavior without awareness. Small arrows show the hidden influence. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Hidden gear mechanism under surface controlling behavior silently, cutaway view, black ink on white"
     },
     {
       "id": 25,
@@ -281,7 +281,7 @@
     {
       "id": 31,
       "section": "explication",
-      "text": "Mais attends. Le vrai carburant de la procrastination, c'est pas la paresse.",
+      "text": "Mais attends. Le vrai moteur de la procrastination, c'est pas la paresse.",
       "image_prompt": "A crossed-out laziness sign, revealing the word fear as a shadow underneath",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A large bold rectangle sign with cross-hatch representing laziness. A bold X is drawn through it. Below and behind the crossed-out sign, a darker shadow shape represents fear peeking out. The real cause revealed. Clean minimal black ink lines only, no shading, no color.",

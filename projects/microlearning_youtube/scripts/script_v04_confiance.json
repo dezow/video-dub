@@ -146,20 +146,20 @@
     {
       "id": 16,
       "section": "explication",
-      "text": "C'est un mécanisme de survie.",
-      "image_prompt": "A caveman stick figure remembering danger, surviving because of it",
+      "text": "C'est un vestige évolutif. Dans une tribu, celui qui se surestimait prenait des risques mortels.",
+      "image_prompt": "A stick figure in a tribal group trying to lead but falling off a cliff, the humble one survives",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A caveman stick figure on the right running away from a dark shadow on the left. Above the figure's head a small thought bubble with a triangle warning sign. The figure survives by remembering danger. Motion lines trail behind. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Caveman stick figure running from danger shadow, brain in alert, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures on a cliff edge. The overconfident one with puffed chest steps off the edge and falls. The humble cautious one behind survives with a checkmark. In tribal life humility was safer. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure in a tribal group trying to lead but falling off a cliff, the humble one survives, black ink on white"
     },
     {
       "id": 17,
       "section": "explication",
-      "text": "Il y a 100 000 ans, celui qui oubliait ses erreurs ne survivait pas.",
-      "image_prompt": "A caveman ignoring a warning sign, walking into danger, X mark over him",
+      "text": "Se sous-estimer, c'était plus sûr que se surestimer. Ton cerveau a gardé ce réflexe.",
+      "image_prompt": "A brain with a built-in safety margin, always underestimating its own abilities as protection",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A caveman stick figure walking forward past a triangle warning sign without looking. Ahead a dark danger shadow. A bold X mark over the figure. Lesson: ignoring past failures is fatal. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Caveman ignoring warning sign walking into danger, X mark over him, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with an internal dial. The dial is stuck pointing to the low end labeled with a downward arrow. A small lock prevents it from going higher. Built-in underestimation as a safety feature. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain with a built-in safety margin, always underestimating its own abilities as protection, black ink on white"
     },
     {
       "id": 18,
@@ -209,11 +209,11 @@
     {
       "id": 23,
       "section": "explication",
-      "text": "Et il y a un deuxième piège.",
-      "image_prompt": "A trap door opening in the ground, a stick figure about to step on it",
+      "text": "Et il y a un mécanisme encore plus vicieux.",
+      "image_prompt": "A stick figure walking on a tilting floor that slowly shifts perspective without them noticing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure walking forward from the left toward a rectangle trap door on the ground that is slightly open. The figure doesn't see it. A bold exclamation mark above. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Trap door in ground slightly open, stick figure about to step on it, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure walking on a floor line that subtly tilts to the right. The figure doesn't notice the gradual shift. The perspective warps slowly and silently. A hidden distortion. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure walking on a tilting floor that slowly shifts perspective without them noticing, black ink on white"
     },
     {
       "id": 24,
@@ -281,20 +281,20 @@
     {
       "id": 31,
       "section": "explication",
-      "text": "Mais ce qui est automatique peut être reprogrammé.",
-      "image_prompt": "A brain with back panel open, hand reaching in to rewire connections, new sparkles forming",
+      "text": "Mais ce qui est automatique peut être mis à jour. Comme un logiciel.",
+      "image_prompt": "A brain with a download update progress bar, software update metaphor",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain seen from slight angle. Back side has rectangle panel hinged open. Stick hand reaches in holding a wire. Inside visible connection points where old wires replaced with new. Sparkle marks at new connections. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Brain with back panel open, hand rewiring connections inside, sparkles, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with a horizontal progress bar above it filling up. A small circular loading arrow at the edge. The brain receives a software update. Modern metaphor no neuroplasticity lecture. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain with a download update progress bar, software update metaphor, black ink on white"
     },
     {
       "id": 32,
       "section": "explication",
-      "text": "C'est la neuroplasticité.",
-      "image_prompt": "A brain with new branches growing, pathways forming",
+      "text": "Ton cerveau se met à jour chaque jour en fonction de ce que tu répètes.",
+      "image_prompt": "A brain with a daily update cycle arrow, simple self-improvement loop",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with small branch lines growing upward from top like plant sprouting new growth. At tip of each branch small shapes bloom. About eight branches visible. Brain is alive and changing. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Brain with new branches growing upward like plant, small flowers at tips, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with a curved arrow going from the brain up and back around in a daily cycle. A small sun and moon along the cycle. Daily updates automatic continuous improvement. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain with a daily update cycle arrow, simple self-improvement loop, black ink on white"
     },
     {
       "id": 33,

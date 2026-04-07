@@ -164,11 +164,11 @@
     {
       "id": 18,
       "section": "explication",
-      "text": "Mais voilà le piège.",
-      "image_prompt": "A trap door opening, stick figure about to step on it",
+      "text": "Mais voilà ce que personne te dit.",
+      "image_prompt": "A stick figure leaning in to share a secret, conspiratorial expression",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure walking toward a rectangle trap door slightly open in the ground. Exclamation mark above. The figure doesn't see the trap. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A trap door opening, stick figure about to step on it, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head leaning forward conspiratorially. One hand cupped near the mouth as if sharing a secret. Raised eyebrow and knowing half-smile. About to reveal hidden truth. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure leaning in sharing a secret, conspiratorial expression, black ink on white"
     },
     {
       "id": 19,

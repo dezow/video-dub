@@ -200,11 +200,11 @@
     {
       "id": 22,
       "section": "explication",
-      "text": "Et voilà le piège.",
-      "image_prompt": "A trap door opening, a stick figure about to step on it",
+      "text": "Et voilà le vrai problème.",
+      "image_prompt": "A magnifying glass revealing a hidden issue under the surface",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure walking from left toward a rectangle trap door in the ground that is slightly open. The figure doesn't see it. A bold exclamation mark above. Same trap door motif as other episodes. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A trap door opening, a stick figure about to step on it, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A magnifying glass shape in the center revealing a hidden problem shape underneath a smooth surface. The surface looks fine but the lens shows trouble below. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Magnifying glass revealing hidden problem under smooth surface, black ink on white"
     },
     {
       "id": 23,
