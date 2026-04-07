@@ -582,12 +582,16 @@ def _html_variant_card(
     zoom_style = f' style="transform: scale({zoom_level:.2f})"' if zoom_level > 1.0 else ""
     zoom_badge_text = f"{zoom_level:.1f}x" if zoom_level > 1.0 else "1.0x"
 
-    # Asset tag
+    # Asset tag (cache-buster via file mtime to prevent stale browser cache)
     if rel_path:
+        try:
+            _mtime = int(os.path.getmtime(ROOT / rel_path))
+        except OSError:
+            _mtime = 0
         if is_video:
-            asset_tag = f'<video src="/{rel_path}" muted loop playsinline></video>'
+            asset_tag = f'<video src="/{rel_path}?t={_mtime}" muted loop playsinline></video>'
         else:
-            asset_tag = f'<img src="/{rel_path}" loading="lazy"{zoom_style}>'
+            asset_tag = f'<img src="/{rel_path}?t={_mtime}" loading="lazy"{zoom_style}>'
     else:
         asset_tag = f'<div class="variant-no-asset">{variant_letter}</div>'
 
