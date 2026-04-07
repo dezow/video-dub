@@ -36,17 +36,18 @@ N_CHUNKS = 4
 # Voice refs — all paths relative to ROOT
 VOICES = {
     "deep600": {
-        "ref": PROJECTS / "segments/v02_dopamine/_voice_tests/_ref_deep600_14s.wav",
+        "ref": PROJECTS / "segments/v02_dopamine_24shots/_voice_tests/_ref_deep600_14s.wav",
     },
     "deep800": {
         "ref": PROJECTS / "segments/voice_samples/ref_deep800_14s.wav",
     },
     "youtube500": {
-        "ref": PROJECTS / "segments/v02_dopamine/_voice_tests/_ref_youtube500_14s.wav",
+        "ref": PROJECTS / "segments/v02_dopamine_24shots/_voice_tests/_ref_youtube500_14s.wav",
     },
 }
 
 EPISODES = {
+    "v02_dopamine": PROJECTS / "scripts/script_v02_dopamine.json",
     "v03_anxiete": PROJECTS / "scripts/script_v03_anxiete.json",
     "v04_confiance": PROJECTS / "scripts/script_v04_confiance.json",
     "v05_procrastination": PROJECTS / "scripts/script_v05_procrastination.json",
@@ -180,17 +181,8 @@ def process_episode(episode_name, script_path):
         # Keep chunks for artifact investigation (don't delete)
         # They stay as _chunk_{voice}_{N}.wav in the segments dir
 
-        # Segment
-        log(f"  Segmenting...")
-        from shared.audio_segmenter import segment_narration
-        shot_dicts = [{"id": s["id"], "text": s["text"]} for s in shots]
-        segment_narration(str(full_wav), shot_dicts, str(seg_dir), voice_name, "fr")
-
-        # Rename generic timings
-        generic = seg_dir / "voice_timings.json"
-        named = seg_dir / f"voice_timings_{voice_name}.json"
-        if generic.exists():
-            shutil.move(str(generic), str(named))
+        # No per-shot segmentation — viewer uses full audio only
+        # Timings are derived from the voice_timings JSON for assembly
 
         # Manifest
         manifest = {
