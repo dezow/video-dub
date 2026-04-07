@@ -52,9 +52,9 @@ body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMac
 
 /* ── Layout: sidebar + main ────────────────────────────── */
 .layout { display: flex; }
-.sidebar { width: 220px; padding: 10px; background: #161b22; border-right: 1px solid #30363d; min-height: calc(100vh - 80px); overflow-y: auto; transition: width 0.2s, padding 0.2s, opacity 0.2s; }
+.sidebar { width: 220px; padding: 10px; background: #161b22; border-right: 1px solid #30363d; overflow-y: auto; transition: width 0.2s, padding 0.2s, opacity 0.2s; position: sticky; top: 0; height: 100vh; flex-shrink: 0; }
 .sidebar.collapsed { width: 0; padding: 0; overflow: hidden; opacity: 0; border: none; }
-.sidebar-toggle { position: absolute; left: 220px; top: 50%; transform: translateY(-50%); z-index: 10; background: #21262d; border: 1px solid #30363d; color: #8b949e; cursor: pointer; padding: 8px 4px; border-radius: 0 6px 6px 0; font-size: 14px; transition: left 0.2s; }
+.sidebar-toggle { position: fixed; left: 220px; top: 12px; z-index: 100; background: #21262d; border: 1px solid #30363d; color: #8b949e; cursor: pointer; padding: 6px 8px; border-radius: 0 6px 6px 0; font-size: 16px; transition: left 0.2s; box-shadow: 2px 2px 8px rgba(0,0,0,0.3); }
 .sidebar.collapsed + .sidebar-toggle { left: 0; }
 .sidebar h3 { font-size: 0.7em; color: #6e7681; text-transform: uppercase; margin-bottom: 6px; }
 .snav-item { display: block; padding: 4px 8px; margin: 1px 0; border-radius: 4px; color: #c9d1d9; text-decoration: none; font-size: 0.75em; }
@@ -1337,24 +1337,35 @@ def generate_index_html(projects: list) -> str:
     cards = ""
     for p in projects:
         scripts_html = ""
+        # Group scripts by episode prefix (v02_, v03_, s01e01_, etc.)
+        ep_groups = {}
         for s in p["scripts"]:
-            meta = f'{s["n_lines"]} lines'
-            if s["n_scenes"]:
-                meta = f'{s["n_scenes"]} scenes, {s["n_lines"]} lines'
-            link_class = "script-link script-s00" if s.get("is_s00") else "script-link"
+            m = re.match(r"(v\d+|s\d+e\d+)", s["name"])
+            ep_key = m.group(1) if m else "other"
+            ep_groups.setdefault(ep_key, []).append(s)
 
-            ep_match = re.match(r"(s\d+e\d+)", s["name"])
-            ep_code = ep_match.group(1).upper() if ep_match else ""
-            clean_title = s['title'] or s['name']
-            clean_title = re.sub(r'\s*\(Option [BC] — [^)]+\)', '', clean_title)
-            display_name = f"S00 PRESENTATION — {clean_title}" if s.get("is_s00") else f"{ep_code} — {clean_title}"
+        for ep_key in sorted(ep_groups.keys()):
+            group = ep_groups[ep_key]
+            # Episode header from the main script (shortest name)
+            main = sorted(group, key=lambda x: len(x["name"]))[0]
+            topic = (main.get("title") or main["name"]).split("(")[0].split("—")[0].strip()
+            if len(topic) > 40:
+                topic = topic[:37] + "..."
+            scripts_html += f'<div class="ep-group-label">{ep_key.upper()} — {topic}</div>'
 
-            scripts_html += (
-                f'<a href="/storyboard?project={p["id"]}&script={s["name"]}" class="{link_class}">'
-                f'<div class="script-title">{display_name}</div>'
-                f'<div class="script-meta">{meta} · {s["date"]}</div>'
-                f'</a>'
-            )
+            for s in sorted(group, key=lambda x: len(x["name"])):
+                meta = f'{s["n_lines"]} shots'
+                if s["n_scenes"]:
+                    meta = f'{s["n_scenes"]} scenes, {s["n_lines"]} lines'
+                link_class = "script-link script-s00" if s.get("is_s00") else "script-link"
+                # Show variant name (remove ep prefix for clarity)
+                label = s["name"].replace(ep_key + "_", "") if ep_key != "other" else s["name"]
+                scripts_html += (
+                    f'<a href="/storyboard?project={p["id"]}&script={s["name"]}" class="{link_class}">'
+                    f'<div class="script-title">{label} ({s["n_lines"]})</div>'
+                    f'<div class="script-meta">{s["date"]}</div>'
+                    f'</a>'
+                )
 
         sb_html = ""
         for sb in p["storyboards"]:
@@ -1391,7 +1402,8 @@ def generate_index_html(projects: list) -> str:
   .project-style {{ font-size: 0.85em; color: #888; margin-bottom: 12px; }}
   .scripts-section, .storyboards-section {{ margin-top: 10px; }}
   h3 {{ font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }}
-  .script-link {{ display: block; background: #1e293b; color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 0.85em; text-decoration: none; margin: 4px 0; transition: background 0.2s; border-left: 3px solid #6366f1; }}
+  .ep-group-label {{ font-size: 0.75em; color: #a78bfa; font-weight: 700; margin-top: 10px; margin-bottom: 4px; padding: 2px 0; border-bottom: 1px solid #334155; }}
+  .script-link {{ display: block; background: #1e293b; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.82em; text-decoration: none; margin: 2px 0 2px 8px; transition: background 0.2s; border-left: 3px solid #6366f1; }}
   .script-link:hover {{ background: #334155; }}
   .script-s00 {{ border-left-color: #f59e0b; background: #1c1510; }}
   .script-s00:hover {{ background: #2a1f14; }}
