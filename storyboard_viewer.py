@@ -729,7 +729,6 @@ def generate_page_html(project_id: str, script_name: str) -> str:
         # Build full audio URLs for each voice
         full_audio_urls = {}
         for v in active_voices:
-            full_path = self.pdir / "segments" / script_name / f"full_voice_{v.name}.wav" if hasattr(self, 'pdir') else None
             fa = disco.assets_dir / f"full_voice_{v.name}.wav"
             if fa.exists():
                 full_audio_urls[v.name] = "/" + os.path.relpath(fa, ROOT)

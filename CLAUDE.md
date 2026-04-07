@@ -27,7 +27,7 @@ Multi-project content production pipeline. Four project types: episode-based dia
 ├── 07_videowizard/              # Remotion video templates
 ├── 08_avatar/                   # MuseTalk face lip-sync
 ├── 09_echomimic/                # EchoMimic V2 semi-body avatar (draft)
-├── shared/                      # 23 shared modules (see below)
+├── shared/                      # 22 shared modules (see below)
 ├── scripts/generators/          # Content generation scripts
 ├── scripts/batch/               # Batch/overnight processing
 ├── projects/                    # All project data + configs + scripts + segments
@@ -89,6 +89,8 @@ python scripts/generators/generate_linkedin.py --project julien_song
 | `.venv_avatar/` | MuseTalk lip-sync | Separate deps |
 
 **Critical:** Never mix venvs. TTS scripts MUST run under `.venv_qwen_tts/`. ComfyUI MUST run under `.venv_comfyui/`.
+
+**Critical:** ALL file writes MUST go to `/media/adam/ssd1to/` (the project SSD). NEVER write to the OS disk (`/tmp`, `/home`, or anywhere outside the SSD). Temp files, logs, test outputs — everything stays on `ssd1to`.
 
 ## Script Formats (4 types, all JSON)
 

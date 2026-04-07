@@ -209,22 +209,32 @@ class AssetDiscovery:
             if key not in seen_keys:
                 seen_keys[key] = chr(ord("A") + len(seen_keys))
 
+        # For files without _vN suffix, compute the next version number
+        # based on siblings with the same key
+        max_ver_by_key = {}
+        for _, key, _, _, version in file_info:
+            if version:
+                n = int(version.lstrip("v"))
+                max_ver_by_key[key] = max(max_ver_by_key.get(key, 0), n)
+
         # Build result: versions are grouped under the same variant letter
         result = {}
         for img, key, style, seed, version in file_info:
             letter = seen_keys[key]
             if letter not in result:
                 result[letter] = []
-            # Current (no version suffix) sorts last so it's the default
+            if not version:
+                # No _vN suffix: assign next version number (or v1 if no siblings)
+                version = f"v{max_ver_by_key.get(key, 0) + 1}"
             result[letter].append(ImageAsset(
                 path=img, rel=os.path.relpath(img, ROOT),
                 variant=letter, seed=seed, style=style,
-                version=version or "current",
+                version=version,
             ))
 
-        # Sort each variant's versions: current last (active by default)
+        # Sort by version descending (newest first)
         for letter in result:
-            result[letter].sort(key=lambda a: (a.version == "current", a.version))
+            result[letter].sort(key=lambda a: _version_sort_key(a.version), reverse=True)
 
         return result
 
@@ -324,9 +334,15 @@ class AssetDiscovery:
                 variant="A", version=ver, is_clean=is_clean,
             ))
 
-        # Sort each variant's videos by version descending
+        # Deduplicate: prefer _clean over non-clean for same version
         for letter in result:
-            result[letter].sort(key=lambda v: _version_sort_key(v.version), reverse=True)
+            by_ver = {}
+            for v in result[letter]:
+                key = v.version
+                if key not in by_ver or v.is_clean:
+                    by_ver[key] = v
+            result[letter] = sorted(by_ver.values(),
+                                    key=lambda v: _version_sort_key(v.version), reverse=True)
 
         return result
 
@@ -390,9 +406,11 @@ class AssetDiscovery:
         if not voice_dir.exists():
             return voices
 
-        # Find global samples (excluding clones, archived, and versioned _v1/_v2)
+        # Find global samples (excluding clones, refs, archived, and versioned _v1/_v2)
         for f in sorted(voice_dir.glob("*.wav")):
             if "_clone" in f.name:
+                continue
+            if f.name.startswith("ref_"):
                 continue
             if re.search(r"_v\d+\.wav$", f.name):
                 continue

@@ -123,78 +123,78 @@ MAUVAIS : "Left side labeled DOPAMINE FACILE in red: stressed stick figure with 
 
 ## VOIX
 
-### Critères validés par l'user
+### Critères validés
 - Masculine, grave, profonde, calme, met en confiance
 - Ton rapide et dynamique, surtout CLAIR
 - Style podcast intellectuel
 
-### Rounds rejetés
-- Round 1 (Ryan/Aiden/Dylan CustomVoice warm/energetic/calm) : toutes rejetées sauf Aiden "ok"
-- Round 2 (pote/youtuber/soeur/science/radio) : toutes rejetées
-- CustomVoice seul ne suffit pas — VoiceDesign + Clone est nécessaire pour la qualité voulue
+### 3 VOIX DE PRODUCTION (validated 07/04/2026)
 
-### 3 VOIX VALIDÉES (user approved 06/04/2026)
+| # | Nom | Ref source | Ref crop 14s | Transcription | Verdict |
+|---|-----|-----------|-------------|---------------|---------|
+| 1 | **deep800** | `voice_samples/v5_design_deep_s800.wav` | `voice_samples/ref_deep800_14s.wav` | `_voice_tests/_ref_deep800_14s.txt` | PREFERRED |
+| 2 | **youtube500** | `voice_samples/v4_design_youtube_s500.wav` | `_voice_tests/_ref_youtube500_14s.wav` | `_voice_tests/_ref_youtube500_14s.txt` | EXCELLENT |
+| 3 | **deep600** | `voice_samples/v5_design_deep_s600.wav` | `_voice_tests/_ref_deep600_14s.wav` | `_voice_tests/_ref_deep600_14s.txt` | EXCELLENT |
 
-#### VOIX PAR DÉFAUT : V3 Design Podcast S100
+#### Instruct "deep confident" (deep800, deep600)
 ```
-Méthode   : Qwen3 VoiceDesign (tts_qwen_raw.py) → puis Clone (tts_qwen_clone.py) pour usage
-Fichier   : segments/voice_samples/v3_design_podcast_s100.wav
-Script    : .venv_qwen_tts/bin/python 04_tts/tts_qwen_raw.py
-Instruct  : "A deep-voiced French male podcast host in his 30s. Baritone register, calm and confident, but speaks at a brisk dynamic pace. Crystal clear diction. Like a late-night intellectual podcast. Warm low timbre."
-Language  : French
-Seed      : 100
-Temperature    : 0.9
-Top-p          : 1.0
-Repetition-pen : 1.05
-Max-tokens     : 2048
+Very deep-voiced French male, late 30s. Extremely grave and low baritone, almost bass register.
+Calm, slow, and profoundly reassuring — like a trusted mentor speaking late at night.
+Rich warm timbre that inspires deep confidence. Perfect diction, unhurried deliberate pace.
+Gravitas without being monotone.
 ```
 
-#### VOIX ALTERNATIVE 1 : V3 Design Podcast S200
+#### Instruct "youtube podcast" (youtube500)
 ```
-Même config que S100 sauf :
-Seed      : 200
-Fichier   : segments/voice_samples/v3_design_podcast_s200.wav
-```
-
-#### VOIX ALTERNATIVE 2 : V3 Design Docu S150
-```
-Méthode   : Qwen3 VoiceDesign (tts_qwen_raw.py) → Clone
-Fichier   : segments/voice_samples/v3_design_docu_s150.wav
-Instruct  : "Deep masculine French voice, like a science documentary narrator. Rich bass timbre. Speaks at a fast engaged pace while remaining perfectly clear. Reassuring and authoritative. Zero hesitation."
-Language  : French
-Seed      : 150
-Temperature    : 0.9
-Top-p          : 1.0
-Repetition-pen : 1.05
-Max-tokens     : 2048
+Deep-voiced French male in his early 30s. Grave, calm and confident baritone, but speaks
+with dynamic engaging rhythm like a popular YouTube podcast host. Crystal clear diction,
+warm resonant timbre. Slightly faster pace than conversational, with natural emphasis on key words.
 ```
 
-### Pipeline de clonage (pour générer les TTS de production)
-```bash
-# 1. La voix VoiceDesign (v3_design_podcast_s100.wav) sert de RÉFÉRENCE
-# 2. On clone cette référence sur chaque texte de shot :
-.venv_qwen_tts/bin/python 04_tts/tts_qwen_clone.py \
-  --text "Le texte du shot à narrer" \
-  --ref-audio segments/voice_samples/v3_design_podcast_s100.wav \
-  --language French \
-  --output segments/v02_dopamine/shot_01_voice_podcast100.wav
+### IMPORTANT — VoiceDesign N'EST PAS REPRODUCTIBLE
+
+**VoiceDesign (tts_qwen_raw.py) ne produit PAS la même voix entre sessions**, même avec le même seed + instruct. Les fichiers WAV de référence sont les **SEULES sources de vérité**. Ne JAMAIS les supprimer, écraser, ou tenter de les régénérer.
+
+### Pipeline audio de production : Clone ICL Chunked
+
+```
+1. CROP ref à 14s → _ref_{voice}_14s.wav (déjà fait, LOCKED)
+2. TRANSCRIRE ref 14s avec faster-whisper → _ref_{voice}_14s.txt (persisté)
+3. SPLITTER le texte du script en 4 chunks à frontière de shot (~700 chars chacun)
+4. CLONE ICL chaque chunk :
+     .venv_qwen_tts/bin/python 04_tts/tts_qwen_clone.py \
+       --text "texte du chunk" \
+       --ref-audio _ref_{voice}_14s.wav \
+       --ref-text "$(cat _ref_{voice}_14s.txt)" \
+       --language French \
+       --max-tokens 2048 \
+       --temperature 0.9 \
+       --repetition-penalty 1.05 \
+       --output _chunk_{voice}_{N}.wav
+5. CONCATÉNER les 4 chunks → full_voice_{voice}.wav
+6. SEGMENTER via shared/audio_segmenter.segment_narration() → 24 clips per-shot
+7. MANIFEST JSON avec lineage complète
 ```
 
-### VOIX ROUND 2 — VoiceDesign "YouTube podcast" (06/04/2026)
+**Script** : `scripts/batch/clone_icl_v02.py`
 
-Prompt : "Deep-voiced French male in his early 30s. Grave, calm and confident baritone, but speaks with dynamic engaging rhythm like a popular YouTube podcast host. Crystal clear diction, warm resonant timbre. Slightly faster pace than conversational, with natural emphasis on key words."
+### Ce qui NE FONCTIONNE PAS (documenté pour ne pas refaire)
 
-| Voix | Fichier | Seed | Verdict |
-|------|---------|------|---------|
-| youtube500 | `v4_design_youtube_s500.wav` | 500 | ✅ EXCELLENT |
-| youtube300 | `v4_design_youtube_s300.wav` | 300 | ✅ BON |
-| youtube400 | `v4_design_youtube_s400.wav` | 400 | ❌ REJETÉ |
+| Méthode | Problème |
+|---------|----------|
+| VoiceDesign direct sur texte long (>1500 chars) | Hallucinations en fin d'audio |
+| VoiceDesign 2-pass (même seed entre passes) | Voix DIFFÉRENTE entre sessions — non reproductible |
+| Clone x-vector (sans --ref-text) | Qualité plate, infidèle au timbre original |
+| Clone ICL single-call (~3000 chars, max_tokens=4096) | Audio "étiré" 2x la durée attendue (327s au lieu de 150s) |
+| Clone ICL single-call avec max_tokens=2048 | Fonctionne parfois mais non fiable sur texte long |
 
-### IMPORTANT — reproduction
-- Les fichiers WAV de référence (`v3_design_*.wav`, `v4_design_*.wav`) sont les **sources de vérité**
-- Ne JAMAIS les supprimer ou les écraser
-- Pour reproduire la voix : relancer VoiceDesign avec le même seed + instruct
-- Pour générer du contenu : cloner la référence avec tts_qwen_clone.py
+### Rounds historiques (archivés)
+
+- Round 1 (CustomVoice warm/energetic/calm) : rejetés
+- Round 2 (pote/youtuber/soeur/science/radio) : rejetés
+- Round 3 (podcast100/200, docu150) : refs conservées dans voice_samples/ mais non utilisées en production — qualité inférieure au Round 4-5
+- Round 4 (youtube300/500) : youtube500 validé, youtube300 acceptable, youtube400 rejeté
+- Round 5 (deep600/800) : deep800 #1, deep600 validé, deep700 rejeté
 
 ## RYTHME / MONTAGE
 
@@ -280,13 +280,15 @@ Hyper-realistic 3D render, top-down view of an open spiral notebook on a clean w
 3. Si un prompt demande du texte visible (labels, annotations), le formuler en français
 4. Le texte final sera ajouté en overlay post-prod (pas généré par le modèle)
 
-## RÈGLES DE CADRAGE FLUX (3 variantes)
+## RÈGLES DE CADRAGE FLUX (4 variantes)
 
 1. **Variante A** (seed=42) : Vue d'ensemble — cahier complet visible, table en fond, stylo diagonal à droite. Spiral binding visible bord gauche. Shallow DOF sur les bords. Le "plan large".
-2. **Variante B** (seed=500) : Extreme close-up — le cahier remplit 90% du cadre. Spiral binding visible bord GAUCHE uniquement. Page blanche domine. Stylo en bas du cadre, partiellement hors-champ. AUCUNE table visible. Ultra-sharp focus sur l'encre. Le "gros plan intime".
+2. **Variante B** (seed=500) : Extreme close-up — le cahier remplit 90% du cadre. Spiral binding visible bord GAUCHE uniquement. Page blanche domine. JAMAIS de stylo. AUCUNE table visible. Ultra-sharp focus sur l'encre. Le "gros plan intime".
 3. **Variante C** (seed=700) : Cahier retourné — spiral binding à DROITE (cahier flippé 180°). Incliné ~25° counter-clockwise sur le bureau. Stylo au-dessus du cahier. Fine bande de table aux bords. Lumière après-midi chaude. Le "plan alternatif décontracté".
-4. **Identité constante** : MÊME cahier spirale, MÊME stylo noir fin, MÊME table en bois chaud. Seul l'angle/cadrage change.
-5. **Seeds** : A=42, B=500, C=700 (pour cohérence du décor entre les shots d'un même épisode)
+4. **Variante D** (seed=900, à partir de V03/V04) : Page blanche pure — NI cahier, NI spirale, NI table, NI stylo. Illustration très détaillée encre noire directement sur fond blanc. Le "plan pure illustration éditoriale".
+5. **Identité constante A/B/C** : MÊME cahier spirale, MÊME stylo noir fin, MÊME table en bois chaud. Seul l'angle/cadrage change.
+6. **Identité D** : PAS d'accessoires. Seule l'illustration compte — style éditorial professionnel, cross-hatching, détails fins.
+7. **Seeds** : A=42, B=500, C=700, D=900
 
 ### Templates de prompts Flux VALIDÉS
 
@@ -300,25 +302,33 @@ Extreme close-up hyper-realistic photograph of an open spiral-bound notebook, sh
 Hyper-realistic photograph looking down at an open spiral-bound notebook that has been flipped so the spiral binding runs along the RIGHT edge of the frame instead of the left. The notebook is rotated about 25 degrees counter-clockwise on a warm wooden desk. a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel lies horizontally above the notebook. On the white page, a hand-drawn black ink doodle shows: [CONTENU DU SHOT]. Only a thin strip of wooden desk is visible at the very top and bottom edges. The spiral rings on the right side catch a glint of warm light. Afternoon sunlight creates soft shadows. The drawing has a casual spontaneous quality. 16:9 horizontal composition.
 ```
 
+**Template D** (nouveau 07/04/2026 — à partir de V03/V04) :
+```
+Pure white background, hyper-detailed black ink illustration filling the entire frame. No notebook, no desk, no pen, no spiral binding — only the drawing on a clean white surface. The illustration shows: [CONTENU DU SHOT]. The style is professional editorial illustration — precise confident linework, rich cross-hatching for depth and texture, fine details on faces and hands, dynamic composition with strong visual hierarchy. Pure black ink only, no color, no grey tones, no words, no labels, no letters. The drawing fills approximately 70 percent of the frame with generous white margins. Ultra-sharp focus. 16:9 horizontal composition.
+```
+
 ## MÉTHODE "CONTINUESPLIT" (audio narration)
 
-Pipeline pour une voix continue et naturelle :
-1. Concaténer TOUS les shot.text en un texte continu
-2. Cloner depuis la voix de référence → UN fichier audio complet
-3. Transcrire avec Whisper (word-level timestamps)
-4. Matcher chaque shot au transcript → déterminer les bornes
-5. Découper l'audio aux bornes → fichiers per-shot
-6. Le résultat : voix continue sans changement de timbre entre shots
+Pipeline pour une voix continue et naturelle (voir section VOIX pour le détail ICL) :
+1. Splitter le texte du script en 4 chunks à frontière de shot (~700 chars)
+2. Clone ICL chaque chunk avec la ref 14s + transcription (max_tokens=2048)
+3. Concaténer les 4 WAV → full_voice_{voice}.wav
+4. Transcrire le full avec Whisper (word-level timestamps)
+5. Matcher chaque shot au transcript → déterminer les bornes
+6. Découper l'audio aux bornes → fichiers per-shot
+7. Le résultat : voix continue sans changement de timbre entre shots
 
 **Outil** : `shared/audio_segmenter.py`
+**Script de production** : `scripts/batch/clone_icl_v02.py`
 
 ## STYLO — RÈGLE DE PRÉSENCE (mise à jour 06/04/2026)
 
 Le stylo est un élément d'identité visuelle OPTIONNEL. Il ne doit PAS apparaître dans chaque image (effet copier-coller irréaliste).
 
 ### Règles par cadrage :
-- **B (close-up)** : JAMAIS de stylo — le close-up ne montre que la page, le stylo prendrait de la place inutilement
-- **A (plan large) et C (retourné)** : stylo présent dans **~30% des shots** (~7 sur 24), absent des autres
+- **B (close-up)** : JAMAIS de stylo
+- **D (pure illustration)** : JAMAIS de stylo (ni cahier, ni table, ni accessoire)
+- **A (plan large) et C (retourné)** : stylo présent dans **~20% des shots** (~5 sur 24), absent des autres
 - **Distribution** : répartir les shots avec stylo sur la durée (hook, milieu, fin) pour une variation naturelle
 
 ### Quand le stylo est présent (A et C uniquement) :

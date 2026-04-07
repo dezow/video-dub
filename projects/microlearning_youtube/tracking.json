@@ -1,6 +1,6 @@
 {
   "project_id": "microlearning_youtube",
-  "last_updated": "2026-04-06T22:06:16.473388",
+  "last_updated": "2026-04-06T23:38:19.283411",
   "voices": {},
   "episodes": {
     "v03_anxiete": {
@@ -282,37 +282,57 @@
         "0": {
           "verdict_A_image": null,
           "verdict_A_image_timestamp": "2026-04-06T04:36:53.340179",
-          "selected_image": "C",
-          "zoom_B_image": 1.3,
+          "selected_image": "B",
+          "zoom_B_image": 1.2,
+          "verdict_B_image_version": "current",
+          "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_01_flux_B.png",
+          "selected_image_version": "current",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_01_flux_B.png",
+          "verdict_C_image_version": "current",
+          "verdict_C_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_01_flux_C.png",
+          "zoom_C_image": 1.25,
+          "verdict_C_image": null,
+          "verdict_C_image_timestamp": "2026-04-06T23:16:04.228686",
           "verdict_B_image": "approved",
-          "verdict_B_image_timestamp": "2026-04-06T20:38:07.362188"
+          "verdict_B_image_timestamp": "2026-04-06T23:16:27.712774"
         },
         "2": {
           "selected_image": "A",
           "verdict_B_image": null,
           "verdict_B_image_timestamp": "2026-04-06T20:39:15.541675",
           "zoom_B_image": 1.55,
+          "zoom_A_image": 1.25,
           "verdict_A_image": "approved",
-          "verdict_A_image_timestamp": "2026-04-06T21:01:27.831676",
-          "zoom_A_image": 1.6
+          "verdict_A_image_timestamp": "2026-04-06T23:16:40.169877"
         },
         "3": {
           "verdict_B_image": "approved",
-          "verdict_B_image_timestamp": "2026-04-06T20:39:43.900013",
+          "verdict_B_image_timestamp": "2026-04-06T22:11:45.412521",
           "selected_image": "B",
-          "zoom_B_image": 1.05
+          "zoom_B_image": 1.05,
+          "verdict_B_image_version": "v1",
+          "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_04_flux_B_v1.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_04_flux_B_v1.png"
         },
         "4": {
           "verdict_B_image": "approved",
-          "verdict_B_image_timestamp": "2026-04-06T20:39:57.197571",
+          "verdict_B_image_timestamp": "2026-04-06T22:11:56.357291",
           "selected_image": "B",
-          "zoom_B_image": 1.05
+          "zoom_B_image": 1.05,
+          "verdict_B_image_version": "v1",
+          "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_05_flux_B_v1.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_05_flux_B_v1.png"
         },
         "8": {
-          "selected_image": "C",
+          "selected_image": "A",
           "zoom_B_image": 1.45,
-          "verdict_B_image": "approved",
-          "verdict_B_image_timestamp": "2026-04-06T20:40:35.232450"
+          "verdict_B_image": null,
+          "verdict_B_image_timestamp": "2026-04-06T20:40:35.232450",
+          "zoom_A_image": 1.5,
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-06T23:16:58.283073"
         },
         "9": {
           "verdict_F_image": "rejected",
@@ -324,39 +344,54 @@
         },
         "12": {
           "selected_image": "B",
-          "zoom_B_image": 1.1,
+          "zoom_B_image": 1.3,
+          "verdict_B_image_version": "v1",
+          "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_13_flux_B_v1.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_13_flux_B_v1.png",
           "verdict_B_image": "approved",
-          "verdict_B_image_timestamp": "2026-04-06T20:57:33.425182"
+          "verdict_B_image_timestamp": "2026-04-06T23:37:23.435954"
         },
         "1": {
-          "verdict_A_image": "approved",
-          "verdict_A_image_timestamp": "2026-04-06T20:38:28.858363",
           "selected_image": "A",
-          "zoom_A_image": 1.9
+          "zoom_A_image": 1.4,
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-06T23:37:08.067956"
         },
         "5": {
+          "selected_image": "B",
+          "zoom_B_image": 1.05,
+          "verdict_B_image_version": "v1",
+          "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_06_flux_B_v1.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_06_flux_B_v1.png",
           "verdict_B_image": "approved",
-          "verdict_B_image_timestamp": "2026-04-06T20:40:09.702373",
-          "selected_image": "C",
-          "zoom_B_image": 1.25
+          "verdict_B_image_timestamp": "2026-04-06T22:19:14.025907"
         },
         "6": {
-          "verdict_A_image": "approved",
-          "verdict_A_image_timestamp": "2026-04-06T20:40:19.446552",
           "selected_image": "A",
-          "zoom_A_image": 1.45
+          "zoom_A_image": 1.3,
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-06T23:37:15.631618"
         },
         "7": {
-          "verdict_B_image": "approved",
+          "verdict_B_image": null,
           "verdict_B_image_timestamp": "2026-04-06T20:40:27.471712",
-          "selected_image": "B",
-          "zoom_B_image": 1.1
+          "selected_image": "C",
+          "zoom_B_image": 1.1,
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-06T22:12:34.258312",
+          "verdict_C_image_version": "current",
+          "verdict_C_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_08_flux_C.png",
+          "selected_image_version": "current",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_08_flux_C.png",
+          "zoom_C_image": 1.45
         },
         "10": {
-          "verdict_A_image": "approved",
-          "verdict_A_image_timestamp": "2026-04-06T20:40:51.647231",
           "selected_image": "A",
-          "zoom_A_image": 1.55
+          "zoom_A_image": 1.3,
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-06T23:37:19.197007"
         },
         "11": {
           "selected_image": "B",
@@ -369,74 +404,108 @@
           "verdict_B_image_timestamp": "2026-04-06T20:41:20.035018",
           "selected_image": "A",
           "zoom_B_image": 1.05,
+          "zoom_A_image": 1.35,
           "verdict_A_image": "approved",
-          "verdict_A_image_timestamp": "2026-04-06T20:41:39.695022",
-          "zoom_A_image": 1.6
+          "verdict_A_image_timestamp": "2026-04-06T23:37:26.481247"
         },
         "14": {
+          "selected_image": "B",
+          "zoom_B_image": 1.15,
           "verdict_B_image": "approved",
-          "verdict_B_image_timestamp": "2026-04-06T20:41:51.604118",
-          "selected_image": "C",
-          "zoom_B_image": 1.25
+          "verdict_B_image_timestamp": "2026-04-06T23:37:29.202198",
+          "verdict_B_image_version": "v1",
+          "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_15_flux_B_v1.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_15_flux_B_v1.png"
         },
         "17": {
           "verdict_A_image": null,
           "verdict_A_image_timestamp": "2026-04-06T20:42:04.710970",
           "selected_image": "B",
           "zoom_A_image": 1.95,
+          "zoom_B_image": 1.2,
+          "verdict_B_image_version": "v1",
+          "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_18_flux_B_v1.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_18_flux_B_v1.png",
           "verdict_B_image": "approved",
-          "verdict_B_image_timestamp": "2026-04-06T20:58:34.264975",
-          "zoom_B_image": 1.7
+          "verdict_B_image_timestamp": "2026-04-06T23:37:37.922192"
         },
         "18": {
           "selected_image": "A",
-          "zoom_A_image": 1.95,
+          "zoom_A_image": 1.5,
           "verdict_A_image": "approved",
-          "verdict_A_image_timestamp": "2026-04-06T20:58:41.313016"
+          "verdict_A_image_timestamp": "2026-04-06T23:38:04.004915"
         },
         "19": {
           "verdict_A_image": "rejected",
           "verdict_A_image_timestamp": "2026-04-06T20:42:40.153371",
           "verdict_A_image_notes": "éviter les mots",
-          "verdict_B_image": "rejected",
-          "verdict_B_image_timestamp": "2026-04-06T21:22:28.018059",
-          "verdict_B_image_notes": "dessin de pauvre qualité"
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-06T22:14:47.879892",
+          "verdict_B_image_notes": "dessin de pauvre qualité",
+          "selected_image": "B",
+          "verdict_B_image_version": "current",
+          "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_20_flux_B.png",
+          "selected_image_version": "current",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_20_flux_B.png",
+          "zoom_B_image": 1.1
         },
         "23": {
-          "verdict_A_image": "approved",
-          "verdict_A_image_timestamp": "2026-04-06T20:43:37.973322",
           "selected_image": "A",
-          "zoom_A_image": 1.8
+          "zoom_A_image": 1.45,
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-06T23:38:19.283374"
         },
         "16": {
-          "selected_image": "C",
+          "selected_image": "B",
           "zoom_A_image": 1.4,
+          "zoom_B_image": 1.05,
+          "verdict_B_image_version": "v1",
+          "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_17_flux_B_v1.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_17_flux_B_v1.png",
           "verdict_B_image": "approved",
-          "verdict_B_image_timestamp": "2026-04-06T20:58:21.920545",
-          "zoom_B_image": 1.5
+          "verdict_B_image_timestamp": "2026-04-06T22:52:44.992540"
         },
         "15": {
+          "selected_image": "B",
+          "zoom_B_image": 1.2,
           "verdict_B_image": "approved",
-          "verdict_B_image_timestamp": "2026-04-06T20:57:07.876741",
-          "selected_image": "C",
-          "zoom_B_image": 1.3
+          "verdict_B_image_timestamp": "2026-04-06T23:37:31.993256",
+          "verdict_B_image_version": "v1",
+          "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_16_flux_B_v1.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_16_flux_B_v1.png"
         },
         "20": {
-          "verdict_B_image": "rejected",
-          "verdict_B_image_timestamp": "2026-04-06T21:26:30.603674",
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-06T22:14:14.204395",
           "selected_image": "B",
-          "verdict_B_image_notes": "poor quality drawing"
+          "verdict_B_image_notes": "poor quality drawing",
+          "verdict_B_image_version": "current",
+          "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_21_flux_B.png",
+          "selected_image_version": "current",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_21_flux_B.png",
+          "zoom_B_image": 1.05
         },
         "21": {
           "verdict_A_image": "rejected",
           "verdict_A_image_timestamp": "2026-04-06T21:31:26.135228",
-          "verdict_B_image": "rejected",
-          "verdict_B_image_timestamp": "2026-04-06T21:31:26.142156"
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-06T22:14:24.040038",
+          "selected_image": "B",
+          "verdict_B_image_version": "current",
+          "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_22_flux_B.png",
+          "selected_image_version": "current",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_22_flux_B.png",
+          "zoom_B_image": 1.05
         },
         "22": {
+          "selected_image": "C",
+          "zoom_C_image": 1.25,
           "verdict_C_image": "approved",
-          "verdict_C_image_timestamp": "2026-04-06T22:06:16.473341",
-          "selected_image": "C"
+          "verdict_C_image_timestamp": "2026-04-06T22:15:56.120351"
         }
       },
       "global_status": "in_progress"
