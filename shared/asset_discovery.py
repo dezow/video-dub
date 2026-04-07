@@ -235,12 +235,16 @@ class AssetDiscovery:
                     used_letters.add(next_letter)
                 file_info[i] = (img, dynamic_keys[key], style, seed, version)
 
-        # Compute version numbers for files without _vN suffix
+        # Compute version labels — ensure uniqueness within each channel
+        # Files with _vN keep their version. Files without get unique labels.
         max_ver_by_channel = {}
         for _, channel, _, _, version in file_info:
             if channel and version:
                 n = int(version.lstrip("v"))
                 max_ver_by_channel[channel] = max(max_ver_by_channel.get(channel, 0), n)
+
+        # Count unversioned files per channel to detect collisions
+        unversioned_counter = {}  # channel → running counter
 
         # Build result
         result = {}
@@ -250,7 +254,15 @@ class AssetDiscovery:
             if channel not in result:
                 result[channel] = []
             if not version:
-                version = f"v{max_ver_by_channel.get(channel, 0) + 1}"
+                # Use seed as version label if available (e.g. "s42", "s100")
+                if seed:
+                    version = f"s{seed}"
+                else:
+                    # No seed, no _vN: assign incremental version after max existing
+                    base = max_ver_by_channel.get(channel, 0)
+                    cnt = unversioned_counter.get(channel, 0)
+                    version = f"v{base + cnt + 1}"
+                    unversioned_counter[channel] = cnt + 1
             result[channel].append(ImageAsset(
                 path=img, rel=os.path.relpath(img, ROOT),
                 variant=channel, seed=seed, style=style,

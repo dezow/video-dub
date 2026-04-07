@@ -900,20 +900,19 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 continue
             # Build version list
             versions = [(a.version or a.style or a.seed or "v1", a.rel) for a in assets]
-            # Active version from tracking
-            saved_ver = line_trk.get("selected_image_version", "")
+            # Active version: prefer verdict version for this channel, then selected, then newest
+            verdict_ver = line_trk.get(f"verdict_{letter}_image_version", "")
+            saved_ver = line_trk.get("selected_image_version", "") if line_trk.get("selected_image") == letter else ""
+            target_ver = verdict_ver or saved_ver
             active_idx = 0
-            if saved_ver:
+            if target_ver:
                 for idx, (lbl, _) in enumerate(versions):
-                    if lbl == saved_ver:
+                    if lbl == target_ver:
                         active_idx = idx
                         break
-            # Displayed version for verdict matching
-            displayed_ver = versions[active_idx][0] if versions else ""
-            # Verdict — show if: no version tracking, or versions match
+            # Verdict display — show if verdict exists (version already matched by active_idx)
             v = get_verdict(tracking, tracking_episode, line_idx, letter, "image")
-            verdict_ver = line_trk.get(f"verdict_{letter}_image_version", "")
-            initial_verdict = v if (v and (not verdict_ver or not displayed_ver or verdict_ver == displayed_ver)) else ""
+            initial_verdict = v if v else ""
 
             extra_css = "episode-card" if has_any_video else ""
             saved_zoom = float(line_trk.get(f"zoom_{letter}_image", 1.0))
