@@ -5,11 +5,42 @@
 Le pipeline est toujours le même, dans cet ordre :
 
 ### Étape 1 : Script viral
-1. Écrire le script (~12000 chars, ~150 shots) selon les guidelines d'écriture ci-dessous
-2. Chaque shot = 1 phrase de narration (2-5s) + 1 image_prompt + 1 flux_prompt_D
-3. Ton : expert confiant, proche, bienveillant, tutoiement, biais cognitifs (min 6/script)
-4. Durée cible : **5 minutes minimum**
-5. Structure : hook (30s) → contexte neuro (1-2 min) → 4-5 techniques détaillées (6-7 min) → récap (30s) → CTA (30s)
+
+**Format :**
+- Durée cible : **5 minutes minimum**
+- Shots : **~120-146**, chacun = 1 phrase de narration (2-5s) + 1 image
+- Rythme : 2-3s par image en moyenne, jamais plus de 5s sur un seul plan
+- Chaque shot = `text` + `image_prompt` + `klein_prompt` (F) + `flux_prompt_E` (E)
+
+**Structure narrative (format prof-qui-explique) :**
+1. **Hook** (~12 shots) : situation relatable vécue par le viewer → stat choc → promesse "dans cette vidéo"
+2. **Explication neuro** (~20-28 shots) : mécanisme du cerveau spécifique au sujet, études, exemples
+3. **4-5 techniques** (~15-22 shots chacune) : intro → mini-histoire/anecdote → science → application concrète → résultat
+4. **Récap** (~8-12 shots) : résumé numéroté des techniques
+5. **CTA** (~3-5 shots) : question commentaire liée au sujet + abonnement + teaser épisode suivant
+
+**Écriture :**
+- Tutoiement systématique, jamais "on" ou "vous"
+- Ton d'expert confiant, proche, bienveillant — jamais condescendant
+- Phrases courtes et percutantes, style conversationnel intime
+- Min 4 biais cognitifs par script (négativité, autorité, ancrage, complétude, rareté, réciprocité)
+- Accroches chiffrées : stats, %, durées concrètes
+- Viralité / rétention : chaque section doit donner envie de voir la suivante
+- Zéro répétition entre shots — chaque phrase apporte une info NOUVELLE
+
+**Unicité entre épisodes (CRITIQUE) :**
+- Le hook doit accrocher sur une situation UNIQUE au sujet
+- Pas de copié-collé de formulations entre épisodes
+- Pas de métaphore/anecdote réutilisée d'un épisode à l'autre
+- Les études citées doivent être différentes entre épisodes
+- L'angle d'explication neuro doit être spécifique au sujet
+- ep03 est la référence — les autres ne doivent PAS dupliquer ses motifs narratifs
+
+**Prompts images :**
+- `image_prompt` : description conceptuelle courte
+- `klein_prompt` (F) : description géométrique ultra-précise pour Klein 4B (chaque forme nommée, positions, expressions)
+- `flux_prompt_E` (E) : 1 ligne courte et directe pour Flux Dev 10 steps (style ep02_simple)
+- Règles anti-hallucination : pas de concepts abstraits, que des formes physiques, max 2-3 éléments par image
 
 ### Étape 2 : Voix complète
 1. Pipeline ICL Chunked — voir section VOIX ci-dessous
@@ -30,8 +61,12 @@ Le pipeline est toujours le même, dans cet ordre :
 6. Channels A + C : premier + dernier shot seulement
 
 ### État actuel
-- **ep02 dopamine** : pilote terminé. Validation du pipeline complet (viewer, voix, images, rendu). Trop court (2.5 min) et pas assez rythmé — sert de référence technique, pas de référence créative.
-- **ep03 anxiété** : en cours de réécriture format 10 min. C'est le premier épisode dans la nouvelle DA longue et dynamique.
+- **ep02 dopamine** : pilote technique, en cours de réécriture format long
+- **ep03 anxiété** (146 shots) : référence créative — ne pas modifier
+- **ep04 confiance** (115 shots) : script + images F complètes, review en cours
+- **ep05 procrastination** (122 shots) : script + prompts E/F complets
+- **ep06 sommeil** (130 shots) : script + prompts E/F complets
+- **ep07 mémoire** (130 shots) : script + prompts E/F complets
 
 ## PRINCIPES FONDAMENTAUX
 
