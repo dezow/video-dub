@@ -1256,7 +1256,7 @@ def _build_linkedin_section(disco, tracking, script_name) -> str:
 # ═══════════════════════════════════════════════════════════════════════
 
 def list_projects() -> list:
-    """List all projects with their available scripts."""
+    """List all projects with their available scripts and detailed asset counts."""
     projects = []
     for pdir in sorted(PROJECTS_DIR.iterdir()):
         if not pdir.is_dir():
@@ -1279,6 +1279,9 @@ def list_projects() -> list:
                 continue
             if "optionB" in name or "optionC" in name:
                 continue
+            archived_match = re.match(r"(.+?)_\d+shots$", name)
+            if archived_match:
+                continue
             v_match = re.match(r"(s\d+e\d+)_v\d+", name)
             if v_match:
                 base_script = pdir / f"script_{v_match.group(1)}.json"
@@ -1289,9 +1292,13 @@ def list_projects() -> list:
                 data = json.loads(sf_path.read_text(encoding="utf-8"))
                 script_title = data.get("title", data.get("author", ""))
                 scenes = data.get("scenes", [])
+                shots = data.get("shots", [])
                 segments_list = data.get("segments", [])
                 n_scenes = len(scenes)
-                if scenes:
+                if shots:
+                    n_lines = len(shots)
+                    fmt = "shots"
+                elif scenes:
                     n_lines = sum(len(sc.get("lines", [])) for sc in scenes)
                     fmt = "scenes"
                 elif segments_list:
@@ -1313,110 +1320,317 @@ def list_projects() -> list:
             })
         scripts.sort(key=lambda s: s["sort_key"])
 
-        storyboards = []
-        sb_dir = pdir / "storyboards"
-        if sb_dir.exists():
-            for sdir in sorted(sb_dir.iterdir()):
-                if sdir.is_dir():
-                    n_images = len(list(sdir.glob("scene_*.png")))
-                    n_audio = len(list(sdir.glob("*.wav")))
-                    storyboards.append({"name": sdir.name, "images": n_images, "audio": n_audio})
+        # Build per-episode asset details
+        seg_dir = pdir / "segments"
+        episode_assets = {}  # ep_key -> {channels, voices, videos, ...}
+        is_microlearning = pdir.name == "microlearning_youtube"
+
+        if seg_dir.exists():
+            for sdir in sorted(seg_dir.iterdir()):
+                if not sdir.is_dir() or sdir.name.startswith("_") or sdir.name == "voice_samples":
+                    continue
+                # Skip 24shots/HD/option dirs for cleaner mapping
+                if "_24shots" in sdir.name or "_hd" in sdir.name or "optionB" in sdir.name or "optionC" in sdir.name:
+                    continue
+
+                ep_name = sdir.name
+                info = {"dir": ep_name}
+
+                if is_microlearning:
+                    # Per-channel image counts
+                    channels = {}
+                    for ch in "ABCDEF":
+                        n = len(list(sdir.glob(f"shot_*_flux_{ch}*.png")))
+                        if n:
+                            channels[ch] = n
+                    info["channels"] = channels
+                    info["n_images"] = sum(channels.values())
+                    # Active voices: only the 3 production voices, current version
+                    production_voices = {"deep600", "deep800", "youtube500"}
+                    active_voices = []
+                    for vname in sorted(production_voices):
+                        vf = sdir / f"full_voice_{vname}.wav"
+                        if vf.exists():
+                            active_voices.append(vname)
+                    info["voices"] = active_voices
+                    info["n_voices"] = len(active_voices)
+                else:
+                    info["n_images"] = len(list(sdir.glob("*.png")))
+                    info["n_voices"] = len([f for f in sdir.glob("*.wav")
+                                           if not f.name.startswith("voice_ref") and not f.name.startswith("_chunk")
+                                           and not f.name.startswith("_ref") and not f.name.endswith("_old24shots.wav")])
+                    info["n_videos"] = len(list(sdir.glob("*_ltx*.mp4")))
+
+                # Map episode dir name to script ep_key
+                m = re.match(r"(v\d+|s\d+e\d+)", ep_name)
+                ep_key = m.group(1) if m else ep_name
+                episode_assets[ep_key] = info
 
         projects.append({
             "id": pdir.name,
             "title": config.get("title", pdir.name),
             "style": config.get("style", ""),
             "scripts": scripts,
-            "storyboards": storyboards,
+            "episode_assets": episode_assets,
+            "is_microlearning": is_microlearning,
         })
     return projects
 
 
+def _progress_bar(current, total, color="#4ade80", width=60):
+    """Generate a tiny inline progress bar HTML."""
+    if total == 0:
+        return ""
+    pct = min(100, round(100 * current / total))
+    return (f'<span class="prog-wrap" style="width:{width}px" title="{current}/{total}">'
+            f'<span class="prog-fill" style="width:{pct}%;background:{color}"></span>'
+            f'<span class="prog-text">{current}/{total}</span></span>')
+
+
+def _channel_pills(channels, total_shots):
+    """Generate per-channel pill badges for microlearning images."""
+    pills = []
+    for ch in "ABCDEF":
+        n = channels.get(ch, 0)
+        if n == 0:
+            continue
+        cls = "ch-pill"
+        if n >= total_shots:
+            cls += " ch-full"
+        pills.append(f'<span class="{cls}" title="Channel {ch}: {n}/{total_shots}"><b>{ch}</b> {n}</span>')
+    return " ".join(pills) if pills else '<span class="ch-none">—</span>'
+
+
 def generate_index_html(projects: list) -> str:
-    """Generate the project index page."""
-    cards = ""
+    """Generate the project index page with tabular layout and per-episode asset details."""
+    project_groups = {
+        "microlearning_youtube": "YouTube Micro-Learning",
+        "bebe_animaux": "TikTok Dialogue",
+        "fraise_vs_avocat": "TikTok Dialogue",
+        "linkedin_talking_selfie": "LinkedIn Talking Selfie",
+    }
+
+    sections_html = ""
     for p in projects:
-        scripts_html = ""
-        # Group scripts by episode prefix (v02_, v03_, s01e01_, etc.)
+        group_label = project_groups.get(p["id"], "Autre")
+        ep_assets = p.get("episode_assets", {})
+
+        # Group scripts by episode prefix
         ep_groups = {}
         for s in p["scripts"]:
             m = re.match(r"(v\d+|s\d+e\d+)", s["name"])
             ep_key = m.group(1) if m else "other"
             ep_groups.setdefault(ep_key, []).append(s)
 
-        for ep_key in sorted(ep_groups.keys()):
-            group = ep_groups[ep_key]
-            # Episode header from the main script (shortest name)
-            main = sorted(group, key=lambda x: len(x["name"]))[0]
-            topic = (main.get("title") or main["name"]).split("(")[0].split("—")[0].strip()
-            if len(topic) > 40:
-                topic = topic[:37] + "..."
-            scripts_html += f'<div class="ep-group-label">{ep_key.upper()} — {topic}</div>'
+        if p.get("is_microlearning"):
+            # Detailed per-episode table for microlearning
+            rows_html = ""
+            total_shots_all = 0
+            total_img_all = 0
+            total_voices_all = 0
+            for ep_key in sorted(ep_groups.keys()):
+                group = ep_groups[ep_key]
+                main = sorted(group, key=lambda x: len(x["name"]))[0]
+                topic = (main.get("title") or main["name"]).split("(")[0].split("—")[0].strip()
+                if len(topic) > 35:
+                    topic = topic[:32] + "..."
+                n_shots = main["n_lines"]
+                total_shots_all += n_shots
 
-            for s in sorted(group, key=lambda x: len(x["name"])):
-                meta = f'{s["n_lines"]} shots'
-                if s["n_scenes"]:
-                    meta = f'{s["n_scenes"]} scenes, {s["n_lines"]} lines'
-                link_class = "script-link script-s00" if s.get("is_s00") else "script-link"
-                # Show variant name (remove ep prefix for clarity)
-                label = s["name"].replace(ep_key + "_", "") if ep_key != "other" else s["name"]
-                scripts_html += (
-                    f'<a href="/storyboard?project={p["id"]}&script={s["name"]}" class="{link_class}">'
-                    f'<div class="script-title">{label} ({s["n_lines"]})</div>'
-                    f'<div class="script-meta">{s["date"]}</div>'
-                    f'</a>'
+                assets = ep_assets.get(ep_key, {})
+                channels = assets.get("channels", {})
+                voices = assets.get("voices", [])
+                n_img = assets.get("n_images", 0)
+                total_img_all += n_img
+                total_voices_all += len(voices)
+
+                # Voice progress: X/3
+                voice_bar = _progress_bar(len(voices), 3, color="#fbbf24", width=44)
+
+                # Channel F progress (primary)
+                n_f = channels.get("F", 0)
+                f_bar = _progress_bar(n_f, n_shots, color="#a78bfa", width=50)
+
+                link_class = "ep-link"
+                rows_html += (
+                    f'<tr>'
+                    f'<td class="col-ep"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="{link_class}">{ep_key.upper()}</a></td>'
+                    f'<td class="col-title"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="title-link">{topic}</a></td>'
+                    f'<td class="col-shots">{n_shots}</td>'
+                    f'<td class="col-channels">{_channel_pills(channels, n_shots)}</td>'
+                    f'<td class="col-voices">{voice_bar}</td>'
+                    f'<td class="col-date">{main["date"]}</td>'
+                    f'</tr>'
                 )
 
-        sb_html = ""
-        for sb in p["storyboards"]:
-            sb_html += f'<span class="sb-badge">{sb["name"]} ({sb["images"]} img, {sb["audio"]} audio)</span>'
+            sections_html += f"""
+            <div class="project-section">
+              <div class="project-header">
+                <div class="project-header-left">
+                  <h2>{p['title']}</h2>
+                  <span class="project-type">{group_label}</span>
+                </div>
+                <div class="project-header-right">
+                  <span class="badge badge-img">{total_img_all} img</span>
+                  <span class="badge badge-audio">{total_voices_all} voix</span>
+                </div>
+              </div>
+              <table class="ep-table ml-table">
+                <thead><tr>
+                  <th class="col-ep">Ep</th>
+                  <th class="col-title">Titre</th>
+                  <th class="col-shots">Shots</th>
+                  <th class="col-channels">Images (par channel)</th>
+                  <th class="col-voices">Voix</th>
+                  <th class="col-date">Modifié</th>
+                </tr></thead>
+                <tbody>{rows_html}</tbody>
+              </table>
+            </div>
+            """
+        else:
+            # Compact table for dialogue/LinkedIn projects
+            rows_html = ""
+            n_img_total = sum(a.get("n_images", 0) for a in ep_assets.values())
+            n_wav_total = sum(a.get("n_voices", 0) for a in ep_assets.values())
+            n_vid_total = sum(a.get("n_videos", 0) for a in ep_assets.values())
 
-        cards += f"""
-        <div class="project-card">
-          <h2>{p['title']}</h2>
-          <div class="project-id">{p['id']}</div>
-          <div class="project-style">{p['style']}</div>
-          <div class="scripts-section">
-            <h3>Scripts</h3>
-            {scripts_html or '<span class="empty">No scripts</span>'}
-          </div>
-          <div class="storyboards-section">
-            <h3>Storyboards</h3>
-            {sb_html or '<span class="empty">No storyboards</span>'}
-          </div>
-        </div>
-        """
+            for ep_key in sorted(ep_groups.keys()):
+                group = ep_groups[ep_key]
+                main = sorted(group, key=lambda x: len(x["name"]))[0]
+                topic = (main.get("title") or main["name"]).split("(")[0].split("—")[0].strip()
+                if len(topic) > 40:
+                    topic = topic[:37] + "..."
+
+                unit = "lines" if main["format"] in ("lines", "scenes") else "segments"
+                assets = ep_assets.get(ep_key, {})
+                n_img = assets.get("n_images", 0)
+                n_vid = assets.get("n_videos", 0)
+
+                asset_pills = ""
+                if n_img:
+                    asset_pills += f'<span class="mini-badge mb-img">{n_img} img</span>'
+                if n_vid:
+                    asset_pills += f'<span class="mini-badge mb-vid">{n_vid} vid</span>'
+                if not asset_pills:
+                    asset_pills = '<span class="ch-none">—</span>'
+
+                link_class = "ep-link ep-s00" if main.get("is_s00") else "ep-link"
+                rows_html += (
+                    f'<tr>'
+                    f'<td class="col-ep"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="{link_class}">{ep_key.upper()}</a></td>'
+                    f'<td class="col-title"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="title-link">{topic}</a></td>'
+                    f'<td class="col-count">{main["n_lines"]} <span class="unit">{unit}</span></td>'
+                    f'<td class="col-assets">{asset_pills}</td>'
+                    f'<td class="col-date">{main["date"]}</td>'
+                    f'</tr>'
+                )
+
+            badges = []
+            if n_img_total:
+                badges.append(f'<span class="badge badge-img">{n_img_total} img</span>')
+            if n_wav_total:
+                badges.append(f'<span class="badge badge-audio">{n_wav_total} audio</span>')
+            if n_vid_total:
+                badges.append(f'<span class="badge badge-video">{n_vid_total} vid</span>')
+            badges_html = " ".join(badges) if badges else '<span class="badge badge-empty">no assets</span>'
+
+            sections_html += f"""
+            <div class="project-section">
+              <div class="project-header">
+                <div class="project-header-left">
+                  <h2>{p['title']}</h2>
+                  <span class="project-type">{group_label}</span>
+                </div>
+                <div class="project-header-right">
+                  {badges_html}
+                </div>
+              </div>
+              <table class="ep-table">
+                <thead><tr>
+                  <th class="col-ep">Episode</th>
+                  <th class="col-title">Titre</th>
+                  <th class="col-count">Contenu</th>
+                  <th class="col-assets">Assets</th>
+                  <th class="col-date">Modifié</th>
+                </tr></thead>
+                <tbody>{rows_html or '<tr><td colspan="5" class="empty-row">Aucun script</td></tr>'}</tbody>
+              </table>
+            </div>
+            """
 
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8">
-<title>Storyboard Viewer — Index</title>
+<title>Storyboard Viewer</title>
 <style>
   * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-  body {{ font-family: 'Segoe UI', system-ui, sans-serif; background: #1a1a2e; color: #e0e0e0; padding: 30px; }}
-  h1 {{ text-align: center; font-size: 1.8em; color: #fff; margin-bottom: 30px; }}
-  .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }}
-  .project-card {{ background: #16213e; border: 2px solid #334155; border-radius: 12px; padding: 20px; transition: border-color 0.2s; }}
-  .project-card:hover {{ border-color: #6366f1; }}
-  .project-card h2 {{ font-size: 1.3em; color: #fff; margin-bottom: 4px; }}
-  .project-id {{ font-size: 0.8em; color: #6366f1; font-family: monospace; margin-bottom: 8px; }}
-  .project-style {{ font-size: 0.85em; color: #888; margin-bottom: 12px; }}
-  .scripts-section, .storyboards-section {{ margin-top: 10px; }}
-  h3 {{ font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }}
-  .ep-group-label {{ font-size: 0.75em; color: #a78bfa; font-weight: 700; margin-top: 10px; margin-bottom: 4px; padding: 2px 0; border-bottom: 1px solid #334155; }}
-  .script-link {{ display: block; background: #1e293b; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.82em; text-decoration: none; margin: 2px 0 2px 8px; transition: background 0.2s; border-left: 3px solid #6366f1; }}
-  .script-link:hover {{ background: #334155; }}
-  .script-s00 {{ border-left-color: #f59e0b; background: #1c1510; }}
-  .script-s00:hover {{ background: #2a1f14; }}
-  .script-s00 .script-title {{ color: #fbbf24; }}
-  .script-title {{ font-weight: 600; }}
-  .script-meta {{ font-size: 0.72em; color: #94a3b8; margin-top: 2px; }}
-  .sb-badge {{ display: inline-block; background: #1e3a5f; color: #94a3b8; padding: 3px 10px; border-radius: 6px; font-size: 0.75em; margin: 2px; }}
-  .empty {{ color: #555; font-size: 0.8em; font-style: italic; }}
+  body {{ font-family: 'Segoe UI', system-ui, sans-serif; background: #1a1a2e; color: #e0e0e0; padding: 24px 40px; }}
+  h1 {{ text-align: center; font-size: 1.6em; color: #fff; margin-bottom: 8px; }}
+  .subtitle {{ text-align: center; font-size: 0.85em; color: #666; margin-bottom: 28px; }}
+  .nav-bar {{ text-align: center; margin-bottom: 24px; }}
+  .nav-bar a {{ color: #58a6ff; text-decoration: none; font-size: 0.85em; padding: 5px 14px; border: 1px solid #30363d; border-radius: 6px; margin: 0 4px; transition: background 0.2s; }}
+  .nav-bar a:hover {{ background: #21262d; }}
+  .container {{ max-width: 1100px; margin: 0 auto; }}
+
+  .project-section {{ background: #16213e; border: 1px solid #334155; border-radius: 10px; margin-bottom: 20px; overflow: hidden; }}
+  .project-header {{ display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid #334155; background: #1a2744; }}
+  .project-header-left {{ display: flex; align-items: baseline; gap: 12px; }}
+  .project-header h2 {{ font-size: 1.15em; color: #fff; margin: 0; }}
+  .project-type {{ font-size: 0.72em; color: #6366f1; background: #1e1b4b; padding: 2px 8px; border-radius: 4px; font-weight: 600; white-space: nowrap; }}
+  .project-header-right {{ display: flex; gap: 6px; flex-shrink: 0; }}
+
+  .badge {{ font-size: 0.72em; padding: 3px 8px; border-radius: 4px; font-weight: 600; }}
+  .badge-img {{ background: #1e3a1e; color: #4ade80; }}
+  .badge-audio {{ background: #3a2e1e; color: #fbbf24; }}
+  .badge-video {{ background: #1e2a3a; color: #60a5fa; }}
+  .badge-empty {{ background: #2a2a2a; color: #555; }}
+
+  .ep-table {{ width: 100%; border-collapse: collapse; }}
+  .ep-table thead th {{ font-size: 0.68em; color: #555; text-transform: uppercase; letter-spacing: 0.04em; text-align: left; padding: 7px 12px; border-bottom: 1px solid #283348; font-weight: 600; }}
+  .ep-table tbody tr {{ transition: background 0.15s; }}
+  .ep-table tbody tr:hover {{ background: #1e293b; }}
+  .ep-table tbody td {{ padding: 7px 12px; border-bottom: 1px solid #1e293b; font-size: 0.85em; }}
+  .ep-table tbody tr:last-child td {{ border-bottom: none; }}
+
+  .col-ep {{ width: 60px; }}
+  .col-shots {{ width: 50px; text-align: center; color: #94a3b8; font-weight: 600; }}
+  .col-count {{ width: 90px; text-align: right; color: #94a3b8; }}
+  .col-channels {{ }}
+  .col-voices {{ width: 60px; }}
+  .col-assets {{ }}
+  .col-date {{ width: 85px; text-align: right; color: #555; font-size: 0.78em; font-family: monospace; }}
+  .unit {{ font-size: 0.78em; color: #555; }}
+
+  .ep-link {{ color: #a78bfa; font-weight: 700; text-decoration: none; font-family: monospace; font-size: 0.88em; }}
+  .ep-link:hover {{ color: #c4b5fd; }}
+  .ep-s00 {{ color: #f59e0b; }}
+  .ep-s00:hover {{ color: #fbbf24; }}
+  .title-link {{ color: #e0e0e0; text-decoration: none; }}
+  .title-link:hover {{ color: #fff; text-decoration: underline; }}
+  .empty-row {{ color: #555; font-style: italic; text-align: center; }}
+
+  /* Channel pills */
+  .ch-pill {{ display: inline-block; font-size: 0.7em; padding: 1px 5px; border-radius: 3px; margin: 0 1px; background: #1e293b; color: #94a3b8; border: 1px solid #334155; }}
+  .ch-pill b {{ color: #a78bfa; margin-right: 1px; }}
+  .ch-pill.ch-full {{ border-color: #22543d; color: #4ade80; }}
+  .ch-pill.ch-full b {{ color: #4ade80; }}
+  .ch-none {{ color: #333; font-size: 0.8em; }}
+
+  /* Mini badges for dialogue projects */
+  .mini-badge {{ display: inline-block; font-size: 0.68em; padding: 1px 5px; border-radius: 3px; margin: 0 1px; }}
+  .mb-img {{ background: #1e3a1e; color: #4ade80; }}
+  .mb-vid {{ background: #1e2a3a; color: #60a5fa; }}
+
+  /* Progress bars */
+  .prog-wrap {{ display: inline-block; position: relative; height: 14px; background: #1e293b; border-radius: 3px; overflow: hidden; vertical-align: middle; border: 1px solid #334155; }}
+  .prog-fill {{ display: block; height: 100%; border-radius: 2px; transition: width 0.3s; opacity: 0.7; }}
+  .prog-text {{ position: absolute; top: 0; left: 0; right: 0; text-align: center; font-size: 0.65em; line-height: 14px; color: #ccc; font-weight: 600; }}
 </style>
 </head><body>
-<div style="text-align:center;margin-bottom:20px"><a href="/status" style="color:#58a6ff;text-decoration:none;font-size:0.9em;padding:6px 16px;border:1px solid #30363d;border-radius:6px;">Pipeline Status</a></div>
+<div class="nav-bar"><a href="/status">Pipeline Status</a></div>
 <h1>Storyboard Viewer</h1>
-<div class="grid">{cards}</div>
+<div class="subtitle">{len(projects)} projets</div>
+<div class="container">{sections_html}</div>
 </body></html>"""
 
 
