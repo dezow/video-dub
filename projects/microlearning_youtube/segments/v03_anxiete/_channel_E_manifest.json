@@ -1,0 +1,19 @@
+{
+  "channel": "E",
+  "model": "flux1-dev-fp8.safetensors",
+  "text_encoder": "clip-vit-large-patch14 + t5-v1_1-xxl-encoder",
+  "vae": "flux2-vae.safetensors",
+  "steps": 10,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "seed": 900,
+  "resolution": "1024x576",
+  "prompt_field": "flux_prompt_E",
+  "prompt_style": "Short descriptive prompts, 1 line, simple stick-figure style. Fallback for rejected F shots.",
+  "episode": "v03_anxiete",
+  "n_images": 35,
+  "generated_at": "2026-04-07T22:55:00",
+  "generation_range": "2026-04-07T22:55 to 2026-04-08T00:33",
+  "notes": "Generated as fallback for F shots with hallucinations. Prompts stored in script JSON under flux_prompt_E field."
+}

@@ -1,0 +1,125 @@
+{
+  "project": "bebe_animaux",
+  "title": "Pawfect Drama",
+
+  "outputs": {
+    "s00e01_presentation_final.mp4": {
+      "episode": "s00e01",
+      "variant": "SD",
+      "generated_at": "2026-03-31",
+      "source_segments": "s00e01_presentation/"
+    },
+    "s00e01_presentation_final_clean.mp4": {
+      "episode": "s00e01",
+      "variant": "SD clean audio",
+      "generated_at": "2026-03-31"
+    },
+    "s00e01_presentation_hd.mp4": {
+      "episode": "s00e01",
+      "variant": "HD",
+      "generated_at": "2026-04-01",
+      "source_segments": "s00e01_presentation_hd/"
+    },
+    "s00e01_presentation_hd_clean.mp4": {
+      "episode": "s00e01",
+      "variant": "HD clean audio",
+      "generated_at": "2026-04-01"
+    },
+    "s00e01_presentation_hd_fixed.mp4": {
+      "episode": "s00e01",
+      "variant": "HD fixed (latest)",
+      "generated_at": "2026-04-01",
+      "selected": true
+    },
+    "s00e01_v2_final.mp4": {
+      "episode": "s00e01",
+      "variant": "v2",
+      "generated_at": "2026-04-01"
+    },
+    "s00e01_v3_final.mp4": {
+      "episode": "s00e01",
+      "variant": "v3",
+      "generated_at": "2026-04-01"
+    },
+
+    "s01e01_final.mp4": {
+      "episode": "s01e01",
+      "variant": "v1 (old pipeline)",
+      "generated_at": "2026-03-31"
+    },
+    "s01e01_v2_final.mp4": {
+      "episode": "s01e01",
+      "variant": "v2",
+      "generated_at": "2026-03-31"
+    },
+    "s01e01_v3_final.mp4": {
+      "episode": "s01e01",
+      "variant": "v3",
+      "generated_at": "2026-04-01"
+    },
+    "s01e01_v3_final_clean.mp4": {
+      "episode": "s01e01",
+      "variant": "v3 clean audio",
+      "generated_at": "2026-04-01"
+    },
+    "s01e01_v3_hd.mp4": {
+      "episode": "s01e01",
+      "variant": "v3 HD",
+      "generated_at": "2026-04-02"
+    },
+    "s01e01_v3_hd_clean.mp4": {
+      "episode": "s01e01",
+      "variant": "v3 HD clean",
+      "generated_at": "2026-04-02"
+    },
+    "s01e01_v3_hd_fixed.mp4": {
+      "episode": "s01e01",
+      "variant": "v3 HD fixed",
+      "generated_at": "2026-04-02"
+    },
+    "s01e01_v3_selected_hd.mp4": {
+      "episode": "s01e01",
+      "variant": "v3 selected HD (best of v3)",
+      "generated_at": "2026-04-02"
+    },
+    "s01e01_v5_final.mp4": {
+      "episode": "s01e01",
+      "variant": "v5 (new voices + images)",
+      "generated_at": "2026-04-03"
+    },
+    "s01e01_v5_final_clean.mp4": {
+      "episode": "s01e01",
+      "variant": "v5 clean audio",
+      "generated_at": "2026-04-03"
+    },
+    "s01e01_v8_final.mp4": {
+      "episode": "s01e01",
+      "variant": "v8 (latest production, 47M)",
+      "generated_at": "2026-04-07",
+      "source_segments": "s01e01/ (v5-v8 LTX segments)",
+      "selected": true
+    },
+
+    "s01e02_final.mp4": {
+      "episode": "s01e02",
+      "variant": "v1 (old pipeline)",
+      "generated_at": "2026-03-31",
+      "source_segments": "s01e02/",
+      "selected": true,
+      "notes": "Single version, less polished"
+    }
+  },
+
+  "generation_logs": [
+    "s01e01_overnight.log",
+    "s01e02_overnight.log",
+    "overnight_v5.log"
+  ],
+
+  "audio_exports": [
+    "s00e01_presentation_clean_audio.wav",
+    "s00e01_presentation_hd_audio.wav",
+    "s01e01_v3_clean_audio.wav",
+    "s01e01_v3_hd_audio.wav"
+  ]
+}

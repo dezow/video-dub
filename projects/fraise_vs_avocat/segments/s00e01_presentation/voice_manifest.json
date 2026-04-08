@@ -1,0 +1,39 @@
+{
+  "episode": "s00e01_presentation",
+  "title": "Présentation des personnages",
+  "source_method": "qwen3_voicedesign",
+  "model": "Qwen3-TTS",
+  "language": "French",
+  "n_lines": 6,
+
+  "speakers": {
+    "fraise": {
+      "voice_ref": "voice_ref_fraise.wav",
+      "lines": [0, 1, 2],
+      "backend": "qwen3",
+      "temperature": 0.85,
+      "repetition_penalty": 1.10,
+      "seed": 200
+    },
+    "avocat": {
+      "voice_ref": "voice_ref_avocat.wav",
+      "lines": [3, 4, 5],
+      "backend": "qwen3",
+      "temperature": 1.0,
+      "repetition_penalty": 1.05,
+      "seed": 300
+    }
+  },
+
+  "variants": {
+    "s00e01_optionB_seeds": "Same content, different image seeds",
+    "s00e01_optionB_seeds_hd": "HD variant of optionB",
+    "s00e01_optionC_poses": "Different character poses",
+    "s00e01_optionC_poses_hd": "HD variant of optionC"
+  },
+
+  "scene_images": ["scene_01.png", "scene_02.png"],
+  "image_model": "flux2_dev_fp8",
+
+  "notes": "Voice refs defined here (voice_ref_fraise.wav, voice_ref_avocat.wav) are the LOCKED references used across all episodes. 4 variant directories explore different visual options (optionB, optionC, with HD)."
+}

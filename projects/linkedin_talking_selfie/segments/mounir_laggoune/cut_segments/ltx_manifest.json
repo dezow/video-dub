@@ -1,0 +1,64 @@
+{
+  "model": "LTX Video (audio-conditioned)",
+  "format": "vertical 720x1280 (9:16)",
+  "source_image": "selfie_ltx.png",
+  "author": "Mounir Laggoune",
+  "script": "script_mounir_laggoune.json",
+  "ltx_prompt": "The man is talking, giving a speech to camera. His mouth opens wide and closes rhythmically as he pronounces words, jaw moving up and down, lips forming syllables. His facial expression shifts between serious and warm. Slight head nods when emphasizing points. Minimal body movement, focused on face and mouth. Static camera, no movement, no zoom, no lateral motion.",
+
+  "segments": {
+    "ltx_000": {
+      "audio_source": "shot_01_voice_mounir.wav",
+      "duration_audio_s": 12.86,
+      "iterations": {
+        "v1": {"file": "ltx_000.mp4", "generated_at": "2026-04-02T16:26:00"},
+        "v2": {"file": "ltx_000_v2.mp4", "generated_at": "2026-04-06T03:39:00"},
+        "v3": {"file": "ltx_000_v3.mp4", "generated_at": "2026-04-06T04:28:00", "selected": true}
+      },
+      "lastframes": ["ltx_000_lastframe.png", "ltx_000_v2_lastframe.png", "ltx_000_v3_lastframe.png"],
+      "depadded_final": "depadded_000_v3_clean.mp4"
+    },
+    "ltx_001": {
+      "audio_source": "shot_02_voice_mounir.wav",
+      "duration_audio_s": 19.57,
+      "iterations": {
+        "v1": {"file": "ltx_001.mp4", "generated_at": "2026-04-02T16:29:00"},
+        "v2": {"file": "ltx_001_v2.mp4", "generated_at": "2026-04-06T03:48:00"},
+        "v3": {"file": "ltx_001_v3.mp4", "generated_at": "2026-04-06T06:02:00", "selected": true}
+      },
+      "lastframes": ["ltx_001_lastframe.png", "ltx_001_v2_lastframe.png", "ltx_001_v3_lastframe.png"],
+      "depadded_final": "depadded_001_v3_clean.mp4"
+    },
+    "ltx_002": {
+      "audio_source": "shot_03_voice_mounir.wav",
+      "duration_audio_s": 17.99,
+      "iterations": {
+        "v1": {"file": "ltx_002.mp4", "generated_at": "2026-04-02T16:31:00"},
+        "v2": {"file": "ltx_002_v2.mp4", "generated_at": "2026-04-06T03:59:00"},
+        "v3": {"file": "ltx_002_v3.mp4", "generated_at": "2026-04-06T14:46:00", "selected": true}
+      },
+      "lastframes": ["ltx_002_lastframe.png", "ltx_002_v2_lastframe.png", "ltx_002_v3_lastframe.png"],
+      "depadded_final": "depadded_002_v3_clean.mp4"
+    },
+    "ltx_003": {
+      "audio_source": "shot_04_voice_mounir.wav",
+      "iterations": {
+        "v1": {"file": "ltx_003.mp4", "generated_at": "2026-04-02T16:33:00"},
+        "v2": {"file": "ltx_003_v2.mp4", "generated_at": "2026-04-06T04:09:00"}
+      },
+      "lastframes": ["ltx_003_lastframe.png", "ltx_003_v2_lastframe.png"],
+      "depadded_final": "depadded_003_v3_clean.mp4",
+      "notes": "No v3 generated for segment 3"
+    }
+  },
+
+  "final_outputs": {
+    "v1": {"file": "../../output/mounir_laggoune_qwen3clone.mp4", "generated_at": "2026-04-01T15:37:00"},
+    "v1_clean": {"file": "../../output/mounir_laggoune_qwen3clone_clean.mp4", "generated_at": "2026-04-01T15:37:00"},
+    "v2": {"file": "../../output/mounir_laggoune_cut_v2.mp4", "generated_at": "2026-04-06T01:18:00"},
+    "v3": {"file": "../../output/mounir_laggoune_cut_v3.mp4", "generated_at": "2026-04-06T14:47:00", "selected": true}
+  },
+
+  "relay_technique": "Each segment uses the lastframe of the previous v3 as init image for continuity",
+  "notes": "v3 iterations used relay-frame technique for visual continuity between segments. Depadded versions have audio trimmed to exact speech duration."
+}

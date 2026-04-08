@@ -1,0 +1,31 @@
+{
+  "episode": "s01e01",
+  "title": "Le Confessionnal",
+  "model": "flux2_dev_fp8",
+  "resolution": "720x1280 (9:16 vertical)",
+  "prompt_source": "script_s01e01.json → scenes[].image_prompt",
+  "n_scenes": 7,
+
+  "scenes": [
+    {"scene": 1, "file": "scene_01.png", "seed": 711, "description": "Confessionnal — Fraise seule, chaise rose, rideau noir"},
+    {"scene": 2, "file": "scene_02.png", "seed": 712, "description": "Flashback — Salon vide, canapés roses, néon"},
+    {"scene": 3, "file": "scene_03.png", "seed": 713, "description": "Confrontation — Fraise dans l'encadrement, Avocat sur le canapé"},
+    {"scene": 4, "file": "scene_04.png", "seed": 714, "description": "Accusation — Fraise gros plan avec téléphone"},
+    {"scene": 5, "file": "scene_05.png", "seed": 715, "description": "Défense — Avocat gros plan, sueur, sourire crispé"},
+    {"scene": 6, "file": "scene_06.png", "seed": 716, "description": "Punchline — Face à face, Fraise détruit Avocat"},
+    {"scene": 7, "file": "scene_07.png", "seed": 717, "description": "Cliffhanger — Fraise au confessionnal, sourire diabolique"}
+  ],
+
+  "character_cards": {
+    "fraise": {
+      "seed": 555,
+      "prompt": "config.json → speakers.fraise.image_prompt"
+    },
+    "avocat": {
+      "seed": 556,
+      "prompt": "config.json → speakers.avocat.image_prompt"
+    }
+  },
+
+  "notes": "Full image prompts stored in script JSON under scenes[].image_prompt. Character cards stored in config.json under speakers.{name}.character_card."
+}

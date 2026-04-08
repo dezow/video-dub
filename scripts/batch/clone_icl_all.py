@@ -230,6 +230,7 @@ def process_episode(episode_name, script_path):
         # Manifest
         manifest = {
             "source_method": "qwen3_clone_icl_chunked",
+            "model": "Qwen3-TTS (via tts_qwen_clone.py ICL mode)",
             "ref_audio": str(ref_path.relative_to(PROJECTS)),
             "ref_text_file": str(ref_path.with_suffix(".txt").relative_to(PROJECTS)),
             "episode": episode_name,
@@ -238,6 +239,10 @@ def process_episode(episode_name, script_path):
             "n_chunks": n_chunks,
             "full_text_chars": len(full_text),
             "max_tokens_per_chunk": MAX_TOKENS,
+            "temperature": 0.9,
+            "repetition_penalty": 1.05,
+            "language": "French",
+            "trim_per_chunk_s": 0.4,
             "total_duration": round(info.duration, 2),
             "sample_rate": info.samplerate,
             "generated_at": datetime.now().isoformat(),

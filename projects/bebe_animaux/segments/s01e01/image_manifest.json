@@ -1,0 +1,44 @@
+{
+  "episode": "s01e01",
+  "title": "Le Secret de Kiwi",
+  "model": "flux2_dev_fp8",
+  "resolution": "720x1280 (9:16 vertical)",
+  "prompt_source": "script_s01e01.json → scenes[].image_prompt",
+  "n_scenes": 8,
+
+  "scenes": [
+    {"scene": 1, "file": "scene_01.png", "seed": 860, "description": "Confessionnal — Luna seule, face caméra, cœurs roses"},
+    {"scene": 2, "file": "scene_02.png", "seed": 861, "description": "Flashback — Cour de récré, Luna devant casier avec mot"},
+    {"scene": 3, "file": "scene_03.png", "seed": 862, "description": "Récré — Luna lit le mot, Kiwi caché derrière toboggan"},
+    {"scene": 4, "file": "scene_04.png", "seed": 863, "description": "Pepper arrive, furieux, confisque le mot"},
+    {"scene": 5, "file": "scene_05.png", "seed": 864, "description": "Luna emotionnelle (Kiwi emotional scene)"},
+    {"scene": 6, "file": "scene_06.png", "seed": 865, "description": "Confrontation Pepper"},
+    {"scene": 7, "file": "scene_07.png", "seed": 866, "description": "Mango entre en scène"},
+    {"scene": 8, "file": "scene_08.png", "seed": 867, "description": "Cliffhanger final"}
+  ],
+
+  "iterated_scenes": {
+    "scene_05": {
+      "versions": ["scene_05.png", "scene_05_v2.png", "scene_05_v3.png", "scene_05_v4.png", "scene_05_v5.png", "scene_05_v6.png", "scene_05_v7.png"],
+      "notes": "7 versions — scène émotionnelle de Kiwi, itérations pour trouver l'expression parfaite"
+    },
+    "scene_07": {
+      "versions": ["scene_07.png", "scene_07_v2.png", "scene_07_v3.png", "scene_07_v4.png", "scene_07_v5.png", "scene_07_v6.png", "scene_07_v7.png"],
+      "notes": "7 versions — scène de confrontation, itérations pour le cadrage"
+    }
+  },
+
+  "retouched_scenes": [
+    {"file": "scene_retouche_line08.png", "line": 8, "notes": "Retouche pour bouche Luna plus évidente"},
+    {"file": "scene_retouche_line09.png", "line": 9, "notes": "Retouche pour Mango foreground"},
+    {"file": "scene_retouche_line13.png", "line": 13, "notes": "Retouche Kiwi foreground parlant à Luna"},
+    {"file": "scene_retouche_line13_v2.png", "line": 13, "notes": "v2 de la retouche Kiwi foreground"}
+  ],
+
+  "character_cards": {
+    "kiwi": {"seed": 801, "prompt": "config.json → speakers.kiwi.image_prompt"},
+    "pepper": {"seed": 802, "prompt": "config.json → speakers.pepper.image_prompt"},
+    "luna": {"seed": 803, "prompt": "config.json → speakers.luna.image_prompt"},
+    "mango": {"seed": 804, "prompt": "config.json → speakers.mango.image_prompt"}
+  }
+}

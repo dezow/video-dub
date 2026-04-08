@@ -41,6 +41,7 @@ Le pipeline est toujours le même, dans cet ordre :
 - `klein_prompt` (F) : description géométrique ultra-précise pour Klein 4B (chaque forme nommée, positions, expressions)
 - `flux_prompt_E` (E) : 1 ligne courte et directe pour Flux Dev 10 steps (style ep02_simple)
 - Règles anti-hallucination : pas de concepts abstraits, que des formes physiques, max 2-3 éléments par image
+- **INTERDIT dans les prompts E/F** : tout texte/mot/label (chiffres seuls OK), toute horloge (aiguilles hallucinées → utiliser sablier/calendrier)
 
 ### Étape 2 : Voix complète
 1. Pipeline ICL Chunked — voir section VOIX ci-dessous
@@ -120,13 +121,13 @@ Exploiter systématiquement les biais cognitifs dans l'écriture des scripts :
 Flux 2 hallucine systématiquement sur certains types d'éléments. Les prompts doivent être **simples, concrets, centrés sur des personnages humains**.
 
 **CE QUI CAUSE DES HALLUCINATIONS (INTERDIT) :**
+- **Texte/mots/labels** dans les dessins → TOUJOURS hallucinés. **PROHIBITION TOTALE** de tout texte dans les prompts E/F. Les chiffres seuls (1, 2, 3...) sont OK.
+- **Horloges** (toutes formes) → les aiguilles sont systématiquement hallucinées, même sans heure précise. **PROHIBITION TOTALE** — utiliser un sablier ou un calendrier à la place.
 - Boutons, interrupteurs, jauges, compteurs, thermomètres → déformés ou illisibles
 - Verrous, cadenas, serrures, mécanismes → formes aléatoires
-- Horloges avec heures précises → chiffres hallucinés
 - Checklists, listes numérotées → nombre d'items faux, texte halluciné
 - Concepts abstraits ("stuck/glued", "alternance") → Flux simplifie ou invente
 - Cerveaux avec des éléments mécaniques (bouton ON/OFF, levier) → déformés
-- Texte/mots/labels dans les dessins → TOUJOURS hallucinés en anglais
 
 **CE QUI FONCTIONNE (À PRIVILÉGIER) :**
 - **Personnages avec émotions claires** : posture, expression faciale, geste

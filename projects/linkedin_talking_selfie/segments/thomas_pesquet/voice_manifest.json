@@ -1,0 +1,52 @@
+{
+  "source_method": "qwen3_clone",
+  "model": "Qwen3-TTS",
+  "author": "Thomas Pesquet",
+  "script": "script_thomas_pesquet.json",
+  "language": "French",
+
+  "tts_params": {
+    "notes": "No specific instruct documented — used default LinkedIn config",
+    "temperature": 0.95,
+    "repetition_penalty": 1.05
+  },
+
+  "segments": [
+    {
+      "index": 0,
+      "image": "selfie_1.jpeg",
+      "image_ltx": "selfie_1_ltx.png",
+      "audio": "tts_000.wav",
+      "audio_padded": "tts_000_padded.wav",
+      "audio_repadded": "tts_000_repadded.wav",
+      "video": "seg_000_ltx.mp4",
+      "video_clean": "seg_000_ltx_clean.mp4",
+      "text": "Le job de Directeur Général de Novespace implique aussi le design des nouveaux polos..."
+    },
+    {
+      "index": 1,
+      "image": "selfie_2.jpeg",
+      "image_ltx": "selfie_2_ltx.png",
+      "audio": "tts_001.wav",
+      "audio_padded": "tts_001_padded.wav",
+      "audio_repadded": "tts_001_repadded.wav",
+      "video": "seg_001_ltx.mp4",
+      "video_clean": "seg_001_ltx_clean.mp4",
+      "text": "Le bomber kaki c'est pour changer un peu du bleu marine..."
+    }
+  ],
+
+  "ltx_params": {
+    "prompt": "The man is talking, giving a casual speech to camera. His mouth opens wide and closes rhythmically...",
+    "format": "vertical 720x1280 (9:16)",
+    "source_images": ["selfie_1_ltx.png", "selfie_2_ltx.png"]
+  },
+
+  "generation_dates": {
+    "tts": "2026-04-02T14:40:00",
+    "ltx": "2026-04-02T14:55:00",
+    "depadded": "2026-04-02T15:58:00"
+  },
+
+  "full_audio": "tts_full_padded.wav"
+}

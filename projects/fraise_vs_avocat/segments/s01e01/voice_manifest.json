@@ -1,0 +1,65 @@
+{
+  "episode": "s01e01",
+  "title": "Le Confessionnal",
+  "source_method": "qwen3_voicedesign + clone",
+  "model": "Qwen3-TTS",
+  "language": "French",
+  "script": "script_s01e01.json",
+  "n_lines": 10,
+  "format": "scenes[].lines[] (7 scenes, 10 dialogue lines)",
+
+  "speakers": {
+    "fraise": {
+      "voice_ref_selected": "voice_ref_fraise.wav",
+      "voice_ref_versions_tested": [
+        "voice_ref_fraise.wav",
+        "voice_ref_fraise_v3.wav",
+        "voice_ref_fraise_v4.wav",
+        "voice_ref_fraise_v5.wav",
+        "voice_ref_fraise_v6.wav"
+      ],
+      "instruct": "A sensual, confident French woman in her mid 20s. Warm breathy voice with a seductive undertone, like a reality TV star who knows she is attractive. Clear Parisian French, expressive and dramatic but never shrill.",
+      "backend": "qwen3",
+      "temperature": 0.85,
+      "repetition_penalty": 1.10,
+      "seed": 200,
+      "notes": "6 voice ref iterations tested. Final selection: voice_ref_fraise.wav"
+    },
+    "avocat": {
+      "voice_ref_selected": "voice_ref_avocat.wav",
+      "voice_ref_versions_tested": [
+        "voice_ref_avocat.wav",
+        "voice_ref_avocat_v2.wav",
+        "voice_ref_avocat_ryan.wav"
+      ],
+      "voice_tests": [
+        "voice_test_avocat_customvoice_aiden.wav",
+        "voice_test_avocat_customvoice_ryan.wav",
+        "voice_test_avocat_ryan_confident_alpha.wav",
+        "voice_test_avocat_ryan_warm_intimate.wav",
+        "voice_test_avocat_voicedesign_refined.wav"
+      ],
+      "instruct": "A smooth, deep French male voice, late 20s. Charming and manipulative. Reality TV player voice — calm under pressure, slightly condescending, with a seductive undertone. Slow, deliberate pacing.",
+      "backend": "qwen3",
+      "temperature": 1.0,
+      "repetition_penalty": 1.05,
+      "seed": 300,
+      "notes": "Multiple voice design iterations tested (customvoice, ryan, voicedesign_refined). Final selection: voice_ref_avocat.wav"
+    }
+  },
+
+  "audio_lines": [
+    {"line": 0, "speaker": "fraise", "raw": "000_fraise.wav", "padded": "000_fraise_padded_v5.wav"},
+    {"line": 1, "speaker": "fraise", "raw": "001_fraise.wav", "padded": "001_fraise_padded_v5.wav"},
+    {"line": 2, "speaker": "avocat", "raw": "002_avocat.wav", "padded": "002_avocat_padded_v5.wav"},
+    {"line": 3, "speaker": "fraise", "raw": "003_fraise.wav", "padded": "003_fraise_padded_v5.wav"},
+    {"line": 4, "speaker": "fraise", "raw": "004_fraise.wav", "padded": "004_fraise_padded_v5.wav"},
+    {"line": 5, "speaker": "avocat", "raw": "005_avocat.wav", "padded": "005_avocat_padded_v5.wav"},
+    {"line": 6, "speaker": "avocat", "raw": "006_avocat.wav", "padded": "006_avocat_padded_v5.wav"},
+    {"line": 7, "speaker": "fraise", "raw": "007_fraise.wav", "padded": "007_fraise_padded_v5.wav"},
+    {"line": 8, "speaker": "avocat", "raw": "008_avocat.wav", "padded": "008_avocat_padded_v5.wav"},
+    {"line": 9, "speaker": "fraise", "raw": "009_fraise.wav", "padded": "009_fraise_padded_v5.wav"}
+  ],
+
+  "archived_audio": "_archive/ (30 files: pre-v5 padded WAVs, lastframes, old HD clean videos)"
+}

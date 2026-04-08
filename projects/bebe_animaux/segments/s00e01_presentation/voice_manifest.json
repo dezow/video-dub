@@ -1,0 +1,49 @@
+{
+  "episode": "s00e01_presentation",
+  "title": "Présentation des personnages",
+  "source_method": "qwen3_voicedesign",
+  "model": "Qwen3-TTS",
+  "language": "French",
+  "script": "scripts/script_s00e01_presentation.json",
+  "format": "scenes[].lines[] (4 scenes, 12 dialogue lines)",
+  "n_lines": 12,
+
+  "speakers": {
+    "kiwi": {
+      "voice_ref": "voice_ref_kiwi.wav",
+      "backend": "qwen3",
+      "temperature": 0.90,
+      "repetition_penalty": 1.05,
+      "seed": 510
+    },
+    "pepper": {
+      "voice_ref": "voice_ref_pepper.wav",
+      "backend": "qwen3",
+      "temperature": 1.1,
+      "repetition_penalty": 1.10,
+      "seed": 401
+    },
+    "luna": {
+      "voice_ref": "voice_ref_luna.wav",
+      "backend": "qwen3",
+      "temperature": 1.0,
+      "repetition_penalty": 1.05,
+      "seed": 402
+    },
+    "mango": {
+      "voice_ref": "voice_ref_mango.wav",
+      "backend": "qwen3",
+      "temperature": 1.10,
+      "repetition_penalty": 1.05,
+      "seed": 443
+    }
+  },
+
+  "variants": {
+    "s00e01_optionB_seeds": "Same content, different image seeds (12 PNGs)",
+    "s00e01_optionC_poses": "Different character poses (12 PNGs)",
+    "s00e01_presentation_hd": "HD variant with voice refs (64 files)"
+  },
+
+  "notes": "Voice refs defined here are shared across all episodes. LOCKED — never regenerate."
+}

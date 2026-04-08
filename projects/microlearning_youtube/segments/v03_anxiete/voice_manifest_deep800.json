@@ -1,0 +1,19 @@
+{
+  "source_method": "qwen3_clone_icl_chunked",
+  "ref_audio": "segments/voice_samples/ref_deep800_14s.wav",
+  "ref_text_file": "segments/voice_samples/ref_deep800_14s.txt",
+  "episode": "v03_anxiete",
+  "voice_name": "deep800",
+  "n_shots": 146,
+  "n_chunks": 9,
+  "full_text_chars": 6724,
+  "max_tokens_per_chunk": 2048,
+  "total_duration": 455.36,
+  "sample_rate": 24000,
+  "generated_at": "2026-04-07T22:40:31.011442",
+  "model": "Qwen3-TTS (via tts_qwen_clone.py ICL mode)",
+  "temperature": 0.9,
+  "repetition_penalty": 1.05,
+  "language": "French",
+  "trim_per_chunk_s": 0.4
+}

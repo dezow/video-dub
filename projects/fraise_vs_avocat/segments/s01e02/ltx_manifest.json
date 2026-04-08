@@ -1,0 +1,17 @@
+{
+  "episode": "s01e02",
+  "title": "Le Retour de la Mangue",
+  "model": "LTX Video (ltx_2.3_fp8, audio-conditioned)",
+  "format": "720x1280 (9:16 vertical)",
+  "generation_method": "old format (pre-confessionnal pipeline)",
+
+  "ltx_prompt": "Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.",
+
+  "n_segments": 23,
+  "naming_pattern": "{NNN}_{speaker}_ltx_hd.mp4",
+
+  "final_output": "output/s01e02_final.mp4",
+  "status": "in_progress (old format, à refaire selon notes de production)",
+
+  "notes": "Generated in early pipeline. Some segments have naming inconsistencies (e.g. 001_avocat.mp4 without _ltx suffix). HD and lastframe variants present."
+}

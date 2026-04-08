@@ -1,0 +1,54 @@
+{
+  "episode": "s01e01",
+  "title": "Le Secret de Kiwi",
+  "model": "LTX Video (ltx_2.3_fp8, audio-conditioned)",
+  "format": "720x1280 (9:16 vertical)",
+  "current_version": "v5-v8 (varies per line)",
+
+  "ltx_prompt_base": "Ultra-cute 3D kawaii baby animals with enormous sparkly anime eyes. Clay-like matte texture with rounded shapes. Soft pastel colors.",
+  "ltx_prompt_per_scene": "Stored in script_s01e01.json → scenes[].ltx_prompt",
+
+  "rules": [
+    "MAX 2 personnages visibles par image",
+    "Speaker = DOMINANT (plus grand, centré, bouche visible)",
+    "Autres personnages en fond (flous ou absents)",
+    "Static camera ONLY (no lateral movement)",
+    "Relay-frame quand même speaker continue",
+    "Répliques courtes 2-4s = meilleur résultat"
+  ],
+
+  "segments": [
+    {"line": 0, "speaker": "luna", "latest": "000_luna_ltx_v5.mp4"},
+    {"line": 1, "speaker": "luna", "latest": "001_luna_ltx_v5.mp4"},
+    {"line": 2, "speaker": "luna", "latest": "002_luna_ltx_v5.mp4"},
+    {"line": 3, "speaker": "luna", "latest": "003_luna_ltx_v5.mp4"},
+    {"line": 4, "speaker": "kiwi", "latest": "004_kiwi_ltx_v5.mp4"},
+    {"line": 5, "speaker": "luna", "latest": "005_luna_ltx_v5.mp4"},
+    {"line": 6, "speaker": "kiwi", "latest": "006_kiwi_ltx_v5.mp4"},
+    {"line": 7, "speaker": "pepper", "latest": "007_pepper_ltx_v5.mp4"},
+    {"line": 8, "speaker": "luna", "latest": "008_luna_ltx_v8.mp4", "notes": "v8 — many iterations for lip-sync"},
+    {"line": 9, "speaker": "mango", "latest": "009_mango_ltx_v7.mp4", "notes": "v7 — Mango intro, param experiments"},
+    {"line": 10, "speaker": "luna", "latest": "010_luna_ltx_v5.mp4"},
+    {"line": 11, "speaker": "pepper", "latest": "011_pepper_ltx_v5.mp4"},
+    {"line": 12, "speaker": "mango", "latest": "012_mango_ltx_v5.mp4"},
+    {"line": 13, "speaker": "kiwi", "latest": "013_kiwi_ltx_v9.mp4", "notes": "v9 — Kiwi confession, most iterated"},
+    {"line": 14, "speaker": "luna", "latest": "014_luna_ltx_v5.mp4"},
+    {"line": 15, "speaker": "luna", "latest": "015_luna_ltx_v5.mp4"}
+  ],
+
+  "heavily_iterated_lines": {
+    "line_8": "Luna emotional — v3→v8, lip-sync issues (wrong character animated)",
+    "line_9": "Mango intro — v6a/v6b/v6c/v7, speed/stress param experiments",
+    "line_13": "Kiwi confession to Luna — v5c→v9, fix_action: Kiwi foreground with obvious mouth"
+  },
+
+  "final_outputs": [
+    "output/s01e01_v8_final.mp4 (latest, 47M)",
+    "output/s01e01_v5_final.mp4",
+    "output/s01e01_v5_final_clean.mp4",
+    "output/s01e01_v3_selected_hd.mp4",
+    "output/s01e01_v3_hd_fixed.mp4"
+  ],
+
+  "archived_versions": "_archive/ (pre-v5 HD clean videos, old padded WAVs, old lastframes)"
+}

@@ -1,0 +1,125 @@
+{
+  "project": "fraise_vs_avocat",
+  "title": "Les Fruits de l'Amour",
+
+  "outputs": {
+    "fraise_vs_avocat_dialogue.mp4": {
+      "episode": "prototype",
+      "generated_at": "2026-03-31T01:26:00",
+      "notes": "First prototype dialogue video"
+    },
+
+    "s00e01_optionA_final.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionA (seeds originaux)",
+      "generated_at": "2026-04-01T03:39:00",
+      "source_segments": "s00e01_presentation/"
+    },
+    "s00e01_optionA_final_clean.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionA clean",
+      "generated_at": "2026-04-01T03:39:00"
+    },
+    "s00e01_optionA_hd.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionA HD",
+      "generated_at": "2026-04-01T05:16:00",
+      "source_segments": "s00e01_presentation_hd/"
+    },
+    "s00e01_optionA_hd_clean.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionA HD clean",
+      "generated_at": "2026-04-01T05:16:00"
+    },
+    "s00e01_optionA_hd_fixed.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionA HD fixed (latest)",
+      "generated_at": "2026-04-01T14:48:00",
+      "selected": true
+    },
+
+    "s00e01_optionB_final.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionB (different seeds)",
+      "generated_at": "2026-04-01T03:47:00",
+      "source_segments": "s00e01_optionB_seeds/"
+    },
+    "s00e01_optionB_final_clean.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionB clean",
+      "generated_at": "2026-04-01T03:47:00"
+    },
+    "s00e01_optionB_hd.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionB HD",
+      "generated_at": "2026-04-01T05:46:00",
+      "source_segments": "s00e01_optionB_seeds_hd/"
+    },
+    "s00e01_optionB_hd_clean.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionB HD clean",
+      "generated_at": "2026-04-01T05:46:00"
+    },
+    "s00e01_optionB_hd_fixed.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionB HD fixed (latest)",
+      "generated_at": "2026-04-01T14:48:00",
+      "selected": true
+    },
+
+    "s00e01_optionC_final.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionC (different poses)",
+      "generated_at": "2026-04-01T03:55:00",
+      "source_segments": "s00e01_optionC_poses/"
+    },
+    "s00e01_optionC_final_clean.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionC clean",
+      "generated_at": "2026-04-01T03:55:00"
+    },
+    "s00e01_optionC_hd.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionC HD",
+      "generated_at": "2026-04-01T06:17:00",
+      "source_segments": "s00e01_optionC_poses_hd/"
+    },
+    "s00e01_optionC_hd_clean.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionC HD clean",
+      "generated_at": "2026-04-01T06:17:00"
+    },
+    "s00e01_optionC_hd_fixed.mp4": {
+      "episode": "s00e01_presentation",
+      "variant": "optionC HD fixed (latest)",
+      "generated_at": "2026-04-01T14:48:00",
+      "selected": true
+    },
+
+    "s01e01_final.mp4": {
+      "episode": "s01e01",
+      "variant": "old format",
+      "generated_at": "2026-03-31T04:56:00",
+      "notes": "Pre-confessionnal pipeline, to be replaced"
+    },
+    "s01e01_confessionnal_hd.mp4": {
+      "episode": "s01e01",
+      "variant": "confessionnal v3/v5 HD (latest)",
+      "generated_at": "2026-04-02T17:50:00",
+      "source_segments": "s01e01/ (v5 segments)",
+      "selected": true
+    },
+
+    "s01e02_final.mp4": {
+      "episode": "s01e02",
+      "variant": "old format",
+      "generated_at": "2026-03-31T05:49:00",
+      "notes": "Old pipeline, status: in_progress (needs redo)"
+    }
+  },
+
+  "generation_logs": [
+    "s01e01_overnight.log",
+    "s01e02_overnight.log"
+  ]
+}

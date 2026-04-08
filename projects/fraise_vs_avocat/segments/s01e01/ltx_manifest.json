@@ -1,0 +1,36 @@
+{
+  "episode": "s01e01",
+  "title": "Le Confessionnal",
+  "model": "LTX Video (ltx_2.3_fp8, audio-conditioned)",
+  "format": "720x1280 (9:16 vertical)",
+  "current_version": "v5",
+
+  "ltx_prompt_template": "Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.",
+  "ltx_prompt_per_scene": "Stored in script_s01e01.json → scenes[].ltx_prompt",
+
+  "rules": [
+    "1 personnage par segment vidéo (JAMAIS les deux ensemble)",
+    "Relay-frame quand même speaker continue",
+    "Static camera, no lateral movement",
+    "Close-up face caméra du speaker actif",
+    "Répliques courtes 2-4s = meilleur résultat"
+  ],
+
+  "segments": [
+    {"line": 0, "speaker": "fraise", "hd": "000_fraise_ltx_hd.mp4", "v5": "000_fraise_ltx_v5.mp4"},
+    {"line": 1, "speaker": "fraise", "hd": "001_fraise_ltx_hd.mp4", "v5": "001_fraise_ltx_v5.mp4"},
+    {"line": 2, "speaker": "avocat", "hd": "002_avocat_ltx_hd.mp4", "v5": "002_avocat_ltx_v5.mp4"},
+    {"line": 3, "speaker": "fraise", "hd": "003_fraise_ltx_hd.mp4", "v5": "003_fraise_ltx_v5.mp4"},
+    {"line": 4, "speaker": "fraise", "hd": "004_fraise_ltx_hd.mp4", "v5": "004_fraise_ltx_v5.mp4"},
+    {"line": 5, "speaker": "avocat", "hd": "005_avocat_ltx_hd.mp4", "v5": "005_avocat_ltx_v5.mp4"},
+    {"line": 6, "speaker": "avocat", "hd": "006_avocat_ltx_hd.mp4", "v5": "006_avocat_ltx_v5.mp4"},
+    {"line": 7, "speaker": "fraise", "hd": "007_fraise_ltx_hd.mp4", "v5": "007_fraise_ltx_v5.mp4"},
+    {"line": 8, "speaker": "avocat", "hd": "008_avocat_ltx_hd.mp4", "v5": "008_avocat_ltx_v5.mp4"},
+    {"line": 9, "speaker": "fraise", "hd": "009_fraise_ltx_hd.mp4", "v5": "009_fraise_ltx_v5.mp4"}
+  ],
+
+  "final_output": "output/s01e01_confessionnal_hd.mp4",
+  "archived_versions": "_archive/ (pre-v5 HD clean videos + lastframes)",
+
+  "notes": "v5 is the latest iteration. Pre-v5 assets archived in _archive/. HD variants are higher resolution versions of the same generation."
+}

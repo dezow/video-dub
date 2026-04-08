@@ -1,0 +1,29 @@
+{
+  "episode": "s01e02",
+  "title": "Le Retour de la Mangue",
+  "source_method": "qwen3_voicedesign + clone",
+  "model": "Qwen3-TTS",
+  "language": "French",
+  "script": "script_s01e02.json",
+  "format": "lines[] (23 dialogue lines, flat format)",
+  "n_lines": 23,
+
+  "speakers": {
+    "fraise": {
+      "voice_ref": "Shared from s00e01_presentation/voice_ref_fraise.wav",
+      "backend": "qwen3",
+      "temperature": 0.85,
+      "repetition_penalty": 1.10,
+      "seed": 200
+    },
+    "avocat": {
+      "voice_ref": "Shared from s00e01_presentation/voice_ref_avocat.wav",
+      "backend": "qwen3",
+      "temperature": 1.0,
+      "repetition_penalty": 1.05,
+      "seed": 300
+    }
+  },
+
+  "notes": "23 dialogue lines, rapid-fire exchange between fraise and avocat. Voice refs shared from s00e01 presentation episode. Generated in old format (pre-confessionnal pipeline)."
+}

@@ -1,0 +1,54 @@
+{
+  "source_method": "qwen3_clone",
+  "model": "Qwen3-TTS",
+  "author": "Julien Song",
+  "script": "script_julien_song.json",
+  "language": "French",
+  "voice_reference": "source_audio.wav",
+
+  "tts_params": {
+    "instruct": "A confident, warm French man in his early 30s. Authentic LinkedIn personal branding voice — thoughtful, slightly vulnerable but ultimately confident. Like someone giving a TED talk about finding their purpose.",
+    "seed": 700,
+    "temperature": 0.95,
+    "repetition_penalty": 1.05
+  },
+
+  "tts_versions": {
+    "tts_000.wav": {
+      "segment": 0,
+      "text": "Pendant des années, j'ai cru que la valeur d'un métier se mesurait à sa complexité intellectuelle...",
+      "generated_at": "2026-03-31T19:31:00"
+    },
+    "tts_001.wav": {
+      "segment": 1,
+      "text": "À l'époque, quand je voyais des humoristes...",
+      "generated_at": "2026-03-31T19:31:00"
+    },
+    "tts_000_padded.wav": {
+      "segment": 0,
+      "notes": "Padded with 1s silence for LTX sync",
+      "generated_at": "2026-03-31T19:59:00"
+    },
+    "narration.wav": {
+      "notes": "Full narration (all segments concatenated)",
+      "generated_at": "2026-03-31T15:32:00"
+    }
+  },
+
+  "ltx_versions": {
+    "seg_000.mp4": {"iteration": "v1", "generated_at": "2026-03-31T19:36:00"},
+    "seg_000_v2.mp4": {"iteration": "v2", "generated_at": "2026-03-31T19:53:00"},
+    "seg_000_v3_padded.mp4": {"iteration": "v3", "generated_at": "2026-03-31T20:04:00", "selected": true}
+  },
+
+  "ltx_params": {
+    "prompt": "The man is talking, giving a speech to camera. His mouth opens wide and closes rhythmically...",
+    "format": "vertical 720x1280 (9:16)",
+    "source_image": "selfie_ltx.png"
+  },
+
+  "final_outputs": {
+    "julien_first_half.mp4": {"generated_at": "2026-04-01T00:34:00"},
+    "julien_second_half.mp4": {"generated_at": "2026-04-01T00:39:00"}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "episode": "s01e02",
+  "title": "Episode 2",
+  "source_method": "qwen3_voicedesign + clone",
+  "model": "Qwen3-TTS",
+  "language": "French",
+  "script": "script_s01e02.json",
+  "format": "lines[] (26 dialogue lines, flat format)",
+  "n_lines": 26,
+
+  "speakers": {
+    "kiwi": {"backend": "qwen3", "temperature": 0.90, "repetition_penalty": 1.05, "seed": 510},
+    "pepper": {"backend": "qwen3", "temperature": 1.1, "repetition_penalty": 1.10, "seed": 401},
+    "luna": {"backend": "qwen3", "temperature": 1.0, "repetition_penalty": 1.05, "seed": 402},
+    "mango": {"backend": "qwen3", "temperature": 1.10, "repetition_penalty": 1.05, "seed": 443}
+  },
+
+  "voice_refs": "Shared from s00e01_presentation/ and s01e01/ (LOCKED)",
+  "naming_pattern": "{NNN}_{speaker}.wav (raw) / {NNN}_{speaker}_padded.wav (padded)",
+
+  "notes": "Generated in early pipeline. Single version for most lines. No metadata.json or selection.json created for this episode yet."
+}

@@ -1,0 +1,19 @@
+{
+  "channel": "F",
+  "model": "flux-2-klein-4b-fp8.safetensors",
+  "text_encoder": "qwen_3_4b.safetensors",
+  "vae": "flux2-vae.safetensors",
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "seed": 900,
+  "resolution": "1024x576",
+  "prompt_field": "klein_prompt",
+  "prompt_style": "Hand-crafted geometric stick-figure descriptions. Each visual element described as precise shapes with positions and expressions.",
+  "episode": "v04_confiance",
+  "n_shots": 115,
+  "generated_at": "2026-04-08T00:34:00",
+  "generation_range": "2026-04-08T00:34 to 2026-04-08T00:39",
+  "notes": "Prompts stored in script JSON under klein_prompt field for each shot."
+}

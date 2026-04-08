@@ -1,0 +1,71 @@
+{
+  "source_method": "qwen3_clone_icl",
+  "model": "Qwen3-TTS (via tts_qwen_clone.py ICL mode)",
+  "voice_reference": "voice_reference.wav",
+  "voice_reference_trimmed": "voice_reference_15s.wav",
+  "language": "French",
+  "author": "Mounir Laggoune",
+  "script": "script_mounir_laggoune.json",
+
+  "tts_versions": {
+    "tts_qwen3clone_full.wav": {
+      "method": "qwen3_clone",
+      "ref_audio": "voice_reference.wav",
+      "temperature": 0.95,
+      "repetition_penalty": 1.05,
+      "seed": 600,
+      "generated_at": "2026-04-01T15:11:00",
+      "notes": "Full text clone, first successful version"
+    },
+    "tts_qwen3clone_15s_full.wav": {
+      "method": "qwen3_clone",
+      "ref_audio": "voice_reference_15s.wav",
+      "temperature": 0.95,
+      "repetition_penalty": 1.05,
+      "seed": 600,
+      "generated_at": "2026-04-01T19:08:00",
+      "notes": "Using 15s trimmed reference"
+    },
+    "tts_qwen3clone_icl.wav": {
+      "method": "qwen3_clone_icl",
+      "ref_audio": "voice_reference_15s.wav",
+      "temperature": 0.95,
+      "repetition_penalty": 1.05,
+      "seed": 600,
+      "generated_at": "2026-04-02T12:27:00",
+      "notes": "ICL mode with ref-text transcription"
+    },
+    "tts_mounir_v2a_phrases.wav": {
+      "method": "qwen3_clone",
+      "ref_audio": "voice_reference_15s.wav",
+      "temperature": 0.95,
+      "repetition_penalty": 1.05,
+      "seed": 600,
+      "generated_at": "2026-04-02T15:10:00",
+      "notes": "Phrase-based segmentation approach"
+    },
+    "tts_mounir_v2a_padded.wav": {
+      "method": "qwen3_clone",
+      "ref_audio": "voice_reference_15s.wav",
+      "temperature": 0.95,
+      "repetition_penalty": 1.05,
+      "seed": 600,
+      "generated_at": "2026-04-02T15:22:00",
+      "notes": "v2a with 1s silence padding between segments — USED FOR FINAL VIDEO"
+    },
+    "tts_mounir_v2b_tirets.wav": {
+      "method": "qwen3_clone",
+      "ref_audio": "voice_reference_15s.wav",
+      "temperature": 0.95,
+      "repetition_penalty": 1.05,
+      "seed": 600,
+      "generated_at": "2026-04-02T15:11:00",
+      "notes": "Bullet-point text formatting approach"
+    }
+  },
+
+  "selected_tts": "tts_mounir_v2a_padded.wav",
+  "segmented_audio": "cut_segments/full_voice_mounir.wav",
+  "n_segments": 3,
+  "voice_timings": "cut_segments/voice_timings.json"
+}

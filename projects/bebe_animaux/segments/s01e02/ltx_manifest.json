@@ -1,0 +1,18 @@
+{
+  "episode": "s01e02",
+  "title": "Episode 2",
+  "model": "LTX Video (ltx_2.3_fp8, audio-conditioned)",
+  "format": "720x1280 (9:16 vertical)",
+
+  "ltx_prompt_source": "segments/s01e01/metadata.json → segments[].ltx_prompt (old format with multi-character prompts)",
+
+  "rules": [
+    "Same as s01e01 — 1 speaker dominant, static camera, relay-frames"
+  ],
+
+  "naming_pattern": "{NNN}_{speaker}_ltx_hd.mp4",
+  "n_segments": 26,
+
+  "final_output": "output/s01e02_final.mp4 (11M, single version)",
+  "status": "generated (old pipeline, less polished than s01e01)"
+}

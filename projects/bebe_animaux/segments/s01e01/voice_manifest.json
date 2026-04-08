@@ -1,0 +1,59 @@
+{
+  "episode": "s01e01",
+  "title": "Le Secret de Kiwi",
+  "source_method": "qwen3_voicedesign + clone",
+  "model": "Qwen3-TTS",
+  "language": "French",
+  "script": "script_s01e01.json",
+  "format": "scenes[].lines[] (8 scenes, 16 dialogue lines)",
+  "n_lines": 16,
+
+  "speakers": {
+    "kiwi": {
+      "voice_ref": "voice_ref_kiwi.wav",
+      "voice_ref_text": "Je... je sais que je suis petit. Mais c'est pas parce qu'on est petit qu'on peut pas aimer fort, hein?...",
+      "instruct": "A very small French boy, 7 years old. Slightly raspy boyish voice, speaks in a shy whisper. Not smooth or sweet — rough edges like a real child. Timid, hesitant, pauses often.",
+      "backend": "qwen3",
+      "temperature": 0.90,
+      "repetition_penalty": 1.05,
+      "seed": 510
+    },
+    "pepper": {
+      "voice_ref": "voice_ref_pepper.wav",
+      "instruct": "An angry little French boy, 10 years old, furious and jealous. Raspy childish voice, NOT feminine. Speaks fast when upset, almost yelling. Bratty, whiny, explosive temper.",
+      "backend": "qwen3",
+      "temperature": 1.1,
+      "repetition_penalty": 1.10,
+      "seed": 401
+    },
+    "luna": {
+      "voice_ref": "voice_ref_luna.wav",
+      "instruct": "A sweet, manipulative French girl, around 9 years old. Honeyed voice, singsong intonation, fake innocence. Giggly.",
+      "backend": "qwen3",
+      "temperature": 1.0,
+      "repetition_penalty": 1.05,
+      "seed": 402
+    },
+    "mango": {
+      "voice_ref": "voice_ref_mango.wav",
+      "voice_ref_text": "Salut. C'est sympa ici. Ça dépend. Il y a des gens intéressants ici?...",
+      "instruct": "A French boy, 12 years old. Childish voice full of swagger and confidence. Shows off but in a charming way. Boyish, NOT adult, NOT deep.",
+      "backend": "qwen3",
+      "temperature": 1.10,
+      "repetition_penalty": 1.05,
+      "seed": 443
+    }
+  },
+
+  "naming_pattern": "{NNN}_{speaker}.wav (raw) / {NNN}_{speaker}_padded_v5.wav (padded for LTX)",
+  "current_version": "v5 (audio), v5-v8 (LTX iterations per line)",
+
+  "special_variants": {
+    "line_9_mango": {
+      "files": ["009_mango_s55.wav", "009_mango_s60.wav", "009_mango_s70.wav"],
+      "notes": "Speed/stress parameter experiments for Mango's intro line"
+    }
+  },
+
+  "archived": "_archive/ (pre-v5 padded WAVs + old lastframes + old HD clean videos)"
+}
