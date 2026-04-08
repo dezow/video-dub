@@ -33,7 +33,8 @@
       "instruct": "An angry little French boy, 10 years old, furious and jealous. Raspy childish voice, NOT feminine at all, like a boy who just lost his favorite toy and is about to cry from rage. Speaks fast when upset, almost yelling. Bratty, whiny, explosive temper.",
       "temperature": 1.1,
       "repetition_penalty": 1.10,
-      "seed": 401
+      "seed": 401,
+      "voice_ref": "segments/s01e01/voice_ref_pepper.wav"
     },
     "luna": {
       "name": "Luna la lapine",
@@ -44,7 +45,8 @@
       "instruct": "A sweet, manipulative French girl, around 9 years old. Honeyed voice, singsong intonation, fake innocence. Giggly. Like a child who knows she is the center of attention and loves it.",
       "temperature": 1.0,
       "repetition_penalty": 1.05,
-      "seed": 402
+      "seed": 402,
+      "voice_ref": "segments/s01e01/voice_ref_luna.wav"
     },
     "mango": {
       "name": "Mango le renard",

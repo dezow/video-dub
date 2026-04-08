@@ -61,13 +61,16 @@ Le pipeline est toujours le même, dans cet ordre :
 5. Channels B (close-up cahier) : quand GPU libre, pas prioritaire
 6. Channels A + C : premier + dernier shot seulement
 
-### État actuel
-- **ep02 dopamine** : pilote technique, en cours de réécriture format long
-- **ep03 anxiété** (146 shots) : référence créative — ne pas modifier
-- **ep04 confiance** (115 shots) : script + images F complètes, review en cours
-- **ep05 procrastination** (122 shots) : script + prompts E/F complets
-- **ep06 sommeil** (130 shots) : script + prompts E/F complets
-- **ep07 mémoire** (130 shots) : script + prompts E/F complets
+### État actuel (mis à jour 08/04/2026)
+- **ep02 dopamine** (104 shots) : script long finalisé, 3/3 voix OK, images F à générer
+- **ep03 anxiété** (146 shots) : **RÉFÉRENCE** — ne pas modifier. F=146/146, E=35, 3/3 voix, 146/146 shots couverts
+- **ep04 confiance** (115 shots) : F=115/115, E=11 fallback, 3/3 voix OK
+- **ep05 procrastination** (122 shots) : F=122/122, 3/3 voix OK
+- **ep06 sommeil** (130 shots) : F=130/130, 3/3 voix OK
+- **ep07 mémoire** (130 shots) : F=130/130, 3/3 voix OK
+
+### Guide opérationnel
+Voir `CHECKLIST_PRODUCTION.md` pour le processus complet étape par étape (script → audio → images → review → assemblage).
 
 ## PRINCIPES FONDAMENTAUX
 
@@ -310,7 +313,7 @@ warm resonant timbre. Slightly faster pace than conversational, with natural emp
 [4:00-4:30]  CTA — 1 image finale (abonne-toi)
 ```
 
-**Total : ~25-30 images par vidéo de 4-5 min**
+**Total : 104-146 images par vidéo de 5+ min (1 image = 1 shot = 2-5s)**
 
 ## PIPELINE TECHNIQUE
 
@@ -403,7 +406,7 @@ Hyper-realistic 3D render, top-down view of an open spiral notebook on a clean w
 
 **Ordre de génération :** D complet → B complet → A/C (premier + dernier shot uniquement)
 
-**Format étendu (dynamique) :** Les scripts passent de ~24 à ~35-42 shots via découpage des répliques longues. Le rythme cible est 2-3s par image. Les versions 24-shot sont archivées mais la production utilise les versions étendues.
+**Format étendu (production) :** Les scripts font 104-146 shots (5+ minutes). Les anciennes versions 24/38/42 shots sont archivées en `_Nshots.json`. Le rythme cible est 2-3s par image.
 
 ### Templates de prompts Flux VALIDÉS
 
@@ -434,7 +437,10 @@ Pipeline pour une voix continue et naturelle (voir section VOIX pour le détail 
 7. Le résultat : voix continue sans changement de timbre entre shots
 
 **Outil** : `shared/audio_segmenter.py`
-**Script de production** : `scripts/batch/clone_icl_v02.py`
+**Script de production** : `scripts/batch/clone_icl_all.py --episode {ep}`
+
+**Manifests audio enrichis (08/04/2026) :**
+Chaque manifest inclut désormais : `model`, `temperature` (0.9), `repetition_penalty` (1.05), `language` (French), `trim_per_chunk_s` (0.4), en plus de `n_shots`, `n_chunks`, `full_text_chars`, `total_duration`, `sample_rate`.
 
 ## STYLO — RÈGLE DE PRÉSENCE (mise à jour 06/04/2026)
 

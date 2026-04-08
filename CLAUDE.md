@@ -27,7 +27,7 @@ Multi-project content production pipeline. Four project types: episode-based dia
 ├── 07_videowizard/              # Remotion video templates
 ├── 08_avatar/                   # MuseTalk face lip-sync
 ├── 09_echomimic/                # EchoMimic V2 semi-body avatar (draft)
-├── shared/                      # 22 shared modules (see below)
+├── shared/                      # 23 shared modules (see below)
 ├── scripts/generators/          # Content generation scripts
 ├── scripts/batch/               # Batch/overnight processing
 ├── projects/                    # All project data + configs + scripts + segments
@@ -74,7 +74,13 @@ bash launch_comfyui.sh
 # Dubbing pipeline
 python orchestrator.py --input video.mp4 --voice ref.wav --src-lang fr --tgt-lang en
 
-# Generators (now in scripts/)
+# Microlearning audio (Clone ICL — KILL ComfyUI first)
+python scripts/batch/clone_icl_all.py --episode v03_anxiete
+
+# Microlearning assembly
+python scripts/generators/assemble_microlearning.py --project microlearning_youtube --episode v03_anxiete --voice deep600
+
+# Generators
 python scripts/generators/generate_project.py --project bebe_animaux
 python scripts/generators/generate_linkedin.py --project julien_song
 ```
@@ -123,15 +129,17 @@ voice_refs = disco.get_voice_refs() # Character voice references
 | Project type | Images | Audio | Video |
 |-------------|--------|-------|-------|
 | Episode | `scene_{NN}_v{N}.png` | `{NNN}_{speaker}.wav` | `{NNN}_{speaker}_ltx_v{N}.mp4` |
-| Microlearning | `shot_{NN}_{style}_s{seed}.png` | `shot_{NN}_voice_{name}.wav` | — |
+| Microlearning | `shot_{NN}_flux_{CH}_s{seed}.png` (CH=A-F) | `full_voice_{name}.wav` (continuous) | — |
 | LinkedIn | `selfie.jpeg` / `selfie_ltx.png` | `tts_{backend}_full.wav` | `seg_{NNN}_ltx.mp4` |
 
 ## Model Cache
 
 ALL models in `workspace/.cache/`:
-- `comfyui/checkpoints/` — Flux 2 Dev, SDXL Turbo
+- `comfyui/checkpoints/` — Flux 2 Dev FP8, SDXL Turbo
+- `comfyui/diffusion_models/` — LTX video, Klein 4B (`flux-2-klein-base-4b-fp8.safetensors`)
+- `comfyui/clip/` — `qwen_3_4b.safetensors` (Klein text encoder)
+- `comfyui/vae/` — `flux2-vae.safetensors`
 - `comfyui/loras/` — DoodleRedmond, SketchStyle
-- `comfyui/diffusion_models/` — LTX video
 - `huggingface/` — Whisper, NLLB, Qwen3
 
 **Never download models to other locations.**
@@ -144,6 +152,9 @@ ALL models in `workspace/.cache/`:
 - **All model caches under `workspace/.cache/`** — respect disk constraints
 - **Test before commit** — verify viewer pages render correctly for ALL project types
 - **Viewer must auto-discover** — no manual path patching. If a new file exists, the viewer finds it.
+- **No text in image prompts** — text/labels/words are ALWAYS hallucinated by Flux/Klein. Digits (1, 2, 3) are OK.
+- **No clocks in image prompts** — clock hands are always hallucinated. Use hourglasses or calendars instead.
+- **GPU exclusivity** — never launch GPU tasks (TTS, ComfyUI) in background without explicit permission. Kill ComfyUI before TTS, and vice versa.
 
 ## LINEAGE (CRITICAL — read this every time)
 
@@ -159,13 +170,14 @@ ALL models in `workspace/.cache/`:
   - Does it match the CURRENT version of the script?
 
 ### How to maintain lineage:
-1. **Manifests** : `voice_manifest_{voice}.json` for every full TTS audio
-2. **Timings** : `voice_timings_{voice}.json` for every segmentation
-3. **Script match** : manifest `full_text_chars` MUST equal current script chars. If not, regenerate.
-4. **Prompts in scripts** : `flux_prompt`, `flux_prompt_B`, `flux_prompt_C` stored per-shot — the EXACT prompt sent to the model
-5. **Seeds in filenames** : `shot_01_flux_A.png` = seed 42, `_B` = seed 500, `_C` = seed 700
-6. **Style in scripts** : `flux_style_prefix/suffix`, `image_style_prefix/suffix` stored at script level
-7. **Pen description** : `pen_description` stored at script level
+1. **Voice manifests** : `voice_manifest_{voice}.json` with model, temperature, repetition_penalty, trim_per_chunk_s, full_text_chars
+2. **Image manifests** : `_channel_F_manifest.json`, `_channel_E_manifest.json` per episode (model, steps, CFG, seed, resolution)
+3. **Video manifests** : `ltx_manifest.json` per episode (iterations, depadded versions, relay technique)
+4. **Output manifests** : `output/output_manifest.json` per project (all final videos with dates and selection)
+5. **Script match** : manifest `full_text_chars` MUST equal current script chars. If not, regenerate.
+6. **Prompts in scripts** : `klein_prompt` (F), `flux_prompt_E` (E) stored per-shot — the EXACT prompt sent to the model
+7. **Seeds** : A=42, B=500, C=700, D/E/F=900
+8. **Deprecated manifests** : moved to `_archive/` subdirectory (never deleted)
 
 ### Before EVERY generation:
 - Verify manifest matches current script

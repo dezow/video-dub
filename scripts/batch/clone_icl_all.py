@@ -36,13 +36,13 @@ MAX_CHARS_PER_CHUNK = 800  # ~800 chars per chunk to avoid TTS hallucinations
 # Voice refs — all paths relative to ROOT
 VOICES = {
     "deep600": {
-        "ref": PROJECTS / "segments/v02_dopamine_24shots/_voice_tests/_ref_deep600_14s.wav",
+        "ref": PROJECTS / "segments/voice_samples/ref_deep600_14s.wav",
     },
     "deep800": {
         "ref": PROJECTS / "segments/voice_samples/ref_deep800_14s.wav",
     },
     "youtube500": {
-        "ref": PROJECTS / "segments/v02_dopamine_24shots/_voice_tests/_ref_youtube500_14s.wav",
+        "ref": PROJECTS / "segments/voice_samples/ref_youtube500_14s.wav",
     },
 }
 
