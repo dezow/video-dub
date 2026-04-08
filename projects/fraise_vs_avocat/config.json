@@ -21,8 +21,8 @@
   "speakers": {
     "fraise": {
       "name": "Fraise",
-      "character_card": "An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, and large expressive green cartoon eyes with long black eyelashes. Her body is humanoid female with red-tinted skin showing subtle seed texture. She wears a sparkly pink mini dress, gold hoop earrings, and pink high heels. Her face is very expressive and dramatic with a small cute nose.",
-      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, and large expressive green cartoon eyes with long black eyelashes. Humanoid female with red-tinted skin showing subtle seed texture. Sparkly pink mini dress, gold hoop earrings. She faces the camera directly, mouth open expressively. Background: blurred luxury reality TV set with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on fruit skin, professional studio lighting.",
+      "character_card": "An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings, pink stiletto heels, gold anklet bracelet. Her face is very expressive and dramatic with a small cute nose.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings, pink stiletto heels, gold anklet bracelet. She faces the camera directly, mouth open expressively. Background: blurred luxury reality TV set with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on fruit skin, professional studio lighting.",
       "image_seed": 555,
       "backend": "qwen3",
       "instruct": "A sensual, confident French woman in her mid 20s. Warm breathy voice with a seductive undertone, like a reality TV star who knows she is attractive. Clear Parisian French, expressive and dramatic but never shrill. Smooth vocal delivery with occasional playful inflections.",
@@ -32,14 +32,47 @@
     },
     "avocat": {
       "name": "Avocat",
-      "character_card": "An anthropomorphic avocado with a smooth dark green avocado-shaped head, a large round brown pit visible as a nose or forehead mark, and small confident brown eyes. His body is humanoid male, stocky and broad-shouldered with green-tinted skin. He wears a black leather biker jacket, gold chain necklace, and has aviator sunglasses pushed up on top of his head. He has a permanent charming smirk.",
-      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit as forehead mark, small confident brown eyes. Humanoid male, stocky and broad-shouldered with green-tinted skin. Black leather biker jacket, gold chain necklace, aviator sunglasses pushed up on head. He faces the camera with a charming smirk. Background: blurred luxury reality TV set with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on fruit skin, dramatic side lighting.",
+      "character_card": "An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit visible as forehead mark, small confident brown eyes. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Black leather biker jacket with gold studs, thick gold chain necklace, aviator sunglasses pushed up on head, small gold tooth visible when he smirks. Permanent charming smirk.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit as forehead mark, small confident brown eyes. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Black leather biker jacket with gold studs, thick gold chain necklace, aviator sunglasses pushed up on head, small gold tooth visible when he smirks. He faces the camera with a charming smirk. Background: blurred luxury reality TV set with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on fruit skin, dramatic side lighting.",
       "image_seed": 556,
       "backend": "qwen3",
       "instruct": "A smooth, deep French male voice, late 20s. Charming and manipulative. Reality TV player voice — calm under pressure, slightly condescending, with a seductive undertone. Slow, deliberate pacing. Sounds like someone who has rehearsed his excuses.",
       "temperature": 1.0,
       "repetition_penalty": 1.05,
       "seed": 300
+    },
+    "mangue": {
+      "name": "Mangue",
+      "character_card": "An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Tight gold lamé bodycon dress that barely reaches mid-thigh, chunky gold bracelets on both wrists, gold belly chain visible at the waist, platform gold heels. Lips always slightly parted in a pouty expression.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Tight gold lamé bodycon dress that barely reaches mid-thigh, chunky gold bracelets on both wrists, gold belly chain visible at the waist, platform gold heels. She faces the camera with a pouty confident expression. Background: blurred luxury reality TV set with warm golden and pink lighting. Hyper-detailed textures, subsurface scattering on fruit skin, glamorous lighting.",
+      "image_seed": 557,
+      "backend": "qwen3",
+      "instruct": "A husky, slow French woman's voice, mid 20s. Slightly exotic accent as if she just returned from Dubai. Every word is a purr, with suggestive pauses between sentences. Confident, materialistic, speaks about herself in the third person. Sensual and commanding.",
+      "temperature": 0.90,
+      "repetition_penalty": 1.08,
+      "seed": 400
+    },
+    "citron": {
+      "name": "Citron",
+      "character_card": "An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow, thin sarcastic mouth twisted in a smirk. Humanoid male body with pale yellow skin, lean but toned, narrow waist, slightly shorter than other characters. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear, phone always in hand. Posture slouched and unbothered.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow, thin sarcastic mouth twisted in a smirk. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear. He faces the camera with a sarcastic smirk. Background: blurred luxury reality TV set with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on fruit skin, casual cool lighting.",
+      "image_seed": 558,
+      "backend": "qwen3",
+      "instruct": "A young French man, 22 years old. Nasal, fast-paced voice like a YouTuber or streamer reacting live. Constantly sarcastic intonations, laughs at his own jokes. Says 'frère' and 'wallah' naturally. Energetic, chaotic, loyal. The comic relief narrator.",
+      "temperature": 0.95,
+      "repetition_penalty": 1.12,
+      "seed": 500
+    },
+    "cerise": {
+      "name": "Cerise",
+      "character_card": "An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth that always looks surprised. Humanoid female body with dark red tinted glossy skin, petite but curvy, generous proportions on a small frame, doll-like figure. White crop top with cherry print, red pleated mini skirt, white knee-high boots, small quilted red handbag.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth looking surprised. Humanoid female body with dark red tinted glossy skin, petite but curvy, doll-like figure. White crop top with cherry print, red pleated mini skirt, white knee-high boots. She faces the camera with wide innocent eyes. Background: blurred luxury reality TV set with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on glossy fruit skin, soft angelic lighting.",
+      "image_seed": 559,
+      "backend": "qwen3",
+      "instruct": "A young French woman, 21 years old. High-pitched, sweet, falsely innocent voice. Whispers her cruelties, goes high-pitched when pretending to be shocked. Giggles nervously after her own backstabs. Says 'oh mon dieu' every few sentences. The manipulative ingenue.",
+      "temperature": 0.80,
+      "repetition_penalty": 1.15,
+      "seed": 600
     }
   }
 }

@@ -1,0 +1,104 @@
+{
+  "episode": "s01e03",
+  "title": "Alliance Acide",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "COLD OPEN — Citron au confessionnal, annonce l'alliance avec Fraise.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, conspiratorial blue-green lighting. The confessional booth with black velvet curtains and pink neon CONFESSIONNAL sign. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow, thin sarcastic mouth twisted in a smirk. Humanoid male body with pale yellow skin, lean but toned, narrow waist. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear — he leans forward with both hands steepled together like a villain, eyes gleaming with mischief, a conspiratorial grin. Cool blue-green lighting. Strategic mastermind energy.",
+      "image_seed": 820,
+      "ltx_prompt": "The lemon man sits in the confessional with steepled hands and speaks conspiratorially to camera. His mouth opens and closes with visible lip movements synchronized with speech. His eyes gleam with mischief. He leans closer to camera. Cool blue-green neon lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Moi et Fraise, on a fait une alliance. Le pacte acide-sucre. En gros, elle apporte le drama, moi j'apporte les punchlines. No cap, on est inarretables."
+        },
+        {
+          "speaker": "citron",
+          "text": "Et ensemble on va presser ce noyau pourri d'avocat jusqu'a ce qu'il craque. Parce que frere, quand l'acide et le sucre se melangent, ca fait de la limonade. Et la limonade ca pique."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "ALLIANCE — Fraise face caméra sur la terrasse, explique le plan avec Citron.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, night terrace lighting with string lights. A luxury villa terrace at night with fairy string lights and the pool glowing blue in the background. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes narrowed with determination. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings — she sits on a white lounge chair, arms crossed, chin raised, plotting expression. Warm string light glow mixed with cool blue pool light. Strategic queen energy.",
+      "image_seed": 821,
+      "ltx_prompt": "The strawberry woman sits on the terrace lounge chair and speaks with determination to camera. Her mouth opens and closes with visible lip movements synchronized with speech. Her eyes are narrowed and focused. String lights twinkle behind her. Cool blue pool light in the background. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Le Citron, il est acide mais il est loyal. Et la loyaute dans cette villa, c'est plus rare qu'un avocat honnete. Donc on a un plan pour demasquer tout le monde."
+        },
+        {
+          "speaker": "fraise",
+          "text": "L'avocat croit qu'il peut tartiner son charme sur toutes les filles en meme temps. Mais moi je suis pas une toast. Je suis une fraise. Et les fraises, ca se venge."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "DOUBLE JEU CERISE — Cerise dans un couloir, rapporte les plans de Fraise à Avocat par téléphone.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin, dark secretive hallway lighting. A dark villa hallway with dim purple wall sconces. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large innocent round dark eyes with thick black lashes now narrowed slyly, small rosebud mouth whispering into a phone. White crop top with cherry print, red pleated mini skirt — she stands pressed against a wall, phone held to her ear, looking left and right nervously, whispering. Dark purple lighting. Double agent energy.",
+      "image_seed": 822,
+      "ltx_prompt": "The cherry woman stands against a dark hallway wall whispering into her phone. Her mouth opens and closes with visible lip movements synchronized with speech. She glances nervously left and right. The second cherry on her shoulder sways. Purple wall sconce lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Avocat, c'est Cerise. Oui oui ma jumelle dort. Ecoute, Fraise et le Citron ils preparent un truc contre toi. Ils veulent te presser jusqu'au noyau."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Moi j'te previens parce que je suis gentille hein. Enfin, c'est ma jumelle qui m'a dit de t'appeler. Tu me devras un service. Un gros service. Bisous confits."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "CONFESSIONNAL CERISE — Face caméra, joue la carte de l'innocence après son double jeu.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin, soft innocent pink lighting. The confessional booth. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry behind her shoulder with tiny closed eyes. Large innocent round dark eyes with thick black lashes wide open, small rosebud mouth in an exaggerated O of surprise, both hands pressed to her cheeks in fake shock. Soft innocent pink lighting. Fake innocence energy.",
+      "image_seed": 823,
+      "ltx_prompt": "The cherry woman sits in the confessional with hands pressed to her cheeks in fake shock. Her mouth opens and closes with visible lip movements synchronized with speech. Her eyes go wide with exaggerated innocence. She shakes her head slowly. Soft pink lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Oh mon dieu j'ai rien fait moi. C'est ma jumelle qui a appele l'avocat, pas moi. Moi je dormais. Ma jumelle elle est tres active la nuit, c'est pas pareil."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "DÉCOUVERTE — Fraise dans la cuisine la nuit, découvre Avocat et Mangue en train de 'faire du guacamole'.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, harsh kitchen fluorescent lighting. A luxury villa kitchen at 2am, stainless steel surfaces, dim overhead fluorescent light. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes now WIDE with shock and fury, jaw dropped. Humanoid female body with red-tinted skin, generous voluptuous curves. Sparkly pink mini dress, gold hoop earrings — she fills the frame, mouth open in absolute shock, one hand gripping the kitchen doorframe, eyes bulging. Harsh unflattering fluorescent lighting from above. Pure shock discovery energy.",
+      "image_seed": 824,
+      "ltx_prompt": "The strawberry woman stands in the kitchen doorway in shock. Her mouth opens and closes with visible lip movements synchronized with speech. Her eyes are wide with disbelief. She grips the doorframe. Harsh fluorescent kitchen lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Du guacamole. Ils sont en train de faire du guacamole. A deux heures du matin. Dans la cuisine. Avec les mains. Et des bougies. Du guacamole aux chandelles."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Non mais serieusement, ils prennent les gens pour des confitures dans cette villa ou quoi ? Ca fait trois jours qu'on est la et l'avocat il tartine deja ailleurs."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "CLOSE — Confessionnal Fraise, digère la scène, promet des représailles.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, cold determined lighting. The confessional booth with pink neon sign. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes now ice-cold and determined. Humanoid female body with red-tinted skin, generous voluptuous curves. Sparkly pink mini dress, gold hoop earrings — she sits with arms crossed, jaw clenched, looking at camera with cold fury and a tight vengeful smile. Cold blue-tinted lighting mixing with the pink neon. Ice queen revenge energy.",
+      "image_seed": 825,
+      "ltx_prompt": "The strawberry woman sits in the confessional with crossed arms and speaks with cold determination to camera. Her mouth opens and closes with visible lip movements synchronized with speech. Her eyes are ice-cold. Her jaw is clenched. A tight vengeful smile forms. Cold blue-pink lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Du guacamole. A deux heures du mat. Avec les mains. Oui oui, du guacamole. Et la Mangue elle avait du vert sur les levres. Comme par hasard."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Mais c'est pas grave. Parce que la prochaine fois que l'avocat veut faire sa cuisine, c'est moi qui vais lui montrer comment on presse un fruit. Jusqu'au noyau."
+        }
+      ]
+    }
+  ]
+}

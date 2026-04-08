@@ -1,0 +1,121 @@
+{
+  "episode": "s01e05",
+  "title": "Trahison Confite",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "COLD OPEN — Fraise au confessionnal, réalise la trahison de Cerise.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, cold bitter lighting. The confessional booth with black velvet curtains and pink neon CONFESSIONNAL sign. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes, expression of cold bitter realization. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings, gold anklet bracelet — she sits with one hand on her chest, eyes narrowed with betrayal, jaw tight, looking directly at camera with hurt determination. Cold blue-white lighting. Betrayed but unbroken energy.",
+      "image_seed": 840,
+      "ltx_prompt": "The strawberry woman sits in the confessional with one hand on her chest speaking to camera. Her mouth opens and closes with visible lip movements synchronized with speech. Her expression shifts between hurt and cold determination. Cold blue-white lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "J'ai cru que Cerise etait une alliee. Genre la petite cerise innocente qui fait jamais rien. Mais en vrai cette fille est confite. Confite dans le mensonge."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Et son noyau est aussi pourri que celui d'Avocat. Sauf qu'elle, elle sourit en te poignardant. Avec un sourire de confiture. Frere, je l'ai pas vu venir celle-la."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "PREUVE — Citron montre à Fraise les messages de Cerise sur son téléphone, dans le salon.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, dramatic evidence-reveal lighting. The villa living room, morning light through blinds creating stripe shadows. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes serious for once, thin mouth set in a grim line. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie — he holds up his phone screen toward camera, the screen glowing blue-white, his expression unusually serious and angry. Morning stripe lighting through blinds. Evidence drop energy.",
+      "image_seed": 841,
+      "ltx_prompt": "The lemon man holds up his phone toward camera and speaks with unusual seriousness. His mouth opens and closes with visible lip movements synchronized with speech. His expression is grim and angry. Phone screen glows. Morning light through blinds. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Fraise, regarde. La Cerise, elle te balance depuis le debut. Genre CHAQUE conversation qu'on a eue, elle l'a screenshot et envoyee a l'Avocat. Chaque. Mot."
+        },
+        {
+          "speaker": "citron",
+          "text": "Et la meilleure partie, regarde le dernier message. Elle lui dit, je cite, l'alliance acide-sucre c'est du pipeau, Fraise elle est trop naive. NAIVE. Wallah j'en peux plus."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "CONFRONTATION — Fraise confronte Cerise dans la cuisine, face à face.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, harsh confrontational overhead lighting. The villa kitchen, bright white overhead lights. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes blazing with cold fury, jaw clenched. Humanoid female body with red-tinted skin, generous voluptuous curves. Sparkly pink mini dress, gold hoop earrings — she leans forward aggressively, one finger pointed at camera as if pointing at Cerise, eyes burning. Harsh overhead kitchen lighting. Takedown energy.",
+      "image_seed": 842,
+      "ltx_prompt": "The strawberry woman points aggressively at camera and speaks with cold fury. Her mouth opens and closes with visible lip movements synchronized with speech. She leans forward with each accusation. Her pointed finger jabs the air. Harsh overhead lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "T'es pas une cerise, t'es une prune. Une grosse prune. Tu joues les innocentes avec ta jumelle qui existe meme pas et tu balances tout le monde dans le dos."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Tu voulais ma place ? Tu voulais etre la reine des fruits ? Bah mange ta confiture toute seule cherie parce que dans cette villa, y'a qu'une fraise, et c'est moi."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "CONFESSIONNAL CERISE — En faux pleurs, essaie l'excuse de la jumelle une dernière fois.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin, dramatic crying lighting. The confessional booth. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry behind her shoulder with tiny closed eyes. Large innocent round dark eyes now glistening with fake tears, rosebud mouth trembling, both hands pressed together in a pleading prayer gesture. Dramatic single tear running down her glossy red cheek. Warm sympathetic lighting. Crocodile tears energy.",
+      "image_seed": 843,
+      "ltx_prompt": "The cherry woman sits in the confessional with pleading hands, fake crying, speaking to camera. Her mouth opens and closes with visible lip movements synchronized with speech. A tear rolls down her cheek. Her lips tremble. The second cherry seems unmoved. Warm lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Oh mon dieu mais c'est ma jumelle qui a envoye ces messages, pas moi. Moi j'aurais jamais fait ca. Ma jumelle elle a un caractere difficile, je la controle pas."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "CONFESSIONNAL CITRON — Détruit l'excuse de la jumelle avec sarcasme.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, bright sardonic lighting. The confessional booth. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with both eyebrows raised in disbelief, thin sarcastic mouth open in an incredulous laugh. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie — he leans back, both hands up in a what-the-heck gesture, laughing incredulously. Bright sharp lighting. Peak sarcasm energy.",
+      "image_seed": 844,
+      "ltx_prompt": "The lemon man leans back in the confessional laughing incredulously and speaking to camera. His mouth opens and closes with visible lip movements synchronized with speech. Both hands raised in disbelief. He laughs, then gets serious. Bright lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "La jumelle. ELLE A PAS DE JUMELLE. C'est une cerise avec un deuxieme cherry deco, wallah j'en peux plus de cette villa. La meuf accuse un fruit endormi sur son epaule."
+        },
+        {
+          "speaker": "citron",
+          "text": "C'est comme si moi je disais c'est mon zeste qui a fait ca, pas moi. Frere. Son zeste. C'est le meme fruit. J'suis acide et meme moi je trouve ca gros."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "BOMBE — Cerise, acculée, balance le secret de Fraise à tout le monde.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin, dramatic red emergency lighting. The villa living room, all lights shifted to red alert mode. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry behind her shoulder now with one eye cracked open. Large dark eyes no longer innocent but cold and calculating, rosebud mouth twisted in a vindictive snarl. White crop top, red mini skirt — she stands defiantly, arms spread wide, screaming at everyone. Red dramatic lighting. Nuclear option energy.",
+      "image_seed": 845,
+      "ltx_prompt": "The cherry woman stands defiantly with arms spread and speaks loudly to camera. Her mouth opens and closes with visible lip movements synchronized with speech. Her expression is vindictive. The second cherry has one eye cracked open. Red emergency lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Ah oui ? Je suis une prune ? Bah alors parlons de la fraise qui a embrasse un kiwi trois jours avant d'arriver dans cette villa. Un KIWI. Avec sa peau poilue et tout."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Ca c'est ton noyau intact Fraise ? T'as croquer un kiwi en douce et tu viens me faire la morale ? Oh mon dieu. Le jus coule des deux cotes apparemment."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "CLOSE — Confessionnal Avocat, sous le choc de la révélation sur Fraise.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, stunned blue-white lighting. The confessional booth. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit visible as forehead mark, small confident brown eyes now WIDE open in shock, mouth hanging open. Stocky broad-shouldered humanoid male body with green-tinted skin. Black leather biker jacket with gold studs, thick gold chain — he leans forward with both hands on his knees, jaw dropped, staring at camera. Stunned blue-white lighting. Mind blown energy.",
+      "image_seed": 846,
+      "ltx_prompt": "The avocado man sits in the confessional leaning forward with jaw dropped, speaking to camera in shock. His mouth opens and closes with visible lip movements synchronized with speech. His eyes are wide. He leans back and runs a hand over his head. Stunned lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "Attendez. Fraise a fait QUOI avec un kiwi avant d'arriver ici ? Un kiwi ? Genre le petit fruit poilu la ? Mais c'est meme pas de saison !"
+        },
+        {
+          "speaker": "avocat",
+          "text": "Moi elle me reproche mon guacamole avec la Mangue et elle, elle a croquer un kiwi en cachette. Non mais cette villa c'est une salade de fruits geante et tout le monde a les mains dedans."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "episode": "s01e04",
+  "title": "La Nuit des Noyaux",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "COLD OPEN — Mangue au confessionnal, annonce la pool party. En maillot doré, formes généreuses.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm tropical golden lighting. The confessional booth with black velvet curtains and pink neon CONFESSIONNAL sign. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Gold metallic string bikini top, matching gold sarong wrapped low on the hips showing the gold belly chain, chunky gold bracelets. She sits confidently, one hand running through imaginary hair, chin tilted up, sultry pouty expression. Warm tropical golden spotlight. Pool party goddess energy.",
+      "image_seed": 830,
+      "ltx_prompt": "The mango woman sits in the confessional in a gold bikini and speaks slowly to camera. Her mouth opens and closes with visible lip movements synchronized with speech. She tilts her chin up confidently. Her gold jewelry catches the warm light. Sultry expression. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Ce soir c'est pool party. Mangue a mis son maillot le plus tropical. J'ai pas fait mon BBL pour rester au bord de la piscine hein."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Mon nectar, il se deguste au clair de lune. Et ce soir, Mangue va montrer a cette villa ce que c'est qu'un fruit vraiment mur. Vraiment, vraiment mur."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "POOL PARTY — Avocat au bord de la piscine, réagit à l'arrivée de Mangue en maillot.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, neon pool party lighting blue pink and gold. A luxury villa pool at night with underwater LED lights glowing turquoise blue, tiki torches burning orange, and pink neon pool lights. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit visible as forehead mark, small confident brown eyes now wide and glazed. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest, wearing a black tank top and gold chain. He stands at the pool edge, mouth slightly open, a champagne glass tilting in his hand about to spill, staring at something off-camera with a dumbstruck expression. Blue pool light reflecting on his face. Completely mesmerized energy.",
+      "image_seed": 831,
+      "ltx_prompt": "The avocado man stands at the pool edge staring off-camera with a dumbstruck expression. His mouth opens and closes with visible lip movements synchronized with speech. His champagne glass tilts dangerously. His eyes are glazed. Pool lights reflect on his face. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "Oh. Oh la la. Je crois que mon noyau vient de fondre. La Mangue en maillot dore c'est genre, c'est comme si le soleil avait mis un bikini. Mon cremeux est en surchauffe."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "FRAISE OBSERVE — Fraise de loin, bras croisés, commente la scène avec dégoût.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, cool blue-tinted pool lighting. The pool party in the background, blurred. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes narrowed with disdain. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Red bikini top with gold accents, pink sarong, gold hoop earrings, gold anklet — she stands with arms crossed tightly, jaw clenched, looking at something off-camera with absolute disdain. Cool blue pool light on her face. Jealous rage energy.",
+      "image_seed": 832,
+      "ltx_prompt": "The strawberry woman stands with crossed arms and speaks with disdain to camera. Her mouth opens and closes with visible lip movements synchronized with speech. Her eyes are narrowed with contempt. She shakes her head slowly. Cool blue pool lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Elle fait sa mangue trop mure, c'est dead. Genre elle debarque en maillot dore comme si c'etait la finale de Miss Fruits et l'avocat il bave. Litteralement. Du jus vert."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Mon nectar a moi il brille pas dans le noir mais au moins il est authentique. Pas besoin de BBL quand t'as du vrai jus. C'est ca qu'ils comprennent pas."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "CONFRONTATION — Mangue face caméra, répond à Fraise avec un sourire dévastateur.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm golden confrontational lighting. Poolside at night. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow, now with a devastating amused smile. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure. Gold metallic bikini top, chunky gold bracelets — she fills the frame, chin tilted down slightly, looking up at camera through her lashes with a devastating smile, one eyebrow raised. Warm golden light. Killer comeback energy.",
+      "image_seed": 833,
+      "ltx_prompt": "The mango woman speaks with a devastating amused smile directly at camera. Her mouth opens and closes with visible lip movements synchronized with speech. She raises one eyebrow. Her eyes look up through her lashes. Golden light catches her jewelry. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Son nectar premium il interesse personne qu'elle dit ? C'est marrant, son mec il dit le contraire. Enfin, l'ex de son mec. Enfin, le futur ex. Bref. Il aime le premium."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "CONFESSIONNAL AVOCAT — Avocat essaie de minimiser, se justifie lamentablement.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, harsh unflattering lighting. The confessional booth. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit visible as forehead mark, small confident brown eyes darting left and right. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms. Black tank top, thick gold chain — he scratches the back of his head nervously, forced innocent expression, multiple beads of sweat on his forehead. Harsh lighting. Pathetic excuse energy.",
+      "image_seed": 834,
+      "ltx_prompt": "The avocado man sits in the confessional scratching his head nervously and speaking to camera. His mouth opens and closes with visible lip movements synchronized with speech. His eyes dart sideways. Beads of sweat visible. He shrugs helplessly. Harsh lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "Moi ? J'ai rien fait. J'ai juste apprecie la vue. C'est la nature frere, un avocat ca murit au soleil. Et le soleil ce soir, il etait en maillot dore."
+        },
+        {
+          "speaker": "avocat",
+          "text": "C'est pas de ma faute si mon noyau reagit a la chaleur tropicale. C'est biologique. C'est de la science. J'y peux rien si je suis un fruit a sang chaud."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "LE CHOC — Cerise embrasse Avocat par surprise au bord de la piscine. Cerise face caméra juste après.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin, flash-like shocking bright lighting. Poolside. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder with tiny closed eyes. Large innocent round dark eyes now with a triumphant glint, small rosebud mouth curved in a satisfied smirk, one hand touching her own lips as if she just kissed someone. White crop top, red mini skirt now slightly wet from pool splash. Bright flash-like lighting as if caught on camera. Calculated ambush energy.",
+      "image_seed": 835,
+      "ltx_prompt": "The cherry woman stands poolside touching her lips with a satisfied smirk and speaks to camera. Her mouth opens and closes with visible lip movements synchronized with speech. She touches her lips triumphantly. The second cherry seems to peek with one eye. Bright flash lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Oups. J'ai croquer l'avocat. C'est sorti tout seul, ma jumelle m'a poussee. Il a un gout de guacamole menthole c'est, comment dire, surprenant."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Oh mon dieu j'espere que personne a vu ca. Enfin sauf les cameras. Et toute la villa. Et la production. Et les telespectateurs. Bon ok tout le monde a vu."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "CLOSE — Confessionnal Fraise, sous le choc total, ne comprend pas la trahison de Cerise.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, dramatic red and white lighting. The confessional booth. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes WIDE open in absolute shock, jaw completely dropped. Humanoid female body with red-tinted skin, generous voluptuous curves. Sparkly pink mini dress, gold hoop earrings — she fills the tight frame, mouth agape, both hands pressed to the sides of her face in a Home Alone shocked pose. Dramatic red and white flash lighting. Total shock energy.",
+      "image_seed": 836,
+      "ltx_prompt": "The strawberry woman sits in the confessional in absolute shock with hands on her face. Her mouth opens and closes with visible lip movements synchronized with speech. Her eyes are impossibly wide. She drops her hands in disbelief. Dramatic red-white lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Attends. La CERISE ? La petite cerise toute pure avec sa jumelle muette ? Elle vient de CROQUER mon mec devant toute la villa ?!"
+        },
+        {
+          "speaker": "fraise",
+          "text": "Son noyau intact mon oeil. Cette fille est pas une cerise, c'est une grenade. Et elle vient de degoupiller au milieu de ma pool party. Ca va saigner du jus."
+        }
+      ]
+    }
+  ]
+}
