@@ -1038,7 +1038,12 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
             displayed_ver = versions[active_idx][0] if versions else ""
             v = get_verdict(tracking, tracking_episode, line_idx, letter, "video")
             verdict_ver = line_trk.get(f"verdict_{letter}_video_version", "")
-            initial_verdict = v if (v and (not verdict_ver or not displayed_ver or verdict_ver == displayed_ver)) else ""
+            # Show verdict if: no version tracking (old entries), or version matches displayed
+            # Normalize: v5c == v5_clean == v5 (same base version)
+            def _ver_base(ver):
+                return re.sub(r"_?clean$|c$", "", ver) if ver else ""
+            ver_match = (not verdict_ver) or (not displayed_ver) or (_ver_base(verdict_ver) == _ver_base(displayed_ver))
+            initial_verdict = v if (v and ver_match) else ""
 
             vid_cards += _html_variant_card(
                 rel_path=versions[active_idx][1] if versions else "",
@@ -1320,32 +1325,53 @@ def list_projects() -> list:
             })
         scripts.sort(key=lambda s: s["sort_key"])
 
+        # Load tracking.json for verdicts
+        tracking_path = pdir / "tracking.json"
+        tracking = {}
+        if tracking_path.exists():
+            try:
+                tracking = json.loads(tracking_path.read_text(encoding="utf-8")).get("episodes", {})
+            except Exception:
+                pass
+
         # Build per-episode asset details
         seg_dir = pdir / "segments"
-        episode_assets = {}  # ep_key -> {channels, voices, videos, ...}
+        episode_assets = {}
         is_microlearning = pdir.name == "microlearning_youtube"
 
         if seg_dir.exists():
             for sdir in sorted(seg_dir.iterdir()):
                 if not sdir.is_dir() or sdir.name.startswith("_") or sdir.name == "voice_samples":
                     continue
-                # Skip 24shots/HD/option dirs for cleaner mapping
                 if "_24shots" in sdir.name or "_hd" in sdir.name or "optionB" in sdir.name or "optionC" in sdir.name:
                     continue
 
                 ep_name = sdir.name
                 info = {"dir": ep_name}
 
+                # Get verdicts for this episode
+                ep_tracking = tracking.get(ep_name, {}).get("lines", {})
+
                 if is_microlearning:
-                    # Per-channel image counts
                     channels = {}
+                    channels_approved = {}
                     for ch in "ABCDEF":
                         n = len(list(sdir.glob(f"shot_*_flux_{ch}*.png")))
                         if n:
                             channels[ch] = n
+                            approved = sum(1 for v in ep_tracking.values()
+                                           if v.get(f"verdict_{ch}_image") == "approved")
+                            channels_approved[ch] = approved
                     info["channels"] = channels
+                    info["channels_approved"] = channels_approved
                     info["n_images"] = sum(channels.values())
-                    # Active voices: only the 3 production voices, current version
+                    # Check cross-channel coverage: each shot has at least one approved image
+                    shots_covered = 0
+                    for line_id in ep_tracking:
+                        line_data = ep_tracking[line_id]
+                        if any(line_data.get(f"verdict_{ch}_image") == "approved" for ch in "ABCDEF"):
+                            shots_covered += 1
+                    info["shots_covered"] = shots_covered
                     production_voices = {"deep600", "deep800", "youtube500"}
                     active_voices = []
                     for vname in sorted(production_voices):
@@ -1356,12 +1382,29 @@ def list_projects() -> list:
                     info["n_voices"] = len(active_voices)
                 else:
                     info["n_images"] = len(list(sdir.glob("*.png")))
-                    info["n_voices"] = len([f for f in sdir.glob("*.wav")
-                                           if not f.name.startswith("voice_ref") and not f.name.startswith("_chunk")
-                                           and not f.name.startswith("_ref") and not f.name.endswith("_old24shots.wav")])
-                    info["n_videos"] = len(list(sdir.glob("*_ltx*.mp4")))
+                    n_vid = len(list(sdir.glob("*_ltx*.mp4")))
+                    info["n_videos"] = n_vid
+                    # Per-channel image verdicts
+                    img_channels = {}
+                    img_channels_approved = {}
+                    for ch in "ABC":
+                        total = sum(1 for v in ep_tracking.values() if v.get(f"verdict_{ch}_image") is not None)
+                        approved = sum(1 for v in ep_tracking.values() if v.get(f"verdict_{ch}_image") == "approved")
+                        if total:
+                            img_channels[ch] = total
+                            img_channels_approved[ch] = approved
+                    info["img_channels"] = img_channels
+                    info["img_channels_approved"] = img_channels_approved
+                    # Video verdicts
+                    vid_total = sum(1 for v in ep_tracking.values() if v.get("verdict_A_video") is not None)
+                    vid_approved = sum(1 for v in ep_tracking.values()
+                                       if v.get("verdict_A_video") == "approved")
+                    vid_passable = sum(1 for v in ep_tracking.values()
+                                       if v.get("verdict_A_video") == "passable")
+                    info["vid_total"] = vid_total
+                    info["vid_approved"] = vid_approved
+                    info["vid_passable"] = vid_passable
 
-                # Map episode dir name to script ep_key
                 m = re.match(r"(v\d+|s\d+e\d+)", ep_name)
                 ep_key = m.group(1) if m else ep_name
                 episode_assets[ep_key] = info
@@ -1377,32 +1420,43 @@ def list_projects() -> list:
     return projects
 
 
-def _progress_bar(current, total, color="#4ade80", width=60):
-    """Generate a tiny inline progress bar HTML."""
+def _progress_bar(current, total, width=50):
+    """Generate a tiny inline progress bar with auto color (green=complete, yellow=partial, empty=0)."""
     if total == 0:
-        return ""
+        return '<span class="prog-wrap prog-empty" style="width:{w}px"><span class="prog-text">—</span></span>'.format(w=width)
     pct = min(100, round(100 * current / total))
-    return (f'<span class="prog-wrap" style="width:{width}px" title="{current}/{total}">'
+    if current >= total:
+        color = "#4ade80"
+        border = "#22543d"
+    elif current > 0:
+        color = "#fbbf24"
+        border = "#78350f"
+    else:
+        return f'<span class="prog-wrap prog-zero" style="width:{width}px" title="0/{total}"><span class="prog-text">0/{total}</span></span>'
+    return (f'<span class="prog-wrap" style="width:{width}px;border-color:{border}" title="{current}/{total}">'
             f'<span class="prog-fill" style="width:{pct}%;background:{color}"></span>'
             f'<span class="prog-text">{current}/{total}</span></span>')
 
 
-def _channel_pills(channels, total_shots):
-    """Generate per-channel pill badges for microlearning images."""
+def _channel_pills(channels, channels_approved, total_shots):
+    """Generate per-channel pill badges showing approved/total for microlearning images."""
     pills = []
     for ch in "ABCDEF":
         n = channels.get(ch, 0)
         if n == 0:
             continue
+        approved = channels_approved.get(ch, 0)
         cls = "ch-pill"
-        if n >= total_shots:
+        if approved >= n:
             cls += " ch-full"
-        pills.append(f'<span class="{cls}" title="Channel {ch}: {n}/{total_shots}"><b>{ch}</b> {n}</span>')
+        elif approved > 0:
+            cls += " ch-partial"
+        pills.append(f'<span class="{cls}" title="Channel {ch}: {approved} approved / {n} generated"><b>{ch}</b> {approved}/{n}</span>')
     return " ".join(pills) if pills else '<span class="ch-none">—</span>'
 
 
 def generate_index_html(projects: list) -> str:
-    """Generate the project index page with tabular layout and per-episode asset details."""
+    """Generate the project index page with unified tabular layout and per-episode asset details."""
     project_groups = {
         "microlearning_youtube": "YouTube Micro-Learning",
         "bebe_animaux": "TikTok Dialogue",
@@ -1415,149 +1469,138 @@ def generate_index_html(projects: list) -> str:
         group_label = project_groups.get(p["id"], "Autre")
         ep_assets = p.get("episode_assets", {})
 
-        # Group scripts by episode prefix
         ep_groups = {}
         for s in p["scripts"]:
             m = re.match(r"(v\d+|s\d+e\d+)", s["name"])
-            ep_key = m.group(1) if m else "other"
+            ep_key = m.group(1) if m else s["name"]
             ep_groups.setdefault(ep_key, []).append(s)
 
-        if p.get("is_microlearning"):
-            # Detailed per-episode table for microlearning
-            rows_html = ""
-            total_shots_all = 0
-            total_img_all = 0
-            total_voices_all = 0
-            for ep_key in sorted(ep_groups.keys()):
-                group = ep_groups[ep_key]
-                main = sorted(group, key=lambda x: len(x["name"]))[0]
-                topic = (main.get("title") or main["name"]).split("(")[0].split("—")[0].strip()
-                if len(topic) > 35:
-                    topic = topic[:32] + "..."
-                n_shots = main["n_lines"]
-                total_shots_all += n_shots
+        rows_html = ""
+        for ep_key in sorted(ep_groups.keys()):
+            group = ep_groups[ep_key]
+            main = sorted(group, key=lambda x: len(x["name"]))[0]
+            topic = (main.get("title") or main["name"]).split("(")[0].split("—")[0].strip()
+            if len(topic) > 35:
+                topic = topic[:32] + "..."
+            n_content = main["n_lines"]
+            assets = ep_assets.get(ep_key, {})
+            link_class = "ep-link ep-s00" if main.get("is_s00") else "ep-link"
+            # For non-episode keys (linkedin speakers), use sequential numbering
+            ep_label = ep_key.upper()
+            if not re.match(r"(v\d+|s\d+e\d+)", ep_key):
+                ep_idx = sorted(ep_groups.keys()).index(ep_key) + 1
+                ep_label = str(ep_idx)
 
-                assets = ep_assets.get(ep_key, {})
+            # Common: video column
+            n_vid = assets.get("n_videos", 0)
+            vid_ok = assets.get("vid_approved", 0)
+            vid_pass = assets.get("vid_passable", 0)
+            vid_total = assets.get("vid_total", 0)
+            if n_vid or vid_total:
+                vid_bar = _progress_bar(vid_ok, n_content, width=48)
+            else:
+                vid_bar = '<span class="ch-none">—</span>'
+
+            if p.get("is_microlearning"):
+                unit = "shots"
                 channels = assets.get("channels", {})
+                channels_approved = assets.get("channels_approved", {})
                 voices = assets.get("voices", [])
-                n_img = assets.get("n_images", 0)
-                total_img_all += n_img
-                total_voices_all += len(voices)
+                shots_covered = assets.get("shots_covered", 0)
 
-                # Voice progress: X/3
-                voice_bar = _progress_bar(len(voices), 3, color="#fbbf24", width=44)
+                shots_cls = "col-shots shots-ok" if shots_covered >= n_content > 0 else "col-shots"
+                images_html = _channel_pills(channels, channels_approved, n_content)
+                voice_bar = _progress_bar(len(voices), 3, width=48)
 
-                # Channel F progress (primary)
-                n_f = channels.get("F", 0)
-                f_bar = _progress_bar(n_f, n_shots, color="#a78bfa", width=50)
-
-                link_class = "ep-link"
                 rows_html += (
                     f'<tr>'
-                    f'<td class="col-ep"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="{link_class}">{ep_key.upper()}</a></td>'
+                    f'<td class="col-ep"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="{link_class}">{ep_label}</a></td>'
                     f'<td class="col-title"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="title-link">{topic}</a></td>'
-                    f'<td class="col-shots">{n_shots}</td>'
-                    f'<td class="col-channels">{_channel_pills(channels, n_shots)}</td>'
-                    f'<td class="col-voices">{voice_bar}</td>'
+                    f'<td class="{shots_cls}">{n_content}</td>'
+                    f'<td class="col-detail">{images_html}</td>'
+                    f'<td class="col-progress">{voice_bar}</td>'
+                    f'<td class="col-progress">{vid_bar}</td>'
+                    f'<td class="col-date">{main["date"]}</td>'
+                    f'</tr>'
+                )
+            else:
+                unit = "lines" if main["format"] in ("lines", "scenes") else "seg"
+                img_channels = assets.get("img_channels", {})
+                img_channels_approved = assets.get("img_channels_approved", {})
+
+                detail_parts = []
+                for ch in "ABC":
+                    n_ch = img_channels.get(ch, 0)
+                    if not n_ch:
+                        continue
+                    ok_ch = img_channels_approved.get(ch, 0)
+                    cls = "ch-pill"
+                    if ok_ch >= n_ch:
+                        cls += " ch-full"
+                    elif ok_ch > 0:
+                        cls += " ch-partial"
+                    detail_parts.append(f'<span class="{cls}" title="Image {ch}: {ok_ch} approved / {n_ch} reviewed"><b>{ch}</b> {ok_ch}/{n_ch}</span>')
+                detail_html = " ".join(detail_parts) if detail_parts else '<span class="ch-none">—</span>'
+
+                content_cls = "col-shots shots-ok" if (vid_ok >= n_content and n_content > 0) else "col-shots"
+
+                rows_html += (
+                    f'<tr>'
+                    f'<td class="col-ep"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="{link_class}">{ep_label}</a></td>'
+                    f'<td class="col-title"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="title-link">{topic}</a></td>'
+                    f'<td class="{content_cls}">{n_content} <span class="unit">{unit}</span></td>'
+                    f'<td class="col-detail">{detail_html}</td>'
+                    f'<td class="col-progress"></td>'
+                    f'<td class="col-progress">{vid_bar}</td>'
                     f'<td class="col-date">{main["date"]}</td>'
                     f'</tr>'
                 )
 
-            sections_html += f"""
-            <div class="project-section">
-              <div class="project-header">
-                <div class="project-header-left">
-                  <h2>{p['title']}</h2>
-                  <span class="project-type">{group_label}</span>
-                </div>
-                <div class="project-header-right">
-                  <span class="badge badge-img">{total_img_all} img</span>
-                  <span class="badge badge-audio">{total_voices_all} voix</span>
-                </div>
-              </div>
-              <table class="ep-table ml-table">
-                <thead><tr>
-                  <th class="col-ep">Ep</th>
-                  <th class="col-title">Titre</th>
-                  <th class="col-shots">Shots</th>
-                  <th class="col-channels">Images (par channel)</th>
-                  <th class="col-voices">Voix</th>
-                  <th class="col-date">Modifié</th>
-                </tr></thead>
-                <tbody>{rows_html}</tbody>
-              </table>
-            </div>
-            """
+        # Header badges
+        total_content = sum(
+            sorted(ep_groups.get(ek, []), key=lambda x: len(x["name"]))[0]["n_lines"]
+            for ek in ep_groups
+        )
+        total_img = sum(a.get("n_images", 0) for a in ep_assets.values())
+        total_vid = sum(a.get("n_videos", 0) for a in ep_assets.values())
+        badges = [f'<span class="badge badge-ep">{len(ep_groups)} ep</span>']
+        if total_img:
+            badges.append(f'<span class="badge badge-neutral">{total_img} img</span>')
+        if total_vid:
+            badges.append(f'<span class="badge badge-neutral">{total_vid} vid</span>')
+
+        if p.get("is_microlearning"):
+            th_content = "Shots"
+            th_detail = "Images (approved/generated)"
+            th_extra = "Voix"
         else:
-            # Compact table for dialogue/LinkedIn projects
-            rows_html = ""
-            n_img_total = sum(a.get("n_images", 0) for a in ep_assets.values())
-            n_wav_total = sum(a.get("n_voices", 0) for a in ep_assets.values())
-            n_vid_total = sum(a.get("n_videos", 0) for a in ep_assets.values())
+            th_content = "Contenu"
+            th_detail = "Images (approved/reviewed)"
+            th_extra = ""
 
-            for ep_key in sorted(ep_groups.keys()):
-                group = ep_groups[ep_key]
-                main = sorted(group, key=lambda x: len(x["name"]))[0]
-                topic = (main.get("title") or main["name"]).split("(")[0].split("—")[0].strip()
-                if len(topic) > 40:
-                    topic = topic[:37] + "..."
-
-                unit = "lines" if main["format"] in ("lines", "scenes") else "segments"
-                assets = ep_assets.get(ep_key, {})
-                n_img = assets.get("n_images", 0)
-                n_vid = assets.get("n_videos", 0)
-
-                asset_pills = ""
-                if n_img:
-                    asset_pills += f'<span class="mini-badge mb-img">{n_img} img</span>'
-                if n_vid:
-                    asset_pills += f'<span class="mini-badge mb-vid">{n_vid} vid</span>'
-                if not asset_pills:
-                    asset_pills = '<span class="ch-none">—</span>'
-
-                link_class = "ep-link ep-s00" if main.get("is_s00") else "ep-link"
-                rows_html += (
-                    f'<tr>'
-                    f'<td class="col-ep"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="{link_class}">{ep_key.upper()}</a></td>'
-                    f'<td class="col-title"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="title-link">{topic}</a></td>'
-                    f'<td class="col-count">{main["n_lines"]} <span class="unit">{unit}</span></td>'
-                    f'<td class="col-assets">{asset_pills}</td>'
-                    f'<td class="col-date">{main["date"]}</td>'
-                    f'</tr>'
-                )
-
-            badges = []
-            if n_img_total:
-                badges.append(f'<span class="badge badge-img">{n_img_total} img</span>')
-            if n_wav_total:
-                badges.append(f'<span class="badge badge-audio">{n_wav_total} audio</span>')
-            if n_vid_total:
-                badges.append(f'<span class="badge badge-video">{n_vid_total} vid</span>')
-            badges_html = " ".join(badges) if badges else '<span class="badge badge-empty">no assets</span>'
-
-            sections_html += f"""
-            <div class="project-section">
-              <div class="project-header">
-                <div class="project-header-left">
-                  <h2>{p['title']}</h2>
-                  <span class="project-type">{group_label}</span>
-                </div>
-                <div class="project-header-right">
-                  {badges_html}
-                </div>
-              </div>
-              <table class="ep-table">
-                <thead><tr>
-                  <th class="col-ep">Episode</th>
-                  <th class="col-title">Titre</th>
-                  <th class="col-count">Contenu</th>
-                  <th class="col-assets">Assets</th>
-                  <th class="col-date">Modifié</th>
-                </tr></thead>
-                <tbody>{rows_html or '<tr><td colspan="5" class="empty-row">Aucun script</td></tr>'}</tbody>
-              </table>
+        sections_html += f"""
+        <div class="project-section">
+          <div class="project-header">
+            <div class="project-header-left">
+              <h2>{p['title']}</h2>
+              <span class="project-type">{group_label}</span>
             </div>
-            """
+            <div class="project-header-right">{" ".join(badges)}</div>
+          </div>
+          <table class="ep-table">
+            <thead><tr>
+              <th class="col-ep">Ep</th>
+              <th class="col-title">Titre</th>
+              <th class="col-shots">{th_content}</th>
+              <th class="col-detail">{th_detail}</th>
+              <th class="col-progress">{th_extra}</th>
+              <th class="col-progress">Vidéo</th>
+              <th class="col-date">Modifié</th>
+            </tr></thead>
+            <tbody>{rows_html}</tbody>
+          </table>
+        </div>
+        """
 
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8">
@@ -1565,69 +1608,58 @@ def generate_index_html(projects: list) -> str:
 <style>
   * {{ margin: 0; padding: 0; box-sizing: border-box; }}
   body {{ font-family: 'Segoe UI', system-ui, sans-serif; background: #1a1a2e; color: #e0e0e0; padding: 24px 40px; }}
-  h1 {{ text-align: center; font-size: 1.6em; color: #fff; margin-bottom: 8px; }}
-  .subtitle {{ text-align: center; font-size: 0.85em; color: #666; margin-bottom: 28px; }}
-  .nav-bar {{ text-align: center; margin-bottom: 24px; }}
-  .nav-bar a {{ color: #58a6ff; text-decoration: none; font-size: 0.85em; padding: 5px 14px; border: 1px solid #30363d; border-radius: 6px; margin: 0 4px; transition: background 0.2s; }}
-  .nav-bar a:hover {{ background: #21262d; }}
+  h1 {{ text-align: center; font-size: 1.5em; color: #fff; margin-bottom: 6px; }}
+  .subtitle {{ text-align: center; font-size: 0.82em; color: #555; margin-bottom: 24px; }}
   .container {{ max-width: 1100px; margin: 0 auto; }}
 
-  .project-section {{ background: #16213e; border: 1px solid #334155; border-radius: 10px; margin-bottom: 20px; overflow: hidden; }}
-  .project-header {{ display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid #334155; background: #1a2744; }}
-  .project-header-left {{ display: flex; align-items: baseline; gap: 12px; }}
-  .project-header h2 {{ font-size: 1.15em; color: #fff; margin: 0; }}
-  .project-type {{ font-size: 0.72em; color: #6366f1; background: #1e1b4b; padding: 2px 8px; border-radius: 4px; font-weight: 600; white-space: nowrap; }}
-  .project-header-right {{ display: flex; gap: 6px; flex-shrink: 0; }}
+  .project-section {{ background: #16213e; border: 1px solid #334155; border-radius: 10px; margin-bottom: 18px; overflow: hidden; }}
+  .project-header {{ display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #334155; background: #1a2744; }}
+  .project-header-left {{ display: flex; align-items: baseline; gap: 10px; }}
+  .project-header h2 {{ font-size: 1.1em; color: #fff; margin: 0; }}
+  .project-type {{ font-size: 0.7em; color: #6366f1; background: #1e1b4b; padding: 2px 7px; border-radius: 4px; font-weight: 600; white-space: nowrap; }}
+  .project-header-right {{ display: flex; gap: 5px; flex-shrink: 0; }}
 
-  .badge {{ font-size: 0.72em; padding: 3px 8px; border-radius: 4px; font-weight: 600; }}
-  .badge-img {{ background: #1e3a1e; color: #4ade80; }}
-  .badge-audio {{ background: #3a2e1e; color: #fbbf24; }}
-  .badge-video {{ background: #1e2a3a; color: #60a5fa; }}
-  .badge-empty {{ background: #2a2a2a; color: #555; }}
+  .badge {{ font-size: 0.7em; padding: 2px 7px; border-radius: 4px; font-weight: 600; }}
+  .badge-ep {{ background: #1e1e3a; color: #818cf8; }}
+  .badge-neutral {{ background: #1e293b; color: #94a3b8; }}
 
-  .ep-table {{ width: 100%; border-collapse: collapse; }}
-  .ep-table thead th {{ font-size: 0.68em; color: #555; text-transform: uppercase; letter-spacing: 0.04em; text-align: left; padding: 7px 12px; border-bottom: 1px solid #283348; font-weight: 600; }}
+  .ep-table {{ width: 100%; border-collapse: collapse; table-layout: fixed; }}
+  .ep-table thead th {{ font-size: 0.66em; color: #555; text-transform: uppercase; letter-spacing: 0.04em; text-align: left; padding: 6px 10px; border-bottom: 1px solid #283348; font-weight: 600; }}
   .ep-table tbody tr {{ transition: background 0.15s; }}
   .ep-table tbody tr:hover {{ background: #1e293b; }}
-  .ep-table tbody td {{ padding: 7px 12px; border-bottom: 1px solid #1e293b; font-size: 0.85em; }}
+  .ep-table tbody td {{ padding: 6px 10px; border-bottom: 1px solid #1e293b; font-size: 0.84em; }}
   .ep-table tbody tr:last-child td {{ border-bottom: none; }}
 
-  .col-ep {{ width: 60px; }}
-  .col-shots {{ width: 50px; text-align: center; color: #94a3b8; font-weight: 600; }}
-  .col-count {{ width: 90px; text-align: right; color: #94a3b8; }}
-  .col-channels {{ }}
-  .col-voices {{ width: 60px; }}
-  .col-assets {{ }}
-  .col-date {{ width: 85px; text-align: right; color: #555; font-size: 0.78em; font-family: monospace; }}
-  .unit {{ font-size: 0.78em; color: #555; }}
+  .col-ep {{ width: 90px; }}
+  .col-title {{ width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
+  .col-shots {{ width: 55px; text-align: center; color: #94a3b8; font-weight: 600; }}
+  .col-shots.shots-ok {{ color: #4ade80; }}
+  .col-detail {{ }}
+  .col-progress {{ width: 62px; }}
+  .col-date {{ width: 80px; text-align: right; color: #555; font-size: 0.76em; font-family: monospace; }}
+  .unit {{ font-size: 0.76em; color: #555; }}
 
-  .ep-link {{ color: #a78bfa; font-weight: 700; text-decoration: none; font-family: monospace; font-size: 0.88em; }}
+  .ep-link {{ color: #a78bfa; font-weight: 700; text-decoration: none; font-family: monospace; font-size: 0.86em; }}
   .ep-link:hover {{ color: #c4b5fd; }}
   .ep-s00 {{ color: #f59e0b; }}
   .ep-s00:hover {{ color: #fbbf24; }}
   .title-link {{ color: #e0e0e0; text-decoration: none; }}
   .title-link:hover {{ color: #fff; text-decoration: underline; }}
-  .empty-row {{ color: #555; font-style: italic; text-align: center; }}
 
-  /* Channel pills */
-  .ch-pill {{ display: inline-block; font-size: 0.7em; padding: 1px 5px; border-radius: 3px; margin: 0 1px; background: #1e293b; color: #94a3b8; border: 1px solid #334155; }}
+  .ch-pill {{ display: inline-block; font-size: 0.68em; padding: 1px 4px; border-radius: 3px; margin: 0 1px; background: #1e293b; color: #64748b; border: 1px solid #334155; }}
   .ch-pill b {{ color: #a78bfa; margin-right: 1px; }}
   .ch-pill.ch-full {{ border-color: #22543d; color: #4ade80; }}
   .ch-pill.ch-full b {{ color: #4ade80; }}
-  .ch-none {{ color: #333; font-size: 0.8em; }}
+  .ch-pill.ch-partial {{ border-color: #78350f; color: #fbbf24; }}
+  .ch-pill.ch-partial b {{ color: #fbbf24; }}
+  .ch-none {{ color: #333; font-size: 0.78em; }}
 
-  /* Mini badges for dialogue projects */
-  .mini-badge {{ display: inline-block; font-size: 0.68em; padding: 1px 5px; border-radius: 3px; margin: 0 1px; }}
-  .mb-img {{ background: #1e3a1e; color: #4ade80; }}
-  .mb-vid {{ background: #1e2a3a; color: #60a5fa; }}
-
-  /* Progress bars */
   .prog-wrap {{ display: inline-block; position: relative; height: 14px; background: #1e293b; border-radius: 3px; overflow: hidden; vertical-align: middle; border: 1px solid #334155; }}
-  .prog-fill {{ display: block; height: 100%; border-radius: 2px; transition: width 0.3s; opacity: 0.7; }}
-  .prog-text {{ position: absolute; top: 0; left: 0; right: 0; text-align: center; font-size: 0.65em; line-height: 14px; color: #ccc; font-weight: 600; }}
+  .prog-wrap.prog-zero {{ }}
+  .prog-fill {{ display: block; height: 100%; border-radius: 2px; opacity: 0.75; }}
+  .prog-text {{ position: absolute; top: 0; left: 0; right: 0; text-align: center; font-size: 0.62em; line-height: 14px; color: #bbb; font-weight: 600; }}
 </style>
 </head><body>
-<div class="nav-bar"><a href="/status">Pipeline Status</a></div>
 <h1>Storyboard Viewer</h1>
 <div class="subtitle">{len(projects)} projets</div>
 <div class="container">{sections_html}</div>
