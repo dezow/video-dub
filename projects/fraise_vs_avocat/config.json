@@ -63,6 +63,17 @@
       "repetition_penalty": 1.12,
       "seed": 500
     },
+    "grenadine": {
+      "name": "Grenadine",
+      "character_card": "An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned, not overly curvy — she is the professional, not a contestant. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, a microphone always in her right hand. Her expression is warm but knowing, like she already knows what will happen next.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. She faces the camera with a warm knowing smile. Background: blurred luxury reality TV villa entrance with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on fruit skin, professional TV lighting.",
+      "image_seed": 560,
+      "backend": "qwen3",
+      "instruct": "A French woman, 28-30 years old. Clear, confident TV presenter voice that alternates between professional and familiar. Warm and engaging but with a hint of mischief — she loves the drama. Tutoie everyone, says 'mes bébés' to the audience. Natural authority, like a reality TV host who has seen it all.",
+      "temperature": 0.85,
+      "repetition_penalty": 1.05,
+      "seed": 700
+    },
     "cerise": {
       "name": "Cerise",
       "character_card": "An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth that always looks surprised. Humanoid female body with dark red tinted glossy skin, petite but curvy, generous proportions on a small frame, doll-like figure. White crop top with cherry print, red pleated mini skirt, white knee-high boots, small quilted red handbag.",
