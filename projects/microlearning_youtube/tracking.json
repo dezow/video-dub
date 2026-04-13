@@ -1,6 +1,6 @@
 {
   "project_id": "microlearning_youtube",
-  "last_updated": "2026-04-13T21:23:43.075875",
+  "last_updated": "2026-04-13T21:45:56.682150",
   "voices": {},
   "episodes": {
     "v03_anxiete": {
@@ -126,9 +126,9 @@
           "verdict_D_image_timestamp": "2026-04-13T18:46:03.163153",
           "verdict_E_image": "rejected",
           "verdict_E_image_timestamp": "2026-04-13T18:46:03.165889",
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T18:46:03.168691",
-          "selected_image": "E"
+          "verdict_F_image": "approved",
+          "verdict_F_image_timestamp": "2026-04-13T21:45:45.788189",
+          "selected_image": "F"
         },
         "13": {
           "selected_image": "E",
@@ -214,8 +214,8 @@
           "verdict_C_image_timestamp": "2026-04-07T11:03:52.155165",
           "verdict_E_image": "rejected",
           "verdict_E_image_timestamp": "2026-04-06T04:23:47.277936",
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T18:13:58.422196",
+          "verdict_F_image": "approved",
+          "verdict_F_image_timestamp": "2026-04-13T21:45:56.682108",
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-07T11:04:12.834768",
           "verdict_D_image_notes": "le texte en angl",
