@@ -10,10 +10,8 @@
   "seed": 900,
   "resolution": "1024x576",
   "prompt_field": "klein_prompt",
-  "prompt_style": "Hand-crafted geometric stick-figure descriptions. Each visual element described as precise shapes with positions and expressions.",
   "episode": "v04_confiance",
   "n_shots": 115,
-  "generated_at": "2026-04-08T00:34:00",
-  "generation_range": "2026-04-08T00:34 to 2026-04-08T00:39",
-  "notes": "Prompts stored in script JSON under klein_prompt field for each shot."
+  "generated_at": "2026-04-13T21:22:07.768813",
+  "notes": "Full F channel: 115 shots. Some regenerated with corrected prompts."
 }

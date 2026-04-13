@@ -1,0 +1,14 @@
+{
+  "source_method": "qwen3_clone_icl_chunked",
+  "ref_audio": "segments/v02_dopamine_24shots/_voice_tests/_ref_youtube500_14s.wav",
+  "ref_text_file": "segments/v02_dopamine_24shots/_voice_tests/_ref_youtube500_14s.txt",
+  "episode": "v02_dopamine",
+  "voice_name": "youtube500",
+  "n_shots": 38,
+  "n_chunks": 4,
+  "full_text_chars": 2934,
+  "max_tokens_per_chunk": 2048,
+  "total_duration": 158.8,
+  "sample_rate": 24000,
+  "generated_at": "2026-04-07T18:13:39.789908"
+}

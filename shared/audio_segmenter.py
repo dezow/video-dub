@@ -89,59 +89,46 @@ def _normalize_text(text: str) -> list[str]:
 
 
 def _match_shots_to_words(shots: list[dict], words: list[dict]) -> list[ShotTiming]:
-    """Match each shot's text to consecutive words in the transcript.
+    """Match shots to Whisper words using proportional word budget.
 
-    Uses greedy sequential matching: shot 1 consumes words from the start,
-    shot 2 picks up where shot 1 left off, etc.
+    Instead of greedy word-by-word matching (which cascades errors), this
+    allocates a proportional number of Whisper words to each shot based on
+    its script word count, then reads timestamps at those boundaries.
+
+    This is robust: no false-positive matching, no cascading errors,
+    and the timestamps come directly from Whisper word boundaries.
     """
     timings = []
-    word_idx = 0
     total_words = len(words)
 
-    for shot in shots:
-        shot_words = _normalize_text(shot["text"])
-        n_shot_words = len(shot_words)
+    if total_words == 0:
+        for shot in shots:
+            timings.append(ShotTiming(id=shot["id"], start=0, end=0,
+                                      text=shot["text"], n_words_matched=0))
+        return timings
 
-        if word_idx >= total_words:
-            # No more transcript words — extrapolate from last known position
-            last_end = words[-1]["end"] if words else 0
-            timings.append(ShotTiming(
-                id=shot["id"], start=last_end, end=last_end,
-                text=shot["text"], n_words_matched=0,
-            ))
-            continue
+    # Count script words per shot
+    shot_word_counts = [len(_normalize_text(s["text"])) for s in shots]
+    total_script_words = sum(shot_word_counts) or 1
 
-        start_time = words[word_idx]["start"]
+    # Allocate Whisper words proportionally
+    cursor = 0
+    for i, shot in enumerate(shots):
+        proportion = shot_word_counts[i] / total_script_words
+        n_words_budget = max(1, round(proportion * total_words))
 
-        # Consume approximately n_shot_words from the transcript
-        # Use fuzzy matching: try to match at least 60% of words
-        matched = 0
-        scan_idx = word_idx
-        transcript_words_norm = [w["word"].strip().lower().strip(".,;:!?") for w in words]
+        start_idx = min(cursor, total_words - 1)
+        end_idx = min(cursor + n_words_budget - 1, total_words - 1)
 
-        for sw in shot_words:
-            # Find this word in upcoming transcript words (look ahead up to 15 positions)
-            found = False
-            for look_ahead in range(min(15, total_words - scan_idx)):
-                tw = transcript_words_norm[scan_idx + look_ahead] if (scan_idx + look_ahead) < total_words else ""
-                if sw in tw or tw in sw or (len(sw) > 2 and sw[:3] == tw[:3]):
-                    scan_idx = scan_idx + look_ahead + 1
-                    matched += 1
-                    found = True
-                    break
-            if not found:
-                # Skip this shot word, advance transcript by 1
-                scan_idx = min(scan_idx + 1, total_words)
-
-        end_idx = min(scan_idx, total_words) - 1
-        end_time = words[end_idx]["end"] if end_idx >= 0 and end_idx < total_words else start_time
+        start_time = words[start_idx]["start"]
+        end_time = words[end_idx]["end"]
 
         timings.append(ShotTiming(
             id=shot["id"], start=start_time, end=end_time,
-            text=shot["text"], n_words_matched=matched,
+            text=shot["text"], n_words_matched=n_words_budget,
         ))
 
-        word_idx = scan_idx
+        cursor += n_words_budget
 
     return timings
 
@@ -285,36 +272,55 @@ def segment_narration_chunked(
 
     print(f"  Chunked segmentation: {n_chunks} chunks, {len(shots)} shots, trim={trim_s}s", flush=True)
 
+    # Load Whisper model once for all chunks
+    os.environ.setdefault("HF_HOME", str(ROOT / "workspace" / ".cache" / "huggingface"))
+    from faster_whisper import WhisperModel
+    _model = WhisperModel("large-v3", device="cuda", compute_type="float16",
+                          download_root=str(ROOT / "workspace" / ".cache" / "huggingface"))
+
     all_timings = []
     cumulative_offset = 0.0
 
     for chunk_idx, (chunk_file, (shot_start, shot_end)) in enumerate(zip(chunk_files, ranges)):
         chunk_shots = shots[shot_start:shot_end]
 
-        # Get trimmed duration (what ends up in full_voice after 0.4s trim)
-        info = sf.info(str(chunk_file))
-        trimmed_duration = info.duration - trim_s
+        # Read chunk, trim, write temp for Whisper
+        data, sr = sf.read(str(chunk_file))
+        trim_samples = int(trim_s * sr)
+        trimmed_data = data[trim_samples:]
+        trimmed_duration = len(trimmed_data) / sr
 
-        # Distribute chunk time proportionally by character count per shot
-        total_chars = sum(len(s["text"]) for s in chunk_shots)
-        chunk_timings = []
-        cursor = 0.0
-        for s in chunk_shots:
-            shot_dur = (len(s["text"]) / max(1, total_chars)) * trimmed_duration
-            chunk_timings.append(ShotTiming(
-                id=s["id"],
-                start=round(cursor + cumulative_offset, 3),
-                end=round(cursor + shot_dur + cumulative_offset, 3),
-                text=s["text"],
-                n_words_matched=len(_normalize_text(s["text"])),
-            ))
-            cursor += shot_dur
+        tmp_path = chunk_dir / f"_tmp_trimmed_{voice_name}.wav"
+        sf.write(str(tmp_path), trimmed_data, sr)
+
+        # Transcribe trimmed chunk with Whisper
+        segments_iter, _info = _model.transcribe(
+            str(tmp_path), language=language,
+            word_timestamps=True, vad_filter=False, beam_size=5,
+        )
+        words = []
+        for seg in segments_iter:
+            for w in seg.words:
+                words.append({"word": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)})
+
+        # Match shots to words using proportional budget (robust, no cascade)
+        chunk_timings = _match_shots_to_words(chunk_shots, words)
+
+        # Apply cumulative offset for global timestamps
+        for t in chunk_timings:
+            t.start = round(t.start + cumulative_offset, 3)
+            t.end = round(t.end + cumulative_offset, 3)
 
         print(f"    Chunk {chunk_idx+1}/{n_chunks}: shots {shot_start+1}-{shot_end}, "
               f"{len(chunk_shots)} shots, {trimmed_duration:.1f}s, offset={cumulative_offset:.1f}s", flush=True)
 
         all_timings.extend(chunk_timings)
         cumulative_offset += trimmed_duration
+
+    # Clean up temp file
+    tmp_path = chunk_dir / f"_tmp_trimmed_{voice_name}.wav"
+    if tmp_path.exists():
+        tmp_path.unlink()
 
     # Fix shot boundaries: ensure no overlaps, each shot ends at next shot's start
     for i in range(len(all_timings) - 1):
@@ -327,7 +333,7 @@ def segment_narration_chunked(
         "source": f"full_voice_{voice_name}.wav",
         "voice_name": voice_name,
         "language": language,
-        "method": "chunked_proportional",
+        "method": "chunked_whisper_proportional",
         "n_chunks": n_chunks,
         "total_duration": round(cumulative_offset, 3),
         "shots": [asdict(t) for t in all_timings],

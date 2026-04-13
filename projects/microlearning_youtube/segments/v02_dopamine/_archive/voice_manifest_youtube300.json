@@ -1,0 +1,13 @@
+{
+  "source_ref": "voice_samples/v4_design_youtube_s300.wav",
+  "method": "qwen3_clone",
+  "episode": "v02_dopamine",
+  "voice_name": "youtube300",
+  "n_shots": 24,
+  "full_text_chars": 2937,
+  "output": "full_voice_youtube300.wav",
+  "total_duration": 327.6,
+  "sample_rate": 24000,
+  "max_tokens": 4096,
+  "generated_at": "2026-04-06T23:55:26.773096"
+}

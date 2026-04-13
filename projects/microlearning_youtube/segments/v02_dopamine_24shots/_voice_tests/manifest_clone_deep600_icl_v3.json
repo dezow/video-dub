@@ -1,0 +1,16 @@
+{
+  "source_method": "qwen3_clone_icl_chunked",
+  "ref_audio": "_ref_deep600_14s.wav",
+  "ref_text_file": "_ref_deep600_14s.txt",
+  "episode": "v02_dopamine",
+  "voice_name": "deep600",
+  "n_shots": 24,
+  "n_chunks": 4,
+  "full_text_chars": 2937,
+  "max_tokens_per_chunk": 2048,
+  "total_duration": 152.48,
+  "sample_rate": 24000,
+  "temperature": 0.9,
+  "repetition_penalty": 1.05,
+  "generated_at": "2026-04-07T02:24:17.055092"
+}

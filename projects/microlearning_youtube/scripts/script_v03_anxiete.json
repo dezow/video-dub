@@ -113,8 +113,8 @@
       "text": "D'abord, comprends ce qui se passe dans ta tête.",
       "image_prompt": "Cross-section of a head with a brain visible, magnifying glass zooming in",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large circle representing a head shown from the side in cross-section. Inside, a brain outline with fold lines fills the upper half. A large magnifying glass shape overlaps the head from the right side, its circle lens centered on the brain. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Magnifying glass zooming into brain cross-section revealing gears inside, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large brain outline in the center. A magnifying glass shape hovers over it from the upper right. Inside the magnifying glass lens the brain lines are enlarged and more detailed. Examining what is happening inside. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A large brain with a magnifying glass hovering over it showing enlarged details inside, black ink on white"
     },
     {
       "id": 13,
@@ -221,8 +221,8 @@
       "text": "Il analyse chaque conversation.",
       "image_prompt": "Brain replaying a conversation scene, zooming into details",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline on the left with a small magnifying glass shape extending from it toward the right. On the right, two stick figures with round heads face each other with small empty speech bubbles between them. The magnifying glass zooms into the speech bubbles. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain with a magnifying glass examining two stick figures talking with speech bubbles between them, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline at the top with two large round eyes below it staring intensely downward. Below the brain, two small empty speech bubble shapes float. The brain scrutinizes every word. Obsessive analysis. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain with intense staring eyes scrutinizing two small speech bubbles below, obsessive analysis, black ink on white"
     },
     {
       "id": 25,

@@ -1,0 +1,12 @@
+{
+  "source_ref": "voice_samples/v5_design_deep_s600.wav",
+  "method": "qwen3_clone",
+  "episode": "v02_dopamine",
+  "voice_name": "deep600",
+  "n_shots": 24,
+  "full_text_chars": 2937,
+  "output": "full_voice_deep600.wav",
+  "total_duration": 163.76,
+  "sample_rate": 24000,
+  "generated_at": "2026-04-06T23:02:36.638079"
+}

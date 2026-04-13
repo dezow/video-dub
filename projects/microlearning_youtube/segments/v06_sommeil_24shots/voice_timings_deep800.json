@@ -1,0 +1,200 @@
+{
+  "source": "full_voice_deep800.wav",
+  "voice_name": "deep800",
+  "language": "fr",
+  "n_transcript_words": 639,
+  "shots": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 3.98,
+      "text": "Tu dors 7 heures. Tu te réveilles. Et t'es aussi fatigué que la veille.",
+      "n_words_matched": 15,
+      "output_file": "shot_01_voice_deep800.wav"
+    },
+    {
+      "id": 2,
+      "start": 3.93,
+      "end": 8.94,
+      "text": "35% des adultes dorment moins de 6 heures. Et même ceux qui dorment assez se réveillent épuisés.",
+      "n_words_matched": 17,
+      "output_file": "shot_02_voice_deep800.wav"
+    },
+    {
+      "id": 3,
+      "start": 8.89,
+      "end": 13.66,
+      "text": "Le problème c'est pas combien tu dors. C'est comment tu dors. Et tout ce qu'on t'a dit sur le sommeil est presque faux.",
+      "n_words_matched": 27,
+      "output_file": "shot_03_voice_deep800.wav"
+    },
+    {
+      "id": 4,
+      "start": 13.61,
+      "end": 18.66,
+      "text": "Dans cette vidéo, je vais te montrer ce qui se passe vraiment quand tu dors et 4 hacks pour enfin te réveiller en forme.",
+      "n_words_matched": 22,
+      "output_file": "shot_04_voice_deep800.wav"
+    },
+    {
+      "id": 5,
+      "start": 18.61,
+      "end": 27.5,
+      "text": "Ton sommeil fonctionne par cycles de 90 minutes. Chaque cycle passe par du sommeil léger, profond, puis paradoxal. Et si ton réveil sonne au milieu d'un cycle profond, t'es détruit.",
+      "n_words_matched": 26,
+      "output_file": "shot_05_voice_deep800.wav"
+    },
+    {
+      "id": 6,
+      "start": 27.45,
+      "end": 40.82,
+      "text": "La lumière bleue des écrans ? C'est un problème, mais c'est pas le plus grave. Le vrai ennemi, c'est l'adénosine. C'est une molécule qui s'accumule dans ton cerveau tout au long de la journée.",
+      "n_words_matched": 22,
+      "output_file": "shot_06_voice_deep800.wav"
+    },
+    {
+      "id": 7,
+      "start": 40.77,
+      "end": 49.92,
+      "text": "Plus tu restes éveillé, plus l'adénosine monte. C'est la pression de sommeil. Et la caféine ? Elle bloque les récepteurs d'adénosine. Elle masque la fatigue sans la supprimer.",
+      "n_words_matched": 30,
+      "output_file": "shot_07_voice_deep800.wav"
+    },
+    {
+      "id": 8,
+      "start": 49.87,
+      "end": 59.0,
+      "text": "Quand la caféine se dissipe après 6 heures, toute l'adénosine accumulée te frappe d'un coup. C'est le crash de l'après-midi. Et le soir, t'as pas assez de pression de sommeil pour t'endormir vite.",
+      "n_words_matched": 40,
+      "output_file": "shot_08_voice_deep800.wav"
+    },
+    {
+      "id": 9,
+      "start": 58.95,
+      "end": 68.7,
+      "text": "Résultat : un cerveau qui ne récupère pas. Mémoire en baisse, humeur instable, système immunitaire affaibli. Après une seule nuit de mauvais sommeil, tes performances cognitives chutent de 40%.",
+      "n_words_matched": 28,
+      "output_file": "shot_09_voice_deep800.wav"
+    },
+    {
+      "id": 10,
+      "start": 68.65,
+      "end": 71.32,
+      "text": "Technique numéro un : la règle des 90 minutes.",
+      "n_words_matched": 7,
+      "output_file": "shot_10_voice_deep800.wav"
+    },
+    {
+      "id": 11,
+      "start": 71.27,
+      "end": 82.14,
+      "text": "Compte en arrière depuis ton heure de lever. 5 cycles de 90 minutes, c'est 7h30. Si tu te lèves à 7h, tu dois t'endormir à 23h30. Pas 23h, pas minuit. 23h30.",
+      "n_words_matched": 33,
+      "output_file": "shot_11_voice_deep800.wav"
+    },
+    {
+      "id": 12,
+      "start": 82.09,
+      "end": 88.96,
+      "text": "Tu te réveilles entre deux cycles, quand ton sommeil est léger. Et tu te sens 3 fois plus reposé qu'avec 8 heures coupées au mauvais moment.",
+      "n_words_matched": 22,
+      "output_file": "shot_12_voice_deep800.wav"
+    },
+    {
+      "id": 13,
+      "start": 88.91,
+      "end": 92.4,
+      "text": "Technique numéro deux : le hack de la température.",
+      "n_words_matched": 2,
+      "output_file": "shot_13_voice_deep800.wav"
+    },
+    {
+      "id": 14,
+      "start": 92.35,
+      "end": 108.1,
+      "text": "Ton corps doit baisser de 1 à 2 degrés pour s'endormir. C'est pour ça qu'une douche chaude avant de dormir marche : en sortant, ton corps se refroidit rapidement et ça déclenche la somnolence.",
+      "n_words_matched": 12,
+      "output_file": "shot_14_voice_deep800.wav"
+    },
+    {
+      "id": 15,
+      "start": 108.05,
+      "end": 116.16,
+      "text": "Chambre à 18-19 degrés max. Pieds hors de la couette si t'as trop chaud. Ton cerveau interprète le froid comme un signal de nuit.",
+      "n_words_matched": 4,
+      "output_file": "shot_15_voice_deep800.wav"
+    },
+    {
+      "id": 16,
+      "start": 116.11,
+      "end": 119.58,
+      "text": "Technique numéro trois : la fenêtre de caféine.",
+      "n_words_matched": 3,
+      "output_file": "shot_16_voice_deep800.wav"
+    },
+    {
+      "id": 17,
+      "start": 119.53,
+      "end": 258.71,
+      "text": "Pas de café dans les 90 premières minutes après le réveil. Ton cortisol est déjà au max. Le café à ce moment-là crée de la tolérance sans te donner plus d'énergie.",
+      "n_words_matched": 9,
+      "output_file": "shot_17_voice_deep800.wav"
+    },
+    {
+      "id": 18,
+      "start": 258.66,
+      "end": 273.35,
+      "text": "Et zéro caféine après 14h. La demi-vie de la caféine c'est 6 heures. Un café à 16h, à 22h t'en as encore la moitié dans le sang. Ton cerveau ne peut pas entrer en sommeil profond.",
+      "n_words_matched": 8,
+      "output_file": "shot_18_voice_deep800.wav"
+    },
+    {
+      "id": 19,
+      "start": 273.3,
+      "end": 276.41,
+      "text": "Technique numéro quatre : le reset circadien.",
+      "n_words_matched": 2,
+      "output_file": "shot_19_voice_deep800.wav"
+    },
+    {
+      "id": 20,
+      "start": 276.36,
+      "end": 290.09,
+      "text": "10 minutes de lumière naturelle dans les 30 minutes après ton réveil. Pas à travers une vitre, dehors. Ça synchronise ton horloge circadienne et lance le compte à rebours vers la mélatonine du soir.",
+      "n_words_matched": 3,
+      "output_file": "shot_20_voice_deep800.wav"
+    },
+    {
+      "id": 21,
+      "start": 290.04,
+      "end": 299.83,
+      "text": "Le soir, inverse : lumière tamisée 2 heures avant de dormir. Ton cerveau produit la mélatonine dans le noir. Si ta chambre est éclairée comme un stade, il croit qu'il est midi.",
+      "n_words_matched": 2,
+      "output_file": "shot_21_voice_deep800.wav"
+    },
+    {
+      "id": 22,
+      "start": 299.78,
+      "end": 300.71,
+      "text": "On récap. Un : cale ton réveil sur des cycles de 90 minutes. Deux : refroidis ton corps avec une douche et une chambre à 18 degrés. Trois : zéro café après 14h et pas dans les 90 premières minutes du matin. Et quatre : lumière naturelle le matin, obscurité le soir.",
+      "n_words_matched": 1,
+      "output_file": "shot_22_voice_deep800.wav"
+    },
+    {
+      "id": 23,
+      "start": 300.66,
+      "end": 300.71,
+      "text": "Ton sommeil c'est le fondement de tout. Mémoire, humeur, énergie, créativité. Répare ton sommeil et tout le reste suit.",
+      "n_words_matched": 0,
+      "output_file": "shot_23_voice_deep800.wav"
+    },
+    {
+      "id": 24,
+      "start": 300.66,
+      "end": 301.12,
+      "text": "Dis-moi en commentaire à quelle heure tu te couches vraiment. Et abonne-toi pour hacker ton cerveau chaque semaine.",
+      "n_words_matched": 0,
+      "output_file": "shot_24_voice_deep800.wav"
+    }
+  ]
+}

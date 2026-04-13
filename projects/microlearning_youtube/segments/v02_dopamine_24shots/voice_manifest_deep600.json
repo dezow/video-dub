@@ -1,0 +1,12 @@
+{
+  "source_method": "qwen3_clone_icl_chunked",
+  "source_file": "full_clone_deep600_icl_v3.wav",
+  "episode": "v02_dopamine",
+  "voice_name": "deep600",
+  "n_shots": 24,
+  "n_chunks": 4,
+  "max_tokens_per_chunk": 2048,
+  "total_duration": 152.48,
+  "sample_rate": 24000,
+  "generated_at": "2026-04-07T02:24:17"
+}

@@ -1,0 +1,200 @@
+{
+  "source": "full_voice_deep600.wav",
+  "voice_name": "deep600",
+  "language": "fr",
+  "n_transcript_words": 671,
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.35,
+      "end": 7.0,
+      "text": "Tu lis un chapitre entier. Tu le comprends parfaitement. Et 3 jours plus tard, t'as tout oublié. Comme si t'avais jamais lu.",
+      "n_words_matched": 23,
+      "output_file": "shot_01_voice_deep600.wav"
+    },
+    {
+      "id": 2,
+      "start": 6.95,
+      "end": 12.52,
+      "text": "C'est pas ta mémoire qui est nulle. C'est ta méthode. Ton cerveau efface 80% de ce que tu apprends en 48 heures.",
+      "n_words_matched": 24,
+      "output_file": "shot_02_voice_deep600.wav"
+    },
+    {
+      "id": 3,
+      "start": 12.47,
+      "end": 18.64,
+      "text": "C'est la courbe de l'oubli d'Ebbinghaus. Découverte en 1885 et toujours aussi brutale. Mais il y a un moyen de la casser.",
+      "n_words_matched": 23,
+      "output_file": "shot_03_voice_deep600.wav"
+    },
+    {
+      "id": 4,
+      "start": 18.59,
+      "end": 23.42,
+      "text": "Dans cette vidéo, 4 techniques basées sur les neurosciences pour retenir n'importe quoi. Pour de vrai.",
+      "n_words_matched": 17,
+      "output_file": "shot_04_voice_deep600.wav"
+    },
+    {
+      "id": 5,
+      "start": 23.37,
+      "end": 30.88,
+      "text": "Ton cerveau stocke les souvenirs en renforçant les connexions entre neurones. Plus une connexion est activée, plus elle devient solide. C'est la potentialisation à long terme.",
+      "n_words_matched": 27,
+      "output_file": "shot_05_voice_deep600.wav"
+    },
+    {
+      "id": 6,
+      "start": 30.83,
+      "end": 41.04,
+      "text": "Le problème, c'est que relire tes notes ne renforce presque rien. Ton cerveau reconnaît l'info mais il ne la rappelle pas activement. C'est l'illusion de compétence : tu crois savoir parce que ça te semble familier.",
+      "n_words_matched": 39,
+      "output_file": "shot_06_voice_deep600.wav"
+    },
+    {
+      "id": 7,
+      "start": 40.99,
+      "end": 48.54,
+      "text": "Les étudiants qui relisent leurs cours 5 fois retiennent moins que ceux qui se testent une seule fois. C'est le testing effect, prouvé par des centaines d'études.",
+      "n_words_matched": 29,
+      "output_file": "shot_07_voice_deep600.wav"
+    },
+    {
+      "id": 8,
+      "start": 48.49,
+      "end": 58.36,
+      "text": "Ton hippocampe, c'est le disque dur temporaire de ton cerveau. Pendant la nuit, il transfère les souvenirs vers le cortex pour le stockage long terme. Si tu révises mal ou tu dors mal, le transfert échoue.",
+      "n_words_matched": 37,
+      "output_file": "shot_08_voice_deep600.wav"
+    },
+    {
+      "id": 9,
+      "start": 58.31,
+      "end": 60.28,
+      "text": "Technique numéro un : l'active recall.",
+      "n_words_matched": 5,
+      "output_file": "shot_09_voice_deep600.wav"
+    },
+    {
+      "id": 10,
+      "start": 60.23,
+      "end": 68.2,
+      "text": "Au lieu de relire, ferme ton livre et essaie de te rappeler ce que tu viens de lire. Écris-le de mémoire. L'effort de rappel renforce la connexion neuronale 3 fois plus que la relecture.",
+      "n_words_matched": 36,
+      "output_file": "shot_10_voice_deep600.wav"
+    },
+    {
+      "id": 11,
+      "start": 68.15,
+      "end": 77.58,
+      "text": "Pose-toi des questions. Fais-toi des quiz. Explique le concept à voix haute comme si tu l'enseignais. Si tu galères, c'est bon signe : c'est là que ton cerveau apprend vraiment.",
+      "n_words_matched": 34,
+      "output_file": "shot_11_voice_deep600.wav"
+    },
+    {
+      "id": 12,
+      "start": 77.53,
+      "end": 80.38,
+      "text": "Technique numéro deux : la répétition espacée.",
+      "n_words_matched": 5,
+      "output_file": "shot_12_voice_deep600.wav"
+    },
+    {
+      "id": 13,
+      "start": 80.33,
+      "end": 90.36,
+      "text": "Au lieu de tout réviser la veille de l'exam, espace tes révisions. Jour 1, jour 3, jour 7, jour 21. Chaque rappel au moment où tu commences à oublier cimente le souvenir.",
+      "n_words_matched": 33,
+      "output_file": "shot_13_voice_deep600.wav"
+    },
+    {
+      "id": 14,
+      "start": 90.31,
+      "end": 100.06,
+      "text": "Des applis comme Anki font ça automatiquement. Tu crées des cartes, et l'algorithme te les montre pile quand tu vas les oublier. C'est comme un coach personnel pour ta mémoire.",
+      "n_words_matched": 31,
+      "output_file": "shot_14_voice_deep600.wav"
+    },
+    {
+      "id": 15,
+      "start": 100.01,
+      "end": 102.52,
+      "text": "Technique numéro trois : le chunking.",
+      "n_words_matched": 4,
+      "output_file": "shot_15_voice_deep600.wav"
+    },
+    {
+      "id": 16,
+      "start": 102.47,
+      "end": 111.9,
+      "text": "Ta mémoire de travail peut retenir 4 éléments à la fois. Pas 10, pas 20. Quatre. Mais si tu regroupes les infos en blocs logiques, chaque bloc ne compte que pour un seul élément.",
+      "n_words_matched": 33,
+      "output_file": "shot_16_voice_deep600.wav"
+    },
+    {
+      "id": 17,
+      "start": 111.85,
+      "end": 124.54,
+      "text": "C'est pour ça que les numéros de téléphone sont découpés en blocs. 0612345678 c'est impossible. 06 12 34 56 78, c'est facile. Fais pareil avec tout ce que tu apprends : regroupe, catégorise, structure.",
+      "n_words_matched": 30,
+      "output_file": "shot_17_voice_deep600.wav"
+    },
+    {
+      "id": 18,
+      "start": 124.49,
+      "end": 126.78,
+      "text": "Technique numéro quatre : le palais de la mémoire.",
+      "n_words_matched": 7,
+      "output_file": "shot_18_voice_deep600.wav"
+    },
+    {
+      "id": 19,
+      "start": 126.73,
+      "end": 135.38,
+      "text": "C'est la technique des champions de mémoire. Tu visualises un lieu que tu connais bien, ta maison par exemple. Et tu places chaque info dans une pièce différente avec une image absurde.",
+      "n_words_matched": 33,
+      "output_file": "shot_19_voice_deep600.wav"
+    },
+    {
+      "id": 20,
+      "start": 135.33,
+      "end": 145.02,
+      "text": "Plus l'image est bizarre, mieux tu retiens. Ton cerveau est câblé pour se souvenir de ce qui est inhabituel, émotionnel ou spatial. Le palais de la mémoire active les trois en même temps.",
+      "n_words_matched": 34,
+      "output_file": "shot_20_voice_deep600.wav"
+    },
+    {
+      "id": 21,
+      "start": 144.97,
+      "end": 153.84,
+      "text": "Des champions de mémoire retiennent un jeu de 52 cartes en moins de 30 secondes avec cette technique. Et ils ont un cerveau normal. C'est la méthode qui fait la différence, pas le talent.",
+      "n_words_matched": 35,
+      "output_file": "shot_21_voice_deep600.wav"
+    },
+    {
+      "id": 22,
+      "start": 153.79,
+      "end": 169.12,
+      "text": "On récap. Un : l'active recall, teste-toi au lieu de relire. Deux : la répétition espacée, révise à jour 1, 3, 7 et 21. Trois : le chunking, regroupe les infos en blocs de 4. Et quatre : le palais de la mémoire pour ancrer tes souvenirs dans l'espace.",
+      "n_words_matched": 44,
+      "output_file": "shot_22_voice_deep600.wav"
+    },
+    {
+      "id": 23,
+      "start": 169.07,
+      "end": 176.06,
+      "text": "Ta mémoire est pas nulle. Elle est juste mal utilisée. Avec les bonnes techniques, tu peux retenir 2 à 5 fois plus en étudiant moins longtemps.",
+      "n_words_matched": 26,
+      "output_file": "shot_23_voice_deep600.wav"
+    },
+    {
+      "id": 24,
+      "start": 176.01,
+      "end": 180.72,
+      "text": "Dis-moi en commentaire quelle technique tu vas essayer en premier. Et abonne-toi pour hacker ton cerveau chaque semaine.",
+      "n_words_matched": 20,
+      "output_file": "shot_24_voice_deep600.wav"
+    }
+  ]
+}

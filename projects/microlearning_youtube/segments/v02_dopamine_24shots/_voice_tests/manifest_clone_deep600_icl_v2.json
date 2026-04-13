@@ -1,0 +1,16 @@
+{
+  "source_method": "qwen3_clone_icl",
+  "ref_audio": "_ref_deep600_14s.wav",
+  "ref_text_file": "_ref_deep600_14s.txt",
+  "ref_text": "Tu te réveilles, t 'as pas envie, tu regardes ton téléphone, tu scrolles. Et deux heures plus tard, t 'as toujours rien fait. Même la guitare que t 'adorais, les jeux vidéo, le sport, tu les regardes et tu ressens rien. T 'es pas paresseux.",
+  "episode": "v02_dopamine",
+  "voice_name": "deep600",
+  "n_shots": 24,
+  "full_text_chars": 2937,
+  "total_duration": 327.6,
+  "sample_rate": 24000,
+  "max_tokens": 4096,
+  "temperature": 0.9,
+  "repetition_penalty": 1.05,
+  "generated_at": "2026-04-07T02:12:19.288962"
+}

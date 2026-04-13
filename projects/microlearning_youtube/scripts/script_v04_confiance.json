@@ -194,8 +194,8 @@
       "text": "C'est pas la réalité.",
       "image_prompt": "A split view: what the brain sees (one X) versus reality (50 checkmarks and 1 X)",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Frame split vertically. Left half shows brain vision: one large X mark filling the space. Right half shows reality: many checkmarks filling most of the space with one tiny X in the corner. Completely different pictures. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Split view: brain sees one X versus reality shows many checkmarks and one tiny X, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a pair of dark-tinted glasses shape. Looking through the glasses everything appears as one large X. On the right the same scene without glasses shows a landscape of many checkmarks with only a tiny X in the corner. Distorted perception versus reality. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Dark glasses showing one big X, same scene without glasses showing many checkmarks and tiny X, distorted perception, black ink on white"
     },
     {
       "id": 22,
@@ -239,8 +239,8 @@
       "text": "Succès : externe. Échec : interne.",
       "image_prompt": "Two arrows: success arrow points outward away from the self, failure arrow points inward at the self",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in center. An arrow tipped with a star for success points outward away from figure to the right. An arrow tipped with an X for failure points inward straight at the figure's chest from the left. Double standard visualized. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure with success arrow pointing outward, failure arrow pointing at self, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head in the center. To the right a trophy shape floats away from the figure with a curved arrow pointing outward. To the left a heavy boulder shape presses down on the figure shoulders with a curved arrow pointing inward. Success floats away while failure weighs down. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure with a trophy floating away to the right and a heavy boulder pressing down on shoulders from the left, black ink on white"
     },
     {
       "id": 27,

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"
+     width="1280" height="720">
+<defs>
+
+<filter id="paper" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" seed="2"/>
+  <feColorMatrix in="noise" type="saturate" values="0" result="grayNoise"/>
+  <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="textured"/>
+  <feComponentTransfer in="textured">
+    <feFuncA type="linear" slope="1" intercept="0"/>
+  </feComponentTransfer>
+</filter>
+<filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+  <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" result="turbulence" seed="5"/>
+  <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&amp;family=Patrick+Hand&amp;display=swap');
+  .hand { font-family: 'Patrick Hand', 'Caveat', cursive, sans-serif; }
+  .hand-bold { font-family: 'Caveat', 'Patrick Hand', cursive, sans-serif; font-weight: 700; }
+</style>
+
+</defs>
+<!-- Paper background -->
+<rect width="1280" height="720" fill="#f5f0e3" filter="url(#paper)"/>
+<!-- Subtle grid dots -->
+<pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+  <circle cx="20" cy="20" r="0.5" fill="#e8e0cf" opacity="0.5"/>
+</pattern>
+<rect width="1280" height="720" fill="url(#dots)" opacity="0.3"/>
+<!-- Content -->
+<g filter="url(#rough)">
+<text x="640" y="55" text-anchor="middle" class="hand" font-size="20" fill="#2a2a2a">TECHNIQUE 4</text>
+<path d="M 405.3 50.6 L 875.1 47.3 L 874.6 110.9 L 403.6 112.9 Z" fill="#f5d060" stroke="#2a2a2a" stroke-width="2"/>
+<text x="640" y="100" text-anchor="middle" class="hand-bold" font-size="38" fill="#2a2a2a">EFFORT ↔ RÉCOMPENSE</text>
+<path d="M 193.1 285.5 L 305.8 283.2 L 305.5 322.7 L 194.9 320.8 Z" fill="#c5e8d0" stroke="#2d9e5b" stroke-width="2"/>
+<text x="250" y="310" text-anchor="middle" class="hand-bold" font-size="20" fill="#2d9e5b">TRAVAIL</text>
+<text x="250" y="340" text-anchor="middle" class="hand" font-size="16" fill="#555555">45 min</text>
+<text x="460" y="310" text-anchor="middle" class="hand" font-size="20" fill="#2a2a2a">PLAISIR</text>
+<text x="460" y="340" text-anchor="middle" class="hand" font-size="16" fill="#555555">15 min</text>
+<path d="M 615.8 285.5 L 725.1 284.3 L 724.2 320.9 L 615.9 320.4 Z" fill="#c5e8d0" stroke="#2d9e5b" stroke-width="2"/>
+<text x="670" y="310" text-anchor="middle" class="hand-bold" font-size="20" fill="#2d9e5b">TRAVAIL</text>
+<text x="670" y="340" text-anchor="middle" class="hand" font-size="16" fill="#555555">45 min</text>
+<text x="880" y="310" text-anchor="middle" class="hand" font-size="20" fill="#2a2a2a">PLAISIR</text>
+<text x="880" y="340" text-anchor="middle" class="hand" font-size="16" fill="#555555">15 min</text>
+<path d="M 355.0 310.0 L 368.9 310.7 L 383.4 307.5 L 395.0 310.0" stroke="#2a2a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<polygon points="395,310 383.9,314.7 383.9,305.3" fill="#2a2a2a"/>
+<path d="M 525.0 310.0 L 538.0 309.2 L 550.2 310.0 L 565.0 310.0" stroke="#2a2a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<polygon points="565,310 553.9,314.7 553.9,305.3" fill="#2a2a2a"/>
+<path d="M 775.0 310.0 L 788.0 310.3 L 799.4 308.0 L 815.0 310.0" stroke="#2a2a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<polygon points="815,310 803.9,314.7 803.9,305.3" fill="#2a2a2a"/>
+<g id="brain-434">
+  <path d="M 1100 241.5 C 1126.4 237.65 1144.0 268.45 1137.4 291.55 C 1130.8 314.65 1108.8 318.5 1100 310.8 C 1091.2 318.5 1069.2 314.65 1062.6 291.55 C 1056.0 268.45 1073.6 237.65 1100 241.5 Z" stroke="#2a2a2a" stroke-width="2.75" fill="#d4edda"/>
+  <path d="M 1100 249.2 C 1103.3 272.3 1096.7 287.7 1100 306.95" stroke="#2a2a2a" stroke-width="1.6500000000000001" fill="none"/>
+  <path d="M 1096.7 262.95 Q 1074.7 268.45 1096.7 277.25" stroke="#2a2a2a" stroke-width="1.32" fill="none"/>
+  <path d="M 1096.7 280.275 Q 1074.7 285.775 1096.7 294.575" stroke="#2a2a2a" stroke-width="1.32" fill="none"/>
+  <path d="M 1103.3 264.875 Q 1125.3 270.375 1103.3 279.175" stroke="#2a2a2a" stroke-width="1.32" fill="none"/>
+  <path d="M 1103.3 282.2 Q 1125.3 287.7 1103.3 296.5" stroke="#2a2a2a" stroke-width="1.32" fill="none"/>
+  <line x1="1100.0" y1="230.5" x2="1100.0" y2="221.7" stroke="#f5d060" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1154.400432732083" y1="264.7036587784401" x2="1164.8620544113294" y2="261.98430922794057" stroke="#f5d060" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1133.6213164311296" y1="320.0463412215599" x2="1140.0869542063467" y2="327.1656907720594" stroke="#f5d060" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1066.3786835688707" y1="320.0463412215599" x2="1059.9130457936533" y2="327.1656907720594" stroke="#f5d060" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="1045.599567267917" y1="264.7036587784401" x2="1035.1379455886706" y2="261.98430922794057" stroke="#f5d060" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<text x="1100" y="380" text-anchor="middle" class="hand" font-size="16" fill="#2a2a2a">Cerveau apprend:</text>
+<path d="M 998.6 383.2 L 1200.4 382.1 L 1200.8 416.5 L 998.2 417.0 Z" fill="#c5e8d0" stroke="#2d9e5b" stroke-width="2"/>
+<text x="1100" y="405" text-anchor="middle" class="hand-bold" font-size="18" fill="#2d9e5b">EFFORT → PLAISIR</text>
+<g id="stickfig-527">
+  <path d="M 640.0 526.0 L 638.1 546.0 L 631.3 560.9 L 630.6 579.2" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 640.0 526.0 L 641.4 542.1 L 645.2 559.1 L 649.4 579.2" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 640.0 526.0 L 641.1 498.8 L 642.3 473.0 L 640.0 448.0" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 640.0 448.0 L 646.2 433.7 L 657.0 422.1 L 664.0 406.4" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 640.0 448.0 L 626.9 459.2 L 616.6 470.7 L 603.2 478.9" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 603.2 478.9 L 604.6 472.7 L 604.0 470.2 L 603.2 464.5" stroke="#2a2a2a" stroke-width="4.0" fill="none" stroke-linecap="round"/>
+  <path d="M 664.9 415.6 Q 664.9 415.6 663.8 421.9 Q 662.8 428.2 658.1 433.4 Q 653.4 438.6 646.7 440.8 Q 640.0 442.9 633.2 440.7 Q 626.5 438.4 622.0 433.4 Q 617.4 428.3 614.8 422.0 Q 612.1 415.6 614.2 408.9 Q 616.3 402.2 621.3 397.3 Q 626.4 392.3 633.2 390.1 Q 640.0 387.9 646.3 390.7 Q 652.5 393.6 657.2 398.0 Q 661.8 402.3 663.3 409.0 Z" stroke="#2a2a2a" stroke-width="3.0" fill="#f5f0e3"/>
+<path d="M 625.96 411.64000000000004 Q 630.76 404.44000000000005 635.56 411.64000000000004" stroke="#2a2a2a" stroke-width="2.4" fill="none"/>
+<path d="M 644.44 411.64000000000004 Q 649.24 404.44000000000005 654.04 411.64000000000004" stroke="#2a2a2a" stroke-width="2.4" fill="none"/>
+<path d="M 631.6 422.44000000000005 Q 640.0 434.44000000000005 648.4 422.44000000000005" stroke="#2a2a2a" stroke-width="2.4" fill="none"/>
+  <text x="640" y="604.0" text-anchor="middle" class="hand" font-size="16.8" fill="#2a2a2a">TOI</text>
+</g>
+</g>
+</svg>

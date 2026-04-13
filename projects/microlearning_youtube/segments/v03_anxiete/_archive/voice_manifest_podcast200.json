@@ -1,0 +1,11 @@
+{
+  "source_ref": "voice_samples/v3_design_podcast_s200.wav",
+  "method": "qwen3_clone",
+  "episode": "v03_anxiete",
+  "voice_name": "podcast200",
+  "n_shots": 24,
+  "full_text_chars": 2525,
+  "output": "full_voice_podcast200.wav",
+  "total_duration": 125.6,
+  "generated_at": "2026-04-06T05:38:09.147040"
+}

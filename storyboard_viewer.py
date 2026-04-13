@@ -107,6 +107,7 @@ body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMac
 
 /* ── Variant cards (images/videos in a row) ────────────── */
 .variants-row { display: flex; gap: 4px; padding: 6px; overflow-x: auto; }
+body.microlearning .variant-card { width: 288px; }
 .variant-card { flex: 0 0 auto; width: 180px; border-radius: 6px; overflow: hidden; transition: border 0.2s, box-shadow 0.2s, opacity 0.2s; position: relative; border: 3px solid transparent; display: flex; flex-direction: column; }
 .variant-card.variant-new { border: 4px solid #d4a017; box-shadow: 0 0 8px rgba(212,160,23,0.4); }
 .variant-card.variant-approved { border: 4px solid #22c55e; box-shadow: 0 0 10px rgba(34,197,94,0.5); }
@@ -197,6 +198,14 @@ audio { height: 32px; max-width: 300px; }
 #previewOverlay .pv-bar button { background:#222; color:#ddd; border:1px solid #444; border-radius:4px; padding:4px 14px; cursor:pointer; font-size:0.85em; }
 #previewOverlay .pv-bar button:hover { background:#333; border-color:#4ecdc4; }
 .shot-panel.pv-active { outline:3px solid #4ecdc4; outline-offset:-3px; }
+#previewOverlay .pv-verdicts { display:flex; gap:8px; justify-content:center; margin-top:8px; }
+#previewOverlay .pv-verdicts button { padding:6px 16px; border-radius:4px; cursor:pointer; font-size:0.85em; border:2px solid transparent; }
+#previewOverlay .pv-verdict-approve { background:#1a3a1a; color:#4ade80; border-color:#4ade80; }
+#previewOverlay .pv-verdict-passable { background:#3a2a0a; color:#fbbf24; border-color:#fbbf24; }
+#previewOverlay .pv-verdict-reject { background:#3a1a1a; color:#ef4444; border-color:#ef4444; }
+#previewOverlay .pv-verdict-approve:hover { background:#2a5a2a; }
+#previewOverlay .pv-verdict-passable:hover { background:#5a4a1a; }
+#previewOverlay .pv-verdict-reject:hover { background:#5a2a2a; }
 
 /* ── Now-playing indicator ─────────────────────────────── */
 .now-playing { position: fixed; bottom: 15px; right: 15px; background: #16213e; border: 2px solid #4ecdc4; border-radius: 8px; padding: 10px 16px; font-size: 0.85em; display: none; z-index: 100; }
@@ -522,8 +531,27 @@ function updatePreviewShot(idx) {{
   const txt=document.getElementById('pvText');
   if(txt) txt.textContent=shot.text||'';
   const ctr=document.getElementById('pvCounter');
-  if(ctr) ctr.textContent=`Shot ${{shot.id}} / ${{pvData.shots.length}}`;
-
+  // Show verdict + channel in counter
+  const v=shot.verdict||'';
+  const ch=shot.channel||'';
+  const vColors={{approved:'#4ade80',passable:'#fbbf24',rejected:'#ef4444'}};
+  const vIcon={{approved:'Approved',passable:'Passable',rejected:'Rejected'}};
+  let label=`Shot ${{shot.id}} / ${{pvData.shots.length}}`;
+  if(ch) label+=` [${{ch}}]`;
+  if(ctr) {{
+    ctr.textContent=label;
+    ctr.style.color=vColors[v]||'#aaa';
+  }}
+  // Update verdict display
+  const vd=document.getElementById('pvVerdictDisplay');
+  if(vd) {{
+    vd.textContent=vIcon[v]||'No verdict';
+    vd.style.color=vColors[v]||'#666';
+  }}
+  // Border color on image based on verdict
+  if(img) {{
+    img.style.border=v?`3px solid ${{vColors[v]}}`:'3px solid transparent';
+  }}
 }}
 
 function closePreview() {{
@@ -532,6 +560,34 @@ function closePreview() {{
   ov.classList.remove('active');
   const vp=document.getElementById('voicePlayer');
   if(vp) {{ vp.pause(); vp.preload='none'; }}
+}}
+
+function pvVerdict(verdict) {{
+  if(!pvActive||!pvData||!pvData.shots[pvIdx]) return;
+  const shot=pvData.shots[pvIdx];
+  const lineIdx=shot.id-1;
+  // Determine channel from image path
+  const imgPath=shot.image||'';
+  let variant='F';
+  const chMatch=imgPath.match(/_flux_([A-F])/);
+  if(chMatch) variant=chMatch[1];
+
+  fetch('/api/verdict',{{
+    method:'POST',
+    headers:{{'Content-Type':'application/json'}},
+    body:JSON.stringify({{
+      project:'{project_id}',
+      episode:'{script_name}',
+      line:lineIdx,
+      variant:variant,
+      verdict:verdict,
+      asset_type:'image'
+    }})
+  }});
+
+  // Update local data so display reflects immediately
+  shot.verdict=verdict;
+  updatePreviewShot(pvIdx);
 }}
 
 // timeupdate → find current shot
@@ -592,7 +648,9 @@ document.addEventListener('keydown',e=>{{
     e.preventDefault();
     const vp=document.getElementById('voicePlayer');
     if(vp) {{ if(vp.paused) vp.play(); else vp.pause(); }}
-  }}
+  }} else if(e.key==='a'||e.key==='A') {{ pvVerdict('approved'); }}
+  else if(e.key==='p'||e.key==='P') {{ pvVerdict('passable'); }}
+  else if(e.key==='r'||e.key==='R') {{ pvVerdict('rejected'); }}
 }});
 
 // ── Lightbox (double-click) ─────────────────────────────
@@ -826,6 +884,7 @@ def generate_page_html(project_id: str, script_name: str) -> str:
     nav_scripts = disco.list_scripts()
     has_any_video = any(disco.get_videos(s.id) for s in shots[:3]) if shots else False
     is_linkedin = disco.format == "segments"
+    is_microlearning = project_id == "microlearning_youtube"
 
     config = disco.config
     title = config.get("title", project_id)
@@ -976,7 +1035,7 @@ def generate_page_html(project_id: str, script_name: str) -> str:
 <html lang="fr"><head><meta charset="UTF-8">
 <title>{title} — {script_title}</title>
 <style>{_css()}</style>
-</head><body>
+</head><body class="{'microlearning' if is_microlearning else ''}">
 <div class="top-bar">
   <a href="/">Index</a>
   <a href="/status">Status</a>
@@ -1054,6 +1113,12 @@ def generate_page_html(project_id: str, script_name: str) -> str:
   </div>
   <img id="pvImage" class="pv-img" src="">
   <div id="pvText" class="pv-text"></div>
+  <div class="pv-verdicts">
+    <button class="pv-verdict-approve" onclick="pvVerdict('approved')">Approve</button>
+    <button class="pv-verdict-passable" onclick="pvVerdict('passable')">Passable</button>
+    <button class="pv-verdict-reject" onclick="pvVerdict('rejected')">Reject</button>
+    <span id="pvVerdictDisplay" style="margin-left:12px;font-size:0.85em;"></span>
+  </div>
   <div class="pv-controls">
     <div class="pv-timeline" id="pvTimeline">
       <div class="pv-progress" id="pvProgress"></div>
@@ -2071,12 +2136,23 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                             img_rel = os.path.relpath(candidate, ROOT)
                             break
 
+                # Determine channel and verdict for this image
+                img_channel = ""
+                if img_rel:
+                    import re as _re
+                    ch_m = _re.search(r'_flux_([A-F])', img_rel)
+                    if ch_m:
+                        img_channel = ch_m.group(1)
+                img_verdict = line_data.get(f"verdict_{img_channel}_image", "") if img_channel else ""
+
                 result_shots.append({
                     "id": sid,
                     "start": shot["start"],
                     "end": shot["end"],
                     "image": f"/{img_rel}" if img_rel else "",
                     "text": script_shots.get(sid, ""),
+                    "channel": img_channel,
+                    "verdict": img_verdict,
                 })
 
             result = {

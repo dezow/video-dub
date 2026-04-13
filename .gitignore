@@ -21,15 +21,24 @@ workspace/
 *.onnx
 *.ckpt
 
-# Media files
-*.wav
-*.mp3
-*.mp4
+# Media files (global)
 *.mkv
 *.mov
 *.avi
 *.ass
 *.srt
+*.mp3
+
+# WAV: only track voice reference samples (ref_*.wav), ignore all generated audio
+*.wav
+!projects/*/segments/voice_samples/ref_*.wav
+!projects/*/segments/voice_samples/ref_*.txt
+
+# MP4: all ignored (regenerable from images + audio)
+*.mp4
+
+# PNG/JPG: track everywhere (images are core production assets)
+# They are small enough (~250KB each) to version
 
 # OS
 .DS_Store

@@ -1,0 +1,19 @@
+{
+  "source_method": "qwen3_clone_icl_chunked",
+  "model": "Qwen3-TTS (via tts_qwen_clone.py ICL mode)",
+  "ref_audio": "segments/v02_dopamine_24shots/_voice_tests/_ref_deep600_14s.wav",
+  "ref_text_file": "segments/v02_dopamine_24shots/_voice_tests/_ref_deep600_14s.txt",
+  "episode": "v04_confiance",
+  "voice_name": "deep600",
+  "n_shots": 115,
+  "n_chunks": 7,
+  "full_text_chars": 5136,
+  "max_tokens_per_chunk": 2048,
+  "temperature": 0.9,
+  "repetition_penalty": 1.05,
+  "language": "French",
+  "trim_per_chunk_s": 0.4,
+  "total_duration": 272.8,
+  "sample_rate": 24000,
+  "generated_at": "2026-04-08T02:11:41.657135"
+}

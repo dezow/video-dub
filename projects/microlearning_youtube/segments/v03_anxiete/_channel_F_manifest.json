@@ -10,9 +10,8 @@
   "seed": 900,
   "resolution": "1024x576",
   "prompt_field": "klein_prompt",
-  "prompt_style": "Hand-crafted geometric stick-figure descriptions. Each visual element described as precise shapes with positions and expressions.",
   "episode": "v03_anxiete",
   "n_shots": 146,
-  "generated_at": "2026-04-07T21:59:34.891848",
-  "notes": "Prompts stored in script JSON under klein_prompt field for each shot. All 146 prompts manually written."
+  "generated_at": "2026-04-13T21:21:58.644694",
+  "notes": "Full F channel: 146 shots. Some regenerated with corrected prompts."
 }

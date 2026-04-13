@@ -1,0 +1,312 @@
+{
+  "source": "full_voice_deep800.wav",
+  "voice_name": "deep800",
+  "language": "fr",
+  "n_transcript_words": 547,
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.09,
+      "end": 1.76,
+      "text": "Tu te réveilles, t'as pas envie.",
+      "n_words_matched": 7,
+      "output_file": "shot_01_voice_deep800.wav"
+    },
+    {
+      "id": 2,
+      "start": 1.71,
+      "end": 3.96,
+      "text": "Tu regardes ton téléphone, tu scrolles.",
+      "n_words_matched": 6,
+      "output_file": "shot_02_voice_deep800.wav"
+    },
+    {
+      "id": 3,
+      "start": 3.91,
+      "end": 6.38,
+      "text": "Et 2 heures plus tard, t'as toujours rien fait.",
+      "n_words_matched": 9,
+      "output_file": "shot_03_voice_deep800.wav"
+    },
+    {
+      "id": 4,
+      "start": 6.33,
+      "end": 11.28,
+      "text": "Même la guitare que t'adorais, les jeux vidéo, le sport... tu les regardes et tu ressens rien.",
+      "n_words_matched": 18,
+      "output_file": "shot_04_voice_deep800.wav"
+    },
+    {
+      "id": 5,
+      "start": 11.23,
+      "end": 14.1,
+      "text": "T'es pas paresseux. Ton cerveau est en panne de motivation.",
+      "n_words_matched": 11,
+      "output_file": "shot_05_voice_deep800.wav"
+    },
+    {
+      "id": 6,
+      "start": 14.05,
+      "end": 17.36,
+      "text": "Et dans cette vidéo, je vais t'expliquer pourquoi et comment le réparer.",
+      "n_words_matched": 13,
+      "output_file": "shot_06_voice_deep800.wav"
+    },
+    {
+      "id": 7,
+      "start": 17.31,
+      "end": 19.46,
+      "text": "La dopamine, c'est pas l'hormone du plaisir.",
+      "n_words_matched": 9,
+      "output_file": "shot_07_voice_deep800.wav"
+    },
+    {
+      "id": 8,
+      "start": 19.41,
+      "end": 22.7,
+      "text": "C'est l'hormone de l'ANTICIPATION. Celle qui te donne envie de bouger.",
+      "n_words_matched": 14,
+      "output_file": "shot_08_voice_deep800.wav"
+    },
+    {
+      "id": 9,
+      "start": 22.65,
+      "end": 27.62,
+      "text": "Le problème, c'est que ton cerveau ne fait pas la différence entre scroller TikTok et travailler sur un projet.",
+      "n_words_matched": 20,
+      "output_file": "shot_09_voice_deep800.wav"
+    },
+    {
+      "id": 10,
+      "start": 27.57,
+      "end": 31.8,
+      "text": "Sauf que TikTok donne de la dopamine en 0.5 seconde, et un projet en prend des jours.",
+      "n_words_matched": 18,
+      "output_file": "shot_10_voice_deep800.wav"
+    },
+    {
+      "id": 11,
+      "start": 31.75,
+      "end": 35.52,
+      "text": "Plus tu consommes de dopamine facile, plus tes récepteurs se désensibilisent.",
+      "n_words_matched": 11,
+      "output_file": "shot_11_voice_deep800.wav"
+    },
+    {
+      "id": 12,
+      "start": 35.47,
+      "end": 38.3,
+      "text": "Comme une drogue : il en faut toujours plus pour le même effet.",
+      "n_words_matched": 12,
+      "output_file": "shot_12_voice_deep800.wav"
+    },
+    {
+      "id": 13,
+      "start": 38.25,
+      "end": 41.34,
+      "text": "Résultat : t'es bloqué. Tu veux faire des trucs mais ton corps dit non.",
+      "n_words_matched": 14,
+      "output_file": "shot_13_voice_deep800.wav"
+    },
+    {
+      "id": 14,
+      "start": 41.29,
+      "end": 42.98,
+      "text": "Voici comment débloquer ça.",
+      "n_words_matched": 4,
+      "output_file": "shot_14_voice_deep800.wav"
+    },
+    {
+      "id": 15,
+      "start": 42.93,
+      "end": 45.66,
+      "text": "Technique numéro un : le jeûne dopaminergique réaliste.",
+      "n_words_matched": 6,
+      "output_file": "shot_15_voice_deep800.wav"
+    },
+    {
+      "id": 16,
+      "start": 45.61,
+      "end": 49.16,
+      "text": "Non, t'as pas besoin de passer un week-end entier dans le noir sans ton téléphone.",
+      "n_words_matched": 17,
+      "output_file": "shot_16_voice_deep800.wav"
+    },
+    {
+      "id": 17,
+      "start": 49.11,
+      "end": 53.86,
+      "text": "Juste 2 heures par jour sans stimulation facile. Pas de réseaux, pas de vidéos, pas de notifications.",
+      "n_words_matched": 16,
+      "output_file": "shot_17_voice_deep800.wav"
+    },
+    {
+      "id": 18,
+      "start": 53.81,
+      "end": 56.86,
+      "text": "Ton cerveau va s'ennuyer. Et c'est exactement le but.",
+      "n_words_matched": 11,
+      "output_file": "shot_18_voice_deep800.wav"
+    },
+    {
+      "id": 19,
+      "start": 56.81,
+      "end": 64.2,
+      "text": "Parce que l'ennui, c'est le signal qui dit à ton cerveau : va chercher de la dopamine ailleurs. Et là, bizarrement, tu vas avoir envie de faire des trucs.",
+      "n_words_matched": 30,
+      "output_file": "shot_19_voice_deep800.wav"
+    },
+    {
+      "id": 20,
+      "start": 64.15,
+      "end": 66.2,
+      "text": "Technique numéro deux : les micro-victoires.",
+      "n_words_matched": 5,
+      "output_file": "shot_20_voice_deep800.wav"
+    },
+    {
+      "id": 21,
+      "start": 66.15,
+      "end": 69.42,
+      "text": "Ton cerveau produit de la dopamine à chaque fois que tu termines quelque chose.",
+      "n_words_matched": 14,
+      "output_file": "shot_21_voice_deep800.wav"
+    },
+    {
+      "id": 22,
+      "start": 69.37,
+      "end": 74.12,
+      "text": "Pas besoin que ce soit énorme. Range ton bureau. Fais dix pompes. Écris 3 phrases.",
+      "n_words_matched": 14,
+      "output_file": "shot_22_voice_deep800.wav"
+    },
+    {
+      "id": 23,
+      "start": 74.07,
+      "end": 77.88,
+      "text": "Chaque mini-tâche complétée envoie un signal : t'es capable, continue.",
+      "n_words_matched": 11,
+      "output_file": "shot_23_voice_deep800.wav"
+    },
+    {
+      "id": 24,
+      "start": 77.83,
+      "end": 82.36,
+      "text": "Et ça crée un effet boule de neige. La motivation vient après l'action, pas avant.",
+      "n_words_matched": 16,
+      "output_file": "shot_24_voice_deep800.wav"
+    },
+    {
+      "id": 25,
+      "start": 82.31,
+      "end": 85.02,
+      "text": "Technique numéro trois : le hack du juste 2 minutes.",
+      "n_words_matched": 8,
+      "output_file": "shot_25_voice_deep800.wav"
+    },
+    {
+      "id": 26,
+      "start": 84.97,
+      "end": 89.76,
+      "text": "Tu te dis : je fais cette tâche pendant 2 minutes, c'est tout. Pas 30 minutes, pas 1 heure.",
+      "n_words_matched": 19,
+      "output_file": "shot_26_voice_deep800.wav"
+    },
+    {
+      "id": 27,
+      "start": 89.71,
+      "end": 92.98,
+      "text": "Juste 2 minutes. Et après, j'arrête si j'ai pas envie de continuer.",
+      "n_words_matched": 14,
+      "output_file": "shot_27_voice_deep800.wav"
+    },
+    {
+      "id": 28,
+      "start": 92.93,
+      "end": 96.42,
+      "text": "Le secret, c'est que dans 80% des cas, tu continues.",
+      "n_words_matched": 11,
+      "output_file": "shot_28_voice_deep800.wav"
+    },
+    {
+      "id": 29,
+      "start": 96.37,
+      "end": 101.58,
+      "text": "Parce que le plus dur, c'est de commencer. Une fois que t'es lancé, ton cerveau passe en mode pilote automatique.",
+      "n_words_matched": 22,
+      "output_file": "shot_29_voice_deep800.wav"
+    },
+    {
+      "id": 30,
+      "start": 101.53,
+      "end": 104.66,
+      "text": "Et technique numéro quatre : l'alternance effort-récompense.",
+      "n_words_matched": 7,
+      "output_file": "shot_30_voice_deep800.wav"
+    },
+    {
+      "id": 31,
+      "start": 104.61,
+      "end": 108.14,
+      "text": "Le problème, c'est pas le plaisir. C'est le plaisir sans effort.",
+      "n_words_matched": 13,
+      "output_file": "shot_31_voice_deep800.wav"
+    },
+    {
+      "id": 32,
+      "start": 108.09,
+      "end": 115.16,
+      "text": "Donc la règle, c'est simple : pour chaque bloc d'effort, tu t'offres un bloc de plaisir. 45 minutes de travail, 15 minutes de ce que tu veux.",
+      "n_words_matched": 29,
+      "output_file": "shot_32_voice_deep800.wav"
+    },
+    {
+      "id": 33,
+      "start": 115.11,
+      "end": 120.68,
+      "text": "Ton cerveau apprend que l'effort mène à la récompense. Et petit à petit, l'effort lui-même devient satisfaisant.",
+      "n_words_matched": 19,
+      "output_file": "shot_33_voice_deep800.wav"
+    },
+    {
+      "id": 34,
+      "start": 120.63,
+      "end": 124.24,
+      "text": "On récap. Un : 2 heures par jour sans dopamine facile.",
+      "n_words_matched": 9,
+      "output_file": "shot_34_voice_deep800.wav"
+    },
+    {
+      "id": 35,
+      "start": 124.19,
+      "end": 130.1,
+      "text": "Deux : des micro-victoires pour lancer la machine. Trois : le hack du juste 2 minutes pour vaincre l'inertie.",
+      "n_words_matched": 17,
+      "output_file": "shot_35_voice_deep800.wav"
+    },
+    {
+      "id": 36,
+      "start": 130.05,
+      "end": 133.5,
+      "text": "Et quatre : alterner effort et récompense pour rééduquer ton cerveau.",
+      "n_words_matched": 9,
+      "output_file": "shot_36_voice_deep800.wav"
+    },
+    {
+      "id": 37,
+      "start": 133.45,
+      "end": 138.52,
+      "text": "T'es pas paresseux. T'as juste un cerveau qui a pris de mauvaises habitudes. Et ça, ça se change.",
+      "n_words_matched": 20,
+      "output_file": "shot_37_voice_deep800.wav"
+    },
+    {
+      "id": 38,
+      "start": 138.47,
+      "end": 143.68,
+      "text": "Dis-moi en commentaire quel est ton plus gros piège à dopamine. Et abonne-toi si tu veux hacker ton cerveau chaque semaine.",
+      "n_words_matched": 23,
+      "output_file": "shot_38_voice_deep800.wav"
+    }
+  ]
+}

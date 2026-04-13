@@ -1,10 +1,8 @@
-# Track configs and scripts, ignore generated assets
-*.png
-*.jpg
-*.wav
-*.mp4
-*.mp3
-segments/
-output/
+# Projects: track configs, scripts, images, manifests, voice refs, output videos
+# Ignore heavy intermediate audio (full_voice, chunks) and non-production projects' segments
 assets/
 scene.png
+
+# Microlearning: track production assets
+# Images (PNG), manifests (JSON), voice refs, output MP4 are tracked
+# Full voice WAVs and chunks are NOT tracked (too large, regenerable)

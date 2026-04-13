@@ -1,0 +1,19 @@
+{
+  "source_method": "qwen3_clone_icl_chunked",
+  "model": "Qwen3-TTS (via tts_qwen_clone.py ICL mode)",
+  "ref_audio": "segments/voice_samples/ref_deep800_14s.wav",
+  "ref_text_file": "segments/voice_samples/ref_deep800_14s.txt",
+  "episode": "v05_procrastination",
+  "voice_name": "deep800",
+  "n_shots": 122,
+  "n_chunks": 8,
+  "full_text_chars": 5836,
+  "max_tokens_per_chunk": 2048,
+  "temperature": 0.9,
+  "repetition_penalty": 1.05,
+  "language": "French",
+  "trim_per_chunk_s": 0.4,
+  "total_duration": 288.8,
+  "sample_rate": 24000,
+  "generated_at": "2026-04-08T02:35:04.594203"
+}

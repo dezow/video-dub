@@ -1,0 +1,16 @@
+{
+  "channel": "E",
+  "model": "flux2_dev_fp8mixed.safetensors",
+  "text_encoder": "mistral_3_small_flux2_fp8.safetensors",
+  "vae": "flux2-vae.safetensors",
+  "steps": 10,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "seed": 900,
+  "resolution": "1024x576",
+  "prompt_field": "flux_prompt_E",
+  "episode": "v06_sommeil",
+  "n_shots": 2,
+  "generated_at": "2026-04-13T21:30:06.076581"
+}

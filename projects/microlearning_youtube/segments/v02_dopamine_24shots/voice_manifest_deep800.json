@@ -1,0 +1,18 @@
+{
+  "source_method": "voicedesign_2pass",
+  "instruct": "Very deep-voiced French male, late 30s. Extremely grave and low baritone, almost bass register. Calm, slow, and profoundly reassuring — like a trusted mentor speaking late at night. Rich warm timbre that inspires deep confidence. Perfect diction, unhurried deliberate pace. Gravitas without being monotone.",
+  "seed": 800,
+  "episode": "v02_dopamine",
+  "voice_name": "deep800",
+  "n_shots": 24,
+  "full_text_chars": 2937,
+  "split_at_shot": 15,
+  "part1_chars": 1561,
+  "part2_chars": 1375,
+  "part1_duration": 107.84,
+  "part2_duration": 99.76,
+  "total_duration": 207.6,
+  "sample_rate": 24000,
+  "max_tokens_per_pass": 2048,
+  "generated_at": "2026-04-07T00:42:37.542277"
+}

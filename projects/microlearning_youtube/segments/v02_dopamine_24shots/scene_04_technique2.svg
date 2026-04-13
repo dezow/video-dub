@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"
+     width="1280" height="720">
+<defs>
+
+<filter id="paper" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" seed="2"/>
+  <feColorMatrix in="noise" type="saturate" values="0" result="grayNoise"/>
+  <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="textured"/>
+  <feComponentTransfer in="textured">
+    <feFuncA type="linear" slope="1" intercept="0"/>
+  </feComponentTransfer>
+</filter>
+<filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+  <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" result="turbulence" seed="5"/>
+  <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&amp;family=Patrick+Hand&amp;display=swap');
+  .hand { font-family: 'Patrick Hand', 'Caveat', cursive, sans-serif; }
+  .hand-bold { font-family: 'Caveat', 'Patrick Hand', cursive, sans-serif; font-weight: 700; }
+</style>
+
+</defs>
+<!-- Paper background -->
+<rect width="1280" height="720" fill="#f5f0e3" filter="url(#paper)"/>
+<!-- Subtle grid dots -->
+<pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+  <circle cx="20" cy="20" r="0.5" fill="#e8e0cf" opacity="0.5"/>
+</pattern>
+<rect width="1280" height="720" fill="url(#dots)" opacity="0.3"/>
+<!-- Content -->
+<g filter="url(#rough)">
+<text x="640" y="55" text-anchor="middle" class="hand" font-size="20" fill="#2a2a2a">TECHNIQUE 2</text>
+<path d="M 452.6 50.6 L 829.7 47.3 L 828.4 110.9 L 449.7 112.9 Z" fill="#f5d060" stroke="#2a2a2a" stroke-width="2"/>
+<text x="640" y="100" text-anchor="middle" class="hand-bold" font-size="38" fill="#2a2a2a">MICRO-VICTOIRES</text>
+<path d="M 241.3 537.3 L 279.1 534.9 L 279.5 577.1 L 240.4 575.8 Z" fill="#c5e8d0" stroke="#2d9e5b" stroke-width="2"/>
+<text x="260" y="565" text-anchor="middle" class="hand-bold" font-size="22" fill="#2d9e5b">✓</text>
+<text x="260" y="595" text-anchor="middle" class="hand" font-size="14" fill="#2a2a2a">Range ton bureau</text>
+<path d="M 320.0 550.0 L 339.1 527.9 L 351.1 511.2 L 370.0 490.0" stroke="#2d9e5b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<polygon points="370,490 366.5,501.5 359.3,495.5" fill="#2d9e5b"/>
+<path d="M 412.8 457.5 L 449.5 454.8 L 447.2 495.9 L 411.4 495.4 Z" fill="#c5e8d0" stroke="#2d9e5b" stroke-width="2"/>
+<text x="430" y="485" text-anchor="middle" class="hand-bold" font-size="22" fill="#2d9e5b">✓</text>
+<text x="430" y="515" text-anchor="middle" class="hand" font-size="14" fill="#2a2a2a">10 pompes</text>
+<path d="M 490.0 470.0 L 508.7 448.7 L 524.7 430.9 L 540.0 410.0" stroke="#2d9e5b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<polygon points="540,410 536.5,421.5 529.3,415.5" fill="#2d9e5b"/>
+<path d="M 579.6 376.8 L 619.2 376.9 L 619.5 416.9 L 582.3 417.0 Z" fill="#c5e8d0" stroke="#2d9e5b" stroke-width="2"/>
+<text x="600" y="405" text-anchor="middle" class="hand-bold" font-size="22" fill="#2d9e5b">✓</text>
+<text x="600" y="435" text-anchor="middle" class="hand" font-size="14" fill="#2a2a2a">Écris 3 phrases</text>
+<path d="M 660.0 390.0 L 674.7 372.2 L 691.9 348.6 L 710.0 330.0" stroke="#2d9e5b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<polygon points="710,330 706.5,341.5 699.3,335.5" fill="#2d9e5b"/>
+<path d="M 750.6 296.4 L 790.1 295.6 L 788.4 338.6 L 749.9 336.3 Z" fill="#c5e8d0" stroke="#2d9e5b" stroke-width="2"/>
+<text x="770" y="325" text-anchor="middle" class="hand-bold" font-size="22" fill="#2d9e5b">✓</text>
+<text x="770" y="355" text-anchor="middle" class="hand" font-size="14" fill="#2a2a2a">Lis 5 pages</text>
+<path d="M 830.0 310.0 L 846.6 289.6 L 863.4 270.1 L 880.0 250.0" stroke="#2d9e5b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<polygon points="880,250 876.5,261.5 869.3,255.5" fill="#2d9e5b"/>
+<path d="M 922.7 217.7 L 957.1 217.4 L 958.9 255.3 L 920.2 256.9 Z" fill="#c5e8d0" stroke="#2d9e5b" stroke-width="2"/>
+<text x="940" y="245" text-anchor="middle" class="hand-bold" font-size="22" fill="#2d9e5b">✓</text>
+<text x="940" y="275" text-anchor="middle" class="hand" font-size="14" fill="#2a2a2a">Projet 30 min</text>
+<g id="stickfig-527">
+  <path d="M 1050.0 226.0 L 1040.5 241.5 L 1031.4 255.3 L 1023.0 272.8" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 1050.0 226.0 L 1059.1 241.3 L 1066.0 255.8 L 1077.0 272.8" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 1050.0 226.0 L 1047.6 200.9 L 1052.3 172.3 L 1050.0 148.0" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 1050.0 148.0 L 1060.8 159.7 L 1071.8 173.0 L 1080.9 184.8" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 1050.0 148.0 L 1041.1 134.4 L 1030.4 124.4 L 1019.1 111.2" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 1074.9 115.6 Q 1074.9 115.6 1073.8 121.9 Q 1072.8 128.2 1068.1 133.4 Q 1063.4 138.6 1056.7 140.8 Q 1050.0 142.9 1043.2 140.7 Q 1036.5 138.4 1032.0 133.4 Q 1027.4 128.3 1024.8 122.0 Q 1022.1 115.6 1024.2 108.9 Q 1026.3 102.2 1031.3 97.3 Q 1036.4 92.3 1043.2 90.1 Q 1050.0 87.9 1056.3 90.7 Q 1062.5 93.6 1067.2 98.0 Q 1071.8 102.3 1073.3 109.0 Z" stroke="#2a2a2a" stroke-width="3.0" fill="#f5f0e3"/>
+<text x="1040.76" y="115.24" text-anchor="middle" font-size="12.0" fill="#f5d060">★</text>
+<text x="1059.24" y="115.24" text-anchor="middle" font-size="12.0" fill="#f5d060">★</text>
+<path d="M 1040.4 122.43999999999998 Q 1050.0 139.23999999999998 1059.6 122.43999999999998" stroke="#2a2a2a" stroke-width="2.4" fill="#2a2a2a"/>
+<text x="1086.0" y="83.19999999999999" font-size="16.8" fill="#f5d060">✦</text><text x="1033.2" y="89.19999999999999" font-size="12.0" fill="#f5d060">✦</text>
+</g>
+<path d="M 951.4 145.6 L 1147.9 143.3 L 1148.0 182.8 L 951.1 183.7 Z" fill="#c5e8d0" stroke="#2d9e5b" stroke-width="2"/>
+<text x="1050" y="170" text-anchor="middle" class="hand-bold" font-size="20" fill="#2d9e5b">BOULE DE NEIGE</text>
+<g id="brain-589">
+  <path d="M 1050 488.5 C 1071.6 485.35 1086.0 510.55 1080.6 529.45 C 1075.2 548.35 1057.2 551.5 1050 545.2 C 1042.8 551.5 1024.8 548.35 1019.4 529.45 C 1014.0 510.55 1028.4 485.35 1050 488.5 Z" stroke="#2a2a2a" stroke-width="2.25" fill="#d4edda"/>
+  <path d="M 1050 494.8 C 1052.7 513.7 1047.3 526.3 1050 542.05" stroke="#2a2a2a" stroke-width="1.35" fill="none"/>
+  <path d="M 1047.3 506.05 Q 1029.3 510.55 1047.3 517.75" stroke="#2a2a2a" stroke-width="1.08" fill="none"/>
+  <path d="M 1047.3 520.225 Q 1029.3 524.725 1047.3 531.9250000000001" stroke="#2a2a2a" stroke-width="1.08" fill="none"/>
+  <path d="M 1052.7 507.625 Q 1070.7 512.125 1052.7 519.325" stroke="#2a2a2a" stroke-width="1.08" fill="none"/>
+  <path d="M 1052.7 521.8 Q 1070.7 526.3 1052.7 533.5" stroke="#2a2a2a" stroke-width="1.08" fill="none"/>
+  <line x1="1050.0" y1="479.5" x2="1050.0" y2="472.3" stroke="#f5d060" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="1094.509444962613" y1="507.48481172781464" x2="1103.0689536092696" y2="505.259889368315" stroke="#f5d060" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="1077.5083498072877" y1="552.7651882721854" x2="1082.79841707792" y2="558.590110631685" stroke="#f5d060" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="1022.4916501927123" y1="552.7651882721854" x2="1017.20158292208" y2="558.590110631685" stroke="#f5d060" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="1005.4905550373868" y1="507.48481172781464" x2="996.9310463907304" y2="505.259889368315" stroke="#f5d060" stroke-width="1.8" stroke-linecap="round"/>
+</g>
+<text x="1050" y="600" text-anchor="middle" class="hand" font-size="15" fill="#2a2a2a">Dopamine à chaque ✓</text>
+</g>
+</svg>

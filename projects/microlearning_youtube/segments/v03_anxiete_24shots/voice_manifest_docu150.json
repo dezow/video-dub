@@ -1,0 +1,11 @@
+{
+  "source_ref": "voice_samples/v3_design_docu_s150.wav",
+  "method": "qwen3_clone",
+  "episode": "v03_anxiete",
+  "voice_name": "docu150",
+  "n_shots": 24,
+  "full_text_chars": 2525,
+  "output": "full_voice_docu150.wav",
+  "total_duration": 163.76,
+  "generated_at": "2026-04-06T05:40:20.990471"
+}

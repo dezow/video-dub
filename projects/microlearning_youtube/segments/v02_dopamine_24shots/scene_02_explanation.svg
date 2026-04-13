@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"
+     width="1280" height="720">
+<defs>
+
+<filter id="paper" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" seed="2"/>
+  <feColorMatrix in="noise" type="saturate" values="0" result="grayNoise"/>
+  <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="textured"/>
+  <feComponentTransfer in="textured">
+    <feFuncA type="linear" slope="1" intercept="0"/>
+  </feComponentTransfer>
+</filter>
+<filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+  <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" result="turbulence" seed="5"/>
+  <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&amp;family=Patrick+Hand&amp;display=swap');
+  .hand { font-family: 'Patrick Hand', 'Caveat', cursive, sans-serif; }
+  .hand-bold { font-family: 'Caveat', 'Patrick Hand', cursive, sans-serif; font-weight: 700; }
+</style>
+
+</defs>
+<!-- Paper background -->
+<rect width="1280" height="720" fill="#f5f0e3" filter="url(#paper)"/>
+<!-- Subtle grid dots -->
+<pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+  <circle cx="20" cy="20" r="0.5" fill="#e8e0cf" opacity="0.5"/>
+</pattern>
+<rect width="1280" height="720" fill="url(#dots)" opacity="0.3"/>
+<!-- Content -->
+<g filter="url(#rough)">
+<text x="640" y="55" text-anchor="middle" class="hand-bold" font-size="32" fill="#2a2a2a">DOPAMINE FACILE vs DOPAMINE EFFORT</text>
+<path d="M 640 90 L 648 350.0 L 632 380.0 L 645 400.0 L 640 650" stroke="#f5d060" stroke-width="3" fill="none"/>
+<path d="M 196.3 98.8 L 443.2 98.1 L 445.3 143.5 L 196.5 142.0 Z" fill="#f5c5c5" stroke="#d94040" stroke-width="2"/>
+<text x="320" y="130" text-anchor="middle" class="hand-bold" font-size="24" fill="#d94040">DOPAMINE FACILE</text>
+<g id="brain-124">
+  <path d="M 320 218.0 C 348.8 213.8 368.0 247.4 360.8 272.6 C 353.6 297.8 329.6 302.0 320 293.6 C 310.4 302.0 286.4 297.8 279.2 272.6 C 272.0 247.4 291.2 213.8 320 218.0 Z" stroke="#2a2a2a" stroke-width="3.0" fill="#fdd"/>
+  <path d="M 320 226.4 C 323.6 251.6 316.4 268.4 320 289.4" stroke="#2a2a2a" stroke-width="1.7999999999999998" fill="none"/>
+  <path d="M 316.4 241.4 Q 292.4 247.4 316.4 257.0" stroke="#2a2a2a" stroke-width="1.44" fill="none"/>
+  <path d="M 316.4 260.3 Q 292.4 266.3 316.4 275.90000000000003" stroke="#2a2a2a" stroke-width="1.44" fill="none"/>
+  <path d="M 323.6 243.5 Q 347.6 249.5 323.6 259.1" stroke="#2a2a2a" stroke-width="1.44" fill="none"/>
+  <path d="M 323.6 262.4 Q 347.6 268.4 323.6 278.0" stroke="#2a2a2a" stroke-width="1.44" fill="none"/>
+  <text x="374.0" y="218.0" class="hand-bold" font-size="21.599999999999998" fill="#d94040">!</text>
+  <text x="254.0" y="224.0" class="hand-bold" font-size="16.8" fill="#d94040">!</text>
+  <text x="320" y="326.0" text-anchor="middle" class="hand-bold" font-size="18.0" fill="#d94040">SATURÉ</text>
+</g>
+<path d="M 169.8 380.2 L 190.5 380.8 L 191.1 419.3 L 167.3 420.5 Z" stroke="#d94040" stroke-width="2.2" fill="#e8e0cf"/>
+<circle cx="180" cy="413.2" r="2.75" stroke="#d94040" stroke-width="1.6500000000000001" fill="none"/>
+<text x="180" y="460" text-anchor="middle" class="hand" font-size="16" fill="#2a2a2a">0.5 sec</text>
+<path d="M 311.7 409.5 L 328.5 406.8 L 331.7 433.8 L 308.7 433.5 Z" stroke="#d94040" stroke-width="2.0" fill="#e8e0cf"/>
+<path d="M 314.0 406.0 Q 317.0 398.0 314.0 392.0" stroke="#aaaaaa" stroke-width="1.5" fill="none"/>
+<path d="M 320.0 406.0 Q 323.0 398.0 320.0 392.0" stroke="#aaaaaa" stroke-width="1.5" fill="none"/>
+<path d="M 326.0 406.0 Q 329.0 398.0 326.0 392.0" stroke="#aaaaaa" stroke-width="1.5" fill="none"/>
+<text x="460" y="460" text-anchor="middle" class="hand" font-size="16" fill="#2a2a2a">instant</text>
+<g id="stickfig-279">
+  <path d="M 321.7 555.0 L 320.1 570.6 L 314.6 585.0 L 313.9 599.3" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 321.7 555.0 L 326.9 570.8 L 329.4 582.4 L 333.3 598.5" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 321.7 555.0 L 327.7 535.6 L 333.8 511.2 L 338.5 490.0" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 338.5 490.0 L 334.2 477.5 L 330.3 462.6 L 324.8 452.4" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 338.5 490.0 L 345.1 479.7 L 349.5 464.7 L 358.5 455.4" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 363.5 463.0 Q 363.5 463.0 361.6 468.2 Q 359.7 473.5 355.8 477.4 Q 352.0 481.3 346.7 483.4 Q 341.4 485.6 335.8 483.9 Q 330.3 482.2 326.4 478.0 Q 322.5 473.7 320.9 468.4 Q 319.3 463.0 320.5 457.6 Q 321.6 452.1 326.1 448.0 Q 330.6 443.8 336.0 442.4 Q 341.4 441.0 346.8 442.3 Q 352.3 443.7 356.5 448.0 Q 360.7 452.4 362.1 457.7 Z" stroke="#2a2a2a" stroke-width="3.0" fill="#f5f0e3"/>
+<path d="M 329.652571220958 459.7 L 337.652571220958 459.7" stroke="#2a2a2a" stroke-width="2.0"/>
+<path d="M 345.052571220958 459.7 L 353.052571220958 459.7" stroke="#2a2a2a" stroke-width="2.0"/>
+<ellipse cx="341.352571220958" cy="471.7" rx="3.0" ry="4.0" stroke="#2a2a2a" stroke-width="1.5" fill="#f5f0e3"/>
+<text x="368.352571220958" y="441.0" class="hand" font-size="10.0" fill="#aaaaaa">z</text><text x="376.352571220958" y="431.0" class="hand" font-size="13.0" fill="#aaaaaa">z</text><text x="386.352571220958" y="419.0" class="hand" font-size="16.0" fill="#aaaaaa">Z</text>
+  <text x="320" y="620.0" text-anchor="middle" class="hand" font-size="14.0" fill="#2a2a2a">ZÉRO ÉNERGIE</text>
+</g>
+<path d="M 835.0 97.1 L 1081.9 99.5 L 1082.9 143.6 L 835.7 142.9 Z" fill="#c5e8d0" stroke="#2d9e5b" stroke-width="2"/>
+<text x="960" y="130" text-anchor="middle" class="hand-bold" font-size="24" fill="#2d9e5b">DOPAMINE EFFORT</text>
+<g id="brain-341">
+  <path d="M 960 218.0 C 988.8 213.8 1008.0 247.4 1000.8 272.6 C 993.6 297.8 969.6 302.0 960 293.6 C 950.4 302.0 926.4 297.8 919.2 272.6 C 912.0 247.4 931.2 213.8 960 218.0 Z" stroke="#2a2a2a" stroke-width="3.0" fill="#d4edda"/>
+  <path d="M 960 226.4 C 963.6 251.6 956.4 268.4 960 289.4" stroke="#2a2a2a" stroke-width="1.7999999999999998" fill="none"/>
+  <path d="M 956.4 241.4 Q 932.4 247.4 956.4 257.0" stroke="#2a2a2a" stroke-width="1.44" fill="none"/>
+  <path d="M 956.4 260.3 Q 932.4 266.3 956.4 275.90000000000003" stroke="#2a2a2a" stroke-width="1.44" fill="none"/>
+  <path d="M 963.6 243.5 Q 987.6 249.5 963.6 259.1" stroke="#2a2a2a" stroke-width="1.44" fill="none"/>
+  <path d="M 963.6 262.4 Q 987.6 268.4 963.6 278.0" stroke="#2a2a2a" stroke-width="1.44" fill="none"/>
+  <line x1="960.0" y1="206.0" x2="960.0" y2="196.4" stroke="#f5d060" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="1019.3459266168176" y1="243.31308230375285" x2="1030.7586048123594" y2="240.34651915775333" stroke="#f5d060" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="996.6777997430503" y1="303.6869176962472" x2="1003.73122277056" y2="311.4534808422467" stroke="#f5d060" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="923.3222002569497" y1="303.6869176962472" x2="916.26877722944" y2="311.4534808422467" stroke="#f5d060" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="900.6540733831824" y1="243.31308230375285" x2="889.2413951876406" y2="240.34651915775336" stroke="#f5d060" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="960" y="326.0" text-anchor="middle" class="hand-bold" font-size="18.0" fill="#2d9e5b">MOTIVÉ</text>
+</g>
+<path d="M 863.5 406.8 L 880 411.2 L 896.5 406.8 L 896.5 433.2 L 880 437.6 L 863.5 433.2 Z" stroke="#2d9e5b" stroke-width="2.2" fill="#e8e0cf"/>
+<line x1="880" y1="411.2" x2="880" y2="437.6" stroke="#2d9e5b" stroke-width="1.6500000000000001"/>
+<text x="880" y="460" text-anchor="middle" class="hand" font-size="16" fill="#2a2a2a">heures</text>
+<text x="1040" y="460" text-anchor="middle" class="hand" font-size="16" fill="#2a2a2a">jours</text>
+<g id="stickfig-465">
+  <path d="M 960.0 555.0 L 959.3 570.2 L 954.6 582.9 L 950.6 599.0" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 960.0 555.0 L 964.7 569.6 L 966.2 583.2 L 969.4 599.0" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 960.0 555.0 L 958.7 534.2 L 958.3 509.3 L 960.0 490.0" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 960.0 490.0 L 972.4 495.1 L 983.8 502.9 L 994.6 510.0" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 960.0 490.0 L 949.4 482.1 L 939.0 474.3 L 925.4 470.0" stroke="#2a2a2a" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+  <path d="M 981.3 463.0 Q 981.3 463.0 979.6 468.4 Q 978.0 473.8 974.8 477.9 Q 971.7 482.0 965.8 483.4 Q 960.0 484.7 954.6 482.9 Q 949.2 481.0 944.7 477.2 Q 940.2 473.5 939.4 468.2 Q 938.6 463.0 939.5 457.7 Q 940.4 452.5 944.9 448.2 Q 949.5 444.0 954.7 442.1 Q 960.0 440.2 965.5 442.4 Q 971.0 444.6 975.4 448.6 Q 979.8 452.6 980.5 457.8 Z" stroke="#2a2a2a" stroke-width="3.0" fill="#f5f0e3"/>
+<path d="M 948.3 459.7 Q 952.3 453.7 956.3 459.7" stroke="#2a2a2a" stroke-width="2.0" fill="none"/>
+<path d="M 963.7 459.7 Q 967.7 453.7 971.7 459.7" stroke="#2a2a2a" stroke-width="2.0" fill="none"/>
+<path d="M 953.0 468.7 Q 960.0 478.7 967.0 468.7" stroke="#2a2a2a" stroke-width="2.0" fill="none"/>
+  <text x="960" y="620.0" text-anchor="middle" class="hand" font-size="14.0" fill="#2a2a2a">SATISFACTION</text>
+</g>
+</g>
+</svg>

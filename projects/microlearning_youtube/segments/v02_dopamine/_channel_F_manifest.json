@@ -1,0 +1,17 @@
+{
+  "channel": "F",
+  "model": "flux-2-klein-4b-fp8.safetensors",
+  "text_encoder": "qwen_3_4b.safetensors",
+  "vae": "flux2-vae.safetensors",
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "seed": 900,
+  "resolution": "1024x576",
+  "prompt_field": "klein_prompt",
+  "episode": "v02_dopamine",
+  "n_shots": 104,
+  "generated_at": "2026-04-13T21:21:49.507114",
+  "notes": "Full F channel: 104 shots. Some regenerated with corrected prompts."
+}

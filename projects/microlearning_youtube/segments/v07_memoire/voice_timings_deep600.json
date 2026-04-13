@@ -1,0 +1,1050 @@
+{
+  "source": "full_voice_deep600.wav",
+  "voice_name": "deep600",
+  "language": "fr",
+  "method": "chunked_proportional",
+  "n_chunks": 8,
+  "total_duration": 332.0,
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 1.425,
+      "text": "Tu lis un chapitre entier.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 2,
+      "start": 1.425,
+      "end": 3.891,
+      "text": "Tu le comprends parfaitement. Tout est clair.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 3,
+      "start": 3.891,
+      "end": 6.028,
+      "text": "Et 3 jours plus tard, t'as tout oublié.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 4,
+      "start": 6.028,
+      "end": 7.507,
+      "text": "Comme si t'avais jamais lu.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 5,
+      "start": 7.507,
+      "end": 9.425,
+      "text": "C'est pas ta mémoire qui est nulle.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 6,
+      "start": 9.425,
+      "end": 10.356,
+      "text": "C'est ta méthode.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 7,
+      "start": 10.356,
+      "end": 13.041,
+      "text": "80% de ce que tu apprends disparaît en 48 heures.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 8,
+      "start": 13.041,
+      "end": 16.329,
+      "text": "C'est la courbe de l'oubli d'Ebbinghaus. Découverte en 1885.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 9,
+      "start": 16.329,
+      "end": 18.247,
+      "text": "Et elle est toujours aussi brutale.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 10,
+      "start": 18.247,
+      "end": 22.412,
+      "text": "Mais attends. Ce qui va suivre va complètement changer ta façon d'apprendre.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 11,
+      "start": 22.412,
+      "end": 24.275,
+      "text": "Mais il y a un moyen de la casser.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 12,
+      "start": 24.275,
+      "end": 26.631,
+      "text": "4 techniques. Basées sur les neurosciences.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 13,
+      "start": 26.631,
+      "end": 28.932,
+      "text": "Pour retenir n'importe quoi. Pour de vrai.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 14,
+      "start": 28.932,
+      "end": 31.617,
+      "text": "D'abord, comprends comment ta mémoire fonctionne.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 15,
+      "start": 31.617,
+      "end": 35.837,
+      "text": "Ton cerveau stocke les souvenirs en renforçant les connexions entre neurones.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 16,
+      "start": 35.837,
+      "end": 38.96,
+      "text": "Plus une connexion est activée, plus elle devient solide.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 17,
+      "start": 38.96,
+      "end": 40.974,
+      "text": "C'est la potentialisation à long terme.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 18,
+      "start": 40.974,
+      "end": 42.73,
+      "text": "Mais voilà ce que personne te dit.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 19,
+      "start": 42.73,
+      "end": 44.899,
+      "text": "Relire tes notes ne renforce presque rien.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 20,
+      "start": 44.899,
+      "end": 47.842,
+      "text": "Ton cerveau reconnaît l'info. Mais il ne la rappelle pas.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 21,
+      "start": 47.842,
+      "end": 49.443,
+      "text": "C'est l'illusion de compétence.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 22,
+      "start": 49.443,
+      "end": 54.245,
+      "text": "Les meilleurs étudiants de Harvard utilisent ces techniques. Les autres relisent leurs notes.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 23,
+      "start": 54.245,
+      "end": 57.24,
+      "text": "La différence, c'est pas l'intelligence. C'est la méthode.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 24,
+      "start": 57.24,
+      "end": 59.719,
+      "text": "Tu crois savoir parce que ça te semble familier.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 25,
+      "start": 59.719,
+      "end": 63.953,
+      "text": "Les étudiants qui relisent 5 fois retiennent moins que ceux qui se testent 1 fois.",
+      "n_words_matched": 15,
+      "output_file": ""
+    },
+    {
+      "id": 26,
+      "start": 63.953,
+      "end": 67.0,
+      "text": "C'est le testing effect. Prouvé par des centaines d'études.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 27,
+      "start": 67.0,
+      "end": 69.943,
+      "text": "Pourquoi ? Parce que ton cerveau apprend quand il galère.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 28,
+      "start": 69.943,
+      "end": 74.023,
+      "text": "Le rappel difficile renforce la connexion 3 fois plus que la relecture passive.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 29,
+      "start": 74.023,
+      "end": 76.45,
+      "text": "Ton hippocampe, c'est le disque dur temporaire.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 30,
+      "start": 76.45,
+      "end": 79.496,
+      "text": "Pendant la nuit, il transfère les souvenirs vers le cortex.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 31,
+      "start": 79.496,
+      "end": 82.44,
+      "text": "C'est pour ça que le sommeil est crucial pour la mémoire.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 32,
+      "start": 82.44,
+      "end": 85.28,
+      "text": "Un étudiant en médecine a testé ça pendant un semestre.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 33,
+      "start": 85.28,
+      "end": 87.542,
+      "text": "Ses notes sont passées de 12 à 17 sur 20.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 34,
+      "start": 87.542,
+      "end": 91.129,
+      "text": "Même cours. Même prof. Même cerveau. Juste une meilleure méthode.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 35,
+      "start": 91.129,
+      "end": 93.116,
+      "text": "Si tu dors mal, le transfert échoue.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 36,
+      "start": 93.116,
+      "end": 95.709,
+      "text": "Et tout ce que t'as appris la veille disparaît.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 37,
+      "start": 95.709,
+      "end": 99.958,
+      "text": "Bonne nouvelle : les bonnes techniques peuvent multiplier ta rétention par 5.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 38,
+      "start": 99.958,
+      "end": 102.717,
+      "text": "Et le plus fou : plus c'est dur, mieux tu retiens.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 39,
+      "start": 102.717,
+      "end": 105.697,
+      "text": "Les chercheurs appellent ça la 'difficulté désirable'.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 40,
+      "start": 105.697,
+      "end": 106.469,
+      "text": "Voici comment.",
+      "n_words_matched": 2,
+      "output_file": ""
+    },
+    {
+      "id": 41,
+      "start": 106.469,
+      "end": 108.566,
+      "text": "Technique numéro un : l'active recall.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 42,
+      "start": 108.566,
+      "end": 111.104,
+      "text": "Le principe : au lieu de relire, tu te testes.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 43,
+      "start": 111.104,
+      "end": 112.208,
+      "text": "Tu fermes ton livre.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 44,
+      "start": 112.208,
+      "end": 115.132,
+      "text": "Et tu essaies de te rappeler ce que tu viens de lire.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 45,
+      "start": 115.132,
+      "end": 117.616,
+      "text": "Tu écris de mémoire. Sans regarder tes notes.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 46,
+      "start": 117.616,
+      "end": 119.326,
+      "text": "C'est dur. C'est inconfortable.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 47,
+      "start": 119.326,
+      "end": 121.644,
+      "text": "Et c'est exactement pour ça que ça marche.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 48,
+      "start": 121.644,
+      "end": 125.12,
+      "text": "L'effort de rappel renforce la connexion neuronale 3 fois plus.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 49,
+      "start": 125.12,
+      "end": 126.337,
+      "text": "Pose-toi des questions.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 50,
+      "start": 126.337,
+      "end": 127.608,
+      "text": "Fais-toi des flashcards.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 51,
+      "start": 127.608,
+      "end": 129.354,
+      "text": "Explique le concept à voix haute.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 52,
+      "start": 129.354,
+      "end": 131.313,
+      "text": "Comme si tu l'enseignais à quelqu'un.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 53,
+      "start": 131.313,
+      "end": 135.706,
+      "text": "Y'a une communauté de millions de personnes qui utilisent Anki pour tout apprendre.",
+      "n_words_matched": 14,
+      "output_file": ""
+    },
+    {
+      "id": 54,
+      "start": 135.706,
+      "end": 138.828,
+      "text": "Des langues, de la médecine, du droit, de la programmation.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 55,
+      "start": 138.828,
+      "end": 142.322,
+      "text": "Si tu devais retenir une technique de cette vidéo, c'est celle-là.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 56,
+      "start": 142.322,
+      "end": 143.751,
+      "text": "C'est la technique Feynman.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 57,
+      "start": 143.751,
+      "end": 146.715,
+      "text": "Si tu peux expliquer simplement, c'est que tu comprends.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 58,
+      "start": 146.715,
+      "end": 149.837,
+      "text": "Si tu galères à expliquer, c'est que t'as trouvé ta lacune.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 59,
+      "start": 149.837,
+      "end": 153.172,
+      "text": "Et les lacunes, c'est de l'or. C'est là que t'apprends le plus.",
+      "n_words_matched": 16,
+      "output_file": ""
+    },
+    {
+      "id": 60,
+      "start": 153.172,
+      "end": 155.765,
+      "text": "Même les mots que tu lis maintenant sont chunkés.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 61,
+      "start": 155.765,
+      "end": 158.888,
+      "text": "Ton cerveau lit par groupes de mots, pas lettre par lettre.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 62,
+      "start": 158.888,
+      "end": 162.593,
+      "text": "Après chaque cours, chaque chapitre, chaque vidéo : ferme et rappelle.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 63,
+      "start": 162.593,
+      "end": 165.028,
+      "text": "Technique numéro deux : la répétition espacée.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 64,
+      "start": 165.028,
+      "end": 166.88,
+      "text": "Au lieu de tout bachoter la veille.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 65,
+      "start": 166.88,
+      "end": 170.153,
+      "text": "Tu révises un peu, souvent, en espaçant de plus en plus.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 66,
+      "start": 170.153,
+      "end": 171.381,
+      "text": "Jour 1 : tu apprends.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 67,
+      "start": 171.381,
+      "end": 174.128,
+      "text": "Jour 3 : tu commences à oublier. Et tu révises.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 68,
+      "start": 174.128,
+      "end": 177.109,
+      "text": "Jour 7 : ça revient plus facilement. Tu solidifies.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 69,
+      "start": 177.109,
+      "end": 181.493,
+      "text": "Les meilleurs cuisiniers organisent leur plan de travail avant de cuisiner.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 70,
+      "start": 181.493,
+      "end": 184.942,
+      "text": "Les meilleurs développeurs organisent leur code en modules.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 71,
+      "start": 184.942,
+      "end": 186.929,
+      "text": "Jour 21 : c'est presque permanent.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 72,
+      "start": 186.929,
+      "end": 191.021,
+      "text": "Chaque rappel au moment où tu commences à oublier cimente le souvenir.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 73,
+      "start": 191.021,
+      "end": 193.768,
+      "text": "C'est comme vacciner ta mémoire contre l'oubli.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 74,
+      "start": 193.768,
+      "end": 196.457,
+      "text": "Des applis comme Anki font ça automatiquement.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 75,
+      "start": 196.457,
+      "end": 197.626,
+      "text": "Tu crées des cartes.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 76,
+      "start": 197.626,
+      "end": 200.958,
+      "text": "L'algorithme te les montre pile quand tu vas les oublier.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 77,
+      "start": 200.958,
+      "end": 203.355,
+      "text": "C'est un coach personnel pour ta mémoire.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 78,
+      "start": 203.355,
+      "end": 205.108,
+      "text": "20 minutes par jour suffisent.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 79,
+      "start": 205.108,
+      "end": 207.037,
+      "text": "Et tu retiens 90% au lieu de 10%.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 80,
+      "start": 207.037,
+      "end": 209.2,
+      "text": "Technique numéro trois : le chunking.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 81,
+      "start": 209.2,
+      "end": 211.702,
+      "text": "Ta mémoire de travail peut retenir 4 éléments.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 82,
+      "start": 211.702,
+      "end": 213.824,
+      "text": "Pas 7 comme on croyait. Pas 10. Quatre.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 83,
+      "start": 213.824,
+      "end": 216.435,
+      "text": "Si t'essaies d'en retenir plus, tout s'effondre.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 84,
+      "start": 216.435,
+      "end": 217.578,
+      "text": "Mais tu peux tricher.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 85,
+      "start": 217.578,
+      "end": 219.373,
+      "text": "En regroupant les infos en blocs.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 86,
+      "start": 219.373,
+      "end": 222.31,
+      "text": "Commence ce soir. Choisis 5 infos que tu veux retenir.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 87,
+      "start": 222.31,
+      "end": 224.922,
+      "text": "Construis ton premier palais. Et tu seras accro.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 88,
+      "start": 224.922,
+      "end": 229.709,
+      "text": "Et rappelle-toi : ce que tu viens d'apprendre dans cette vidéo va commencer à s'effacer.",
+      "n_words_matched": 17,
+      "output_file": ""
+    },
+    {
+      "id": 89,
+      "start": 229.709,
+      "end": 231.45,
+      "text": "Sauf si tu l'appliques. Ce soir.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 90,
+      "start": 231.45,
+      "end": 234.006,
+      "text": "Chaque bloc ne compte que pour un seul élément.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 91,
+      "start": 234.006,
+      "end": 236.998,
+      "text": "Un numéro de téléphone à 10 chiffres, c'est impossible.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 92,
+      "start": 236.998,
+      "end": 238.685,
+      "text": "Mais en 5 paires, c'est facile.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 93,
+      "start": 238.685,
+      "end": 242.275,
+      "text": "C'est pour ça que les numéros de téléphone sont découpés comme ça.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 94,
+      "start": 242.275,
+      "end": 244.506,
+      "text": "Fais pareil avec tout ce que tu apprends.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 95,
+      "start": 244.506,
+      "end": 247.498,
+      "text": "Un joueur d'échecs ne voit pas 32 pièces individuelles.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 96,
+      "start": 247.498,
+      "end": 250.0,
+      "text": "Il voit 5 ou 6 patterns. C'est ça le chunking.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 97,
+      "start": 250.0,
+      "end": 251.958,
+      "text": "Regroupe. Catégorise. Structure.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 98,
+      "start": 251.958,
+      "end": 255.569,
+      "text": "Ton cerveau retient les structures, pas les détails isolés.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 99,
+      "start": 255.569,
+      "end": 258.629,
+      "text": "Technique numéro quatre : le palais de la mémoire.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 100,
+      "start": 258.629,
+      "end": 262.179,
+      "text": "C'est la technique des champions du monde de mémorisation.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 101,
+      "start": 262.179,
+      "end": 263.158,
+      "text": "Elle a 2500 ans.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 102,
+      "start": 263.158,
+      "end": 266.707,
+      "text": "Le principe : tu choisis un lieu que tu connais par coeur.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 103,
+      "start": 266.707,
+      "end": 269.339,
+      "text": "Ta maison. Ton école. Ton trajet quotidien.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 104,
+      "start": 269.339,
+      "end": 273.011,
+      "text": "Et tu places chaque info que tu veux retenir dans une pièce.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 105,
+      "start": 273.011,
+      "end": 275.642,
+      "text": "Plus l'image est bizarre, mieux tu retiens.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 106,
+      "start": 275.642,
+      "end": 278.09,
+      "text": "Ton cerveau est câblé pour l'inhabituel.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 107,
+      "start": 278.09,
+      "end": 278.886,
+      "text": "L'émotionnel.",
+      "n_words_matched": 2,
+      "output_file": ""
+    },
+    {
+      "id": 108,
+      "start": 278.886,
+      "end": 279.742,
+      "text": "Et le spatial.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 109,
+      "start": 279.742,
+      "end": 283.108,
+      "text": "Le palais de la mémoire active les trois en même temps.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 110,
+      "start": 283.108,
+      "end": 285.434,
+      "text": "Tu marches mentalement dans ta maison.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 111,
+      "start": 285.434,
+      "end": 287.637,
+      "text": "Entrée : un éléphant rose qui danse.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 112,
+      "start": 287.637,
+      "end": 289.84,
+      "text": "Salon : un gâteau géant qui explose.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 113,
+      "start": 289.84,
+      "end": 291.94,
+      "text": "Cuisine : un poisson qui joue du piano.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 114,
+      "start": 291.94,
+      "end": 294.578,
+      "text": "Chaque pièce, une info. Chaque image, un ancrage.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 115,
+      "start": 294.578,
+      "end": 297.755,
+      "text": "Des champions retiennent 52 cartes en moins de 30 secondes.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 116,
+      "start": 297.755,
+      "end": 298.994,
+      "text": "Avec un cerveau normal.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 117,
+      "start": 298.994,
+      "end": 301.955,
+      "text": "C'est la méthode qui fait la différence. Pas le talent.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 118,
+      "start": 301.955,
+      "end": 303.786,
+      "text": "Et toi aussi, tu peux l'apprendre.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 119,
+      "start": 303.786,
+      "end": 304.27,
+      "text": "On récap.",
+      "n_words_matched": 2,
+      "output_file": ""
+    },
+    {
+      "id": 120,
+      "start": 304.27,
+      "end": 305.67,
+      "text": "4 armes pour tout retenir.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 121,
+      "start": 305.67,
+      "end": 308.363,
+      "text": "Un : l'active recall. Teste-toi au lieu de relire.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 122,
+      "start": 308.363,
+      "end": 310.893,
+      "text": "Deux : la répétition espacée. Jour 1, 3, 7, 21.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 123,
+      "start": 310.893,
+      "end": 313.262,
+      "text": "Trois : le chunking. Regroupe en blocs de 4.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 124,
+      "start": 313.262,
+      "end": 316.924,
+      "text": "Quatre : le palais de la mémoire. Ancre tes souvenirs dans l'espace.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 125,
+      "start": 316.924,
+      "end": 318.27,
+      "text": "Ta mémoire est pas nulle.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 126,
+      "start": 318.27,
+      "end": 319.777,
+      "text": "Elle est juste mal utilisée.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 127,
+      "start": 319.777,
+      "end": 321.77,
+      "text": "Et maintenant, tu as les bons outils.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 128,
+      "start": 321.77,
+      "end": 326.023,
+      "text": "Avec les bonnes techniques, tu retiens 5 fois plus en étudiant moins longtemps.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 129,
+      "start": 326.023,
+      "end": 329.2,
+      "text": "Dis-moi en commentaire : par laquelle tu commences ce soir.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 130,
+      "start": 329.2,
+      "end": 332.0,
+      "text": "Abonne-toi et active la cloche pour ne rien manquer.",
+      "n_words_matched": 10,
+      "output_file": ""
+    }
+  ]
+}

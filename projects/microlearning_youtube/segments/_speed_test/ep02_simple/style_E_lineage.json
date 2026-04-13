@@ -1,0 +1,59 @@
+{
+  "style": "E",
+  "name": "Simple stick figure",
+  "description": "Style minimaliste bonhomme bâton, encre noire sur fond blanc. Prompt court et direct.",
+  "model": "Flux 2 Dev FP8",
+  "model_file": "flux2_dev_fp8mixed.safetensors",
+  "resolution": "1024x576",
+  "steps": 10,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "seed": 900,
+  "prompt_template": "{content}, simple black ink on white",
+  "prompt_style": "Short, direct description. Stick figures with emotions. Simple objects. No complex scenes. Black ink on white background.",
+  "examples": {
+    "shot_01": {
+      "prompt": "Simple stick figure lying in bed reaching for phone on nightstand, sad face, black ink on white",
+      "seed": 900
+    },
+    "shot_03": {
+      "prompt": "Stick figure slumped on couch holding phone, clock on wall showing time passed, black ink on white",
+      "seed": 900
+    },
+    "shot_05": {
+      "prompt": "Stick figure with head down and no energy, flat battery icon above head, black ink on white",
+      "seed": 900
+    },
+    "shot_07": {
+      "prompt": "Brain with forward arrow and exclamation mark, energetic look, simple black ink on white",
+      "seed": 900
+    },
+    "shot_09": {
+      "prompt": "Two paths from a brain, short path to phone, long winding path to mountain top, simple black ink on white",
+      "seed": 900
+    },
+    "shot_11": {
+      "prompt": "Stick figure surrounded by candy phones and screens looking bored and numb, simple black ink on white",
+      "seed": 900
+    },
+    "shot_15": {
+      "prompt": "Stick figure sitting peacefully alone in empty room eyes closed, simple black ink on white",
+      "seed": 900
+    },
+    "shot_20": {
+      "prompt": "Stick figure with small trophy giving thumbs up, simple black ink on white",
+      "seed": 900
+    },
+    "shot_28": {
+      "prompt": "Stick figure working at desk then same figure relaxing on couch, arrow between them, black ink on white",
+      "seed": 900
+    },
+    "shot_33": {
+      "prompt": "Brain with connection forming between dumbbell and star, sparkles, simple black ink on white",
+      "seed": 900
+    }
+  },
+  "generation_time": "~80s per image on RTX 3090",
+  "validated": "07/04/2026"
+}
