@@ -181,6 +181,23 @@ audio { height: 32px; max-width: 300px; }
 .lightbox-close { position: fixed; top: 20px; right: 30px; color: #fff; font-size: 1.5em; cursor: pointer; z-index: 201; background: #333; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 .lightbox-close:hover { background: #ef4444; }
 
+/* ── Preview overlay ───────────────────────────────────── */
+#previewOverlay { display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:#000; z-index:300; flex-direction:column; align-items:center; justify-content:center; }
+#previewOverlay.active { display:flex; }
+#previewOverlay .pv-header { position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:12px 20px; background:linear-gradient(rgba(0,0,0,0.8),transparent); z-index:2; }
+#previewOverlay .pv-close { background:#333; color:#fff; border:none; width:36px; height:36px; border-radius:50%; font-size:1.2em; cursor:pointer; }
+#previewOverlay .pv-close:hover { background:#ef4444; }
+#previewOverlay .pv-counter { color:#aaa; font-size:0.9em; }
+#previewOverlay .pv-img { max-width:92vw; max-height:70vh; object-fit:contain; border-radius:6px; transition:opacity 0.15s; }
+#previewOverlay .pv-text { color:#ccc; font-size:1em; margin-top:16px; max-width:80vw; text-align:center; min-height:2em; }
+#previewOverlay .pv-controls { position:absolute; bottom:0; left:0; right:0; padding:16px 24px 20px; background:linear-gradient(transparent,rgba(0,0,0,0.85)); display:flex; flex-direction:column; gap:8px; z-index:2; }
+#previewOverlay .pv-timeline { width:100%; height:6px; background:#333; border-radius:3px; cursor:pointer; position:relative; }
+#previewOverlay .pv-progress { height:100%; background:#4ecdc4; border-radius:3px; width:0%; transition:width 0.1s linear; }
+#previewOverlay .pv-bar { display:flex; justify-content:space-between; align-items:center; color:#aaa; font-size:0.8em; }
+#previewOverlay .pv-bar button { background:#222; color:#ddd; border:1px solid #444; border-radius:4px; padding:4px 14px; cursor:pointer; font-size:0.85em; }
+#previewOverlay .pv-bar button:hover { background:#333; border-color:#4ecdc4; }
+.shot-panel.pv-active { outline:3px solid #4ecdc4; outline-offset:-3px; }
+
 /* ── Now-playing indicator ─────────────────────────────── */
 .now-playing { position: fixed; bottom: 15px; right: 15px; background: #16213e; border: 2px solid #4ecdc4; border-radius: 8px; padding: 10px 16px; font-size: 0.85em; display: none; z-index: 100; }
 
@@ -447,6 +464,137 @@ function playFullAudio() {{
   }}
 }}
 
+// ── Preview mode (synchronized audio + images) ──────────
+let pvData=null, pvIdx=0, pvActive=false;
+
+function fmtTime(s) {{
+  const m=Math.floor(s/60), sec=Math.floor(s%60);
+  return m+':'+(sec<10?'0':'')+sec;
+}}
+
+async function startPreview() {{
+  const sel=document.querySelector('input[name=voice]:checked');
+  const voiceName=sel?sel.dataset.voicename:'deep600';
+  const project='{project_id}';
+  const episode='{script_name}';
+  const resp=await fetch(`/api/timings?project=${{project}}&episode=${{episode}}&voice=${{voiceName}}`);
+  if(!resp.ok) {{ alert('No timings for '+voiceName); return; }}
+  pvData=await resp.json();
+  if(!pvData.shots||!pvData.shots.length) {{ alert('No shots in timings'); return; }}
+
+  pvIdx=0; pvActive=true;
+
+  // Preload ALL images into browser cache before starting
+  const preloadPromises=pvData.shots.map(s=>new Promise(resolve=>{{
+    if(!s.image) {{ resolve(); return; }}
+    const img=new Image();
+    img.onload=resolve;
+    img.onerror=resolve;
+    img.src=s.image;
+  }}));
+
+  const ov=document.getElementById('previewOverlay');
+  ov.classList.add('active');
+  const pvText=document.getElementById('pvText');
+  if(pvText) pvText.textContent='Loading images...';
+
+  // Wait for all images to be cached, then start playback
+  Promise.all(preloadPromises).then(()=>{{
+    updatePreviewShot(0);
+    const vp=document.getElementById('voicePlayer');
+    const btn=document.getElementById('playFullBtn');
+    const urls=JSON.parse(btn.dataset.fullUrls.replace(/&quot;/g,'"'));
+    const url=urls[voiceName];
+    if(url) {{
+      vp.preload='auto';
+      vp.src=url;
+      vp.play();
+    }}
+  }});
+}}
+
+function updatePreviewShot(idx) {{
+  if(!pvData||idx<0||idx>=pvData.shots.length) return;
+  pvIdx=idx;
+  const shot=pvData.shots[idx];
+  const img=document.getElementById('pvImage');
+  if(img && shot.image) img.src=shot.image;
+  const txt=document.getElementById('pvText');
+  if(txt) txt.textContent=shot.text||'';
+  const ctr=document.getElementById('pvCounter');
+  if(ctr) ctr.textContent=`Shot ${{shot.id}} / ${{pvData.shots.length}}`;
+
+}}
+
+function closePreview() {{
+  pvActive=false;
+  const ov=document.getElementById('previewOverlay');
+  ov.classList.remove('active');
+  const vp=document.getElementById('voicePlayer');
+  if(vp) {{ vp.pause(); vp.preload='none'; }}
+}}
+
+// timeupdate → find current shot
+(function() {{
+  const vp=document.getElementById('voicePlayer');
+  if(!vp) return;
+  vp.addEventListener('timeupdate',()=>{{
+    if(!pvActive||!pvData) return;
+    const t=vp.currentTime;
+    // Binary search for current shot
+    let lo=0, hi=pvData.shots.length-1, best=0;
+    while(lo<=hi) {{
+      const mid=(lo+hi)>>1;
+      if(pvData.shots[mid].start<=t) {{ best=mid; lo=mid+1; }}
+      else hi=mid-1;
+    }}
+    if(best!==pvIdx) updatePreviewShot(best);
+    // Update progress bar
+    const dur=pvData.total_duration||1;
+    const pct=(t/dur)*100;
+    const bar=document.getElementById('pvProgress');
+    if(bar) bar.style.width=pct+'%';
+    const timeEl=document.getElementById('pvTime');
+    if(timeEl) timeEl.textContent=fmtTime(t)+' / '+fmtTime(dur);
+  }});
+  vp.addEventListener('ended',()=>{{ if(pvActive) closePreview(); }});
+  vp.addEventListener('waiting',()=>{{
+    if(pvActive) {{ const t=document.getElementById('pvText'); if(t) t.textContent='Buffering...'; }}
+  }});
+  vp.addEventListener('playing',()=>{{
+    if(pvActive&&pvData&&pvData.shots[pvIdx]) {{
+      const t=document.getElementById('pvText'); if(t) t.textContent=pvData.shots[pvIdx].text||'';
+    }}
+  }});
+}})();
+
+// Timeline click → seek
+document.addEventListener('click',e=>{{
+  const tl=e.target.closest('.pv-timeline');
+  if(!tl||!pvActive||!pvData) return;
+  const rect=tl.getBoundingClientRect();
+  const pct=(e.clientX-rect.left)/rect.width;
+  const vp=document.getElementById('voicePlayer');
+  if(vp) vp.currentTime=pct*(pvData.total_duration||vp.duration||1);
+}});
+
+// Keyboard: Escape to close, left/right to skip shots
+document.addEventListener('keydown',e=>{{
+  if(!pvActive) return;
+  if(e.key==='Escape') closePreview();
+  else if(e.key==='ArrowRight'&&pvIdx<pvData.shots.length-1) {{
+    const vp=document.getElementById('voicePlayer');
+    if(vp) vp.currentTime=pvData.shots[pvIdx+1].start;
+  }} else if(e.key==='ArrowLeft'&&pvIdx>0) {{
+    const vp=document.getElementById('voicePlayer');
+    if(vp) vp.currentTime=pvData.shots[pvIdx-1].start;
+  }} else if(e.key===' ') {{
+    e.preventDefault();
+    const vp=document.getElementById('voicePlayer');
+    if(vp) {{ if(vp.paused) vp.play(); else vp.pause(); }}
+  }}
+}});
+
 // ── Lightbox (double-click) ─────────────────────────────
 document.addEventListener('dblclick',e=>{{
   const img=e.target.closest('.variant-card img');
@@ -535,12 +683,13 @@ document.querySelectorAll('.variant-card').forEach(card=>{{
 }});
 
 // ── Stop all audio/video when clicking play on another ──
+const _activePlayers=new Set();
 document.querySelectorAll('audio, video').forEach(el=>{{
   el.addEventListener('play',()=>{{
-    document.querySelectorAll('audio, video').forEach(other=>{{
-      if(other!==el && !other.paused) other.pause();
-    }});
+    _activePlayers.forEach(other=>{{ if(other!==el && !other.paused) other.pause(); }});
+    _activePlayers.add(el);
   }});
+  el.addEventListener('pause',()=>{{ _activePlayers.delete(el); }});
 }});
 """
 
@@ -786,7 +935,12 @@ def generate_page_html(project_id: str, script_name: str) -> str:
         voice_sel = (
             f'<div class="vsel-bar">'
             f'<span class="vsel-label">Voix :</span>{opts}'
-            f'<audio id="voicePlayer" preload="auto" controls '
+            f'<button id="playFullBtn" onclick="playFullAudio()" '
+            f'data-full-urls="{full_audio_json}" '
+            f'style="background:#222;color:#ddd;border:1px solid #444;border-radius:4px;padding:4px 10px;cursor:pointer;font-size:0.8em;">Play</button>'
+            f'<button onclick="startPreview()" '
+            f'style="background:#16213e;color:#4ecdc4;border:1px solid #4ecdc4;border-radius:4px;padding:4px 10px;cursor:pointer;font-size:0.8em;">Preview</button>'
+            f'<audio id="voicePlayer" preload="none" controls '
             f'style="height:28px; flex:1; min-width:200px; max-width:400px;" '
             f'data-full-urls="{full_audio_json}"></audio>'
             f'<span id="nowPlaying" style="font-size:0.65em;color:#6e7681;"></span>'
@@ -892,6 +1046,24 @@ def generate_page_html(project_id: str, script_name: str) -> str:
 <div class="lightbox" id="lightbox">
   <img id="lightboxImg">
   <div class="lightbox-close">X</div>
+</div>
+<div id="previewOverlay">
+  <div class="pv-header">
+    <button class="pv-close" onclick="closePreview()">X</button>
+    <span id="pvCounter" class="pv-counter">Shot 1 / 146</span>
+  </div>
+  <img id="pvImage" class="pv-img" src="">
+  <div id="pvText" class="pv-text"></div>
+  <div class="pv-controls">
+    <div class="pv-timeline" id="pvTimeline">
+      <div class="pv-progress" id="pvProgress"></div>
+    </div>
+    <div class="pv-bar">
+      <button onclick="{{const vp=document.getElementById('voicePlayer');if(pvIdx>0)vp.currentTime=pvData.shots[pvIdx-1].start;}}">Prev</button>
+      <span id="pvTime">0:00 / 0:00</span>
+      <button onclick="{{const vp=document.getElementById('voicePlayer');if(pvIdx<pvData.shots.length-1)vp.currentTime=pvData.shots[pvIdx+1].start;}}">Next</button>
+    </div>
+  </div>
 </div>
 <script>{_js(project_id, script_name)}</script>
 </body></html>"""
@@ -1802,6 +1974,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self._send_html(html)
             else:
                 self._send_html("<h1>Usage: /ab_test?project=...&folder=...</h1>")
+        elif parsed.path == "/api/timings":
+            self._handle_timings_api(parse_qs(parsed.query))
         else:
             # Serve static files with Range request support (needed for audio seek)
             self.directory = str(ROOT)
@@ -1809,7 +1983,120 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             if range_header and range_header.startswith("bytes="):
                 self._serve_range(range_header)
             else:
-                super().do_GET()
+                # Cache static assets (images, audio, video) for 5 min
+                path = self.translate_path(self.path)
+                if path.endswith((".png", ".jpg", ".wav", ".mp4", ".mp3")):
+                    self.extensions_map.setdefault(".wav", "audio/wav")
+                    super().do_GET()
+                else:
+                    super().do_GET()
+
+    def _handle_timings_api(self, params):
+        """GET /api/timings?project=X&episode=Y&voice=Z → shot timings + resolved images."""
+        project = params.get("project", [""])[0]
+        episode = params.get("episode", [""])[0]
+        voice = params.get("voice", ["deep600"])[0]
+        if not project or not episode:
+            self.send_response(400)
+            self.end_headers()
+            self.wfile.write(b'{"error":"project and episode required"}')
+            return
+        try:
+            pdir = ROOT / "projects" / project
+            seg_dir = pdir / "segments" / episode
+            timings_path = seg_dir / f"voice_timings_{voice}.json"
+            if not timings_path.exists():
+                self.send_response(404)
+                self.end_headers()
+                self.wfile.write(f'{{"error":"no timings for {voice}"}}'.encode())
+                return
+
+            timings = json.loads(timings_path.read_text(encoding="utf-8"))
+
+            # Load tracking for image selection
+            tracking_path = pdir / "tracking.json"
+            tracking = {}
+            if tracking_path.exists():
+                tracking = json.loads(tracking_path.read_text(encoding="utf-8"))
+            ep_lines = tracking.get("episodes", {}).get(episode, {}).get("lines", {})
+
+            # Load script for shot text
+            script_path = pdir / "scripts" / f"script_{episode}.json"
+            script_shots = {}
+            if script_path.exists():
+                sd = json.loads(script_path.read_text(encoding="utf-8"))
+                for s in sd.get("shots", []):
+                    script_shots[s["id"]] = s.get("text", "")
+
+            # Resolve image per shot
+            # Priority: 1. approved (green) image, 2. E (fallback exists = F was bad),
+            #           3. F (production default), 4. D, B, A, C
+            fallback_channels = ["E", "F", "D", "B", "A", "C"]
+            result_shots = []
+            for shot in timings.get("shots", []):
+                sid = shot["id"]
+                line_data = ep_lines.get(str(sid - 1), {})
+                img_rel = ""
+
+                # 1. Find any approved (green) image — highest priority
+                for ch in fallback_channels:
+                    verdict = line_data.get(f"verdict_{ch}_image", "")
+                    if verdict == "approved":
+                        candidate = seg_dir / f"shot_{sid:02d}_flux_{ch}.png"
+                        if candidate.exists():
+                            img_rel = os.path.relpath(candidate, ROOT)
+                            break
+
+                # 2. tracking selected_image_file (explicit user selection)
+                if not img_rel:
+                    sel_file = line_data.get("selected_image_file", "")
+                    if sel_file:
+                        p = ROOT / sel_file
+                        if p.exists():
+                            img_rel = os.path.relpath(p, ROOT)
+
+                # 3. tracking selected_image channel
+                if not img_rel:
+                    sel_ch = line_data.get("selected_image", "")
+                    if sel_ch:
+                        candidate = seg_dir / f"shot_{sid:02d}_flux_{sel_ch}.png"
+                        if candidate.exists():
+                            img_rel = os.path.relpath(candidate, ROOT)
+
+                # 4. Fallback: E > F > D > B > A > C
+                if not img_rel:
+                    for ch in fallback_channels:
+                        candidate = seg_dir / f"shot_{sid:02d}_flux_{ch}.png"
+                        if candidate.exists():
+                            img_rel = os.path.relpath(candidate, ROOT)
+                            break
+
+                result_shots.append({
+                    "id": sid,
+                    "start": shot["start"],
+                    "end": shot["end"],
+                    "image": f"/{img_rel}" if img_rel else "",
+                    "text": script_shots.get(sid, ""),
+                })
+
+            result = {
+                "voice": voice,
+                "episode": episode,
+                "total_duration": timings.get("total_duration",
+                    result_shots[-1]["end"] if result_shots else 0),
+                "shots": result_shots,
+            }
+
+            body = json.dumps(result, ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        except Exception as e:
+            self.send_response(500)
+            self.end_headers()
+            self.wfile.write(f'{{"error":"{e}"}}'.encode())
 
     def _serve_range(self, range_header):
         """Serve partial content for audio/video seek support."""
@@ -1832,7 +2119,13 @@ class ViewerHandler(SimpleHTTPRequestHandler):
 
             with open(path, "rb") as f:
                 f.seek(start)
-                self.wfile.write(f.read(length))
+                remaining = length
+                while remaining > 0:
+                    chunk = f.read(min(65536, remaining))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    remaining -= len(chunk)
         except Exception:
             self.send_error(416, "Range Not Satisfiable")
 

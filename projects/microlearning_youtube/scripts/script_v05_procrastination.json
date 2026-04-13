@@ -32,8 +32,8 @@
       "text": "Et 2 heures plus tard, t'as regardé 14 vidéos sur des chats qui tombent de tables.",
       "image_prompt": "Same stick figure slouched back in chair, laptop showing cat icon, clock showing 2 hours passed",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure now slouched back in the chair with arms hanging limp. The laptop screen shows a simple cat face icon. Above the desk a circle clock with hands showing 2 hours passed. Expression is guilt: downturned mouth, half-closed eyes. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same stick figure slouched back in chair, laptop showing cat icon, clock showing 2 hours passed, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure now slouched back in the chair with arms hanging limp. The laptop screen shows a simple cat face icon. Above the desk a simple hourglass with almost all sand fallen to the bottom half showing 2 hours passed. Expression is guilt: downturned mouth, half-closed eyes. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Same stick figure slouched back in chair, laptop showing cat icon, hourglass with sand fully fallen showing 2 hours passed, black ink on white"
     },
     {
       "id": 4,
@@ -59,7 +59,7 @@
       "text": "C'est un cercle vicieux.",
       "image_prompt": "A bold circular arrow going in an endless loop, a stick figure trapped inside",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large bold circular arrow in the center going clockwise in a complete loop. Inside the loop a small stick figure with round head runs along the arrow path endlessly. The figure looks exhausted with sweat drops. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large bold circular arrow in the center going in circles in a complete loop. Inside the loop a small stick figure with round head runs along the arrow path endlessly. The figure looks exhausted with sweat drops. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A bold circular arrow going in an endless loop, a stick figure trapped inside, black ink on white"
     },
     {
@@ -113,8 +113,8 @@
       "text": "Pour reprendre le contrôle.",
       "image_prompt": "A stick figure holding a remote control, pressing a button on its own brain with confidence",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head on the left holds a simple rectangle remote control shape. The figure points it at a brain outline on the right and presses a button shown by a small radiating click line. The figure stands confidently with straight posture. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure holding a remote control, pressing a button on its own brain with confidence, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head on the left holds a simple rectangle remote control shape. The figure points it at a brain outline on the right and aims it with a small radiating click line. The figure stands confidently with straight posture. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure holding a remote control, aiming it at its own brain with confidence, black ink on white"
     },
     {
       "id": 13,
@@ -240,7 +240,7 @@
       "image_prompt": "A balance scale: tiny weight labeled NOW outweighing huge weight labeled LATER",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A balance scale in center. Left side hanging much lower has a tiny circle weight on it. Right side hanging high has an enormous circle weight. Despite being much bigger the future weight seems lighter to the brain. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A balance scale: tiny weight labeled NOW outweighing huge weight labeled LATER, black ink on white"
+      "flux_prompt_E": "A balance scale: tiny weight on one side outweighing a huge weight on the other side, black ink on white"
     },
     {
       "id": 27,
@@ -285,7 +285,7 @@
       "image_prompt": "A crossed-out laziness sign, revealing the word fear as a shadow underneath",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A large bold rectangle sign with cross-hatch representing laziness. A bold X is drawn through it. Below and behind the crossed-out sign, a darker shadow shape represents fear peeking out. The real cause revealed. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A crossed-out laziness sign, revealing the word fear as a shadow underneath, black ink on white"
+      "flux_prompt_E": "A crossed-out laziness sign, a dark shadow shape of a jagged fear monster peeking out underneath, black ink on white"
     },
     {
       "id": 32,
@@ -347,7 +347,7 @@
       "text": "Et le téléphone, c'est l'abri parfait. Zéro risque, zéro effort, plaisir immédiat.",
       "image_prompt": "A stick figure hiding under a phone-shaped umbrella while responsibilities rain down",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands in the center holding a large rectangle phone shape above its head like an umbrella. Around the figure small task rectangles and deadline clock shapes fall like rain. The phone blocks them all. The figure looks comfortable underneath. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands in the center holding a large rectangle phone shape above its head like an umbrella. Around the figure small task rectangles and deadline hourglass shapes fall like rain. The phone blocks them all. The figure looks comfortable underneath. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A stick figure hiding under a phone-shaped umbrella while responsibilities rain down, black ink on white"
     },
     {
@@ -374,8 +374,8 @@
       "text": "Pas 30 minutes. Pas une heure.",
       "image_prompt": "A crossed-out large clock, replaced by a tiny timer",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large circle clock shape with a bold X through it. On the right a tiny square timer shape with a bold checkmark next to it. Big commitments crossed out small commitments embraced. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A crossed-out large clock, replaced by a tiny timer, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large hourglass shape with a bold X through it. On the right a tiny square timer shape with a bold checkmark next to it. Big commitments crossed out small commitments embraced. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A crossed-out large hourglass, replaced by a tiny timer, black ink on white"
     },
     {
       "id": 42,
@@ -515,7 +515,7 @@
     {
       "id": 57,
       "section": "technique_2",
-      "text": "Autorise-toi ton podcast préféré UNIQUEMENT pendant l'entraînement.",
+      "text": "Autorise-toi ton podcast préféré uniquement pendant l'entraînement.",
       "image_prompt": "Same stick figure now running happily on treadmill with headphones, music notes floating, big smile",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure now on the treadmill running with motion lines at the feet. Circle headphones on the ears. Small music note shapes float above. The expression is a huge smile. Arms pump with energy. The same dreaded activity is now fun. Clean minimal black ink lines only, no shading, no color.",
@@ -546,7 +546,7 @@
       "image_prompt": "A simple bar chart showing dramatic improvement, 51% label",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A simple bar chart with two vertical rectangle bars. The left bar is medium height. The right bar is noticeably taller about 1.5 times. A bold upward arrow between them. The number 51 sits above the difference. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A simple bar chart showing dramatic improvement, 51% label, black ink on white"
+      "flux_prompt_E": "A simple bar chart showing dramatic improvement with 51 percent difference, black ink on white"
     },
     {
       "id": 61,
@@ -731,7 +731,7 @@
     {
       "id": 81,
       "section": "technique_4",
-      "text": "C'est ce que tu fais JUSTE AVANT la pause.",
+      "text": "C'est ce que tu fais juste avant la pause.",
       "image_prompt": "A stick figure working, a bold arrow pointing to the exact moment before the break",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure at a desk working. A bold vertical arrow from above points to the exact moment in time right before the break. The arrow pulses with emphasis lines. This specific moment is the key. Clean minimal black ink lines only, no shading, no color.",
@@ -887,8 +887,8 @@
       "text": "Ouvrir le site web ? Un clic.",
       "image_prompt": "A stick figure casually clicking a mouse button, one finger, no stress",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A close-up of a stick figure hand with one finger pressing down on a simple mouse button shape. One small click line. The easiest possible action. No stress no resistance just one click. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure casually clicking a mouse button, one finger, no stress, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A close-up of a stick figure hand with one finger pressing down on a simple mouse shape. One small click line. The easiest possible action. No stress no resistance just one click. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure casually clicking a mouse, one finger pressing down, no stress, black ink on white"
     },
     {
       "id": 99,
@@ -941,8 +941,8 @@
       "text": "La motivation, ça existe pas. Pas comme tu crois.",
       "image_prompt": "The word motivation being erased, revealing the word action underneath",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. In the center a large rectangle block representing motivation is being erased by a simple eraser shape from the right. The eraser removes the block revealing below it a cleaner bolder block representing action. What you thought was motivation is actually action. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The word motivation being erased, revealing the word action underneath, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. In the center a large faded rectangle block is being erased by a simple eraser shape from the right. The eraser removes the block revealing below it a cleaner bolder rectangle block with a bold lightning bolt inside representing action. The faded block disappears to reveal the stronger shape underneath. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A faded block being erased to reveal a bolder block with a lightning bolt icon underneath, black ink on white"
     },
     {
       "id": 105,
@@ -965,7 +965,7 @@
     {
       "id": 107,
       "section": "mindset",
-      "text": "La motivation vient APRÈS l'action.",
+      "text": "L'action crée l'élan. Pas l'inverse.",
       "image_prompt": "A sequence: stick figure reluctantly starting, then gradually becoming energized and enthusiastic",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Three stages left to right. Left: stick figure slouching reluctantly approaching a desk. Center: same figure now sitting working with neutral expression. Right: same figure now energized with smile and motion lines. Arrow from left to right. Action first motivation follows. Clean minimal black ink lines only, no shading, no color.",
@@ -1082,7 +1082,7 @@
     {
       "id": 120,
       "section": "cta",
-      "text": "Si cette vidéo t'a aidé, like et abonne-toi.",
+      "text": "Abonne-toi pour hacker ton cerveau chaque semaine.",
       "image_prompt": "Thumbs up next to a bell icon, warm inviting",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A bold thumbs-up hand shape on the left pointing upward. On the right a bell shape with small motion lines ringing. Both large simple and centered. Warm inviting. Clean minimal black ink lines only, no shading, no color.",

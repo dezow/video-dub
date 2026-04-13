@@ -48,10 +48,10 @@
       "id": 5,
       "section": "hook",
       "text": "C'est pas ta mémoire qui est nulle.",
-      "image_prompt": "A brain with a crossed-out 'defective' label, the brain itself is fine",
+      "image_prompt": "A brain with a crossed-out triangle warning sign, the brain itself is fine",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center with a triangle warning label on it. The label has a bold X through it. The brain is not defective. An arrow points away from the warning. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with a crossed-out 'defective' label, the brain itself is fine, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center with a triangle warning sign on it. The sign has a bold X through it. The brain is not defective. An arrow points away from the warning. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain with a crossed-out triangle warning sign, the brain itself is fine, black ink on white"
     },
     {
       "id": 6,
@@ -75,10 +75,10 @@
       "id": 8,
       "section": "hook",
       "text": "C'est la courbe de l'oubli d'Ebbinghaus. Découverte en 1885.",
-      "image_prompt": "The same declining curve with a date label 1885, old but still true",
+      "image_prompt": "The same declining curve with the year 1885 below it, old but still true",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Same steep declining curve. Below the curve the year 1885 in bold. A small portrait silhouette of a researcher. This discovery is 140 years old but still ruthlessly accurate. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The same declining curve with a date label 1885, old but still true, black ink on white"
+      "flux_prompt_E": "The same declining curve with the year 1885 below it, old but still true, black ink on white"
     },
     {
       "id": 9,
@@ -176,7 +176,7 @@
       "text": "Relire tes notes ne renforce presque rien.",
       "image_prompt": "A stick figure passively reading notes, brain flat and inactive, no connections forming",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stares at a rectangle notepad with text lines. Above the head a brain outline is flat and dormant with no activity lines. No connections form. Passive reading does nothing for memory. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stares at a rectangle notepad with wavy lines. Above the head a brain outline is flat and dormant with no activity lines. No connections form. Passive reading does nothing for memory. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A stick figure passively reading notes, brain flat and inactive, no connections forming, black ink on white"
     },
     {
@@ -227,7 +227,7 @@
     {
       "id": 25,
       "section": "explication",
-      "text": "Les étudiants qui relisent 5 fois retiennent MOINS que ceux qui se testent 1 fois.",
+      "text": "Les étudiants qui relisent 5 fois retiennent moins que ceux qui se testent 1 fois.",
       "image_prompt": "Split comparison: left 5 reading icons with low retention bar, right 1 quiz icon with high retention bar",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Frame split. Left: five small book icons stacked with a short retention bar below. Right: one single quiz card icon with a much taller retention bar below. Testing once beats reading five times. Clean minimal black ink lines only, no shading, no color.",
@@ -245,7 +245,7 @@
     {
       "id": 27,
       "section": "explication",
-      "text": "Pourquoi ? Parce que ton cerveau apprend quand il GALÈRE.",
+      "text": "Pourquoi ? Parce que ton cerveau apprend quand il galère.",
       "image_prompt": "A brain straining to lift a heavy memory weight, effort lines, muscles forming",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with small stick arms straining to lift a heavy circle weight above its head. Effort lines near the arms. Small muscle bumps forming on the brain's arms. The struggle IS the learning. Clean minimal black ink lines only, no shading, no color.",
@@ -347,17 +347,17 @@
       "text": "Et le plus fou : plus c'est dur, mieux tu retiens.",
       "image_prompt": "A difficulty meter going up on the left, a retention meter going up on the right, both correlated",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two vertical meters side by side. Left meter labeled with a weight shape goes up. Right meter labeled with a brain shape goes up in sync. They rise together. More difficulty means more retention. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two vertical meters side by side. Left meter topped with a weight shape goes up. Right meter topped with a brain shape goes up in sync. They rise together. More difficulty means more retention. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A difficulty meter going up on the left, a retention meter going up on the right, both correlated, black ink on white"
     },
     {
       "id": 39,
       "section": "technique_1",
       "text": "Les chercheurs appellent ça la 'difficulté désirable'.",
-      "image_prompt": "A brain lifting a heavy weight labeled 'desirable difficulty', transforming struggle into strength",
+      "image_prompt": "A brain lifting a heavy barbell with a checkmark on it, transforming struggle into strength",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain with stick arms lifts a heavy barbell above its head. The barbell has a checkmark on it. The effort is desirable. Small star shapes around the brain show the struggle creating strength. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain lifting a heavy weight labeled 'desirable difficulty', transforming struggle into strength, black ink on white"
+      "flux_prompt_E": "A brain lifting a heavy barbell with a checkmark on it, transforming struggle into strength, black ink on white"
     },
     {
       "id": 40,
@@ -478,7 +478,7 @@
     },
     {
       "id": 53,
-      "section": "technique_2",
+      "section": "technique_1",
       "text": "Y'a une communauté de millions de personnes qui utilisent Anki pour tout apprendre.",
       "image_prompt": "A globe with many stick figures connected to a central Anki card icon, massive community",
       "duration_est": 2,
@@ -487,7 +487,7 @@
     },
     {
       "id": 54,
-      "section": "technique_2",
+      "section": "technique_1",
       "text": "Des langues, de la médecine, du droit, de la programmation.",
       "image_prompt": "Four icons representing different fields: a speech bubble for languages, a stethoscope, a gavel, a code bracket",
       "duration_est": 2,
@@ -496,8 +496,8 @@
     },
     {
       "id": 55,
-      "section": "technique_2",
-      "text": "Si tu devais retenir UNE technique de cette vidéo, c'est celle-là.",
+      "section": "technique_1",
+      "text": "Si tu devais retenir une technique de cette vidéo, c'est celle-là.",
       "image_prompt": "The spaced repetition icon glowing brighter than the other 3 technique icons, the most important one",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Four technique icons in a row. The second one the spaced calendar is much larger and brighter with bold radiating emphasis lines. The other three are smaller and dimmer by comparison. The most important technique highlighted. Clean minimal black ink lines only, no shading, no color.",
@@ -541,21 +541,21 @@
     },
     {
       "id": 60,
-      "section": "technique_3",
+      "section": "technique_1",
       "text": "Même les mots que tu lis maintenant sont chunkés.",
-      "image_prompt": "A sentence broken into word groups, demonstrating that reading itself uses chunking",
+      "image_prompt": "A row of small dots broken into bracketed groupings, demonstrating that reading itself uses chunking",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal line of small circle dots in a row. Below the line bold bracket shapes group the dots into meaningful chunks of three to four. The eye reads in chunks not individual letters. Chunking is everywhere. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A sentence broken into word groups, demonstrating that reading itself uses chunking, black ink on white"
+      "flux_prompt_E": "A row of small dots broken into bracketed groupings, demonstrating that reading itself uses chunking, black ink on white"
     },
     {
       "id": 61,
-      "section": "technique_3",
+      "section": "technique_1",
       "text": "Ton cerveau lit par groupes de mots, pas lettre par lettre.",
-      "image_prompt": "An eye scanning text in jumps, not smoothly, saccade reading pattern",
+      "image_prompt": "An eye scanning wavy lines in jumps, not smoothly, saccade reading pattern",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. An eye shape on the left. Dotted lines extend from the eye in three distinct jumps landing on three word group positions. The eye jumps from chunk to chunk. It never reads letter by letter. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "An eye scanning text in jumps, not smoothly, saccade reading pattern, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. An eye shape on the left. Dotted lines extend from the eye in three distinct jumps landing on three dot cluster positions. The eye jumps from chunk to chunk. It never reads letter by letter. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "An eye scanning wavy lines in jumps, not smoothly, saccade reading pattern, black ink on white"
     },
     {
       "id": 62,
@@ -622,7 +622,7 @@
     },
     {
       "id": 69,
-      "section": "technique_3",
+      "section": "technique_2",
       "text": "Les meilleurs cuisiniers organisent leur plan de travail avant de cuisiner.",
       "image_prompt": "A chef stick figure with an organized prep station, everything in its place",
       "duration_est": 2,
@@ -631,7 +631,7 @@
     },
     {
       "id": 70,
-      "section": "technique_3",
+      "section": "technique_2",
       "text": "Les meilleurs développeurs organisent leur code en modules.",
       "image_prompt": "A code structure with organized blocks and modules, clean architecture",
       "duration_est": 2,
@@ -705,10 +705,10 @@
       "id": 78,
       "section": "technique_2",
       "text": "20 minutes par jour suffisent.",
-      "image_prompt": "A clock showing 20 minutes, a stick figure casually reviewing cards, easy daily habit",
+      "image_prompt": "An hourglass showing 20 minutes, a stick figure casually reviewing cards, easy daily habit",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A circle clock showing 20 minutes. Next to it a stick figure casually sitting and flipping through quiz cards with a relaxed expression. A daily habit no more demanding than brushing teeth. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A clock showing 20 minutes, a stick figure casually reviewing cards, easy daily habit, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. An hourglass shape with sand halfway through representing 20 minutes. Next to it a stick figure casually sitting and flipping through quiz cards with a relaxed expression. A daily habit no more demanding than brushing teeth. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "An hourglass showing 20 minutes, a stick figure casually reviewing cards, easy daily habit, black ink on white"
     },
     {
       "id": 79,
@@ -775,7 +775,7 @@
     },
     {
       "id": 86,
-      "section": "technique_4",
+      "section": "technique_3",
       "text": "Commence ce soir. Choisis 5 infos que tu veux retenir.",
       "image_prompt": "A stick figure choosing 5 items from a list, placing them into house rooms mentally",
       "duration_est": 2,
@@ -784,7 +784,7 @@
     },
     {
       "id": 87,
-      "section": "technique_4",
+      "section": "technique_3",
       "text": "Construis ton premier palais. Et tu seras accro.",
       "image_prompt": "A stick figure admiring their completed memory palace, proud and excited expression",
       "duration_est": 2,
@@ -793,7 +793,7 @@
     },
     {
       "id": 88,
-      "section": "recap",
+      "section": "technique_3",
       "text": "Et rappelle-toi : ce que tu viens d'apprendre dans cette vidéo va commencer à s'effacer.",
       "image_prompt": "The declining curve starting again, but now the viewer has the tools to fight it",
       "duration_est": 2,
@@ -802,7 +802,7 @@
     },
     {
       "id": 89,
-      "section": "recap",
+      "section": "technique_3",
       "text": "Sauf si tu l'appliques. Ce soir.",
       "image_prompt": "A stick figure standing up from watching, ready to act, bold determination, tonight",
       "duration_est": 2,
@@ -1172,7 +1172,7 @@
     {
       "id": 130,
       "section": "cta",
-      "text": "Abonne-toi pour hacker ton cerveau chaque semaine.",
+      "text": "Abonne-toi et active la cloche pour ne rien manquer.",
       "image_prompt": "Bell ringing next to thumbs up",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Bell shape on left with motion lines. Bold thumbs-up on right. Warm inviting final shot. Clean minimal black ink lines only, no shading, no color.",

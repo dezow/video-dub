@@ -13,9 +13,11 @@ WORKFLOW SOURCE : comfyui/user/default/workflows/CC1_copy_and_present.json
   - Si les node IDs changent, mettre a jour les constantes _NODE_* ci-dessous
 
 MODELES REQUIS (dans workspace/.cache/comfyui/) :
-  - diffusion_models/flux2_dev_fp8mixed.safetensors  (Flux 2 Dev)
-  - clip/mistral_3_small_flux2_fp8.safetensors       (Flux 2 text encoder)
-  - vae/flux2-vae.safetensors                        (Flux 2 VAE)
+  - diffusion_models/flux2_dev_fp8mixed.safetensors  (Flux 2 Dev — channel E)
+  - diffusion_models/flux-2-klein-4b-fp8.safetensors (Klein 4B — channel F)
+  - text_encoders/mistral_3_small_flux2_fp8.safetensors (Flux 2 text encoder)
+  - text_encoders/qwen_3_4b.safetensors              (Klein text encoder)
+  - vae/flux2-vae.safetensors                        (shared VAE)
   - LTX models : inclus dans le workflow CC1 (pas de telechargement separe)
 
 INPUTS/OUTPUTS :
@@ -28,7 +30,7 @@ NAMING :
   - Ne jamais inventer de convention locale dans les scripts
 
 Usage :
-    from shared.workflow_builder import LTXWorkflowBuilder, Flux2PromptBuilder
+    from shared.workflow_builder import LTXWorkflowBuilder, Klein4BPromptBuilder, Flux2PromptBuilder
 
     # LTX-2.3 Image-to-Video
     builder = LTXWorkflowBuilder()
@@ -204,6 +206,82 @@ class Flux2PromptBuilder:
         return {
             "1": {"class_type": "UNETLoader", "inputs": {
                 "unet_name": cls._UNET, "weight_dtype": "fp8_e4m3fn"}},
+            "2": {"class_type": "CLIPLoader", "inputs": {
+                "clip_name": cls._CLIP, "type": "flux2"}},
+            "3": {"class_type": "VAELoader", "inputs": {
+                "vae_name": cls._VAE}},
+            "4": {"class_type": "CLIPTextEncode", "inputs": {
+                "text": text, "clip": ["2", 0]}},
+            "5": {"class_type": "EmptyFlux2LatentImage", "inputs": {
+                "width": width, "height": height, "batch_size": 1}},
+            "6": {"class_type": "KSampler", "inputs": {
+                "model": ["1", 0], "positive": ["4", 0], "negative": ["4", 0],
+                "latent_image": ["5", 0], "seed": seed, "steps": steps,
+                "cfg": cfg, "sampler_name": "euler", "scheduler": "simple",
+                "denoise": 1.0}},
+            "7": {"class_type": "VAEDecode", "inputs": {
+                "samples": ["6", 0], "vae": ["3", 0]}},
+            "8": {"class_type": "SaveImage", "inputs": {
+                "images": ["7", 0], "filename_prefix": filename_prefix}},
+        }
+
+
+class Klein4BPromptBuilder:
+    """Static builder for Flux 2 Klein 4B image generation prompts.
+
+    Klein 4B is the fast production model (~6s/image at 4 steps).
+    Uses Qwen 3 4B as text encoder. Same VAE as Flux 2 Dev.
+    Default resolution: 1024x576 (16:9 horizontal for microlearning).
+
+    Models (in workspace/.cache/comfyui/):
+      - diffusion_models/flux-2-klein-4b-fp8.safetensors
+      - text_encoders/qwen_3_4b.safetensors
+      - vae/flux2-vae.safetensors
+
+    Usage:
+        prompt = Klein4BPromptBuilder.image(
+            text="Simple black and white line drawing...",
+            seed=900, filename_prefix="shot_01_flux_F")
+    """
+
+    _UNET = "flux-2-klein-4b-fp8.safetensors"
+    _CLIP = "qwen_3_4b.safetensors"
+    _VAE = "flux2-vae.safetensors"
+
+    _MODEL_DIRS = {
+        "flux-2-klein-4b-fp8.safetensors": "diffusion_models",
+        "qwen_3_4b.safetensors": "text_encoders",
+        "flux2-vae.safetensors": "vae",
+    }
+
+    @classmethod
+    def validate_models(cls) -> list:
+        """Check that all required Klein 4B models exist. Returns list of missing."""
+        cache_dir = ROOT / "workspace" / ".cache" / "comfyui"
+        missing = []
+        for model_file, subdir in cls._MODEL_DIRS.items():
+            path = cache_dir / subdir / model_file
+            if not path.exists():
+                missing.append(f"{subdir}/{model_file}")
+        return missing
+
+    @classmethod
+    def image(cls, text: str, width: int = 1024, height: int = 576,
+              seed: int = 900, steps: int = 4, cfg: float = 1.0,
+              filename_prefix: str = "klein4b_output") -> dict:
+        """Build a complete Klein 4B image generation prompt.
+
+        Default params match production manifest:
+          steps=4, cfg=1.0, euler/simple, seed=900, 1024x576
+        """
+        missing = cls.validate_models()
+        if missing:
+            raise FileNotFoundError(
+                f"Missing Klein 4B models in workspace/.cache/comfyui/: {', '.join(missing)}"
+            )
+        return {
+            "1": {"class_type": "UNETLoader", "inputs": {
+                "unet_name": cls._UNET, "weight_dtype": "default"}},
             "2": {"class_type": "CLIPLoader", "inputs": {
                 "clip_name": cls._CLIP, "type": "flux2"}},
             "3": {"class_type": "VAELoader", "inputs": {

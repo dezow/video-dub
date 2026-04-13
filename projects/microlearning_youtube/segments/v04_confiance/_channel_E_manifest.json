@@ -1,7 +1,7 @@
 {
   "channel": "E",
-  "model": "flux1-dev-fp8.safetensors",
-  "text_encoder": "clip-vit-large-patch14 + t5-v1_1-xxl-encoder",
+  "model": "flux2_dev_fp8mixed.safetensors",
+  "text_encoder": "mistral_3_small_flux2_fp8.safetensors",
   "vae": "flux2-vae.safetensors",
   "steps": 10,
   "cfg": 3.5,
@@ -10,11 +10,7 @@
   "seed": 900,
   "resolution": "1024x576",
   "prompt_field": "flux_prompt_E",
-  "prompt_style": "Short descriptive prompts, 1 line, simple stick-figure style. Fallback for rejected F shots.",
   "episode": "v04_confiance",
-  "n_images": 11,
-  "rejected_F_shots": [21, 26, 29, 76, 83, 87, 92, 94, 96, 103, 107],
-  "generated_at": "2026-04-08T01:32:00",
-  "generation_range": "2026-04-08T01:32 to 2026-04-08T01:45",
-  "notes": "Generated for 11 shots where F (Klein) produced hallucinations. Prompts stored in script JSON under flux_prompt_E field."
+  "n_shots": 11,
+  "generated_at": "2026-04-13T15:55:22.032256"
 }

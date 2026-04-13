@@ -14,8 +14,8 @@
       "text": "Il est 3 heures du matin.",
       "image_prompt": "Stick figure lying in bed in the dark, wide awake, clock showing 3 AM",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head lies in a rectangular bed under a triangle-shaped blanket. Eyes are two wide-open circles staring at the ceiling. On the right side, a small square nightstand with a circle clock on top showing two lines for hands pointing to 3. The room is dark indicated by the edges being slightly thicker. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure lying in a bed reaching for a phone on a nightstand, sad face, clock showing 3 AM, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head lies in a rectangular bed under a triangle-shaped blanket. Eyes are two wide-open circles staring at the ceiling. On the right side, a small square nightstand with a rectangle phone on top showing the number 3. The room is dark indicated by the edges being slightly thicker. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure lying in a bed reaching for a phone on a nightstand, sad face, number 3 on the phone screen, black ink on white"
     },
     {
       "id": 2,
@@ -32,7 +32,7 @@
       "text": "Mais ton cerveau a décidé de repasser en boucle cette conversation d'il y a 6 mois.",
       "image_prompt": "Stick figure with a giant replay button in their head, spiral arrows going in circles",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head lying in bed. Inside a large circle above the head representing the mind, two curved arrows form a loop going clockwise. A small speech bubble icon sits in the center of the loop. The arrows have small tick marks showing repetitive motion. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head lying in bed. Inside a large circle above the head representing the mind, two curved arrows form a loop going in circles. A small speech bubble icon sits in the center of the loop. The arrows have small dash marks showing repetitive motion. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Simple stick figure lying in bed with a replay loop of spiral arrows inside the head, circular motion, black ink on white"
     },
     {
@@ -194,8 +194,8 @@
       "text": "Ton cerveau ne fait pas la différence entre un lion et un email.",
       "image_prompt": "A lion and an email envelope side by side, brain reacting identically to both",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left, a simple four-legged lion shape with a mane of short lines around its head. On the right, a rectangle envelope shape with a triangle flap. Between them, a brain outline with identical alarm wave lines pointing at both objects equally. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Lion and envelope side by side, brain reacting identically to both with alarm lines, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left, a simple four-legged lion shape with a mane of short lines around its head. On the right, a rectangle envelope shape with a triangle flap. Between them, a brain outline with identical zigzag stress lines pointing at both objects equally. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Lion and envelope side by side, brain reacting identically to both with zigzag stress lines, black ink on white"
     },
     {
       "id": 22,
@@ -203,8 +203,8 @@
       "text": "Pour lui, c'est la même chose : une menace.",
       "image_prompt": "Brain with alarm going off equally for both the lion and the email",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large brain outline in the center. Above it, a bold triangle warning sign shape. On the left, a small lion silhouette. On the right, a small envelope shape. Both have identical zigzag alarm lines connecting to the brain. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A brain with a triangle warning sign above it, alarm waves going to a small lion and a small envelope equally, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large brain outline in the center. Above it, a bold triangle warning sign shape. On the left, a small lion silhouette. On the right, a small envelope shape. Both have identical zigzag stress lines connecting to the brain. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A brain with a triangle warning sign above it, zigzag stress waves going to a small lion and a small envelope equally, black ink on white"
     },
     {
       "id": 23,
@@ -284,7 +284,7 @@
       "text": "Et plus ton amygdale s'active, plus tu rumines.",
       "image_prompt": "A vicious cycle diagram: amygdala arrow to rumination arrow back to amygdala",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two shapes connected by two curved arrows forming a loop. On the left, a small oval labeled shape representing the amygdala. On the right, a brain outline with circular arrows inside representing rumination. The two curved arrows connect them in both directions making a vicious cycle. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two shapes connected by two curved arrows forming a loop. On the left, a small oval shape representing the amygdala. On the right, a brain outline with circular arrows inside representing rumination. The two curved arrows connect them in both directions making a vicious cycle. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Two shapes connected by looping arrows forming vicious cycle, amygdala and rumination, black ink on white"
     },
     {
@@ -398,7 +398,7 @@
     {
       "id": 44,
       "section": "technique_1",
-      "text": "L'astuce, c'est de le ramener ICI.",
+      "text": "L'astuce, c'est de le ramener ici.",
       "image_prompt": "A hand gently pulling a brain back to the center, to the present moment",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. In the center, a stick figure hand with five simple fingers reaches from the left and gently holds a floating brain outline. A bold arrow points downward from the brain toward a small X mark on the ground representing the present moment. The hand guides the brain down. Clean minimal black ink lines only, no shading, no color.",
@@ -470,7 +470,7 @@
     {
       "id": 52,
       "section": "technique_1",
-      "text": "Parce que ton cerveau ne peut pas ruminer ET observer en même temps.",
+      "text": "Parce que ton cerveau ne peut pas ruminer et observer en même temps.",
       "image_prompt": "A brain split in two: left side ruminating in circles, right side calmly observing objects",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline split vertically into two halves by a bold line down the center. Left half has circular arrows going in loops inside representing rumination. Right half has small eye shapes and outward-pointing arrows representing calm observation. The left half is darker with denser lines, the right half is lighter and cleaner. Clean minimal black ink lines only, no shading, no color.",
@@ -500,8 +500,8 @@
       "text": "C'est comme changer de chaîne.",
       "image_prompt": "A TV remote clicking, screen switching from static to a calm nature scene",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple rectangle TV shape in the center. On the screen, the left half shows static represented by dense random dots. The right half shows a simple calm landscape: a horizontal line with a small hill and a circle sun. Below the TV, a simple rectangle remote with one bold button being pressed by a finger. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A rectangle TV shape with static dots on the left half of its screen and a calm simple landscape with a hill and sun on the right half. Below the TV a rectangle remote with a finger pressing a button, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple rectangle TV shape in the center. On the screen, the left half shows static represented by dense random dots. The right half shows a simple calm landscape: a horizontal line with a small hill and a circle sun. Below the TV, a simple rectangle remote with a finger pressing down on it. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A rectangle TV shape with static dots on the left half of its screen and a calm simple landscape with a hill and sun on the right half. Below the TV a rectangle remote with a finger pressing down on it, black ink on white"
     },
     {
       "id": 56,
@@ -518,8 +518,8 @@
       "text": "Pas en semaines. En minutes.",
       "image_prompt": "A clock showing just 2 minutes passing, with a stress meter dropping rapidly",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left, a circle clock shape with hands showing 2 minutes elapsed. On the right, a vertical rectangle meter with a pointer starting at the top and dropping to the bottom. A bold downward arrow next to the meter shows rapid decrease. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A circle clock on the left with hands showing 2 minutes elapsed. On the right a vertical rectangle meter with a pointer dropping from top to bottom. A downward arrow shows rapid decrease, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left, a small hourglass with almost all sand at the bottom. On the right, a vertical rectangle bar chart with the bar dropping from top to bottom. A bold downward arrow next to it shows rapid decrease. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A small hourglass on the left with sand almost gone. On the right a vertical bar dropping from top to bottom. A downward arrow shows rapid decrease, black ink on white"
     },
     {
       "id": 58,
@@ -554,8 +554,8 @@
       "text": "Et tu écris tout ce qui te passe par la tête.",
       "image_prompt": "A hand writing frantically on paper, words flowing out",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure hand on the right holds a simple pen shape, writing wavy horizontal lines rapidly on a rectangle paper shape on the left. Small motion lines around the pen show speed. Three wavy lines are already written on the paper. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A hand on the right grips a pen writing rapidly on a rectangle sheet of paper on the left. Three wavy horizontal lines already written on the paper. Small motion lines around the pen show speed, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure hand on the right holds a simple pen shape, drawing wavy horizontal lines rapidly on a rectangle paper shape on the left. Small motion lines around the pen show speed. Three wavy lines already on the paper. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A hand on the right grips a pen drawing rapidly on a rectangle sheet of paper on the left. Three wavy horizontal lines already on the paper. Small motion lines around the pen show speed, black ink on white"
     },
     {
       "id": 62,
@@ -617,8 +617,8 @@
       "text": "Tant que les pensées restent dans ta tête, elles tournent en rond.",
       "image_prompt": "A brain with thoughts going in circles inside, trapped, no exit",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Inside a large brain outline, several small circle thoughts are arranged in a loop connected by curved arrows going clockwise. The circles are trapped inside with no exit arrow. The loop goes round and round. The brain's outline is thick and closed. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. Inside a large brain outline several small circles connected by curved clockwise arrows form a trapped loop with no exit. The circles go round and round inside the closed brain outline, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Inside a large brain outline, several small circle thoughts are arranged in a loop connected by curved arrows going in a circle. The circles are trapped inside with no exit arrow. The loop goes round and round. The brain's outline is thick and closed. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. Inside a large brain outline several small circles connected by curved arrows forming a trapped loop with no exit. The circles go round and round inside the closed brain outline, black ink on white"
     },
     {
       "id": 69,
@@ -653,8 +653,8 @@
       "text": "Il ferme l'onglet.",
       "image_prompt": "A browser tab closing with a click, relief",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle browser window shape with a single small tab at the top. A simple finger shape points at the tab and presses an X button on the tab corner. Small motion lines show the click. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A rectangle browser window with a single tab at the top. A simple finger shape points at the tab pressing an X button on the corner. Small motion lines show the click, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle browser window shape with a single small tab at the top. A simple finger shape points at the tab and presses the small X on the tab corner. Small motion lines show the click. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A rectangle browser window with a single tab at the top. A simple finger shape points at the tab pressing the small X on the corner. Small motion lines show the click, black ink on white"
     },
     {
       "id": 73,
@@ -767,7 +767,7 @@
     {
       "id": 85,
       "section": "technique_3",
-      "text": "Pas : je VAIS rater.",
+      "text": "Pas : je vais rater.",
       "image_prompt": "Crossed out statement, replaced by the observation version",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two lines of content stacked vertically. The top line has a bold X mark drawn through it. Below it, a second line is circled with a bold outline. An arrow points from the crossed-out top line down to the circled bottom line. Clean minimal black ink lines only, no shading, no color.",
@@ -833,7 +833,7 @@
       "text": "Utilisée par des milliers de psychologues dans le monde.",
       "image_prompt": "A globe with small figures of therapists around it, helping people",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large circle in the center representing a globe. Simple curved lines inside suggest continents. Around the circle at regular intervals, six small stick figures with round heads stand, each with one arm reaching toward the globe. Evenly spaced like points on a clock. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large circle in the center representing a globe. Simple curved lines inside suggest continents. Around the circle at regular intervals, six small stick figures with round heads stand, each with one arm reaching toward the globe. Evenly spaced around the perimeter. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Simple stick figure drawing. A large circle globe in the center with curved continent lines inside. Six small stick figures evenly spaced around it, each with one arm reaching toward the globe, black ink on white"
     },
     {
@@ -884,7 +884,7 @@
     {
       "id": 98,
       "section": "technique_4",
-      "text": "Essaie de ne PAS penser à un éléphant rose.",
+      "text": "Essaie de ne pas penser à un éléphant rose.",
       "image_prompt": "A stick figure with eyes squeezed shut, giant pink elephant appearing in thought bubble",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head in the center with eyes squeezed shut shown as tight X shapes. Above the head, a large thought bubble contains a simple four-legged elephant shape with large ear shapes. The elephant is clearly visible despite the figure trying not to think of it. Clean minimal black ink lines only, no shading, no color.",
@@ -1076,7 +1076,7 @@
       "text": "Inspire. Inspire encore. Expire lentement.",
       "image_prompt": "Three stages: short inhale, second inhale, long slow exhale with timing arrows",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three stages arranged left to right. Left: a small upward arrow at the nose. Center: another small upward arrow at the nose slightly bigger. Right: a long downward curving arrow from the mouth extending far down. Labels below each: small, small, long. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three stages arranged left to right. Left: a small upward arrow at the nose. Center: another small upward arrow at the nose slightly bigger. Right: a long downward curving arrow from the mouth extending far down. The first two arrows are short, the third arrow is very long. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Three stages left to right: small nose arrow, another nose arrow, then long mouth arrow going down, black ink on white"
     },
     {
@@ -1175,8 +1175,8 @@
       "text": "On récap.",
       "image_prompt": "A notebook being opened to a summary page",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple rectangle notebook shape in the center, slightly open with the cover lifted. Inside, horizontal lines suggest written content on the visible page. A small hand shape from the right opens the notebook. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A rectangle notebook in the center slightly open with the cover lifted. Horizontal lines inside suggest written content. A small hand from the right opens the notebook, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple rectangle notebook shape in the center, slightly open with the cover lifted. Inside, horizontal wavy lines fill the visible page. A small hand shape from the right opens the notebook. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. A rectangle notebook in the center slightly open with the cover lifted. Horizontal wavy lines fill the inside. A small hand from the right opens the notebook, black ink on white"
     },
     {
       "id": 131,
@@ -1247,8 +1247,8 @@
       "text": "Aucune ne prend plus de 5 minutes.",
       "image_prompt": "A clock showing 5 minutes with a check mark",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple circle clock shape in the center with hands showing 5 minutes elapsed on the face. Next to the clock on the right, a bold checkmark. The composition is simple: clock plus check equals done. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple stick figure drawing. A circle clock showing 5 minutes elapsed. Next to it a bold checkmark. Simple composition: clock plus check equals done, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple hourglass shape in the center with all sand at the bottom. Next to the hourglass on the right, a bold checkmark. The composition is simple: time done plus check equals finished. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple stick figure drawing. An hourglass with all sand at the bottom. Next to it a bold checkmark. Simple composition, black ink on white"
     },
     {
       "id": 139,

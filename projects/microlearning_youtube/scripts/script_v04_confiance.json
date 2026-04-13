@@ -113,8 +113,8 @@
       "text": "Et aujourd'hui, je vais te donner 5 outils concrets pour le faire taire.",
       "image_prompt": "A hand pressing OFF on the shadow figure, five tool icons below",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Top half: a stick hand presses a circle button on a dark shadow figure's head with a downward arrow. Bottom half: five simple tool icons in a row evenly spaced: notebook, question mark, magnifying glass, clock, funnel. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Hand pressing OFF button on shadow figure head, five tool icons below, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Top half: a stick hand pushes down on a dark shadow figure's head with a downward arrow, flattening it. Bottom half: five simple tool icons in a row evenly spaced: notebook, question mark, magnifying glass, hourglass, funnel. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Hand pushing down on shadow figure head flattening it, five tool icons below, black ink on white"
     },
     {
       "id": 13,
@@ -158,7 +158,7 @@
       "text": "Se sous-estimer, c'était plus sûr que se surestimer. Ton cerveau a gardé ce réflexe.",
       "image_prompt": "A brain with a built-in safety margin, always underestimating its own abilities as protection",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with an internal dial. The dial is stuck pointing to the low end labeled with a downward arrow. A small lock prevents it from going higher. Built-in underestimation as a safety feature. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with an internal dial. The dial is stuck pointing to the low end marked by a downward arrow. A small lock prevents it from going higher. Built-in underestimation as a safety feature. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A brain with a built-in safety margin, always underestimating its own abilities as protection, black ink on white"
     },
     {
@@ -194,7 +194,7 @@
       "text": "C'est pas la réalité.",
       "image_prompt": "A split view: what the brain sees (one X) versus reality (50 checkmarks and 1 X)",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Frame split vertically. Left half labeled brain vision: one large X mark filling the space. Right half labeled reality: many checkmarks filling most of the space with one tiny X in the corner. Completely different pictures. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Frame split vertically. Left half shows brain vision: one large X mark filling the space. Right half shows reality: many checkmarks filling most of the space with one tiny X in the corner. Completely different pictures. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Split view: brain sees one X versus reality shows many checkmarks and one tiny X, black ink on white"
     },
     {
@@ -239,7 +239,7 @@
       "text": "Succès : externe. Échec : interne.",
       "image_prompt": "Two arrows: success arrow points outward away from the self, failure arrow points inward at the self",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in center. An arrow labeled with a star for success points outward away from figure to the right. An arrow labeled with an X for failure points inward straight at the figure's chest from the left. Double standard visualized. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in center. An arrow tipped with a star for success points outward away from figure to the right. An arrow tipped with an X for failure points inward straight at the figure's chest from the left. Double standard visualized. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Stick figure with success arrow pointing outward, failure arrow pointing at self, black ink on white"
     },
     {
@@ -338,8 +338,8 @@
       "text": "Voici les outils.",
       "image_prompt": "An open toolbox with five distinct tools ready to use",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle toolbox shape open with lid at angle. Inside five simple tool shapes standing upright: notebook, question mark, magnifying glass, clock, funnel. Each clearly separated. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Open toolbox with five tools: notebook, question mark, magnifying glass, clock, funnel, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle toolbox shape open with lid at angle. Inside five simple tool shapes standing upright: notebook, question mark, magnifying glass, hourglass, funnel. Each clearly separated. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Open toolbox with five tools: notebook, question mark, magnifying glass, hourglass, funnel, black ink on white"
     },
     {
       "id": 38,
@@ -381,10 +381,10 @@
       "id": 42,
       "section": "technique_1",
       "text": "T'as fini un rapport ? Note.",
-      "image_prompt": "A completed document with a checkmark being written into a notebook",
+      "image_prompt": "A completed document with a checkmark being recorded into a notebook",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On left a rectangle document with lines and a bold checkmark. An arrow points right to a notebook where a hand writes the same checkmark. Capturing the proof. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Completed document with checkmark being written into notebook, black ink on white"
+      "flux_prompt_E": "Completed document with checkmark being recorded into notebook, black ink on white"
     },
     {
       "id": 43,
@@ -399,10 +399,10 @@
       "id": 44,
       "section": "technique_1",
       "text": "T'as tenu ta routine ? Note.",
-      "image_prompt": "An alarm clock with a checkmark, being recorded",
+      "image_prompt": "An hourglass with a checkmark, being recorded",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On left a circle alarm clock with a bold checkmark next to it. Arrow right to notebook capturing it. Each small victory recorded. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Alarm clock with checkmark next to it being recorded, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left an hourglass shape with a bold checkmark next to it. Arrow right to notebook capturing it. Each small victory recorded. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Hourglass with checkmark next to it being recorded, black ink on white"
     },
     {
       "id": 45,
@@ -570,10 +570,10 @@
       "id": 63,
       "section": "technique_2",
       "text": "Mais il est très bon pour te faire peur.",
-      "image_prompt": "Brain with a megaphone shouting alarm waves at a stick figure who jumps back scared",
+      "image_prompt": "Brain with a megaphone shouting loud zigzag waves at a stick figure who jumps back scared",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Brain on left holds a cone megaphone shape. Bold zigzag alarm waves blast out to right. Stick figure on right jumps backward arms thrown up in fright. The brain amplifies fear. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Brain with megaphone blasting alarm waves at stick figure jumping back scared, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Brain on left holds a cone megaphone shape. Bold zigzag sound waves blast out to right. Stick figure on right jumps backward arms thrown up in fright. The brain amplifies fear. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Brain with megaphone blasting loud zigzag waves at stick figure jumping back scared, black ink on white"
     },
     {
       "id": 64,
@@ -687,10 +687,10 @@
       "id": 76,
       "section": "technique_4",
       "text": "Technique numéro quatre : la règle du dix-dix-dix.",
-      "image_prompt": "Bold number 4 in circle next to three clocks of different sizes",
+      "image_prompt": "Bold number 4 in circle next to three hourglasses of different sizes",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On left bold circle with number 4. On right three circle clocks getting larger left to right representing minutes months years. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bold number 4 in circle next to three clocks of different sizes, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On left bold circle with number 4. On right three hourglasses getting larger left to right representing minutes months years. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold number 4 in circle next to three hourglasses of different sizes, black ink on white"
     },
     {
       "id": 77,
@@ -705,10 +705,10 @@
       "id": 78,
       "section": "technique_4",
       "text": "Est-ce que ça comptera dans dix minutes ?",
-      "image_prompt": "Small clock showing 10 minutes with a medium worry cloud",
+      "image_prompt": "Small hourglass with sand halfway through next to a medium worry cloud",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Small circle clock with hands showing short time. Next to it medium scribble worry cloud. Cloud noticeable but not huge. Question mark between. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Small clock showing 10 minutes next to medium worry cloud, question mark between, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Small hourglass shape with sand halfway through. Next to it medium scribble worry cloud. Cloud noticeable but not huge. Question mark between. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Small hourglass with sand halfway next to medium worry cloud, question mark between, black ink on white"
     },
     {
       "id": 79,
@@ -869,17 +869,17 @@
       "text": "Tu te demandes : est-ce que je dirais ça à quelqu'un que j'aime ?",
       "image_prompt": "Thought bubble showing the kind version replacing the harsh version",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two thought bubbles above stick figure head. Left bubble has X through it with scribble harsh words rejected. Right bubble has checkmark and heart with kind words accepted. Arrow from left to right showing the switch. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two thought bubbles above stick figure head. Left bubble has X through it with scribble harsh words rejected. Right bubble has checkmark and heart with kind words accepted. Arrow from left to right showing the shift. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Two thought bubbles: harsh one with X rejected, kind one with heart accepted, arrow between, black ink on white"
     },
     {
       "id": 97,
       "section": "technique_5",
       "text": "Si c'est non, tu reformules.",
-      "image_prompt": "Harsh speech bubble being erased, kind one being written",
+      "image_prompt": "Harsh speech bubble being erased, kind one being drawn",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two speech bubbles side by side. Left dark with scribbles and eraser rubbing it out with debris. Right clean with kind lines and small heart. Arrow from erased to clean. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Harsh speech bubble being erased, kind one being written next to it, black ink on white"
+      "flux_prompt_E": "Harsh speech bubble being erased, kind one being drawn next to it, black ink on white"
     },
     {
       "id": 98,
@@ -932,7 +932,7 @@
       "text": "5 armes contre le syndrome de l'imposteur.",
       "image_prompt": "Five shield icons in a row glowing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Five shield shapes in a row evenly spaced each with radiating lines. Different symbol inside each: checkmark, question mark, magnifying glass, clock, funnel. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Five shield shapes in a row evenly spaced each with radiating lines. Different symbol inside each: checkmark, question mark, magnifying glass, hourglass, funnel. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Five shield icons in row each glowing with different symbol inside, black ink on white"
     },
     {
@@ -966,10 +966,10 @@
       "id": 107,
       "section": "recap",
       "text": "Quatre : le dix-dix-dix.",
-      "image_prompt": "Number 4 and three clocks getting larger",
+      "image_prompt": "Number 4 and three hourglasses getting larger",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 4 in circle on left. Three circle clocks getting larger left to right on right. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 4 in circle next to three clocks getting larger, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 4 in circle on left. Three hourglasses getting larger left to right on right. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Number 4 in circle next to three hourglasses getting larger, black ink on white"
     },
     {
       "id": 108,

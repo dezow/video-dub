@@ -385,6 +385,25 @@ class AssetDiscovery:
 
     # ── Audio ────────────────────────────────────────────────────────
 
+    def _build_audio_cache(self) -> dict:
+        """Build cache of all per-shot audio files with a single glob.
+
+        Returns dict: {(shot_id, voice_name) -> Path}
+        Keeps the latest versioned file per (shot, voice) pair.
+        """
+        if hasattr(self, "_audio_cache"):
+            return self._audio_cache
+        import re
+        cache = {}
+        for f in sorted(self.assets_dir.glob("shot_*_voice_*.wav")):
+            m = re.match(r"shot_(\d+)_voice_(.+?)(_v\d+)?\.wav$", f.name)
+            if m:
+                shot_id = int(m.group(1))
+                voice_name = m.group(2)
+                cache[(shot_id, voice_name)] = f  # sorted → last wins (highest version)
+        self._audio_cache = cache
+        return cache
+
     def get_audio(self, shot_id: int, voice_name: str = None) -> Optional[AudioAsset]:
         """Find audio for a shot. Per-shot if available, else per-line."""
         shots = self.get_shots()
@@ -393,19 +412,12 @@ class AssetDiscovery:
         idx = shot_id - 1
         shot = shots[idx]
 
-        # Per-shot audio (microlearning): shot_NN_voice_{name}.wav
-        # Also handles versioned files: shot_NN_voice_{name}_v1.wav
+        # Per-shot audio (microlearning): uses cached glob results
         if voice_name:
-            f = self.assets_dir / f"shot_{shot_id:02d}_voice_{voice_name}.wav"
-            if f.exists():
+            cache = self._build_audio_cache()
+            f = cache.get((shot_id, voice_name))
+            if f:
                 return AudioAsset(path=f, rel=os.path.relpath(f, ROOT), name=voice_name)
-            # Fallback: find versioned files and use the latest
-            versioned = sorted(self.assets_dir.glob(
-                f"shot_{shot_id:02d}_voice_{voice_name}_v*.wav"))
-            if versioned:
-                latest = versioned[-1]  # _v2 > _v1 alphabetically
-                return AudioAsset(path=latest, rel=os.path.relpath(latest, ROOT),
-                                  name=voice_name)
 
         # Episode audio: {NNN}_{speaker}.wav
         sid = shot.speaker

@@ -1,19 +1,19 @@
 {
   "source_method": "qwen3_clone_icl_chunked",
-  "ref_audio": "segments/v02_dopamine_24shots/_voice_tests/_ref_deep600_14s.wav",
-  "ref_text_file": "segments/v02_dopamine_24shots/_voice_tests/_ref_deep600_14s.txt",
+  "model": "Qwen3-TTS (via tts_qwen_clone.py ICL mode)",
+  "ref_audio": "segments/voice_samples/ref_deep600_14s.wav",
+  "ref_text_file": "segments/voice_samples/ref_deep600_14s.txt",
   "episode": "v03_anxiete",
   "voice_name": "deep600",
   "n_shots": 146,
   "n_chunks": 9,
   "full_text_chars": 6724,
   "max_tokens_per_chunk": 2048,
-  "total_duration": 361.84,
-  "sample_rate": 24000,
-  "generated_at": "2026-04-07T22:34:16.078752",
-  "model": "Qwen3-TTS (via tts_qwen_clone.py ICL mode)",
   "temperature": 0.9,
   "repetition_penalty": 1.05,
   "language": "French",
-  "trim_per_chunk_s": 0.4
+  "trim_per_chunk_s": 0.4,
+  "total_duration": 361.84,
+  "sample_rate": 24000,
+  "generated_at": "2026-04-13T16:44:00.573329"
 }
