@@ -1,0 +1,986 @@
+{
+  "source": "full_voice_deep800.wav",
+  "voice_name": "deep800",
+  "language": "fr",
+  "method": "chunked_whisper_proportional",
+  "n_chunks": 8,
+  "total_duration": 409.36,
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 2.16,
+      "text": "T'as une liste de trucs à faire longue comme le bras.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 2,
+      "start": 2.16,
+      "end": 3.28,
+      "text": "T'ouvres ton ordi.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 3,
+      "start": 3.28,
+      "end": 7.32,
+      "text": "Et 2 heures plus tard, t'as regardé 14 vidéos sur des chats qui tombent de tables.",
+      "n_words_matched": 17,
+      "output_file": ""
+    },
+    {
+      "id": 4,
+      "start": 7.32,
+      "end": 9.76,
+      "text": "Le pire ? Tu le sais. Tu le fais quand même.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 5,
+      "start": 9.76,
+      "end": 13.52,
+      "text": "Et après tu te sens coupable. Donc tu procrastines ta culpabilité en scrollant encore.",
+      "n_words_matched": 14,
+      "output_file": ""
+    },
+    {
+      "id": 6,
+      "start": 13.52,
+      "end": 15.6,
+      "text": "C'est un cercle vicieux.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 7,
+      "start": 15.6,
+      "end": 17.62,
+      "text": "95% des étudiants procrastinent régulièrement.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 8,
+      "start": 17.62,
+      "end": 19.34,
+      "text": "C'est pas un problème de discipline.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 9,
+      "start": 19.34,
+      "end": 22.4,
+      "text": "C'est un glitch du cerveau. Un défaut de paramétrage.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 10,
+      "start": 22.4,
+      "end": 23.72,
+      "text": "Un bug qu'on peut hacker.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 11,
+      "start": 23.72,
+      "end": 26.36,
+      "text": "Dans cette vidéo, 5 techniques validées par la science.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 12,
+      "start": 26.36,
+      "end": 27.8,
+      "text": "Pour reprendre le contrôle.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 13,
+      "start": 27.8,
+      "end": 30.16,
+      "text": "Voilà ce qui se passe dans ton crâne quand tu procrastines.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 14,
+      "start": 30.16,
+      "end": 32.76,
+      "text": "Dans ton crâne, y'a deux pilotes qui se battent pour le volant.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 15,
+      "start": 32.76,
+      "end": 35.4,
+      "text": "Le premier, c'est ton cortex préfrontal. Le manager.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 16,
+      "start": 35.84,
+      "end": 39.4,
+      "text": "Il planifie. Il organise. Il sait ce qui est bon pour toi à long terme.",
+      "n_words_matched": 15,
+      "output_file": ""
+    },
+    {
+      "id": 17,
+      "start": 39.4,
+      "end": 40.92,
+      "text": "Le problème, c'est qu'il fatigue vite.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 18,
+      "start": 40.92,
+      "end": 41.96,
+      "text": "Et il est lent.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 19,
+      "start": 41.96,
+      "end": 45.5,
+      "text": "L'autre pilote, c'est ton système limbique. L'ado impulsif.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 20,
+      "start": 45.52,
+      "end": 48.44,
+      "text": "Lui, il veut du plaisir. Maintenant. Pas dans 3 mois.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 21,
+      "start": 48.44,
+      "end": 50.42,
+      "text": "Et il est rapide. Beaucoup plus rapide.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 22,
+      "start": 50.42,
+      "end": 53.34,
+      "text": "Quand ton alarme sonne et que tu prends ton téléphone au lieu de te lever.",
+      "n_words_matched": 15,
+      "output_file": ""
+    },
+    {
+      "id": 23,
+      "start": 53.34,
+      "end": 54.68,
+      "text": "C'est l'ado qui a gagné.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 24,
+      "start": 54.68,
+      "end": 56.1,
+      "text": "Mais y'a un mécanisme encore plus sournois.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 25,
+      "start": 56.24,
+      "end": 57.8,
+      "text": "Le biais de gratification instantanée.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 26,
+      "start": 57.88,
+      "end": 59.54,
+      "text": "Ton cerveau dévalorise les récompenses futures.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 27,
+      "start": 60.06,
+      "end": 62.26,
+      "text": "Un plaisir dans 3 mois, pour lui ça vaut presque rien.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 28,
+      "start": 62.72,
+      "end": 64.28,
+      "text": "Scroller donne du plaisir en une demi-seconde.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 29,
+      "start": 64.44,
+      "end": 66.14,
+      "text": "Ton projet, c'est des semaines d'effort.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 30,
+      "start": 66.24,
+      "end": 67.86,
+      "text": "Le choix est fait avant que tu réfléchisses.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 31,
+      "start": 68.08,
+      "end": 71.32,
+      "text": "Mais attends. Le vrai moteur de la procrastination, c'est pas la paresse.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 32,
+      "start": 71.32,
+      "end": 72.36,
+      "text": "C'est la peur.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 33,
+      "start": 72.36,
+      "end": 75.74,
+      "text": "Peur de rater. Peur de pas être à la hauteur. Peur d'être jugé.",
+      "n_words_matched": 14,
+      "output_file": ""
+    },
+    {
+      "id": 34,
+      "start": 75.74,
+      "end": 78.74,
+      "text": "Des chercheurs de Sheffield ont scanné des procrastinateurs chroniques.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 35,
+      "start": 78.9,
+      "end": 81.44,
+      "text": "Résultat : leur amygdale est plus grosse et plus réactive.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 36,
+      "start": 81.44,
+      "end": 83.22,
+      "text": "Tu procrastines pas parce que t'es fainéant.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 37,
+      "start": 83.22,
+      "end": 85.64,
+      "text": "Tu procrastines parce que ton cerveau fuit l'inconfort.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 38,
+      "start": 85.64,
+      "end": 90.56,
+      "text": "Et le téléphone, c'est l'abri parfait. Zéro risque, zéro effort, plaisir immédiat.",
+      "n_words_matched": 14,
+      "output_file": ""
+    },
+    {
+      "id": 39,
+      "start": 90.56,
+      "end": 92.68,
+      "text": "Technique numéro un : la règle des 2 minutes.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 40,
+      "start": 92.68,
+      "end": 95.86,
+      "text": "Si une tâche te paralyse, dis-toi juste : 2 minutes et j'arrête.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 41,
+      "start": 95.86,
+      "end": 98.28,
+      "text": "Pas 30 minutes. Pas une heure.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 42,
+      "start": 98.28,
+      "end": 99.42,
+      "text": "Juste 2 petites minutes.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 43,
+      "start": 99.42,
+      "end": 102.64,
+      "text": "Tu ouvres le fichier. Tu écris une phrase. Tu ranges 3 trucs.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 44,
+      "start": 102.64,
+      "end": 104.18,
+      "text": "Et là, un truc magique se passe.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 45,
+      "start": 104.18,
+      "end": 105.86,
+      "text": "Dans 80% des cas, tu continues.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 46,
+      "start": 106.16,
+      "end": 108.7,
+      "text": "Parce que le cerveau déteste les tâches inachevées.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 47,
+      "start": 108.7,
+      "end": 110.28,
+      "text": "C'est l'effet Zeigarnik.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 48,
+      "start": 110.28,
+      "end": 113.4,
+      "text": "Une serveuse de restaurant se souvient de toutes les commandes en cours.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 49,
+      "start": 113.4,
+      "end": 115.4,
+      "text": "Mais oublie tout dès que le client a payé.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 50,
+      "start": 115.4,
+      "end": 117.18,
+      "text": "Ton cerveau fonctionne pareil.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 51,
+      "start": 117.18,
+      "end": 118.94,
+      "text": "Une fois lancé, il veut finir.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 52,
+      "start": 118.94,
+      "end": 121.52,
+      "text": "L'inertie travaille pour toi au lieu de contre toi.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 53,
+      "start": 121.52,
+      "end": 125.9,
+      "text": "Teste ce soir. Choisis ta tâche la plus effrayante. Fais juste 2 minutes.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 54,
+      "start": 125.9,
+      "end": 128.12,
+      "text": "Technique numéro deux : le temptation bundling.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 55,
+      "start": 128.12,
+      "end": 131.4,
+      "text": "Le principe : tu colles un truc que t'adores avec un truc que tu détestes.",
+      "n_words_matched": 15,
+      "output_file": ""
+    },
+    {
+      "id": 56,
+      "start": 131.4,
+      "end": 132.36,
+      "text": "Tu détestes le sport ?",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 57,
+      "start": 132.36,
+      "end": 135.28,
+      "text": "Autorise-toi ton podcast préféré uniquement pendant l'entraînement.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 58,
+      "start": 135.48,
+      "end": 137.52,
+      "text": "Ta compta t'ennuie ? Netflix en fond.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 59,
+      "start": 137.52,
+      "end": 138.9,
+      "text": "Ménage à faire ? Ta playlist.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 60,
+      "start": 138.9,
+      "end": 142.68,
+      "text": "Une étude de Wharton a testé ça sur 226 personnes.",
+      "n_words_matched": 14,
+      "output_file": ""
+    },
+    {
+      "id": 61,
+      "start": 143.12,
+      "end": 145.64,
+      "text": "Résultat : 51% de régularité en plus.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 62,
+      "start": 145.64,
+      "end": 146.98,
+      "text": "Pourquoi ça marche ?",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 63,
+      "start": 146.98,
+      "end": 148.82,
+      "text": "Parce que ton cerveau associe l'effort au plaisir.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 64,
+      "start": 148.82,
+      "end": 151.64,
+      "text": "C'est du conditionnement. Comme Pavlov avec son chien.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 65,
+      "start": 151.64,
+      "end": 155.72,
+      "text": "Après quelques semaines, la tâche chiante devient presque agréable toute seule.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 66,
+      "start": 155.72,
+      "end": 158.0,
+      "text": "Technique numéro trois : le body doubling.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 67,
+      "start": 158.0,
+      "end": 162.54,
+      "text": "C'est un hack utilisé par les personnes T.D.A.H. depuis des années.",
+      "n_words_matched": 15,
+      "output_file": ""
+    },
+    {
+      "id": 68,
+      "start": 162.54,
+      "end": 163.92,
+      "text": "Et ça marche pour tout le monde.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 69,
+      "start": 163.92,
+      "end": 167.66,
+      "text": "Le principe : tu travailles à côté de quelqu'un. Même en silence.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 70,
+      "start": 167.66,
+      "end": 169.0,
+      "text": "Juste la présence suffit.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 71,
+      "start": 169.0,
+      "end": 172.14,
+      "text": "Ton cortex préfrontal s'active par pression sociale implicite.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 72,
+      "start": 172.14,
+      "end": 174.32,
+      "text": "Une étude montre 32% de productivité en plus.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 73,
+      "start": 174.58,
+      "end": 177.7,
+      "text": "Tu travailles pas plus dur. Tu travailles juste parce que quelqu'un est là.",
+      "n_words_matched": 14,
+      "output_file": ""
+    },
+    {
+      "id": 74,
+      "start": 178.2,
+      "end": 179.02,
+      "text": "Pas d'ami dispo ?",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 75,
+      "start": 179.02,
+      "end": 180.86,
+      "text": "Mets un live 'study with me' sur YouTube.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 76,
+      "start": 181.12,
+      "end": 182.98,
+      "text": "Ou un appel FaceTime silencieux.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 77,
+      "start": 182.98,
+      "end": 184.94,
+      "text": "Des milliers de gens font ça chaque jour.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 78,
+      "start": 184.94,
+      "end": 187.52,
+      "text": "Technique numéro quatre : le Pomodoro hacké.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 79,
+      "start": 187.52,
+      "end": 191.08,
+      "text": "Le Pomodoro classique : 25 minutes de travail, 5 de pause.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 80,
+      "start": 191.08,
+      "end": 193.2,
+      "text": "Mais la vraie astuce, c'est pas le timer.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 81,
+      "start": 193.2,
+      "end": 195.02,
+      "text": "C'est ce que tu fais juste avant la pause.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 82,
+      "start": 195.02,
+      "end": 197.08,
+      "text": "Tu t'arrêtes en plein milieu d'une tâche facile.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 83,
+      "start": 197.08,
+      "end": 198.98,
+      "text": "Pas à la fin. Au milieu.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 84,
+      "start": 198.98,
+      "end": 201.02,
+      "text": "Pourquoi ? Encore l'effet Zeigarnik.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 85,
+      "start": 201.02,
+      "end": 203.28,
+      "text": "Ton cerveau va ruminer la tâche pendant la pause.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 86,
+      "start": 203.28,
+      "end": 206.42,
+      "text": "Et quand la pause finit, tu reprends instantanément.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 87,
+      "start": 206.42,
+      "end": 208.98,
+      "text": "Zéro friction. Zéro procrastination.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 88,
+      "start": 208.98,
+      "end": 211.46,
+      "text": "La plupart des gens s'arrêtent quand ils sont épuisés.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 89,
+      "start": 211.46,
+      "end": 214.6,
+      "text": "Toi, tu t'arrêtes quand c'est facile. Et ça change tout.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 90,
+      "start": 214.6,
+      "end": 216.42,
+      "text": "Technique numéro cinq : le hack du premier pas.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 91,
+      "start": 216.72,
+      "end": 218.58,
+      "text": "Ton cerveau ne résiste pas aux petites tâches.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 92,
+      "start": 218.58,
+      "end": 220.26,
+      "text": "C'est les grosses qui le paralysent.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 93,
+      "start": 220.26,
+      "end": 222.42,
+      "text": "Écrire un mémoire de 50 pages ? Terrifiant.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 94,
+      "start": 222.42,
+      "end": 224.12,
+      "text": "Écrire le titre ? Dix secondes.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 95,
+      "start": 224.12,
+      "end": 226.14,
+      "text": "Ranger ta chambre ? Cauchemar.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 96,
+      "start": 226.14,
+      "end": 228.52,
+      "text": "Mettre 3 t-shirts dans le tiroir ? 30 secondes.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 97,
+      "start": 228.52,
+      "end": 230.3,
+      "text": "Faire tes impôts ? Impossible.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 98,
+      "start": 230.3,
+      "end": 232.22,
+      "text": "Ouvrir le site web ? Un clic.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 99,
+      "start": 232.22,
+      "end": 234.54,
+      "text": "Chaque micro-action déclenche un micro-boost de dopamine.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 100,
+      "start": 234.54,
+      "end": 235.9,
+      "text": "Et les micro-boosts s'enchaînent.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 101,
+      "start": 235.9,
+      "end": 237.62,
+      "text": "Au bout de 5 minutes, t'es lancé.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 102,
+      "start": 237.62,
+      "end": 239.38,
+      "text": "Et t'as même plus envie d'arrêter.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 103,
+      "start": 239.38,
+      "end": 241.48,
+      "text": "Maintenant je vais te dire un truc que personne dit.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 104,
+      "start": 241.76,
+      "end": 244.28,
+      "text": "La motivation, ça existe pas. Pas comme tu crois.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 105,
+      "start": 244.28,
+      "end": 245.84,
+      "text": "Tu n'attends pas d'être motivé pour te brosser les dents.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 106,
+      "start": 246.0,
+      "end": 247.36,
+      "text": "Tu le fais, c'est tout.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 107,
+      "start": 247.36,
+      "end": 250.04,
+      "text": "L'action crée l'élan. Pas l'inverse.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 108,
+      "start": 250.04,
+      "end": 250.4,
+      "text": "Pas avant.",
+      "n_words_matched": 2,
+      "output_file": ""
+    },
+    {
+      "id": 109,
+      "start": 250.4,
+      "end": 253.5,
+      "text": "Chaque premier pas malgré la résistance renforce un circuit dans ton cerveau.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 110,
+      "start": 253.5,
+      "end": 257.26,
+      "text": "Et plus ce circuit est fort, moins tu as besoin de volonté.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 111,
+      "start": 257.26,
+      "end": 259.88,
+      "text": "On récap. 5 armes contre la procrastination.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 112,
+      "start": 259.88,
+      "end": 263.36,
+      "text": "Un : la règle des 2 minutes pour briser l'inertie.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 113,
+      "start": 263.36,
+      "end": 266.3,
+      "text": "Deux : le temptation bundling pour rendre l'effort agréable.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 114,
+      "start": 266.3,
+      "end": 270.4,
+      "text": "Trois : le body doubling pour activer le mode social.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 115,
+      "start": 270.58,
+      "end": 272.18,
+      "text": "Quatre : le Pomodoro hacké pour reprendre instantanément.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 116,
+      "start": 272.18,
+      "end": 275.08,
+      "text": "Cinq : le hack du premier pas pour neutraliser la paralysie.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 117,
+      "start": 275.22,
+      "end": 277.7,
+      "text": "La procrastination, c'est pas un défaut de caractère.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 118,
+      "start": 277.7,
+      "end": 280.86,
+      "text": "C'est un mécanisme de protection. Et maintenant tu sais comment le désactiver.",
+      "n_words_matched": 14,
+      "output_file": ""
+    },
+    {
+      "id": 119,
+      "start": 280.86,
+      "end": 285.34,
+      "text": "Dis-moi en commentaire : c'est quoi la tâche que tu repousses depuis le plus longtemps ?",
+      "n_words_matched": 17,
+      "output_file": ""
+    },
+    {
+      "id": 120,
+      "start": 285.46,
+      "end": 287.44,
+      "text": "Abonne-toi pour hacker ton cerveau chaque semaine.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 121,
+      "start": 287.44,
+      "end": 361.74,
+      "text": "La semaine prochaine, on parle de sommeil.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 122,
+      "start": 361.74,
+      "end": 404.3,
+      "text": "Et crois-moi, ce que tu vas apprendre va tout changer.",
+      "n_words_matched": 11,
+      "output_file": ""
+    }
+  ]
+}
