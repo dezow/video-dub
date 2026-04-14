@@ -371,6 +371,30 @@ class AssetDiscovery:
                             variant=var_letter,
                         ))
 
+        # Canal F: check tracking for assigned free images
+        try:
+            import json as _json
+            tracking_path = self.pdir / "tracking.json"
+            if tracking_path.exists():
+                _trk = _json.loads(tracking_path.read_text(encoding="utf-8"))
+                _ep_match = re.match(r"(s\d+e\d+)", self.script_name)
+                _ep_key = _ep_match.group(1) if _ep_match else self.script_name
+                _line_data = _trk.get("episodes", {}).get(_ep_key, {}).get("lines", {}).get(str(idx), {})
+                assigned = _line_data.get("assigned_free_image", "")
+                if assigned:
+                    assigned_path = ROOT / assigned
+                    if assigned_path.exists():
+                        if "F" not in result:
+                            result["F"] = []
+                        result["F"].append(ImageAsset(
+                            path=assigned_path,
+                            rel=assigned,
+                            variant="F",
+                            version="free",
+                        ))
+        except Exception:
+            pass
+
         return result
 
     def _discover_linkedin_images(self, idx: int) -> dict[str, list[ImageAsset]]:

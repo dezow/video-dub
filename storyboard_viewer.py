@@ -1406,10 +1406,9 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     free_files = [f for f in archive_files if f.name not in used_files and f.name not in deprecated_files]
     dep_files = [f for f in archive_files if f.name in deprecated_files]
 
+    # Always compute groups (sidebar shows cross-episode images even when free_files is empty)
+    char_groups = {}
     if free_files:
-        # Group by character (extract from filename: scene_NN_A.png → use script scene speaker)
-        # Also group _archive files by detected character from filename content
-        char_groups = {}
         for f in free_files:
             # Try to detect character from filename or path
             fname = f.name.lower()
@@ -1419,7 +1418,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                     detected = char_name.capitalize()
                     break
             if detected == "Autres" and "scene_" in fname:
-                # Try to match scene to script speaker
+                # Detect character from image_prompt content (character card keywords)
                 import re as _re
                 m = _re.search(r"scene_(\d+)", fname)
                 if m:
@@ -1429,8 +1428,21 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                         try:
                             _scr = json.loads(script_path.read_text(encoding="utf-8"))
                             for sc in _scr.get("scenes", []):
-                                if sc["scene_id"] == scene_num and sc.get("lines"):
-                                    detected = sc["lines"][0]["speaker"].capitalize()
+                                if sc["scene_id"] == scene_num:
+                                    prompt = sc.get("image_prompt", "").lower()
+                                    # Detect from character card keywords in prompt
+                                    char_markers = {
+                                        "Grenadine": "pomegranate",
+                                        "Fraise": "strawberry",
+                                        "Avocat": "avocado",
+                                        "Mangue": "mango",
+                                        "Citron": "lemon",
+                                        "Cerise": "cherry",
+                                    }
+                                    for cname, marker in char_markers.items():
+                                        if marker in prompt:
+                                            detected = cname
+                                            break
                                     break
                         except Exception:
                             pass
@@ -1438,73 +1450,82 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 char_groups[detected] = []
             char_groups[detected].append(f)
 
-        # Collect images from OTHER episodes for same characters
-        other_ep_images = {}  # char_name -> [files from other eps]
-        ep_match = re.match(r"(s\d+e\d+)", disco.script_name)
-        current_ep = ep_match.group(1) if ep_match else disco.script_name
-        for ep_dir in sorted(disco.pdir.glob("segments/s01e*")):
-            ep_name = ep_dir.name
-            if ep_name == current_ep or ep_name.endswith("_vB") or "_option" in ep_name:
-                continue
-            for img_file in sorted(ep_dir.glob("scene_*_*.png")):
-                fname = img_file.name.lower()
-                detected_char = "Autres"
-                # Try to detect character from script
-                other_script = disco.pdir / f"script_{ep_name}.json"
-                if other_script.exists():
-                    try:
-                        _osc = json.loads(other_script.read_text(encoding="utf-8"))
-                        m = re.search(r"scene_(\d+)", fname)
-                        if m:
-                            scene_num = int(m.group(1))
-                            for sc in _osc.get("scenes", []):
-                                if sc["scene_id"] == scene_num and sc.get("lines"):
-                                    detected_char = sc["lines"][0]["speaker"].capitalize()
-                                    break
-                    except Exception:
-                        pass
-                if detected_char not in other_ep_images:
-                    other_ep_images[detected_char] = []
-                other_ep_images[detected_char].append(img_file)
+    # Collect images from OTHER episodes for same characters (always, not just when free_files)
+    other_ep_images = {}  # char_name -> [files from other eps]
+    ep_match = re.match(r"(s\d+e\d+)", disco.script_name)
+    current_ep = ep_match.group(1) if ep_match else disco.script_name
+    for ep_dir in sorted(disco.pdir.glob("segments/s01e*")):
+        ep_name = ep_dir.name
+        if ep_name == current_ep or ep_name.endswith("_vB") or "_option" in ep_name:
+            continue
+        for img_file in sorted(ep_dir.glob("scene_*_*.png")):
+            fname = img_file.name.lower()
+            detected_char = "Autres"
+            # Detect character from image_prompt content
+            other_script = disco.pdir / f"script_{ep_name}.json"
+            if other_script.exists():
+                try:
+                    _osc = json.loads(other_script.read_text(encoding="utf-8"))
+                    m = re.search(r"scene_(\d+)", fname)
+                    if m:
+                        scene_num = int(m.group(1))
+                        _char_markers = {"Grenadine": "pomegranate", "Fraise": "strawberry",
+                                         "Avocat": "avocado", "Mangue": "mango",
+                                         "Citron": "lemon", "Cerise": "cherry"}
+                        for sc in _osc.get("scenes", []):
+                            if sc["scene_id"] == scene_num:
+                                _prompt = sc.get("image_prompt", "").lower()
+                                for _cn, _mk in _char_markers.items():
+                                    if _mk in _prompt:
+                                        detected_char = _cn
+                                        break
+                                break
+                except Exception:
+                    pass
+            if detected_char not in other_ep_images:
+                other_ep_images[detected_char] = []
+            other_ep_images[detected_char].append(img_file)
 
-        sidebar_html = '<div id="free-sidebar"><h3>&#128230; Free / Archives</h3><div id="free-sidebar-inner">'
-        char_colors = {"Grenadine": "#8b0000", "Fraise": "#ff6b6b", "Avocat": "#4ecdc4",
-                       "Mangue": "#f59e0b", "Citron": "#ffe66d", "Cerise": "#a78bfa", "Autres": "#6e7681"}
+    has_sidebar_content = bool(free_files) or any(other_ep_images.values()) or bool(dep_files)
+    sidebar_html = '<div id="free-sidebar"><h3>&#128230; Free / Archives</h3><div id="free-sidebar-inner">' if has_sidebar_content else ''
+    char_colors = {"Grenadine": "#8b0000", "Fraise": "#ff6b6b", "Avocat": "#4ecdc4",
+                   "Mangue": "#f59e0b", "Citron": "#ffe66d", "Cerise": "#a78bfa", "Autres": "#6e7681"}
 
-        def _img_tag(f, extra_class=""):
-            rel = os.path.relpath(f, ROOT)
-            try:
-                _mt = int(os.path.getmtime(f))
-            except OSError:
-                _mt = 0
-            return (f'<img class="free-img {extra_class}" src="/{rel}?t={_mt}" draggable="true" '
-                    f'data-rel="{rel}" data-name="{f.name}" loading="lazy" title="{f.name}">')
+    def _img_tag(f, extra_class=""):
+        rel = os.path.relpath(f, ROOT)
+        try:
+            _mt = int(os.path.getmtime(f))
+        except OSError:
+            _mt = 0
+        return (f'<img class="free-img {extra_class}" src="/{rel}?t={_mt}" draggable="true" '
+                f'data-rel="{rel}" data-name="{f.name}" loading="lazy" title="{f.name}">')
 
-        for char_name in ["Grenadine", "Fraise", "Avocat", "Mangue", "Citron", "Cerise", "Autres"]:
-            current_files = char_groups.get(char_name, [])
-            other_files = other_ep_images.get(char_name, [])
-            if not current_files and not other_files:
-                continue
-            color = char_colors.get(char_name, "#6e7681")
-            total = len(current_files) + len(other_files)
-            sidebar_html += f'<div class="char-group"><span class="char-group-title" style="border-left:3px solid {color};color:{color};">{char_name} ({total})</span>'
-            sidebar_html += '<div class="char-content">'
-            # Current episode column
-            if current_files:
-                sidebar_html += '<div class="char-col char-col-current">'
-                sidebar_html += f'<div class="char-col-label">Cet épisode ({len(current_files)})</div>'
-                for f in current_files:
-                    sidebar_html += _img_tag(f)
-                sidebar_html += '</div>'
-            # Other episodes column
-            if other_files:
-                sidebar_html += '<div class="char-col char-col-other">'
-                sidebar_html += f'<div class="char-col-label">Autres épisodes ({len(other_files)})</div>'
-                for f in other_files:
-                    sidebar_html += _img_tag(f)
-                sidebar_html += '</div>'
-            sidebar_html += '</div></div>'
+    for char_name in ["Grenadine", "Fraise", "Avocat", "Mangue", "Citron", "Cerise", "Autres"]:
+        current_files = char_groups.get(char_name, [])
+        other_files = other_ep_images.get(char_name, [])
+        if not current_files and not other_files:
+            continue
+        color = char_colors.get(char_name, "#6e7681")
+        total = len(current_files) + len(other_files)
+        sidebar_html += f'<div class="char-group"><span class="char-group-title" style="border-left:3px solid {color};color:{color};">{char_name} ({total})</span>'
+        sidebar_html += '<div class="char-content">'
+        # Current episode column
+        if current_files:
+            sidebar_html += '<div class="char-col char-col-current">'
+            sidebar_html += f'<div class="char-col-label">Cet épisode ({len(current_files)})</div>'
+            for f in current_files:
+                sidebar_html += _img_tag(f)
+            sidebar_html += '</div>'
+        # Other episodes column
+        if other_files:
+            sidebar_html += '<div class="char-col char-col-other">'
+            sidebar_html += f'<div class="char-col-label">Autres épisodes ({len(other_files)})</div>'
+            for f in other_files:
+                sidebar_html += _img_tag(f)
+            sidebar_html += '</div>'
+        sidebar_html += '</div></div>'
 
+    if has_sidebar_content:
         sidebar_html += '</div>'  # close inner
 
         # Trash zone (fixed at bottom)
@@ -1514,7 +1535,6 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
         sidebar_html += '</div>'
         sidebar_html += '</div>'  # close sidebar
         html += sidebar_html
-        # Add has-free-sidebar class to body via JS
         html += '<script>document.body.classList.add("has-free-sidebar");</script>'
 
         # Drag & drop JS for assigning free images to shots
