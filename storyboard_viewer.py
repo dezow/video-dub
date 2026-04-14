@@ -1603,9 +1603,9 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     // Click to assign selected free image
     panel.addEventListener('click', e => {{
       if (!selectedFreeImg) return;
-      if (e.target.closest('.variant-btn, .reject-all-btn, button, select, .variant-card')) return;
+      if (e.target.closest('.variant-btn, .reject-all-btn, button, select')) return;
       const rel = selectedFreeImg.dataset.rel;
-      if (!confirm('Assigner au shot #' + (parseInt(line)+1) + ' ?')) return;
+      // Auto-assign without confirm dialog
       apiCall('assign-free-image', {{line: line, image_rel: rel}}).then(d => {{
         if (d.ok) location.reload();
       }});
@@ -1624,7 +1624,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
       for (const ex of existing) {{
         if (ex.src.includes(rel.replace(/.*\//, ''))) return;
       }}
-      if (!confirm('Assigner au shot #' + (parseInt(line)+1) + ' ?')) return;
+      // Auto-assign without confirm dialog
       apiCall('assign-free-image', {{line: line, image_rel: rel}}).then(d => {{
         if (d.ok) location.reload();
       }});
