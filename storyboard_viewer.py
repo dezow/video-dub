@@ -1346,6 +1346,31 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
               <div class="variants-row">{img_cards}</div>
             </div>"""
 
+    # ── Free / Archive images (scene-based images available for reuse) ──
+    archive_files = sorted(disco.assets_dir.glob("scene_*_*.png"))
+    # Also check _archive/ directory
+    archive_dir = disco.assets_dir / "_archive"
+    if archive_dir.exists():
+        archive_files += sorted(archive_dir.glob("*.png"))
+    if archive_files:
+        html += '<div style="margin-top:30px;padding:20px;border-top:2px solid #30363d;background:#161b22;">'
+        html += '<h2 style="color:#58a6ff;font-size:1em;margin-bottom:8px;">&#128230; Free / Archives</h2>'
+        html += '<p style="font-size:0.7em;color:#6e7681;margin-bottom:10px;">Images disponibles pour réutilisation. Cliquer pour agrandir.</p>'
+        html += '<div class="variants-row" style="flex-wrap:wrap;">'
+        for f in archive_files:
+            rel = os.path.relpath(f, ROOT)
+            try:
+                _mtime = int(os.path.getmtime(f))
+            except OSError:
+                _mtime = 0
+            html += (
+                f'<div class="variant-card" style="max-width:150px;opacity:0.8;">'
+                f'<img src="/{rel}?t={_mtime}" loading="lazy" style="max-width:100%">'
+                f'<div style="font-size:0.55em;color:#8b949e;text-align:center;padding:2px;">{f.name}</div>'
+                f'</div>'
+            )
+        html += '</div></div>'
+
     # ── Orphan images (images on disk with no matching shot in script) ──
     shot_ids = {s.id for s in shots}
     orphan_files = []

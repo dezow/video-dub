@@ -1,0 +1,17 @@
+{
+  "project": "fraise_vs_avocat",
+  "episode": "s01e02",
+  "model": "flux2_dev_fp8mixed.safetensors",
+  "text_encoder": "mistral_3_small_flux2_fp8.safetensors",
+  "vae": "flux2-vae.safetensors",
+  "steps": 20,
+  "cfg": 3.5,
+  "resolution": "720x1280",
+  "seed_variants": [
+    "A",
+    "B",
+    "C"
+  ],
+  "n_images": 21,
+  "generated_at": "2026-04-14T09:17:56.475011"
+}

@@ -288,18 +288,36 @@ class AssetDiscovery:
         return result
 
     def _discover_episode_images(self, idx: int, shot: Shot) -> dict[str, list[ImageAsset]]:
-        """Discover images for episode shots: scene_NN*.png
+        """Discover images for episode shots.
 
-        Supports two naming conventions:
-        - Legacy: scene_01.png (channel A), optionB_seeds/scene_01.png (B), optionC_poses/scene_01.png (C)
-        - New triple: scene_01_A.png, scene_01_B.png, scene_01_C.png (all in same dir)
+        Supports three naming conventions (checked in priority order):
+        1. Per-line: line_000_fraise_A.png (1 image per dialogue line, correct speaker)
+        2. Per-scene triple: scene_01_A.png, scene_01_B.png, scene_01_C.png
+        3. Legacy: scene_01.png + optionB_seeds/scene_01.png
         """
         result = {}
         scene_id = shot.scene_id
         base_dir = self.assets_dir
-        prefix = f"scene_{scene_id:02d}"
 
-        # Detect naming convention: check for _A/_B/_C suffix files
+        # Priority 1: Per-line naming (line_{NNN}_{speaker}_A/B/C.png)
+        line_prefix = f"line_{idx:03d}_{shot.speaker}"
+        line_files = list(base_dir.glob(f"{line_prefix}_[A-F]*.png"))
+        if line_files:
+            for img in sorted(line_files):
+                rest = img.stem[len(line_prefix) + 1:]  # "A", "B_v2", etc.
+                channel = rest[0]
+                ver_match = re.search(r"_v(\d+)$", rest)
+                ver = f"v{ver_match.group(1)}" if ver_match else "v1"
+                if channel not in result:
+                    result[channel] = []
+                result[channel].append(ImageAsset(
+                    path=img, rel=os.path.relpath(img, ROOT),
+                    variant=channel, version=ver,
+                ))
+            return result
+
+        # Priority 2+3: Scene-based (existing logic)
+        prefix = f"scene_{scene_id:02d}"
         abc_files = list(base_dir.glob(f"{prefix}_[A-F].png"))
 
         if abc_files:
