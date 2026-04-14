@@ -65,6 +65,23 @@
     },
     {
       "scene_id": 5,
+      "description": "MANGUE ADIEU — Confessionnal. Mangue fait ses adieux à la villa avec classe et ambiguïté.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm nostalgic golden lighting. The confessional booth with black velvet curtains and pink neon. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow, expression calm and regal. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure. Gold silk wrap dress for the finale, chunky gold bracelets. She sits with legs crossed, one hand resting on the armrest, a slow knowing smile. Warm golden nostalgic lighting. Graceful exit energy.",
+      "image_seed": 878,
+      "ltx_prompt": "The mango woman sits in the confessional with a slow knowing smile and speaks with calm regal authority to camera. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden nostalgic lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Mangue s'en va. Pas parce que Mangue a perdu, mais parce que Mangue a fait le plein de drama dans cette villa. Si l'Avocat veut sa Fraise, Mangue lui souhaite bon appetit. Mais Mangue previent, le cremeux d'un avocat ca s'oxyde vite sans Mangue pour relever le gout."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Cette saison c'etait le buffet de Mangue. Et Mangue a tout goute. Saison deux, si Mangue revient, ce sera pas en tant qu'invitee. Ce sera en tant que plat principal. Le nectar premium ne disparait jamais."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
       "description": "CITRON RECAP SAISON — Confessionnal, détendu, résume tout avec son style.",
       "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm relaxed golden lighting. The confessional booth with pink neon. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with a satisfied smile instead of his usual smirk. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie, AirPod visible. He leans back relaxed with both hands behind his head, satisfied. Warm relaxed golden and pink lighting. Season recap energy.",
       "image_seed": 874,
@@ -81,7 +98,7 @@
       ]
     },
     {
-      "scene_id": 6,
+      "scene_id": 7,
       "description": "LE COUPLE — UNIQUE scène avec deux personnages au confessionnal. Fraise et Avocat ensemble.",
       "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm romantic golden lighting. The confessional booth transformed with rose petals and champagne. An anthropomorphic strawberry with a smooth red strawberry-shaped head, green leaf crown, large green eyes, sparkly gold gown — she sits next to an anthropomorphic avocado with a smooth dark green avocado-shaped head, brown pit forehead, simple green t-shirt no jacket. They sit close together on the pink velvet couch. She has one eyebrow raised skeptically but a small smile. He looks at her sincerely. Warm romantic golden and pink lighting. Tentative couple energy.",
       "image_seed": 875,
@@ -98,7 +115,7 @@
       ]
     },
     {
-      "scene_id": 7,
+      "scene_id": 8,
       "description": "GRENADINE TEASE S02 — Terrasse nuit, villa illuminée. Silhouette dorée.",
       "image_prompt": "Vertical 9:16 medium shot, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, mysterious night lighting. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes wide with excited shock. Humanoid female body with deep red-tinted skin, elegant and toned. Shimmering gold finale dress, microphone in right hand. She stands on the terrace staring at something off-camera with wide shocked eyes and open mouth, hand on her heart. The villa glows with every window lit behind her. A mysterious golden silhouette appears in the doorway. Cliffhanger energy. Night lighting with golden villa glow and mysterious silhouette backlighting.",
       "image_seed": 876,
@@ -115,7 +132,7 @@
       ]
     },
     {
-      "scene_id": 8,
+      "scene_id": 9,
       "description": "POST-GÉNÉRIQUE CITRON — Dernière réplique de la saison. Face caméra, un mot.",
       "image_prompt": "Vertical 9:16 extreme tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes staring directly into camera with the biggest smirk of the entire season, one eyebrow raised to unprecedented heights. Humanoid male body with pale yellow skin. Oversized neon green hoodie. EXTREME CLOSE-UP just his face filling the frame. One single dramatic spotlight from above. Pure satisfaction energy.",
       "image_seed": 877,

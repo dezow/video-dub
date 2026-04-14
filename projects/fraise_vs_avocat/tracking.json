@@ -1,6 +1,6 @@
 {
   "project_id": "fraise_vs_avocat",
-  "last_updated": "2026-04-14T13:50:28.251890",
+  "last_updated": "2026-04-14T15:47:59.513748",
   "voices": {},
   "episodes": {
     "s01e01": {
@@ -8,29 +8,32 @@
       "lines": {
         "7": {
           "verdict_A_video": "rejected",
-          "verdict_A_video_timestamp": "2026-04-03T04:01:31.249953"
+          "verdict_A_video_timestamp": "2026-04-03T04:01:31.249953",
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-14T15:47:30.366877",
+          "selected_image": "B"
         },
         "2": {
-          "selected_image": "B",
+          "selected_image": "C",
           "verdict_B_image_notes": "Il faut voir la bouche de l'avocat au premier plan en gros",
           "verdict_C_image_notes": "Il faut voir la bouche de l'avocat au premier plan en gros",
           "verdict_C_image_fix_action": "Il faut voir la bouche de l'avocat au premier plan en gros",
           "verdict_C_image_fix_status": "pending",
           "verdict_A_image_notes": "Il faut voir la bouche de l'avocat au premier plan en gros",
           "verdict_A_image_fix_action": "Il faut voir la bouche de l'avocat au premier plan en gros",
-          "verdict_A_image_fix_status": "pending"
+          "verdict_A_image_fix_status": "pending",
+          "verdict_B_image": null,
+          "verdict_B_image_timestamp": "2026-04-14T15:47:00.370797",
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-14T15:47:23.174961"
         },
         "3": {
           "verdict_A_image_notes": "fraise doit etre au premier plan bouche évidente ",
           "verdict_A_image_fix_action": "fraise doit etre au premier plan bouche évidente",
           "verdict_A_image_fix_status": "pending",
-          "verdict_B_image": "rejected",
-          "verdict_B_image_timestamp": "2026-04-03T04:12:57.974523",
           "verdict_B_image_notes": "fraise doit etre au premier plan bouche évidente",
           "verdict_B_image_fix_action": "fraise doit etre au premier plan bouche évidente",
           "verdict_B_image_fix_status": "pending",
-          "verdict_C_image": "rejected",
-          "verdict_C_image_timestamp": "2026-04-03T04:13:03.579137",
           "verdict_C_image_notes": "fraise doit etre au premier plan bouche évidente",
           "verdict_C_image_fix_action": "fraise doit etre au premier plan bouche évidente",
           "verdict_C_image_fix_status": "pending"
@@ -41,16 +44,22 @@
           "verdict_A_video_notes": "hallucination la rose devient un humain",
           "selected_video": "A",
           "verdict_A_video_version": "v5",
-          "verdict_A_video_file": "projects/fraise_vs_avocat/segments/s01e01/001_fraise_ltx_v5.mp4",
+          "verdict_A_video_file": "projects/fraise_vs_avocat/segments/s01e01/_archive/001_fraise_ltx_v5.mp4",
           "selected_video_version": "v5",
-          "selected_video_file": "projects/fraise_vs_avocat/segments/s01e01/001_fraise_ltx_v5.mp4"
+          "selected_video_file": "projects/fraise_vs_avocat/segments/s01e01/_archive/001_fraise_ltx_v5.mp4",
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-14T15:46:57.575077",
+          "selected_image": "C"
         },
         "6": {
           "verdict_A_video": "rejected",
           "verdict_A_video_timestamp": "2026-04-03T12:04:20.916694",
           "verdict_A_video_notes": "avocat devrait parler",
           "verdict_A_video_fix_action": "avocat devrait parler",
-          "verdict_A_video_fix_status": "pending"
+          "verdict_A_video_fix_status": "pending",
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-14T15:47:27.480094",
+          "selected_image": "B"
         },
         "9": {
           "verdict_A_video": "passable",
@@ -58,9 +67,12 @@
           "verdict_A_video_notes": "Hallucination, la scène dévie sur autre chose",
           "selected_video": "A",
           "verdict_A_video_version": "v5",
-          "verdict_A_video_file": "projects/fraise_vs_avocat/segments/s01e01/009_fraise_ltx_v5.mp4",
+          "verdict_A_video_file": "projects/fraise_vs_avocat/segments/s01e01/_archive/009_fraise_ltx_v5.mp4",
           "selected_video_version": "v5",
-          "selected_video_file": "projects/fraise_vs_avocat/segments/s01e01/009_fraise_ltx_v5.mp4"
+          "selected_video_file": "projects/fraise_vs_avocat/segments/s01e01/_archive/009_fraise_ltx_v5.mp4",
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-14T15:47:59.513741",
+          "selected_image": "B"
         },
         "8": {
           "verdict_A_video": "rejected",
@@ -69,7 +81,20 @@
           "verdict_A_video_fix_action": "On doit seulement voir la bouche du personnage avocat en évidence",
           "verdict_A_video_fix_status": "pending",
           "verdict_A_video_version": "v5",
-          "verdict_A_video_file": "projects/fraise_vs_avocat/segments/s01e01/008_avocat_ltx_v5.mp4"
+          "verdict_A_video_file": "projects/fraise_vs_avocat/segments/s01e01/_archive/008_avocat_ltx_v5.mp4",
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-14T15:47:40.949607",
+          "selected_image": "C"
+        },
+        "0": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T15:46:55.220012",
+          "selected_image": "A"
+        },
+        "11": {
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-14T15:47:56.217280",
+          "selected_image": "C"
         }
       },
       "global_status": "in_progress",
@@ -116,11 +141,9 @@
         "0": {
           "verdict_A_image": "approved",
           "verdict_A_image_timestamp": "2026-04-14T11:27:51.079458",
-          "selected_image": "A",
           "verdict_A_image_version": "v1",
           "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e02/scene_01_A.png",
-          "selected_image_version": "v1",
-          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e02/scene_01_A.png"
+          "selected_image_version": "v1"
         },
         "2": {
           "selected_image": "A",
@@ -283,9 +306,109 @@
         }
       },
       "global_status": "in_progress",
-      "deprecated_images": [
-        "test.png"
-      ]
+      "deprecated_images": []
+    },
+    "s01e04": {
+      "title": "",
+      "lines": {
+        "8": {
+          "verdict_C_image": null,
+          "verdict_C_image_timestamp": "2026-04-14T14:13:34.545718",
+          "selected_image": "A",
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T14:13:42.374386"
+        },
+        "9": {
+          "verdict_A_image": null,
+          "verdict_A_image_timestamp": "2026-04-14T14:13:39.502474",
+          "selected_image": "C",
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-14T14:13:43.847281"
+        },
+        "7": {
+          "selected_image": "A",
+          "verdict_A_image": "rejected",
+          "verdict_A_image_timestamp": "2026-04-14T15:45:13.352817",
+          "verdict_B_image": "rejected",
+          "verdict_B_image_timestamp": "2026-04-14T15:45:13.353924",
+          "verdict_C_image": "rejected",
+          "verdict_C_image_timestamp": "2026-04-14T15:45:13.360803"
+        },
+        "5": {
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-14T14:14:02.925229",
+          "selected_image": "C"
+        },
+        "6": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T14:14:04.241014",
+          "selected_image": "A"
+        },
+        "4": {
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-14T14:14:10.030355",
+          "selected_image": "C"
+        },
+        "3": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T15:45:06.794310",
+          "selected_image": "A",
+          "verdict_C_image": null,
+          "verdict_C_image_timestamp": "2026-04-14T15:45:04.411234"
+        },
+        "1": {
+          "verdict_A_image": null,
+          "verdict_A_image_timestamp": "2026-04-14T14:14:22.661362",
+          "selected_image": "B",
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-14T15:44:56.543292"
+        },
+        "0": {
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-14T15:44:52.850978",
+          "selected_image": "C"
+        },
+        "2": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T15:45:01.181123",
+          "selected_image": "A"
+        },
+        "10": {
+          "verdict_C_image": null,
+          "verdict_C_image_timestamp": "2026-04-14T15:45:26.228464",
+          "selected_image": "B",
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-14T15:45:40.491184"
+        },
+        "11": {
+          "verdict_A_image": "rejected",
+          "verdict_A_image_timestamp": "2026-04-14T15:45:28.797959",
+          "verdict_B_image": null,
+          "verdict_B_image_timestamp": "2026-04-14T15:45:34.658164",
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-14T15:45:41.261373",
+          "selected_image": "C"
+        }
+      },
+      "global_status": "in_progress"
+    },
+    "s01e05": {
+      "title": "",
+      "lines": {
+        "0": {
+          "verdict_C_image": null,
+          "verdict_C_image_timestamp": "2026-04-14T15:46:06.047871",
+          "selected_image": "B",
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-14T15:46:07.589924"
+        },
+        "1": {
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-14T15:46:10.078982",
+          "selected_image": "C"
+        }
+      },
+      "global_status": "in_progress"
     }
   }
 }

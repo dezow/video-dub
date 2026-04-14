@@ -1,0 +1,30 @@
+{
+  "episode": "s01e03",
+  "title": "Alliance Acide",
+  "source_method": "qwen3_voicedesign",
+  "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "format": "scenes[].lines[]",
+  "n_lines": 11,
+  "speakers": {
+    "citron": {
+      "n_lines": 2,
+      "temperature": 0.95,
+      "seed": 500,
+      "instruct": "A young French man, 22 years old. Nasal, fast-paced voice like a YouTuber or str..."
+    },
+    "fraise": {
+      "n_lines": 6,
+      "temperature": 0.85,
+      "seed": 200,
+      "instruct": "A sensual, confident French woman in her mid 20s. Warm breathy voice with a sedu..."
+    },
+    "cerise": {
+      "n_lines": 3,
+      "temperature": 0.8,
+      "seed": 600,
+      "instruct": "A young French woman, 21 years old. High-pitched, sweet, falsely innocent voice...."
+    }
+  },
+  "generated_at": "2026-04-14T15:48:06.943575",
+  "notes": "VoiceDesign (not Clone ICL). Voices NOT locked. Will need regeneration with Clone ICL after voice refs are locked."
+}

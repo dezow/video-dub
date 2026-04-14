@@ -48,6 +48,23 @@
     },
     {
       "scene_id": 4,
+      "description": "AVOCAT SE DÉFEND — Avocat prend la parole au tribunal, entre excuses et déni.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, tense blue-white courtroom lighting. An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small confident brown eyes darting nervously. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Black leather biker jacket with gold studs, thick gold chain necklace. He stands at the makeshift witness bar, one hand on his chest pledging sincerity, the other hand raised palm-open in a plea. Harsh courtroom spotlight. Defendant energy.",
+      "image_seed": 857,
+      "ltx_prompt": "The avocado man stands at a witness bar with one hand on his chest and the other raised in a plea, speaking nervously to camera. Mouth opens and closes with visible lip movements synchronized with speech. Harsh courtroom spotlight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "J'plaide le cremeux. Oui j'ai fait du guacamole nocturne, oui j'ai tartine a droite a gauche. Mais c'est biologique, c'est dans ma nature. Un avocat ca murit au contact des autres, c'est de la botanique, pas de la trahison."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Et la verite c'est que j'ai un seul noyau et il bat pour Fraise. Le reste c'etait du bruit. Du bruit de mixeur. Et je demande au tribunal du coulis de me laisser prouver que mon cremeux il est sincere."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
       "description": "CERISE ACCUSE FRAISE — Dernière carte : le secret kiwi pour détourner l'attention.",
       "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin, dramatic courtroom lighting. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large dark eyes narrowed cunning, rosebud mouth set in a determined line. White crop top, red mini skirt. She stands with arms crossed defiantly. Dramatic cross-examination lighting.",
       "image_seed": 853,
@@ -60,7 +77,7 @@
       ]
     },
     {
-      "scene_id": 5,
+      "scene_id": 6,
       "description": "LE VOTE — Citron annonce les résultats. Mangue éliminée.",
       "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, dramatic suspense lighting. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes serious for once, mouth set firmly. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie, phone in hand reading results. He stands at the front of the makeshift courtroom, phone held up. Dramatic suspense spotlight. Verdict energy.",
       "image_seed": 854,
@@ -73,7 +90,7 @@
       ]
     },
     {
-      "scene_id": 6,
+      "scene_id": 7,
       "description": "MANGUE REFUSE — Entrée du hall. Mangue refuse de partir. Debout, bras croisés, provocante.",
       "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, defiant golden lighting. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes blazing with defiance. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure. Tight gold lamé bodycon dress, chunky gold bracelets. She stands in the villa entrance hall blocking the exit, arms crossed, chin raised defiantly. Golden dramatic lighting from behind. Queen refusing exile energy.",
       "image_seed": 855,
@@ -86,7 +103,7 @@
       ]
     },
     {
-      "scene_id": 7,
+      "scene_id": 8,
       "description": "CLOSE GRENADINE + MANGUE — Grenadine incrédule, Mangue promet la suite.",
       "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner, one hand on her forehead in disbelief. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress, microphone hanging loosely in her other hand. She stands shaking her head slowly. Amused disbelief energy. Warm pink lighting.",
       "image_seed": 856,

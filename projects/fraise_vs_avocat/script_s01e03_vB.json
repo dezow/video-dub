@@ -30,6 +30,10 @@
         {
           "speaker": "fraise",
           "text": "J'suis partante. On le presse jusqu'a ce qu'il craque. L'Avocat, la Mangue, tous les deux. Mon jus est exclusif et il va le comprendre."
+        },
+        {
+          "speaker": "citron",
+          "text": "Et si la Cerise essaye de s'incruster, on la met dans le bocal aussi. Wallah Fraise, cette limonade elle va avoir le gout de la victoire. Je le note sur dix, c'est deja un neuf."
         }
       ]
     },
@@ -48,6 +52,23 @@
     },
     {
       "scene_id": 4,
+      "description": "CONFESSIONNAL AVOCAT — Avocat apprend l'alliance via Cerise, réagit avec arrogance puis inquiétude.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm amber confessional lighting. The confessional booth with black velvet curtains and pink neon. An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small confident brown eyes shifting between amusement and worry. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Black leather biker jacket with gold studs, thick gold chain necklace, aviator sunglasses pushed up. He sits back with arms spread on the couch, one eyebrow raised, cocky but a flicker of worry in his eyes. Warm amber lighting. Nervous bravado energy.",
+      "image_seed": 825,
+      "ltx_prompt": "The avocado man sits back with arms spread on the couch and speaks with forced confidence to camera. Mouth opens and closes with visible lip movements synchronized with speech. Warm amber confessional lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "Un pacte contre moi ? Genre une alliance acide-sucre ? C'est biologique, ca devrait me faire peur. Mais un avocat, ca se coupe pas avec de la limonade. Ca se coupe avec un couteau. Et y'a pas de couteau dans cette villa."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Par contre la Cerise qui m'appelle a minuit pour me balancer l'info, ca c'est du fruit en or. Elle se croit subtile mais moi je sais que tout le monde dans cette baraque a un plan. Le mien c'est simple, rester cremeux et laisser les autres s'acidifier."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
       "description": "DÉCOUVERTE — Cuisine, 2h du mat. Fraise trouve Avocat et Mangue ensemble. Chandelles, guacamole.",
       "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes frozen in shock, mouth hanging open. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves. She wears pajamas, hair messy, standing in a dark kitchen doorway lit by warm candlelight from within. The warm glow illuminates her shocked face. Pure horror discovery energy.",
       "image_seed": 823,
@@ -60,11 +81,15 @@
         {
           "speaker": "citron",
           "text": "Frere. Du guacamole a la bougie. A deux heures du mat. C'est un 9.8 sur l'echelle de la dinguerie. On a jamais vu ca dans l'histoire de la gastronomie fruitiere."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Mangue cuisine avec qui Mangue veut. C'est pas Mangue qui allume les bougies, c'est l'ambiance qui s'allume toute seule quand Mangue entre dans une piece. C'est pas un crime, c'est de la presence."
         }
       ]
     },
     {
-      "scene_id": 5,
+      "scene_id": 6,
       "description": "CLOSE FRAISE — Confessionnal, froide, déterminée. Cliffhanger sur le prochain épisode.",
       "image_prompt": "Vertical 9:16 extreme tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes cold and calculating. Sparkly pink mini dress, gold hoop earrings. EXTREME CLOSE-UP from chin to forehead. Her expression is ice-cold determination, not rage — worse. Single dramatic white spotlight creating deep shadows. Cold vengeance energy.",
       "image_seed": 824,
@@ -73,6 +98,10 @@
         {
           "speaker": "fraise",
           "text": "Demain soir, pool party. Et moi j'arrive avec des preuves. Il va comprendre que mon jus, c'est pas du concentre qu'on jette apres usage."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Alliance formee, trahison en cours, guacamole nocturne decouvert. Et on n'est qu'au jour trois mes bebes. La villa sent le coulis brule et demain ca va deborder. C'est TV !"
         }
       ]
     }
