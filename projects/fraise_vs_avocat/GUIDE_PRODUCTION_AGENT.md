@@ -780,3 +780,230 @@ Le script complet d'EP01 est dans `script_s01e01.json`.
 - **Ananas** : rappeur, lunettes Versace, couronne naturelle, baggy or
 - **Cerise "version noire"** : retour sans masque d'innocence
 - Annoncé en EP08 scène 7 par Citron
+
+---
+
+## Annexe C — Audit technique complet (14/04/2026)
+
+### C.1 Inventaire complet des assets
+
+#### Scripts (localisation canonique)
+
+| Fichier | Taille | Format | Statut |
+|---------|--------|--------|--------|
+| `script_s01e01.json` (racine) | 19 KB | scenes[] (25 scènes, 77 lignes) | **CANONIQUE** (rewrite complet Grenadine) |
+| `script_s01e02.json` (racine) | 12.5 KB | scenes[] (7 scènes, 13 lignes) | **CANONIQUE** |
+| `script_s01e03.json` — `script_s01e08.json` | 10-12 KB | scenes[] (6-7 scènes, 11-14 lignes) | **CANONIQUE** |
+
+#### Scripts legacy (dans `scripts/`, ne PAS utiliser)
+
+| Fichier | Note |
+|---------|------|
+| `scripts/script_s01e01_v1_lines.json` | Format lines[] (12 lignes), obsolète |
+| `scripts/script_s01e01_v2_scenes.json` | 7 scènes, ancien format |
+| `scripts/script_s01e01_v3_confessionnal.json` | Intermédiaire confessionnal |
+| `scripts/script_s01e01_v4_old_canonical.json` | Ancien canonique pre-rewrite |
+| `scripts/script_s01e01_v5_pre_rewrite.json` | Dernier avant le rewrite Grenadine |
+| `scripts/script_s01e02_v1_old_canonical.json` | Ancien EP02 (lignes format) |
+
+**Attention** : `generate_project.py` lit `script["lines"]` (format flat). Les scripts canoniques actuels utilisent `scenes[].lines[]`. Il faut soit adapter le script, soit utiliser `normalize_script()`.
+
+#### Segments produits
+
+| Répertoire | MP4 | WAV | PNG | JSON | Taille | Statut |
+|-----------|-----|-----|-----|------|--------|--------|
+| `s00e01_presentation` | 6 | 14 | 8 | 2 | 13M | Complet, 3 options |
+| `s00e01_optionB_seeds` | 6 | 12 | 12 | 0 | 13M | Variante seeds |
+| `s00e01_optionC_poses` | 6 | 12 | 12 | 0 | 13M | Variante poses |
+| `s00e01_*_hd` | 12+12 | 12+12 | 6+6 | 0 | 27+29M | HD des 3 options |
+| `s01e01` | 20 | 33 | 7 | 4 | 103M | **EN COURS** (4 lignes à fixer) |
+| `s01e01_optionB/C` | 0 | 0 | 10+10 | 0 | 13+12M | Images uniquement |
+| `s01e02` | 33 | 39 | 41 | 2 | 86M | **PARTIEL** |
+| **s01e03 — s01e08** | — | — | — | — | — | **PAS PRODUITS** |
+
+#### Vidéos finales (output/)
+
+| Fichier | Taille | Statut |
+|---------|--------|--------|
+| `s00e01_optionA_hd_fixed.mp4` | 7.9 MB | Prêt |
+| `s00e01_optionB_hd_fixed.mp4` | 7.7 MB | Prêt |
+| `s00e01_optionC_hd_fixed.mp4` | 8.7 MB | Prêt |
+| `s01e01_confessionnal_hd.mp4` | 21 MB | Partiel (lignes 2,3,6,7,8 manquantes) |
+| `s01e01_final.mp4` | 6.7 MB | Ancien format (low-res) |
+| `s01e02_final.mp4` | 11.5 MB | Complet |
+
+### C.2 État du tracking (verdicts)
+
+**s01e01** — 3 verdicts sur ~77 lignes :
+- Ligne 1 : **approved** (v5, note "hallucination la rose devient un humain")
+- Ligne 9 : **passable** (v5, note "la scène dévie")
+- Ligne 2 : **rejected** (3 variants A/B/C) — "bouche de l'avocat au premier plan"
+- Ligne 3 : **rejected** (3 variants A/B/C) — "fraise au premier plan bouche évidente"
+- Ligne 6 : **rejected** (vidéo) — "avocat devrait parler"
+- Ligne 7 : **rejected** (vidéo)
+- Ligne 8 : **rejected** (vidéo v5) — "mauvais personnage qui parle"
+
+**s01e02** — 2 verdicts sur 13 lignes :
+- Ligne 8 : **rejected** (image A)
+- Ligne 9 : **rejected** (image A)
+
+**s01e03-08** : aucun tracking (non produits)
+
+### C.3 Audit du code — `generate_project.py`
+
+**Forces** :
+- Architecture propre : TTS → Image → LTX → Concat en séquence
+- Support split-screen ET close-up via config
+- Relay-frame correctement implémenté (L309-316)
+- Lineage via `AssetRegistry` à chaque étape
+- `--start-from` pour reprendre après crash
+- `--skip-image` pour ne pas regénérer les images
+
+**Problèmes critiques** :
+
+1. **Format incompatible** (L141) : `lines = script["lines"]` — mais les scripts canoniques utilisent `scenes[].lines[]`. Le script crash sur EP01 rewrite. **Fix** : utiliser `normalize_script()` ou aplatir les scènes.
+
+2. **Pas de padding audio** : le code envoie l'audio brut à LTX sans `pad_audio()`. Or `guidelines.py` définit `LTX_AUDIO_PAD_START_S = 0.5` et `LTX_AUDIO_PAD_END_S = 0.3`. Le batch overnight (`run_overnight_batch.py`) fait le padding, mais `generate_project.py` ne le fait pas. **Impact** : les premières frames de chaque segment LTX sont statiques (pas de warm-up).
+
+3. **Pas de depadding** : quand le padding est absent en entrée, il n'y a pas de depadding en sortie. Mais si on ajoute le padding, il faut aussi depadder les vidéos avant concat. Le batch overnight gère ça, pas `generate_project.py`.
+
+4. **Pas de version tracking** : les fichiers sont nommés `{NNN}_{speaker}.mp4` sans suffixe de version. Le batch overnight ajoute `_v5`, `_hd`, etc. Les deux systèmes de nommage coexistent sans coordination.
+
+5. **Grenadine pas dans split_config** : le config.json définit `split_config.speaker_zones` pour fraise/avocat seulement. Grenadine, Mangue, Citron, Cerise ne sont pas dans les zones. En mode split, le script crash avec `ValueError: Speaker 'grenadine' missing from split_config.speaker_zones`.
+
+6. **Pas de validation image_prompt** : `guidelines.validate_image_prompt()` existe mais n'est pas appelé dans `generate_project.py`. Les prompts sans "close-up" passent sans erreur.
+
+### C.4 Audit du code — `run_overnight_batch.py`
+
+**Forces** :
+- Gestion ComfyUI lifecycle (stop/start entre phases TTS et LTX)
+- Padding audio correctement appliqué (0.5s + 0.3s)
+- Depadding vidéo après LTX
+- Replacement audio propre (TTS sans padding remplace audio LTX)
+- Logging avec fichier (`LOG_FILE`) + timestamps
+- Support `--skip-tts`, `--skip-ltx`, `--skip-concat`
+
+**Problèmes** :
+- Duplique `stop_comfyui()` / `ensure_comfyui()` au lieu d'utiliser `shared/comfyui_client.py` (maintenant disponible)
+- Hardcodé pour bebe_animaux + fraise_vs_avocat (L7-8) — pas générique
+- Pas de retry sur échec LTX (si ComfyUI timeout, le segment est perdu)
+
+### C.5 Audit — `shared/guidelines.py`
+
+**Excellent module**. Guidelines enforced au runtime avec validators :
+- `validate_segment()` : durée (2-15s), texte, nombre de personnages
+- `validate_image_prompt()` : vérifie "close-up" ou "foreground" dans le prompt
+- `warn_segment()` : version soft qui retourne des warnings
+- Constantes centralisées : padding, lipsync suffix, max chars
+
+**Problème** : `validate_image_prompt()` et `validate_segment()` ne sont appelés NI dans `generate_project.py` NI dans `run_overnight_batch.py`. Les validators existent mais ne sont pas intégrés dans le pipeline.
+
+### C.6 Best practices pour les futures générations
+
+#### Pattern à suivre
+
+1. **Toujours utiliser `normalize_script()`** pour aplatir les scènes en shots :
+```python
+from shared.script_schema import normalize_script
+shots = normalize_script(script)  # scenes[].lines[] → flat Shot list
+```
+
+2. **Toujours padder l'audio avant LTX** :
+```python
+from shared.ffmpeg_utils import pad_audio
+from shared.guidelines import LTX_AUDIO_PAD_START_S, LTX_AUDIO_PAD_END_S
+pad_audio(tts_path, padded_path, pad_start=LTX_AUDIO_PAD_START_S, pad_end=LTX_AUDIO_PAD_END_S)
+```
+
+3. **Toujours depadder la vidéo après LTX** :
+```python
+from shared.ffmpeg_utils import depad_video
+depad_video(ltx_path, depadded_path, pad_start=LTX_AUDIO_PAD_START_S, pad_end=LTX_AUDIO_PAD_END_S)
+```
+
+4. **Toujours valider les segments** :
+```python
+from shared.guidelines import validate_segment, validate_image_prompt
+validate_segment(duration_s, text, n_characters=1)
+validate_image_prompt(image_prompt)
+```
+
+5. **Toujours versionner les outputs** : `{NNN}_{speaker}_ltx_v{N}.mp4` — jamais écraser un fichier existant.
+
+6. **Toujours utiliser le character card complet** dans les prompts image. Le copier depuis `config.json > speakers > {id} > image_prompt`.
+
+7. **Toujours extraire la lastframe** après chaque vidéo LTX pour le relay-frame suivant.
+
+#### Anti-patterns à éviter
+
+1. **NE PAS accéder à `script["lines"]` directement** — utiliser `normalize_script()`
+2. **NE PAS envoyer l'audio brut à LTX** — toujours padder
+3. **NE PAS oublier le depadding** — sinon les transitions ont 0.5s de silence
+4. **NE PAS mettre 2+ bouches visibles** dans un segment LTX
+5. **NE PAS dupliquer stop/ensure_comfyui** — utiliser `shared.comfyui_client`
+6. **NE PAS ignorer les validators** de `guidelines.py`
+7. **NE PAS hardcoder des paths de fichiers** — utiliser `AssetDiscovery`
+
+#### Checklist production épisode
+
+```
+PRE-PRODUCTION
+[ ] Script canonique en racine : script_s01e{NN}.json (format scenes[].lines[])
+[ ] Tous les speakers référencés existent dans config.json
+[ ] image_prompt inclut le character card complet pour chaque scène
+[ ] ltx_prompt inclut "mouth opens and closes" et "Static camera, no lateral"
+[ ] Texte : 80-160 chars par ligne, pas de MAJUSCULES
+[ ] Min 3-4 double-sens fruitiers
+[ ] Confessionnal bookend (open + close)
+
+AUDIO
+[ ] ComfyUI arrêté (VRAM libre)
+[ ] TTS généré pour chaque ligne (6 voix distinctes)
+[ ] Audio paddé (0.5s + 0.3s)
+[ ] Manifests sauvés
+
+IMAGES
+[ ] ComfyUI lancé
+[ ] 1 image Flux par scène (720×1280)
+[ ] Character card dans chaque prompt
+[ ] validate_image_prompt() passé
+
+VIDÉO
+[ ] 1 segment LTX par ligne
+[ ] Relay-frame entre lignes de même speaker
+[ ] Nouvelle image quand speaker change
+[ ] Depadding après LTX
+[ ] Lastframe extraite pour chaque segment
+
+ASSEMBLAGE
+[ ] Concat de tous les segments depaddés
+[ ] Audio propre (TTS sans padding) remplace audio LTX
+[ ] Vidéo finale dans output/
+[ ] Output manifest mis à jour
+
+REVIEW
+[ ] Viewer lancé, épisode visible
+[ ] Verdicts pour chaque ligne
+[ ] Rejected → analyser → corriger prompt → regénérer
+```
+
+### C.7 Problèmes ouverts et dette technique
+
+| # | Sévérité | Problème | Impact |
+|---|----------|----------|--------|
+| 1 | **CRITIQUE** | `generate_project.py` L141 lit `script["lines"]` mais scripts canoniques utilisent `scenes[].lines[]` | Crash sur EP01+ rewrite |
+| 2 | **HAUTE** | Pas de padding audio dans `generate_project.py` | Lip-sync pauvre (pas de warm-up LTX) |
+| 3 | **HAUTE** | Pas de depadding vidéo dans `generate_project.py` | 0.5s de silence entre chaque segment |
+| 4 | **HAUTE** | Grenadine/Mangue/Citron/Cerise absents de `split_config` | Crash en mode split si ces persos parlent |
+| 5 | **MOYENNE** | Validators `guidelines.py` non intégrés dans les scripts | Pas d'enforcement au runtime |
+| 6 | **MOYENNE** | `run_overnight_batch.py` duplique stop/ensure_comfyui | Maintenance double |
+| 7 | **BASSE** | Versioning incohérent (`_v5`, `_hd`, `_clean` vs rien) | Confusion sur la version courante |
+| 8 | **BASSE** | 6 épisodes (EP03-08) pas encore produits | Backlog de production |
+
+### C.8 Recommandations prioritaires
+
+1. **Fix `generate_project.py`** : remplacer `script["lines"]` par `normalize_script(script)` pour supporter `scenes[].lines[]`
+2. **Ajouter padding/depadding** dans `generate_project.py` (copier le pattern de `run_overnight_batch.py`)
+3. **Intégrer les validators** `guidelines.validate_segment()` et `validate_image_prompt()` dans le pipeline
+4. **Migrer `run_overnight_batch.py`** vers `shared.comfyui_client.stop_comfyui/ensure_comfyui`
+5. **Étendre `split_config`** pour supporter les 6 personnages (ou abandonner split-screen au profit du close-up qui fonctionne)
