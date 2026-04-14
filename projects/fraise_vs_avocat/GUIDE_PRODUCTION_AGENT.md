@@ -987,23 +987,26 @@ REVIEW
 [ ] Rejected → analyser → corriger prompt → regénérer
 ```
 
-### C.7 Problèmes ouverts et dette technique
+### C.7 Problèmes ouverts et dette technique (mis à jour 14/04)
 
-| # | Sévérité | Problème | Impact |
-|---|----------|----------|--------|
-| 1 | **CRITIQUE** | `generate_project.py` L141 lit `script["lines"]` mais scripts canoniques utilisent `scenes[].lines[]` | Crash sur EP01+ rewrite |
-| 2 | **HAUTE** | Pas de padding audio dans `generate_project.py` | Lip-sync pauvre (pas de warm-up LTX) |
-| 3 | **HAUTE** | Pas de depadding vidéo dans `generate_project.py` | 0.5s de silence entre chaque segment |
-| 4 | **HAUTE** | Grenadine/Mangue/Citron/Cerise absents de `split_config` | Crash en mode split si ces persos parlent |
-| 5 | **MOYENNE** | Validators `guidelines.py` non intégrés dans les scripts | Pas d'enforcement au runtime |
-| 6 | **MOYENNE** | `run_overnight_batch.py` duplique stop/ensure_comfyui | Maintenance double |
-| 7 | **BASSE** | Versioning incohérent (`_v5`, `_hd`, `_clean` vs rien) | Confusion sur la version courante |
-| 8 | **BASSE** | 6 épisodes (EP03-08) pas encore produits | Backlog de production |
+| # | Sévérité | Problème | Impact | Statut |
+|---|----------|----------|--------|--------|
+| 1 | ~~CRITIQUE~~ | `generate_project.py` format script | ~~Crash~~ | **FIXÉ** — normalize_script() |
+| 2 | ~~HAUTE~~ | Padding audio | ~~Lip-sync pauvre~~ | **FIXÉ** — pad_audio/depad_video |
+| 3 | ~~HAUTE~~ | Depadding vidéo | ~~Silence~~ | **FIXÉ** |
+| 4 | ~~HAUTE~~ | split_config incomplet | ~~Crash~~ | **FIXÉ** — validation par speakers du script |
+| 5 | **MOYENNE** | Validators non intégrés | Pas d'enforcement | EN COURS |
+| 6 | ~~MOYENNE~~ | Duplication stop/ensure_comfyui | ~~Maintenance~~ | **FIXÉ** — shared module |
+| 7 | **BASSE** | Versioning incohérent | Confusion | À traiter |
+| 8 | **CRITIQUE** | Voix non LOCKED (4/6 manquantes) | Bloque LTX production | **VOICE_PLAN.md** |
+| 9 | **CRITIQUE** | EP01 21 mismatches image-speaker | Mauvais perso affiché | **overnight per-line** |
+| 10 | **HAUTE** | LTX utilisait portraits au lieu de scene images | Mauvaises vidéos | **FIXÉ** — scene_NN_A.png |
+| 11 | **HAUTE** | LTX utilisait prompt générique au lieu de scene ltx_prompt | Mauvais prompt | **FIXÉ** |
 
-### C.8 Recommandations prioritaires
+### C.8 Prochaines étapes (mis à jour 14/04)
 
-1. **Fix `generate_project.py`** : remplacer `script["lines"]` par `normalize_script(script)` pour supporter `scenes[].lines[]`
-2. **Ajouter padding/depadding** dans `generate_project.py` (copier le pattern de `run_overnight_batch.py`)
-3. **Intégrer les validators** `guidelines.validate_segment()` et `validate_image_prompt()` dans le pipeline
-4. **Migrer `run_overnight_batch.py`** vers `shared.comfyui_client.stop_comfyui/ensure_comfyui`
-5. **Étendre `split_config`** pour supporter les 6 personnages (ou abandonner split-screen au profit du close-up qui fonctionne)
+1. **Voix** : générer refs pour Mangue/Citron/Cerise/Grenadine → choisir → LOCK → Clone ICL (voir VOICE_PLAN.md)
+2. **Images overnight** : 21 per-line EP01 + images EP06-07-08 (63 + ~100 images)
+3. **Dry-run OBLIGATOIRE** avant tout GPU (règle CLAUDE.md)
+4. **LTX** : uniquement après voix LOCKED, images validées, dry-run passé
+5. **Version B images** : après Version A complète
