@@ -122,7 +122,7 @@ body.episode .variant-card { width: 220px; }
 #free-sidebar { position: fixed; right: 0; top: 40px; width: 50vw; max-width: 1100px; height: calc(100vh - 40px); background: #0d1117; border-left: 2px solid #30363d; z-index: 100; padding: 10px; display: none; overflow: hidden; }
 #free-sidebar-inner { height: calc(100% - 80px); overflow-y: auto; }
 body.has-free-sidebar #free-sidebar { display: flex; flex-direction: column; }
-body.has-free-sidebar .main-content { margin-right: calc(50vw + 10px); }
+body.has-free-sidebar { margin-right: calc(50vw + 10px); }
 #free-sidebar h3 { color: #58a6ff; font-size: 0.85em; margin: 0 0 6px 0; flex-shrink: 0; }
 #free-sidebar .char-group { margin-bottom: 8px; }
 #free-sidebar .char-group-title { color: #c9d1d9; font-size: 0.65em; font-weight: 700; padding: 3px 8px; background: #161b22; border-radius: 3px; display: inline-block; cursor: pointer; user-select: none; }
@@ -1396,15 +1396,19 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
         assigned = line_data.get("assigned_free_image", "")
         if assigned:
             used_files.add(Path(assigned).name)
-    # Also check deprecated images
+    # Check deprecated images (stored at EPISODE level, not line level)
     deprecated_files = set()
-    for line_key, line_data in _ep_trk.get("lines", {}).items():
-        dep = line_data.get("deprecated_images", [])
-        for d in dep:
-            deprecated_files.add(Path(d).name)
+    for d in _ep_trk.get("deprecated_images", []):
+        deprecated_files.add(Path(d).name)
 
     free_files = [f for f in archive_files if f.name not in used_files and f.name not in deprecated_files]
+    # Deprecated files: match by name in archive_files, OR resolve full paths from tracking
     dep_files = [f for f in archive_files if f.name in deprecated_files]
+    # Also add deprecated files referenced in tracking that aren't in archive_files
+    for dep_rel in _ep_trk.get("deprecated_images", []):
+        dep_path = ROOT / dep_rel
+        if dep_path.exists() and dep_path.name not in {f.name for f in dep_files}:
+            dep_files.append(dep_path)
 
     # Always compute groups (sidebar shows cross-episode images even when free_files is empty)
     char_groups = {}
