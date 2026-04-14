@@ -119,21 +119,30 @@ body.episode .variant-card { width: 220px; }
 .zoom-badge { position: absolute; top: 3px; right: 3px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.55em; font-weight: 700; padding: 1px 5px; border-radius: 3px; z-index: 2; pointer-events: none; display: none; }
 
 /* ── Free/Archives sidebar ────────────────────────────── */
-#free-sidebar { position: fixed; right: 0; top: 40px; width: 45vw; max-width: 900px; height: calc(100vh - 40px); background: #0d1117; border-left: 2px solid #30363d; overflow-y: auto; z-index: 100; padding: 10px; display: none; }
-body.has-free-sidebar #free-sidebar { display: block; }
-body.has-free-sidebar .main-content { margin-right: calc(45vw + 10px); }
-#free-sidebar h3 { color: #58a6ff; font-size: 0.85em; margin: 0 0 6px 0; }
-#free-sidebar .char-group { margin-bottom: 10px; }
-#free-sidebar .char-group-title { color: #c9d1d9; font-size: 0.65em; font-weight: 700; margin-bottom: 4px; padding: 2px 6px; background: #161b22; border-radius: 3px; display: inline-block; }
-#free-sidebar .char-grid { display: flex; flex-wrap: wrap; gap: 4px; }
-#free-sidebar .free-img { width: 140px; height: auto; border-radius: 4px; cursor: grab; border: 2px solid transparent; transition: border 0.2s; }
+#free-sidebar { position: fixed; right: 0; top: 40px; width: 50vw; max-width: 1100px; height: calc(100vh - 40px); background: #0d1117; border-left: 2px solid #30363d; z-index: 100; padding: 10px; display: none; overflow: hidden; }
+#free-sidebar-inner { height: calc(100% - 80px); overflow-y: auto; }
+body.has-free-sidebar #free-sidebar { display: flex; flex-direction: column; }
+body.has-free-sidebar .main-content { margin-right: calc(50vw + 10px); }
+#free-sidebar h3 { color: #58a6ff; font-size: 0.85em; margin: 0 0 6px 0; flex-shrink: 0; }
+#free-sidebar .char-group { margin-bottom: 8px; }
+#free-sidebar .char-group-title { color: #c9d1d9; font-size: 0.65em; font-weight: 700; padding: 3px 8px; background: #161b22; border-radius: 3px; display: inline-block; cursor: pointer; user-select: none; }
+#free-sidebar .char-group-title:hover { background: #21262d; }
+#free-sidebar .char-group-title::before { content: '▼ '; font-size: 0.7em; }
+#free-sidebar .char-group.collapsed .char-group-title::before { content: '▶ '; }
+#free-sidebar .char-group.collapsed .char-content { display: none; }
+#free-sidebar .char-content { display: flex; gap: 8px; margin-top: 4px; }
+#free-sidebar .char-col { display: flex; flex-wrap: wrap; gap: 3px; align-content: flex-start; }
+#free-sidebar .char-col-current { flex: 3; }
+#free-sidebar .char-col-other { flex: 2; border-left: 1px solid #30363d; padding-left: 8px; }
+#free-sidebar .char-col-label { font-size: 0.5em; color: #484f58; width: 100%; margin-bottom: 2px; }
+#free-sidebar .free-img { width: 112px; height: auto; border-radius: 4px; cursor: grab; border: 2px solid transparent; transition: border 0.2s; }
 #free-sidebar .free-img:hover { border-color: #58a6ff; }
 #free-sidebar .free-img.dragging { opacity: 0.4; }
-#free-sidebar .free-label { font-size: 0.45em; color: #6e7681; text-align: center; width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#free-sidebar .trash-zone { min-height: 60px; border: 2px dashed #484f58; border-radius: 8px; margin: 10px 0; display: flex; align-items: center; justify-content: center; color: #484f58; font-size: 0.7em; transition: border-color 0.2s, background 0.2s; }
-#free-sidebar .trash-zone.drag-over { border-color: #ef4444; background: rgba(239,68,68,0.1); color: #ef4444; }
-#free-sidebar .trash-zone .deprecated-grid { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px; }
-#free-sidebar .trash-zone .free-img { width: 60px; opacity: 0.35; filter: grayscale(0.7); }
+#free-sidebar .char-col-other .free-img { width: 90px; opacity: 0.7; }
+#free-sidebar .free-label { font-size: 0.4em; color: #6e7681; text-align: center; width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#free-trash { flex-shrink: 0; min-height: 70px; border: 2px dashed #484f58; border-radius: 8px; margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; color: #484f58; font-size: 0.7em; transition: border-color 0.2s, background 0.2s; gap: 3px; padding: 6px; overflow-y: auto; max-height: 120px; }
+#free-trash.drag-over { border-color: #ef4444; background: rgba(239,68,68,0.1); color: #ef4444; }
+#free-trash .free-img { width: 50px; opacity: 0.3; filter: grayscale(0.7); cursor: grab; }
 .shot-panel.drop-target { outline: 3px dashed #58a6ff; outline-offset: -3px; background: rgba(88,166,255,0.05); }
 .assign-confirm { display: none; position: absolute; bottom: 4px; right: 4px; background: #238636; color: #fff; border: none; padding: 4px 10px; border-radius: 4px; font-size: 0.65em; cursor: pointer; z-index: 5; }
 .assign-confirm:hover { background: #2ea043; }
@@ -1429,46 +1438,81 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 char_groups[detected] = []
             char_groups[detected].append(f)
 
-        sidebar_html = '<div id="free-sidebar"><h3>&#128230; Free / Archives</h3>'
-        # Character color map
+        # Collect images from OTHER episodes for same characters
+        other_ep_images = {}  # char_name -> [files from other eps]
+        ep_match = re.match(r"(s\d+e\d+)", disco.script_name)
+        current_ep = ep_match.group(1) if ep_match else disco.script_name
+        for ep_dir in sorted(disco.pdir.glob("segments/s01e*")):
+            ep_name = ep_dir.name
+            if ep_name == current_ep or ep_name.endswith("_vB") or "_option" in ep_name:
+                continue
+            for img_file in sorted(ep_dir.glob("scene_*_*.png")):
+                fname = img_file.name.lower()
+                detected_char = "Autres"
+                # Try to detect character from script
+                other_script = disco.pdir / f"script_{ep_name}.json"
+                if other_script.exists():
+                    try:
+                        _osc = json.loads(other_script.read_text(encoding="utf-8"))
+                        m = re.search(r"scene_(\d+)", fname)
+                        if m:
+                            scene_num = int(m.group(1))
+                            for sc in _osc.get("scenes", []):
+                                if sc["scene_id"] == scene_num and sc.get("lines"):
+                                    detected_char = sc["lines"][0]["speaker"].capitalize()
+                                    break
+                    except Exception:
+                        pass
+                if detected_char not in other_ep_images:
+                    other_ep_images[detected_char] = []
+                other_ep_images[detected_char].append(img_file)
+
+        sidebar_html = '<div id="free-sidebar"><h3>&#128230; Free / Archives</h3><div id="free-sidebar-inner">'
         char_colors = {"Grenadine": "#8b0000", "Fraise": "#ff6b6b", "Avocat": "#4ecdc4",
                        "Mangue": "#f59e0b", "Citron": "#ffe66d", "Cerise": "#a78bfa", "Autres": "#6e7681"}
+
+        def _img_tag(f, extra_class=""):
+            rel = os.path.relpath(f, ROOT)
+            try:
+                _mt = int(os.path.getmtime(f))
+            except OSError:
+                _mt = 0
+            return (f'<img class="free-img {extra_class}" src="/{rel}?t={_mt}" draggable="true" '
+                    f'data-rel="{rel}" data-name="{f.name}" loading="lazy" title="{f.name}">')
+
         for char_name in ["Grenadine", "Fraise", "Avocat", "Mangue", "Citron", "Cerise", "Autres"]:
-            files = char_groups.get(char_name, [])
-            if not files:
+            current_files = char_groups.get(char_name, [])
+            other_files = other_ep_images.get(char_name, [])
+            if not current_files and not other_files:
                 continue
             color = char_colors.get(char_name, "#6e7681")
-            sidebar_html += f'<div class="char-group"><span class="char-group-title" style="border-left:3px solid {color};color:{color};">{char_name} ({len(files)})</span><div class="char-grid">'
-            for f in files:
-                rel = os.path.relpath(f, ROOT)
-                try:
-                    _mtime = int(os.path.getmtime(f))
-                except OSError:
-                    _mtime = 0
-                sidebar_html += (
-                    f'<div style="text-align:center;">'
-                    f'<img class="free-img" src="/{rel}?t={_mtime}" draggable="true" '
-                    f'data-rel="{rel}" data-name="{f.name}" loading="lazy">'
-                    f'<div class="free-label">{f.name}</div></div>'
-                )
+            total = len(current_files) + len(other_files)
+            sidebar_html += f'<div class="char-group"><span class="char-group-title" style="border-left:3px solid {color};color:{color};">{char_name} ({total})</span>'
+            sidebar_html += '<div class="char-content">'
+            # Current episode column
+            if current_files:
+                sidebar_html += '<div class="char-col char-col-current">'
+                sidebar_html += f'<div class="char-col-label">Cet épisode ({len(current_files)})</div>'
+                for f in current_files:
+                    sidebar_html += _img_tag(f)
+                sidebar_html += '</div>'
+            # Other episodes column
+            if other_files:
+                sidebar_html += '<div class="char-col char-col-other">'
+                sidebar_html += f'<div class="char-col-label">Autres épisodes ({len(other_files)})</div>'
+                for f in other_files:
+                    sidebar_html += _img_tag(f)
+                sidebar_html += '</div>'
             sidebar_html += '</div></div>'
-        # Trash/deprecated zone
-        sidebar_html += '<div class="trash-zone" id="trash-zone">&#128465; Glisser ici pour deprecier'
-        if dep_files:
-            sidebar_html += '<div class="deprecated-grid">'
-            for f in dep_files:
-                rel = os.path.relpath(f, ROOT)
-                try:
-                    _mtime = int(os.path.getmtime(f))
-                except OSError:
-                    _mtime = 0
-                sidebar_html += (
-                    f'<img class="free-img" src="/{rel}?t={_mtime}" draggable="true" '
-                    f'data-rel="{rel}" data-name="{f.name}" title="Deprecated: {f.name}">'
-                )
-            sidebar_html += '</div>'
+
+        sidebar_html += '</div>'  # close inner
+
+        # Trash zone (fixed at bottom)
+        sidebar_html += '<div id="free-trash">&#128465; Glisser ici pour déprécier'
+        for f in dep_files:
+            sidebar_html += _img_tag(f)
         sidebar_html += '</div>'
-        sidebar_html += '</div>'
+        sidebar_html += '</div>'  # close sidebar
         html += sidebar_html
         # Add has-free-sidebar class to body via JS
         html += '<script>document.body.classList.add("has-free-sidebar");</script>'
@@ -1540,7 +1584,18 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     });
   });
   // Trash zone: drag free images to deprecate
-  const trash = document.getElementById('trash-zone');
+    // Collapse toggle for character groups
+  document.querySelectorAll('#free-sidebar .char-group-title').forEach(title => {
+    title.addEventListener('click', () => {
+      title.parentElement.classList.toggle('collapsed');
+    });
+  });
+  // Collapse "Autres" by default
+  document.querySelectorAll('#free-sidebar .char-group-title').forEach(title => {
+    if (title.textContent.includes('Autres')) title.parentElement.classList.add('collapsed');
+  });
+
+  const trash = document.getElementById('free-trash');
   if (trash) {
     trash.addEventListener('dragover', e => { e.preventDefault(); trash.classList.add('drag-over'); });
     trash.addEventListener('dragleave', e => { trash.classList.remove('drag-over'); });
