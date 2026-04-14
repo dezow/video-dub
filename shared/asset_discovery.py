@@ -288,50 +288,70 @@ class AssetDiscovery:
         return result
 
     def _discover_episode_images(self, idx: int, shot: Shot) -> dict[str, list[ImageAsset]]:
-        """Discover images for episode shots: scene_NN*.png"""
-        result = {}
-        sid = shot.speaker
+        """Discover images for episode shots: scene_NN*.png
 
-        # Image A: base dir — scene_{scene_id}.png or scene_{scene_id}_v*.png
+        Supports two naming conventions:
+        - Legacy: scene_01.png (channel A), optionB_seeds/scene_01.png (B), optionC_poses/scene_01.png (C)
+        - New triple: scene_01_A.png, scene_01_B.png, scene_01_C.png (all in same dir)
+        """
+        result = {}
         scene_id = shot.scene_id
         base_dir = self.assets_dir
+        prefix = f"scene_{scene_id:02d}"
 
-        # Find all versions of the scene image
-        # Pattern: scene_01.png (base), scene_01_v2.png, scene_01_v3.png
-        # The _v must come AFTER the scene number, not BE the scene number
-        versions = []
-        for img in sorted(base_dir.glob(f"scene_{scene_id:02d}*.png")):
-            # Match _v{N} only at the end of stem, after the scene number
-            rest = img.stem[len(f"scene_{scene_id:02d}"):]
-            ver_match = re.search(r"_v(\d+)$", rest)
-            ver = f"v{ver_match.group(1)}" if ver_match else "v1"
-            versions.append((ver, img))
-        # Sort by version descending
-        versions.sort(key=lambda x: _version_sort_key(x[0]), reverse=True)
+        # Detect naming convention: check for _A/_B/_C suffix files
+        abc_files = list(base_dir.glob(f"{prefix}_[A-F].png"))
 
-        if versions:
-            for ver, img in versions:
+        if abc_files:
+            # New triple-proposal naming: scene_01_A.png, scene_01_B.png, scene_01_C.png
+            for img in sorted(base_dir.glob(f"{prefix}_[A-F]*.png")):
+                rest = img.stem[len(prefix) + 1:]  # "A", "B_v2", etc.
+                channel = rest[0]  # First char is the channel letter
+                ver_match = re.search(r"_v(\d+)$", rest)
+                ver = f"v{ver_match.group(1)}" if ver_match else "v1"
+                if channel not in result:
+                    result[channel] = []
+                result[channel].append(ImageAsset(
+                    path=img, rel=os.path.relpath(img, ROOT),
+                    variant=channel, version=ver,
+                ))
+            # Also include legacy scene_01.png as a fallback in channel A
+            legacy = base_dir / f"{prefix}.png"
+            if legacy.exists():
                 if "A" not in result:
                     result["A"] = []
-                result["A"].append(ImageAsset(
+                result["A"].insert(0, ImageAsset(
+                    path=legacy, rel=os.path.relpath(legacy, ROOT),
+                    variant="A", version="v0",
+                ))
+        else:
+            # Legacy naming: scene_01.png, scene_01_v2.png (all channel A)
+            versions = []
+            for img in sorted(base_dir.glob(f"{prefix}*.png")):
+                rest = img.stem[len(prefix):]
+                ver_match = re.search(r"_v(\d+)$", rest)
+                ver = f"v{ver_match.group(1)}" if ver_match else "v1"
+                versions.append((ver, img))
+            versions.sort(key=lambda x: _version_sort_key(x[0]), reverse=True)
+            if versions:
+                result["A"] = [ImageAsset(
                     path=img, rel=os.path.relpath(img, ROOT),
                     variant="A", version=ver,
-                ))
+                ) for ver, img in versions]
 
-        # Image B/C: optionB_seeds and optionC_poses dirs
-        ep_match = re.match(r"(s\d+e\d+)", self.script_name)
-        base_ep = ep_match.group(1) if ep_match else self.script_name
-        for var_letter, dir_suffix in [("B", "optionB_seeds"), ("C", "optionC_poses")]:
-            var_dir = self.pdir / "segments" / f"{base_ep}_{dir_suffix}"
-            if var_dir.exists():
-                # scene numbers are 1-indexed in option dirs
-                for img in sorted(var_dir.glob(f"scene_{idx + 1:02d}*.png")):
-                    if var_letter not in result:
-                        result[var_letter] = []
-                    result[var_letter].append(ImageAsset(
-                        path=img, rel=os.path.relpath(img, ROOT),
-                        variant=var_letter,
-                    ))
+            # Legacy B/C: optionB_seeds and optionC_poses dirs
+            ep_match = re.match(r"(s\d+e\d+)", self.script_name)
+            base_ep = ep_match.group(1) if ep_match else self.script_name
+            for var_letter, dir_suffix in [("B", "optionB_seeds"), ("C", "optionC_poses")]:
+                var_dir = self.pdir / "segments" / f"{base_ep}_{dir_suffix}"
+                if var_dir.exists():
+                    for img in sorted(var_dir.glob(f"scene_{idx + 1:02d}*.png")):
+                        if var_letter not in result:
+                            result[var_letter] = []
+                        result[var_letter].append(ImageAsset(
+                            path=img, rel=os.path.relpath(img, ROOT),
+                            variant=var_letter,
+                        ))
 
         return result
 

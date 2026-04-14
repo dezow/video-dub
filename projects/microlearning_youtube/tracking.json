@@ -1,6 +1,6 @@
 {
   "project_id": "microlearning_youtube",
-  "last_updated": "2026-04-13T21:45:56.682150",
+  "last_updated": "2026-04-14T02:02:01.526073",
   "voices": {},
   "episodes": {
     "v03_anxiete": {
@@ -2976,7 +2976,9 @@
           "verdict_F_image_timestamp": "2026-04-13T16:37:10.650808",
           "verdict_F_image_notes": "texte halluciné",
           "verdict_D_image": "rejected",
-          "verdict_D_image_timestamp": "2026-04-13T16:43:32.003640"
+          "verdict_D_image_timestamp": "2026-04-13T16:43:32.003640",
+          "verdict_E_image": "rejected",
+          "verdict_E_image_timestamp": "2026-04-14T02:01:26.380561"
         },
         "4": {
           "verdict_F_image": "approved",
@@ -2988,7 +2990,10 @@
           "verdict_F_image_timestamp": "2026-04-13T16:37:34.876235",
           "verdict_F_image_notes": "horloge hallucinée, ordinateur dans la mauvaise position",
           "verdict_D_image": "rejected",
-          "verdict_D_image_timestamp": "2026-04-13T16:43:33.275661"
+          "verdict_D_image_timestamp": "2026-04-13T16:43:33.275661",
+          "verdict_E_image": "approved",
+          "verdict_E_image_timestamp": "2026-04-14T02:01:16.173201",
+          "selected_image": "E"
         },
         "8": {
           "verdict_F_image": "approved",
@@ -3000,13 +3005,19 @@
         "7": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-13T16:42:00.181295",
-          "verdict_F_image_notes": "bizarre"
+          "verdict_F_image_notes": "bizarre",
+          "verdict_E_image": "approved",
+          "verdict_E_image_timestamp": "2026-04-14T02:01:33.611570",
+          "selected_image": "E"
         },
         "6": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-13T16:42:31.239146",
           "verdict_D_image": "rejected",
-          "verdict_D_image_timestamp": "2026-04-13T16:43:28.249049"
+          "verdict_D_image_timestamp": "2026-04-13T16:43:28.249049",
+          "verdict_E_image": "approved",
+          "verdict_E_image_timestamp": "2026-04-14T02:01:29.288217",
+          "selected_image": "E"
         },
         "9": {
           "verdict_F_image": "approved",
@@ -3017,7 +3028,10 @@
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-13T16:43:24.717565",
           "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T18:30:48.992442"
+          "verdict_F_image_timestamp": "2026-04-13T18:30:48.992442",
+          "verdict_E_image": "approved",
+          "verdict_E_image_timestamp": "2026-04-14T02:01:37.108787",
+          "selected_image": "E"
         },
         "11": {
           "verdict_F_image": "approved",
@@ -3070,7 +3084,9 @@
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-13T16:43:40.586254",
           "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T18:31:05.274778"
+          "verdict_F_image_timestamp": "2026-04-13T18:31:05.274778",
+          "verdict_E_image": "rejected",
+          "verdict_E_image_timestamp": "2026-04-14T02:02:01.526063"
         },
         "26": {
           "verdict_D_image": "rejected",

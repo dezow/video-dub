@@ -1,6 +1,6 @@
 {
   "project_id": "fraise_vs_avocat",
-  "last_updated": "2026-04-05T21:54:01.673430",
+  "last_updated": "2026-04-14T11:28:50.112529",
   "voices": {},
   "episodes": {
     "s01e01": {
@@ -90,6 +90,145 @@
         "8": {
           "verdict_A_image": "rejected",
           "verdict_A_image_timestamp": "2026-04-03T12:38:23.732573"
+        },
+        "1": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:27:49.236029",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e02/scene_01_C.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e02/scene_01_C.png"
+        },
+        "0": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:27:51.079458",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e02/scene_01_A.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e02/scene_01_A.png"
+        },
+        "2": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:28:06.397899",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e02/scene_02_A.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e02/scene_02_A.png"
+        },
+        "3": {
+          "verdict_A_image_notes": "Problème très présent avec l'avocat, à prendre en compte dans les notes de DA",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e02/scene_02_B.png",
+          "verdict_A_image": "rejected",
+          "verdict_A_image_timestamp": "2026-04-14T11:28:50.112473"
+        }
+      },
+      "global_status": "in_progress"
+    },
+    "s01e03": {
+      "title": "",
+      "lines": {
+        "1": {
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_01_B.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_01_B.png",
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:23:54.958631"
+        },
+        "0": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:23:54.013411",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_01_A.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_01_A.png"
+        },
+        "6": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:23:15.215088",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_04_C.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_04_C.png"
+        },
+        "10": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:22:53.959998",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_06_C.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_06_C.png"
+        },
+        "9": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:22:54.795643",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_06_A.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_06_A.png"
+        },
+        "7": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:23:03.552240",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_05_B.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_05_B.png"
+        },
+        "8": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:23:05.817698",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_05_A.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_05_A.png"
+        },
+        "5": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:23:28.892205",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_03_A.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_03_A.png"
+        },
+        "4": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:23:29.856795",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_03_C.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_03_C.png"
+        },
+        "3": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:23:34.444335",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_02_C.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_02_C.png"
+        },
+        "2": {
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-14T11:23:39.681780",
+          "selected_image": "A",
+          "verdict_A_image_version": "v1",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_02_A.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_02_A.png"
         }
       },
       "global_status": "in_progress"
