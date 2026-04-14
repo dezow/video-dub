@@ -15,9 +15,7 @@ Usage:
 """
 import argparse
 import json
-import os
 import shutil
-import signal
 import subprocess
 import sys
 import time
@@ -28,6 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 import soundfile as sf
+
+from shared.comfyui_client import stop_comfyui, ensure_comfyui
 
 # ── Logging ─────────────────────────────────────────────────────────
 
@@ -41,38 +41,8 @@ def log(msg: str):
         LOG_FILE.write(line + "\n")
         LOG_FILE.flush()
 
-# ── ComfyUI lifecycle ───────────────────────────────────────────────
-
-VENV_COMFYUI = str(ROOT / ".venv_comfyui" / "bin" / "python")
-
-def stop_comfyui():
-    try:
-        result = subprocess.run(["pgrep", "-f", "comfyui/main.py"],
-                                capture_output=True, text=True)
-        for pid in result.stdout.strip().split("\n"):
-            if pid.strip():
-                os.kill(int(pid.strip()), signal.SIGTERM)
-        time.sleep(5)
-        log("ComfyUI stopped")
-    except Exception:
-        pass
-
-def start_comfyui():
-    subprocess.Popen(
-        [VENV_COMFYUI, "comfyui/main.py", "--listen", "127.0.0.1", "--port", "8188",
-         "--extra-model-paths-config", "comfyui/extra_model_paths.yaml"],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=str(ROOT),
-    )
-    for _ in range(90):
-        time.sleep(2)
-        try:
-            import urllib.request
-            urllib.request.urlopen("http://127.0.0.1:8188/system_stats", timeout=3)
-            log("ComfyUI ready")
-            return
-        except Exception:
-            pass
-    raise RuntimeError("ComfyUI failed to start after 3 minutes")
+# Alias for backward compat with existing calls in this file
+start_comfyui = ensure_comfyui
 
 # ── TTS ─────────────────────────────────────────────────────────────
 

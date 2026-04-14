@@ -24,7 +24,12 @@ sys.path.insert(0, str(ROOT))
 
 from shared.asset_registry import AssetRegistry
 from shared.comfyui_client import ComfyUIClient
-from shared.ffmpeg_utils import extract_last_frame, concat_segments
+from shared.ffmpeg_utils import extract_last_frame, concat_segments, pad_audio, depad_video
+from shared.guidelines import (
+    LTX_AUDIO_PAD_START_S, LTX_AUDIO_PAD_END_S,
+    validate_segment, validate_image_prompt, warn_segment,
+)
+from shared.script_schema import normalize_script
 from shared.workflow_builder import LTXWorkflowBuilder, Flux2PromptBuilder
 
 PROJECTS_DIR = ROOT / "projects"
@@ -138,7 +143,10 @@ def main():
 
     registry = AssetRegistry(args.project)
 
-    lines = script["lines"]
+    # Normalize script: supports both scenes[].lines[] and flat lines[] formats
+    shots = normalize_script(script)
+    lines = [{"speaker": s.speaker, "text": s.text, "image_prompt": s.image_prompt,
+              "scene_id": s.scene_id} for s in shots]
     speakers = config["speakers"]
     fmt = config.get("format", {})
     w = fmt.get("width", config.get("ltx_width", config.get("image_width", 720)))
@@ -161,10 +169,14 @@ def main():
     split_master = segments_dir / "split_master.png"
 
     if is_split:
-        # Validate split config
-        for sid in speakers:
-            if sid not in split_zones:
-                raise ValueError(f"Speaker '{sid}' missing from split_config.speaker_zones")
+        # Validate split config — only check speakers that actually appear in the script
+        script_speakers = {line["speaker"] for line in lines}
+        missing_zones = script_speakers - set(split_zones.keys())
+        if missing_zones:
+            raise ValueError(
+                f"Speakers {missing_zones} appear in script but are missing from "
+                f"split_config.speaker_zones. Either add them or switch to close-up mode."
+            )
         top_sids = [s for s, z in split_zones.items() if z == "top"]
         bot_sids = [s for s, z in split_zones.items() if z == "bottom"]
         if not top_sids or not bot_sids:
@@ -278,7 +290,14 @@ def main():
         audio_path = segments_dir / f"{i:03d}_{speaker_id}.wav"
         print(f"    TTS...", end=" ", flush=True)
         generate_tts(text, speaker, audio_path)
-        audio_info = sf.info(str(audio_path))
+        raw_info = sf.info(str(audio_path))
+
+        # Pad audio for LTX warm-up
+        padded_path = segments_dir / f"{i:03d}_{speaker_id}_padded.wav"
+        if not padded_path.exists() or padded_path.stat().st_size < 100:
+            pad_audio(audio_path, padded_path,
+                      pad_start=LTX_AUDIO_PAD_START_S, pad_end=LTX_AUDIO_PAD_END_S)
+        audio_info = sf.info(str(padded_path))
         tts_cfg = speaker.get("tts", speaker)
         registry.register_asset(
             file_path=str(audio_path.relative_to(project_dir)),
@@ -291,12 +310,16 @@ def main():
                 "language": tts_cfg.get("language", speaker.get("language", "French")),
                 "temperature": tts_cfg.get("temperature", speaker.get("temperature", 1.0)),
                 "repetition_penalty": tts_cfg.get("repetition_penalty", speaker.get("repetition_penalty", 1.05)),
-                "duration_s": round(audio_info.duration, 2),
+                "duration_s": round(raw_info.duration, 2),
             },
             episode=args.episode,
             line=i,
         )
-        print(f"({audio_info.duration:.1f}s)")
+        print(f"({raw_info.duration:.1f}s, padded {audio_info.duration:.1f}s)")
+
+        # Validate segment
+        for w_msg in warn_segment(raw_info.duration, text, n_characters=1):
+            print(f"    ⚠ {w_msg}")
 
         # Choose input frame
         if is_split:
@@ -367,7 +390,7 @@ def main():
             print(f"    LTX split ({w}×{half_h}, zone={speaker_zone})...")
 
             img_name = client.copy_to_input(cropped_frame, f"seg_{i:03d}_img.png")
-            aud_name = client.copy_to_input(audio_path, f"seg_{i:03d}_aud.wav")
+            aud_name = client.copy_to_input(padded_path, f"seg_{i:03d}_aud.wav")
 
             builder = LTXWorkflowBuilder()
             prompt = (builder
@@ -379,16 +402,22 @@ def main():
                 .build())
 
             result = client.queue(prompt)
-            client.extract_latest_video(half_video)
+            raw_half = segments_dir / f"{i:03d}_{speaker_id}_half_raw.mp4"
+            client.extract_latest_video(raw_half)
+
+            # Depad half video
+            depad_video(raw_half, half_video,
+                        pad_start=LTX_AUDIO_PAD_START_S, pad_end=LTX_AUDIO_PAD_END_S)
+
             registry.register_asset(
                 file_path=str(half_video.relative_to(project_dir)),
                 asset_type="ltx_video",
                 model="ltx_2.3_fp8",
                 prompt=ltx_prompt,
-                params={"width": w, "height": half_h, "duration_s": round(audio_info.duration, 2)},
+                params={"width": w, "height": half_h, "duration_s": round(raw_info.duration, 2)},
                 sources=[
                     str(cropped_frame.relative_to(project_dir)),
-                    str(audio_path.relative_to(project_dir)),
+                    str(padded_path.relative_to(project_dir)),
                 ],
                 episode=args.episode,
                 line=i,
@@ -416,7 +445,7 @@ def main():
             print(f"    LTX ({w}×{h})...")
 
             img_name = client.copy_to_input(current_frame, f"seg_{i:03d}_img.png")
-            aud_name = client.copy_to_input(audio_path, f"seg_{i:03d}_aud.wav")
+            aud_name = client.copy_to_input(padded_path, f"seg_{i:03d}_aud.wav")
 
             builder = LTXWorkflowBuilder()
             prompt = (builder
@@ -428,16 +457,22 @@ def main():
                 .build())
 
             result = client.queue(prompt)
-            client.extract_latest_video(seg_path)
+            raw_video = segments_dir / f"{i:03d}_{speaker_id}_raw.mp4"
+            client.extract_latest_video(raw_video)
+
+            # Depad video (remove LTX warm-up silence)
+            depad_video(raw_video, seg_path,
+                        pad_start=LTX_AUDIO_PAD_START_S, pad_end=LTX_AUDIO_PAD_END_S)
+
             registry.register_asset(
                 file_path=str(seg_path.relative_to(project_dir)),
                 asset_type="ltx_video",
                 model="ltx_2.3_fp8",
                 prompt=ltx_prompt,
-                params={"width": w, "height": h, "duration_s": round(audio_info.duration, 2)},
+                params={"width": w, "height": h, "duration_s": round(raw_info.duration, 2)},
                 sources=[
                     str(current_frame.relative_to(project_dir)),
-                    str(audio_path.relative_to(project_dir)),
+                    str(padded_path.relative_to(project_dir)),
                 ],
                 episode=args.episode,
                 line=i,

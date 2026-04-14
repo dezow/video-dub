@@ -18,8 +18,6 @@ Usage :
 """
 import argparse
 import json
-import os
-import signal
 import subprocess
 import sys
 import time
@@ -31,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from shared.asset_registry import AssetRegistry
-from shared.comfyui_client import ComfyUIClient
+from shared.comfyui_client import ComfyUIClient, stop_comfyui, ensure_comfyui
 from shared.workflow_builder import Flux2PromptBuilder
 
 PROJECTS_DIR = ROOT / "projects"
@@ -127,36 +125,7 @@ def main():
 
     client = ComfyUIClient()
 
-    def ensure_comfyui():
-        """Start ComfyUI if not running. Block until ready."""
-        if client.is_running():
-            return
-        print("  [ComfyUI] Starting...")
-        subprocess.Popen(
-            ["python", "comfyui/main.py", "--listen", "127.0.0.1", "--port", "8188",
-             "--extra-model-paths-config", "comfyui/extra_model_paths.yaml"],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            cwd=str(ROOT),
-        )
-        for _ in range(60):
-            time.sleep(2)
-            if client.is_running():
-                print("  [ComfyUI] Ready")
-                return
-        raise RuntimeError("ComfyUI failed to start")
-
-    def stop_comfyui():
-        """Stop ComfyUI to free VRAM for Qwen3."""
-        try:
-            result = subprocess.run(["pgrep", "-f", "comfyui/main.py"],
-                                    capture_output=True, text=True)
-            for pid in result.stdout.strip().split("\n"):
-                if pid:
-                    os.kill(int(pid), signal.SIGTERM)
-            time.sleep(3)
-            print("  [ComfyUI] Stopped (VRAM freed for Qwen3)")
-        except Exception:
-            pass
+    # stop_comfyui and ensure_comfyui imported from shared.comfyui_client
 
     print("=" * 70)
     print(f"  Storyboard Preview: {config['title']}")

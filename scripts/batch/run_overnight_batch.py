@@ -17,9 +17,7 @@ Usage:
 """
 import argparse
 import json
-import os
 import shutil
-import signal
 import subprocess
 import sys
 import time
@@ -31,7 +29,7 @@ sys.path.insert(0, str(ROOT))
 
 import soundfile as sf
 
-from shared.comfyui_client import ComfyUIClient
+from shared.comfyui_client import ComfyUIClient, stop_comfyui, ensure_comfyui
 from shared.workflow_builder import LTXWorkflowBuilder
 from shared.ffmpeg_utils import (
     pad_audio, extract_last_frame, concat_segments, replace_audio,
@@ -56,39 +54,7 @@ def log(msg: str):
         LOG_FILE.write(line + "\n")
         LOG_FILE.flush()
 
-# ── ComfyUI lifecycle ───────────────────────────────────────────────────
-
 client = ComfyUIClient()
-
-def stop_comfyui():
-    try:
-        result = subprocess.run(["pgrep", "-f", "comfyui/main.py"],
-                                capture_output=True, text=True)
-        for pid in result.stdout.strip().split("\n"):
-            if pid.strip():
-                os.kill(int(pid.strip()), signal.SIGTERM)
-        time.sleep(5)
-        log("ComfyUI stopped (VRAM freed)")
-    except Exception:
-        pass
-
-VENV_COMFYUI = str(ROOT / ".venv_comfyui" / "bin" / "python")
-
-def ensure_comfyui():
-    if client.is_running():
-        return
-    log("Starting ComfyUI...")
-    subprocess.Popen(
-        [VENV_COMFYUI, "comfyui/main.py", "--listen", "127.0.0.1", "--port", "8188",
-         "--extra-model-paths-config", "comfyui/extra_model_paths.yaml"],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=str(ROOT),
-    )
-    for _ in range(90):
-        time.sleep(2)
-        if client.is_running():
-            log("ComfyUI ready")
-            return
-    raise RuntimeError("ComfyUI failed to start after 3 minutes")
 
 # ── TTS Clone ───────────────────────────────────────────────────────────
 
