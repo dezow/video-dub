@@ -1,0 +1,118 @@
+{
+  "episode": "s01e07_vB",
+  "title": "Le Noyau a Nu",
+  "version": "B",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "BULLETIN GRENADINE — Recap tribunal + retour Mangue. Surexcitée.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes wide with excitement, mouth open in joyful disbelief. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress, microphone gripped in right hand. She holds both hands up in amazement. Background: villa salon. Electric excitement energy. Bright warm lighting.",
+      "image_seed": 860,
+      "ltx_prompt": "The pomegranate woman holds both hands up in amazement and speaks excitedly to camera. Mouth opens and closes with visible lip movements synchronized with speech. Bright warm lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Bulletin fruitier SPECIAL. Mangue a refuse de partir. Elle est de retour dans la villa comme invitee speciale. Fraise est en mode nucleaire. L'Avocat sait plus ou mettre son noyau. Et Cerise, elle sourit dans le noir. Mes bebes, cet episode va etre HISTORIQUE. C'est TV !"
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "MANGUE REVIENT — Entrée dorée. Elle a changé de robe et de stratégie.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, triumphant golden entrance lighting. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow, triumphant half-smile. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure. NEW outfit: flowing golden silk dress instead of bodycon, more elegant, less provocative — she has evolved. Gold bracelets, belly chain. She walks through the villa entrance with a regal stride. Triumphant return energy. Golden dramatic lighting.",
+      "image_seed": 861,
+      "ltx_prompt": "The mango woman walks through the entrance with a regal stride and speaks with calm confidence to camera. Mouth opens and closes with visible lip movements synchronized with speech. Triumphant golden lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Mangue revient toujours. On elimine pas un fruit de saison. Et cette fois, Mangue a change de robe, change de strategie, mais pas de nectar. Le premium, ca se conserve."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "CONFESSIONNAL AVOCAT — Vulnérable pour la première fois. Il craque.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm vulnerable amber lighting. The confessional booth with black velvet curtains, pink neon. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit visible as forehead mark, small brown eyes glistening with unshed tears. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms. Black leather biker jacket with gold studs open and disheveled, gold chain hanging loose. He sits slumped forward, elbows on knees, head down. For the first time no smirk — genuine vulnerability. Warm amber lighting creating soft shadows. Broken player energy.",
+      "image_seed": 862,
+      "ltx_prompt": "The avocado man sits slumped with elbows on knees and speaks vulnerably to camera for the first time without his smirk. Mouth opens and closes with visible lip movements synchronized with speech. Eyes glistening. Warm amber lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "J'suis un noyau pourri. Je le sais. J'ai tartine partout, j'ai fait du guacamole avec tout le monde, et au final j'suis seul dans ce fauteuil."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Mais y'a un truc que j'ai pas joue. Fraise. Fraise c'est la seule qui m'a fait sentir que mon noyau valait quelque chose. Et ca, c'est pas biologique. C'est vrai."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "RÉCONCILIATION FRAISE-CITRON — Terrasse, coucher de soleil. Fraise reconnaît la loyauté de Citron.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm golden sunset lighting. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes soft with gratitude. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves. Sparkly pink mini dress, gold hoop earrings. She sits on the terrace with the sunset behind her, looking at camera with a rare gentle smile, one hand extended as if reaching toward a friend. Warm emotional gratitude energy. Golden sunset backlighting.",
+      "image_seed": 863,
+      "ltx_prompt": "The strawberry woman sits on the terrace and speaks softly to camera with a rare gentle smile, one hand extended. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden sunset lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Citron. T'es acide, t'es relou, et tu commentes tout comme si c'etait un stream Twitch. Mais t'es le seul fruit dans cette villa qui m'a pas menti."
+        },
+        {
+          "speaker": "fraise",
+          "text": "T'es acide mais t'es mon acide. Et dans une salade de fruits, c'est le citron qui empeche tout de pourrir. Merci frere."
+        },
+        {
+          "speaker": "citron",
+          "text": "Frere. Tu viens de me faire pleurer du jus de citron. Ca pique les yeux mais c'est beau. Le drama c'est comme le citron dans le the, ca releve tout."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "DÉCLARATION AVOCAT — Salon, devant tout le monde. Avocat se met à nu.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm emotional golden lighting. An anthropomorphic avocado with a smooth dark green avocado-shaped head, large round brown pit visible as forehead mark, small brown eyes sincere and open for the first time. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Black leather biker jacket removed — just a simple green t-shirt, gold chain still on but less flashy. He stands in the center of the salon facing camera, hands at his sides, no defenses. Vulnerable but determined. Warm golden emotional lighting. Heart-on-sleeve energy.",
+      "image_seed": 864,
+      "ltx_prompt": "The avocado man stands in the center of the room with hands at his sides, speaking sincerely to camera without his usual smirk. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden emotional lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "Fraise. Devant tout le monde, devant les cameras, devant Citron qui me regarde avec son sourcil. T'es la seule fraise dans mon guacamole."
+        },
+        {
+          "speaker": "avocat",
+          "text": "C'est peut-etre la declaration la plus nulle de l'histoire de la tele. Mais c'est la premiere fois que je parle sans mentir. Mon noyau bat que pour toi. Meme si techniquement les noyaux ca bat pas. Mais tu comprends l'idee."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "CONFESSIONNAL FRAISE — Tiraillée entre rire et larmes.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm emotional pink lighting. The confessional booth with pink neon. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown, large expressive green cartoon eyes glistening with tears she's trying to hold back, mouth caught between a laugh and a sob, one hand wiping under her eye. Sparkly pink mini dress. Emotional but fighting it energy. Warm pink neon glow mixing with the glisten of tears.",
+      "image_seed": 865,
+      "ltx_prompt": "The strawberry woman sits in the confessional torn between laughing and crying, wiping under her eye while speaking to camera. Mouth opens and closes with visible lip movements synchronized with speech. Warm pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "La seule fraise dans son guacamole. C'est soit la declaration la plus debile soit la plus belle que j'ai jamais entendue. Genre, son noyau bat ? Il a PAS de coeur. C'est un noyau."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Et pourtant. Pourtant ca m'a fait quelque chose dans le jus. Rah."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "CLOSE GRENADINE — Tease la finale. Émotion + anticipation.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes soft with genuine emotion. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress, microphone loosely held. She stands on the terrace at sunset, expression warm and moved for once, a real smile. Villa glowing behind her. Genuine warmth energy. Warm sunset lighting.",
+      "image_seed": 866,
+      "ltx_prompt": "The pomegranate woman stands on the terrace at sunset with a genuinely warm expression and speaks softly to camera. Mouth opens and closes with visible lip movements synchronized with speech. Warm sunset lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Il a enleve sa veste en cuir. Il a dit la verite. Et Fraise, pour la premiere fois, elle a pas explose. Elle a juste souri. Mes bebes, demain c'est la finale. Et je crois que ca va etre le plus beau coulis de la saison."
+        }
+      ]
+    }
+  ]
+}

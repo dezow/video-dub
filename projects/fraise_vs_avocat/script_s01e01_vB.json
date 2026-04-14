@@ -1,0 +1,83 @@
+{
+  "episode": "s01e01_vB",
+  "title": "Bienvenue dans le Coulis",
+  "version": "B",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "BULLETIN GRENADINE — Grenadine face caméra, surexcitée, présente la villa comme un bulletin d'urgence. Énergie de commentatrice sportive.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner, wide excited smile showing teeth. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone gripped tightly in right hand. She leans toward camera with wide excited eyes and open mouth, free hand gesturing wildly. Background: the villa entrance at sunset, everything slightly blurred by her energy. Breaking news presenter energy. Dramatic warm golden backlighting.",
+      "image_seed": 800,
+      "ltx_prompt": "The pomegranate woman leans toward camera excitedly holding a microphone, eyes wide, mouth open, gesturing wildly with her free hand. Mouth opens and closes with visible lip movements synchronized with speech. Explosive presenter energy. Warm golden backlighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Alerte coulis ! Cinq fruits celibataires debarquent dans cette villa ce soir. C'est TV mes bebes, pressez vos noyaux, ca va deborder."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "ARRIVÉES FLASH — Montage rapide : chaque candidat dit UNE phrase en arrivant. Pas de présentation longue, juste l'essentiel.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes, mouth open mid-sentence in a confident smirk. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings, pink stiletto heels, gold anklet bracelet. She stands at the villa entrance with one hand on her hip, other hand flipping her leaf crown. Confident arrival energy. Pink and purple mood lighting.",
+      "image_seed": 801,
+      "ltx_prompt": "The strawberry woman stands at the entrance with one hand on her hip and speaks confidently to camera with a smirk. Mouth opens and closes with visible lip movements synchronized with speech. She flips her leaf crown. Pink and purple mood lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Mon jus est exclusif. Le premier qui y goute a interet a meriter chaque goutte."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Mangue graille ce que Mangue veut. Et ce soir, le menu a l'air correct."
+        },
+        {
+          "speaker": "citron",
+          "text": "Wallah c'est une dinguerie cette villa frere. Y'a un jacuzzi plus grand que mon appart."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Bonsoir les fruits. Le guacamole est arrive, fait maison, bio, et pret a tartiner."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "CERISE ENTRE — Cerise arrive la dernière, toute petite, faussement timide. Grenadine la présente. Cerise murmure face caméra.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth in a shy smile. Humanoid female body with dark red tinted glossy skin, petite but curvy, doll-like figure. White crop top with cherry print, red pleated mini skirt, white knee-high boots. She peeks around the corner of the villa entrance shyly. Soft angelic pink lighting with ominous undertone.",
+      "image_seed": 802,
+      "ltx_prompt": "The cherry woman peeks around the corner shyly and speaks softly to camera with wide innocent eyes. Mouth opens and closes with visible lip movements synchronized with speech. Her twin cherry sways gently. Soft angelic pink lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Oh mon dieu c'est trop beau. Ma jumelle a un peu faim mais on va etre sages. Promis."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Celle-la, mes bebes, retenez son visage. Parce que c'est toujours les plus mignonnes qui font le plus de degats. C'est TV !"
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "BOMBE EP01 — Premier dîner. Avocat s'assied à côté de Mangue. Fraise voit. Citron commente. Cliffhanger : Cerise murmure à Fraise.",
+      "image_prompt": "Vertical 9:16 extreme tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes now blazing with fury, jaw clenched. Humanoid female body with red-tinted skin showing subtle seed texture. Sparkly pink mini dress, gold hoop earrings. EXTREME CLOSE-UP filling the frame, mouth set in a hard line, eyes burning. Single harsh red-tinted spotlight. Her skin glows redder. Pure vengeance energy.",
+      "image_seed": 803,
+      "ltx_prompt": "The strawberry woman stares into camera in extreme close-up with burning eyes and clenched jaw, then slowly opens her mouth to speak with quiet fury. Mouth opens and closes with visible lip movements synchronized with speech. Harsh red-tinted spotlight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Le mec s'est assis a cote de la Mangue. Frere. CA FAIT UNE HEURE. C'est un 9.5 sur l'echelle de la dinguerie."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Fraise, je voulais pas te le dire mais ma jumelle insiste. Sa main. Sous la table. Vers la Mangue."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Si c'est vrai, demain matin, je le presse jusqu'au noyau."
+        }
+      ]
+    }
+  ]
+}

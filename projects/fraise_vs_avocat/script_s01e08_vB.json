@@ -1,0 +1,131 @@
+{
+  "episode": "s01e08_vB",
+  "title": "La Finale du Coulis",
+  "version": "B",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "BULLETIN GRENADINE — Recap saison entière en mode commentatrice surexcitée. Le plus long bulletin.",
+      "image_prompt": "Vertical 9:16 medium shot, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes sparkling with excitement. Humanoid female body with deep red-tinted skin, elegant and toned. NEW outfit: shimmering gold dress for the finale, same gold hoop earrings, black stilettos, microphone wrapped in a tiny gold bow. She stands in the salon decorated with gold streamers and champagne. Finale celebration energy. Warm golden and pink party lighting.",
+      "image_seed": 870,
+      "ltx_prompt": "The pomegranate woman in a gold dress stands in the decorated salon and speaks excitedly to camera, gesturing widely. Mouth opens and closes with visible lip movements synchronized with speech. Golden and pink party lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Bulletin fruitier FINAL. Mes bebes, cette saison on a eu du guacamole a la bougie, un BBL au clair de lune, une jumelle qui existe pas, un kiwi secret, un tribunal du coulis, et un noyau qui bat."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Ce soir, c'est la finale. Et croyez-moi, le coulis n'a jamais ete aussi epais. C'est TV !"
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "FRAISE POSE SES CONDITIONS — Fraise en robe dorée, pose les termes à Avocat.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, powerful golden lighting. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes fierce and determined. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves. NEW outfit: stunning gold sequin gown for the finale, gold hoop earrings, gold anklet. She stands with arms crossed, chin raised, queen energy. Background: salon with champagne and golden decorations. Power negotiation energy. Strong golden side lighting.",
+      "image_seed": 871,
+      "ltx_prompt": "The strawberry woman in a gold gown stands with arms crossed and chin raised, speaking with fierce determination to camera. Mouth opens and closes with visible lip movements synchronized with speech. Strong golden side lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Avocat. Je te donne UNE chance. Une seule. Mais les conditions c'est moi qui les pose. Plus de guacamole nocturne, plus de nectar premium, plus de tartinage a droite a gauche."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Tu veux etre mon avocat ? Prouve que ton cremeux est exclusif. Parce que mon jus vaut de l'or. Et l'or, ca se partage pas."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "CITRON EXPOSE CERISE — Confrontation finale avec la manipulatrice.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, dramatic accusation lighting. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes blazing with righteous anger for once, not sarcasm. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie, AirPod visible, phone held up showing evidence. He points accusingly toward camera. Dramatic white and blue lighting. Justice energy.",
+      "image_seed": 872,
+      "ltx_prompt": "The lemon man points accusingly with his phone held up showing evidence, speaking with righteous anger. Mouth opens and closes with visible lip movements synchronized with speech. Dramatic white and blue lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Cerise. Ta jumelle existe pas. T'as manipule tout le monde depuis le debut. T'es pas une cerise toxique, t'es une cerise en plastique. Et le plastique, ca a pas sa place dans une salade de fruits frais. Dehors."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "CERISE PROMET SA REVANCHE — Mascara qui coule, rage démasquée. Tease S02.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin, dramatic villain reveal lighting. An anthropomorphic cherry pair connected by a green stem — main cherry has mascara running down her glossy dark red cheeks, large dark eyes now fully unmasked with rage and vindictive fury, rosebud mouth twisted in a snarl. The second smaller cherry behind her shoulder — BOTH EYES NOW FULLY OPEN AND GLARING. White crop top stained with mascara tears, red mini skirt. Dramatic dark red and black villain lighting. Dark cherry reveal energy.",
+      "image_seed": 873,
+      "ltx_prompt": "The cherry woman with mascara running speaks with rage to camera, both eyes of the twin cherry now open and glaring. Mouth opens and closes with visible lip movements synchronized with speech. Dark villain lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Vous verrez en saison deux. Ma jumelle et moi on a deja un plan. Plus d'innocence, plus de oh mon dieu. La saison prochaine c'est la saison de la cerise noire. Et les cerises noires, ca tache. Pour toujours."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "CITRON RECAP SAISON — Confessionnal, détendu, résume tout avec son style.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm relaxed golden lighting. The confessional booth with pink neon. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with a satisfied smile instead of his usual smirk. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie, AirPod visible. He leans back relaxed with both hands behind his head, satisfied. Warm relaxed golden and pink lighting. Season recap energy.",
+      "image_seed": 874,
+      "ltx_prompt": "The lemon man leans back relaxed with hands behind his head and speaks with a satisfied smile to camera. Mouth opens and closes with visible lip movements synchronized with speech. Warm relaxed golden lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Recap de la saison. L'Avocat a tartine partout. Mangue a fait son BBL en prime time. La Cerise a invente une jumelle. Et Fraise a survecu a tout ca."
+        },
+        {
+          "speaker": "citron",
+          "text": "Et moi ? J'ai presse des nerfs, lache des verites, et j'ai pas perdu mon zeste. Frere, cette saison c'est la meilleure salade de fruits de l'histoire de la tele."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "LE COUPLE — UNIQUE scène avec deux personnages au confessionnal. Fraise et Avocat ensemble.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm romantic golden lighting. The confessional booth transformed with rose petals and champagne. An anthropomorphic strawberry with a smooth red strawberry-shaped head, green leaf crown, large green eyes, sparkly gold gown — she sits next to an anthropomorphic avocado with a smooth dark green avocado-shaped head, brown pit forehead, simple green t-shirt no jacket. They sit close together on the pink velvet couch. She has one eyebrow raised skeptically but a small smile. He looks at her sincerely. Warm romantic golden and pink lighting. Tentative couple energy.",
+      "image_seed": 875,
+      "ltx_prompt": "The strawberry woman and avocado man sit close together in the confessional. She speaks to camera with a raised eyebrow and small smile. Her mouth opens and closes with visible lip movements synchronized with speech. He looks at her sincerely. Warm romantic golden lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Je te previens, si je trouve du guacamole sur tes levres une seule fois, c'est pas du jus qui va couler. C'est du sang de fraise. Et le sang de fraise, ca part jamais."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Message recu ma fraise. Mon cremeux est exclusif maintenant. Et mon noyau bat que pour toi. Meme si les noyaux ca bat pas. Mais tu comprends."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "GRENADINE TEASE S02 — Terrasse nuit, villa illuminée. Silhouette dorée.",
+      "image_prompt": "Vertical 9:16 medium shot, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, mysterious night lighting. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes wide with excited shock. Humanoid female body with deep red-tinted skin, elegant and toned. Shimmering gold finale dress, microphone in right hand. She stands on the terrace staring at something off-camera with wide shocked eyes and open mouth, hand on her heart. The villa glows with every window lit behind her. A mysterious golden silhouette appears in the doorway. Cliffhanger energy. Night lighting with golden villa glow and mysterious silhouette backlighting.",
+      "image_seed": 876,
+      "ltx_prompt": "The pomegranate woman stands on the terrace staring with wide shocked eyes at something off-camera, hand on her heart, then speaks to camera. Mouth opens and closes with visible lip movements synchronized with speech. Night lighting with mysterious golden glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Attendez. C'est qui cette silhouette doree la-bas ? C'est pas possible. C'est un... c'est un ANANAS. Avec des lunettes Versace. Et une couronne naturelle. Oh mes bebes."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Saison deux va etre la plus grosse dinguerie de l'histoire du coulis. Pressez vos abonnements, ca va deborder. A la prochaine mes bebes !"
+        }
+      ]
+    },
+    {
+      "scene_id": 8,
+      "description": "POST-GÉNÉRIQUE CITRON — Dernière réplique de la saison. Face caméra, un mot.",
+      "image_prompt": "Vertical 9:16 extreme tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes staring directly into camera with the biggest smirk of the entire season, one eyebrow raised to unprecedented heights. Humanoid male body with pale yellow skin. Oversized neon green hoodie. EXTREME CLOSE-UP just his face filling the frame. One single dramatic spotlight from above. Pure satisfaction energy.",
+      "image_seed": 877,
+      "ltx_prompt": "The lemon man stares directly into camera with the biggest smirk ever, eyebrow raised, and speaks one word. Mouth opens and closes with visible lip movements synchronized with speech. Single dramatic spotlight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Un ananas. Avec une couronne. Frere. Saison deux va etre INSANE."
+        }
+      ]
+    }
+  ]
+}

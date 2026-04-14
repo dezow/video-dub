@@ -1,0 +1,106 @@
+{
+  "episode": "s01e06_vB",
+  "title": "Le Tribunal du Coulis",
+  "version": "B",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "BULLETIN GRENADINE — Annonce le tribunal avec gravité comique.",
+      "image_prompt": "Vertical 9:16 medium shot, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, microphone in right hand. She stands in front of the villa salon which has been rearranged as a makeshift courtroom — a marble coffee table as a judge bench, pink velvet chairs in rows. Dramatic overhead lighting. Judge energy.",
+      "image_seed": 850,
+      "ltx_prompt": "The pomegranate woman stands before a makeshift courtroom and speaks with dramatic gravity to camera, microphone held like a gavel. Mouth opens and closes with visible lip movements synchronized with speech. Dramatic overhead lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Bulletin fruitier, jour six. Ce soir, tribunal des fruits. Chaque candidat va comparaitre devant les autres et repondre de ses actes. Requisitoire, defense, verdict. Mes bebes, c'est la democratie du coulis. C'est TV !"
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "FRAISE ACCUSE MANGUE — Debout, pointant du doigt, réquisitoire.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, harsh courtroom lighting. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes blazing with righteous determination. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves. Gold sequin dress for the occasion, gold hoop earrings. She stands pointing dramatically toward camera like a prosecutor, one foot forward. Harsh white courtroom spotlight. Prosecutor energy.",
+      "image_seed": 851,
+      "ltx_prompt": "The strawberry woman stands pointing dramatically like a prosecutor, speaking with fierce determination. Mouth opens and closes with visible lip movements synchronized with speech. Harsh white spotlight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Requisitoire. Chef d'accusation numero un, infiltration sentimentale par le nectar. Numero deux, detournement d'avocat en pleine nuit. Numero trois, utilisation d'un BBL comme arme de destruction massive. Coupable sur toute la ligne."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "MANGUE SE DÉFEND — Calme, arrogante, retourne l'accusation en compliment.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, warm golden confident lighting. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow, one eyebrow raised. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves. Tight gold lamé bodycon dress, chunky gold bracelets. She sits cross-legged on a pink velvet chair, one hand touching her chin, calm and amused. Warm golden lighting. Queen energy.",
+      "image_seed": 852,
+      "ltx_prompt": "The mango woman sits cross-legged touching her chin with a calm amused expression, speaking slowly to camera. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "BBL premedite. Merci Fraise. Mon chirurgien te remercie aussi. C'est du travail artisanal. On accuse pas un fruit d'etre trop mur, on le savoure."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Et le guacamole nocturne, c'est l'Avocat qui a sonne a la porte de Mangue. Mangue ouvre, Mangue refuse personne. C'est de l'hospitalite fruitiere. Mangue graille ce que Mangue veut, et ce soir-la Mangue voulait du cremeux."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "CERISE ACCUSE FRAISE — Dernière carte : le secret kiwi pour détourner l'attention.",
+      "image_prompt": "Vertical 9:16 tight close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin, dramatic courtroom lighting. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large dark eyes narrowed cunning, rosebud mouth set in a determined line. White crop top, red mini skirt. She stands with arms crossed defiantly. Dramatic cross-examination lighting.",
+      "image_seed": 853,
+      "ltx_prompt": "The cherry woman stands with arms crossed defiantly and speaks with cunning determination. Mouth opens and closes with visible lip movements synchronized with speech. Her twin cherry sways. Dramatic lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Et Fraise alors ? Elle joue la victime mais elle a graille un kiwi en secret avant la villa. Son noyau intact c'est du marketing. Cette fraise elle est pas bio, elle est pleine de pesticides."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "LE VOTE — Citron annonce les résultats. Mangue éliminée.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, dramatic suspense lighting. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes serious for once, mouth set firmly. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie, phone in hand reading results. He stands at the front of the makeshift courtroom, phone held up. Dramatic suspense spotlight. Verdict energy.",
+      "image_seed": 854,
+      "ltx_prompt": "The lemon man stands holding up his phone reading results with a serious expression. Mouth opens and closes with visible lip movements synchronized with speech. Dramatic suspense spotlight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Les votes sont tombes. Fraise vote Mangue. Avocat vote Cerise parce qu'il flippe. Cerise vote Fraise evidemment. Moi je vote Mangue. Et Mangue vote Fraise. Trois contre deux. Mangue est eliminee."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "MANGUE REFUSE — Entrée du hall. Mangue refuse de partir. Debout, bras croisés, provocante.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, defiant golden lighting. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes blazing with defiance. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure. Tight gold lamé bodycon dress, chunky gold bracelets. She stands in the villa entrance hall blocking the exit, arms crossed, chin raised defiantly. Golden dramatic lighting from behind. Queen refusing exile energy.",
+      "image_seed": 855,
+      "ltx_prompt": "The mango woman stands blocking the exit with arms crossed and chin raised defiantly, speaking slowly with authority. Mouth opens and closes with visible lip movements synchronized with speech. Golden dramatic backlighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Eliminee ? Mangue ? Vous etes droles. Mangue part quand Mangue decide. Et Mangue decide de rester. Votre democratie de coulis, Mangue s'assoit dessus."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "CLOSE GRENADINE + MANGUE — Grenadine incrédule, Mangue promet la suite.",
+      "image_prompt": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner, one hand on her forehead in disbelief. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress, microphone hanging loosely in her other hand. She stands shaking her head slowly. Amused disbelief energy. Warm pink lighting.",
+      "image_seed": 856,
+      "ltx_prompt": "The pomegranate woman shakes her head with one hand on her forehead in amused disbelief, speaking to camera. Mouth opens and closes with visible lip movements synchronized with speech. Warm pink lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Elle vient de dire non. On l'elimine et elle dit non. Six jours que je fais ce metier et j'ai jamais vu ca. Cette mangue, mes bebes, elle a le noyau en acier trempe."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Et Mangue est pas finie de faire du jus dans cette villa. A demain."
+        }
+      ]
+    }
+  ]
+}
