@@ -867,7 +867,7 @@ def generate_page_html(project_id: str, script_name: str) -> str:
     from shared.asset_discovery import AssetDiscovery
     from shared.tracking import load_tracking, get_verdict, get_line_data
 
-    disco = AssetDiscovery(project_id, script_name)
+    disco = AssetDiscovery(project_id, script_name, strict=False)
     shots = disco.get_shots()
 
     if not shots and not disco.script:

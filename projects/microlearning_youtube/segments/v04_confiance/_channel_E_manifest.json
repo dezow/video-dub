@@ -11,6 +11,7 @@
   "resolution": "1024x576",
   "prompt_field": "flux_prompt_E",
   "episode": "v04_confiance",
-  "n_shots": 2,
-  "generated_at": "2026-04-13T21:35:39.982184"
+  "n_shots": 22,
+  "generated_at": "2026-04-14T12:00:00.000000",
+  "notes": "Updated n_shots from 2 to 22 to match actual files on disk (audit 14/04/2026)"
 }

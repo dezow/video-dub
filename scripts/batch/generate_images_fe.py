@@ -191,7 +191,9 @@ def main():
                 time.sleep(3)
 
         if ep_gen > 0 and not args.dry_run:
-            save_manifest(seg_dir, ep_name, args.channel, ep_gen, conf)
+            # Count ALL channel images on disk, not just this batch
+            actual_count = len(list(seg_dir.glob(f"shot_*_flux_{args.channel}*.png")))
+            save_manifest(seg_dir, ep_name, args.channel, actual_count, conf)
 
     log(f"\n{'='*60}")
     log(f"  DONE: {total_gen} generated, {total_skip} skipped, {total_err} errors")

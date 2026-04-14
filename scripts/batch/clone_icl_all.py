@@ -16,6 +16,7 @@ Usage:
 Requires: .venv_qwen_tts/ for Clone, .venv/ for faster-whisper. ~8GB VRAM.
 """
 import json
+import logging
 import shutil
 import subprocess
 import sys
@@ -56,8 +57,12 @@ EPISODES = {
 }
 
 
-def log(msg):
-    print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}", flush=True)
+logging.basicConfig(
+    level=logging.INFO,
+    format="[%(asctime)s] %(message)s",
+    datefmt="%H:%M:%S",
+)
+logger = logging.getLogger("clone_icl")
 
 
 def get_ref_text(ref_path: Path) -> str:
@@ -66,12 +71,12 @@ def get_ref_text(ref_path: Path) -> str:
     if txt_path.exists() and txt_path.stat().st_size > 10:
         return txt_path.read_text().strip()
 
-    log(f"  Transcribing {ref_path.name}...")
+    logger.info(f"  Transcribing {ref_path.name}...")
     from shared.audio_segmenter import _transcribe_with_timestamps
     words = _transcribe_with_timestamps(str(ref_path), language="fr")
     ref_text = " ".join(w["word"] for w in words)
     txt_path.write_text(ref_text)
-    log(f"  Saved: {txt_path.name} ({len(ref_text)} chars)")
+    logger.info(f"  Saved: {txt_path.name} ({len(ref_text)} chars)")
     return ref_text
 
 
@@ -132,35 +137,35 @@ def process_episode(episode_name, script_path):
     seg_dir = PROJECTS / "segments" / episode_name
     seg_dir.mkdir(parents=True, exist_ok=True)
 
-    log(f"\n{'#' * 60}")
-    log(f"# Episode: {episode_name} ({len(shots)} shots, {len(full_text)} chars)")
-    log(f"{'#' * 60}")
+    logger.info(f"\n{'#' * 60}")
+    logger.info(f"# Episode: {episode_name} ({len(shots)} shots, {len(full_text)} chars)")
+    logger.info(f"{'#' * 60}")
     for i, c in enumerate(chunks):
-        log(f"  Chunk {i+1}: shots {c['from']}-{c['to']}, {len(c['text'])} chars")
+        logger.info(f"  Chunk {i+1}: shots {c['from']}-{c['to']}, {len(c['text'])} chars")
 
     for voice_name, voice_cfg in VOICES.items():
         ref_path = voice_cfg["ref"]
-        log(f"\n{'=' * 50}")
-        log(f"Voice: {voice_name} | Episode: {episode_name}")
+        logger.info(f"\n{'=' * 50}")
+        logger.info(f"Voice: {voice_name} | Episode: {episode_name}")
 
         if not ref_path.exists():
-            log(f"  ERROR: ref not found: {ref_path}")
+            logger.error(f"  ref not found: {ref_path}")
             continue
 
         full_wav = seg_dir / f"full_voice_{voice_name}.wav"
         if full_wav.exists():
             info = sf.info(str(full_wav))
-            log(f"  Already exists: {full_wav.name} ({info.duration:.1f}s) — skipping")
+            logger.info(f"  Already exists: {full_wav.name} ({info.duration:.1f}s) — skipping")
             # Still check if clips exist
             clip_count = sum(1 for s in shots
                              if (seg_dir / f"shot_{s['id']:02d}_voice_{voice_name}.wav").exists())
             if clip_count < len(shots):
-                log(f"  But only {clip_count}/{len(shots)} clips — re-segmenting...")
+                logger.info(f"  But only {clip_count}/{len(shots)} clips — re-segmenting...")
             else:
                 continue
 
         ref_text = get_ref_text(ref_path)
-        log(f"  Ref text: {len(ref_text)} chars")
+        logger.info(f"  Ref text: {len(ref_text)} chars")
 
         # Clone chunks with hallucination detection + auto-retry
         chunk_paths = []
@@ -172,7 +177,7 @@ def process_episode(episode_name, script_path):
             expected_dur = len(chunk_text) / 20  # ~20 chars/s FR speech
             max_dur = expected_dur * 2.5
 
-            log(f"  Chunk {i+1}/{n_chunks}: {len(chunk_text)} chars (expect ~{expected_dur:.0f}s)...")
+            logger.info(f"  Chunk {i+1}/{n_chunks}: {len(chunk_text)} chars (expect ~{expected_dur:.0f}s)...")
             t0 = time.time()
 
             best_path = None
@@ -184,10 +189,10 @@ def process_episode(episode_name, script_path):
                 actual_dur = info.duration
 
                 if actual_dur <= max_dur:
-                    log(f"    -> {actual_dur:.1f}s in {time.time() - t0:.0f}s")
+                    logger.info(f"    -> {actual_dur:.1f}s in {time.time() - t0:.0f}s")
                     break
                 else:
-                    log(f"    ⚠ {actual_dur:.1f}s TOO LONG (max {max_dur:.0f}s), retry seed={seed+1}")
+                    logger.warning(f"    {actual_dur:.1f}s TOO LONG (max {max_dur:.0f}s), retry seed={seed+1}")
                     if actual_dur < best_dur:
                         best_dur = actual_dur
                         # Keep this one as backup in case all retries fail
@@ -200,7 +205,7 @@ def process_episode(episode_name, script_path):
                 if best_path and best_path.exists():
                     import shutil as _sh
                     _sh.copy2(str(best_path), str(chunk_path))
-                    log(f"    ⚠ All {MAX_RETRIES} retries too long, using best ({best_dur:.1f}s)")
+                    logger.warning(f"    All {MAX_RETRIES} retries too long, using best ({best_dur:.1f}s)")
 
             chunk_paths.append(chunk_path)
 
@@ -215,11 +220,11 @@ def process_episode(episode_name, script_path):
             trimmed_chunks.append(trimmed)
 
         # Concatenate trimmed chunks
-        log(f"  Concatenating (trimmed {TRIM_S}s per chunk)...")
+        logger.info(f"  Concatenating (trimmed {TRIM_S}s per chunk)...")
         full_data = np.concatenate(trimmed_chunks)
         sf.write(str(full_wav), full_data, sr)
         info = sf.info(str(full_wav))
-        log(f"  Full: {info.duration:.1f}s in {time.time() - t_total:.0f}s")
+        logger.info(f"  Full: {info.duration:.1f}s in {time.time() - t_total:.0f}s")
 
         # Keep chunks for artifact investigation (don't delete)
         # They stay as _chunk_{voice}_{N}.wav in the segments dir
@@ -253,7 +258,7 @@ def process_episode(episode_name, script_path):
         ok = sum(1 for s in shots
                  if (seg_dir / f"shot_{s['id']:02d}_voice_{voice_name}.wav").exists()
                  and (seg_dir / f"shot_{s['id']:02d}_voice_{voice_name}.wav").stat().st_size > 1000)
-        log(f"  ✅ {ok}/{len(shots)} clips | {info.duration:.1f}s total")
+        logger.info(f"  ✅ {ok}/{len(shots)} clips | {info.duration:.1f}s total")
 
 
 def main():
@@ -266,21 +271,21 @@ def main():
     try:
         r = subprocess.run(["pgrep", "-f", "comfyui/main.py"], capture_output=True, text=True)
         if r.stdout.strip():
-            log("ERROR: ComfyUI running — kill it first")
+            logger.error("ComfyUI running — kill it first")
             sys.exit(1)
     except Exception:
         pass
 
     if args.episode:
         if args.episode not in EPISODES:
-            log(f"Unknown episode: {args.episode}. Available: {list(EPISODES.keys())}")
+            logger.info(f"Unknown episode: {args.episode}. Available: {list(EPISODES.keys())}")
             sys.exit(1)
         process_episode(args.episode, EPISODES[args.episode])
     else:
         for ep_name, ep_path in EPISODES.items():
             process_episode(ep_name, ep_path)
 
-    log("\n=== ALL DONE ===")
+    logger.info("\n=== ALL DONE ===")
 
 
 if __name__ == "__main__":

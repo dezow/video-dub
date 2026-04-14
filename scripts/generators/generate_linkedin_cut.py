@@ -19,8 +19,6 @@ Usage :
 """
 import argparse
 import json
-import os
-import signal
 import subprocess
 import sys
 import time
@@ -33,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from shared.asset_registry import AssetRegistry
-from shared.comfyui_client import ComfyUIClient
+from shared.comfyui_client import ComfyUIClient, stop_comfyui, ensure_comfyui
 from shared.ffmpeg_utils import (
     extract_last_frame, concat_segments, pad_audio,
     depad_video, replace_audio, replace_audio_per_segment,
@@ -45,36 +43,6 @@ PROJECTS_DIR = ROOT / "projects" / "linkedin_talking_selfie"
 VENV_QWEN = ROOT / ".venv_qwen_tts" / "bin" / "python"
 TTS_QWEN_CLONE = ROOT / "04_tts" / "tts_qwen_clone.py"
 
-
-def stop_comfyui():
-    try:
-        result = subprocess.run(["pgrep", "-f", "comfyui/main.py"],
-                                capture_output=True, text=True)
-        for pid in result.stdout.strip().split("\n"):
-            if pid:
-                os.kill(int(pid), signal.SIGTERM)
-        time.sleep(3)
-    except Exception:
-        pass
-
-
-def ensure_comfyui():
-    client = ComfyUIClient()
-    if client.is_running():
-        return
-    print("  [ComfyUI] Starting...")
-    subprocess.Popen(
-        ["python", "comfyui/main.py", "--listen", "127.0.0.1", "--port", "8188",
-         "--extra-model-paths-config", "comfyui/extra_model_paths.yaml"],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        cwd=str(ROOT),
-    )
-    for _ in range(60):
-        time.sleep(2)
-        if client.is_running():
-            print("  [ComfyUI] Ready")
-            return
-    raise RuntimeError("ComfyUI failed to start")
 
 
 def main():

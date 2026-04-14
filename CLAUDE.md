@@ -155,6 +155,7 @@ ALL models in `workspace/.cache/`:
 - **No text in image prompts** — text/labels/words are ALWAYS hallucinated by Flux/Klein. Digits (1, 2, 3) are OK.
 - **No clocks in image prompts** — clock hands are always hallucinated. Use hourglasses or calendars instead.
 - **GPU exclusivity** — never launch GPU tasks (TTS, ComfyUI) in background without explicit permission. Kill ComfyUI before TTS, and vice versa.
+- **NEVER generate assets outside the pipeline** — ALL image generation MUST go through `generate_images_fe.py`, ALL audio through `clone_icl_all.py`. NEVER call ComfyUI API or TTS subprocess directly without updating the corresponding manifest. The manifest `n_shots` MUST equal the actual file count on disk, not just the batch count.
 
 ## LINEAGE (CRITICAL — read this every time)
 
@@ -186,9 +187,10 @@ ALL models in `workspace/.cache/`:
 - Never generate with stale prompts/parameters
 
 ### After EVERY generation:
-- Save/update the manifest
+- Save/update the manifest — `n_shots` MUST equal actual file count on disk (glob), NOT the batch counter
 - Verify the output exists and has reasonable size
 - Log what was generated in the batch log
+- **NEVER** generate images/audio outside the pipeline scripts (`generate_images_fe.py`, `clone_icl_all.py`). Direct API calls break lineage.
 
 ## Brick → Orchestrator Contract
 

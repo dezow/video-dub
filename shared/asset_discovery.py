@@ -90,9 +90,10 @@ def _version_sort_key(version_str: str) -> tuple:
 class AssetDiscovery:
     """Unified asset discovery for any project type."""
 
-    def __init__(self, project_id: str, script_name: str):
+    def __init__(self, project_id: str, script_name: str, *, strict: bool = True):
         self.project_id = project_id
         self.script_name = script_name
+        self._strict = strict
         self.pdir = PROJECTS_DIR / project_id
 
         # Load config
@@ -121,6 +122,17 @@ class AssetDiscovery:
         ]:
             if path.exists():
                 return json.loads(path.read_text(encoding="utf-8"))
+        if self._strict:
+            checked = ", ".join(str(p) for p in [
+                self.pdir / "scripts" / f"{self.script_name}.json",
+                self.pdir / "scripts" / f"script_{self.script_name}.json",
+                self.pdir / f"script_{self.script_name}.json",
+                self.pdir / f"{self.script_name}.json",
+            ])
+            raise FileNotFoundError(
+                f"No script found for {self.project_id}/{self.script_name}. "
+                f"Checked: {checked}"
+            )
         return {}
 
     def _find_assets_dir(self) -> Path:

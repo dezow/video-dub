@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from shared.asset_registry import AssetRegistry
-from shared.comfyui_client import ComfyUIClient
+from shared.comfyui_client import ComfyUIClient, stop_comfyui, ensure_comfyui
 from shared.ffmpeg_utils import extract_last_frame, concat_segments, pad_audio_start
 from shared.workflow_builder import LTXWorkflowBuilder
 
@@ -85,40 +85,6 @@ def generate_tts_xtts2(client: ComfyUIClient, text: str,
     client.extract_audio(result, "2", output_path, filename_prefix="linkedin_tts")
     return output_path
 
-
-def stop_comfyui():
-    """Stop ComfyUI to free VRAM for Qwen3 subprocess."""
-    import signal, os as _os, time
-    try:
-        result = subprocess.run(["pgrep", "-f", "comfyui/main.py"],
-                                capture_output=True, text=True)
-        for pid in result.stdout.strip().split("\n"):
-            if pid:
-                _os.kill(int(pid), signal.SIGTERM)
-        time.sleep(3)
-    except Exception:
-        pass
-
-
-def ensure_comfyui():
-    """Start ComfyUI if not running."""
-    import time
-    client = ComfyUIClient()
-    if client.is_running():
-        return
-    print("  [ComfyUI] Starting...")
-    subprocess.Popen(
-        ["python", "comfyui/main.py", "--listen", "127.0.0.1", "--port", "8188",
-         "--extra-model-paths-config", "comfyui/extra_model_paths.yaml"],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        cwd=str(ROOT),
-    )
-    for _ in range(60):
-        time.sleep(2)
-        if client.is_running():
-            print("  [ComfyUI] Ready")
-            return
-    raise RuntimeError("ComfyUI failed to start")
 
 
 def main():

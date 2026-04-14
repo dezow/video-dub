@@ -13,7 +13,10 @@ Usage :
     client.queue_audio(prompt, "2", output_path, filename_prefix="orch_dubbed")
 """
 import json
+import os
 import shutil
+import signal
+import subprocess
 import time
 from pathlib import Path
 
@@ -203,3 +206,38 @@ class ComfyUIClient:
         COMFYUI_INPUT.mkdir(parents=True, exist_ok=True)
         shutil.copy2(str(file_path), str(COMFYUI_INPUT / name))
         return name
+
+
+# ── Module-level helpers (shared across scripts) ─────────────────────────────
+
+def stop_comfyui(wait: float = 3.0):
+    """Stop ComfyUI to free VRAM for other GPU tasks."""
+    try:
+        result = subprocess.run(["pgrep", "-f", "comfyui/main.py"],
+                                capture_output=True, text=True)
+        for pid in result.stdout.strip().split("\n"):
+            if pid:
+                os.kill(int(pid), signal.SIGTERM)
+        time.sleep(wait)
+    except Exception:
+        pass
+
+
+def ensure_comfyui(timeout: int = 120):
+    """Start ComfyUI if not running, wait until ready."""
+    client = ComfyUIClient()
+    if client.is_running():
+        return
+    print("  [ComfyUI] Starting...")
+    subprocess.Popen(
+        ["python", "comfyui/main.py", "--listen", "127.0.0.1", "--port", "8188",
+         "--extra-model-paths-config", "comfyui/extra_model_paths.yaml"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        cwd=str(ROOT),
+    )
+    for _ in range(timeout // 2):
+        time.sleep(2)
+        if client.is_running():
+            print("  [ComfyUI] Ready")
+            return
+    raise RuntimeError("ComfyUI failed to start")

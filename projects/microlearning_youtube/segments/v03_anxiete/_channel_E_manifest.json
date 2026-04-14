@@ -11,6 +11,7 @@
   "resolution": "1024x576",
   "prompt_field": "flux_prompt_E",
   "episode": "v03_anxiete",
-  "n_shots": 2,
-  "generated_at": "2026-04-13T21:30:45.244157"
+  "n_shots": 31,
+  "generated_at": "2026-04-14T12:00:00.000000",
+  "notes": "Updated n_shots from 2 to 31 to match actual files on disk (audit 14/04/2026)"
 }

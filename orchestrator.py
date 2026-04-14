@@ -794,7 +794,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
                 reference_image=emi_ref_image,
                 pose_source=emi_pose_source,
                 pose_reference_video=emi_pose_video,
-                original_video=str(input_path),
+                original_video=video_path,
                 x_position=emi_x,
                 y_position=emi_y,
                 scale_pct=emi_scale_pct,
@@ -920,7 +920,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
             first_label, first_video = rendered_videos_xn[0]
             r = mods["xn"].compose(
                 video_path=first_video,
-                driving_video=str(input_path),
+                driving_video=video_path,
                 job_id=job_id,
                 reference_image=xn_ref_image,
                 audio_path=state["tts"]["audio_path"],

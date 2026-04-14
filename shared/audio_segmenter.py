@@ -111,11 +111,21 @@ def _match_shots_to_words(shots: list[dict], words: list[dict]) -> list[ShotTimi
     shot_word_counts = [len(_normalize_text(s["text"])) for s in shots]
     total_script_words = sum(shot_word_counts) or 1
 
-    # Allocate Whisper words proportionally
+    # Allocate Whisper words proportionally with bounds safety
     cursor = 0
     for i, shot in enumerate(shots):
-        proportion = shot_word_counts[i] / total_script_words
-        n_words_budget = max(1, round(proportion * total_words))
+        is_last = (i == len(shots) - 1)
+
+        if is_last:
+            # Last shot absorbs all remaining words to avoid overflow
+            n_words_budget = max(1, total_words - cursor)
+        else:
+            proportion = shot_word_counts[i] / total_script_words
+            n_words_budget = max(1, round(proportion * total_words))
+            # Clamp: ensure we leave at least 1 word for each remaining shot
+            remaining_shots = len(shots) - i - 1
+            max_budget = total_words - cursor - remaining_shots
+            n_words_budget = min(n_words_budget, max(1, max_budget))
 
         start_idx = min(cursor, total_words - 1)
         end_idx = min(cursor + n_words_budget - 1, total_words - 1)
