@@ -321,41 +321,51 @@ def main():
         for w_msg in warn_segment(raw_info.duration, text, n_characters=1):
             print(f"    ⚠ {w_msg}")
 
-        # Choose input frame — ALWAYS use the speaker's dedicated image (no relay-frame)
-        # Each line must show the CORRECT speaker, not the previous one
+        # Choose input frame — use the SAME image the viewer shows for this shot
+        # Priority: 1) scene image matching this shot, 2) line-specific, 3) speaker portrait
         if is_split:
-            if current_frame is None:
-                current_frame = split_master
-                print(f"    Image: {split_master.name} (split master)")
-            else:
-                # In split mode, always use the full master frame
-                current_frame = split_master
-                print(f"    Image: {split_master.name} (split)")
+            current_frame = split_master
+            print(f"    Image: {split_master.name} (split)")
         else:
-            # ALWAYS use the speaker's portrait — never relay-frame
-            if speaker_id in speaker_images and speaker_images[speaker_id].exists():
-                current_frame = speaker_images[speaker_id]
-                print(f"    Image: {current_frame.name} ({speaker['name']})")
-            else:
-                # Fallback: try line-specific image
+            found_image = False
+            # 1) Scene-based image (what the viewer displays)
+            scene_id = line.get("scene_id", 0)
+            if scene_id:
+                for suffix in ["_A", ""]:
+                    scene_img = segments_dir / f"scene_{scene_id:02d}{suffix}.png"
+                    if scene_img.exists():
+                        current_frame = scene_img
+                        print(f"    Image: {scene_img.name} (scene {scene_id})")
+                        found_image = True
+                        break
+            # 2) Per-line image
+            if not found_image:
                 line_img = segments_dir / f"line_{i:03d}_{speaker_id}_A.png"
                 if line_img.exists():
                     current_frame = line_img
                     print(f"    Image: {line_img.name} (per-line)")
-                elif current_frame is None:
-                    current_frame = list(speaker_images.values())[0]
-                    print(f"    Image: {current_frame.name} (fallback)")
+                    found_image = True
+            # 3) Speaker portrait fallback
+            if not found_image:
+                if speaker_id in speaker_images and speaker_images[speaker_id].exists():
+                    current_frame = speaker_images[speaker_id]
+                    print(f"    Image: {current_frame.name} (portrait)")
+                    found_image = True
+            if not found_image and current_frame is None:
+                print(f"    ⚠ NO IMAGE FOUND for shot {i+1}")
 
-        # Build LTX prompt
-        image_context = speaker.get("image_prompt", "")
-        if image_context:
+        # Build LTX prompt — use scene-specific ltx_prompt from script if available
+        scene_id = line.get("scene_id", 0)
+        scene_data = {sc["scene_id"]: sc for sc in script.get("scenes", [])}.get(scene_id, {})
+        scene_ltx = scene_data.get("ltx_prompt", "")
+        if scene_ltx:
+            ltx_prompt = scene_ltx
+        else:
             ltx_prompt = (
                 f"{speaker['name']} speaks directly to camera in this scene. "
                 f"{ltx_prompt_base} "
                 f"{LTX_LIPSYNC_SUFFIX}"
             )
-        else:
-            ltx_prompt = f"Character speaks to camera.{LTX_LIPSYNC_SUFFIX}"
 
         # Free VRAM before LTX
         client.free_memory()
