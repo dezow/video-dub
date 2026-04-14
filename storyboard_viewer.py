@@ -108,6 +108,7 @@ body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMac
 /* ── Variant cards (images/videos in a row) ────────────── */
 .variants-row { display: flex; gap: 4px; padding: 6px; overflow-x: auto; }
 body.microlearning .variant-card { width: 288px; }
+body.episode .variant-card { width: 220px; }
 .variant-card { flex: 0 0 auto; width: 180px; border-radius: 6px; overflow: hidden; transition: border 0.2s, box-shadow 0.2s, opacity 0.2s; position: relative; border: 3px solid transparent; display: flex; flex-direction: column; }
 .variant-card.variant-new { border: 4px solid #d4a017; box-shadow: 0 0 8px rgba(212,160,23,0.4); }
 .variant-card.variant-approved { border: 4px solid #22c55e; box-shadow: 0 0 10px rgba(34,197,94,0.5); }
@@ -1035,7 +1036,7 @@ def generate_page_html(project_id: str, script_name: str) -> str:
 <html lang="fr"><head><meta charset="UTF-8">
 <title>{title} — {script_title}</title>
 <style>{_css()}</style>
-</head><body class="{'microlearning' if is_microlearning else ''}">
+</head><body class="{'microlearning' if is_microlearning else 'episode'}">
 <div class="top-bar">
   <a href="/">Index</a>
   <a href="/status">Status</a>
