@@ -119,14 +119,17 @@ body.episode .variant-card { width: 220px; }
 .zoom-badge { position: absolute; top: 3px; right: 3px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.55em; font-weight: 700; padding: 1px 5px; border-radius: 3px; z-index: 2; pointer-events: none; display: none; }
 
 /* ── Free/Archives sidebar ────────────────────────────── */
-#free-sidebar { position: fixed; right: 0; top: 40px; width: 180px; height: calc(100vh - 40px); background: #0d1117; border-left: 2px solid #30363d; overflow-y: auto; z-index: 100; padding: 8px; display: none; }
+#free-sidebar { position: fixed; right: 0; top: 40px; width: 45vw; max-width: 900px; height: calc(100vh - 40px); background: #0d1117; border-left: 2px solid #30363d; overflow-y: auto; z-index: 100; padding: 10px; display: none; }
 body.has-free-sidebar #free-sidebar { display: block; }
-body.has-free-sidebar .main-content { margin-right: 190px; }
-#free-sidebar h3 { color: #58a6ff; font-size: 0.75em; margin: 0 0 8px 0; }
-#free-sidebar .free-img { width: 100%; margin-bottom: 6px; border-radius: 4px; cursor: grab; border: 2px solid transparent; transition: border 0.2s; }
+body.has-free-sidebar .main-content { margin-right: calc(45vw + 10px); }
+#free-sidebar h3 { color: #58a6ff; font-size: 0.85em; margin: 0 0 6px 0; }
+#free-sidebar .char-group { margin-bottom: 10px; }
+#free-sidebar .char-group-title { color: #c9d1d9; font-size: 0.65em; font-weight: 700; margin-bottom: 4px; padding: 2px 6px; background: #161b22; border-radius: 3px; display: inline-block; }
+#free-sidebar .char-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+#free-sidebar .free-img { width: 100px; height: auto; border-radius: 4px; cursor: grab; border: 2px solid transparent; transition: border 0.2s; }
 #free-sidebar .free-img:hover { border-color: #58a6ff; }
 #free-sidebar .free-img.dragging { opacity: 0.4; }
-#free-sidebar .free-label { font-size: 0.5em; color: #6e7681; text-align: center; margin-bottom: 4px; }
+#free-sidebar .free-label { font-size: 0.45em; color: #6e7681; text-align: center; width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .shot-panel.drop-target { outline: 3px dashed #58a6ff; outline-offset: -3px; background: rgba(88,166,255,0.05); }
 .assign-confirm { display: none; position: absolute; bottom: 4px; right: 4px; background: #238636; color: #fff; border: none; padding: 4px 10px; border-radius: 4px; font-size: 0.65em; cursor: pointer; z-index: 5; }
 .assign-confirm:hover { background: #2ea043; }
@@ -1381,18 +1384,60 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     free_files = [f for f in archive_files if f.name not in used_files]
 
     if free_files:
-        sidebar_html = '<div id="free-sidebar"><h3>&#128230; Free / Archives</h3>'
+        # Group by character (extract from filename: scene_NN_A.png → use script scene speaker)
+        # Also group _archive files by detected character from filename content
+        char_groups = {}
         for f in free_files:
-            rel = os.path.relpath(f, ROOT)
-            try:
-                _mtime = int(os.path.getmtime(f))
-            except OSError:
-                _mtime = 0
-            sidebar_html += (
-                f'<img class="free-img" src="/{rel}?t={_mtime}" draggable="true" '
-                f'data-rel="{rel}" data-name="{f.name}" loading="lazy">'
-                f'<div class="free-label">{f.name}</div>'
-            )
+            # Try to detect character from filename or path
+            fname = f.name.lower()
+            detected = "Autres"
+            for char_name in ["grenadine", "fraise", "avocat", "mangue", "citron", "cerise"]:
+                if char_name in fname:
+                    detected = char_name.capitalize()
+                    break
+            if detected == "Autres" and "scene_" in fname:
+                # Try to match scene to script speaker
+                import re as _re
+                m = _re.search(r"scene_(\d+)", fname)
+                if m:
+                    scene_num = int(m.group(1))
+                    script_path = disco.pdir / f"script_{disco.script_name}.json"
+                    if script_path.exists():
+                        try:
+                            _scr = json.loads(script_path.read_text(encoding="utf-8"))
+                            for sc in _scr.get("scenes", []):
+                                if sc["scene_id"] == scene_num and sc.get("lines"):
+                                    detected = sc["lines"][0]["speaker"].capitalize()
+                                    break
+                        except Exception:
+                            pass
+            if detected not in char_groups:
+                char_groups[detected] = []
+            char_groups[detected].append(f)
+
+        sidebar_html = '<div id="free-sidebar"><h3>&#128230; Free / Archives</h3>'
+        # Character color map
+        char_colors = {"Grenadine": "#8b0000", "Fraise": "#ff6b6b", "Avocat": "#4ecdc4",
+                       "Mangue": "#f59e0b", "Citron": "#ffe66d", "Cerise": "#a78bfa", "Autres": "#6e7681"}
+        for char_name in ["Grenadine", "Fraise", "Avocat", "Mangue", "Citron", "Cerise", "Autres"]:
+            files = char_groups.get(char_name, [])
+            if not files:
+                continue
+            color = char_colors.get(char_name, "#6e7681")
+            sidebar_html += f'<div class="char-group"><span class="char-group-title" style="border-left:3px solid {color};color:{color};">{char_name} ({len(files)})</span><div class="char-grid">'
+            for f in files:
+                rel = os.path.relpath(f, ROOT)
+                try:
+                    _mtime = int(os.path.getmtime(f))
+                except OSError:
+                    _mtime = 0
+                sidebar_html += (
+                    f'<div style="text-align:center;">'
+                    f'<img class="free-img" src="/{rel}?t={_mtime}" draggable="true" '
+                    f'data-rel="{rel}" data-name="{f.name}" loading="lazy">'
+                    f'<div class="free-label">{f.name}</div></div>'
+                )
+            sidebar_html += '</div></div>'
         sidebar_html += '</div>'
         html += sidebar_html
         # Add has-free-sidebar class to body via JS

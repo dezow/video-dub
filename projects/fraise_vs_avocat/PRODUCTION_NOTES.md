@@ -26,7 +26,8 @@ Tele-realite dramatique entre fruits anthropomorphes 3D style Pixar. Format vert
 
 ### Avocat — Le Player
 - **Age** : 27 ans
-- **Apparence** : avocat en blouson cuir clous or, chaine epaisse, lunettes aviateur, dent or. Thick muscular arms, wide chest.
+- **Apparence** : avocat vert fonce, marque brune plate sur le front (NE PAS decrire comme "pit" ou "noyau visible" = hallucination de nez par Flux). Blouson cuir clous or, chaine epaisse, lunettes aviateur, dent or. Thick muscular arms, wide chest.
+- **ANTI-HALLUCINATION** : Dans les prompts image, decrire la marque comme "a flat circular brown marking on the forehead like a natural birthmark" — JAMAIS "pit visible" ou "round brown pit" qui genere un gros nez.
 - **Voix** : homme fin 20aine, grave charmeuse, manipulatrice, calme, lent (seed 300, temp 1.0)
 - **Catchphrases** : "Restez smooth, restez cremeux", "Mon guacamole attire toutes les tortillas", "C'est pas d'ma faute si j'suis onctueux"
 - **Vocabulaire double-sens** : noyau, cremeux, onctueux, guacamole, mur, ecraser, tartiner, lisse
