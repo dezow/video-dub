@@ -1454,11 +1454,30 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     other_ep_images = {}  # char_name -> [files from other eps]
     ep_match = re.match(r"(s\d+e\d+)", disco.script_name)
     current_ep = ep_match.group(1) if ep_match else disco.script_name
+    # Load tracking for other episodes to check which images are "free" (rejected/replaced)
+    _full_tracking = tracking  # already loaded
     for ep_dir in sorted(disco.pdir.glob("segments/s01e*")):
         ep_name = ep_dir.name
         if ep_name == current_ep or ep_name.endswith("_vB") or "_option" in ep_name:
             continue
+        # Only include images that have been REJECTED or where another variant was SELECTED
+        _other_ep_trk = _full_tracking.get("episodes", {}).get(ep_name, {}).get("lines", {})
         for img_file in sorted(ep_dir.glob("scene_*_*.png")):
+            # Check if this image's scene has a rejected verdict or another selection
+            _m = re.search(r"scene_(\d+)_([A-C])", img_file.name)
+            if _m:
+                _scene_num = int(_m.group(1))
+                _channel = _m.group(2)
+                # Find the line index for this scene (approximate: scene_id - 1)
+                _line_key = str(_scene_num - 1)
+                _line_trk = _other_ep_trk.get(_line_key, {})
+                _verdict = _line_trk.get(f"verdict_{_channel}_image", "")
+                _selected = _line_trk.get("selected_image", "")
+                # Only show as free if: rejected, OR another channel was selected (this one is spare)
+                if not _verdict and not _selected:
+                    continue  # No verdict = not yet reviewed = not available
+                if _verdict == "approved" and _selected == _channel:
+                    continue  # This is the active approved image = not free
             fname = img_file.name.lower()
             detected_char = "Autres"
             # Detect character from image_prompt content
@@ -1537,121 +1556,137 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
         html += sidebar_html
         html += '<script>document.body.classList.add("has-free-sidebar");</script>'
 
-        # Drag & drop JS for assigning free images to shots
-        html += """<script>
-(function() {
-  // Drag from sidebar
-  document.querySelectorAll('#free-sidebar .free-img').forEach(img => {
-    img.addEventListener('dragstart', e => {
+        # Sidebar interaction JS — click-to-select + click-to-assign (more reliable than drag & drop)
+        _js_project = project_id.replace("'", "\\'")
+        _js_episode = script_name.replace("'", "\\'")
+        html += f"""<script>
+(function() {{
+  let selectedFreeImg = null;
+  const PROJECT = '{_js_project}';
+  const EPISODE = '{_js_episode}';
+
+  // Click free image to select it
+  document.querySelectorAll('#free-sidebar .free-img').forEach(img => {{
+    img.addEventListener('click', e => {{
+      e.stopPropagation();
+      if (selectedFreeImg) selectedFreeImg.style.outline = '';
+      if (selectedFreeImg === img) {{ selectedFreeImg = null; return; }}
+      selectedFreeImg = img;
+      img.style.outline = '3px solid #58a6ff';
+      // Also enable drag
+    }});
+    img.setAttribute('draggable', 'true');
+    img.addEventListener('dragstart', e => {{
       e.dataTransfer.setData('text/plain', img.dataset.rel);
       img.classList.add('dragging');
-    });
-    img.addEventListener('dragend', e => { img.classList.remove('dragging'); });
-  });
+    }});
+    img.addEventListener('dragend', e => {{ img.classList.remove('dragging'); }});
+  }});
 
-  // Drop on shot panels
-  document.querySelectorAll('.shot-panel').forEach(panel => {
-    panel.addEventListener('dragover', e => { e.preventDefault(); panel.classList.add('drop-target'); });
-    panel.addEventListener('dragleave', e => { panel.classList.remove('drop-target'); });
-    panel.addEventListener('drop', e => {
+  // Click shot panel to assign selected free image (or drop)
+  document.querySelectorAll('.shot-panel').forEach(panel => {{
+    // Click to assign
+    panel.addEventListener('click', e => {{
+      if (!selectedFreeImg) return;
+      if (e.target.closest('.variant-btn, .reject-all-btn, button, select')) return;
+      const rel = selectedFreeImg.dataset.rel;
+      const line = panel.dataset.line;
+      if (!confirm('Assigner ' + selectedFreeImg.dataset.name + ' au shot #' + (parseInt(line)+1) + ' ?')) return;
+      fetch('/api/assign-free-image', {{
+        method: 'POST',
+        headers: {{'Content-Type': 'application/json'}},
+        body: JSON.stringify({{project: PROJECT, episode: EPISODE, line: line, image_rel: rel}})
+      }}).then(r => r.json()).then(d => {{
+        if (d.ok) {{
+          const row = panel.querySelector('.variants-row');
+          if (row) {{
+            const card = document.createElement('div');
+            card.className = 'variant-card variant-new';
+            card.innerHTML = '<div class="variant-label">F</div><img src="/' + rel + '" style="width:100%">';
+            row.appendChild(card);
+          }}
+          selectedFreeImg.style.display = 'none';
+          selectedFreeImg = null;
+        }}
+      }});
+    }});
+    // Drag & drop support
+    panel.addEventListener('dragover', e => {{ e.preventDefault(); panel.classList.add('drop-target'); }});
+    panel.addEventListener('dragleave', e => {{ panel.classList.remove('drop-target'); }});
+    panel.addEventListener('drop', e => {{
       e.preventDefault();
       panel.classList.remove('drop-target');
-      const imgRel = e.dataTransfer.getData('text/plain');
-      if (!imgRel) return;
+      const rel = e.dataTransfer.getData('text/plain');
+      if (!rel) return;
+      const line = panel.dataset.line;
+      if (!confirm('Assigner cette image au shot #' + (parseInt(line)+1) + ' ?')) return;
+      fetch('/api/assign-free-image', {{
+        method: 'POST',
+        headers: {{'Content-Type': 'application/json'}},
+        body: JSON.stringify({{project: PROJECT, episode: EPISODE, line: line, image_rel: rel}})
+      }}).then(r => r.json()).then(d => {{
+        if (d.ok) {{
+          const row = panel.querySelector('.variants-row');
+          if (row) {{
+            const card = document.createElement('div');
+            card.className = 'variant-card variant-new';
+            card.innerHTML = '<div class="variant-label">F</div><img src="/' + rel + '" style="width:100%">';
+            row.appendChild(card);
+          }}
+          const sideImg = document.querySelector('#free-sidebar .free-img[data-rel="' + rel + '"]');
+          if (sideImg) sideImg.style.display = 'none';
+        }}
+      }});
+    }});
+  }});
 
-      // Show preview + confirm button
-      let preview = panel.querySelector('.assign-preview');
-      let btn = panel.querySelector('.assign-confirm');
-      if (!preview) {
-        preview = document.createElement('img');
-        preview.className = 'assign-preview';
-        panel.style.position = 'relative';
-        panel.appendChild(preview);
-        btn = document.createElement('button');
-        btn.className = 'assign-confirm';
-        btn.textContent = 'Confirmer';
-        panel.appendChild(btn);
-      }
-      preview.src = '/' + imgRel;
-      preview.style.display = 'block';
-      btn.style.display = 'block';
-      btn.dataset.imgRel = imgRel;
-      btn.dataset.line = panel.dataset.line;
+  // Collapse character groups
+  document.querySelectorAll('#free-sidebar .char-group-title').forEach(t => {{
+    t.addEventListener('click', () => t.parentElement.classList.toggle('collapsed'));
+  }});
+  document.querySelectorAll('#free-sidebar .char-group-title').forEach(t => {{
+    if (t.textContent.includes('Autres')) t.parentElement.classList.add('collapsed');
+  }});
 
-      btn.onclick = function() {
-        const line = btn.dataset.line;
-        const rel = btn.dataset.imgRel;
-        fetch('/api/assign-free-image', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({project: '""" + project_id + """', episode: '""" + script_name + """', line: line, image_rel: rel})
-        }).then(r => r.json()).then(d => {
-          if (d.ok) {
-            // Update the first variant card image
-            const row = panel.querySelector('.variants-row');
-            if (row) {
-              const firstCard = row.querySelector('.variant-card img');
-              if (firstCard) firstCard.src = '/' + rel;
-            }
-            preview.style.display = 'none';
-            btn.style.display = 'none';
-            // Remove from sidebar
-            const sideImg = document.querySelector('#free-sidebar .free-img[data-rel="' + rel + '"]');
-            if (sideImg) { sideImg.nextElementSibling.remove(); sideImg.remove(); }
-          }
-        });
-      };
-    });
-  });
-  // Trash zone: drag free images to deprecate
-    // Collapse toggle for character groups
-  document.querySelectorAll('#free-sidebar .char-group-title').forEach(title => {
-    title.addEventListener('click', () => {
-      title.parentElement.classList.toggle('collapsed');
-    });
-  });
-  // Collapse "Autres" by default
-  document.querySelectorAll('#free-sidebar .char-group-title').forEach(title => {
-    if (title.textContent.includes('Autres')) title.parentElement.classList.add('collapsed');
-  });
-
+  // Trash zone
   const trash = document.getElementById('free-trash');
-  if (trash) {
-    trash.addEventListener('dragover', e => { e.preventDefault(); trash.classList.add('drag-over'); });
-    trash.addEventListener('dragleave', e => { trash.classList.remove('drag-over'); });
-    trash.addEventListener('drop', e => {
+  if (trash) {{
+    trash.addEventListener('dragover', e => {{ e.preventDefault(); trash.classList.add('drag-over'); }});
+    trash.addEventListener('dragleave', () => trash.classList.remove('drag-over'));
+    trash.addEventListener('drop', e => {{
       e.preventDefault();
       trash.classList.remove('drag-over');
-      const imgRel = e.dataTransfer.getData('text/plain');
-      if (!imgRel) return;
-      fetch('/api/deprecate-image', {
+      const rel = e.dataTransfer.getData('text/plain');
+      if (!rel) return;
+      fetch('/api/deprecate-image', {{
         method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({project: '""" + project_id + """', episode: '""" + script_name + """', image_rel: imgRel})
-      }).then(r => r.json()).then(d => {
-        if (d.ok) {
-          // Move image visually to trash zone
-          const sideImg = document.querySelector('#free-sidebar .free-img[data-rel="' + imgRel + '"]');
-          if (sideImg) {
-            sideImg.style.width = '60px';
-            sideImg.style.opacity = '0.35';
-            sideImg.style.filter = 'grayscale(0.7)';
-            const label = sideImg.nextElementSibling;
-            if (label && label.classList.contains('free-label')) label.remove();
-            const wrapper = sideImg.parentElement;
-            if (!trash.querySelector('.deprecated-grid')) {
-              const grid = document.createElement('div');
-              grid.className = 'deprecated-grid';
-              trash.appendChild(grid);
-            }
-            trash.querySelector('.deprecated-grid').appendChild(sideImg);
-            if (wrapper && wrapper.children.length === 0) wrapper.remove();
-          }
-        }
-      });
-    });
-  }
-})();
+        headers: {{'Content-Type': 'application/json'}},
+        body: JSON.stringify({{project: PROJECT, episode: EPISODE, image_rel: rel}})
+      }}).then(r => r.json()).then(d => {{
+        if (d.ok) {{
+          const img = document.querySelector('#free-sidebar .free-img[data-rel="' + rel + '"]');
+          if (img) {{ img.style.width='50px'; img.style.opacity='0.3'; img.style.filter='grayscale(0.7)'; trash.appendChild(img); }}
+        }}
+      }});
+    }});
+    // Click to deprecate selected
+    trash.addEventListener('click', () => {{
+      if (!selectedFreeImg) return;
+      const rel = selectedFreeImg.dataset.rel;
+      fetch('/api/deprecate-image', {{
+        method: 'POST',
+        headers: {{'Content-Type': 'application/json'}},
+        body: JSON.stringify({{project: PROJECT, episode: EPISODE, image_rel: rel}})
+      }}).then(r => r.json()).then(d => {{
+        if (d.ok) {{
+          selectedFreeImg.style.width='50px'; selectedFreeImg.style.opacity='0.3';
+          selectedFreeImg.style.filter='grayscale(0.7)'; selectedFreeImg.style.outline='';
+          trash.appendChild(selectedFreeImg); selectedFreeImg = null;
+        }}
+      }});
+    }});
+  }}
+}})();
 </script>"""
 
     # ── Orphan images (images on disk with no matching shot in script) ──

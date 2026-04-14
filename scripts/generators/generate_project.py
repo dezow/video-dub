@@ -321,22 +321,30 @@ def main():
         for w_msg in warn_segment(raw_info.duration, text, n_characters=1):
             print(f"    ⚠ {w_msg}")
 
-        # Choose input frame
+        # Choose input frame — ALWAYS use the speaker's dedicated image (no relay-frame)
+        # Each line must show the CORRECT speaker, not the previous one
         if is_split:
-            # Split mode: use master composite or relay-frame composite
             if current_frame is None:
                 current_frame = split_master
                 print(f"    Image: {split_master.name} (split master)")
             else:
-                print(f"    Image: relay-frame (split)")
-        elif speaker_id != prev_speaker and speaker_id in speaker_images and speaker_images[speaker_id].exists():
-            current_frame = speaker_images[speaker_id]
-            print(f"    Image: {current_frame.name} (speaker change)")
-        elif current_frame is None:
-            current_frame = speaker_images.get(speaker_id, list(speaker_images.values())[0])
-            print(f"    Image: {current_frame.name} (initial)")
+                # In split mode, always use the full master frame
+                current_frame = split_master
+                print(f"    Image: {split_master.name} (split)")
         else:
-            print(f"    Image: relay-frame")
+            # ALWAYS use the speaker's portrait — never relay-frame
+            if speaker_id in speaker_images and speaker_images[speaker_id].exists():
+                current_frame = speaker_images[speaker_id]
+                print(f"    Image: {current_frame.name} ({speaker['name']})")
+            else:
+                # Fallback: try line-specific image
+                line_img = segments_dir / f"line_{i:03d}_{speaker_id}_A.png"
+                if line_img.exists():
+                    current_frame = line_img
+                    print(f"    Image: {line_img.name} (per-line)")
+                elif current_frame is None:
+                    current_frame = list(speaker_images.values())[0]
+                    print(f"    Image: {current_frame.name} (fallback)")
 
         # Build LTX prompt
         image_context = speaker.get("image_prompt", "")
