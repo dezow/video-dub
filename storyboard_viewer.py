@@ -126,10 +126,14 @@ body.has-free-sidebar .main-content { margin-right: calc(45vw + 10px); }
 #free-sidebar .char-group { margin-bottom: 10px; }
 #free-sidebar .char-group-title { color: #c9d1d9; font-size: 0.65em; font-weight: 700; margin-bottom: 4px; padding: 2px 6px; background: #161b22; border-radius: 3px; display: inline-block; }
 #free-sidebar .char-grid { display: flex; flex-wrap: wrap; gap: 4px; }
-#free-sidebar .free-img { width: 100px; height: auto; border-radius: 4px; cursor: grab; border: 2px solid transparent; transition: border 0.2s; }
+#free-sidebar .free-img { width: 140px; height: auto; border-radius: 4px; cursor: grab; border: 2px solid transparent; transition: border 0.2s; }
 #free-sidebar .free-img:hover { border-color: #58a6ff; }
 #free-sidebar .free-img.dragging { opacity: 0.4; }
-#free-sidebar .free-label { font-size: 0.45em; color: #6e7681; text-align: center; width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#free-sidebar .free-label { font-size: 0.45em; color: #6e7681; text-align: center; width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#free-sidebar .trash-zone { min-height: 60px; border: 2px dashed #484f58; border-radius: 8px; margin: 10px 0; display: flex; align-items: center; justify-content: center; color: #484f58; font-size: 0.7em; transition: border-color 0.2s, background 0.2s; }
+#free-sidebar .trash-zone.drag-over { border-color: #ef4444; background: rgba(239,68,68,0.1); color: #ef4444; }
+#free-sidebar .trash-zone .deprecated-grid { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px; }
+#free-sidebar .trash-zone .free-img { width: 60px; opacity: 0.35; filter: grayscale(0.7); }
 .shot-panel.drop-target { outline: 3px dashed #58a6ff; outline-offset: -3px; background: rgba(88,166,255,0.05); }
 .assign-confirm { display: none; position: absolute; bottom: 4px; right: 4px; background: #238636; color: #fff; border: none; padding: 4px 10px; border-radius: 4px; font-size: 0.65em; cursor: pointer; z-index: 5; }
 .assign-confirm:hover { background: #2ea043; }
@@ -1370,18 +1374,28 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     if archive_dir.exists():
         archive_files += sorted(archive_dir.glob("*.png"))
 
-    # Exclude images already assigned to shots via tracking
+    # Exclude images currently used by ANY shot (via get_images)
     used_files = set()
+    for si, shot in enumerate(shots):
+        shot_images = disco.get_images(si + 1)
+        for ch_imgs in shot_images.values():
+            for img_asset in ch_imgs:
+                used_files.add(img_asset.path.name)
+    # Also exclude explicitly assigned free images
     _ep_trk = tracking.get("episodes", {}).get(tracking_episode, {})
     for line_key, line_data in _ep_trk.get("lines", {}).items():
         assigned = line_data.get("assigned_free_image", "")
         if assigned:
             used_files.add(Path(assigned).name)
-    # Also exclude line_* images that are already used as shot images
-    for f in disco.assets_dir.glob("line_*_*.png"):
-        used_files.add(f.name)
+    # Also check deprecated images
+    deprecated_files = set()
+    for line_key, line_data in _ep_trk.get("lines", {}).items():
+        dep = line_data.get("deprecated_images", [])
+        for d in dep:
+            deprecated_files.add(Path(d).name)
 
-    free_files = [f for f in archive_files if f.name not in used_files]
+    free_files = [f for f in archive_files if f.name not in used_files and f.name not in deprecated_files]
+    dep_files = [f for f in archive_files if f.name in deprecated_files]
 
     if free_files:
         # Group by character (extract from filename: scene_NN_A.png → use script scene speaker)
@@ -1438,6 +1452,22 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                     f'<div class="free-label">{f.name}</div></div>'
                 )
             sidebar_html += '</div></div>'
+        # Trash/deprecated zone
+        sidebar_html += '<div class="trash-zone" id="trash-zone">&#128465; Glisser ici pour deprecier'
+        if dep_files:
+            sidebar_html += '<div class="deprecated-grid">'
+            for f in dep_files:
+                rel = os.path.relpath(f, ROOT)
+                try:
+                    _mtime = int(os.path.getmtime(f))
+                except OSError:
+                    _mtime = 0
+                sidebar_html += (
+                    f'<img class="free-img" src="/{rel}?t={_mtime}" draggable="true" '
+                    f'data-rel="{rel}" data-name="{f.name}" title="Deprecated: {f.name}">'
+                )
+            sidebar_html += '</div>'
+        sidebar_html += '</div>'
         sidebar_html += '</div>'
         html += sidebar_html
         # Add has-free-sidebar class to body via JS
@@ -1509,6 +1539,43 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
       };
     });
   });
+  // Trash zone: drag free images to deprecate
+  const trash = document.getElementById('trash-zone');
+  if (trash) {
+    trash.addEventListener('dragover', e => { e.preventDefault(); trash.classList.add('drag-over'); });
+    trash.addEventListener('dragleave', e => { trash.classList.remove('drag-over'); });
+    trash.addEventListener('drop', e => {
+      e.preventDefault();
+      trash.classList.remove('drag-over');
+      const imgRel = e.dataTransfer.getData('text/plain');
+      if (!imgRel) return;
+      fetch('/api/deprecate-image', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({project: '""" + project_id + """', episode: '""" + script_name + """', image_rel: imgRel})
+      }).then(r => r.json()).then(d => {
+        if (d.ok) {
+          // Move image visually to trash zone
+          const sideImg = document.querySelector('#free-sidebar .free-img[data-rel="' + imgRel + '"]');
+          if (sideImg) {
+            sideImg.style.width = '60px';
+            sideImg.style.opacity = '0.35';
+            sideImg.style.filter = 'grayscale(0.7)';
+            const label = sideImg.nextElementSibling;
+            if (label && label.classList.contains('free-label')) label.remove();
+            const wrapper = sideImg.parentElement;
+            if (!trash.querySelector('.deprecated-grid')) {
+              const grid = document.createElement('div');
+              grid.className = 'deprecated-grid';
+              trash.appendChild(grid);
+            }
+            trash.querySelector('.deprecated-grid').appendChild(sideImg);
+            if (wrapper && wrapper.children.length === 0) wrapper.remove();
+          }
+        }
+      });
+    });
+  }
 })();
 </script>"""
 
@@ -2461,6 +2528,33 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 line_data["assigned_free_image_timestamp"] = _dt.now().isoformat()
                 line_data["selected_image"] = "FREE"
                 line_data["selected_image_file"] = image_rel
+
+                save_tracking(project, tracking)
+
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": True}).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(str(e).encode())
+        elif parsed.path == "/api/deprecate-image":
+            try:
+                data = json.loads(body)
+                project = data["project"]
+                episode = data["episode"]
+                image_rel = data["image_rel"]
+
+                from shared.tracking import load_tracking, save_tracking, ensure_episode
+                tracking = load_tracking(project)
+                ep_data = ensure_episode(tracking, episode)
+
+                # Add to deprecated list
+                if "deprecated_images" not in ep_data:
+                    ep_data["deprecated_images"] = []
+                if image_rel not in ep_data["deprecated_images"]:
+                    ep_data["deprecated_images"].append(image_rel)
 
                 save_tracking(project, tracking)
 
