@@ -1556,7 +1556,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
         html += sidebar_html
         html += '<script>document.body.classList.add("has-free-sidebar");</script>'
 
-        # Sidebar interaction JS — click-to-select + click-to-assign (more reliable than drag & drop)
+        # ── Sidebar JS: complete image state management ──────────────────
         _js_project = project_id.replace("'", "\\'")
         _js_episode = script_name.replace("'", "\\'")
         html += f"""<script>
@@ -1565,82 +1565,97 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
   const PROJECT = '{_js_project}';
   const EPISODE = '{_js_episode}';
 
-  // Click free image to select it
+  function apiCall(endpoint, data) {{
+    return fetch('/api/' + endpoint, {{
+      method: 'POST', headers: {{'Content-Type': 'application/json'}},
+      body: JSON.stringify(Object.assign({{project: PROJECT, episode: EPISODE}}, data))
+    }}).then(r => r.json());
+  }}
+
+  function deselectFree() {{
+    if (selectedFreeImg) {{ selectedFreeImg.style.outline = ''; selectedFreeImg = null; }}
+  }}
+
+  // ── FREE SIDEBAR: click-to-select free images ──
   document.querySelectorAll('#free-sidebar .free-img').forEach(img => {{
     img.addEventListener('click', e => {{
       e.stopPropagation();
-      if (selectedFreeImg) selectedFreeImg.style.outline = '';
-      if (selectedFreeImg === img) {{ selectedFreeImg = null; return; }}
+      deselectFree();
+      if (selectedFreeImg === img) return;
       selectedFreeImg = img;
       img.style.outline = '3px solid #58a6ff';
-      // Also enable drag
     }});
     img.setAttribute('draggable', 'true');
     img.addEventListener('dragstart', e => {{
       e.dataTransfer.setData('text/plain', img.dataset.rel);
-      img.classList.add('dragging');
+      e.dataTransfer.setData('source', 'free');
     }});
-    img.addEventListener('dragend', e => {{ img.classList.remove('dragging'); }});
   }});
 
-  // Click shot panel to assign selected free image (or drop)
+  // ── SHOT PANELS: assign/unassign ──
   document.querySelectorAll('.shot-panel').forEach(panel => {{
-    // Click to assign
+    const line = panel.dataset.line;
+
+    // Click to assign selected free image
     panel.addEventListener('click', e => {{
       if (!selectedFreeImg) return;
-      if (e.target.closest('.variant-btn, .reject-all-btn, button, select')) return;
+      if (e.target.closest('.variant-btn, .reject-all-btn, button, select, .variant-card')) return;
       const rel = selectedFreeImg.dataset.rel;
-      const line = panel.dataset.line;
-      if (!confirm('Assigner ' + selectedFreeImg.dataset.name + ' au shot #' + (parseInt(line)+1) + ' ?')) return;
-      fetch('/api/assign-free-image', {{
-        method: 'POST',
-        headers: {{'Content-Type': 'application/json'}},
-        body: JSON.stringify({{project: PROJECT, episode: EPISODE, line: line, image_rel: rel}})
-      }}).then(r => r.json()).then(d => {{
-        if (d.ok) {{
-          const row = panel.querySelector('.variants-row');
-          if (row) {{
-            const card = document.createElement('div');
-            card.className = 'variant-card variant-new';
-            card.innerHTML = '<div class="variant-label">F</div><img src="/' + rel + '" style="width:100%">';
-            row.appendChild(card);
-          }}
-          selectedFreeImg.style.display = 'none';
-          selectedFreeImg = null;
-        }}
+      if (!confirm('Assigner au shot #' + (parseInt(line)+1) + ' ?')) return;
+      apiCall('assign-free-image', {{line: line, image_rel: rel}}).then(d => {{
+        if (d.ok) location.reload();
       }});
     }});
-    // Drag & drop support
+
+    // Drop to assign
     panel.addEventListener('dragover', e => {{ e.preventDefault(); panel.classList.add('drop-target'); }});
-    panel.addEventListener('dragleave', e => {{ panel.classList.remove('drop-target'); }});
+    panel.addEventListener('dragleave', () => panel.classList.remove('drop-target'));
     panel.addEventListener('drop', e => {{
       e.preventDefault();
       panel.classList.remove('drop-target');
       const rel = e.dataTransfer.getData('text/plain');
       if (!rel) return;
-      const line = panel.dataset.line;
-      if (!confirm('Assigner cette image au shot #' + (parseInt(line)+1) + ' ?')) return;
-      fetch('/api/assign-free-image', {{
-        method: 'POST',
-        headers: {{'Content-Type': 'application/json'}},
-        body: JSON.stringify({{project: PROJECT, episode: EPISODE, line: line, image_rel: rel}})
-      }}).then(r => r.json()).then(d => {{
-        if (d.ok) {{
-          const row = panel.querySelector('.variants-row');
-          if (row) {{
-            const card = document.createElement('div');
-            card.className = 'variant-card variant-new';
-            card.innerHTML = '<div class="variant-label">F</div><img src="/' + rel + '" style="width:100%">';
-            row.appendChild(card);
-          }}
-          const sideImg = document.querySelector('#free-sidebar .free-img[data-rel="' + rel + '"]');
-          if (sideImg) sideImg.style.display = 'none';
-        }}
+      // Prevent drop on self (image already in this shot)
+      const existing = panel.querySelectorAll('.variant-card img');
+      for (const ex of existing) {{
+        if (ex.src.includes(rel.replace(/.*\//, ''))) return;
+      }}
+      if (!confirm('Assigner au shot #' + (parseInt(line)+1) + ' ?')) return;
+      apiCall('assign-free-image', {{line: line, image_rel: rel}}).then(d => {{
+        if (d.ok) location.reload();
+      }});
+    }});
+
+    // Make canal F images in shots draggable BACK to sidebar (unassign)
+    panel.querySelectorAll('.variant-card[data-variant="F"] img').forEach(fImg => {{
+      fImg.setAttribute('draggable', 'true');
+      fImg.addEventListener('dragstart', e => {{
+        e.dataTransfer.setData('text/plain', fImg.closest('.variant-card').querySelector('img').src);
+        e.dataTransfer.setData('source', 'shot');
+        e.dataTransfer.setData('line', line);
       }});
     }});
   }});
 
-  // Collapse character groups
+  // ── SIDEBAR: accept drops back from shots (unassign) ──
+  const sidebar = document.getElementById('free-sidebar-inner');
+  if (sidebar) {{
+    sidebar.addEventListener('dragover', e => {{ e.preventDefault(); sidebar.style.background = '#1c2333'; }});
+    sidebar.addEventListener('dragleave', () => sidebar.style.background = '');
+    sidebar.addEventListener('drop', e => {{
+      e.preventDefault();
+      sidebar.style.background = '';
+      const source = e.dataTransfer.getData('source');
+      const line = e.dataTransfer.getData('line');
+      if (source === 'shot' && line) {{
+        apiCall('unassign-image', {{line: line}}).then(d => {{
+          if (d.ok) location.reload();
+        }});
+      }}
+    }});
+  }}
+
+  // ── COLLAPSE character groups ──
   document.querySelectorAll('#free-sidebar .char-group-title').forEach(t => {{
     t.addEventListener('click', () => t.parentElement.classList.toggle('collapsed'));
   }});
@@ -1648,7 +1663,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     if (t.textContent.includes('Autres')) t.parentElement.classList.add('collapsed');
   }});
 
-  // Trash zone
+  // ── TRASH ZONE ──
   const trash = document.getElementById('free-trash');
   if (trash) {{
     trash.addEventListener('dragover', e => {{ e.preventDefault(); trash.classList.add('drag-over'); }});
@@ -1658,34 +1673,22 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
       trash.classList.remove('drag-over');
       const rel = e.dataTransfer.getData('text/plain');
       if (!rel) return;
-      fetch('/api/deprecate-image', {{
-        method: 'POST',
-        headers: {{'Content-Type': 'application/json'}},
-        body: JSON.stringify({{project: PROJECT, episode: EPISODE, image_rel: rel}})
-      }}).then(r => r.json()).then(d => {{
-        if (d.ok) {{
-          const img = document.querySelector('#free-sidebar .free-img[data-rel="' + rel + '"]');
-          if (img) {{ img.style.width='50px'; img.style.opacity='0.3'; img.style.filter='grayscale(0.7)'; trash.appendChild(img); }}
-        }}
+      apiCall('deprecate-image', {{image_rel: rel}}).then(d => {{
+        if (d.ok) location.reload();
       }});
     }});
-    // Click to deprecate selected
+    // Click trash with selected image
     trash.addEventListener('click', () => {{
       if (!selectedFreeImg) return;
       const rel = selectedFreeImg.dataset.rel;
-      fetch('/api/deprecate-image', {{
-        method: 'POST',
-        headers: {{'Content-Type': 'application/json'}},
-        body: JSON.stringify({{project: PROJECT, episode: EPISODE, image_rel: rel}})
-      }}).then(r => r.json()).then(d => {{
-        if (d.ok) {{
-          selectedFreeImg.style.width='50px'; selectedFreeImg.style.opacity='0.3';
-          selectedFreeImg.style.filter='grayscale(0.7)'; selectedFreeImg.style.outline='';
-          trash.appendChild(selectedFreeImg); selectedFreeImg = null;
-        }}
+      apiCall('deprecate-image', {{image_rel: rel}}).then(d => {{
+        if (d.ok) location.reload();
       }});
     }});
   }}
+
+  // ── Deselect on Escape ──
+  document.addEventListener('keydown', e => {{ if (e.key === 'Escape') deselectFree(); }});
 }})();
 </script>"""
 
@@ -2627,16 +2630,26 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 episode = data["episode"]
                 line = data["line"]
                 image_rel = data["image_rel"]
+                # Sanitize: strip URL prefix if accidentally sent
+                if image_rel.startswith("http"):
+                    image_rel = image_rel.split("/", 3)[-1]
+                if image_rel.startswith("/"):
+                    image_rel = image_rel[1:]
 
                 from shared.tracking import load_tracking, save_tracking, get_line_data
                 tracking = load_tracking(project)
                 line_data = get_line_data(tracking, episode, line)
 
-                # Store assignment in tracking
+                # Store assignment with lineage
                 from datetime import datetime as _dt
                 line_data["assigned_free_image"] = image_rel
                 line_data["assigned_free_image_timestamp"] = _dt.now().isoformat()
-                line_data["selected_image"] = "FREE"
+                line_data["assigned_free_image_source"] = (
+                    "archive" if "/_archive/" in image_rel else
+                    "cross-episode" if episode not in image_rel else
+                    "current-episode"
+                )
+                line_data["selected_image"] = "F"
                 line_data["selected_image_file"] = image_rel
 
                 save_tracking(project, tracking)
@@ -2645,6 +2658,35 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
                 self.wfile.write(json.dumps({"ok": True}).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(str(e).encode())
+        elif parsed.path == "/api/unassign-image":
+            try:
+                data = json.loads(body)
+                project = data["project"]
+                episode = data["episode"]
+                line = data["line"]
+
+                from shared.tracking import load_tracking, save_tracking, get_line_data
+                tracking = load_tracking(project)
+                line_data = get_line_data(tracking, episode, line)
+
+                # Remove assignment — image returns to Free pool
+                removed = line_data.pop("assigned_free_image", "")
+                line_data.pop("assigned_free_image_timestamp", None)
+                line_data.pop("assigned_free_image_source", None)
+                if line_data.get("selected_image") == "F":
+                    line_data.pop("selected_image", None)
+                    line_data.pop("selected_image_file", None)
+
+                save_tracking(project, tracking)
+
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": True, "removed": removed}).encode())
             except Exception as e:
                 self.send_response(400)
                 self.end_headers()
