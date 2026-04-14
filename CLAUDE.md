@@ -156,6 +156,7 @@ ALL models in `workspace/.cache/`:
 - **No clocks in image prompts** — clock hands are always hallucinated. Use hourglasses or calendars instead.
 - **GPU exclusivity** — never launch GPU tasks (TTS, ComfyUI) in background without explicit permission. Kill ComfyUI before TTS, and vice versa.
 - **NEVER generate assets outside the pipeline** — ALL image generation MUST go through `generate_images_fe.py`, ALL audio through `clone_icl_all.py`. NEVER call ComfyUI API or TTS subprocess directly without updating the corresponding manifest. The manifest `n_shots` MUST equal the actual file count on disk, not just the batch count.
+- **ALWAYS dry-run before GPU** — NEVER launch Flux or LTX without first running a dry-run that validates: (1) each shot uses the correct image, (2) each prompt matches the current script, (3) image character matches the speaker. A dry-run costs ZERO. A failed batch costs HOURS.
 
 ## LINEAGE (CRITICAL — read this every time)
 
