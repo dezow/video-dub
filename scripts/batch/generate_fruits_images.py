@@ -157,7 +157,7 @@ def main():
                 seed=w["seed"],
                 steps=20,
                 cfg=3.5,
-                filename_prefix=f"fruits_{w['episode']}_s{w['scene_id']:02d}_{w['seed_key']}",
+                filename_prefix=f"fruits_{w['episode']}_l{w['line_idx']:03d}_{w['speaker']}_{w['seed_key']}",
             )
             result = client.queue(wf, timeout=600)
             client.extract_image(result, "8", w["output"])
