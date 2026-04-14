@@ -117,6 +117,20 @@ body.episode .variant-card { width: 220px; }
 .variant-label { position: absolute; top: 3px; left: 3px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.6em; font-weight: 700; padding: 1px 5px; border-radius: 3px; z-index: 1; }
 .variant-card img { width: 100%; display: block; cursor: pointer; transform-origin: center center; transition: transform 0.15s ease-out; }
 .zoom-badge { position: absolute; top: 3px; right: 3px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.55em; font-weight: 700; padding: 1px 5px; border-radius: 3px; z-index: 2; pointer-events: none; display: none; }
+
+/* ── Free/Archives sidebar ────────────────────────────── */
+#free-sidebar { position: fixed; right: 0; top: 40px; width: 180px; height: calc(100vh - 40px); background: #0d1117; border-left: 2px solid #30363d; overflow-y: auto; z-index: 100; padding: 8px; display: none; }
+body.has-free-sidebar #free-sidebar { display: block; }
+body.has-free-sidebar .main-content { margin-right: 190px; }
+#free-sidebar h3 { color: #58a6ff; font-size: 0.75em; margin: 0 0 8px 0; }
+#free-sidebar .free-img { width: 100%; margin-bottom: 6px; border-radius: 4px; cursor: grab; border: 2px solid transparent; transition: border 0.2s; }
+#free-sidebar .free-img:hover { border-color: #58a6ff; }
+#free-sidebar .free-img.dragging { opacity: 0.4; }
+#free-sidebar .free-label { font-size: 0.5em; color: #6e7681; text-align: center; margin-bottom: 4px; }
+.shot-panel.drop-target { outline: 3px dashed #58a6ff; outline-offset: -3px; background: rgba(88,166,255,0.05); }
+.assign-confirm { display: none; position: absolute; bottom: 4px; right: 4px; background: #238636; color: #fff; border: none; padding: 4px 10px; border-radius: 4px; font-size: 0.65em; cursor: pointer; z-index: 5; }
+.assign-confirm:hover { background: #2ea043; }
+.shot-panel .assign-preview { position: absolute; top: 4px; right: 4px; max-width: 80px; border-radius: 4px; border: 2px solid #58a6ff; z-index: 5; display: none; }
 .variant-card.has-locked-zoom .zoom-badge { display: block; background: rgba(34,197,94,0.8); }
 .variant-card video { width: 100%; display: block; }
 .variant-no-asset { width: 100%; height: 100px; background: #21262d; display: flex; align-items: center; justify-content: center; color: #484f58; font-size: 1.2em; font-weight: 700; }
@@ -1346,30 +1360,112 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
               <div class="variants-row">{img_cards}</div>
             </div>"""
 
-    # ── Free / Archive images (scene-based images available for reuse) ──
+    # ── Free / Archive sidebar (fixed right panel) ──────────────────────
+    # Collect all scene_* and _archive/*.png images
     archive_files = sorted(disco.assets_dir.glob("scene_*_*.png"))
-    # Also check _archive/ directory
     archive_dir = disco.assets_dir / "_archive"
     if archive_dir.exists():
         archive_files += sorted(archive_dir.glob("*.png"))
-    if archive_files:
-        html += '<div style="margin-top:30px;padding:20px;border-top:2px solid #30363d;background:#161b22;">'
-        html += '<h2 style="color:#58a6ff;font-size:1em;margin-bottom:8px;">&#128230; Free / Archives</h2>'
-        html += '<p style="font-size:0.7em;color:#6e7681;margin-bottom:10px;">Images disponibles pour réutilisation. Cliquer pour agrandir.</p>'
-        html += '<div class="variants-row" style="flex-wrap:wrap;">'
-        for f in archive_files:
+
+    # Exclude images already assigned to shots via tracking
+    used_files = set()
+    _ep_trk = tracking.get("episodes", {}).get(tracking_episode, {})
+    for line_key, line_data in _ep_trk.get("lines", {}).items():
+        assigned = line_data.get("assigned_free_image", "")
+        if assigned:
+            used_files.add(Path(assigned).name)
+    # Also exclude line_* images that are already used as shot images
+    for f in disco.assets_dir.glob("line_*_*.png"):
+        used_files.add(f.name)
+
+    free_files = [f for f in archive_files if f.name not in used_files]
+
+    if free_files:
+        sidebar_html = '<div id="free-sidebar"><h3>&#128230; Free / Archives</h3>'
+        for f in free_files:
             rel = os.path.relpath(f, ROOT)
             try:
                 _mtime = int(os.path.getmtime(f))
             except OSError:
                 _mtime = 0
-            html += (
-                f'<div class="variant-card" style="max-width:150px;opacity:0.8;">'
-                f'<img src="/{rel}?t={_mtime}" loading="lazy" style="max-width:100%">'
-                f'<div style="font-size:0.55em;color:#8b949e;text-align:center;padding:2px;">{f.name}</div>'
-                f'</div>'
+            sidebar_html += (
+                f'<img class="free-img" src="/{rel}?t={_mtime}" draggable="true" '
+                f'data-rel="{rel}" data-name="{f.name}" loading="lazy">'
+                f'<div class="free-label">{f.name}</div>'
             )
-        html += '</div></div>'
+        sidebar_html += '</div>'
+        html += sidebar_html
+        # Add has-free-sidebar class to body via JS
+        html += '<script>document.body.classList.add("has-free-sidebar");</script>'
+
+        # Drag & drop JS for assigning free images to shots
+        html += """<script>
+(function() {
+  // Drag from sidebar
+  document.querySelectorAll('#free-sidebar .free-img').forEach(img => {
+    img.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', img.dataset.rel);
+      img.classList.add('dragging');
+    });
+    img.addEventListener('dragend', e => { img.classList.remove('dragging'); });
+  });
+
+  // Drop on shot panels
+  document.querySelectorAll('.shot-panel').forEach(panel => {
+    panel.addEventListener('dragover', e => { e.preventDefault(); panel.classList.add('drop-target'); });
+    panel.addEventListener('dragleave', e => { panel.classList.remove('drop-target'); });
+    panel.addEventListener('drop', e => {
+      e.preventDefault();
+      panel.classList.remove('drop-target');
+      const imgRel = e.dataTransfer.getData('text/plain');
+      if (!imgRel) return;
+
+      // Show preview + confirm button
+      let preview = panel.querySelector('.assign-preview');
+      let btn = panel.querySelector('.assign-confirm');
+      if (!preview) {
+        preview = document.createElement('img');
+        preview.className = 'assign-preview';
+        panel.style.position = 'relative';
+        panel.appendChild(preview);
+        btn = document.createElement('button');
+        btn.className = 'assign-confirm';
+        btn.textContent = 'Confirmer';
+        panel.appendChild(btn);
+      }
+      preview.src = '/' + imgRel;
+      preview.style.display = 'block';
+      btn.style.display = 'block';
+      btn.dataset.imgRel = imgRel;
+      btn.dataset.line = panel.dataset.line;
+
+      btn.onclick = function() {
+        const line = btn.dataset.line;
+        const rel = btn.dataset.imgRel;
+        fetch('/api/assign-free-image', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({project: '""" + project_id + """', episode: '""" + script_name + """', line: line, image_rel: rel})
+        }).then(r => r.json()).then(d => {
+          if (d.ok) {
+            // Update the first variant card image
+            const row = panel.querySelector('.variants-row');
+            if (row) {
+              const firstCard = row.querySelector('.variant-card img');
+              if (firstCard) firstCard.src = '/' + rel;
+            }
+            preview.style.display = 'none';
+            btn.style.display = 'none';
+            // Remove from sidebar
+            const sideImg = document.querySelector('#free-sidebar .free-img[data-rel="' + rel + '"]');
+            if (sideImg) { sideImg.nextElementSibling.remove(); sideImg.remove(); }
+          }
+        });
+      };
+    });
+  });
+})();
+</script>"""
 
     # ── Orphan images (images on disk with no matching shot in script) ──
     shot_ids = {s.id for s in shots}
@@ -2291,6 +2387,35 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                             line_data[f"selected_{asset_type}_sources"] = asset_entry["sources"]
                     except Exception:
                         pass
+
+                save_tracking(project, tracking)
+
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": True}).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(str(e).encode())
+        elif parsed.path == "/api/assign-free-image":
+            try:
+                data = json.loads(body)
+                project = data["project"]
+                episode = data["episode"]
+                line = data["line"]
+                image_rel = data["image_rel"]
+
+                from shared.tracking import load_tracking, save_tracking, get_line_data
+                tracking = load_tracking(project)
+                line_data = get_line_data(tracking, episode, line)
+
+                # Store assignment in tracking
+                from datetime import datetime as _dt
+                line_data["assigned_free_image"] = image_rel
+                line_data["assigned_free_image_timestamp"] = _dt.now().isoformat()
+                line_data["selected_image"] = "FREE"
+                line_data["selected_image_file"] = image_rel
 
                 save_tracking(project, tracking)
 
