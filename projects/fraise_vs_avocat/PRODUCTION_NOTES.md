@@ -60,23 +60,43 @@ Tele-realite dramatique entre fruits anthropomorphes 3D style Pixar. Format vert
 - **Vocabulaire double-sens** : cerise sur le gateau, noyau intact, cueillir, croquer, rouge, queue de cerise, confite
 - **Seed image** : 559
 
+## Types de shots (mis a jour 15/04/2026)
+
+5 types de shots pour varier la mise en scene :
+
+1. **DUO face/dos** (VALIDE — pattern bebe animaux #9-10)
+   - Speaker a gauche, face camera, bouche ouverte
+   - Listener a droite, trois-quart dos, bouche CACHEE, immobile, meme echelle
+   - Decor derriere les deux
+   - Usage : dialogues, confrontations, accueils, diner, jacuzzi
+
+2. **REACTION shot**
+   - Personnage en plan moyen qui observe de loin
+   - Usage : Fraise qui observe Avocat+Mangue, Citron sur terrasse
+
+3. **DECOR LARGE**
+   - Personnage petit dans un grand decor (villa, piscine, terrasse nuit)
+   - Usage : transitions, etablissement de lieu
+
+4. **CLOSE-UP DRAMATIQUE**
+   - Extreme gros plan : yeux + bouche seulement
+   - Usage : cliffhangers, moments de rage
+
+5. **CONFESSIONNAL solo** (le classique)
+   - Solo face camera dans le fauteuil velours
+   - Usage : cold opens, closes, reactions UNIQUEMENT
+   - NE PAS utiliser pour les scenes d'action/dialogue
+
 ## Regles LTX
-
-- **1 personnage par segment video** (JAMAIS les deux ensemble pour LTX)
-- **Exception unique** : EP08 scene 6 (Fraise+Avocat au confessionnal)
-- **Prompt LTX fixe** : "Character speaks directly to camera with animated facial expressions and mouth movement. Static camera, no movement, no zoom, no lateral motion."
-- **JAMAIS de mouvement lateral** (hallucinations en vertical)
-- **Image = close-up face camera** du personnage qui parle
-- Quand le speaker change → nouvelle image Flux 2 du nouveau speaker
-- Quand meme speaker continue → relay-frame (derniere frame precedente)
-- **Bouche tres proeminente** dans les prompts (LTX lip-sync exige une bouche visible)
-
-## Regles multi-personnages
 
 - **Max 1 bouche visible par frame** pour clean lip-sync
 - Speaker = face camera, bouche ouverte
 - Listener = trois-quart dos, bouche cachee, immobile
 - Les deux au meme plan (pas de listener ecrase en fond)
+- **JAMAIS de mouvement lateral** (hallucinations en vertical)
+- **Prompt LTX fixe suffix** : "Static camera, no movement, no zoom, no lateral motion."
+- Quand le speaker change → nouvelle image Flux 2 du nouveau speaker
+- **Bouche tres proeminente** dans les prompts (LTX lip-sync exige une bouche visible)
 
 ## Structure d'episode
 
