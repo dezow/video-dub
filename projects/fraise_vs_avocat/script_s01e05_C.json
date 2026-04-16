@@ -1,0 +1,427 @@
+{
+  "episode": "s01e05",
+  "title": "Trahison Confite",
+  "version": "C",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "HOOK — Grenadine face camera, annonce que les preuves sont tombees.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. The confessional booth: black velvet curtains, a single pink velvet armchair, pink neon tube behind casting a cold blue-shifted glow. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner, wide with grave excitement, mouth open mid-announcement. Humanoid female body made entirely of smooth deep garnet-red pomegranate-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly. Elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, a microphone gripped tight in her right hand. Her entire body from face to fingers to toes is uniformly smooth deep garnet-red pomegranate material on all skin. She leans forward in the pink velvet armchair with raised eyebrows, garnet-red pomegranate shoulders tense. Cold blue-white morning light mixing with pink neon. War-room briefing energy.",
+      "image_seed": 1400,
+      "ltx_prompt": "The pomegranate woman leans forward in the confessional with grave excitement, speaking urgently to camera, microphone tight in hand. Mouth opens and closes with visible lip movements synchronized with speech. Cold blue-white light mixing with pink neon. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Alerte rouge mes bebes. Y'a des screenshots qui circulent. Cerise est grillee. Ca va saigner."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "CITRON MONTRE LES PREUVES — Salon matin. Phone glow, visage serieux rare.",
+      "shot_type": "PHONEGLOW",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The villa living room in early morning, harsh stripe shadows from venetian blinds cutting across the marble floor. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes unusually serious, thin sarcastic mouth set in a grim line. Humanoid male body made entirely of smooth bright yellow lemon-colored skin matching his fruit head. The fruit color and texture covers the ENTIRE body uniformly. Lean but toned, narrow waist, slightly shorter than other characters. Oversized neon green hoodie with hood down, one AirPod visible in left ear. His entire body from face to fingers to toes is uniformly smooth bright yellow lemon material on all skin. He holds his phone screen outward toward camera with one bright yellow lemon hand, the screen casting cold blue-white glow upward onto his bright yellow lemon face. Morning stripe-shadow lighting. Evidence reveal energy.",
+      "image_seed": 1401,
+      "ltx_prompt": "The lemon man holds up his phone toward camera with rare dead-serious expression, speaking urgently. Mouth opens and closes with visible lip movements synchronized with speech. Harsh morning light through venetian blinds. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Fraise. La Cerise balance tout a Ananas. Tout. Depuis le debut. Regarde ca frere."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "FRAISE REAGIT — Confessionnal. Yeux glaces de trahison.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Extreme close-up from chin to forehead. The confessional booth: black velvet curtains, pink neon tube casting cold blue glow. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes narrowed to dangerous slits, jaw clenched like stone. Humanoid female body made entirely of smooth red strawberry-colored skin matching her fruit head, with visible seed texture covering her entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Generous voluptuous curves, tiny waist, wide hips. Her entire body from face to fingers to toes is uniformly smooth red strawberry material with visible seed dimples on all skin. Low-cut sparkly pink halter top revealing red strawberry shoulders and neckline, gold hoop earrings. She leans forward in the armchair, intimate close angle. Cold blue-white lighting casting sharp shadows under her eyes. Betrayed but unbroken energy.",
+      "image_seed": 1402,
+      "ltx_prompt": "Extreme close-up of the strawberry woman in low-cut halter top with eyes narrowed to dangerous slits, jaw clenched, leaning forward speaking with cold determination to camera. Mouth opens and closes with visible lip movements synchronized with speech. Cold blue-white overhead lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "J'lui ai fait confiance et cette pute balance tout dans mon dos. J'vais la demonter."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "CITRON DETAILS — Salon, continue a montrer les messages. Incrédule.",
+      "shot_type": "OVER_THE_SHOULDER",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Over-the-shoulder shot. Camera behind the strawberry woman on the RIGHT, her smooth red strawberry head and pink dress red strawberry shoulder in soft focus. In the background CENTER: An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes unusually grave. Humanoid male body made entirely of smooth bright yellow lemon-colored skin matching his fruit head. The fruit color and texture covers the ENTIRE body uniformly. His entire body from face to fingers to toes is uniformly smooth bright yellow lemon material on all skin. Oversized neon green hoodie, AirPod in left ear. He faces camera holding phone, bright yellow lemon face grave. Villa living room morning light. Evidence reveal energy.",
+      "image_seed": 1403,
+      "ltx_prompt": "Over-the-shoulder from behind the strawberry woman. The lemon man faces camera holding his phone, speaking with unusual gravity. Mouth opens and closes with visible lip movements synchronized with speech. Morning light. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Elle a ecrit texto que t'etais naive et que l'alliance c'etait du pipeau. C'est sale frere."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "FRAISE EXPLOSE — Debout salon. Doigt pointe vers la porte.",
+      "shot_type": "REACTION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The villa salon, harsh morning light. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes blazing with fury. Humanoid female body made entirely of smooth red strawberry-colored skin matching her fruit head, with visible seed texture covering her entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings, pink stiletto heels. Her entire body from face to fingers to toes is uniformly smooth red strawberry material with visible seed dimples on all skin. She stands pointing aggressively toward the doorway with one red strawberry arm, mouth open mid-yell. Harsh white-gold morning light. Explosion energy.",
+      "image_seed": 1404,
+      "ltx_prompt": "The strawberry woman stands pointing aggressively, speaking with blazing fury to camera. Mouth opens and closes with visible lip movements synchronized with speech. Harsh morning light. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Ou elle est ? Qu'elle ramene sa face devant moi. J'vais lui apprendre le respect."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "CONFRONTATION CUISINE — Face a face Fraise vs Cerise. Lumiere crue fluorescente.",
+      "shot_type": "SEXY_BIKINI",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The villa kitchen, harsh fluorescent overhead lights, white marble countertop. On the LEFT facing camera: An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes blazing with icy fury, one red strawberry finger pointed accusingly. Humanoid female body made entirely of smooth red strawberry-colored skin matching her fruit head, with visible seed texture covering her entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Generous voluptuous curves, tiny waist, wide hips. Her entire body from face to fingers to toes is uniformly smooth red strawberry material with visible seed dimples on all skin. Wearing a sparkly pink bikini top and matching wrap skirt, gold hoop earrings, bare red strawberry shoulders. On the RIGHT seen from three-quarter back, no mouth visible: An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry behind her shoulder. Humanoid female body made entirely of smooth dark red glossy cherry-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly. Petite but curvy, doll-like figure. Her entire body from face to fingers to toes is uniformly smooth dark red glossy cherry material on all skin. Large dark eyes wide with panic. Dark red silk camisole, red pleated mini skirt, white knee-high boots. She shrinks backward, dark red glossy cherry shoulders hunched. Harsh cold fluorescent overhead lighting. Clinical takedown energy.",
+      "image_seed": 1405,
+      "ltx_prompt": "The strawberry woman in bikini top on the left faces camera pointing accusingly with cold fury. The cherry woman in silk camisole on the right stands turned away, shrinking back. Mouth opens and closes with visible lip movements synchronized with speech. Harsh fluorescent kitchen lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Regarde-moi dans les yeux. T'es pathetique. Tu joues les innocentes et tu balances tout le monde."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "FRAISE CONTINUE — Meme cadrage, plus intense.",
+      "shot_type": "CLOSE_UP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Extreme close-up from chin to forehead. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes blazing with righteous fury, jaw clenched. Humanoid female body made entirely of smooth red strawberry-colored skin matching her fruit head, with visible seed texture covering her entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Her entire body from face to fingers to toes is uniformly smooth red strawberry material with visible seed dimples on all skin. The strawberry woman in the kitchen, red strawberry skin pulsing deeper crimson with rage, seed dimples visible. One red strawberry finger entering the bottom of frame pointed accusingly. Harsh overhead fluorescent lighting. Prosecution energy.",
+      "image_seed": 1406,
+      "ltx_prompt": "Extreme close-up of the strawberry woman yelling accusingly, eyes blazing, one finger pointing from below frame. Mouth opens and closes with visible lip movements synchronized with speech. Harsh fluorescent kitchen lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Tu me degouttes. Ferme ta bouche et degage de ma vie. Y'a qu'une queen ici et c'est pas toi."
+        }
+      ]
+    },
+    {
+      "scene_id": 8,
+      "description": "CERISE SE DEFEND — Confessionnal. Faux pleurs, excuse jumelle.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin. Tight close-up. The confessional booth: black velvet curtains, pink neon warm glow. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder unmoved. Large innocent round dark eyes glistening with exaggerated fake tears, small rosebud mouth trembling theatrically. Humanoid female body made entirely of smooth dark red glossy cherry-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly. Petite but curvy, generous proportions on a small frame, doll-like figure. Her entire body from face to fingers to toes is uniformly smooth dark red glossy cherry material on all skin. Low-cut dark red silk camisole revealing glossy dark red cherry shoulders and collarbones. Both dark red glossy cherry hands pressed together in a pleading prayer gesture, a single dramatic tear rolling down her glossy dark red cherry cheek. Warm sympathetic pink-gold lighting. Crocodile tears energy.",
+      "image_seed": 1407,
+      "ltx_prompt": "The cherry woman in low-cut silk camisole sits in the confessional with pleading hands, fake crying theatrically, speaking with trembling lips. Mouth opens and closes with visible lip movements synchronized with speech. Warm sympathetic pink lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Oh mon dieu c'est ma jumelle qui a fait ca. Moi jamais j'aurais fait un truc pareil."
+        }
+      ]
+    },
+    {
+      "scene_id": 9,
+      "description": "CITRON DETRUIT L'EXCUSE — Confessionnal. Mort de rire puis serieux.",
+      "shot_type": "REACTION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae bouncing with laughter, large round dark eyes squeezed in disbelief, thin sarcastic mouth wide open in incredulous laughter. Humanoid male body made entirely of smooth bright yellow lemon-colored skin matching his fruit head. The fruit color and texture covers the ENTIRE body uniformly. Lean but toned. His entire body from face to fingers to toes is uniformly smooth bright yellow lemon material on all skin. Oversized neon green hoodie, AirPod in left ear. Both bright yellow lemon hands raised in what-the-hell gesture. Bright sardonic yellow-green lighting. Devastating comedy energy.",
+      "image_seed": 1408,
+      "ltx_prompt": "The lemon man laughing incredulously, hands raised in disbelief, leaf antennae bouncing. Mouth opens and closes with visible lip movements synchronized with speech. Bright sardonic lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "La jumelle. Wallah frere elle a pas de jumelle. C'est un truc deco sur son epaule qui dort H24."
+        }
+      ]
+    },
+    {
+      "scene_id": 10,
+      "description": "CITRON CONTINUE — Compare avec son propre zeste. Hilarant.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. Confessional booth. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes suddenly serious, wide, pointing at his own bright yellow lemon-shaped head. Humanoid male body made entirely of smooth bright yellow lemon-colored skin matching his fruit head. The fruit color and texture covers the ENTIRE body uniformly. His entire body from face to fingers to toes is uniformly smooth bright yellow lemon material on all skin. Neon green hoodie, AirPod. Pink neon background. One bright yellow lemon finger pointing at his own head. Sarcastic logic energy.",
+      "image_seed": 1409,
+      "ltx_prompt": "The lemon man snaps suddenly serious, pointing at his own head while speaking. Mouth opens and closes with visible lip movements synchronized with speech. Pink neon confessional glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Genre c'est mon zeste qui a fait ca pas moi. J'hallucine. Meme moi j'oserais pas sortir un truc pareil."
+        }
+      ]
+    },
+    {
+      "scene_id": 11,
+      "description": "MELON INTERVIENT — Salon. Melon ajuste ses lunettes, analyse froidement.",
+      "shot_type": "OVER_THE_SHOULDER",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Over-the-shoulder shot. Camera behind the strawberry woman, her smooth red strawberry head in soft focus. In the background CENTER: An anthropomorphic cantaloupe melon with a smooth pale green-beige cantaloupe-shaped head with subtle net-pattern texture, small round glasses perched on a tiny nose, intense focused dark eyes, thin pursed lips. Humanoid male body made entirely of smooth pale green-beige cantaloupe-colored skin matching his fruit head, same subtle net-pattern texture on entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Average build. Oversized vintage brown cardigan over a white t-shirt. His entire body from face to fingers to toes is uniformly smooth pale green-beige cantaloupe material with net pattern on all skin. He adjusts his glasses with one pale green-beige cantaloupe hand, notebook under the other arm. Blue-white clinical lighting. Analytical pedantic energy.",
+      "image_seed": 1410,
+      "ltx_prompt": "Over-the-shoulder from behind the strawberry woman. The melon man faces camera adjusting his glasses, speaking with analytical precision. Mouth opens and closes with visible lip movements synchronized with speech. Blue-white clinical lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "melon",
+          "text": "Techniquement un jumeau partage le meme ADN. Cette cerise est clairement non fonctionnelle."
+        }
+      ]
+    },
+    {
+      "scene_id": 12,
+      "description": "MELON CONTINUE — Tout le monde le regarde, personne n'a demande.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. Confessional booth. An anthropomorphic cantaloupe melon with a smooth pale green-beige cantaloupe-shaped head with subtle net-pattern texture, small round glasses, dark eyes slightly hurt. Humanoid male body made entirely of smooth pale green-beige cantaloupe-colored skin matching his fruit head, same subtle net-pattern texture on entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. His entire body from face to fingers to toes is uniformly smooth pale green-beige cantaloupe material with net pattern on all skin. Brown cardigan, white t-shirt. He looks slightly hurt that nobody appreciates his analysis, pale green-beige cantaloupe face resigned. Notebook visible in pale green-beige cantaloupe hands. Blue-white clinical lighting. Fish-out-of-water energy.",
+      "image_seed": 1411,
+      "ltx_prompt": "The melon man sits in the confessional looking slightly hurt, adjusting his glasses, speaking earnestly to camera. Mouth opens and closes with visible lip movements synchronized with speech. Blue-white clinical lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "melon",
+          "text": "En fait les cerises jumelles ca existe. Mais celle-la elle a jamais ouvert un oeil en cinq jours."
+        }
+      ]
+    },
+    {
+      "scene_id": 13,
+      "description": "CERISE ACCULEE — Option nucleaire. Ambiance urgence rouge. Jumelle ouvre un oeil.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin. Medium shot. The villa living room, all lights shifted to emergency red. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, cold calculating dark eyes, small rosebud mouth twisted into vindictive smirk. Humanoid female body made entirely of smooth dark red glossy cherry-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly. Petite but curvy, generous proportions on a small frame, doll-like figure. Her entire body from face to fingers to toes is uniformly smooth dark red glossy cherry material on all skin. Dark red silk slip dress with thin spaghetti straps, deep neckline, glossy dark red cherry shoulders bare. The second cherry now with one eye cracked open menacingly. One dark red glossy cherry hand on hip, the other extended in theatrical accusation. Dramatic red emergency lighting. Femme fatale nuclear option energy.",
+      "image_seed": 1412,
+      "ltx_prompt": "The cherry woman in a dark red slip dress faces camera with vindictive smirk, one hand on hip, the other accusing. The second cherry has one eye open. Mouth opens and closes with visible lip movements synchronized with speech. Red emergency lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Tu veux jouer a ca ? Parlons de ce que Fraise a fait avec le kiwi en cachette. Tout le monde sait."
+        }
+      ]
+    },
+    {
+      "scene_id": 14,
+      "description": "CERISE ENFONCE — Meme cadrage, details cruels.",
+      "shot_type": "CLOSE_UP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin. Extreme close-up. An anthropomorphic cherry pair connected by a green stem. Main cherry has a smooth glossy dark red cherry-shaped head, dark eyes vindictive, rosebud mouth snarling. Humanoid female body made entirely of smooth dark red glossy cherry-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly. Her entire body from face to fingers to toes is uniformly smooth dark red glossy cherry material on all skin. Dark red silk slip dress straps visible at bottom of frame on dark red glossy cherry skin. Twin cherry at edge of frame with one eye open. Glossy dark red cherry skin reflecting amber light. Red emergency lighting casting crimson shadows. Vindictive reveal energy.",
+      "image_seed": 1413,
+      "ltx_prompt": "Extreme close-up of the cherry woman speaking with vindictive pleasure, dark eyes cold. Mouth opens and closes with visible lip movements synchronized with speech. Red emergency lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Un kiwi poilu. Trois jours avant la villa. Ton image de fille clean c'est du fake total."
+        }
+      ]
+    },
+    {
+      "scene_id": 15,
+      "description": "FRAISE SOUS LE CHOC — Confessionnal. Leaf crown wilting.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. Confessional booth, cold blue glow. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top wilting slightly, large expressive green cartoon eyes wide with shock and outrage, mouth hanging open. Humanoid female body made entirely of smooth red strawberry-colored skin matching her fruit head, with visible seed texture covering her entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Generous voluptuous curves, tiny waist, wide hips. Her entire body from face to fingers to toes is uniformly smooth red strawberry material with visible seed dimples on all skin. Low-cut sparkly pink halter top revealing red strawberry shoulders, gold hoop earrings. Red strawberry fists clenched on the armrests. She leans forward in the armchair, intimate angle. Cold blue-white lighting. System crash energy.",
+      "image_seed": 1414,
+      "ltx_prompt": "The strawberry woman in low-cut halter top sits in the confessional frozen in shock, leaf crown wilting, mouth open, fists clenched, leaning forward. Mouth opens and closes with visible lip movements synchronized with speech. Cold blue-white lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Elle a pas ose. Putain elle a pas ose dire ca devant tout le monde. C'etait rien ce kiwi."
+        }
+      ]
+    },
+    {
+      "scene_id": 16,
+      "description": "MANGUE COMMENTE — Confessionnal. Delicieusement amusee.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth, warm golden neon. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow, half-lidded amused expression. Humanoid female body made entirely of smooth golden-orange mango-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly. Extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick golden-orange mango thighs. Tight gold lame bodycon dress barely reaching mid-thigh, chunky gold bracelets, gold belly chain. Her entire body from face to fingers to toes is uniformly smooth golden-orange mango material on all skin. She leans forward, golden-orange mango face showing a satisfied smirk. Warm golden neon. Unbothered premium energy.",
+      "image_seed": 1415,
+      "ltx_prompt": "The mango woman leans forward in the confessional speaking with amused satisfaction to camera. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden neon lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Mangue savait pour le kiwi. Mangue sait toujours. Un fruit poilu, serieux ? C'est quoi ce bordel."
+        }
+      ]
+    },
+    {
+      "scene_id": 17,
+      "description": "ANANAS REAGIT — Confessionnal. Choque, ego blesse.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. Confessional booth, pink neon casting cold blue-white glow. An anthropomorphic pineapple with a smooth golden-brown pineapple-shaped head with diamond cross-hatch texture, a natural spiky green leaf crown on top like a mohawk. Large confident dark brown eyes now wide with shock, strong jaw dropped, gold grill visible. Humanoid male body made entirely of smooth golden-brown pineapple-colored skin matching his fruit head, with the same diamond cross-hatch texture visible on his entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Tall and muscular, broad shoulders, defined golden-brown pineapple chest visible through open black silk shirt unbuttoned. Thick gold Cuban link chain, Versace-style gold sunglasses pushed up into the leaf crown. His entire body from face to fingers to toes is uniformly smooth golden-brown pineapple material with diamond cross-hatch pattern on all skin. He leans forward, one golden-brown pineapple hand frozen midair. Intimate close angle. Stunned blue-white lighting. Mind blown energy.",
+      "image_seed": 1416,
+      "ltx_prompt": "The pineapple man leans forward in the confessional with open silk shirt showing chest, jaw dropped and wide shocked eyes, speaking in stunned disbelief. Mouth opens and closes with visible lip movements synchronized with speech. Cold blue-white neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "ananas",
+          "text": "Attends. Elle s'est tapee un kiwi avant de venir ici ? Le petit fruit poilu ? C'est quoi ce delire."
+        }
+      ]
+    },
+    {
+      "scene_id": 18,
+      "description": "ANANAS CONTINUE — Indignation rapper, ego touche.",
+      "shot_type": "CLOSE_UP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Extreme close-up. An anthropomorphic pineapple with a smooth golden-brown pineapple-shaped head with diamond cross-hatch texture, dark brown eyes blazing with indignation, gold grill gleaming, jaw clenched. Humanoid male body made entirely of smooth golden-brown pineapple-colored skin matching his fruit head, with the same diamond cross-hatch texture visible on his entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. His entire body from face to fingers to toes is uniformly smooth golden-brown pineapple material with diamond cross-hatch pattern on all skin. Gold Cuban link chain at bottom of frame against golden-brown pineapple chest. Dramatic side lighting. Wounded pride energy.",
+      "image_seed": 1417,
+      "ltx_prompt": "Extreme close-up of the pineapple man speaking with wounded pride and indignation. Mouth opens and closes with visible lip movements synchronized with speech. Dramatic side lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "ananas",
+          "text": "Elle me fait la morale et elle fait sa vie en cachette. Elle me prend pour un con. Sheesh."
+        }
+      ]
+    },
+    {
+      "scene_id": 19,
+      "description": "BANANE APPARAIT — Bord de piscine, torse nu, offre de consoler Fraise.",
+      "shot_type": "SEXY_BIKINI",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. Villa poolside, turquoise water reflections, golden hour lighting. An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff hairstyle. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. Humanoid male body made entirely of smooth bright yellow banana-colored skin matching his fruit head, same smooth banana texture on entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Lean but defined muscles, visible bright yellow banana abs, narrow waist. Always shirtless with only an open white linen shirt hanging off bright yellow banana shoulders, tight white swim trunks, gold anklet, single gold hoop earring. His entire body from face to fingers to toes is uniformly smooth bright yellow banana material on all skin. He lounges on a pool chair, one bright yellow banana hand behind his head, the other gesturing invitingly. Warm seductive golden hour lighting. Fuckboy poolside energy.",
+      "image_seed": 1418,
+      "ltx_prompt": "The banana man lounges poolside shirtless, one hand behind his head, speaking with suggestive charm to camera. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden hour lighting with turquoise pool reflections. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "banane",
+          "text": "Fraise a le seum ? Viens la, j'suis fait pour consoler. C'est naturel, c'est physique."
+        }
+      ]
+    },
+    {
+      "scene_id": 20,
+      "description": "CITRON SUR BANANE — Confessionnal. Commentaire devastateur.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. Confessional booth. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow at maximum, thin sarcastic mouth in disgusted smirk. Humanoid male body made entirely of smooth bright yellow lemon-colored skin matching his fruit head. The fruit color and texture covers the ENTIRE body uniformly. His entire body from face to fingers to toes is uniformly smooth bright yellow lemon material on all skin. One bright yellow lemon hand gesturing dismissively. Neon green hoodie, AirPod. Pink neon glow. Pure sarcasm energy.",
+      "image_seed": 1419,
+      "ltx_prompt": "The lemon man sits in the confessional with maximum skeptical eyebrow, gesturing dismissively while speaking. Mouth opens and closes with visible lip movements synchronized with speech. Pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Banane veut consoler Fraise. Frere ce mec saute sur tout ce qui respire. T'es pathetique."
+        }
+      ]
+    },
+    {
+      "scene_id": 21,
+      "description": "MELON FACT-CHECK — Salon. Melon sort son cahier, verifie l'histoire du kiwi.",
+      "shot_type": "EAVESDROP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The villa salon seen from an angle, as if camera is hidden behind a pink velvet chair. An anthropomorphic cantaloupe melon with a smooth pale green-beige cantaloupe-shaped head with subtle net-pattern texture, small round glasses perched on a tiny nose, intense focused dark eyes, thin pursed lips. Humanoid male body made entirely of smooth pale green-beige cantaloupe-colored skin matching his fruit head, same subtle net-pattern texture on entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Average build. Oversized vintage brown cardigan over white t-shirt. His entire body from face to fingers to toes is uniformly smooth pale green-beige cantaloupe material with net pattern on all skin. He stands center, holding his notebook open in pale green-beige cantaloupe hands, reading intently, glasses reflecting light. Tense amber cross-lighting. Investigation energy.",
+      "image_seed": 1420,
+      "ltx_prompt": "The melon man stands in the salon reading from his notebook with focused intensity, glasses reflecting light. Mouth opens and closes with visible lip movements synchronized with speech. Tense amber cross-lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "melon",
+          "text": "En fait le kiwi etait present au meme brunch. J'ai croise les donnees dans mon cahier."
+        }
+      ]
+    },
+    {
+      "scene_id": 22,
+      "description": "MELON CONTINUE — Personne n'a demande cette analyse.",
+      "shot_type": "REACTION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The salon. An anthropomorphic cantaloupe melon with a smooth pale green-beige cantaloupe-shaped head with subtle net-pattern texture, small round glasses, adjusting them with one pale green-beige cantaloupe hand, notebook open in the other, slight frown of concentration. Humanoid male body made entirely of smooth pale green-beige cantaloupe-colored skin matching his fruit head, same subtle net-pattern texture on entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. His entire body from face to fingers to toes is uniformly smooth pale green-beige cantaloupe material with net pattern on all skin. Brown cardigan, white t-shirt. All the other fruits visible as blurred annoyed silhouettes staring at him. Blue-white clinical light. Nobody-asked energy.",
+      "image_seed": 1421,
+      "ltx_prompt": "The melon man adjusts his glasses reading from notebook while blurred silhouettes stare at him. Mouth opens and closes with visible lip movements synchronized with speech. Blue-white clinical lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "melon",
+          "text": "Le kiwi etait de variete Hayward donc techniquement comestible. Personne m'ecoute mais bon."
+        }
+      ]
+    },
+    {
+      "scene_id": 23,
+      "description": "CITRON SUR MELON — Confessionnal. Incredule.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. Confessional booth. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with both eyebrows raised to maximum. Humanoid male body made entirely of smooth bright yellow lemon-colored skin matching his fruit head. The fruit color and texture covers the ENTIRE body uniformly. His entire body from face to fingers to toes is uniformly smooth bright yellow lemon material on all skin. Both bright yellow lemon hands on top of his head gripping his leaf antennae. Neon green hoodie. Pink neon. Pure disbelief energy.",
+      "image_seed": 1422,
+      "ltx_prompt": "The lemon man sits with both hands on his head, eyebrows impossibly high, speaking in pure disbelief. Mouth opens and closes with visible lip movements synchronized with speech. Pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Le Melon fact-check la variete du kiwi. Frere. Y'a un NPC qui analyse le drama en direct."
+        }
+      ]
+    },
+    {
+      "scene_id": 24,
+      "description": "BANANE DRAGUE FRAISE — Terrasse, fin de journee. Tentative de seduction.",
+      "shot_type": "SEXY_BIKINI",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. Villa terrace at sunset, warm orange light. On the LEFT facing camera: An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff. Heavy-lidded bedroom eyes, suggestive half-smile. Humanoid male body made entirely of smooth bright yellow banana-colored skin matching his fruit head, same smooth banana texture on entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Lean but defined muscles, visible bright yellow banana abs. His entire body from face to fingers to toes is uniformly smooth bright yellow banana material on all skin. Shirtless, open white linen shirt off one bright yellow banana shoulder, tight white swim trunks, gold anklet. Leaning toward the right with bright yellow banana arms spread along the railing. On the RIGHT from three-quarter back, no mouth visible: An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown rigid with annoyance. Humanoid female body made entirely of smooth red strawberry-colored skin with visible seed texture. Her entire body from face to fingers to toes is uniformly smooth red strawberry material with visible seed dimples on all skin. Red strawberry arms crossed, head turned away. Warm sunset orange lighting. Attempted charm energy.",
+      "image_seed": 1423,
+      "ltx_prompt": "The banana man on the left leans toward camera shirtless in swim trunks with suggestive charm, arms spread on the railing. The strawberry woman on the right stands turned away with arms crossed. Mouth opens and closes with visible lip movements synchronized with speech. Warm sunset lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "banane",
+          "text": "Fraise, oublie le kiwi. Mon corps dit tout ce que ma bouche peut pas dire. Regarde et juge."
+        }
+      ]
+    },
+    {
+      "scene_id": 25,
+      "description": "FRAISE REFUSE — Meme cadrage. Fraise se retourne, regard glacial.",
+      "shot_type": "WALKAWAY",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. Villa terrace at sunset. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top. Humanoid female body made entirely of smooth red strawberry-colored skin matching her fruit head, with visible seed texture covering her entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Her entire body from face to fingers to toes is uniformly smooth red strawberry material with visible seed dimples on all skin. Walking away from camera toward the villa doors, one red strawberry hand raised dismissively over her shoulder. Pink stiletto heels clicking. The banana man visible in background looking dejected, bright yellow banana shoulders slumped. Sunset backlighting. Queen exit energy.",
+      "image_seed": 1424,
+      "ltx_prompt": "The strawberry woman walks away from camera with one hand raised dismissively. The banana man stands in background looking dejected. Mouth opens and closes with visible lip movements synchronized with speech. Sunset backlighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Banane. Si t'as pas les moyens, mate pas. Va te peler ailleurs j'en ai rien a foutre."
+        }
+      ]
+    },
+    {
+      "scene_id": 26,
+      "description": "BANANE CONFESSIONNAL — Pas vexe du tout. Fuckboy resilience.",
+      "shot_type": "SEXY_BEDSHEET",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. The confessional booth with warm amber lighting. An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile intact, one dimple visible. Humanoid male body made entirely of smooth bright yellow banana-colored skin matching his fruit head, same smooth banana texture on entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Lean but defined muscles. His entire body from face to fingers to toes is uniformly smooth bright yellow banana material on all skin. White silk sheet draped across one bright yellow banana shoulder casually. Gold hoop earring catching light. Warm amber intimate lighting. Unbothered fuckboy energy.",
+      "image_seed": 1425,
+      "ltx_prompt": "The banana man sits with a silk sheet draped over one shoulder, suggestive smile intact, speaking with unshaken confidence. Mouth opens and closes with visible lip movements synchronized with speech. Warm amber lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "banane",
+          "text": "Pas grave. Mon physique parle tout seul. Ca finit toujours par convaincre, c'est une question de temps."
+        }
+      ]
+    },
+    {
+      "scene_id": 27,
+      "description": "ANANAS SEUL TERRASSE — Terrasse nuit, tiraille. Regarde la villa au loin.",
+      "shot_type": "SEXY_SHOWER",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. Villa outdoor shower area at night, string lights overhead, ocean in background. An anthropomorphic pineapple with a smooth golden-brown pineapple-shaped head with diamond cross-hatch texture, a natural spiky green leaf crown. Humanoid male body made entirely of smooth golden-brown pineapple-colored skin matching his fruit head, with the same diamond cross-hatch texture visible on his entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Tall and muscular, broad shoulders. His entire body from face to fingers to toes is uniformly smooth golden-brown pineapple material with diamond cross-hatch pattern on all skin. Standing under a shower head, water droplets cascading over his golden-brown pineapple skin and diamond cross-hatch texture, open black silk shirt soaked clinging to muscular golden-brown pineapple torso, gold chain glistening wet. He stares into the distance, expression conflicted. Cool blue moonlight mixing with warm water steam. Inner conflict energy.",
+      "image_seed": 1426,
+      "ltx_prompt": "The pineapple man stands under an outdoor shower, water droplets on his skin, wet silk shirt clinging to his torso, staring into the distance speaking quietly. Mouth opens and closes with visible lip movements synchronized with speech. Cool blue moonlight with warm steam. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "ananas",
+          "text": "Elle s'est tapee un kiwi avant moi. Ca me rend dingue. Ca passe ou ca passe pas du tout."
+        }
+      ]
+    },
+    {
+      "scene_id": 28,
+      "description": "MANGUE CONFESSIONNAL — Predatrice. La chaos lui profite.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. Confessional booth, warm golden neon. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow, half-lidded with predatory calculation. Humanoid female body made entirely of smooth golden-orange mango-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly. Extremely generous hourglass figure, voluptuous curves. Her entire body from face to fingers to toes is uniformly smooth golden-orange mango material on all skin. Lips parted in slow predatory smile, one golden-orange mango finger touching her lower lip. Gold lame bodycon dress, gold bracelets on golden-orange mango wrists. She leans back, legs crossed, radiating dangerous confidence. Intimate golden spotlight. Apex predator energy.",
+      "image_seed": 1427,
+      "ltx_prompt": "The mango woman leans back in the confessional with predatory smile, one finger on her lip, speaking with calculating pleasure. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden spotlight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Mangue s'en bat les couilles. Mangue regarde, Mangue attend, et Mangue recupere. Point."
+        }
+      ]
+    },
+    {
+      "scene_id": 29,
+      "description": "CITRON CLOSE — Double commentaire de cloture. Resume le chaos.",
+      "shot_type": "CAUGHT",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. Villa corridor at night, low warm lighting. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes wide as if caught by the crew. Humanoid male body made entirely of smooth bright yellow lemon-colored skin matching his fruit head. The fruit color and texture covers the ENTIRE body uniformly. Lean but toned. His entire body from face to fingers to toes is uniformly smooth bright yellow lemon material on all skin. Caught mid-walk, turning toward camera with wide bright yellow lemon face. Neon green hoodie, AirPod in ear, phone in bright yellow lemon hand showing tally marks. Hallway warm lighting with cold blue edge. Caught-in-the-act energy.",
+      "image_seed": 1428,
+      "ltx_prompt": "The lemon man turns toward camera mid-walk in the corridor, surprised expression, speaking directly to camera. Mouth opens and closes with visible lip movements synchronized with speech. Warm hallway lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "La jumelle bidon, le kiwi secret, et Banane qui drague tout le monde. C'est quoi ce bordel cette villa."
+        }
+      ]
+    },
+    {
+      "scene_id": 30,
+      "description": "GRENADINE TEASE — Annonce le tribunal du coulis pour demain.",
+      "shot_type": "WALKAWAY",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. Villa terrace at night, the entire villa glowing golden behind her. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body made entirely of smooth deep garnet-red pomegranate-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly. Elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, microphone loosely held. Her entire body from face to fingers to toes is uniformly smooth deep garnet-red pomegranate material on all skin. Standing at the railing, looking over her garnet-red pomegranate shoulder toward camera with a warm knowing smile. String lights above. Night sky. Warm golden villa backlighting. Tease energy.",
+      "image_seed": 1429,
+      "ltx_prompt": "The pomegranate woman stands at the terrace railing looking over her shoulder toward camera with a knowing smile, speaking warmly. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden villa backlighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Demain c'est le tribunal. Ca va etre un massacre mes bebes. Attachez vos ceintures."
+        }
+      ]
+    }
+  ]
+}

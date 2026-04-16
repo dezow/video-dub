@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-04-14T02:02:44.630634",
+  "sample_text": "Il est 3 heures du matin. Tu devrais dormir. Mais ton cerveau a décidé de repasser en boucle cette conversation d'il y a 6 mois. Tu te souviens de chaque mot. De chaque silence. Et maintenant il invente des scénarios catastrophe pour demain.",
+  "voice_ref": "ref_deep600_14s.wav",
+  "fixed_params": {
+    "seed": 42,
+    "repetition_penalty": 1.05,
+    "max_tokens": 2048
+  },
+  "variants": [
+    {
+      "name": "A",
+      "label": "production_baseline",
+      "file": "sample_A_t09_tp10.wav",
+      "status": "dry_run",
+      "temperature": 0.9,
+      "top_p": 1.0
+    },
+    {
+      "name": "B",
+      "label": "recommended",
+      "file": "sample_B_t06_tp09.wav",
+      "status": "dry_run",
+      "temperature": 0.6,
+      "top_p": 0.9
+    },
+    {
+      "name": "C",
+      "label": "isolate_temperature",
+      "file": "sample_C_t06_tp10.wav",
+      "status": "dry_run",
+      "temperature": 0.6,
+      "top_p": 1.0
+    },
+    {
+      "name": "D",
+      "label": "isolate_top_p",
+      "file": "sample_D_t09_tp09.wav",
+      "status": "dry_run",
+      "temperature": 0.9,
+      "top_p": 0.9
+    }
+  ]
+}

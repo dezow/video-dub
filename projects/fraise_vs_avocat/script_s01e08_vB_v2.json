@@ -1,0 +1,197 @@
+{
+  "episode": "s01e08_vB",
+  "title": "La Finale du Coulis",
+  "version": "B_v2",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "BULLETIN GRENADINE — Recap saison entière en mode commentatrice surexcitée. Le plus long bulletin.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The villa salon transformed for the finale: gold metallic streamers cascading from the crystal chandelier, champagne bottles in ice buckets on every surface, pink and gold balloons clustered in the corners, a sparkling disco ball hanging from the ceiling. Warm golden and hot pink party lighting mixing with champagne-bubble highlights. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes sparkling with contagious excitement, mouth open wide in mid-exclamation. Humanoid female body with deep red-tinted skin, elegant and toned. NEW outfit for the finale: a shimmering gold floor-length gown with a high slit, same gold hoop earrings, black stiletto heels, microphone wrapped in a tiny gold ribbon bow held in right hand. She stands in the center of the decorated salon gesturing widely with both arms — the microphone sweeping through the air — as if conducting an orchestra of chaos. Gold streamers catch the light behind her. Warm golden and hot pink party lighting with champagne shimmer. Grand-finale opening-ceremony maximum-excitement energy.",
+      "image_seed": 870,
+      "ltx_prompt": "The pomegranate woman in a shimmering gold gown stands in the decorated salon gesturing widely with both arms, speaking with maximum excitement to camera. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Warm golden and hot pink party lighting with champagne shimmer. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Bulletin fruitier final. Mes bebes, recapitulons la dinguerie. Tartinage general, operation chirurgicale en prime time, espionne a deux tetes."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Un fruit poilu clandestin, un proces en coulis, et une declaration d'amour vegetale. Huit jours de folie pure."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Ce soir, tout se termine. Et la consistance du drama, mes bebes, elle a atteint un niveau jamais vu. No cap c'est du lourd. C'est TV !"
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "FRAISE POSE SES CONDITIONS — Fraise en robe dorée, pose les termes à Avocat.",
+      "shot_type": "OVER_THE_SHOULDER",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Over-the-shoulder shot. Camera positioned behind the avocado man on the RIGHT foreground — his broad dark green avocado-shaped head and the shoulder of his simple green t-shirt visible in soft focus, gold chain catching a glint. In the background CENTER, standing facing camera: An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes fierce and determined, one eyebrow arched in regal authority, jaw set. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. NEW outfit for the finale: a stunning gold sequin floor-length gown that hugs every curve, gold hoop earrings, gold anklet bracelet glinting above black stiletto heels. She stands with arms crossed over her chest, chin raised high in queen-dictating-terms posture, her gold gown catching the strong side light in bursts of shimmer. Behind her the salon with champagne and golden decorations is slightly blurred. Strong golden side lighting from the left creating dramatic shadows on the right side of her face, emphasizing her authority. Power-negotiation queen-sets-the-terms non-negotiable energy.",
+      "image_seed": 871,
+      "ltx_prompt": "Over-the-shoulder view from behind the avocado man. The strawberry woman in a gold sequin gown stands with arms crossed and chin raised, speaking with fierce determination to camera. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions. Strong golden side lighting with dramatic shadows. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Avocat. T'as un essai. Un seul. Et c'est moi qui dicte les regles. Fini les escapades a la mangue, fini les cremages en douce."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Fini les soirees ou ton noyau se balade n'importe ou. C'est moi qui tiens le couteau desormais."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Tu veux rester dans ma salade ? Alors montre-moi que ta chair est reservee a une seule fraise. Mon jus c'est du nectar rare. Et le rare, ca se merite."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "CITRON EXPOSE CERISE — Confrontation finale avec la manipulatrice.",
+      "shot_type": "DUO",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The villa salon lit with harsh dramatic white and blue courtroom-style lighting cutting through the party decorations — the gold streamers cast stark shadows. On the LEFT facing camera: An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes blazing with genuine righteous anger for once — not sarcasm, not commentary, real fury. Thin mouth not twisted in its usual smirk but set in a hard angry line, jaw clenched. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear. He stands with phone held high in one hand showing evidence, the other hand pointing accusingly toward the right side of the frame. His yellow skin appears almost white-hot under the harsh blue-white lighting. His leaf antennae stand rigid with tension. On the RIGHT seen from three-quarter back, turned away from camera, no mouth visible: An anthropomorphic cherry pair connected by a green stem — the second smaller cherry hanging behind her shoulder. White crop top, red pleated mini skirt, white knee-high boots. She stands with head slightly bowed. Harsh dramatic white and electric blue cross-lighting creating stark shadows across the party-decorated room. Final-justice truth-bomb energy.",
+      "image_seed": 872,
+      "ltx_prompt": "The lemon man on the left faces camera pointing accusingly with phone held high showing evidence, speaking with genuine righteous anger. His mouth opens and closes with visible lip movements synchronized with speech. The cherry woman on the right stands turned away with head slightly bowed. Harsh dramatic white and electric blue cross-lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Cerise. On va regler ca maintenant. Ta jumelle c'est de la decoration, t'es une menteuse professionnelle, et tout le monde le sait."
+        },
+        {
+          "speaker": "citron",
+          "text": "T'es pas un fruit, t'es un bonbon chimique. Et les bonbons chimiques, ca degage du panier bio. Terminado."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "CERISE PROMET SA REVANCHE — Mascara qui coule, rage démasquée. Tease S02.",
+      "shot_type": "CLOSE_UP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Extreme close-up from chin to forehead filling the entire frame. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face at this proximity. Main cherry has a smooth glossy dark red cherry-shaped head, thick black mascara streaking down both cheeks in wet trails catching the dark red light, large dark eyes FULLY UNMASKED — no more innocence, no more doe-eyed sweetness — pure vindictive rage, pupils constricted to furious black points, the whites of her eyes visible around the irises. Rosebud mouth twisted in a snarling rictus, tiny teeth bared. Her glossy dark red skin reflects the red-black lighting like wet lacquer. At this extreme proximity the mascara tear-trails are visceral and detailed, each streak cutting through the gloss. The second smaller cherry visible just behind her shoulder in the frame — BOTH TINY EYES NOW FULLY OPEN AND GLARING directly at camera — no longer sleeping, no longer passive, awake and furious. Her green stem connecting them seems taut with shared rage. Dramatic dark red and black villain-reveal lighting from below creating monstrous uplighting shadows. True-face-revealed villain-unmasked season-two-threat energy.",
+      "image_seed": 873,
+      "ltx_prompt": "Extreme close-up of the cherry woman's face filling the frame, mascara streaking down her cheeks, eyes blazing with unmasked rage, mouth twisted in a snarl, the twin cherry behind her shoulder with both eyes open and glaring. She speaks with barely controlled fury to camera. Mouth opens and closes with visible lip movements synchronized with speech. Dark red and black villain uplighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Oh vous croyez que c'est fini ? Ma jumelle a faim et moi aussi. On revient en saison deux avec zero filtre. Fini la cerise mignonne, fini les larmes."
+        },
+        {
+          "speaker": "cerise",
+          "text": "La prochaine fois c'est le mode griotte. Et la griotte, ca explose en bouche et ca laisse des traces partout."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "MANGUE ADIEU — Confessionnal. Mangue fait ses adieux à la villa avec classe et ambiguïté.",
+      "shot_type": "SEXY_BACKLESS",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth transformed for the finale: black velvet curtains unchanged, but champagne flutes on a small side table, pink neon warm and golden instead of its usual pink — the booth itself has gone elegant. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks catching the warm golden neon in rich reflections, large sultry amber eyes with thick black lashes and gold eyeshadow, expression calm and regal — a slow knowing Mona Lisa smile, unhurried, savoring every last moment. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves. NEW outfit: a gold silk wrap dress for the finale draped elegantly, the back completely open revealing her smooth golden-orange back and shoulder blades, gold belly chain visible where the fabric crosses at her side, chunky gold bracelets on both wrists. She sits with legs crossed elegantly on the pink velvet armchair, one hand resting on the armrest, the other holding a champagne flute at a casual angle. Her bare golden-orange back catches the warm light creating a luminous glow along her spine. The subsurface scattering on her exposed skin creates an almost divine golden translucence. Warm golden nostalgic neon glow mixing with champagne-fizz highlights. Graceful-exit queen-departs-on-her-terms energy.",
+      "image_seed": 878,
+      "ltx_prompt": "The mango woman in a backless gold silk dress sits elegantly in the confessional with a champagne flute, a slow knowing smile, speaking with calm regal authority to camera. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Warm golden nostalgic neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Mangue s'en va. Pas parce que Mangue a perdu, mais parce que Mangue a fait le plein de drama dans cette villa."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Si l'Avocat veut sa Fraise, Mangue lui souhaite bon appetit. Mais Mangue previent, la pulpe d'un avocat ca s'oxyde vite sans Mangue pour relever le gout."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Cette saison c'etait le buffet de Mangue. Et Mangue a tout goute. Saison deux, Mangue revient en tant que plat principal."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Le nectar premium ne disparait jamais. Mangue se dore et Mangue revient toujours."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "CITRON RECAP SAISON — Confessionnal, détendu, résume tout avec son style.",
+      "shot_type": "PHONEGLOW",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth: black velvet curtains, a single pink velvet armchair, pink neon tube behind casting a warm relaxed glow. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with a rare satisfied smile — not his usual sarcastic smirk but a genuine contented expression, as if the whole season was a show put on just for him and it exceeded expectations. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear. He leans back deep in the pink velvet armchair with both hands clasped behind his head, elbows out wide, legs stretched and crossed at the ankles — the posture of someone who just watched the greatest show on earth from the best seat. His phone rests on his chest, screen dimly glowing with a reflection of the season stats. Warm relaxed golden-pink neon lighting enveloping him in a satisfied cocoon. Season-recap end-credits satisfied-commentator energy.",
+      "image_seed": 874,
+      "ltx_prompt": "The lemon man leans back in the confessional with hands behind his head, a rare satisfied genuine smile, speaking with relaxed contentment to camera. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Warm relaxed golden-pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Bilan de la saison frere. Le guacamole a trahi sa fraise. La tropicale a refuse de quitter les lieux."
+        },
+        {
+          "speaker": "citron",
+          "text": "La double cerise a joue tout le monde. Et la reine des fruits a tenu bon malgre le chaos."
+        },
+        {
+          "speaker": "citron",
+          "text": "Et moi dans tout ca ? J'ai commente, j'ai note, j'ai balance du jus de verite a chaque episode. C'est chaud patate. Wallah c'etait insane."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "LE COUPLE — UNIQUE scène avec deux personnages au confessionnal. Fraise et Avocat ensemble.",
+      "shot_type": "DUO",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth transformed for the finale: black velvet curtains, pink neon tube warm and rosy, rose petals scattered across the pink velvet couch cushions, two champagne flutes on the side table — one with a trace of red (hers), one with green (his). Warm romantic golden and rosy-pink lighting. On the LEFT facing camera: An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes, one eyebrow raised skeptically but a small genuine smile pulling at the corner of her mouth despite herself. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves. Stunning gold sequin gown for the finale, gold hoop earrings. She sits close to the avocado man, angled toward camera, her expression caught between skepticism and tenderness — she wants to believe but she is still Fraise. On the RIGHT next to her, seen from three-quarter angle, slightly turned away from camera: An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small sincere brown eyes. Stocky broad-shouldered humanoid male body. Simple dark green t-shirt, no jacket, gold chain. He looks at her with genuine sincerity, no smirk, no swagger. Their arms almost touching on the couch. Warm romantic golden and rosy-pink neon creating an intimate cocoon of light. Tentative-new-couple first-real-moment-together energy.",
+      "image_seed": 875,
+      "ltx_prompt": "The strawberry woman in a gold gown sits close to the avocado man in the confessional, facing camera with a raised skeptical eyebrow and small reluctant smile. She speaks to camera. Her mouth opens and closes with visible lip movements synchronized with speech. He sits beside her turned slightly away, looking at her sincerely. Warm romantic golden and rosy-pink lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Ecoute-moi bien. Si je capte la moindre trace de nectar exotique sur toi, c'est pas une dispute qui va arriver. C'est un pressage complet."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Et quand une fraise presse, ca fait de la confiture. Definitivement. Pas de deuxieme chance apres ca."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Compris ma fraise. A partir de maintenant, ma chair est a une seule recette. C'est biologique, c'est officiel, c'est grave."
+        },
+        {
+          "speaker": "avocat",
+          "text": "T'es le seul fruit qui a le droit de me couper en deux. Et ca c'est pas rien venant d'un avocat."
+        }
+      ]
+    },
+    {
+      "scene_id": 8,
+      "description": "GRENADINE TEASE S02 — Terrasse nuit, villa illuminée. Silhouette dorée d'Ananas.",
+      "shot_type": "REACTION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The villa terrace at night: string lights glowing warm overhead, white cushioned lounge chairs, tropical plants swaying in a night breeze, distant ocean black and vast under a starry sky. The entire villa behind her blazes with golden light pouring from every window — the party still raging inside. On the LEFT facing camera: An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes WIDE with genuine shocked excitement, mouth open in an O of surprise, one hand pressed to her heart. Humanoid female body with deep red-tinted skin, elegant and toned. Shimmering gold finale gown, gold hoop earrings, black stiletto heels. She stares at something off-camera to the right with an expression of pure incredulous shock — hand on heart, microphone frozen in midair. On the RIGHT in the villa doorway, backlit by the blazing golden interior: a mysterious TALL SILHOUETTE — broad, regal, unmistakably crowned — the shape of an anthropomorphic pineapple with a dramatic spiky crown, wearing what appears to be a gold baggy outfit, standing in the golden doorway light. The silhouette is pure black against the golden interior blaze — no facial features visible, just the unmistakable crowned shape. Night lighting with the golden villa glow creating a divine halo around the mysterious silhouette. Cliffhanger season-finale jaw-drop energy.",
+      "image_seed": 876,
+      "ltx_prompt": "The pomegranate woman on the left stares with wide shocked eyes and hand on heart at a mysterious crowned silhouette in the golden doorway on the right. She speaks to camera with shocked excitement. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions. Night lighting with golden villa glow behind the mysterious silhouette. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Stop. Tout le monde arrete de parler. Y'a quelqu'un qui vient d'entrer dans la villa. C'est dore, c'est immense, et ca porte des lunettes de marque."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Oh mes bebes, c'est un ananas. Avec sa couronne en vrai. C'est un pain. La saison deux va etre folle."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Un ananas dans la villa. Avec un baggy en or et une attitude de roi. Mes bebes, la saison deux va tout casser. Preparez vos bocaux. C'est TV !"
+        }
+      ]
+    },
+    {
+      "scene_id": 9,
+      "description": "POST-GÉNÉRIQUE CITRON — Dernière réplique de la saison. Face caméra, un mot.",
+      "shot_type": "MIRROR",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. A luxury villa bathroom — large gilded mirror on the wall, marble counter with scattered champagne flutes, warm sconce lighting from either side. Camera sees the lemon man FROM BEHIND — the back of his smooth bright yellow lemon-shaped head visible, two small green leaves on top like antennae silhouetted against the mirror, neon green hoodie visible from behind. His REFLECTION in the gilded mirror shows his face: An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, large round dark eyes staring directly through the mirror into camera with THE BIGGEST SMIRK OF THE ENTIRE SEASON — not just his usual sarcasm, but a smirk of pure triumph, of a man who watched the greatest circus in fruit history from the front row and knows he came out on top. One eyebrow raised to unprecedented heights, nearly touching his left leaf antenna. Thin mouth twisted in maximum satisfaction. Thin sarcastic mouth twisted in maximum satisfaction. His reflection leans slightly toward the mirror as if sharing a secret with the audience. A single dramatic warm spotlight from above catches his reflected eyes, which gleam with knowing satisfaction. The marble counter reflects his yellow face from below creating secondary uplighting. Pure season-finale mic-drop satisfaction energy.",
+      "image_seed": 877,
+      "ltx_prompt": "Seen from behind, the lemon man faces a gilded mirror. His reflection shows the biggest smirk of the season, one eyebrow raised impossibly high, staring directly into camera through the mirror. He speaks with pure satisfaction. Mouth opens and closes with visible lip movements synchronized with speech. Single dramatic warm spotlight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Wallah. Un ananas en baggy dore qui debarque a la finale. Insane frere. Pressez tout ce que vous pouvez, la saison deux arrive."
+        }
+      ]
+    }
+  ]
+}

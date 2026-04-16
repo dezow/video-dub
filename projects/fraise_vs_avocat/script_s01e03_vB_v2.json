@@ -1,0 +1,139 @@
+{
+  "episode": "s01e03_vB",
+  "title": "Le Pacte Acide",
+  "version": "B_v2",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "BULLETIN GRENADINE — Recap EP02 + annonce alliance. Surexcitée.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner, mouth agape in theatrical disbelief — eyebrows nearly touching the calyx. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Free hand pressed flat against her cheek in exaggerated shock as she leans toward camera. Background: the villa terrace at pale-gold early sunrise, the sky behind her a gradient of tangerine and soft lavender. Morning-after chaos energy. Warm tangerine rim light from behind, cool lavender fill from the front.",
+      "image_seed": 920,
+      "ltx_prompt": "The pomegranate woman presses a hand to her cheek in theatrical disbelief and speaks to camera with wide eyes and an open mouth. Mouth opens and closes with visible lip movements synchronized with speech. Warm tangerine rim lighting from behind, cool lavender fill. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Bulletin fruitier, jour trois. Fraise a pas dormi. L'Avocat a passe la nuit a faire des allers-retours entre sa chambre et celle de Mangue."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Et Cerise, elle, elle prend des notes dans le noir. La villa est en coulis. Pressez vos noyaux !"
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "LE PACTE — Terrasse, matin. Fraise et Citron forment une alliance.",
+      "shot_type": "DUO",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. White stone terrace in early morning light, rattan lounge chairs, the pool glittering teal in the background. On the LEFT facing camera: An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow, thin sarcastic mouth set in serious resolve. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear. He sits forward on the edge of the rattan chair, right fist extended toward camera for a fist bump, forearm resting on his knee, dead-serious expression — no smirk for once. On the RIGHT seen from three-quarter back, no mouth visible: An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top. Sparkly pink mini dress, gold hoop earrings. She sits mirrored to him, leaning forward, her left fist extended to meet his. Morning alliance energy. Warm amber morning light, long soft shadows, dew on the terrace stone.",
+      "image_seed": 921,
+      "ltx_prompt": "The lemon man on the left sits forward with his right fist extended and speaks seriously to camera, dead-serious expression. Mouth opens and closes with visible lip movements synchronized with speech. The strawberry woman on the right is seen three-quarter back, fist extended to meet his, no mouth visible. Warm morning amber light, long soft shadows. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Fraise, ecoute. Toi t'es sucree, moi j'suis acide. Ensemble on fait de la limonade. Et la limonade, ca pique les yeux."
+        },
+        {
+          "speaker": "fraise",
+          "text": "J'suis partante. On le presse jusqu'a ce qu'il craque. L'Avocat, la Mangue, tous les deux. Ma pulpe c'est du premium et il va le comprendre."
+        },
+        {
+          "speaker": "citron",
+          "text": "Et si la Cerise essaye de s'incruster, on la met dans le bocal aussi. Wallah Fraise, cette limonade elle va avoir le gout de la victoire."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "CERISE DOUBLE JEU — Couloir sombre, nuit. Cerise au téléphone avec Avocat, balance le plan de Fraise.",
+      "shot_type": "SEXY_PHONEGLOW",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin. Tight close-up. A dark villa corridor at night — walls barely visible in near-blackness, a single strip of deep purple neon at the baseboard. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large dark eyes narrowed with hidden intent, irises gleaming with reflected phone light, rosebud mouth barely moving as she whispers. Humanoid female body with dark red tinted glossy skin, petite but curvy, generous proportions on a small frame, doll-like figure. She wears a short dark red silk nightgown with thin spaghetti straps, the silk catching the phone light in wet highlights along her collarbones and bare shoulders. She holds a glowing smartphone pressed close to her ear, the cold white phone-screen light illuminating only the lower half of her face from below — her eyes in shadow, mouth lit. The silk nightgown drapes loosely, the fabric shimmering with each subtle movement. Spy-seductress whisperer energy. Dramatic upward cold-blue phone-glow, deep purple ambient, total darkness behind.",
+      "image_seed": 922,
+      "ltx_prompt": "The cherry woman in a dark red silk nightgown stands in a nearly dark corridor pressing a glowing phone to her ear, face lit from below by the phone-screen in cold blue, bare shoulders catching the light, eyes shadowed. Mouth barely moves as she whispers with visible lip movements synchronized with speech. The twin cherry sways slightly on the stem. Deep purple ambient, darkness behind. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Avocat, c'est ta cherry preferee. Ecoute bien, le duo acide-sucre ils montent un truc contre toi."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Ma jumelle a entendu Citron dire qu'ils allaient te dorer le portrait. Prevenu, c'est cadeau."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "CONFESSIONNAL AVOCAT — Avocat apprend l'alliance via Cerise, réagit avec arrogance puis inquiétude.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth: black velvet curtains, amber neon light behind casting a warm caramel glow. An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small confident brown eyes — left eye creased in amusement, right eye betraying a flicker of genuine worry. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Black leather biker jacket with gold studs, thick gold chain necklace, aviator sunglasses pushed up. He sits with both arms spread wide along the sofa back in a king-of-the-world pose — but one knee is bouncing slightly, the only tell. Gold tooth catches the amber light when he smirks. Nervous bravado energy, split confidence. Warm caramel amber lighting, caramel highlights on his green skin.",
+      "image_seed": 923,
+      "ltx_prompt": "The avocado man sits with arms spread wide along the sofa back in a confident pose and speaks to camera, gold tooth catching amber light. Mouth opens and closes with visible lip movements synchronized with speech. One knee bounces slightly with concealed nervousness. Warm caramel amber confessional lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "Un pacte contre moi ? Genre une alliance acide-sucre ? C'est de la botanique, ca devrait me faire peur."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Mais un avocat, ca se coupe pas avec de la limonade. Ca se coupe avec un couteau. Et y'a pas de couteau dans cette villa."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Par contre la Cerise qui m'appelle a minuit pour me balancer l'info, ca c'est du fruit en or."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Elle se croit subtile mais tout le monde dans cette baraque a un plan. Le mien c'est simple, rester cremeux et laisser les autres s'acidifier."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "DÉCOUVERTE — Cuisine, 2h du mat. Fraise trouve Avocat et Mangue ensemble. Chandelles, guacamole.",
+      "shot_type": "CAUGHT",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. Dark kitchen doorway at night. The FOREGROUND is near-black, lit only by warm flickering candlelight spilling from the room beyond — warm amber and gold dancing across the left edge of the frame. In the DOORWAY CENTER: An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown askew, large expressive green cartoon eyes frozen wide in pure open-mouthed shock — irises shrunk to pinpoints, mouth forming a perfect O. Humanoid female body with red-tinted skin showing subtle seed texture. She wears strawberry-print sleep shorts and a red camisole, hair slightly tousled. The warm candlelight from within the kitchen illuminates the left side of her face in amber while the right side falls into shadow. Discovery horror energy. Hard amber candlelight from the left, deep kitchen darkness on the right.",
+      "image_seed": 924,
+      "ltx_prompt": "The strawberry woman stands frozen in a kitchen doorway in sleep clothes with mouth wide open in shock, lit by warm amber candlelight from the room beyond. Mouth opens and closes with visible lip movements synchronized with speech. The candlelight flickers. Deep kitchen darkness behind her. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Ils sont la. Dans la cuisine. Chandelles allumees. Mains dans la pate verte. A deux heures du mat."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Genre un atelier culinaire romantique a deux heures du mat. Je reve ou c'est un date secret en plein milieu de ma villa ?"
+        },
+        {
+          "speaker": "citron",
+          "text": "Frere. Du guacamole a la bougie. A deux heures du mat. Insane. Ca va partir en coulis cette histoire."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Mangue cuisine avec qui Mangue veut. C'est pas Mangue qui allume les bougies, c'est l'ambiance qui s'allume toute seule."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Quand Mangue entre dans une piece, tout s'enflamme. C'est pas un crime, c'est de la presence."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "CLOSE FRAISE — Confessionnal, froide, déterminée. Cliffhanger sur le prochain épisode.",
+      "shot_type": "MIRROR",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Extreme tight close-up, eyes and mouth only in frame. An anthropomorphic strawberry with a smooth red strawberry-shaped head, the top of the green leaf crown just visible at the upper edge of frame, large expressive green cartoon eyes utterly cold — not angry, not sad, purely strategic. Below: a perfectly controlled mouth, lips barely parted, the ghost of a smile that is far more threatening than any rage. Sparkly pink mini dress visible at chin. Her reflection visible in a confessional vanity mirror to the right, duplicating her cold stare — symmetry of a decision made. Single vertical split-light: pure icy white on the right side of her face, cool steel-blue on the left. Zero-emotion predator energy. Total composure.",
+      "image_seed": 925,
+      "ltx_prompt": "The strawberry woman stares into camera in extreme close-up with ice-cold calculating eyes and barely parted lips. She speaks in a low controlled voice. Mouth opens and closes with visible lip movements synchronized with speech. Her reflection is visible in a mirror at the right edge. Icy white and steel-blue split lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Demain soir, pool party. Et moi j'arrive avec des preuves. Il va comprendre que mon jus, c'est pas du concentre qu'on jette apres usage."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Alliance formee, trahison en cours, guacamole nocturne decouvert. On n'est qu'au jour trois mes bebes. La villa sent le coulis brule. Le coulis est servi !"
+        }
+      ]
+    }
+  ]
+}

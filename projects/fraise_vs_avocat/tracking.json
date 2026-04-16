@@ -1,6 +1,6 @@
 {
   "project_id": "fraise_vs_avocat",
-  "last_updated": "2026-04-14T15:47:59.513748",
+  "last_updated": "2026-04-15T23:09:13.329322",
   "voices": {},
   "episodes": {
     "s01e01": {
@@ -47,9 +47,11 @@
           "verdict_A_video_file": "projects/fraise_vs_avocat/segments/s01e01/_archive/001_fraise_ltx_v5.mp4",
           "selected_video_version": "v5",
           "selected_video_file": "projects/fraise_vs_avocat/segments/s01e01/_archive/001_fraise_ltx_v5.mp4",
-          "verdict_C_image": "approved",
+          "verdict_C_image": null,
           "verdict_C_image_timestamp": "2026-04-14T15:46:57.575077",
-          "selected_image": "C"
+          "selected_image": "B",
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-15T23:09:13.329268"
         },
         "6": {
           "verdict_A_video": "rejected",

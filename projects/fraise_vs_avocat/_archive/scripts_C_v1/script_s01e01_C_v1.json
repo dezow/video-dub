@@ -1,0 +1,385 @@
+{
+  "episode": "s01e01_C",
+  "title": "Bienvenue dans le Smoothie",
+  "version": "C",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "shot_type": "SOLO_CONF",
+      "description": "HOOK -- Grenadine face camera, surexcitee, annonce la saison comme un bulletin d'urgence.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner, mouth wide open in a breathless shout. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone gripped tight in right hand. She leans hard toward camera, free left hand slicing the air like a sports commentator. Background: villa grand entrance at sunset, marble pillars blurred into golden bokeh. Breaking-news urgency energy. Dramatic rim lighting from above in saturated amber-gold, deep crimson shadows behind her.",
+      "image_seed": 1000,
+      "ltx_prompt": "The pomegranate woman leans hard toward camera holding the microphone, eyes blazing wide, free hand slicing the air with urgency. Mouth opens and closes with visible lip movements synchronized with speech. Saturated amber-gold rim lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Alerte ! Huit fruits debarquent ce soir dans la villa. Ca va partir en vrille, mes bebes. Accrochez-vous."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "shot_type": "DUO",
+      "description": "ARRIVEE FRAISE -- Grenadine accueille Fraise dans le hall. Fraise bouche ouverte devant le luxe.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The grand villa entrance hall with marble floors, crystal chandelier, gold-framed double doors, tropical plants. On the LEFT facing camera: An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Mouth open mid-sentence, smiling warmly, microphone extended toward the guest. On the RIGHT seen from three-quarter back, turned away from camera, no mouth visible: An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings, pink stiletto heels, gold anklet bracelet. Standing with a glittery pink rolling suitcase, head tilted up admiring the chandelier. Warm evening light from above, honey-gold tones.",
+      "image_seed": 1001,
+      "ltx_prompt": "The pomegranate woman on the left faces camera and speaks warmly with microphone extended. Her mouth opens and closes with visible lip movements synchronized with speech. The strawberry woman on the right stands turned away, gazing up at the chandelier in awe. Warm honey-gold entrance lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Fraise ! T'es la premiere. T'es venue pour l'amour ou juste pour qu'on parle de toi ?"
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "shot_type": "SEXY_CONFESSION",
+      "description": "CONF FRAISE -- Fraise au confessionnal en debardeur echancre, parle de son ex.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. The confessional booth: black velvet curtains, pink velvet armchair, pink neon CONFESSIONNAL tube sign. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Low-cut black lace camisole showing generous cleavage, gold hoop earrings, gold anklet bracelet. She leans forward toward camera with chin tilted up, one hand on her collarbone, dramatic pouting expression. Warm pink and amber lighting, deep shadows.",
+      "image_seed": 1002,
+      "ltx_prompt": "The strawberry woman leans forward in a low-cut camisole, hand on collarbone, speaking dramatically to camera. Mouth opens and closes with visible lip movements synchronized with speech. Pink and amber confessional lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Mon ex m'a ghostee. Tant mieux, c'etait un legume. La je veux un vrai mec, pas un dechet."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "shot_type": "SEXY_DOORWAY",
+      "description": "ARRIVEE MANGUE -- Mangue entre en mode defile, robe doree, ralenti naturel. Grenadine en avant-plan de dos.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The grand villa entrance hall: marble floors, crystal chandelier, gold-framed double doors wide open with sunset light flooding through. In the CENTER facing camera in a dramatic power-walk mid-stride: An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow, lips slightly parted in a pouty expression. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Tight gold lame bodycon dress that barely reaches mid-thigh, chunky gold bracelets on both wrists, gold belly chain visible at the waist, platform gold heels. One hand cocked on her hip, the other trailing the gold door frame. On the LEFT in the foreground, seen from three-quarter back with no mouth visible: the edge of the pomegranate figure, a sliver of garnet-red head, gold hoop earring, microphone hand at her side. Dramatic golden sunset backlighting creating body-halo. Supreme-confidence power-entrance energy.",
+      "image_seed": 1003,
+      "ltx_prompt": "The mango woman in a tight gold dress walks through the villa entrance in a dramatic power-walk, one hand on her hip, speaking with a pouty confident expression. Mouth opens and closes with visible lip movements synchronized with speech. Golden sunset halo behind her. The pomegranate figure in the foreground is seen from behind. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Mangue est la. Fermez vos bouches. Mangue attend pas vos applaudissements, elle les merite."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "shot_type": "SEXY_CONFESSION",
+      "description": "CONF MANGUE ARRIVEE -- Mangue au confessionnal, se presente. Parle d'elle a la 3eme personne.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. The confessional booth: warm golden amber neon. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow, one eyebrow arched in satisfied amusement. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure. Tight gold lame bodycon dress that barely reaches mid-thigh, chunky gold bracelets, gold belly chain visible. She sits leaning back, one leg crossed, chin tilted up, pouty lips in a slow lazy smile. Warm golden amber glow. Main character entry energy.",
+      "image_seed": 1004,
+      "ltx_prompt": "The mango woman sits leaning back with a pouty lazy smile, one leg crossed, speaking with slow confidence. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden amber neon. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Mangue entre et les mecs bavent tous. C'est pas de la vanite, les autres font juste pitie."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "shot_type": "SEXY_MIRROR_VANITY",
+      "description": "REACTION FRAISE -- Fraise devant le miroir en nuisette, commente l'arrivee de Mangue.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Bathroom vanity with Hollywood mirror lights. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Sheer red silk nightgown barely reaching mid-thigh, gold hoop earrings. She stares into the mirror with jealous fury, hands gripping the vanity counter. Warm vanity bulb lighting, golden reflections.",
+      "image_seed": 1005,
+      "ltx_prompt": "The strawberry woman in a sheer nightgown stares into the vanity mirror with jealous fury, gripping the counter. Mouth opens and closes with visible lip movements synchronized with speech. Warm vanity lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Elle a marche au ralenti. Au ralenti. Putain c'est quoi cette meuf, elle se croit ou ?"
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "shot_type": "DUO",
+      "description": "ARRIVEE CITRON -- Citron entre mains dans les poches, AirPod visible, mode touriste. Grenadine l'accueille.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The grand villa entrance with marble floors, crystal chandelier, warm evening light. On the LEFT facing camera: An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Mouth open mid-sentence, warm curious smile. On the RIGHT seen from three-quarter back, turned away from camera, no mouth visible: An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear, phone in hand. Posture slouched, hands in hoodie pockets. Warm sunset glow mixing with cool neon-green from his hoodie.",
+      "image_seed": 1006,
+      "ltx_prompt": "The pomegranate woman on the left faces camera and speaks warmly with microphone extended. Her mouth opens and closes with visible lip movements synchronized with speech. The lemon man on the right stands turned away with hands in pockets, looking around casually. Warm sunset entrance lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Moi je suis la en touriste, frere. Le drama c'est mon Netflix gratuit."
+        }
+      ]
+    },
+    {
+      "scene_id": 8,
+      "shot_type": "SOLO_CONF",
+      "description": "CONF CITRON -- Citron au confessionnal, commente les premiers arrivants en mode streameur.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth: black velvet curtains, pink neon tube behind. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow, thin sarcastic mouth twisted in a smirk. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear, phone in hand. He slouches deep in the pink velvet armchair, one leg draped over the armrest, sarcastic smirk at maximum. Cool cyan-blue and hot pink neon cross-lighting. Unbothered streamer energy.",
+      "image_seed": 1007,
+      "ltx_prompt": "The lemon man slouches in the confessional armchair and speaks sarcastically to camera with a knowing smirk, gesturing with his phone, eyebrow raised. Mouth opens and closes with visible lip movements synchronized with speech. Cool cyan-blue and hot pink neon cross-lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "La Mangue entre, la Fraise bouillonne. Ca fait meme pas une heure. Frere j'hallucine."
+        }
+      ]
+    },
+    {
+      "scene_id": 9,
+      "shot_type": "OVER_THE_SHOULDER",
+      "description": "ARRIVEE CERISE -- Cerise arrive avec des petits pas timides. Sa jumelle dort sur son epaule.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Over-the-shoulder shot. Camera positioned behind the pomegranate host, her garnet-red head and shoulder visible in soft focus on the LEFT foreground. In the background CENTER walking toward camera: An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth that always looks surprised. Humanoid female body with dark red tinted glossy skin, petite but curvy, doll-like figure. White crop top with cherry print, red pleated mini skirt, white knee-high boots. She takes timid steps forward, eyes wide with wonder. The sleeping twin cherry sways gently. Soft warm maternal welcome energy.",
+      "image_seed": 1008,
+      "ltx_prompt": "Over-the-shoulder view from behind the pomegranate host. The cherry woman walks toward camera with timid steps, eyes wide with wonder, the sleeping twin cherry swaying. The pomegranate host's mouth opens and closes with visible lip movements synchronized with speech. Soft warm golden chandelier lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Oh mon dieu c'est trop beau ici. Ma jumelle a deja repere les mecs. On va etre sages. Enfin."
+        }
+      ]
+    },
+    {
+      "scene_id": 10,
+      "shot_type": "SEXY_CONFESSION",
+      "description": "CONF CERISE -- Cerise au confessionnal en crop top echancre, faussement innocente.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin. Tight close-up. The confessional booth: black velvet curtains, red velvet armchair, pink neon CONFESSIONNAL tube sign. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth in a sly smile. Humanoid female body with dark red tinted glossy skin, petite but curvy, doll-like figure. Tiny white lace bralette, red silk shorts, white knee-high boots. She sits with legs crossed, leaning forward with chin on hand, batting her lashes at camera. Soft angelic pink lighting with deep red shadows.",
+      "image_seed": 1009,
+      "ltx_prompt": "The cherry woman in a lace bralette leans forward with chin on hand, batting lashes innocently at camera. Mouth opens and closes with visible lip movements synchronized with speech. Soft pink angelic lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Tout le monde me trouve mignonne. La petite fragile. Parfait, comme ca personne me voit venir."
+        }
+      ]
+    },
+    {
+      "scene_id": 11,
+      "shot_type": "DUO",
+      "description": "ARRIVEE ANANAS -- Ananas entre, chemise ouverte, chaine or, grill visible. Grenadine impressionnee.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The grand villa entrance, marble floors, crystal chandelier. On the LEFT facing camera: An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes wide with impressed surprise. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Mouth open in excited announcement. On the RIGHT seen from three-quarter back, turned away from camera, no mouth visible: An anthropomorphic pineapple with a smooth golden-brown pineapple-shaped head with diamond cross-hatch texture, a natural spiky green leaf crown on top like a mohawk. Large confident dark brown eyes, strong jaw, charming asymmetric smirk with a gold grill on lower teeth. Humanoid male body with golden-brown tinted skin, tall and muscular, broad shoulders, defined chest visible through an open black silk shirt. Thick gold Cuban link chain, Versace-style gold sunglasses pushed up into the leaf crown, black designer joggers, gold high-top sneakers. Mid-entrance swagger pose. Dramatic magenta backlight from the doorway, warm gold chain reflections.",
+      "image_seed": 1010,
+      "ltx_prompt": "The pomegranate woman on the left faces camera with impressed excitement, microphone raised, speaking. Her mouth opens and closes with visible lip movements synchronized with speech. The pineapple man on the right stands turned away in a confident swagger entrance pose. Dramatic magenta backlight from the doorway. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Oh putain. Regardez qui arrive. L'Ananas. Et il est deja en mode chasseur ce batard."
+        }
+      ]
+    },
+    {
+      "scene_id": 12,
+      "shot_type": "SOLO_CONF",
+      "description": "CONF ANANAS -- Ananas au confessionnal, confiant, swagger de rappeur. Parle des filles.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth: black velvet curtains, gold and purple mood lighting. An anthropomorphic pineapple with a smooth golden-brown pineapple-shaped head with diamond cross-hatch texture, a natural spiky green leaf crown on top like a mohawk. Large confident dark brown eyes, strong jaw, charming asymmetric smirk with a gold grill on lower teeth. Humanoid male body with golden-brown tinted skin, tall and muscular, broad shoulders, defined chest visible through an open black silk shirt. Thick gold Cuban link chain, Versace-style gold sunglasses pushed up into the leaf crown. He sits leaning back with legs spread confidently, one arm draped over the armrest, gold grill catching the light. Smooth swagger energy. Gold and purple dramatic cross-lighting.",
+      "image_seed": 1011,
+      "ltx_prompt": "The pineapple man sits confidently in the confessional and speaks to camera with a charming smirk, gold grill catching the light. Mouth opens and closes with visible lip movements synchronized with speech. Gold and purple dramatic cross-lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "ananas",
+          "text": "Trois bombes qui me matent a l'entree. C'est sah, ce soir je choisis. Et je choisis toujours bien."
+        }
+      ]
+    },
+    {
+      "scene_id": 13,
+      "shot_type": "SEXY_BACKLESS",
+      "description": "FRAISE REACTION -- Fraise en robe dos nu, regarde l'Ananas arriver.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Villa grand salon at golden hour. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Backless red satin dress with thin straps, gold hoop earrings, pink stiletto heels. She glances over her bare shoulder toward camera with parted lips and wide eyes. Golden hour lighting from the side, warm amber tones.",
+      "image_seed": 1012,
+      "ltx_prompt": "The strawberry woman in a backless dress glances over her bare shoulder with parted lips and wide eyes. Mouth opens and closes with visible lip movements synchronized with speech. Golden hour side lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "C'est qui ce mec dore ? Putain il bave deja sur la Mangue. Mais il m'a pas encore vue moi."
+        }
+      ]
+    },
+    {
+      "scene_id": 14,
+      "shot_type": "DUO",
+      "description": "ARRIVEE BANANE -- Banane arrive torse nu, chemise ouverte sur les epaules. Grenadine choquee.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The grand villa entrance. On the LEFT facing camera: An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes wide in amused disbelief. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Mouth open, eyebrows raised in shock. On the RIGHT seen from three-quarter back, no mouth visible: An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff hairstyle. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. Humanoid male body with smooth golden-yellow tinted skin, lean but defined muscles, visible abs. Always shirtless with only an open white linen shirt hanging off his shoulders, tight white swim trunks, gold anklet, single gold hoop earring in left ear. Relaxed lounging posture entering. Warm golden hour backlighting, seductive entrance energy.",
+      "image_seed": 1013,
+      "ltx_prompt": "The pomegranate woman on the left faces camera with amused shock, mouth open, speaking. Her mouth opens and closes with visible lip movements synchronized with speech. The banana man on the right enters turned away, shirtless with an open white shirt. Warm golden hour backlighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Banane ! T'es venu a poil ou c'est ta personnalite d'etre toujours en mode exhib ?"
+        }
+      ]
+    },
+    {
+      "scene_id": 15,
+      "shot_type": "SEXY_DOORWAY",
+      "description": "BANANE ENTREE -- Banane dans le doorway, chemise ouverte, golden hour backlight. Pose de mannequin.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. Grand villa entrance, gold-framed doors open, blinding golden sunset behind. An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. Humanoid male body with smooth golden-yellow tinted skin, lean but defined muscles, visible abs. Open white linen shirt hanging off shoulders, tight white swim trunks, gold anklet, single gold hoop earring. He leans against the door frame with one arm raised, the other hand on his hip. Dramatic golden sunset backlighting creating body halo. Supreme fuckboy entrance energy.",
+      "image_seed": 1014,
+      "ltx_prompt": "The banana man leans against the doorframe, one arm raised, shirtless with open white shirt, speaking with a suggestive half-smile. Mouth opens and closes with visible lip movements synchronized with speech. Golden sunset backlighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "banane",
+          "text": "La chemise c'est pour les faibles. Moi j'assume. Et vu les regards, ca plait, non ?"
+        }
+      ]
+    },
+    {
+      "scene_id": 16,
+      "shot_type": "SEXY_SHOWER",
+      "description": "CONF BANANE -- Banane sort de la douche, serviette sur les epaules, parle de son physique.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Luxury villa bathroom with steam. An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff hairstyle. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. Humanoid male body with smooth golden-yellow tinted skin, lean but defined muscles, visible abs, narrow waist. Shirtless with only a small white towel around waist, water droplets glistening on skin. He leans against the shower glass with one arm raised, smirking at camera. Steam and warm golden lighting, water droplets catching light.",
+      "image_seed": 1015,
+      "ltx_prompt": "The banana man leans shirtless against the shower glass with one arm raised, towel around waist, smirking at camera. Mouth opens and closes with visible lip movements synchronized with speech. Steamy golden lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "banane",
+          "text": "Pourquoi mettre un t-shirt ? Mon corps c'est de l'art. Et l'art ca se montre."
+        }
+      ]
+    },
+    {
+      "scene_id": 17,
+      "shot_type": "DUO",
+      "description": "ARRIVEE MELON -- Melon arrive avec un carton de livres. Grenadine perplexe.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The grand villa entrance. On the LEFT facing camera: An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes squinting in confused amusement. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Mouth open mid-question. On the RIGHT seen from three-quarter back, no mouth visible: An anthropomorphic cantaloupe melon with a smooth pale green-beige cantaloupe-shaped head with subtle net-pattern texture, small round glasses perched on a tiny nose, intense focused dark eyes. Humanoid male body with pale green-beige tinted skin, average build, slightly hunched. Oversized vintage brown cardigan over a white t-shirt, khaki chinos, worn brown leather shoes, a small notebook tucked under one arm, a mechanical pencil behind one ear. He carries a heavy cardboard box of books, posture stiff and awkward. Cool blue-white clinical lighting mixing with warm villa glow. Fish-out-of-water energy.",
+      "image_seed": 1016,
+      "ltx_prompt": "The pomegranate woman on the left faces camera with confused amusement and speaks with microphone raised. Her mouth opens and closes with visible lip movements synchronized with speech. The melon man on the right enters turned away carrying a box of books, posture stiff. Cool blue-white and warm villa light mixing. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Melon, t'as ramene des bouquins ? C'est la tele-realite ici, pas une bibliotheque mon gars."
+        }
+      ]
+    },
+    {
+      "scene_id": 18,
+      "shot_type": "SOLO_CONF",
+      "description": "CONF MELON -- Melon au confessionnal, ajuste ses lunettes, explique pourquoi il est la. Decale total.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth: black velvet curtains, blue-white clinical lighting contrasting the pink neon. An anthropomorphic cantaloupe melon with a smooth pale green-beige cantaloupe-shaped head with subtle net-pattern texture, small round glasses perched on a tiny nose, intense focused dark eyes, thin pursed lips in a perpetual actually expression. Humanoid male body with pale green-beige tinted skin, average build. Oversized vintage brown cardigan over white t-shirt, small round glasses. He sits bolt upright adjusting his glasses with one finger, notebook on his knee. Analytical nerdy energy. Cool blue-white fill light with a touch of pink neon spill.",
+      "image_seed": 1017,
+      "ltx_prompt": "The melon man sits bolt upright in the confessional adjusting his glasses and speaks precisely to camera, notebook on his knee. Mouth opens and closes with visible lip movements synchronized with speech. Cool blue-white clinical lighting with pink neon spill. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "melon",
+          "text": "Ma mere a envoye ma candidature sans me prevenir. C'est deja n'importe quoi cette villa."
+        }
+      ]
+    },
+    {
+      "scene_id": 19,
+      "shot_type": "EAVESDROP",
+      "description": "CITRON OBSERVE -- Citron cache derriere une plante, filme avec son telephone. Voit Ananas et Fraise se parler.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. A large tropical plant in a luxury villa corridor, purple LED strip lights near the floor. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes wide with scandalized excitement, thin sarcastic mouth agape. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear. He peeks from behind the tropical plant leaves, phone held up recording, eyes wide. In the deep background, blurred, two silhouettes in warm light. Purple and green eavesdrop energy.",
+      "image_seed": 1018,
+      "ltx_prompt": "The lemon man peeks from behind a tropical plant holding up his phone to record, eyes wide, speaking with scandalized excitement in a whisper. Mouth opens and closes with visible lip movements synchronized with speech. Purple and green ambient lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Frere ca fait une heure et la Fraise bave sur l'Ananas. No cap, c'est pathetique."
+        }
+      ]
+    },
+    {
+      "scene_id": 20,
+      "shot_type": "DUO",
+      "description": "PREMIER DINER -- Table dressee, bougies. Ananas face camera, Mangue de dos a sa droite. Il drague les deux.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. A formal dining room: long table with white linen, crystal glasses, champagne bottles in ice buckets, gold candelabra, rose petals. Warm candlelight mixed with pink overhead spotlights. On the LEFT facing camera: An anthropomorphic pineapple with a smooth golden-brown pineapple-shaped head with diamond cross-hatch texture, a natural spiky green leaf crown on top like a mohawk. Large confident dark brown eyes, strong jaw, charming asymmetric smirk with a gold grill on lower teeth. Humanoid male body with golden-brown tinted skin, tall and muscular. Open black silk shirt, thick gold Cuban link chain. He leans forward across the dinner table, gold grill catching candlelight, one hand on a champagne flute. On the RIGHT seen from three-quarter back, no mouth visible: An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights, sultry amber eyes visible in profile. Tight gold lame bodycon dress, chunky gold bracelets. Warm candlelight, romantic dinner tension.",
+      "image_seed": 1019,
+      "ltx_prompt": "The pineapple man on the left faces camera across the dinner table, leaning forward with a charming smirk, gold grill catching candlelight, speaking. His mouth opens and closes with visible lip movements synchronized with speech. The mango woman on the right sits turned away in profile. Warm candlelight with romantic pink undertones. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "ananas",
+          "text": "La Mangue, t'es pas la seule ici. Regarde-moi dans les yeux quand je te parle."
+        }
+      ]
+    },
+    {
+      "scene_id": 21,
+      "shot_type": "CLOSE_UP",
+      "description": "CLOSE-UP FRAISE JALOUSE -- Fraise a l'autre bout de la table, voit Ananas parler a Mangue. Machoires serrees.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Extreme tight close-up filling frame. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes -- eyes blazing with contained fury, jaw clenched. Sparkly pink mini dress, gold hoop earrings. Her skin glows deeper red with anger. Harsh dramatic side lighting from the left in crimson tones, deep shadow on the right. Simmering volcanic rage energy.",
+      "image_seed": 1020,
+      "ltx_prompt": "Extreme close-up of the strawberry woman with clenched jaw and blazing green eyes, speaking with barely contained fury. Mouth opens and closes with visible lip movements synchronized with speech. Harsh crimson side lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Il drague la Mangue devant ma face. Je suis quoi moi, de la merde ? J'hallucine."
+        }
+      ]
+    },
+    {
+      "scene_id": 22,
+      "shot_type": "SEXY_DOORWAY",
+      "description": "BANANE -- Banane dans l'encadrement de porte, torse nu, provoque l'Ananas.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Villa doorway at night, warm interior light spilling out. An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff hairstyle. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. Humanoid male body with smooth golden-yellow tinted skin, lean but defined muscles, visible abs, narrow waist. Shirtless, open white linen shirt hanging off shoulders, tight white swim trunks. He leans against the doorframe with arms crossed, chin tilted up confidently. Warm interior backlight, silhouette rim lighting.",
+      "image_seed": 1021,
+      "ltx_prompt": "The banana man leans shirtless against a doorframe with arms crossed, chin raised confidently. Mouth opens and closes with visible lip movements synchronized with speech. Warm backlight silhouette. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "banane",
+          "text": "La couronne ca impressionne les gamines. Mon physique parle tout seul, pas besoin d'accessoires."
+        }
+      ]
+    },
+    {
+      "scene_id": 23,
+      "shot_type": "SEXY_BIKINI",
+      "description": "MANGUE -- Mangue au bord de la piscine en bikini or, parle de ses pretendants.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Luxury poolside at golden hour, turquoise water behind. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Tiny gold string bikini top and matching high-cut bikini bottom, chunky gold bracelets, gold belly chain, platform gold heels. She reclines on a white poolside lounger with one hand behind her head, pouty expression. Warm golden hour lighting, turquoise water reflections.",
+      "image_seed": 1022,
+      "ltx_prompt": "The mango woman reclines on a poolside lounger in a gold bikini with one hand behind her head, pouty expression. Mouth opens and closes with visible lip movements synchronized with speech. Golden hour poolside lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Deux mecs se battent pour moi. Mangue s'en bat les couilles de ton avis. Mangue prend, point."
+        }
+      ]
+    },
+    {
+      "scene_id": 24,
+      "shot_type": "REACTION",
+      "description": "MELON PERDU -- Melon dans le salon, tout le monde flirte autour de lui. Il est completement a cote de la plaque.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The luxury villa living room with pink velvet couch, champagne flutes, blurred party atmosphere behind. An anthropomorphic cantaloupe melon with a smooth pale green-beige cantaloupe-shaped head with subtle net-pattern texture, small round glasses perched on a tiny nose, intense focused dark eyes that are analyzing, thin pursed lips. Humanoid male body with pale green-beige tinted skin, average build. Oversized vintage brown cardigan over white t-shirt. He sits stiffly on the couch holding a champagne flute awkwardly like a chemistry beaker, looking utterly confused by the social chaos. Cool blue-white light on him while warm pink party light fills the background. Adorable confusion energy.",
+      "image_seed": 1023,
+      "ltx_prompt": "The melon man sits stiffly on the couch holding a champagne flute awkwardly, looking confused, speaking to camera with analytical bewilderment. Mouth opens and closes with visible lip movements synchronized with speech. Cool blue-white personal light against warm party background. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "melon",
+          "text": "C'est quoi cette villa ? On est la pour l'amour ou pour se taper dessus ? J'hallucine."
+        }
+      ]
+    },
+    {
+      "scene_id": 25,
+      "shot_type": "PHONEGLOW",
+      "description": "CERISE PLANTE LA GRAINE -- Nuit, couloir sombre. Cerise murmure a Fraise, telephone illuminant son visage.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin. Medium close-up. A narrow dark villa corridor at night: dim purple LED strip-lights near the floor, deep shadow overhead. On the LEFT facing camera: An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry behind her shoulder with tiny closed eyes. Large innocent round dark eyes wide and gleaming with barely-concealed satisfaction, small rosebud mouth open in a worried whisper. Humanoid female body with dark red tinted glossy skin, petite but curvy. White crop top with cherry print, red pleated mini skirt, white knee-high boots. She holds a small phone screen tilted toward camera, glowing cold blue-white from below illuminating her face. On the RIGHT seen from three-quarter back, no mouth visible: An anthropomorphic strawberry with a smooth red strawberry-shaped head, green leaf crown, green eyes. Sparkly pink mini dress, gold hoop earrings. She leans in toward the phone screen, shoulders tense. Sinister innocence energy. Cold phone-glow, purple floor-LED.",
+      "image_seed": 1024,
+      "ltx_prompt": "The cherry woman on the left holds up her phone in the dark corridor and whispers urgently to the strawberry woman beside her. Her mouth opens and closes with visible lip movements synchronized with speech. Cold blue phone-glow from below. The strawberry woman on the right leans in, shoulders tense. Purple floor LEDs. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Fraise, ma jumelle a tout vu. L'Ananas il matait la Mangue tout le repas. Il la bouffait des yeux."
+        }
+      ]
+    },
+    {
+      "scene_id": 26,
+      "shot_type": "SEXY_MIRROR_VANITY",
+      "description": "MONEY SHOT -- Mangue dans la salle de bain, se regarde dans le miroir, ajuste sa robe. Reflet sensuel.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. A luxury villa bathroom: large gilded mirror, marble counter, warm sconce lighting, scattered gold accessories. Seen from behind: An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Tight gold lame bodycon dress hiked slightly as she adjusts the hem, chunky gold bracelets, gold belly chain. Her REFLECTION in the gilded mirror shows her face: large sultry amber eyes with thick black lashes and gold eyeshadow, lips parted in a slow satisfied smile, one hand adjusting her dress strap on her bare shoulder. Warm amber sconce light creates golden glow on her skin. The mirror captures every curve. Narcissistic goddess energy. Rich warm golden bathroom lighting.",
+      "image_seed": 1025,
+      "ltx_prompt": "Seen from behind, the mango woman faces a gilded mirror adjusting her dress. Her reflection shows her speaking with a slow satisfied smile, lips parted. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden sconce lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Mangue sait que tout le monde la mate. Mangue adore ca. Ce soir le jus coule a flots."
+        }
+      ]
+    },
+    {
+      "scene_id": 27,
+      "shot_type": "SOLO_CONF",
+      "description": "CLOSE CLIFFHANGER -- Citron au confessionnal, tease la suite. Question au public.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up shot from a low angle. The confessional booth: black velvet curtains, alternating neon strips in cyan and hot pink casting two-tone split-face lighting. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow, thin sarcastic mouth in a wide smirk. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, phone face-down on his knee. He leans back deep into the armchair, arms crossed, one ankle on the other knee. Eyes cutting directly into camera, smirk at maximum. Cyan and hot pink split neon glow. Omniscient narrator energy.",
+      "image_seed": 1026,
+      "ltx_prompt": "The lemon man sits in the confessional leaning back with arms crossed and delivers his verdict to camera with a slow-building smirk. Mouth opens and closes with visible lip movements synchronized with speech. His eyebrow rises. Cyan and hot pink neon split lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Trois bombes, deux mecs en rut, un intello perdu. Frere, ca va partir en couilles. Attendez."
+        }
+      ]
+    }
+  ]
+}

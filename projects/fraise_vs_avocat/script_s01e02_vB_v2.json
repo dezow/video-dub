@@ -1,0 +1,89 @@
+{
+  "episode": "s01e02_vB",
+  "title": "Jus de Verite",
+  "version": "B_v2",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "BULLETIN GRENADINE — Recap express + tease de l'épisode. Format bulletin météo fruitier.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner, one eyebrow arched sky-high in knowing amusement. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. She perches sideways on a pink velvet barstool, one leg crossed, body angled toward camera with a conspiratorial lean as if sharing hot gossip over a fence. Background: the villa terrace at night, string lights creating warm bokeh dots. Gossip-bulletin energy. Warm rose-gold and champagne lighting, deep plum shadows.",
+      "image_seed": 910,
+      "ltx_prompt": "The pomegranate woman perches sideways on a barstool and leans toward camera with one eyebrow arched, speaking conspiratorially. Mouth opens and closes with visible lip movements synchronized with speech. She raises the microphone. Rose-gold and champagne lighting with plum shadows. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Bulletin fruitier. Hier soir, l'Avocat a pose sa main sous la table direction Mangue. Fraise a les crocs. Ce soir, on joue au jus de verite. C'est TV !"
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "LE JEU — Salon, bouteille. Avocat tourne, tombe sur Mangue. Regard complice. Mangue répond avec arrogance.",
+      "shot_type": "DUO",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. Luxury villa living room: champagne flutes, pink velvet sectional sofa, party string lights, glass coffee table. On the LEFT facing camera: An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small confident brown eyes with a sly gold-tooth smirk. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Black leather biker jacket with gold studs, thick gold chain necklace, aviator sunglasses pushed up on head. He leans forward pointing at the coffee table with index finger, eyebrows raised, smirk fully engaged. On the RIGHT seen from three-quarter back, no mouth visible: An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes visible in profile. Tight gold lamé bodycon dress, chunky gold bracelets, gold belly chain. She sits reclined, one arm draped along the sofa back, radiating supreme indifference. Party pink-purple spotlights from above, warm champagne-glow from the string lights.",
+      "image_seed": 911,
+      "ltx_prompt": "The avocado man on the left leans forward pointing and speaks with a sly smirk, gold tooth gleaming. Mouth opens and closes with visible lip movements synchronized with speech. The mango woman on the right is seen three-quarter back, reclined with no mouth visible. Party pink-purple spotlights. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "La bouteille tombe sur Mangue. C'est biologique. Le destin a parle et le destin a bon gout."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Mon nectar se merite. Mais puisque c'est le jeu, Mangue va dire sa verite. Ouvrez bien vos oreilles."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Mangue cherche un fruit qui sait la presser sans l'ecraser. Pour l'instant, y'a que du jus de brique dans cette villa."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "FRAISE EXPLOSE — Face caméra, furieuse. Yeux qui brûlent. Punchline fruitière.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up, face filling three-quarters of the frame. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes blazing — whites showing below the irises, jaw dropped in explosive outrage. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves. Sparkly pink mini dress, gold hoop earrings. One hand raised palm-out in a hard STOP gesture pointed directly at camera. Her skin glows incandescent scarlet, the seeds almost vibrating. Pure unfiltered fury energy. Harsh theatrical red-magenta sidelight cutting across her face from the right, deep black shadow on the left half.",
+      "image_seed": 912,
+      "ltx_prompt": "The strawberry woman fills the frame in tight close-up, jaw dropped in explosive outrage, one hand raised in a STOP gesture aimed at camera. Mouth opens and closes with visible lip movements synchronized with speech. Incandescent scarlet skin glow. Harsh red-magenta sidelight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Du jus de brique ? Elle a dit jus de brique ? Je suis pas ta confiture de supermarche ma grande. Mon jus c'est du frais presse, pas du concentre."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "CONFESSIONNAL AVOCAT — Mains en l'air, se justifie mollement. Transpire un peu.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth: black velvet curtains, pink neon tube sign casting a lurid glow. An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small confident brown eyes now darting sideways in barely concealed guilt. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms. He has removed his biker jacket — it lies across his knee — and sits in a white ribbed tank top that shows off his thick arms, leaning back with both palms raised in an exaggerated 'hey, calm down' gesture. A tiny bead of sweat on his green forehead. Forced casual smile that doesn't reach his eyes. Guilty-charmer energy. Unflattering harsh pink-neon top-light, deep shadows under his chin.",
+      "image_seed": 913,
+      "ltx_prompt": "The avocado man sits in the confessional in a tank top with both palms raised in a defensive shrug and speaks with a forced casual smile, eyes darting. Mouth opens and closes with visible lip movements synchronized with speech. Sweat bead visible on green forehead. Harsh pink-neon top-light with deep chin shadows. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "C'est juste un jeu. Je fais de la salade, c'est tout. Mais la Mangue, c'est pas du jus de brique non plus. C'est naturel, j'y peux rien."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "CERISE + CITRON CLOSE — Cerise murmure un coup bas. Citron tease la suite. Cliffhanger avec question au public.",
+      "shot_type": "EAVESDROP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. A shadowy villa corridor with blue-green neon strip lights along the baseboard and pink neon above, creating a lurid two-tone atmosphere. In the CENTER facing camera: An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow at its absolute apex, thin sarcastic mouth mid-smirk. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, one AirPod in left ear, phone in right hand tilted slightly toward camera as if filming something. He leans back against the corridor wall, crossed arms, one leg bent against the wall behind him — pure 'I told you so' energy. In the FAR LEFT FOREGROUND, barely visible, from deep behind: a sliver of glossy dark-red cherry skin and a floating green stem, deliberately out of focus, eavesdropping presence. Blue-green and pink neon corridor lighting.",
+      "image_seed": 914,
+      "ltx_prompt": "The lemon man leans against the corridor wall with crossed arms and speaks directly to camera with a knowing smirk and raised eyebrow. Mouth opens and closes with visible lip movements synchronized with speech. The faint cherry silhouette lurks out of focus in the far background left. Neon blue-green and pink corridor lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Fraise, ma jumelle a entendu un truc. L'Avocat, il a dit a Mangue qu'il voulait la presser en prive. Genre, en prive. Oh mon dieu je suis devastee pour toi."
+        },
+        {
+          "speaker": "citron",
+          "text": "La cerise vient de balancer une grenade dans le groupe WhatsApp. Frere, c'est chaud patate. Attendez la suite, ca va partir en coulis."
+        }
+      ]
+    }
+  ]
+}

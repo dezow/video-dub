@@ -1,0 +1,120 @@
+{
+  "project_id": "zizifruits",
+  "title": "Zizi Fruits Mega Fruits",
+  "title_tts": "Zizi fruits Méga fruits",
+  "style": "3D Pixar reality TV",
+
+  "image_width": 720,
+  "image_height": 1280,
+
+  "ltx_prompt": "Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.",
+  "ltx_width": 720,
+  "ltx_height": 1280,
+
+  "speakers": {
+    "fraise": {
+      "name": "Fraise",
+      "role": "La Drama Queen",
+      "age": 23,
+      "character_card": "An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body made entirely of smooth red strawberry-colored skin matching her fruit head, with visible seed texture covering her entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. Generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings, pink stiletto heels, gold anklet bracelet. Her face is very expressive and dramatic with a small cute nose.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body made entirely of smooth red strawberry-colored skin matching her fruit head, with visible seed texture covering her entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. Generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings, pink stiletto heels, gold anklet bracelet. She faces the camera directly, mouth open expressively. Background: blurred luxury reality TV set with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on fruit skin, professional studio lighting.",
+      "image_seed": 555,
+      "backend": "qwen3",
+      "instruct": "A sensual, confident French woman in her mid 20s. Warm breathy voice with a seductive undertone, like a reality TV star who knows she is attractive. Clear Parisian French, expressive and dramatic but never shrill. Smooth vocal delivery with occasional playful inflections.",
+      "temperature": 0.85,
+      "repetition_penalty": 1.10,
+      "seed": 200
+    },
+    "ananas": {
+      "name": "Ananas",
+      "role": "Le Rappeur / Bad Boy",
+      "age": 27,
+      "character_card": "An anthropomorphic pineapple with a smooth golden-brown pineapple-shaped head with diamond cross-hatch texture, a natural spiky green leaf crown on top like a mohawk. Large confident dark brown eyes, strong jaw, charming asymmetric smirk with a gold grill on lower teeth. Humanoid male body made entirely of smooth golden-brown pineapple-colored skin matching his fruit head, with the same diamond cross-hatch texture visible on his entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. Tall and muscular, broad shoulders, defined chest visible through an open black silk shirt. Thick gold Cuban link chain, Versace-style gold sunglasses pushed up into the leaf crown, black designer joggers, gold high-top sneakers. Gold rings on both hands. Swagger posture, chin slightly raised.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic pineapple with a smooth golden-brown pineapple-shaped head with diamond cross-hatch texture, a natural spiky green leaf crown on top like a mohawk. Large confident dark brown eyes, strong jaw, charming asymmetric smirk with a gold grill on lower teeth. Humanoid male body made entirely of smooth golden-brown pineapple-colored skin matching his fruit head, with the same diamond cross-hatch texture visible on his entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. Tall and muscular, broad shoulders, defined chest visible through an open black silk shirt. Thick gold Cuban link chain, Versace-style gold sunglasses pushed up into the leaf crown. He faces the camera with a confident smirk. Background: blurred luxury reality TV set with gold and purple mood lighting. Hyper-detailed textures, subsurface scattering on fruit skin, dramatic side lighting.",
+      "image_seed": 570,
+      "backend": "qwen3",
+      "instruct": "A smooth, deep French male voice, late 20s. Rapper swagger mixed with charm. Reality TV player voice — calm under pressure, slightly arrogant, with a seductive undertone. Slow, deliberate pacing with occasional fast-flow moments. Sounds like a French trap artist doing a confessional.",
+      "temperature": 1.0,
+      "repetition_penalty": 1.05,
+      "seed": 300
+    },
+    "mangue": {
+      "name": "Mangue",
+      "role": "La Bombe BBL",
+      "age": 25,
+      "character_card": "An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow. Humanoid female body made entirely of smooth golden-orange mango-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. Extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Tight gold lamé bodycon dress that barely reaches mid-thigh, chunky gold bracelets on both wrists, gold belly chain visible at the waist, platform gold heels. Lips always slightly parted in a pouty expression.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow. Humanoid female body made entirely of smooth golden-orange mango-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. Extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Tight gold lamé bodycon dress that barely reaches mid-thigh, chunky gold bracelets on both wrists, gold belly chain visible at the waist, platform gold heels. She faces the camera with a pouty confident expression. Background: blurred luxury reality TV set with warm golden and pink lighting. Hyper-detailed textures, subsurface scattering on fruit skin, glamorous lighting.",
+      "image_seed": 557,
+      "backend": "qwen3",
+      "instruct": "A husky, slow French woman's voice, mid 20s. Slightly exotic accent as if she just returned from Dubai. Every word is a purr, with suggestive pauses between sentences. Confident, materialistic, speaks about herself in the third person. Sensual and commanding.",
+      "temperature": 0.90,
+      "repetition_penalty": 1.08,
+      "seed": 400
+    },
+    "citron": {
+      "name": "Citron",
+      "role": "Le BFF Sarcastique / Narrateur",
+      "age": 22,
+      "character_card": "An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow, thin sarcastic mouth twisted in a smirk. Humanoid male body made entirely of smooth bright yellow lemon-colored skin matching his fruit head. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. Lean but toned, narrow waist, slightly shorter than other characters. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear, phone always in hand. Posture slouched and unbothered.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow, thin sarcastic mouth twisted in a smirk. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear. He faces the camera with a sarcastic smirk. Background: blurred luxury reality TV set with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on fruit skin, casual cool lighting.",
+      "image_seed": 558,
+      "backend": "qwen3",
+      "instruct": "A young French man, 22 years old. Nasal, fast-paced voice like a YouTuber or streamer reacting live. Constantly sarcastic intonations, laughs at his own jokes. Says 'frère' and 'wallah' naturally. Energetic, chaotic, loyal. The comic relief narrator.",
+      "temperature": 0.95,
+      "repetition_penalty": 1.12,
+      "seed": 500
+    },
+    "grenadine": {
+      "name": "Grenadine",
+      "role": "La Présentatrice Surexcitée",
+      "age": 28,
+      "character_card": "An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body made entirely of smooth deep garnet-red pomegranate-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. Elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, a microphone always in her right hand. Her expression is warm but knowing, like she already knows what will happen next.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body made entirely of smooth deep garnet-red pomegranate-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. Elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. She faces the camera with a warm knowing smile. Background: blurred luxury reality TV villa entrance with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on fruit skin, professional TV lighting.",
+      "image_seed": 560,
+      "backend": "qwen3",
+      "instruct": "A French woman, 28-30 years old. Clear, confident TV presenter voice that alternates between professional and familiar. Warm and engaging but with a hint of mischief — she loves the drama. Tutoie everyone, says 'mes bébés' to the audience. Natural authority, like a reality TV host who has seen it all.",
+      "temperature": 0.85,
+      "repetition_penalty": 1.05,
+      "seed": 700
+    },
+    "cerise": {
+      "name": "Cerise",
+      "role": "La Fausse Ingénue",
+      "age": 21,
+      "character_card": "An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth that always looks surprised. Humanoid female body made entirely of smooth dark red glossy cherry-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. Petite but curvy, generous proportions on a small frame, doll-like figure. White crop top with cherry print, red pleated mini skirt, white knee-high boots, small quilted red handbag.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth looking surprised. Humanoid female body with dark red tinted glossy skin, petite but curvy, doll-like figure. White crop top with cherry print, red pleated mini skirt, white knee-high boots. She faces the camera with wide innocent eyes. Background: blurred luxury reality TV set with pink and purple mood lighting. Hyper-detailed textures, subsurface scattering on glossy fruit skin, soft angelic lighting.",
+      "image_seed": 559,
+      "backend": "qwen3",
+      "instruct": "A young French woman, 21 years old. High-pitched, sweet, falsely innocent voice. Whispers her cruelties, goes high-pitched when pretending to be shocked. Giggles nervously after her own backstabs. Says 'oh mon dieu' every few sentences. The manipulative ingenue.",
+      "temperature": 0.80,
+      "repetition_penalty": 1.15,
+      "seed": 600
+    },
+    "banane": {
+      "name": "Banane",
+      "role": "Le Fuckboy Assumé",
+      "age": 26,
+      "character_card": "An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff hairstyle. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. Humanoid male body made entirely of smooth bright yellow banana-colored skin matching his fruit head, same smooth banana texture on entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. Lean but defined muscles, visible abs, narrow waist. Always shirtless with only an open white linen shirt hanging off his shoulders, tight white swim trunks, gold anklet, single gold hoop earring in left ear, no shoes. Relaxed lounging posture, one hand always behind his head.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff hairstyle. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. Humanoid male body with smooth golden-yellow tinted skin, lean but defined muscles, visible abs. Always shirtless with only an open white linen shirt hanging off his shoulders, tight white swim trunks. He faces the camera with a suggestive half-smile. Background: blurred luxury poolside with turquoise water and golden hour lighting. Hyper-detailed textures, subsurface scattering on fruit skin, warm seductive lighting.",
+      "image_seed": 575,
+      "backend": "qwen3",
+      "instruct": "A French man, 26 years old. Low, smooth, slightly raspy voice like he just woke up. Every sentence sounds like a pickup line, even when ordering coffee. Speaks slowly, leaves suggestive pauses. Laughs softly at his own innuendos. The human embodiment of a wink emoji.",
+      "temperature": 0.90,
+      "repetition_penalty": 1.08,
+      "seed": 350
+    },
+    "melon": {
+      "name": "Melon",
+      "role": "L'Intello Chiant (inspiré Etoiles)",
+      "age": 24,
+      "character_card": "An anthropomorphic cantaloupe melon with a smooth pale green-beige cantaloupe-shaped head with subtle net-pattern texture, small round glasses perched on a tiny nose, intense focused dark eyes that are always analyzing, thin pursed lips in a perpetual 'actually...' expression. Humanoid male body made entirely of smooth pale green-beige cantaloupe-colored skin matching his fruit head, same subtle net-pattern texture on entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. Average build, slightly hunched from gaming posture. Oversized vintage brown cardigan over a white t-shirt, khaki chinos that are slightly too short, worn brown leather shoes, a small notebook always tucked under one arm, a mechanical pencil behind one ear. Posture stiff and awkward, arms often crossed or adjusting glasses.",
+      "image_prompt": "Vertical 9:16 close-up, 3D Pixar-quality render. An anthropomorphic cantaloupe melon with a smooth pale green-beige cantaloupe-shaped head with subtle net-pattern texture, small round glasses perched on a tiny nose, intense focused dark eyes, thin pursed lips. Humanoid male body with pale green-beige tinted skin, average build. Oversized vintage brown cardigan over white t-shirt, small round glasses. He faces the camera with an analytical expression, adjusting his glasses. Background: blurred luxury reality TV set with blue-white clinical lighting. Hyper-detailed textures, subsurface scattering on fruit skin, nerdy intellectual lighting.",
+      "image_seed": 580,
+      "backend": "qwen3",
+      "instruct": "A French man, 24 years old. Precise, fast-talking voice like a Twitch streamer explaining game mechanics. Corrects everyone constantly with 'en fait' and 'techniquement'. Gets passionate about random trivia nobody asked for. Socially awkward but endearing. Accidentally funny because he takes everything literally. Inspired by Etoiles streamer energy.",
+      "temperature": 0.88,
+      "repetition_penalty": 1.10,
+      "seed": 450
+    }
+  }
+}

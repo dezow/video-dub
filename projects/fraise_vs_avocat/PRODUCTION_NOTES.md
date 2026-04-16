@@ -60,32 +60,74 @@ Tele-realite dramatique entre fruits anthropomorphes 3D style Pixar. Format vert
 - **Vocabulaire double-sens** : cerise sur le gateau, noyau intact, cueillir, croquer, rouge, queue de cerise, confite
 - **Seed image** : 559
 
-## Types de shots (mis a jour 15/04/2026)
+## Palette de shots (mis a jour 15/04/2026)
 
-5 types de shots pour varier la mise en scene :
+11 types de shots valides pour la mise en scene S01. Penser en realisateur.
 
-1. **DUO face/dos** (VALIDE — pattern bebe animaux #9-10)
+### Shots de base
+
+1. **SOLO_CONF** — Confessionnal solo face camera
+   - Solo dans le fauteuil velours, pink neon
+   - Usage : cold opens, closes UNIQUEMENT
+   - NE PAS utiliser pour les scenes d'action/dialogue
+
+2. **DUO face/dos** (VALIDE — pattern bebe animaux #9-10)
    - Speaker a gauche, face camera, bouche ouverte
    - Listener a droite, trois-quart dos, bouche CACHEE, immobile, meme echelle
    - Decor derriere les deux
-   - Usage : dialogues, confrontations, accueils, diner, jacuzzi
+   - Usage : dialogues, confrontations, accueils, diner
 
-2. **REACTION shot**
-   - Personnage en plan moyen qui observe de loin
-   - Usage : Fraise qui observe Avocat+Mangue, Citron sur terrasse
-
-3. **DECOR LARGE**
-   - Personnage petit dans un grand decor (villa, piscine, terrasse nuit)
-   - Usage : transitions, etablissement de lieu
+3. **OVER_THE_SHOULDER** — Par-dessus l'epaule
+   - Camera derriere le listener, epaule/dos au premier plan
+   - Speaker face camera au second plan
+   - Usage : complots, chuchotements, revelations
 
 4. **CLOSE-UP DRAMATIQUE**
    - Extreme gros plan : yeux + bouche seulement
    - Usage : cliffhangers, moments de rage
 
-5. **CONFESSIONNAL solo** (le classique)
-   - Solo face camera dans le fauteuil velours
-   - Usage : cold opens, closes, reactions UNIQUEMENT
-   - NE PAS utiliser pour les scenes d'action/dialogue
+5. **REACTION** — Reaction choc
+   - Plan moyen, expression exageree, dans un decor (pas confessionnal)
+   - Usage : Home Alone face, decouverte, outrage
+
+### Shots narratifs avances
+
+6. **EAVESDROP** — Ecoute cachee
+   - Personnage cache derriere un mur/porte/plante
+   - Moitie du visage visible, suspicion
+   - Usage : Cerise espionne, Fraise decouvre
+
+7. **PHONEGLOW** — Ecran telephone dans le noir [EXCELLENT]
+   - Visage eclaire UNIQUEMENT par lumiere bleue du telephone
+   - Chambre noire totale, AirPod visible
+   - Usage : Citron scroll drama, Cerise messages secrets, screenshots nocturnes
+   - Ref prompt : "face illuminated from below by the blue-white phone screen"
+
+8. **CAUGHT** — Pris sur le fait [VALIDE]
+   - Personnage fige, mains levees defensivement, flash photography
+   - Expression panique/culpabilite, sueur visible
+   - Usage : Avocat caught avec Mangue, retour de guacamole
+
+9. **WALKAWAY** — Depart dramatique (dos camera)
+   - Personnage de DOS, s'eloignant
+   - Pas de bouche visible → VOIX OFF uniquement
+   - Usage : elimination, depart furieux
+
+10. **MIRROR** — Reflet miroir (risque LTX)
+    - Personnage de dos + reflet dans miroir/eau
+    - Usage : introspection, vanite, preparation
+
+### Shots sexy/suggestifs (en test)
+
+11. **SEXY variants** — Pool party, bikini, intimate
+    - Bikini poolside, bedsheet, towel steam, backless dress
+    - Duo doorway tension, mirror vanity, wet t-shirt, confession intime
+    - PG-13 suggestif, jamais explicite
+    - Usage : pool party EP04, guacamole EP03, confessionnaux suggestifs
+
+### REJETES
+- **DECOR LARGE / Jacuzzi** : personnage trop petit, nul
+- **Profil face-a-face** : incompatible LTX (2 bouches visibles)
 
 ## Regles LTX
 

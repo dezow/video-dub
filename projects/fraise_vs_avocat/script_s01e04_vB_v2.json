@@ -1,0 +1,127 @@
+{
+  "episode": "s01e04_vB",
+  "title": "Pool Party Nucleaire",
+  "version": "B_v2",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "BULLETIN GRENADINE — Recap coulis nocturne + annonce pool party.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner, face split between a barely contained grin and wide-eyed disbelief. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. She stands at the edge of the villa pool in golden hour light — the turquoise water stretches behind her, catching the low sun in a thousand sparkling refractions. Her free hand gestures broadly at the pool. Pool party MC energy. Warm liquid-gold late-afternoon sun from behind, cool turquoise reflected light from the pool below, creating a gorgeous double-source glow.",
+      "image_seed": 930,
+      "ltx_prompt": "The pomegranate woman stands at the pool edge in golden hour light and gestures toward the water while speaking to camera with a barely contained grin. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden backlight from behind, cool turquoise pool reflection from below. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Bulletin fruitier special. Hier soir, guacamole a la bougie. Ce soir, pool party. On va voir quels fruits flottent et lesquels coulent."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Mes bebes, sortez vos maillots, ca va etre nucl-fraise. La villa est en coulis !"
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "MANGUE AU BORD DE LA PISCINE — Mangue en bikini or, arrive comme une reine. Avocat est subjugué.",
+      "shot_type": "SEXY_BIKINI",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot, full body visible. Villa pool at golden hour: turquoise infinity pool, tropical palm silhouettes, underwater LED lights turning the water aquamarine. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow, lips always slightly parted in a pouty expression. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. She wears a gold lamé triangle bikini top and matching high-cut bikini bottoms, chunky gold bracelets on both wrists, gold belly chain gleaming at the waist, platform sandals. She stands at the absolute lip of the pool with one hand cocked on her hip, the other lifting her hair off her shoulder, body turned three-quarters to camera. The turquoise water shimmers behind her legs. Liquid gold backlighting from the setting sun halos her entire silhouette. Supreme self-possession energy. Warm amber-gold sun backlighting creating a body halo, cool aquamarine pool light from below.",
+      "image_seed": 931,
+      "ltx_prompt": "The mango woman stands at the pool edge in a gold bikini with one hand on her hip and one lifting her hair, speaking to camera with a pouty confident expression. Mouth opens and closes with visible lip movements synchronized with speech. Liquid gold sun halo from behind, aquamarine pool light from below. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Mangue a pas fait son B.B.L. pour rester au bord. Ce soir, Mangue plonge et Mangue mouille tout le monde. C'est un investissement, pas un spectacle."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Putain. Mon noyau vient de fondre. C'est biologique, je vous jure, c'est juste la chaleur de la piscine."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "CONFESSIONNAL FRAISE — Observe la scène, furieuse mais contrôlée.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. The confessional booth at pool party: black velvet curtains, hot pink neon tube casting a hard magenta wash. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes narrowed to laser-slits of controlled fury — irises dialed to maximum intensity. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves. She wears a strappy red one-piece swimsuit with gold hardware, gold hoop earrings still in place. Both arms folded tightly across her chest, jaw muscles visibly clenched. The controlled anger of someone choosing every word deliberately. Strategic fury energy. Harsh hot-pink magenta sidelight from the right, cold shadow from the left.",
+      "image_seed": 932,
+      "ltx_prompt": "The strawberry woman sits in the confessional in a red swimsuit with arms tightly folded and eyes narrowed to slits, speaking with controlled fury. Mouth opens and closes with visible lip movements synchronized with speech. Jaw muscles clenched. Harsh hot-pink magenta sidelight from the right. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Non mais le spectacle. Elle arrive au bord de l'eau en mode Beyonce tropicale et tous les mecs se retournent comme des tournesols."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Et mon avocat, il a la machoire par terre. Litteralement au fond de la piscine. Elle va tous les dorer au soleil cette meuf."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Mais moi j'ai pas dit mon dernier jus. Ce soir, j'ai des preuves. Et les preuves, ca coule pas au fond de la piscine."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "LA BOMBE — Pool party nuit. Cerise embrasse Avocat devant tout le monde. Choc général.",
+      "shot_type": "REACTION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin. Tight close-up. Night pool party atmosphere: colorful LED pool lights in magenta and blue, string lights overhead. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large dark eyes stretched wide in exaggerated fake shock — clearly performed rather than genuine, a tell-tale glitter in the irises. Small rosebud mouth in a perfect theatrical O, one hand raised to her cheek in a studied gesture of innocence. Humanoid female body with dark red tinted glossy skin, petite but curvy. White crop top with cherry print now slightly damp from a pool splash, red pleated mini skirt. The LED pool light throws magenta-blue colour drama across her face. Performative-innocence energy. Magenta and electric-blue LED pool party lighting, harsh flash-effect from the right.",
+      "image_seed": 933,
+      "ltx_prompt": "The cherry woman stares toward camera with a theatrical O-mouth and one hand raised to her cheek in performed innocence, speaking with wide fake-shocked eyes. Mouth opens and closes with visible lip movements synchronized with speech. The twin cherry sways on the stem. Magenta and electric-blue LED pool party lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Ma jumelle avait faim. Elle s'est jetee sur le premier avocat qu'elle a trouve. C'est pas ma faute si elle a bon gout."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Genre un smoothie vert avec une note de cuir. Oh mon dieu c'etait un accident. Ma jumelle est desolee."
+        },
+        {
+          "speaker": "citron",
+          "text": "Tout le monde a vu. Frere, la petite cerise innocente avec sa jumelle muette, elle vient de croquer le mec de Fraise devant la piscine. C'est un pain."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "GRENADINE RÉACTION LIVE — Grenadine en mode commentatrice sportive, incrédule.",
+      "shot_type": "WALKAWAY",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. Night pool party: LEDs in blue and pink shimmering on the water surface visible behind her. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes now blown wide with genuine unscripted shock — the professional mask dropped. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, microphone lowered to her side for the first time — she forgot she was holding it. Her free hand is pressed flat over her heart. Mouth fully open, jaw nearly unhinged. She glances left off-screen where the incident happened, then snaps back to camera. Off-script human moment energy. Blue pool LED light from below, warm pink string lights from above, creating a theatrical stage effect.",
+      "image_seed": 934,
+      "ltx_prompt": "The pomegranate woman has her microphone lowered at her side and one hand pressed over her heart, jaw dropped, glancing briefly off-screen left then back to camera as she speaks in genuine shock. Mouth opens and closes with visible lip movements synchronized with speech. Blue pool LED light from below, warm pink string lights from above. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Non elle a pas fait ca. Elle a pas croque l'Avocat devant tout le monde. Ca fait quatre jours qu'on est la. Quatre jours."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Cette villa produit plus de drama par metre carre qu'un tribunal de divorce. C'est historique."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "CLOSE FRAISE — Cliffhanger. Fraise a vu. Regard Home Alone. Trois mots.",
+      "shot_type": "CLOSE_UP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Extreme tight close-up, the face alone filling the entire vertical frame. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown just visible at the top edge. Large expressive green cartoon eyes in total Home Alone shock — pupils tiny, whites showing all around, irises trembling at the edges. Both hands raised to her cheeks squeezing them slightly in instinctive disbelief, mouth a perfect open circle. Her red-tinted skin has gone two shades paler with shock — the seeds bleached to cream. Then in the second line, the mouth shifts from the O to something quieter and far more dangerous: lips pressed together, eyes refocusing with cold resolution. Dual-energy shot: shock collapsing into predator calm. Sharp cold electric-blue backlight from the pool behind, no fill — her face partially in shadow, eyes catching the blue light.",
+      "image_seed": 935,
+      "ltx_prompt": "The strawberry woman fills the frame in extreme close-up with both hands on her cheeks in Home Alone shock, eyes wide, mouth open. She speaks with breathy disbelief that shifts mid-speech to cold controlled intensity. Mouth opens and closes with visible lip movements synchronized with speech. Sharp cold electric-blue backlight from the pool, face partially in shadow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "La cerise. La cerise. La petite cerise qui fait oh mon dieu a longueur de journee. Elle vient de croquer mon avocat devant toute la villa."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Inoffensive. On m'a dit qu'elle etait inoffensive. La meuf vient de planter ses dents dans mon mec devant toute la piscine."
+        },
+        {
+          "speaker": "fraise",
+          "text": "C'est pas une cerise c'est un piranha en robe rouge. Et demain, le piranha va regretter d'avoir plonge dans mes eaux."
+        }
+      ]
+    }
+  ]
+}

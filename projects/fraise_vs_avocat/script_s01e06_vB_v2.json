@@ -1,0 +1,167 @@
+{
+  "episode": "s01e06_vB",
+  "title": "Le Tribunal du Coulis",
+  "version": "B_v2",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "BULLETIN GRENADINE — Annonce le tribunal avec gravité comique.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The villa salon rearranged as a makeshift courtroom — a white marble coffee table elevated on books to serve as a judge's bench, pink velvet chairs lined in rows like a gallery, golden champagne buckets repurposed as gavel stands. Dramatic overhead spotlight cutting through theatrical haze. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner, expression solemn and theatrical. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone held up like a gavel in right hand. She stands before the makeshift bench with judicial gravitas, mouth open mid-announcement. Dramatic single overhead spotlight with theatrical smoke haze. Supreme court of coulis energy.",
+      "image_seed": 850,
+      "ltx_prompt": "The pomegranate woman stands alone before the makeshift courtroom holding her microphone like a gavel, speaking with dramatic judicial gravity to camera. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Dramatic overhead spotlight cutting through haze. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Alerte coulis, jour six. Ce soir, tribunal des fruits. Chaque candidat va comparaitre devant les autres et repondre de ses actes."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Requisitoire, defense, verdict. Mes bebes, c'est la democratie du coulis. La villa est en coulis !"
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "FRAISE ACCUSE MANGUE — Debout, pointant du doigt, réquisitoire.",
+      "shot_type": "CLOSE_UP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Extreme close-up from chin to forehead filling the frame. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes blazing with righteous prosecutorial fire, jaw set like carved stone, one eyebrow arched in contemptuous authority. Humanoid female body with red-tinted skin showing subtle seed texture, individual seed dimples visible at this extreme proximity. NEW outfit for the tribunal: gold sequin fitted dress catching the courtroom spotlight in bursts of light, gold hoop earrings visible at frame edges. One finger enters the bottom of frame pointed accusingly at camera. Harsh white courtroom spotlight from directly above creating deep shadows under her brow and cheekbones, the rest of the room pitch black. Ruthless prosecutor closing-argument energy.",
+      "image_seed": 851,
+      "ltx_prompt": "Extreme close-up of the strawberry woman in a gold sequin dress, eyes blazing with prosecutorial fury, pointing one finger accusingly at camera while speaking with fierce determination. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions. Harsh white overhead courtroom spotlight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Requisitoire. Chef d'accusation numero un, infiltration sentimentale par le nectar. Numero deux, detournement d'avocat en pleine nuit."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Numero trois, utilisation d'un B.B.L. comme arme de destruction massive. Coupable sur toute la ligne."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "MANGUE SE DÉFEND — Calme, arrogante, retourne l'accusation en compliment.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The makeshift courtroom: pink velvet chair used as the defendant's seat, blurred gallery of fruit silhouettes in the background. Warm golden lighting from the chandelier above, focused on her like a divine halo. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks catching the warm chandelier glow, large sultry amber eyes with thick black lashes and gold eyeshadow, one eyebrow raised in amused contempt, lips slightly parted in her signature pouty expression. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Tight gold lame bodycon dress that barely reaches mid-thigh, chunky gold bracelets on both wrists, gold belly chain visible at the waist, platform gold heels crossed elegantly. She sits cross-legged on the pink velvet chair, one hand touching her chin with slow deliberate grace, the other arm draped over the armrest. Her golden-orange skin glows under the warm chandelier light like burnished metal. Calm regal unbothered queen-on-trial energy.",
+      "image_seed": 852,
+      "ltx_prompt": "The mango woman sits cross-legged on the courtroom chair touching her chin with calm amused contempt, speaking slowly and deliberately to camera, one eyebrow raised. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Warm golden chandelier halo lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Mangue a entendu les accusations et Mangue rigole. Arme de seduction massive ? Mangue prefere le terme investissement personnel."
+        },
+        {
+          "speaker": "mangue",
+          "text": "La chair de Mangue c'est de l'oeuvre d'art, pas du crime. Et ca, ca se respecte."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Et le guacamole nocturne, c'est l'Avocat qui a sonne a la porte de Mangue. Mangue ouvre, Mangue refuse personne. C'est de l'hospitalite fruitiere."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Mangue graille ce que Mangue veut, et ce soir-la Mangue voulait du cremeux. C'est pas un crime, c'est un choix de menu."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "AVOCAT SE DÉFEND — Avocat prend la parole au tribunal, entre excuses et déni.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The makeshift courtroom witness area — he stands behind a marble coffee table serving as a witness bar, pink velvet gallery chairs blurred behind him. Harsh blue-white interrogation lighting from above. An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small confident brown eyes darting nervously left and right, a bead of sweat visible near the pit mark, gold tooth catching the harsh light in a strained grimace rather than his usual smirk. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Black leather biker jacket with gold studs, thick gold chain necklace, aviator sunglasses pushed up on head crooked. He stands with one hand pressed flat on his chest over his heart pledging sincerity, the other hand raised palm-open in a plea, fingers slightly trembling. His jacket looks slightly disheveled as if he dressed in a rush. Harsh blue-white courtroom interrogation spotlight with no warm tones — cold truth serum energy.",
+      "image_seed": 857,
+      "ltx_prompt": "The avocado man stands at the witness bar with one hand on his chest and the other raised in a plea, eyes darting nervously, speaking with strained sincerity to camera. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Harsh blue-white interrogation spotlight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "J'plaide le cremeux. Oui j'ai fait du guacamole nocturne, oui j'ai tartine a droite a gauche. Mais c'est biologique, c'est dans ma nature."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Un avocat ca murit au contact des autres, c'est de la botanique, pas de la trahison."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Et la verite c'est que j'ai un seul noyau et il bat pour Fraise. Le reste c'etait du bruit. Du bruit de mixeur."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Et je demande au tribunal du coulis de me laisser prouver que ma chair elle est sincere."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "CERISE ACCUSE FRAISE — Dernière carte : le secret kiwi pour détourner l'attention.",
+      "shot_type": "EAVESDROP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The makeshift courtroom seen from an angle — as if the camera is hidden behind one of the pink velvet gallery chairs, peering through a gap. Tense amber cross-examination lighting. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large dark eyes narrowed cunning and laser-focused, rosebud mouth set in a thin determined line, jaw tight. Humanoid female body with dark red tinted glossy skin, petite but curvy, generous proportions on a small frame, doll-like figure. White crop top with cherry print, red pleated mini skirt, white knee-high boots. She stands in the center of the courtroom with arms crossed defiantly over her chest, chin raised, weight on one hip — the posture of someone playing their last and best card. Her glossy skin reflects the amber cross-examination light like dark lacquer. The sleeping twin cherry sways gently, almost conspiratorially. Dramatic amber and orange cross-lighting from the side creating sharp long shadows on the marble floor. Last-card power-play energy.",
+      "image_seed": 853,
+      "ltx_prompt": "The cherry woman stands in the courtroom with arms crossed defiantly, chin raised, speaking with cunning determination to camera. Her twin cherry sways gently. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions. Dramatic amber cross-examination lighting with long shadows. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Et on va pas oublier le dossier Fraise. Madame purete a croque un kiwi poilu en cachette juste avant d'entrer ici."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Toute sa fierte c'est de la vitrine, derriere le comptoir c'est le bazar. Oh mon dieu, c'est ma jumelle qui dit ca, pas moi."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "LE VOTE — Citron annonce les résultats. Mangue éliminée.",
+      "shot_type": "PHONEGLOW",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The makeshift courtroom plunged into near-darkness — all overhead lights dimmed for the verdict. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes uncharacteristically serious, thin mouth set firmly without any trace of his usual smirk. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible catching a gleam. He stands at the front of the makeshift courtroom holding his phone up at chest height — the screen's cold blue-white glow is the ONLY light source, illuminating his yellow face from below with dramatic uplighting, casting long shadows upward across his features. His leaf antennae stand straight with tension. Behind him, barely visible in the darkness, the silhouettes of the other fruits sit in the gallery. Cold blue phone glow in total darkness, verdict-announcement drum-roll energy.",
+      "image_seed": 854,
+      "ltx_prompt": "The lemon man stands in the darkened courtroom holding up his glowing phone as the only light source, face lit from below, speaking with rare gravity to camera. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions. Cold blue phone glow in near-total darkness. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Resultats du scrutin fruitier. Alliance acide-sucre, deux voix contre la Mangue. Cerise et Mangue, deux voix contre Fraise."
+        },
+        {
+          "speaker": "citron",
+          "text": "L'Avocat, il a vote Cerise pour sauver sa peau. Score final, trois-deux, la Mangue degage. Enfin ca c'est la theorie."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "MANGUE REFUSE — Entrée du hall. Mangue refuse de partir. Debout, bras croisés, provocante.",
+      "shot_type": "SEXY_DOORWAY",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The grand villa entrance hall: gold-framed double doors thrown open behind her revealing the dark night outside, marble floor reflecting golden light, crystal chandelier casting warm highlights. An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks blazing like embers, large sultry amber eyes with thick black lashes and gold eyeshadow wide and defiant, lips slightly parted in her signature pouty expression now twisted with regal refusal. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Tight gold lame bodycon dress that barely reaches mid-thigh straining against her curves, chunky gold bracelets on both wrists, gold belly chain visible at the waist, platform gold heels planted wide apart. She stands directly in the center of the doorway BLOCKING the exit, arms crossed tight under her chest, chin raised high, feet planted apart in a power stance. Her entire body says NO. Dramatic golden backlighting from the chandelier above creating a divine silhouette halo around her curves. Dark night visible through the open doors behind her. Queen-refuses-exile immovable-object energy.",
+      "image_seed": 855,
+      "ltx_prompt": "The mango woman stands blocking the villa exit in a power stance, arms crossed under her chest, chin raised defiantly, speaking slowly with regal authority to camera. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Dramatic golden chandelier backlighting creating a halo silhouette. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Pardon ? Mangue viree ? Vous rigolez. Personne vire un fruit premium. Mangue bouge quand Mangue le sent, et la Mangue sent rien du tout."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Vos petits bulletins de vote, Mangue les utilise comme serviettes. Le nectar premium ne se vote pas, il s'impose."
+        }
+      ]
+    },
+    {
+      "scene_id": 8,
+      "description": "CLOSE GRENADINE + MANGUE — Grenadine incrédule, Mangue promet la suite.",
+      "shot_type": "REACTION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth: black velvet curtains, a single pink velvet armchair, pink neon tube behind casting a warm pink glow. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes wide with incredulous disbelief, professional composure completely cracked. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels. One hand pressed flat to her forehead in a slow disbelieving head-shake, microphone hanging loosely in the other hand as if she forgot she was holding it. Her crown-like calyx tilts with each slow head-shake. Her mouth hangs slightly open between words, struggling to process what just happened. Pink neon reflects warmly off her garnet skin. Warm pink confessional glow, professional-meltdown amused-disbelief energy.",
+      "image_seed": 856,
+      "ltx_prompt": "The pomegranate woman sits in the confessional shaking her head slowly with one hand on her forehead in pure disbelief, microphone hanging loosely, speaking with incredulous amusement to camera. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Warm pink confessional neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Elle vient de dire non. On l'elimine et elle dit non. Six jours que je fais ce metier et j'ai jamais vu ca. Le noyau en acier trempe."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Mangue a encore du nectar a distribuer dans cette baraque. Le coulis de Mangue est loin d'etre termine. Rendez-vous demain pour le prochain chapitre."
+        }
+      ]
+    }
+  ]
+}

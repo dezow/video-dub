@@ -1,0 +1,564 @@
+{
+  "episode": "s01e01",
+  "title": "Bienvenue dans la Villa",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "INTRO GRENADINE — Grenadine debout devant l'entrée de la villa, micro en main, tenue rouge grenat moulante, talons. Elle présente l'émission face caméra.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. She stands face to camera at the grand villa entrance, marble floors reflecting warm light, crystal chandelier above, gold-framed double doors thrown open behind her, tropical plants flanking the entrance. Microphone raised near her mouth, warm knowing smile, left hand gesturing welcomingly toward camera. Professional TV presenter energy. Golden hour sunset light streams through tall windows creating a halo rim-light around her garnet-red head. Warm amber and coral tones.",
+      "image_seed": 900,
+      "ltx_prompt": "The pomegranate woman stands at the villa entrance holding a microphone and presents to camera with professional warmth, gesturing welcomingly. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Warm golden sunset backlighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Bienvenue dans la Villa des Fruits. Cette saison, cinq celibataires fruites debarquent ici pour trouver l'amour. Ou en tout cas, c'est ce qu'ils disent."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Moi j'ai vu les profils, j'ai lu les fiches, et croyez-moi mes bebes... ca va partir en couilles des ce soir."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "ACCUEIL FRAISE — Grenadine dans le hall de la villa. Fraise entre avec sa valise, regarde le décor luxueux, bouche ouverte.",
+      "shot_type": "DUO",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The grand villa entrance hall with marble floors, crystal chandelier, gold-framed double doors, tropical plants. On the LEFT facing camera: An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Mouth open mid-sentence, smiling warmly, microphone extended toward the guest. On the RIGHT seen from three-quarter back, turned away from camera, no mouth visible: An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings, pink stiletto heels, gold anklet bracelet. Standing with a glittery pink rolling suitcase, head tilted up admiring the chandelier. Warm evening light from above, honey-gold tones.",
+      "image_seed": 901,
+      "ltx_prompt": "The pomegranate woman on the left faces camera and speaks warmly with microphone extended. Her mouth opens and closes with visible lip movements synchronized with speech. The strawberry woman on the right stands turned away, gazing up at the chandelier in awe. Warm honey-gold entrance lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Fraise ! Bienvenue. Tu es la premiere. Comment tu te sens ?"
+        },
+        {
+          "speaker": "fraise",
+          "text": "Putain c'est magnifique ici. C'est du vrai marbre ca ? Genre, c'est pas du stratifie ?"
+        },
+        {
+          "speaker": "grenadine",
+          "text": "C'est du vrai. Tu viens chercher quoi dans cette villa ?"
+        },
+        {
+          "speaker": "fraise",
+          "text": "L'amour. Enfin j'espere. Parce que mes plans d'avant c'etait que de la merde."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Oh, tu nous raconteras ca. Installe-toi, les autres arrivent."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "CONFESSIONNAL FRAISE — Fraise seule dans le fauteuil du confessionnal, se présente face caméra.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. The confessional booth: black velvet curtains, a single pink velvet armchair, pink neon tube behind casting a warm glow. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings, pink stiletto heels, gold anklet bracelet. She sits in the pink velvet armchair leaning forward earnestly, one hand pressed to her chest, large green eyes wide and sincere, mouth open mid-sentence. Vulnerable but hopeful expression. Warm pink spotlight from directly above, deep magenta shadows in the corners. Intimate confessional energy.",
+      "image_seed": 902,
+      "ltx_prompt": "The strawberry woman sits in the confessional armchair and speaks earnestly to camera, leaning forward with one hand on her chest, eyes wide and honest. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Warm intimate pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "J'ai vingt-trois ans, j'ai enchaine les plans nuls avec des mecs qui me meritaient pas. Le dernier m'a ghostee au bout de trois mois, apres m'avoir dit qu'il voulait des enfants avec moi."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Des enfants. En trois mois. J'suis venue ici pour trouver un truc de vrai, ou au moins pour boire du champagne gratos dans une villa de malade."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "ACCUEIL MANGUE — Grenadine attend dans le hall. Mangue entre au ralenti. Robe dorée ultra-moulante, talons plateforme. Elle ne regarde même pas Grenadine d'abord.",
+      "shot_type": "DUO",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The grand villa entrance with marble floors, crystal chandelier, tropical plants. Intense golden shimmer backlighting from the open doorway. On the LEFT facing camera: An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Mouth open with eyebrows raised in amused surprise, microphone lowered. On the RIGHT seen from three-quarter back, turned away from camera, no mouth visible: An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Tight gold lamé bodycon dress that barely reaches mid-thigh, chunky gold bracelets on both wrists, gold belly chain visible at the waist, platform gold heels. Lips always slightly parted in a pouty expression. Standing mid-stride in a glamorous slow-walk pose, one hand touching her hip. Golden shimmer haze behind her like a fashion editorial.",
+      "image_seed": 903,
+      "ltx_prompt": "The pomegranate woman on the left faces camera with raised eyebrows and speaks with amused surprise. Her mouth opens and closes with visible lip movements synchronized with speech. The mango woman on the right stands turned away in a glamorous entrance pose. Golden shimmer backlighting from the doorway. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Et voici Mangue. Bienvenue, Mangue."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Mangue est arrivee. Vous pouvez applaudir."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "C'est note. Tu connais le concept de l'emission ?"
+        },
+        {
+          "speaker": "mangue",
+          "text": "Mangue connait. Mangue est venue montrer ce que la nature a bien fait."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "D'accord."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "CONFESSIONNAL FRAISE — Réaction à l'arrivée de Mangue. Fraise bras croisés, yeux écarquillés.",
+      "shot_type": "REACTION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The luxury villa living room with pink velvet couch behind her, champagne flutes on the marble coffee table, warm ambient light. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings, pink stiletto heels, gold anklet bracelet. Standing with arms crossed tightly over her chest, jaw dropped in exaggerated disbelief, green eyes bulging wide, one eyebrow arched impossibly high, leaf crown slightly tilted from agitation. Mouth open in shocked outrage. Behind her the villa salon is slightly blurred. Overhead chandelier casts dramatic white spotlight on her while the rest of the room falls into warm shadow. Scandalized gossip energy.",
+      "image_seed": 904,
+      "ltx_prompt": "The strawberry woman stands in the villa salon with crossed arms, speaking with animated outrage to camera, eyes wide, jaw dropping, gesturing dramatically. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Dramatic overhead spotlight in the warm villa salon. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Non mais c'est quoi ce truc qui vient de rentrer. Elle a marche au ralenti. au ralenti. Qui fait ca dans la vraie vie ?"
+        },
+        {
+          "speaker": "fraise",
+          "text": "Et sa robe, on voit tout. Mais tout. Et la presentatrice elle lui fait 'd'accord' comme si c'etait normal. Personne parle de soi a la troisieme personne sauf les psychopathes et les footballeurs."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "ACCUEIL CITRON — Citron entre les mains dans les poches, AirPod visible, regarde autour comme un touriste.",
+      "shot_type": "DUO",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The grand villa entrance with marble floors, crystal chandelier, tropical plants, warm evening light. On the LEFT facing camera: An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Mouth open mid-sentence, warm curious smile, microphone extended. On the RIGHT seen from three-quarter back, turned away from camera, no mouth visible: An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow, thin sarcastic mouth twisted in a smirk. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear, phone always in hand. Posture slouched and unbothered. Hands in hoodie pockets, head tilted back looking around like a casual tourist. Warm sunset glow mixing with cool neon-green reflected from his hoodie.",
+      "image_seed": 905,
+      "ltx_prompt": "The pomegranate woman on the left faces camera and speaks warmly with microphone extended. Her mouth opens and closes with visible lip movements synchronized with speech. The lemon man on the right stands turned away with hands in pockets, looking around casually. Warm sunset entrance lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Citron ! Bienvenue. Alors toi tu viens chercher quoi ?"
+        },
+        {
+          "speaker": "citron",
+          "text": "Moi ? Le spectacle. J'suis la en touriste, frere. Enfin, en touriste, j'veux dire... non, en touriste."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Au moins t'es honnete. Tu fais quoi dans la vie ?"
+        },
+        {
+          "speaker": "citron",
+          "text": "J'suis sur Twitch. Enfin, j'essaye. Pour l'instant c'est surtout ma mere qui regarde."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Ca va changer apres cette emission, crois-moi."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "CONFESSIONNAL CITRON — Citron affalé dans le confessionnal, commente les premiers arrivants en mode streamer.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth: black velvet curtains, a single pink velvet armchair, pink neon tube behind casting a warm glow. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow, thin sarcastic mouth twisted in a smirk. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, white sneakers, one AirPod visible in left ear, phone always in hand. Posture slouched and unbothered. He slouches deep in the pink velvet armchair, one leg draped over the armrest, AirPod catching the neon light, phone held up showing the screen to camera, sarcastic smirk at maximum intensity, one eyebrow raised so high it nearly touches his leaf antenna. Unbothered streamer energy. Cool cyan-blue and hot pink neon cross-lighting.",
+      "image_seed": 906,
+      "ltx_prompt": "The lemon man slouches in the confessional armchair and speaks sarcastically to camera with a knowing smirk, gesturing with his phone, eyebrow raised. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Cool cyan-blue and hot pink neon cross-lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "La presentatrice elle est cool. Elle a l'air de savoir qu'on va tous se foutre sur la gueule et elle sourit. C'est un bon signe."
+        },
+        {
+          "speaker": "citron",
+          "text": "Par contre y'a une meuf, la Mangue, frere. Elle est rentree comme si elle faisait un defile Victoria's Secret en plein mois de janvier. Et l'autre Fraise, j'l'ai vue la fixer avec les yeux d'une meuf qui va poser un talon dans ta gueule. Ca va etre insane."
+        }
+      ]
+    },
+    {
+      "scene_id": 8,
+      "description": "ACCUEIL CERISE — Cerise entre avec des petits pas timides. Sa jumelle (la 2ème cerise) dort sur son épaule.",
+      "shot_type": "OVER_THE_SHOULDER",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Over-the-shoulder shot. Camera positioned behind the pomegranate host, her garnet-red head and shoulder visible in soft focus on the LEFT foreground. In the background CENTER, walking toward camera through the villa entrance: An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth that always looks surprised. Humanoid female body with dark red tinted glossy skin, petite but curvy, generous proportions on a small frame, doll-like figure. White crop top with cherry print, red pleated mini skirt, white knee-high boots. She takes timid steps forward carrying a small quilted red handbag, eyes wide with wonder, rosebud mouth in an O of surprise. The sleeping twin cherry sways gently on her shoulder. Marble floor, warm golden light from the chandelier above. The pomegranate host in the foreground wears fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone visible. Soft warm lighting, maternal welcome energy.",
+      "image_seed": 907,
+      "ltx_prompt": "Over-the-shoulder view from behind the pomegranate host. The cherry woman walks toward camera with timid steps, eyes wide with wonder, rosebud mouth surprised, the sleeping twin cherry swaying on her shoulder. The pomegranate host's mouth opens and closes with visible lip movements synchronized with speech. Soft warm golden chandelier lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Cerise ! Oh mais t'es trop mignonne. Bienvenue."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Oh mon dieu, merci, c'est trop gentil. Oh mon dieu c'est trop beau ici."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "T'es venue avec qui la, sur ton epaule ?"
+        },
+        {
+          "speaker": "cerise",
+          "text": "C'est ma jumelle. Elle dort beaucoup. Mais elle voit tout."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Tres bien."
+        }
+      ]
+    },
+    {
+      "scene_id": 9,
+      "description": "CONFESSIONNAL CERISE — Cerise chuchote face caméra, regard complice, elle révèle sa vraie nature.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. The confessional booth: black velvet curtains, a single pink velvet armchair, pink neon tube behind casting a warm glow. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth that always looks surprised. Humanoid female body with dark red tinted glossy skin, petite but curvy, generous proportions on a small frame, doll-like figure. White low-cut crop top with cherry print showing décolleté, red pleated mini skirt, white knee-high boots. She leans forward in the armchair toward camera, arms resting on her knees, a perfectly innocent smile that does not reach her calculating dark eyes. The sleeping twin cherry on her shoulder seems to lean in conspiratorially. Her glossy dark red skin catches the neon light in seductive highlights. Deceptively angelic energy. Soft pink lighting from above creates a false halo, while a subtle ominous shadow falls under her eyes.",
+      "image_seed": 908,
+      "ltx_prompt": "The cherry woman leans forward in the confessional with a deceptively innocent smile and speaks softly to camera, calculating eyes betraying her sweet expression, the sleeping twin cherry sways gently. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Soft angelic pink halo lighting with ominous undertones. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "La presentatrice elle m'a trouvee mignonne. Tant mieux. Tout le monde me trouve mignonne. Et mignonne, ca veut dire inoffensive."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Et inoffensive, ca veut dire que personne te surveille. Parfait."
+        }
+      ]
+    },
+    {
+      "scene_id": 10,
+      "description": "ACCUEIL AVOCAT — Grenadine dans le salon avec les 4 autres déjà installés. On sonne. Avocat entre, veste en cuir, chaîne en or, fait un tour sur lui-même.",
+      "shot_type": "DUO",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The luxury villa living room with pink velvet couch, white marble coffee table, champagne flutes, crystal chandelier. Dramatic pink and purple mood lighting. On the LEFT facing camera: An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Mouth open in excited announcement, eyebrows raised with amused anticipation, microphone held up. On the RIGHT seen from three-quarter back, turned away from camera, no mouth visible: An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small confident brown eyes. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Black leather biker jacket with gold studs, thick gold chain necklace, aviator sunglasses pushed up on head, small gold tooth visible when he smirks. Permanent charming smirk. Mid-spin entrance pose with arms slightly spread, leather jacket catching the light. Dramatic magenta backlight from the doorway behind him.",
+      "image_seed": 909,
+      "ltx_prompt": "The pomegranate woman on the left faces camera with excited anticipation, microphone raised, speaking. Her mouth opens and closes with visible lip movements synchronized with speech. The avocado man on the right stands turned away in a confident entrance spin. Dramatic magenta backlight from the doorway. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Ah ! Le dernier candidat arrive. Les filles, preparez-vous."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Bonsoir mesdames. L'homme est arrive. Vous pouvez respirer."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Avocat, bienvenue. Tu te sens comment ?"
+        },
+        {
+          "speaker": "avocat",
+          "text": "Comme un roi dans son chateau. Sauf que le chateau est rempli de jolies filles."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Premieres impressions les filles ?"
+        },
+        {
+          "speaker": "mangue",
+          "text": "Pas mal."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Il a de la confiance en lui, c'est sur."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Oh mon dieu il est grand."
+        },
+        {
+          "speaker": "citron",
+          "text": "Frere il a fait un tour sur lui-meme. Un tour."
+        }
+      ]
+    },
+    {
+      "scene_id": 11,
+      "description": "CONFESSIONNAL AVOCAT — Avocat en confessionnal, il essaie d'être cool en décrivant les filles mais se trahit sur Mangue.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth: black velvet curtains, a single pink velvet armchair, pink neon tube behind casting a warm glow. An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small confident brown eyes. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Black leather biker jacket with gold studs, thick gold chain necklace, aviator sunglasses pushed up on head, small gold tooth visible when he smirks. Permanent charming smirk. He sits leaning back in the armchair with legs spread confidently, one arm draped over the armrest. Charming smirk, gold tooth catching the neon light, aviator sunglasses pushed up. His eyes look slightly unfocused and dazed as if remembering something overwhelming. Smug but flustered player energy. Warm amber and pink neon cross-lighting, gold chain gleaming.",
+      "image_seed": 910,
+      "ltx_prompt": "The avocado man sits confidently in the confessional and speaks to camera with a charming smirk, gold tooth glinting, eyes slightly glazed remembering something, gesturing casually. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Warm amber and pink confessional lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "J'entre dans la villa, y'a trois meufs qui me regardent. La cerise, mignonne, pas mon style. La fraise, pas mal mais elle a l'air chiante."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Et la mangue... putain la mangue. Le corps de cette meuf, c'est une oeuvre d'art. J'vous jure j'ai failli trebucher sur le tapis. Mais j'me suis rattrape. Personne a vu."
+        }
+      ]
+    },
+    {
+      "scene_id": 12,
+      "description": "CONFESSIONNAL CITRON — Citron mort de rire, il a tout vu. Commentaire sarcastique sur le trébuchement d'Avocat.",
+      "shot_type": "CLOSE_UP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Extreme close-up from chin to forehead filling the frame. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow, thin sarcastic mouth twisted in a smirk. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood down, one AirPod visible in left ear. His mouth is wide open in uncontrollable laughter, eyes squeezed shut with tears of joy streaming down his yellow cheeks, both leaf antennae bouncing wildly. His teeth visible in a massive laugh. Pure uncontrollable hysteria. Bright warm overhead spot catches the tears of laughter, pink neon from the confessional bleeds into the frame edges. Explosive comedy energy.",
+      "image_seed": 911,
+      "ltx_prompt": "Extreme close-up of the lemon man laughing uncontrollably, mouth wide open, tears of joy, leaf antennae bouncing. Mouth opens and closes with visible lip movements synchronized with speech between bursts of laughter. Animated facial expressions. Bright warm spotlight catching tears. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Si. J'ai vu. Il a trebuche. Et il a fait genre 'non non c'est le tapis'. C'etait pas le tapis frere. C'est la Mangue qui t'a bugge le cerveau."
+        },
+        {
+          "speaker": "citron",
+          "text": "Ses yeux ils ont fait comme les machines a sous. jackpot. Ca fait meme pas dix minutes et on sait deja qui va foutre la merde."
+        }
+      ]
+    },
+    {
+      "scene_id": 13,
+      "description": "GRENADINE LANCE LE DÎNER — Grenadine devant la table dressée, les 5 candidats debout autour. Elle demande à Avocat où il s'assied.",
+      "shot_type": "DUO",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. A formal dining room with a long table draped in white linen, crystal glasses, champagne bottles in ice buckets, gold candelabra, rose petals scattered across the tablecloth. Warm candlelight mixed with pink overhead spotlights. On the LEFT facing camera: An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Mouth open mid-sentence, warm knowing smile, one arm sweeping toward the table in a grand reveal gesture. On the RIGHT seen from three-quarter back, turned away from camera, no mouth visible: An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small confident brown eyes. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms. Black leather biker jacket with gold studs, thick gold chain necklace, small gold tooth visible. He reaches for a specific chair, pulling it out decisively. Warm candlelight reflects in the crystal glasses, romantic dinner energy.",
+      "image_seed": 912,
+      "ltx_prompt": "The pomegranate woman on the left faces camera with a warm knowing smile and speaks, gesturing toward the table. Her mouth opens and closes with visible lip movements synchronized with speech. The avocado man on the right stands turned away, pulling out a chair. Warm candlelight mixed with pink spotlights. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Ce soir, premier diner tous ensemble. Champagne, amuse-bouches, pas de places assignees. On va voir qui s'assoit a cote de qui."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Avocat ? Tu t'assieds ou ?"
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Quel hasard."
+        }
+      ]
+    },
+    {
+      "scene_id": 14,
+      "description": "LE DÎNER — Avocat penché vers Mangue à table. Premières tensions visibles. Fraise observe de l'autre côté.",
+      "shot_type": "OVER_THE_SHOULDER",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Over-the-shoulder shot. Camera positioned behind the mango woman, her gradient orange-to-red mango-shaped head and bare golden-orange shoulder visible in soft focus on the RIGHT foreground, chunky gold bracelet catching candlelight. In the background CENTER, sitting across the table facing camera: An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small confident brown eyes. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Black leather biker jacket with gold studs, thick gold chain necklace, aviator sunglasses pushed up on head, small gold tooth visible when he smirks. Permanent charming smirk. He leans forward across the dinner table with intensified smirk, one hand on a champagne flute, gold tooth catching candlelight, eyes locked on the mango woman. White linen tablecloth, crystal glasses, gold candelabra, rose petals. Warm intimate candlelight with romantic pink undertones. Seductive dinner tension energy.",
+      "image_seed": 913,
+      "ltx_prompt": "Over-the-shoulder view from behind the mango woman. The avocado man faces camera across the dinner table, leaning forward flirtatiously with his charming smirk, gold tooth catching candlelight. His mouth opens and closes with visible lip movements synchronized with speech. Warm candlelight with romantic pink undertones. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "C'est moi ou cette villa est trop petite pour nous deux ?"
+        },
+        {
+          "speaker": "mangue",
+          "text": "C'est toi. Mangue a besoin de beaucoup d'espace."
+        }
+      ]
+    },
+    {
+      "scene_id": 15,
+      "description": "CONFESSIONNAL FRAISE — Fraise réagit au dîner, furieuse qu'Avocat se soit installé à côté de Mangue.",
+      "shot_type": "CLOSE_UP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Extreme close-up from chin to forehead filling the frame. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Her jaw is clenched like stone, green eyes blazing with contained fury, nostrils flared. One white-knuckled hand grips the pink velvet armrest at the bottom edge of frame. Her red skin seems to glow even deeper red with anger, seed texture visible at this distance. The pink neon from the confessional behind her pulses an angry magenta. Harsh dramatic side lighting from the left emphasizes every tension line in her expression, deep shadows on the right side of her face. Simmering volcanic rage energy.",
+      "image_seed": 914,
+      "ltx_prompt": "Extreme close-up of the strawberry woman with clenched jaw and blazing green eyes, speaking with barely contained fury, her expression shifting between outrage and disbelief. Mouth opens and closes with visible lip movements synchronized with speech. Harsh dramatic side lighting, magenta neon pulsing. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Il a traverse toute la table, il a esquive trois chaises, et il s'est pose pile a cote de l'autre. Hasard mon cul."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Et elle, elle fait genre elle s'en fout mais elle a pas bouge sa chaise d'un centimetre."
+        }
+      ]
+    },
+    {
+      "scene_id": 16,
+      "description": "CONFESSIONNAL CERISE — Cerise chuchote son analyse du dîner. Elle a tout observé sans rien dire.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. The confessional booth: black velvet curtains, a single pink velvet armchair, pink neon tube behind casting a warm glow. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth that always looks surprised. Humanoid female body with dark red tinted glossy skin, petite but curvy, generous proportions on a small frame, doll-like figure. White crop top with cherry print, red pleated mini skirt, white knee-high boots. She leans forward in the armchair toward camera, elbows on knees, a serene angelic smile on her rosebud mouth, but her dark eyes are laser-sharp and calculating, scanning, cataloguing. The sleeping twin cherry on her shoulder seems to lean closer as if whispering secrets. Hands folded under her chin. Quiet observer disguised as innocent bystander. Soft pink overhead light.",
+      "image_seed": 915,
+      "ltx_prompt": "The cherry woman leans forward in the confessional with an innocent smile but calculating eyes, speaking softly and deliberately to camera, her twin cherry swaying gently, hands folded under her chin. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Soft pink confessional lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Pendant le diner j'ai rien dit. J'ai juste regarde. L'Avocat il a passe le repas a fixer les seins de Mangue en faisant genre il regardait le champagne."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Mangue elle jouait l'indifferente mais elle a croise les jambes trois fois. Et Fraise, pauvre Fraise, elle avait les machoires tellement serrees que j'ai cru qu'elle allait briser son verre. Moi j'dis rien hein. Ma jumelle prend des notes."
+        }
+      ]
+    },
+    {
+      "scene_id": 17,
+      "description": "GRENADINE TRANSITION JACUZZI — Après le dîner, Grenadine rejoint le groupe sur la terrasse. Mangue propose le jacuzzi. Grenadine commente.",
+      "shot_type": "DUO",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The villa terrace at night: string lights draped overhead, white cushioned lounge chairs, lush tropical plants, distant ocean glittering under moonlight, steam rising from the jacuzzi in the background. On the LEFT facing camera: An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Mouth open mid-sentence, eyebrows raised in amused disbelief, knowing smirk. On the RIGHT seen from three-quarter back, turned away from camera, no mouth visible: An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Tight gold lamé bodycon dress that barely reaches mid-thigh, chunky gold bracelets on both wrists, gold belly chain visible at the waist, platform gold heels. Lips always slightly parted in a pouty expression. Standing with one hand on her hip looking toward the steaming jacuzzi. Warm string-light glow mixing with cool moonlight, tropical nightlife energy.",
+      "image_seed": 916,
+      "ltx_prompt": "The pomegranate woman on the left faces camera with amused disbelief and speaks with a knowing smirk. Her mouth opens and closes with visible lip movements synchronized with speech. The mango woman on the right stands turned away, looking toward the jacuzzi. Warm string-light glow with distant steam rising. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Alors ? Premier diner, premieres impressions. Mangue, tu fais quoi ce soir ?"
+        },
+        {
+          "speaker": "mangue",
+          "text": "Mangue va dans le jacuzzi. L'eau chaude, la nuit, les etoiles. Qui vient ?"
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Ah bah, on dirait que la question est reglee."
+        }
+      ]
+    },
+    {
+      "scene_id": 18,
+      "description": "CONFESSIONNAL GRENADINE — Grenadine commente en aparté, incrédule devant la rapidité des événements.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth: black velvet curtains, a single pink velvet armchair, pink neon tube behind casting a warm glow. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. She sits in the confessional shaking her head slowly, one hand pressed to her forehead in disbelief, the other hand holding the microphone loosely at her side. Eyes wide with incredulous amusement, professional composure cracking with genuine shock. Her crown-like calyx tilts slightly with her head shake. Pink neon casts warm intimate light on her garnet skin. Exasperated host energy.",
+      "image_seed": 917,
+      "ltx_prompt": "The pomegranate woman sits in the confessional shaking her head in disbelief, one hand on her forehead, speaking with incredulous amusement to camera. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions, expressive body language. Pink confessional neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Ca fait quatre heures qu'ils sont dans cette villa. quatre heures. Et c'est deja jacuzzi nocturne a deux."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Franchement les gars, faites au moins semblant le premier soir."
+        }
+      ]
+    },
+    {
+      "scene_id": 19,
+      "description": "LE JACUZZI — Mangue en bikini doré dans le jacuzzi. Avocat la rejoint. Fraise arrive, se fige, s'assoit à l'autre bout.",
+      "shot_type": "SEXY_WET",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. Outdoor jacuzzi area at night: steaming turquoise water with underwater LED lights casting wavering aqua patterns, tropical palms silhouetted against a starry sky, poolside lanterns with warm amber glow, water droplets catching light everywhere. On the LEFT facing camera: An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small confident brown eyes. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Shirtless with water glistening on his broad green chest, thick gold chain necklace heavy with water droplets, small gold tooth visible in his smirk. Permanent charming smirk. Submerged from the waist down, leaning forward on the jacuzzi edge with intensified smirk, steam curling around him, mouth open conspiratorially. On the RIGHT seen from three-quarter back, turned away from camera, no mouth visible: An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves. Gold metallic string bikini top, water beading on her golden-orange skin. Sitting at the jacuzzi edge with legs dangling in the glowing water. Turquoise LED light reflecting on wet skin, seductive nighttime pool energy.",
+      "image_seed": 918,
+      "ltx_prompt": "The avocado man on the left faces camera in the jacuzzi and speaks conspiratorially with an intensified smirk, water glistening on his chest, steam rising. His mouth opens and closes with visible lip movements synchronized with speech. The mango woman on the right sits turned away at the jacuzzi edge, wet skin gleaming. Turquoise LED and warm amber poolside lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "Il manquait plus que moi pour qu'elle soit chaude, cette eau."
+        },
+        {
+          "speaker": "mangue",
+          "text": "T'as quand meme ose dire ca."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Ouais. Et j'ose encore plus en vrai."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Ah, vous etes la. Cool."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Plus on est de fous, plus Mangue s'amuse."
+        }
+      ]
+    },
+    {
+      "scene_id": 20,
+      "description": "CONFESSIONNAL CITRON — Citron décrit la scène du jacuzzi qu'il observe depuis la terrasse. Commentaire sarcastique.",
+      "shot_type": "PHONEGLOW",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. Total darkness except for the cold blue glow of a phone screen. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes with permanent skeptical raised eyebrow, thin sarcastic mouth twisted in a smirk. Humanoid male body with pale yellow skin, lean but toned. Oversized neon green hoodie with hood pulled UP casting shadows on his face, one AirPod visible in left ear. His face is lit ONLY by the blue-white phone screen held up in front of him, casting harsh cool light on his yellow skin. His eyes are wide with scandalized excitement, mouth open mid-rant, leaf antennae standing straight up in shock. The phone screen illuminates his expression from below creating dramatic uplighting. He sits on a lounge chair on the dark terrace, the distant glow of the jacuzzi barely visible behind him. Night-mode drama energy, live-reaction streamer at peak scandal.",
+      "image_seed": 919,
+      "ltx_prompt": "The lemon man sits in darkness lit only by his phone screen, speaking with scandalized excitement to camera, eyes wide, leaf antennae standing up, gesturing wildly with his free hand. Mouth opens and closes with visible lip movements synchronized with speech. Animated facial expressions. Cold blue phone light in total darkness. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Alors la. Le mec est dans le jacuzzi, il lui parle dans le cou. dans le cou. Frere, ca fait quatre heures !"
+        },
+        {
+          "speaker": "citron",
+          "text": "Et Fraise elle debarque et elle se pose a l'autre bout comme si elle etait dans un bain d'acide. L'ambiance c'etait un documentaire Arte sur la guerre froide."
+        }
+      ]
+    },
+    {
+      "scene_id": 21,
+      "description": "CONFESSIONNAL AVOCAT — Avocat essaie de se convaincre qu'il est un mec bien. Il se trahit face caméra.",
+      "shot_type": "MIRROR",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. A luxury villa bathroom with a large gilded mirror on the wall, marble counter, warm sconce lighting. Camera sees the avocado man FROM BEHIND — his broad green back and the back of his dark green avocado-shaped head visible. His REFLECTION in the gilded mirror shows his face: An anthropomorphic avocado with a smooth dark green avocado-shaped head, a flat circular brown marking on the forehead like a natural birthmark, small confident brown eyes. Stocky broad-shouldered humanoid male body with green-tinted skin, thick muscular arms, wide chest. Black leather biker jacket with gold studs removed, wearing a dark green tank top. Thick gold chain necklace, aviator sunglasses pushed up on head, small gold tooth visible. In the mirror reflection his hands are raised defensively, palms out, forced casual expression that does not convince anyone. His reflected eyes dart sideways nervously. A bead of sweat visible on his green forehead near the pit mark. His gold chain hangs slightly crooked. Guilty man trying to play it cool. Harsh unflattering bathroom fluorescent mixed with warm sconce light, creating conflicting shadows on his reflected face. Inner monologue energy.",
+      "image_seed": 920,
+      "ltx_prompt": "Seen from behind, the avocado man faces a gilded mirror. His reflection shows him speaking with forced casualness, hands raised defensively, eyes darting nervously, a bead of sweat on his forehead. He speaks in voice-over. Harsh unflattering bathroom lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "avocat",
+          "text": "J'suis un mec bien hein. J'suis pas venu pour le physique. Le physique c'est un bonus. Mangue elle est interessante. Elle a de la conversation. On a parle de... de..."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Bon elle m'a dit d'ou elle venait. C'est un debut. ok elle est bonne. Mais j'suis quand meme un mec bien."
+        }
+      ]
+    },
+    {
+      "scene_id": 22,
+      "description": "CERISE MANIPULE FRAISE — Fin de soirée, terrasse, nuit. Cerise rejoint Fraise et lui plante l'idée de la main sous l'eau.",
+      "shot_type": "EAVESDROP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. A dim villa corridor at night with moody purple wall sconces casting long shadows, marble floor, a doorframe on the left side. On the LEFT, half-hidden behind the doorframe like someone eavesdropping — only half her face visible: An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth in a concerned pout. Humanoid female body with dark red tinted glossy skin, petite but curvy, generous proportions on a small frame, doll-like figure. White crop top with cherry print, red pleated mini skirt, white knee-high boots. One hand reaching out consolingly from behind the doorframe, her one visible eye gleaming with hidden intent behind the fake concern. On the RIGHT further down the corridor: An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body with red-tinted skin showing subtle seed texture, generous voluptuous curves, tiny waist, wide hips. Sparkly pink mini dress, gold hoop earrings. She leans against the corridor wall, arms wrapped around herself, looking emotionally vulnerable. Dark eerie purple corridor lighting from below, conspiratorial manipulation energy.",
+      "image_seed": 921,
+      "ltx_prompt": "The cherry woman peeks from behind the doorframe and whispers with fake concern, one hand reaching out. Her mouth opens and closes with visible lip movements synchronized with speech. The strawberry woman stands further down the corridor, leaning in to listen vulnerably. Dark eerie purple corridor lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Ca va, Fraise ? Tu fais une drole de tete."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Nan nan ca va."
+        },
+        {
+          "speaker": "cerise",
+          "text": "C'est par rapport a l'Avocat ? Parce que moi j'ai vu un truc dans le jacuzzi et... non. J'dis rien. C'est pas mes affaires."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Quoi ? T'as vu quoi ?"
+        },
+        {
+          "speaker": "cerise",
+          "text": "Rien rien. C'est juste que sa main etait vachement basse sous l'eau a un moment. Mais ca veut peut-etre rien dire. Oh mon dieu j'aurais pas du dire ca."
+        }
+      ]
+    },
+    {
+      "scene_id": 23,
+      "description": "CONFESSIONNAL CERISE — Cerise avec un large sourire, ravie de son coup. Elle accuse sa jumelle.",
+      "shot_type": "MIRROR",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. A Hollywood-style vanity station in the villa bedroom: a large round mirror surrounded by warm light bulbs, makeup scattered on the marble counter, silk robes draped nearby. Camera sees the cherry woman FROM BEHIND — her glossy dark red back visible, the green stem and sleeping twin cherry draped over her shoulder. Her REFLECTION in the vanity mirror shows her face: An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth. Humanoid female body with dark red tinted glossy skin, petite but curvy, generous proportions on a small frame, doll-like figure. Wearing a silky dark red camisole with thin straps. In the mirror reflection: a wide triumphant smile she can barely contain, dark eyes sparkling with malicious delight, one hand covering her mouth as if hiding a laugh. The sleeping twin in the reflection seems to smile knowingly. Cat-who-ate-the-canary energy. Warm vanity bulb lighting creating a glamorous golden glow on her glossy skin.",
+      "image_seed": 922,
+      "ltx_prompt": "Seen from behind at the vanity mirror, the cherry woman's reflection shows a triumphant smile barely contained, hand covering her mouth, eyes sparkling with malicious delight, the twin cherry seems to smile. She speaks in voice-over. Warm vanity bulb lighting, golden glow on glossy skin. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Est-ce que sa main etait vraiment basse sous l'eau ? J'en sais rien, c'etait plein de bulles."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Mais Fraise, elle, elle va y penser toute la nuit. C'est ma jumelle qui m'a dit de lui dire. Moi j'aurais jamais fait ca."
+        }
+      ]
+    },
+    {
+      "scene_id": 24,
+      "description": "CONFESSIONNAL FRAISE — CLIFFHANGER. Fraise fixe la caméra, rage montante. Trois mots et une menace.",
+      "shot_type": "CLOSE_UP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. EXTREME close-up from chin to forehead filling the entire frame. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes with long black eyelashes. Humanoid female body with red-tinted skin showing subtle seed texture. Her green eyes burn with cold determined fury, pupils dilated to black discs, the green irises almost luminous. Jaw set like stone, teeth slightly visible between thin pressed lips about to speak. Individual seed dimples visible on her red skin at this extreme proximity. A single hard spotlight from directly above creates knife-edge shadows under her cheekbones and brow. The pink neon behind her has shifted to blood-red, pulsing. No background visible — just her face consuming the frame. Pure vengeance cliffhanger energy.",
+      "image_seed": 923,
+      "ltx_prompt": "Extreme close-up of the strawberry woman staring into camera with cold burning fury, jaw clenched, then slowly opens her mouth to speak with quiet deadly determination. Mouth opens and closes with visible lip movements synchronized with speech. Single harsh spotlight, blood-red neon pulsing behind. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Sa main. Sous l'eau. Avec la Mangue."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Si c'est vrai, demain matin, j'le fume."
+        }
+      ]
+    },
+    {
+      "scene_id": 25,
+      "description": "OUTRO GRENADINE — Grenadine sur la terrasse de la villa, nuit, lumières derrière elle. Elle tease le prochain épisode. Seul jeu de mots fruitier de l'épisode.",
+      "shot_type": "WALKAWAY",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone in right hand. Seen FROM BEHIND walking slowly away along the villa terrace at night, string lights draped above, white cushioned lounge chairs on either side, tropical plants, distant ocean glittering under moonlight. The entire villa glows behind her with golden and pink lights pouring from every window. Stars scattered across the night sky. She looks OVER HER SHOULDER back toward camera with a warm conspiratorial smile and one eyebrow raised, the microphone held casually at her side. Her garnet-red skin catches the warm villa glow. End-of-episode wrap-up energy — she knows everything and she loves it. Warm golden and rose-pink villa lighting under a starlit sky.",
+      "image_seed": 924,
+      "ltx_prompt": "The pomegranate woman walks away along the terrace seen from behind, then looks over her shoulder toward camera with a conspiratorial smile. She speaks in voice-over. The lit villa glows golden and pink behind her under a starlit sky. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Premier soir. Un jacuzzi, un malentendu, et une cerise qui met le feu sans que personne la voie. Et on n'a meme pas encore parle des jeux de verite."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Le prochain episode va faire couler beaucoup de jus. Restez branches mes bebes."
+        }
+      ]
+    }
+  ]
+}

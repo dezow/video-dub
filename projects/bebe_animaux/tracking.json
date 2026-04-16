@@ -1,6 +1,6 @@
 {
   "project_id": "bebe_animaux",
-  "last_updated": "2026-04-07T02:08:24.543653",
+  "last_updated": "2026-04-15T20:42:59.850383",
   "voices": {},
   "episodes": {
     "s01e01": {
@@ -84,8 +84,8 @@
           "selected_video_file": "projects/bebe_animaux/segments/s01e01/007_kiwi_ltx_v5_clean.mp4"
         },
         "8": {
-          "verdict_B_image": "approved",
-          "selected_image": "B",
+          "verdict_B_image": "rejected",
+          "selected_image": "A",
           "verdict_A_video": "approved",
           "verdict_A_video_timestamp": "2026-04-03T14:38:32.547635",
           "verdict_A_video_version": "v8",
@@ -96,7 +96,14 @@
           "selected_video_sources": [
             "segments/s01e01/scene_05_v5.png",
             "segments/s01e01/008_luna_padded_v5.wav"
-          ]
+          ],
+          "verdict_B_image_timestamp": "2026-04-15T20:42:58.718164",
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-15T20:42:59.850348",
+          "verdict_A_image_version": "v5",
+          "verdict_A_image_file": "projects/bebe_animaux/segments/s01e01/scene_05_v5.png",
+          "selected_image_version": "v5",
+          "selected_image_file": "projects/bebe_animaux/segments/s01e01/scene_05_v5.png"
         },
         "9": {
           "verdict_C_image": null,

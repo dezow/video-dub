@@ -1,0 +1,87 @@
+{
+  "episode": "s01e01_vB",
+  "title": "Bienvenue dans le Coulis",
+  "version": "B_v2",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "BULLETIN GRENADINE — Grenadine face caméra, surexcitée, présente la villa comme un bulletin d'urgence. Énergie de commentatrice sportive.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm confident brown eyes with subtle gold eyeliner, mouth wide open in a breathless shout. Humanoid female body with deep red-tinted skin, elegant and toned. Fitted deep red dress with a slit, small gold hoop earrings, black stiletto heels, microphone gripped tight in right hand. She leans hard toward camera, free left hand slicing the air like a sports commentator calling the winning goal. Background: the villa grand entrance at sunset, marble pillars blurred into golden bokeh by her forward momentum. Breaking-news urgency energy. Dramatic rim lighting from above in saturated amber-gold, deep crimson shadows behind her.",
+      "image_seed": 900,
+      "ltx_prompt": "The pomegranate woman leans hard toward camera holding the microphone, eyes blazing wide, free hand slicing the air with urgency. Mouth opens and closes with visible lip movements synchronized with speech. Breaking-news presenter energy. Saturated amber-gold rim lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Alerte coulis ! Cinq fruits celibataires debarquent dans cette villa ce soir. C'est TV mes bebes, pressez vos noyaux, ca va deborder."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "ARRIVÉES FLASH — Montage rapide : chaque candidat dit UNE phrase en arrivant. Mangue fait une entrée spectaculaire en robe dorée moulante.",
+      "shot_type": "SEXY_ENTRANCE",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. The grand villa entrance hall: marble floors, crystal chandelier, gold-framed double doors wide open with sunset light flooding through. In the CENTER facing camera in a dramatic power-walk mid-stride: An anthropomorphic mango with a smooth gradient orange-to-red mango-shaped head, golden highlights on the cheeks, large sultry amber eyes with thick black lashes and gold eyeshadow, lips slightly parted in a pouty expression. Humanoid female body with golden-orange tinted skin, extremely generous hourglass figure, voluptuous curves, wide hips, tiny waist, thick thighs. Tight gold lame bodycon dress that barely reaches mid-thigh straining against her curves, chunky gold bracelets on both wrists, gold belly chain visible at the waist, platform gold heels clicking on the marble. One hand cocked on her hip, the other trailing along the gold door frame. The sunset pours liquid gold behind her creating a divine halo around her silhouette. On the LEFT in the immediate foreground, seen from three-quarter back with no mouth visible: the edge of an anthropomorphic pomegranate figure — a sliver of smooth deep garnet-red head, the golden calyx, gold hoop earring, microphone hand at her side. Dramatic golden sunset backlighting creating body-halo, warm champagne chandelier glow from above. Supreme-confidence power-entrance energy.",
+      "image_seed": 901,
+      "ltx_prompt": "The mango woman in a tight gold dress walks through the villa entrance in a dramatic power-walk, one hand on her hip, the other trailing the door frame, speaking with a pouty confident expression. Mouth opens and closes with visible lip movements synchronized with speech. Golden sunset halo behind her. The pomegranate figure in the foreground is seen from behind, no mouth visible. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Mon jus est exclusif. Le premier qui y goute a interet a meriter chaque goutte. Ca mouille deja."
+        },
+        {
+          "speaker": "mangue",
+          "text": "Mangue graille ce que Mangue veut. Et ce soir, le menu a l'air correct. Mangue va gouter a tout."
+        },
+        {
+          "speaker": "citron",
+          "text": "Wallah c'est une dinguerie cette villa frere. Y'a un jacuzzi plus grand que mon appart."
+        },
+        {
+          "speaker": "avocat",
+          "text": "Bonsoir les fruits. Le guacamole est arrive, fait maison, bio, et pret a tartiner les deux cotes."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "CERISE ENTRE — Cerise arrive la dernière, toute petite, faussement timide. Grenadine la présente. Cerise murmure face caméra.",
+      "shot_type": "CAUGHT",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin. Tight close-up. An anthropomorphic cherry pair connected by a green stem — only the main cherry has a face. Main cherry has a smooth glossy dark red cherry-shaped head, the second smaller cherry hangs behind her shoulder like a silent twin with tiny closed eyes. Large innocent round dark eyes with thick black lashes, small rosebud mouth curved in a butter-wouldn't-melt smile. Humanoid female body with dark red tinted glossy skin, petite but curvy, doll-like figure. White crop top with cherry print, red pleated mini skirt, white knee-high boots. She peeks around the marble door-frame of the villa entrance, one hand delicately on the frame, the other clutched to her chest as if surprised to be seen. Soft angelic rose-petal pink halo lighting from behind her, with a faint cold undertone — sweetness with a shadow. Twin cherry sways on the stem.",
+      "image_seed": 902,
+      "ltx_prompt": "The cherry woman peeks around the door-frame with wide innocent eyes and a butter-wouldn't-melt smile, speaking softly to camera. Mouth opens and closes with visible lip movements synchronized with speech. The twin cherry behind her shoulder sways gently. Angelic pink halo light with a faint cold undertone. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Oh mon dieu c'est trop beau. Ma jumelle a un peu faim mais on va etre sages. Promis."
+        },
+        {
+          "speaker": "grenadine",
+          "text": "Celle-la, mes bebes, retenez son visage. Parce que c'est toujours les plus mignonnes qui font le plus de degats. C'est TV !"
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "BOMBE EP01 — Premier dîner. Avocat s'assied à côté de Mangue. Fraise voit. Citron commente. Cliffhanger : Cerise murmure à Fraise.",
+      "shot_type": "CLOSE_UP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Extreme tight close-up, chin to forehead filling the frame. An anthropomorphic strawberry with a smooth red strawberry-shaped head, small green leaf crown on top, large expressive green cartoon eyes lit with cold fury — not rage, something sharper and more deliberate. Humanoid female body with red-tinted skin showing subtle seed texture. Sparkly pink mini dress, gold hoop earrings. Her jaw is set hard, the corners of her mouth pulled tight. Her skin glows two shades redder than usual, the seeds standing out. Single dramatic split-lighting: one half of her face ice-white, the other half deep crimson. Pure predator stillness. Revenge energy with total composure.",
+      "image_seed": 903,
+      "ltx_prompt": "The strawberry woman fills the frame in extreme close-up, eyes cold and calculating, jaw set hard. She speaks with absolute quiet fury, no shouting — just precision. Mouth opens and closes with visible lip movements synchronized with speech. Split ice-white and deep-crimson lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Le mec s'est assis a cote de la Mangue. Frere. Ca fait une heure. No cap c'est du lourd, la tension elle est palpable."
+        },
+        {
+          "speaker": "cerise",
+          "text": "Fraise, je voulais pas te le dire mais ma jumelle insiste. Sa main. Sous la table. Vers la Mangue."
+        },
+        {
+          "speaker": "fraise",
+          "text": "Si c'est vrai, demain matin, je le presse jusqu'au noyau. Et ca va faire de la pulpe."
+        }
+      ]
+    }
+  ]
+}

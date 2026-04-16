@@ -1,0 +1,497 @@
+{
+  "episode": "s01e07",
+  "title": "Le Noyau a Nu",
+  "version": "C",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "description": "HOOK — Grenadine recap tribunal + retour Mangue. Surexcitee.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. Confessional booth, pink neon tube casting warm electric glow. An anthropomorphic pomegranate with a smooth deep garnet-red pomegranate-shaped head, a small golden crown-like calyx on top, warm brown eyes wide and sparkling with barely contained excitement, mouth open in joyful disbelief. Humanoid female body made entirely of smooth deep garnet-red pomegranate-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere. She sits on the edge of the armchair as if about to leap. Breaking-news adrenaline energy.",
+      "image_seed": 1600,
+      "ltx_prompt": "The pomegranate woman sits on the edge of the confessional with both hands raised in amazement, speaking with barely contained excitement. Mouth opens and closes with visible lip movements synchronized with speech. Bright warm light mixing with hot pink neon. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Alerte mes bebes. Mangue a refuse de partir et elle revient en invitee speciale. C'est le bordel total."
+        }
+      ]
+    },
+    {
+      "scene_id": 2,
+      "description": "MANGUE REVIENT — Entree doree. Robe differente, meme saveur fatale.",
+      "shot_type": "SEXY_DOORWAY",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: Her entire body is made of smooth golden-orange mango-colored skin from neck to toes — NO normal human skin anywhere. Medium shot. Grand villa entrance, gold-framed double doors wide open, crystal chandelier blazing, intense golden backlight. The mango woman mid-stride in the doorway, flowing golden silk wrap dress to mid-calf instead of bodycon, more regal. Chunky gold bracelets, gold belly chain at side, platform gold heels. One hand trailing the gold door frame, chin raised, triumphant half-smile. Divine golden halo backlight. Phoenix return queen energy.",
+      "image_seed": 1601,
+      "ltx_prompt": "The mango woman in a flowing gold silk dress walks through the entrance with regal slow stride, one hand trailing the door frame, chin raised. Mouth opens and closes with visible lip movements synchronized with speech. Intense golden divine backlight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Mangue s'en bat les couilles de vos votes. Nouvelle tenue, meme Mangue. Vous etes pas prets."
+        }
+      ]
+    },
+    {
+      "scene_id": 3,
+      "description": "CITRON CONFESSIONNAL — Commentaire sur le retour de Mangue.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth bright yellow lemon-colored skin from neck to toes — NO normal human skin anywhere. Medium close-up. Confessional booth, pink neon. The lemon man, both eyebrows raised impossibly high, mouth open in incredulous amusement, both hands raised palms-up. Neon green hoodie, AirPod. Pink neon glow. Pure disbelief energy.",
+      "image_seed": 1602,
+      "ltx_prompt": "The lemon man with both hands raised, eyebrows impossibly high, speaking with incredulous amusement. Mouth opens and closes with visible lip movements synchronized with speech. Pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "La Mangue est revenue avec une robe encore plus longue. Cette meuf upgrade sa garde-robe a chaque elimination."
+        }
+      ]
+    },
+    {
+      "scene_id": 4,
+      "description": "ANANAS CONFESSIONNAL — Confus entre Fraise et Mangue.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth golden-brown pineapple-colored skin with diamond cross-hatch texture from neck to toes — NO normal human skin anywhere. Extreme close-up. Confessional booth, dim amber glow. The pineapple man, dark brown eyes exhausted and confused, no smirk, jaw loose, gold grill barely visible. One hand rubbing his leaf crown. Open black silk shirt fully unbuttoned revealing defined chest and abs, gold chain hanging low. Intimate confessional angle. Warm amber lighting. Cracking facade energy.",
+      "image_seed": 1603,
+      "ltx_prompt": "Extreme close-up of the pineapple man with open shirt showing chest looking exhausted and confused, rubbing his leaf crown, speaking vulnerably. Mouth opens and closes with visible lip movements synchronized with speech. Warm amber lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "ananas",
+          "text": "Fraise ou Mangue. Les deux me rendent dingue. Genre j'en peux plus de cette pression putain."
+        }
+      ]
+    },
+    {
+      "scene_id": 5,
+      "description": "BANANE FAIT SON MOVE — Terrasse, bord de piscine. Drague Fraise en mode seducteur.",
+      "shot_type": "SEXY_BIKINI",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth bright yellow banana-colored skin from neck to toes — NO normal human skin anywhere. Medium shot. Villa poolside, turquoise water reflections, late afternoon warm light. The banana man, shirtless, open white linen shirt off one shoulder, tight swim trunks, gold anklet. Standing at pool edge, one foot in the water, bedroom eyes at maximum. Warm golden reflections off turquoise water. Aggressive charm energy.",
+      "image_seed": 1604,
+      "ltx_prompt": "The banana man stands at pool edge shirtless, one foot in water, bedroom eyes at maximum, speaking with suggestive confidence. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden pool reflections. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "banane",
+          "text": "Fraise, pendant qu'Ananas hesite moi j'suis la. Mon corps attend personne. Viens voir de plus pres."
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "description": "FRAISE CONFESSIONNAL — Exasperee par Banane.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: Her entire body is made of smooth red strawberry-colored skin with seed texture from neck to toes — NO normal human skin anywhere. Medium close-up. Confessional booth, pink neon. The strawberry woman, green eyes rolled skyward, one hand pinching the bridge of her nose. Low-cut sparkly pink halter top revealing shoulders and neckline, gold hoop earrings. She leans forward in the armchair toward camera, intimate angle. Pink neon glow. Pure exasperation energy.",
+      "image_seed": 1605,
+      "ltx_prompt": "The strawberry woman in low-cut halter top sits leaning forward with eyes rolled skyward, pinching the bridge of her nose, speaking with exasperation. Mouth opens and closes with visible lip movements synchronized with speech. Pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Banane me drague avec son corps depuis trois jours. T'es pathetique mon gars. Ca me donne envie de vomir."
+        }
+      ]
+    },
+    {
+      "scene_id": 7,
+      "description": "CITRON SUR BANANE — Confessionnal. Commentaire devastateur.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth bright yellow lemon-colored skin from neck to toes — NO normal human skin anywhere. Medium close-up. Confessional booth. The lemon man, skeptical eyebrow at maximum altitude, thin mouth twisted in amused disgust. Neon green hoodie. Pink neon glow. Commentary gold energy.",
+      "image_seed": 1606,
+      "ltx_prompt": "The lemon man with maximum skeptical eyebrow, speaking with amused disgust to camera. Mouth opens and closes with visible lip movements synchronized with speech. Pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Banane saute sur tout ce qui bouge. Ce mec est le pire dragueur de cette villa. C'est pathetique."
+        }
+      ]
+    },
+    {
+      "scene_id": 8,
+      "description": "MELON DONNE UN CONSEIL — Terrasse. Accidentellement pertinent.",
+      "shot_type": "DUO",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth pale green-beige cantaloupe-colored skin with net-pattern texture from neck to toes — NO normal human skin anywhere. Medium shot. Villa terrace, warm afternoon light. On the LEFT facing camera: the melon man, glasses catching sunlight, one finger raised, earnest expression, brown cardigan, white t-shirt. On the RIGHT from three-quarter back: the pineapple man, tall muscular body, open black silk shirt, gold chain, head slightly bowed listening. Warm afternoon sunlight. Accidental wisdom energy.",
+      "image_seed": 1607,
+      "ltx_prompt": "The melon man on the left faces camera with one finger raised, speaking earnestly. The pineapple man on the right stands turned away, head bowed listening. Mouth opens and closes with visible lip movements synchronized with speech. Warm afternoon sunlight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "melon",
+          "text": "Ananas, dans la theorie des jeux l'indecision c'est le pire choix. Choisis ou tu perds les deux."
+        }
+      ]
+    },
+    {
+      "scene_id": 9,
+      "description": "ANANAS CONFESSIONNAL — Surpris que Melon ait raison.",
+      "shot_type": "REACTION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth golden-brown pineapple-colored skin with diamond cross-hatch texture from neck to toes — NO normal human skin anywhere. Medium close-up. Confessional booth. The pineapple man, dark brown eyes wide with surprise, mouth slightly open, one hand pointing vaguely toward the door. Open black silk shirt, gold chain. Pink neon glow. Unexpected clarity energy.",
+      "image_seed": 1608,
+      "ltx_prompt": "The pineapple man sits surprised, pointing vaguely toward the door, speaking with dawning realization. Mouth opens and closes with visible lip movements synchronized with speech. Pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "ananas",
+          "text": "Attends. Le Melon vient de dire un truc intelligent. Genre vraiment. Putain ca m'a secoue."
+        }
+      ]
+    },
+    {
+      "scene_id": 10,
+      "description": "MELON CONFESSIONNAL — Fier qu'on l'ait ecoute. Enfin.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth pale green-beige cantaloupe-colored skin with net-pattern texture from neck to toes — NO normal human skin anywhere. Medium close-up. Confessional booth. The melon man, glasses slightly askew from excitement, a rare genuine smile spreading across his thin lips, eyes bright. Brown cardigan, clutching notebook to chest proudly. Warm pink and clinical blue mix. Validated nerd energy.",
+      "image_seed": 1609,
+      "ltx_prompt": "The melon man sits with a rare proud smile, clutching his notebook, speaking with pleased surprise. Mouth opens and closes with visible lip movements synchronized with speech. Warm pink and blue lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "melon",
+          "text": "Quelqu'un a dit que j'etais intelligent. C'est la premiere fois dans cette villa. J'note ca dans mon cahier."
+        }
+      ]
+    },
+    {
+      "scene_id": 11,
+      "description": "CITRON SUR MELON — Confessionnal. Un peu emu malgre lui.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth bright yellow lemon-colored skin from neck to toes — NO normal human skin anywhere. Medium close-up. Confessional booth. The lemon man, skeptical eyebrow softened for once, a tiny reluctant smile. Neon green hoodie. Pink neon. Reluctant affection energy.",
+      "image_seed": 1610,
+      "ltx_prompt": "The lemon man with a tiny reluctant smile, speaking with unusual softness. Mouth opens and closes with visible lip movements synchronized with speech. Pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Le Melon qui donne des bons conseils. Le plot twist que personne avait vu venir frere. Bravo miskine."
+        }
+      ]
+    },
+    {
+      "scene_id": 12,
+      "description": "MANGUE CONFESSIONNAL — Observe le chaos. Saveure.",
+      "shot_type": "SEXY_MIRROR_VANITY",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: Her entire body is made of smooth golden-orange mango-colored skin from neck to toes — NO normal human skin anywhere. Medium close-up. Villa bathroom vanity, gilded mirror, warm sconce lighting. The mango woman leaning toward the mirror, golden silk wrap dress, applying golden lip gloss, sultry amber eyes reflected in satisfied calculation. Gold bracelets, gold belly chain. Warm golden vanity lighting. Predatory patience energy.",
+      "image_seed": 1611,
+      "ltx_prompt": "The mango woman leans toward the vanity mirror applying lip gloss, speaking to her reflection with calculated satisfaction. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden vanity lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Ananas hesite, Banane tourne. Et Mangue regarde le spectacle. Quand ca sera mur, Mangue cueille."
+        }
+      ]
+    },
+    {
+      "scene_id": 13,
+      "description": "BANANE CONFESSIONNAL — Philosophie fuckboy sur la seduction.",
+      "shot_type": "SEXY_BEDSHEET",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth bright yellow banana-colored skin from neck to toes — NO normal human skin anywhere. Tight close-up. Confessional booth. The banana man, white silk sheet draped across his chest, heavy-lidded eyes, signature half-smile, one dimple. Gold hoop earring. Warm amber lighting. Smooth philosophy energy.",
+      "image_seed": 1612,
+      "ltx_prompt": "The banana man with silk sheet across chest, half-smile, speaking with smooth philosophical charm. Mouth opens and closes with visible lip movements synchronized with speech. Warm amber lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "banane",
+          "text": "Mon rival c'est Ananas mais il hesite. Moi j'hesite jamais. Mon corps c'est mon meilleur argument."
+        }
+      ]
+    },
+    {
+      "scene_id": 14,
+      "description": "CERISE DANS L'OMBRE — Eavesdrop. Elle ecoute tout, planifie.",
+      "shot_type": "EAVESDROP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin. IMPORTANT: Her entire body is made of smooth dark red glossy cherry-colored skin from neck to toes — NO normal human skin anywhere. Medium shot. Villa corridor at night, low warm lighting. The cherry pair pressed against the wall, hidden behind a half-open door, main cherry peeking around the edge with one cold calculating eye. Glossy dark red skin reflecting dim light. White crop top, red pleated mini skirt. Twin cherry with one eye barely open. Shadows and warm hallway light. Scheming spy energy.",
+      "image_seed": 1613,
+      "ltx_prompt": "The cherry woman peeks around a half-open door with one calculating eye, speaking in a whisper. Mouth opens and closes with visible lip movements synchronized with speech. Dim hallway lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Pendant qu'ils se battent pour Fraise, moi je collecte les infos. Oh mon dieu c'est trop facile."
+        }
+      ]
+    },
+    {
+      "scene_id": 15,
+      "description": "ANANAS CRAQUE — Terrasse coucher de soleil. Aveu vulnerable. Pas de smirk, pas de jeu.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth golden-brown pineapple-colored skin with diamond cross-hatch texture from neck to toes — NO normal human skin anywhere. Medium close-up. Villa terrace at sunset, sky gradient of deep orange, coral pink, warm purple. Ocean in background with golden reflections. The pineapple man standing alone at the railing, golden-brown skin catching sunset light, spiky leaf crown silhouetted. Open black silk shirt hanging loose off both shoulders revealing muscular torso, gold chain glistening. Both hands open at his sides in surrender, mouth speaking with uncharacteristic sincerity. Intimate confessional angle. Warm sunset orange, coral pink lighting. Emotional breakthrough energy.",
+      "image_seed": 1614,
+      "ltx_prompt": "The pineapple man stands alone at the terrace railing at sunset with shirt hanging off shoulders, open palms, speaking with raw genuine emotion. Mouth opens and closes with visible lip movements synchronized with speech. Warm sunset lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "ananas",
+          "text": "J'ai drague Mangue, j'ai joue le bad boy. Mais c'est Fraise qui me rend dingue pour de vrai. Putain."
+        }
+      ]
+    },
+    {
+      "scene_id": 16,
+      "description": "ANANAS CONTINUE — Toujours terrasse, plus profond.",
+      "shot_type": "SEXY_SHOWER",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth golden-brown pineapple-colored skin with diamond cross-hatch texture from neck to toes — NO normal human skin anywhere. Extreme close-up. The pineapple man at sunset, dark brown eyes glistening with genuine emotion, gold grill barely visible, jaw softened, no swagger. Open silk shirt soaked from pool splash clinging to muscular frame. Sunset gold painting half his face. Warm sunset lighting with cool twilight blue on the shadow side. Raw vulnerability energy.",
+      "image_seed": 1615,
+      "ltx_prompt": "Extreme close-up of the pineapple man at sunset with wet clinging shirt, eyes glistening, speaking with raw sincerity for the first time. Mouth opens and closes with visible lip movements synchronized with speech. Warm sunset gold and cool twilight blue split lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "ananas",
+          "text": "Fraise c'est la seule qui m'a regarde au-dela du physique. Elle a vu qui je suis. Personne avait fait ca."
+        }
+      ]
+    },
+    {
+      "scene_id": 17,
+      "description": "RECONCILIATION FRAISE-CITRON — Terrasse nuit, guirlandes. Moment de vraie tendresse.",
+      "shot_type": "SEXY_BACKLESS",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: Her entire body is made of smooth red strawberry-colored skin with seed texture from neck to toes — NO normal human skin anywhere. Medium shot. Villa terrace at night, warm string lights overhead creating golden bokeh canopy, white lounge cushions, starry sky. On the LEFT facing camera: the strawberry woman, green eyes softened with genuine affection, warm tender half-smile, one hand placed over her heart. Backless sparkly pink halter dress revealing smooth red-tinted back and shoulders, gold hoop earrings. On the RIGHT from three-quarter back: the lemon man, neon green hoodie, one leaf antenna drooping with rare humility, head slightly bowed. Warm golden string-light glow. Friendship reconciliation energy.",
+      "image_seed": 1616,
+      "ltx_prompt": "The strawberry woman in backless halter dress on the left faces camera with hand on heart, speaking with genuine warmth. The lemon man on the right stands turned away, head bowed humbly. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden string-light canopy glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Citron. T'es relou, t'es acide, mais t'es le seul qui m'a jamais menti. T'es mon vrai pote ici."
+        }
+      ]
+    },
+    {
+      "scene_id": 18,
+      "description": "CITRON REAGIT — Confessionnal. Emu malgre le sarcasme.",
+      "shot_type": "REACTION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth bright yellow lemon-colored skin from neck to toes — NO normal human skin anywhere. Medium close-up. Confessional booth, pink neon. The lemon man, dark eyes glistening with suppressed emotion, one hand quickly wiping under an eye, trying to maintain his smirk. Neon green hoodie. Warm pink neon. Fighting feelings energy.",
+      "image_seed": 1617,
+      "ltx_prompt": "The lemon man quickly wipes under one eye, trying to maintain his smirk, speaking with emotion he can't quite hide. Mouth opens and closes with visible lip movements synchronized with speech. Warm pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Elle m'a dit que j'etais son vrai pote. Ca pique les yeux frere. C'est beau putain."
+        }
+      ]
+    },
+    {
+      "scene_id": 19,
+      "description": "MELON CONFESSIONNAL — Emu aussi, mais le montre a sa facon.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth pale green-beige cantaloupe-colored skin with net-pattern texture from neck to toes — NO normal human skin anywhere. Medium close-up. Confessional booth. The melon man, glasses slightly fogged, blinking rapidly, notebook on his lap. He clears his throat. Brown cardigan. Blue-white clinical light mixing with warm pink. Nerd emotional overflow energy.",
+      "image_seed": 1618,
+      "ltx_prompt": "The melon man sits with fogged glasses, blinking rapidly, clearing his throat before speaking with moved precision. Mouth opens and closes with visible lip movements synchronized with speech. Blue-white and pink lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "melon",
+          "text": "L'acidite du citron preserve les vitamines des autres fruits. C'est scientifiquement beau en fait."
+        }
+      ]
+    },
+    {
+      "scene_id": 20,
+      "description": "DECLARATION ANANAS — Salon devant tout le monde. Mains jointes, sincere.",
+      "shot_type": "OVER_THE_SHOULDER",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth golden-brown pineapple-colored skin with diamond cross-hatch texture from neck to toes — NO normal human skin anywhere. Over-the-shoulder shot. Camera behind the strawberry woman, her red head and gold hoop earring in soft focus on the RIGHT. In background CENTER: the pineapple man standing in the salon, hands clasped nervously at chest height, dark brown eyes wide and sincere, no smirk. Simple dark green t-shirt replacing his usual open silk shirt, gold chain still on. Romantic golden-pink lighting, blurred silhouettes behind. Grand declaration energy.",
+      "image_seed": 1619,
+      "ltx_prompt": "Over-the-shoulder from behind the strawberry woman. The pineapple man stands with clasped hands, speaking with raw sincere emotion, eyes wide and unguarded. Mouth opens and closes with visible lip movements synchronized with speech. Romantic golden-pink lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "ananas",
+          "text": "Fraise. Devant tout le monde. T'es la seule. C'est dit, c'est fait, j'en ai rien a foutre des autres."
+        }
+      ]
+    },
+    {
+      "scene_id": 21,
+      "description": "ANANAS CONTINUE — Plus profond, plus sincere.",
+      "shot_type": "CLOSE_UP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth golden-brown pineapple-colored skin with diamond cross-hatch texture from neck to toes — NO normal human skin anywhere. Extreme close-up. The pineapple man, dark brown eyes glistening with unshed tears, gold grill hidden behind closed lips, jaw trembling slightly. No swagger, no pose. Simple dark green t-shirt collar visible. Warm golden emotional lighting. Heart ripped out energy.",
+      "image_seed": 1620,
+      "ltx_prompt": "Extreme close-up of the pineapple man, eyes glistening, speaking with genuine vulnerability, no smirk. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden emotional lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "ananas",
+          "text": "J'ai jamais dit un truc vrai dans cette villa. Mais la c'est visceral. Putain. C'est toi. C'est tout."
+        }
+      ]
+    },
+    {
+      "scene_id": 22,
+      "description": "CITRON REACTION — Confessionnal. Choque par la sincerite d'Ananas.",
+      "shot_type": "REACTION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth bright yellow lemon-colored skin from neck to toes — NO normal human skin anywhere. Medium close-up. Confessional booth. The lemon man, both eyebrows raised, mouth forming a perfect O of shock, phone slipping from his hand. Pink neon. Genuinely stunned energy.",
+      "image_seed": 1621,
+      "ltx_prompt": "The lemon man sits with mouth in a perfect O of shock, phone slipping from hand. Then speaks with genuine surprise. Mouth opens and closes with visible lip movements synchronized with speech. Pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Il a enleve la chemise en soie et il a dit la verite. Wallah j'hallucine. C'est reel la."
+        }
+      ]
+    },
+    {
+      "scene_id": 23,
+      "description": "BANANE REACTION — Confessionnal. Rival battu mais pas abattu.",
+      "shot_type": "SEXY_BIKINI",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth bright yellow banana-colored skin from neck to toes — NO normal human skin anywhere. Medium close-up. Confessional booth. The banana man, shirtless with open white linen shirt off both shoulders, swim trunks visible, half-smile slightly diminished but still present, one shoulder shrug of acceptance, gold hoop earring. Warm amber lighting. Graceful defeat energy.",
+      "image_seed": 1622,
+      "ltx_prompt": "The banana man shirtless in swim trunks shrugs with a diminished but persistent half-smile, speaking with acceptance. Mouth opens and closes with visible lip movements synchronized with speech. Warm amber lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "banane",
+          "text": "Ananas a tout donne devant tout le monde. Respect. Mais mon corps reste disponible pour la saison deux."
+        }
+      ]
+    },
+    {
+      "scene_id": 24,
+      "description": "MANGUE CONFESSIONNAL — Regale, analyse froidement.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: Her entire body is made of smooth golden-orange mango-colored skin from neck to toes — NO normal human skin anywhere. Tight close-up. Confessional booth, warm golden neon. The mango woman, sultry amber eyes half-lidded, one eyebrow raised, lips parted in knowing smile. Golden silk wrap dress. She swirls a champagne flute. Intimate golden spotlight. Regal analysis energy.",
+      "image_seed": 1623,
+      "ltx_prompt": "The mango woman swirls a champagne flute with a knowing smile, speaking with regal detachment. Mouth opens and closes with visible lip movements synchronized with speech. Warm golden spotlight. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "Ananas a choisi Fraise. Il est con. Mangue note et Mangue oublie pas. On se retrouvera."
+        }
+      ]
+    },
+    {
+      "scene_id": 25,
+      "description": "FRAISE CONFESSIONNAL — Tiraillee entre rire et emotion apres la declaration.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: Her entire body is made of smooth red strawberry-colored skin with seed texture from neck to toes — NO normal human skin anywhere. Tight close-up. Confessional booth, warm rosy-pink neon softer than usual. The strawberry woman, green eyes glistening with conflicted emotion, mouth caught between laugh and sob, one hand pressed over her mouth, the other on her chest. Low-cut sparkly pink halter top rumpled from the emotional day. Her red skin flushed deeper crimson. Seed dimples catching neon light. Intimate confessional angle. Emotional meltdown energy.",
+      "image_seed": 1624,
+      "ltx_prompt": "The strawberry woman in low-cut halter top with one hand over her mouth, torn between laughing and crying, speaking with overwhelming emotion. Mouth opens and closes with visible lip movements synchronized with speech. Soft warm rosy-pink neon glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "Il a dit que c'etait moi devant tout le monde. Putain. Pourquoi j'ai les yeux qui coulent la."
+        }
+      ]
+    },
+    {
+      "scene_id": 26,
+      "description": "FRAISE CONTINUE — Plus vulnerable.",
+      "shot_type": "CLOSE_UP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: Her entire body is made of smooth red strawberry-colored skin with seed texture from neck to toes — NO normal human skin anywhere. Extreme close-up. The strawberry woman, green eyes luminous with emotion, a tear escaping, mouth trembling between smile and sob. Red skin flushed crimson. Warm rosy-pink neon. Fighting feelings energy.",
+      "image_seed": 1625,
+      "ltx_prompt": "Extreme close-up of the strawberry woman, tear escaping, mouth trembling, speaking with raw emotion. Mouth opens and closes with visible lip movements synchronized with speech. Warm rosy-pink neon. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "fraise",
+          "text": "J'ai senti un truc la. Genre pour de vrai. C'est quoi ce bordel il m'a retourne le cerveau."
+        }
+      ]
+    },
+    {
+      "scene_id": 27,
+      "description": "MELON CONFESSIONNAL — Factoid emu mais pertinent.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth pale green-beige cantaloupe-colored skin with net-pattern texture from neck to toes — NO normal human skin anywhere. Medium close-up. Confessional booth. The melon man, glasses catching pink neon, a wobbling smile of unexpected emotion, notebook clutched. Brown cardigan. Warm pink and clinical blue mix. Touched nerd energy.",
+      "image_seed": 1626,
+      "ltx_prompt": "The melon man sits with a wobbling emotional smile, clutching his notebook, speaking with touched precision. Mouth opens and closes with visible lip movements synchronized with speech. Warm pink and blue lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "melon",
+          "text": "Les ananas contiennent de la bromelaine qui attendrit la viande. La il a attendri tout le monde. C'est beau."
+        }
+      ]
+    },
+    {
+      "scene_id": 28,
+      "description": "CERISE CONFESSIONNAL — Calcule deja la suite. Masque remis.",
+      "shot_type": "MIRROR",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin. IMPORTANT: Her entire body is made of smooth dark red glossy cherry-colored skin from neck to toes — NO normal human skin anywhere. Medium shot. Villa bathroom, gilded mirror. The cherry pair from behind, reflection showing cold calculating eyes, innocent doe-eyed expression back on. White crop top, red mini skirt. Twin cherry asleep. She adjusts her expression in the mirror like putting on a mask. Warm sconce lighting. Mask back on energy.",
+      "image_seed": 1627,
+      "ltx_prompt": "The cherry woman adjusts her innocent expression in the bathroom mirror, reflection showing cold calculation beneath. Mouth opens and closes with visible lip movements synchronized with speech. Warm sconce lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "cerise",
+          "text": "Tout le monde pleure et moi je prepare la finale. La petite Cerise innocente c'est fini. Maintenant c'est la guerre."
+        }
+      ]
+    },
+    {
+      "scene_id": 29,
+      "description": "GRENADINE CLOSE — Terrasse nuit. Emue pour la premiere fois.",
+      "shot_type": "SEXY_CONFESSION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: Her entire body is made of smooth deep garnet-red pomegranate-colored skin from neck to toes — NO normal human skin anywhere. Medium shot. Villa terrace at sunset, sky blazing coral amber lavender. String lights above, ocean catching last golden rays. The pomegranate woman at the railing, looking over her shoulder toward camera with a genuine warm smile, not her TV smile. Fitted deep red dress with a high slit revealing leg, low neckline, gold earrings, microphone loosely held at side. Intimate angle. Warm sunset coral backlighting. Genuine warmth energy.",
+      "image_seed": 1628,
+      "ltx_prompt": "The pomegranate woman in revealing red dress stands at the terrace railing looking over her shoulder with a genuinely warm smile, speaking softly. Mouth opens and closes with visible lip movements synchronized with speech. Warm sunset coral backlighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Il a enleve sa chemise en soie pour elle. Et Fraise a pas explose. Elle a juste souri. Putain c'est beau."
+        }
+      ]
+    },
+    {
+      "scene_id": 30,
+      "description": "GRENADINE CONTINUE — Tease la finale.",
+      "shot_type": "REACTION",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: Her entire body is made of smooth deep garnet-red pomegranate-colored skin from neck to toes — NO normal human skin anywhere. Medium close-up. Terrace at night, villa glowing golden behind. The pomegranate woman, eyes sparkling with anticipation, microphone raised. Red dress, gold earrings. Night sky with string lights. Warm golden villa glow. Finale tease energy.",
+      "image_seed": 1629,
+      "ltx_prompt": "The pomegranate woman raises her microphone with sparkling eyes, speaking with rising excitement. Mouth opens and closes with visible lip movements synchronized with speech. Night terrace with golden villa glow. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "grenadine",
+          "text": "Mes bebes demain c'est la finale. Ca va etre un massacre total. Accrochez-vous."
+        }
+      ]
+    },
+    {
+      "scene_id": 31,
+      "description": "CITRON POST-CREDITS — Couloir nuit. Dernier mot.",
+      "shot_type": "CAUGHT",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth bright yellow lemon-colored skin from neck to toes — NO normal human skin anywhere. Medium shot. Villa corridor at night, low warm lighting. The lemon man caught mid-walk, turning toward camera surprised. Neon green hoodie bright against darkness. Warm hallway light. Caught energy.",
+      "image_seed": 1630,
+      "ltx_prompt": "The lemon man turns toward camera mid-walk in the corridor, speaking with a knowing smirk. Mouth opens and closes with visible lip movements synchronized with speech. Warm hallway lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "citron",
+          "text": "Demain c'est la finale et pour une fois j'ai pas le seum. C'est peak frere. C'est vraiment peak."
+        }
+      ]
+    },
+    {
+      "scene_id": 32,
+      "description": "BANANE DERNIER MOT — Piscine nuit. Philosophe solitaire.",
+      "shot_type": "SEXY_WET",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth bright yellow banana-colored skin from neck to toes — NO normal human skin anywhere. Medium close-up. Villa pool at night, turquoise underwater lights creating rippling reflections. The banana man sitting at the pool edge, feet in water, shirtless, white linen shirt draped over one shoulder, water droplets on his smooth yellow skin catching turquoise light. Bedroom eyes looking at camera, half-smile. Turquoise pool reflections and warm ambient light. Solitary fuckboy energy.",
+      "image_seed": 1631,
+      "ltx_prompt": "The banana man sits at the pool edge with feet in water, water droplets on his skin, looking at camera with half-smile. Mouth opens and closes with visible lip movements synchronized with speech. Turquoise pool reflections. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "banane",
+          "text": "Meme seul au bord de la piscine mon corps reste impeccable. Saison deux le retour. Patientez."
+        }
+      ]
+    },
+    {
+      "scene_id": 33,
+      "description": "ANANAS DERNIER MOT — Terrasse nuit. Regarde les etoiles. Apaise.",
+      "shot_type": "MIRROR",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth golden-brown pineapple-colored skin with diamond cross-hatch texture from neck to toes — NO normal human skin anywhere. Medium shot. Villa terrace at night, starry sky above. The pineapple man leaning on the railing, golden-brown skin catching moonlight, spiky leaf crown silhouetted against stars. Simple dark green t-shirt, gold chain catching starlight. Expression peaceful, genuine small smile. Cool blue moonlight with warm string light accents. Inner peace energy.",
+      "image_seed": 1632,
+      "ltx_prompt": "The pineapple man leans on the railing gazing at stars, peaceful genuine smile, speaking quietly. Mouth opens and closes with visible lip movements synchronized with speech. Cool blue moonlight with warm string lights. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "ananas",
+          "text": "Demain je lui prouve que c'est exclusif. Plus de merde avec personne. C'est elle et c'est tout."
+        }
+      ]
+    },
+    {
+      "scene_id": 34,
+      "description": "MANGUE POST-CREDITS — Ombre dans le couloir. Un murmure.",
+      "shot_type": "EAVESDROP",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: Her entire body is made of smooth golden-orange mango-colored skin from neck to toes — NO normal human skin anywhere. Medium shot. Dark villa corridor at night, a single sliver of golden light from a doorway. The mango woman's silhouette visible in the light sliver, golden silk dress catching the narrow light beam, amber eyes gleaming in the darkness. Dark shadows. Lurking predator energy.",
+      "image_seed": 1633,
+      "ltx_prompt": "The mango woman's silhouette visible in a sliver of doorway light, amber eyes gleaming in darkness, whispering. Mouth opens and closes with visible lip movements synchronized with speech. Dark corridor with narrow golden light. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "mangue",
+          "text": "La finale. Mangue a encore une carte a jouer. Vous pensez que c'est fini ? C'est jamais fini."
+        }
+      ]
+    },
+    {
+      "scene_id": 35,
+      "description": "MELON DERNIER MOT — Confessionnal. Factoid final nocturne.",
+      "shot_type": "SOLO_CONF",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. IMPORTANT: His entire body is made of smooth pale green-beige cantaloupe-colored skin with net-pattern texture from neck to toes — NO normal human skin anywhere. Medium close-up. Confessional booth, dim pink neon. The melon man, glasses off, rubbing his eyes tiredly, notebook still clutched. Brown cardigan wrinkled. He puts his glasses back on and looks at camera. Late night clinical-blue and pink. Exhausted factoid energy.",
+      "image_seed": 1634,
+      "ltx_prompt": "The melon man puts his glasses back on and looks at camera, speaking with tired earnestness. Mouth opens and closes with visible lip movements synchronized with speech. Dim pink neon and blue lighting. Static camera, no movement, no zoom, no lateral motion.",
+      "lines": [
+        {
+          "speaker": "melon",
+          "text": "Dans la nature c'est le fruit qui murit le premier qui est cueilli. C'est comme ici en fait. Bonne nuit."
+        }
+      ]
+    }
+  ]
+}

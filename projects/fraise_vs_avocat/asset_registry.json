@@ -3965,7 +3965,695 @@
       "file_size": 1279759,
       "status": "generated",
       "notes": "bootstrapped from scan"
+    },
+    {
+      "id": "segments/s01e03/000_citron.wav@20260414_115638",
+      "file_path": "segments/s01e03/000_citron.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "Moi et Fraise, on a fait une alliance. Le pacte acide-sucre. En gros, elle apporte le drama, moi j'apporte les punchlines. No cap, on est inarretables.",
+      "seed": 500,
+      "params": {
+        "instruct": "A young French man, 22 years old. Nasal, fast-paced voice like a YouTuber or streamer reacting live. Constantly sarcastic intonations, laughs at his own jokes. Says 'frère' and 'wallah' naturally. Energetic, chaotic, loyal. The comic relief narrator.",
+        "language": "French",
+        "temperature": 0.95,
+        "repetition_penalty": 1.12,
+        "duration_s": 12.72
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-14T11:56:38.804239",
+      "file_hash": "81c4aadb",
+      "file_size": 610604,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/000_citron.wav@20260414_121336",
+      "file_path": "segments/s01e03/000_citron.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "Moi et Fraise, on a fait une alliance. Le pacte acide-sucre. En gros, elle apporte le drama, moi j'apporte les punchlines. No cap, on est inarretables.",
+      "seed": 500,
+      "params": {
+        "instruct": "A young French man, 22 years old. Nasal, fast-paced voice like a YouTuber or streamer reacting live. Constantly sarcastic intonations, laughs at his own jokes. Says 'frère' and 'wallah' naturally. Energetic, chaotic, loyal. The comic relief narrator.",
+        "language": "French",
+        "temperature": 0.95,
+        "repetition_penalty": 1.12,
+        "duration_s": 12.72
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-14T12:13:36.596050",
+      "file_hash": "81c4aadb",
+      "file_size": 610604,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/000_citron.mp4@20260414_122403",
+      "file_path": "segments/s01e03/000_citron.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Citron speaks directly to camera in this scene. Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.  The character's mouth opens and closes as they talk, visible lip movements synchronized with speech. Animated facial expressions. Expressive body language, gestures with hands, slight head turns, leans forwa",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 12.72
+      },
+      "sources": [
+        "scene.png",
+        "segments/s01e03/000_citron_padded.wav"
+      ],
+      "episode": "s01e03",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-14T12:24:03.398988",
+      "file_hash": "6b5e5788",
+      "file_size": 4458273,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/000_lastframe.png@20260414_122403",
+      "file_path": "segments/s01e03/000_lastframe.png",
+      "asset_type": "image",
+      "model": "ffmpeg_extract_frame",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "type": "last_frame"
+      },
+      "sources": [
+        "segments/s01e03/000_citron.mp4"
+      ],
+      "episode": "s01e03",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-14T12:24:03.646745",
+      "file_hash": "c08e66b8",
+      "file_size": 1417012,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/001_citron.wav@20260414_122403",
+      "file_path": "segments/s01e03/001_citron.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "Et ensemble on va presser ce noyau pourri d'avocat jusqu'a ce qu'il craque. Parce que frere, quand l'acide et le sucre se melangent, ca fait de la limonade. Et la limonade ca pique.",
+      "seed": 500,
+      "params": {
+        "instruct": "A young French man, 22 years old. Nasal, fast-paced voice like a YouTuber or streamer reacting live. Constantly sarcastic intonations, laughs at his own jokes. Says 'frère' and 'wallah' naturally. Energetic, chaotic, loyal. The comic relief narrator.",
+        "language": "French",
+        "temperature": 0.95,
+        "repetition_penalty": 1.12,
+        "duration_s": 10.64
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 1,
+      "variant": "",
+      "timestamp": "2026-04-14T12:24:03.771200",
+      "file_hash": "b4ab5ca0",
+      "file_size": 510764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/001_citron.mp4@20260414_123142",
+      "file_path": "segments/s01e03/001_citron.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Citron speaks directly to camera in this scene. Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.  The character's mouth opens and closes as they talk, visible lip movements synchronized with speech. Animated facial expressions. Expressive body language, gestures with hands, slight head turns, leans forwa",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 10.64
+      },
+      "sources": [
+        "segments/s01e03/000_lastframe.png",
+        "segments/s01e03/001_citron_padded.wav"
+      ],
+      "episode": "s01e03",
+      "line": 1,
+      "variant": "",
+      "timestamp": "2026-04-14T12:31:42.068805",
+      "file_hash": "23977a93",
+      "file_size": 2704229,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/001_lastframe.png@20260414_123142",
+      "file_path": "segments/s01e03/001_lastframe.png",
+      "asset_type": "image",
+      "model": "ffmpeg_extract_frame",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "type": "last_frame"
+      },
+      "sources": [
+        "segments/s01e03/001_citron.mp4"
+      ],
+      "episode": "s01e03",
+      "line": 1,
+      "variant": "",
+      "timestamp": "2026-04-14T12:31:42.273592",
+      "file_hash": "434e67a3",
+      "file_size": 1278946,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/002_fraise.wav@20260414_123142",
+      "file_path": "segments/s01e03/002_fraise.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "Le Citron, il est acide mais il est loyal. Et la loyaute dans cette villa, c'est plus rare qu'un avocat honnete. Donc on a un plan pour demasquer tout le monde.",
+      "seed": 200,
+      "params": {
+        "instruct": "A sensual, confident French woman in her mid 20s. Warm breathy voice with a seductive undertone, like a reality TV star who knows she is attractive. Clear Parisian French, expressive and dramatic but never shrill. Smooth vocal delivery with occasional playful inflections.",
+        "language": "French",
+        "temperature": 0.85,
+        "repetition_penalty": 1.1,
+        "duration_s": 10.64
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 2,
+      "variant": "",
+      "timestamp": "2026-04-14T12:31:42.287090",
+      "file_hash": "f5c7a59e",
+      "file_size": 510764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/002_fraise.mp4@20260414_123947",
+      "file_path": "segments/s01e03/002_fraise.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Fraise speaks directly to camera in this scene. Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.  The character's mouth opens and closes as they talk, visible lip movements synchronized with speech. Animated facial expressions. Expressive body language, gestures with hands, slight head turns, leans forwa",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 10.64
+      },
+      "sources": [
+        "scene.png",
+        "segments/s01e03/002_fraise_padded.wav"
+      ],
+      "episode": "s01e03",
+      "line": 2,
+      "variant": "",
+      "timestamp": "2026-04-14T12:39:47.856724",
+      "file_hash": "b5764712",
+      "file_size": 5500216,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/002_lastframe.png@20260414_123948",
+      "file_path": "segments/s01e03/002_lastframe.png",
+      "asset_type": "image",
+      "model": "ffmpeg_extract_frame",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "type": "last_frame"
+      },
+      "sources": [
+        "segments/s01e03/002_fraise.mp4"
+      ],
+      "episode": "s01e03",
+      "line": 2,
+      "variant": "",
+      "timestamp": "2026-04-14T12:39:48.075472",
+      "file_hash": "ee067bec",
+      "file_size": 1500521,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/003_fraise.wav@20260414_123948",
+      "file_path": "segments/s01e03/003_fraise.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "L'avocat croit qu'il peut tartiner son charme sur toutes les filles en meme temps. Mais moi je suis pas une toast. Je suis une fraise. Et les fraises, ca se venge.",
+      "seed": 200,
+      "params": {
+        "instruct": "A sensual, confident French woman in her mid 20s. Warm breathy voice with a seductive undertone, like a reality TV star who knows she is attractive. Clear Parisian French, expressive and dramatic but never shrill. Smooth vocal delivery with occasional playful inflections.",
+        "language": "French",
+        "temperature": 0.85,
+        "repetition_penalty": 1.1,
+        "duration_s": 11.04
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 3,
+      "variant": "",
+      "timestamp": "2026-04-14T12:39:48.098559",
+      "file_hash": "6b193315",
+      "file_size": 529964,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/003_fraise.mp4@20260414_124808",
+      "file_path": "segments/s01e03/003_fraise.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Fraise speaks directly to camera in this scene. Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.  The character's mouth opens and closes as they talk, visible lip movements synchronized with speech. Animated facial expressions. Expressive body language, gestures with hands, slight head turns, leans forwa",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 11.04
+      },
+      "sources": [
+        "segments/s01e03/002_lastframe.png",
+        "segments/s01e03/003_fraise_padded.wav"
+      ],
+      "episode": "s01e03",
+      "line": 3,
+      "variant": "",
+      "timestamp": "2026-04-14T12:48:08.498342",
+      "file_hash": "fa52343a",
+      "file_size": 4204755,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/003_lastframe.png@20260414_124808",
+      "file_path": "segments/s01e03/003_lastframe.png",
+      "asset_type": "image",
+      "model": "ffmpeg_extract_frame",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "type": "last_frame"
+      },
+      "sources": [
+        "segments/s01e03/003_fraise.mp4"
+      ],
+      "episode": "s01e03",
+      "line": 3,
+      "variant": "",
+      "timestamp": "2026-04-14T12:48:08.717491",
+      "file_hash": "293b72f0",
+      "file_size": 1433552,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/004_cerise.wav@20260414_124808",
+      "file_path": "segments/s01e03/004_cerise.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "Avocat, c'est Cerise. Oui oui ma jumelle dort. Ecoute, Fraise et le Citron ils preparent un truc contre toi. Ils veulent te presser jusqu'au noyau.",
+      "seed": 600,
+      "params": {
+        "instruct": "A young French woman, 21 years old. High-pitched, sweet, falsely innocent voice. Whispers her cruelties, goes high-pitched when pretending to be shocked. Giggles nervously after her own backstabs. Says 'oh mon dieu' every few sentences. The manipulative ingenue.",
+        "language": "French",
+        "temperature": 0.8,
+        "repetition_penalty": 1.15,
+        "duration_s": 8.4
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 4,
+      "variant": "",
+      "timestamp": "2026-04-14T12:48:08.725260",
+      "file_hash": "66f3adff",
+      "file_size": 403244,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/004_cerise.mp4@20260414_125440",
+      "file_path": "segments/s01e03/004_cerise.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Cerise speaks directly to camera in this scene. Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.  The character's mouth opens and closes as they talk, visible lip movements synchronized with speech. Animated facial expressions. Expressive body language, gestures with hands, slight head turns, leans forwa",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 8.4
+      },
+      "sources": [
+        "scene.png",
+        "segments/s01e03/004_cerise_padded.wav"
+      ],
+      "episode": "s01e03",
+      "line": 4,
+      "variant": "",
+      "timestamp": "2026-04-14T12:54:40.887482",
+      "file_hash": "e4af2222",
+      "file_size": 7033564,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/004_lastframe.png@20260414_125441",
+      "file_path": "segments/s01e03/004_lastframe.png",
+      "asset_type": "image",
+      "model": "ffmpeg_extract_frame",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "type": "last_frame"
+      },
+      "sources": [
+        "segments/s01e03/004_cerise.mp4"
+      ],
+      "episode": "s01e03",
+      "line": 4,
+      "variant": "",
+      "timestamp": "2026-04-14T12:54:41.065488",
+      "file_hash": "e9ddd6cb",
+      "file_size": 1625241,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/005_cerise.wav@20260414_125441",
+      "file_path": "segments/s01e03/005_cerise.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "Moi j'te previens parce que je suis gentille hein. Enfin, c'est ma jumelle qui m'a dit de t'appeler. Tu me devras un service. Un gros service. Bisous confits.",
+      "seed": 600,
+      "params": {
+        "instruct": "A young French woman, 21 years old. High-pitched, sweet, falsely innocent voice. Whispers her cruelties, goes high-pitched when pretending to be shocked. Giggles nervously after her own backstabs. Says 'oh mon dieu' every few sentences. The manipulative ingenue.",
+        "language": "French",
+        "temperature": 0.8,
+        "repetition_penalty": 1.15,
+        "duration_s": 11.44
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 5,
+      "variant": "",
+      "timestamp": "2026-04-14T12:54:41.088008",
+      "file_hash": "84194994",
+      "file_size": 549164,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/005_cerise.mp4@20260414_130310",
+      "file_path": "segments/s01e03/005_cerise.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Cerise speaks directly to camera in this scene. Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.  The character's mouth opens and closes as they talk, visible lip movements synchronized with speech. Animated facial expressions. Expressive body language, gestures with hands, slight head turns, leans forwa",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 11.44
+      },
+      "sources": [
+        "segments/s01e03/004_lastframe.png",
+        "segments/s01e03/005_cerise_padded.wav"
+      ],
+      "episode": "s01e03",
+      "line": 5,
+      "variant": "",
+      "timestamp": "2026-04-14T13:03:10.698635",
+      "file_hash": "812de0b1",
+      "file_size": 8746652,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/005_lastframe.png@20260414_130310",
+      "file_path": "segments/s01e03/005_lastframe.png",
+      "asset_type": "image",
+      "model": "ffmpeg_extract_frame",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "type": "last_frame"
+      },
+      "sources": [
+        "segments/s01e03/005_cerise.mp4"
+      ],
+      "episode": "s01e03",
+      "line": 5,
+      "variant": "",
+      "timestamp": "2026-04-14T13:03:10.921972",
+      "file_hash": "38da1264",
+      "file_size": 1515176,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/006_cerise.wav@20260414_130310",
+      "file_path": "segments/s01e03/006_cerise.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "Oh mon dieu j'ai rien fait moi. C'est ma jumelle qui a appele l'avocat, pas moi. Moi je dormais. Ma jumelle elle est tres active la nuit, c'est pas pareil.",
+      "seed": 600,
+      "params": {
+        "instruct": "A young French woman, 21 years old. High-pitched, sweet, falsely innocent voice. Whispers her cruelties, goes high-pitched when pretending to be shocked. Giggles nervously after her own backstabs. Says 'oh mon dieu' every few sentences. The manipulative ingenue.",
+        "language": "French",
+        "temperature": 0.8,
+        "repetition_penalty": 1.15,
+        "duration_s": 10.8
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 6,
+      "variant": "",
+      "timestamp": "2026-04-14T13:03:10.931286",
+      "file_hash": "337104fe",
+      "file_size": 518444,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/006_cerise.mp4@20260414_131119",
+      "file_path": "segments/s01e03/006_cerise.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Cerise speaks directly to camera in this scene. Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.  The character's mouth opens and closes as they talk, visible lip movements synchronized with speech. Animated facial expressions. Expressive body language, gestures with hands, slight head turns, leans forwa",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 10.8
+      },
+      "sources": [
+        "segments/s01e03/005_lastframe.png",
+        "segments/s01e03/006_cerise_padded.wav"
+      ],
+      "episode": "s01e03",
+      "line": 6,
+      "variant": "",
+      "timestamp": "2026-04-14T13:11:19.384318",
+      "file_hash": "19e9fe02",
+      "file_size": 5743127,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/006_lastframe.png@20260414_131119",
+      "file_path": "segments/s01e03/006_lastframe.png",
+      "asset_type": "image",
+      "model": "ffmpeg_extract_frame",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "type": "last_frame"
+      },
+      "sources": [
+        "segments/s01e03/006_cerise.mp4"
+      ],
+      "episode": "s01e03",
+      "line": 6,
+      "variant": "",
+      "timestamp": "2026-04-14T13:11:19.568014",
+      "file_hash": "d8277929",
+      "file_size": 1434471,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/007_fraise.wav@20260414_131119",
+      "file_path": "segments/s01e03/007_fraise.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "Du guacamole. Ils sont en train de faire du guacamole. A deux heures du matin. Dans la cuisine. Avec les mains. Et des bougies. Du guacamole aux chandelles.",
+      "seed": 200,
+      "params": {
+        "instruct": "A sensual, confident French woman in her mid 20s. Warm breathy voice with a seductive undertone, like a reality TV star who knows she is attractive. Clear Parisian French, expressive and dramatic but never shrill. Smooth vocal delivery with occasional playful inflections.",
+        "language": "French",
+        "temperature": 0.85,
+        "repetition_penalty": 1.1,
+        "duration_s": 13.84
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 7,
+      "variant": "",
+      "timestamp": "2026-04-14T13:11:19.614417",
+      "file_hash": "3a12760e",
+      "file_size": 664364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/007_fraise.mp4@20260414_132146",
+      "file_path": "segments/s01e03/007_fraise.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Fraise speaks directly to camera in this scene. Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.  The character's mouth opens and closes as they talk, visible lip movements synchronized with speech. Animated facial expressions. Expressive body language, gestures with hands, slight head turns, leans forwa",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 1280,
+        "duration_s": 13.84
+      },
+      "sources": [
+        "scene.png",
+        "segments/s01e03/007_fraise_padded.wav"
+      ],
+      "episode": "s01e03",
+      "line": 7,
+      "variant": "",
+      "timestamp": "2026-04-14T13:21:46.288752",
+      "file_hash": "87ea9e02",
+      "file_size": 6395922,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/007_lastframe.png@20260414_132146",
+      "file_path": "segments/s01e03/007_lastframe.png",
+      "asset_type": "image",
+      "model": "ffmpeg_extract_frame",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "type": "last_frame"
+      },
+      "sources": [
+        "segments/s01e03/007_fraise.mp4"
+      ],
+      "episode": "s01e03",
+      "line": 7,
+      "variant": "",
+      "timestamp": "2026-04-14T13:21:46.559870",
+      "file_hash": "4415a5a9",
+      "file_size": 1390995,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/008_fraise.wav@20260414_132146",
+      "file_path": "segments/s01e03/008_fraise.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "Non mais serieusement, ils prennent les gens pour des confitures dans cette villa ou quoi ? Ca fait trois jours qu'on est la et l'avocat il tartine deja ailleurs.",
+      "seed": 200,
+      "params": {
+        "instruct": "A sensual, confident French woman in her mid 20s. Warm breathy voice with a seductive undertone, like a reality TV star who knows she is attractive. Clear Parisian French, expressive and dramatic but never shrill. Smooth vocal delivery with occasional playful inflections.",
+        "language": "French",
+        "temperature": 0.85,
+        "repetition_penalty": 1.1,
+        "duration_s": 9.28
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 8,
+      "variant": "",
+      "timestamp": "2026-04-14T13:21:46.577275",
+      "file_hash": "5aba6070",
+      "file_size": 445484,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/000_citron.wav@20260414_145558",
+      "file_path": "segments/s01e03/000_citron.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "Moi et Fraise, on a fait une alliance. Le pacte acide-sucre. En gros, elle apporte le drama, moi j'apporte les punchlines. No cap, on est inarretables.",
+      "seed": 500,
+      "params": {
+        "instruct": "A young French man, 22 years old. Nasal, fast-paced voice like a YouTuber or streamer reacting live. Constantly sarcastic intonations, laughs at his own jokes. Says 'frère' and 'wallah' naturally. Energetic, chaotic, loyal. The comic relief narrator.",
+        "language": "French",
+        "temperature": 0.95,
+        "repetition_penalty": 1.12,
+        "duration_s": 12.72
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-14T14:55:58.650588",
+      "file_hash": "81c4aadb",
+      "file_size": 610604,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/000_citron.wav@20260414_145643",
+      "file_path": "segments/s01e03/000_citron.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "Moi et Fraise, on a fait une alliance. Le pacte acide-sucre. En gros, elle apporte le drama, moi j'apporte les punchlines. No cap, on est inarretables.",
+      "seed": 500,
+      "params": {
+        "instruct": "A young French man, 22 years old. Nasal, fast-paced voice like a YouTuber or streamer reacting live. Constantly sarcastic intonations, laughs at his own jokes. Says 'frère' and 'wallah' naturally. Energetic, chaotic, loyal. The comic relief narrator.",
+        "language": "French",
+        "temperature": 0.95,
+        "repetition_penalty": 1.12,
+        "duration_s": 12.72
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-14T14:56:43.938702",
+      "file_hash": "81c4aadb",
+      "file_size": 610604,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/s01e03/000_citron.wav@20260414_150325",
+      "file_path": "segments/s01e03/000_citron.wav",
+      "asset_type": "tts",
+      "model": "qwen3_tts_raw",
+      "prompt": "Moi et Fraise, on a fait une alliance. Le pacte acide-sucre. En gros, elle apporte le drama, moi j'apporte les punchlines. No cap, on est inarretables.",
+      "seed": 500,
+      "params": {
+        "instruct": "A young French man, 22 years old. Nasal, fast-paced voice like a YouTuber or streamer reacting live. Constantly sarcastic intonations, laughs at his own jokes. Says 'frère' and 'wallah' naturally. Energetic, chaotic, loyal. The comic relief narrator.",
+        "language": "French",
+        "temperature": 0.95,
+        "repetition_penalty": 1.12,
+        "duration_s": 12.72
+      },
+      "sources": [],
+      "episode": "s01e03",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-14T15:03:25.524902",
+      "file_hash": "81c4aadb",
+      "file_size": 610604,
+      "status": "generated",
+      "notes": ""
     }
   ],
-  "last_updated": "2026-04-02T22:47:36.439955"
+  "last_updated": "2026-04-14T15:03:25.524906"
 }
