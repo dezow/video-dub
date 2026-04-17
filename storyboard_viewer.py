@@ -207,6 +207,24 @@ audio { height: 32px; max-width: 300px; }
 .li-video-inline { max-width: 200px; max-height: 360px; border-radius: 4px; }
 .li-video-row { align-items: flex-start; }
 
+/* ── LinkedIn segment unified cards (lineage view) ────── */
+.li-seg-card { margin: 10px 0; padding: 12px; background: #0d1117; border: 1px solid #30363d; border-radius: 8px; }
+.li-seg-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+.li-seg-head-num { font-weight: 700; color: #58a6ff; font-size: 1em; min-width: 60px; }
+.li-seg-head-text { flex: 1; color: #c9d1d9; font-size: 0.82em; line-height: 1.5; }
+.li-seg-assets { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.li-seg-asset { background: #161b22; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.li-seg-asset-label { font-size: 0.65em; color: #79c0ff; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+.li-seg-asset-name { font-size: 0.65em; color: #6e7681; word-break: break-all; font-family: monospace; }
+.li-seg-asset audio { width: 100%; height: 30px; max-width: none; }
+.li-seg-asset video { width: 100%; max-height: 260px; border-radius: 4px; background: #000; }
+.li-seg-asset img { width: 100%; max-height: 260px; object-fit: contain; border-radius: 4px; background: #000; }
+.li-seg-asset-missing { font-size: 0.7em; color: #f85149; font-style: italic; padding: 6px 0; }
+.li-seg-asset-archived-badge { font-size: 0.6em; color: #d29922; font-weight: 700; }
+.li-seg-meta { margin-top: 8px; }
+.li-seg-meta summary { font-size: 0.7em; color: #6e7681; cursor: pointer; padding: 4px 0; }
+.li-seg-meta-body { font-size: 0.7em; color: #8b949e; padding: 6px 8px; background: #161b22; border-radius: 4px; font-family: monospace; white-space: pre-wrap; }
+
 /* ── Lightbox ──────────────────────────────────────────── */
 .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.92); z-index: 200; justify-content: center; align-items: center; cursor: pointer; }
 .lightbox img, .lightbox video { max-width: 95vw; max-height: 95vh; border-radius: 8px; }
@@ -1768,18 +1786,23 @@ def _build_linkedin_section(disco, tracking, script_name) -> str:
     cut_html = _build_linkedin_lineage_runs(disco, script_name)
     cut_data = disco.get_cut_segments()
 
-    # Final outputs
+    # Final outputs — current + archived
     final_html = ""
     output_dir = disco.pdir / "output"
     if output_dir.exists():
-        finals = sorted(output_dir.glob(f"{script_name}*.*"))
-        finals = [f for f in finals if f.suffix in (".mp4", ".wav")]
-        for ff in finals:
+        current = sorted(output_dir.glob(f"{script_name}*.*"), key=lambda p: p.stat().st_mtime, reverse=True)
+        current = [f for f in current if f.suffix in (".mp4", ".wav") and not f.name.startswith("_")]
+        archive_subdir = output_dir / "_archive"
+        archived = []
+        if archive_subdir.is_dir():
+            archived = sorted(archive_subdir.glob(f"{script_name}*.mp4"), key=lambda p: p.stat().st_mtime, reverse=True)
+        for ff, badge in [(f, "") for f in current] + [(f, ' <span style="color:#d29922;font-size:0.7em;">(archived)</span>') for f in archived]:
             sz = ff.stat().st_size / (1024 * 1024)
+            mtime = _file_date(ff) if '_file_date' in dir() else ""
             if ff.suffix == ".mp4":
                 final_html += (
                     f'<div class="li-asset-row li-video-row">'
-                    f'<span class="li-asset-name">{ff.name} ({sz:.1f} MB)</span>'
+                    f'<span class="li-asset-name">{ff.name} ({sz:.1f} MB){badge}</span>'
                     f'<video controls preload="none" src="/{os.path.relpath(ff, ROOT)}" class="li-video-inline"></video>'
                     f'</div>'
                 )
@@ -1848,44 +1871,78 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
             path_to_asset[p] = a
 
     TYPE_LABELS = {
-        "tts_audio": "🎙️ TTS Audio (source)",
-        "padded_audio": "🔉 Padded Audio (LTX input)",
-        "ltx_video": "🎬 LTX Video",
-        "depadded_video": "✂️ Depadded Video",
+        "tts_audio": "🎙️ TTS raw",
+        "tts": "🎙️ TTS raw",
+        "padded_audio": "🔉 Padded audio (LTX input)",
+        "ltx_video": "🎬 LTX video (raw)",
+        "depadded_video": "✂️ Depadded + clean audio",
         "final_video": "🏁 Final Output",
         "concat": "🔗 Concat",
+        "source_image": "🖼️ Input image (LTX)",
     }
     TYPE_ORDER = ["tts_audio", "padded_audio", "ltx_video", "depadded_video", "final_video", "concat"]
 
-    def _resolve_archived(rel_path: str) -> tuple[str, bool]:
-        """If rel_path is missing, search sibling _archive/*/ dirs for the same basename.
-        Returns (resolved_rel_path, is_archived)."""
-        abs_p = ROOT / rel_path
-        if abs_p.exists():
-            return rel_path, False
-        parent = abs_p.parent
-        archive_root = parent / "_archive"
-        if archive_root.is_dir():
-            for sub in archive_root.iterdir():
-                if sub.is_dir():
-                    candidate = sub / abs_p.name
-                    if candidate.exists():
-                        return str(candidate.relative_to(ROOT)), True
+    def _resolve(rel_path: str) -> tuple[str, bool]:
+        """Try several bases for a registry-stored path. Returns (ROOT-relative, is_archived).
+
+        asset_registry stores paths relative to the PROJECT dir (e.g.
+        `segments/<speaker>/cut_segments/tts_000.wav`). Legacy callers may pass
+        ROOT-relative paths. Sources in the registry may also use
+        speaker-relative names (e.g. `selfie_ltx.png`, `ltx_000_lastframe.png`).
+        Try all three, then search `_archive/*/` siblings.
+        """
+        if not rel_path:
+            return "", False
+        candidates = [
+            disco.pdir / rel_path,                          # project-relative (asset_registry convention)
+            ROOT / rel_path,                                # ROOT-relative (legacy)
+            disco.assets_dir / rel_path,                    # speaker-relative (selfie_ltx.png)
+            disco.assets_dir / "cut_segments" / rel_path,   # cut_segments-relative (ltx_NNN_lastframe.png)
+        ]
+        for c in candidates:
+            if c.exists():
+                try:
+                    return str(c.resolve().relative_to(ROOT.resolve())), False
+                except ValueError:
+                    return str(c), False
+        for c in candidates:
+            archive_root = c.parent / "_archive"
+            if archive_root.is_dir():
+                for sub in archive_root.iterdir():
+                    if sub.is_dir():
+                        cand = sub / c.name
+                        if cand.exists():
+                            try:
+                                return str(cand.resolve().relative_to(ROOT.resolve())), True
+                            except ValueError:
+                                return str(cand), True
         return rel_path, False
 
-    def _media_html(rel_path: str, asset_type: str, extra: str = "") -> str:
-        resolved, archived = _resolve_archived(rel_path)
+    def _media_html(rel_path: str, asset_type: str = "", extra: str = "") -> str:
+        """Render a playable/viewable media tag. Missing fallback shown inline."""
+        resolved, archived = _resolve(rel_path)
         abs_p = ROOT / resolved
         if not abs_p.exists():
-            return f'<span style="color:#f85149;font-size:0.75em;">❌ {rel_path} (missing)</span>'
-        archive_badge = ' <span style="color:#d29922;font-size:0.7em;">(archived)</span>' if archived else ''
+            return f'<div class="li-seg-asset-missing">❌ {rel_path} (missing)</div>'
+        badge = '<span class="li-seg-asset-archived-badge">archived</span>' if archived else ''
         if resolved.endswith(('.wav', '.mp3')):
-            return f'<audio controls preload="none" src="/{resolved}" style="max-width:260px;height:28px;"></audio>{archive_badge}'
+            return f'<audio controls preload="none" src="/{resolved}"></audio>{badge}'
         if resolved.endswith('.mp4'):
-            return f'<video controls preload="none" src="/{resolved}" style="max-width:220px;max-height:200px;"></video>{archive_badge}'
+            return f'<video controls preload="none" src="/{resolved}"></video>{badge}'
         if resolved.endswith(('.png', '.jpg', '.jpeg')):
-            return f'<img src="/{resolved}" style="max-width:120px;max-height:120px;border-radius:4px;">{archive_badge}'
-        return f'<a href="/{resolved}" target="_blank" style="color:#58a6ff;">{os.path.basename(resolved)}</a>{archive_badge}'
+            return f'<img src="/{resolved}" loading="lazy">{badge}'
+        return f'<a href="/{resolved}" target="_blank" style="color:#58a6ff;">{os.path.basename(resolved)}</a>{badge}'
+
+    def _asset_card(label: str, rel_path: str, asset_type: str = "") -> str:
+        """Render a single labeled asset card."""
+        name = os.path.basename(rel_path) if rel_path else "—"
+        return (
+            f'<div class="li-seg-asset">'
+            f'<div class="li-seg-asset-label">{label}</div>'
+            f'{_media_html(rel_path, asset_type)}'
+            f'<div class="li-seg-asset-name">{name}</div>'
+            f'</div>'
+        )
 
     html_parts: list[str] = []
     for run_ts in sorted(runs.keys(), reverse=True):
@@ -1925,46 +1982,81 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
             if not existing or a.get("timestamp", "") > existing.get("timestamp", ""):
                 by_seg[sidx][atype] = a
 
+        # Load segments.json once for text context
+        seg_texts: dict[int, str] = {}
+        segjson = disco.assets_dir / "cut_segments" / "segments.json"
+        if segjson.exists():
+            try:
+                segs = json.loads(segjson.read_text())
+                for i, s in enumerate(segs):
+                    seg_texts[i] = s.get("text", "")
+            except Exception:
+                pass
+
         seg_rows_html = ""
         for sidx in sorted(by_seg.keys()):
             if sidx < 0:
                 continue
             seg_assets = by_seg[sidx]
-            # Get text from cut_segments segments.json if available
-            seg_text = ""
-            segjson = disco.assets_dir / "cut_segments" / "segments.json"
-            if segjson.exists():
-                try:
-                    segs = json.loads(segjson.read_text())
-                    if sidx < len(segs):
-                        seg_text = segs[sidx].get("text", "")[:120]
-                except Exception:
-                    pass
+            seg_text = seg_texts.get(sidx, "")
 
-            # Build chain: tts → padded → ltx → depadded
-            chain_html = ""
-            for t in ["tts_audio", "padded_audio", "ltx_video", "depadded_video"]:
-                if t in seg_assets:
+            # Resolve the input (source) image for this segment's LTX.
+            # Registry LTX sources[0] is `selfie_ltx.png` (seg 0) or `ltx_{N-1}_lastframe.png` (seg N>=1).
+            src_img_rel = ""
+            ltx_entry = seg_assets.get("ltx_video")
+            if ltx_entry:
+                for s in ltx_entry.get("sources", []):
+                    if s.endswith((".png", ".jpg", ".jpeg")):
+                        src_img_rel = s
+                        break
+            # Fallback: seg 0 → selfie_ltx.png, seg N → ltx_{N-1}_lastframe.png
+            if not src_img_rel:
+                src_img_rel = "selfie_ltx.png" if sidx == 0 else f"ltx_{sidx-1:03d}_lastframe.png"
+
+            # Build the 5 asset cards: source image, TTS, padded, LTX, depadded
+            cards = []
+            cards.append(_asset_card("🖼️ Input image (LTX)", src_img_rel, "source_image"))
+
+            for t, label in [
+                ("tts_audio", "🎙️ TTS raw"),
+                ("tts", "🎙️ TTS raw"),
+                ("padded_audio", "🔉 Padded (LTX input)"),
+                ("ltx_video", "🎬 LTX (raw)"),
+                ("depadded_video", "✂️ Depadded + clean audio"),
+            ]:
+                if t in seg_assets and (t != "tts" or "tts_audio" not in seg_assets):
                     a = seg_assets[t]
                     fp = a.get("file_path", "")
-                    srcs = a.get("sources", [])
-                    src_label = " ← " + ", ".join(os.path.basename(s) for s in srcs[:2]) if srcs else ""
-                    chain_html += (
-                        f'<div style="display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dashed #21262d;">'
-                        f'<span style="min-width:150px;font-size:0.7em;color:#6e7681;">{TYPE_LABELS.get(t, t)}</span>'
-                        f'<span style="font-size:0.72em;color:#8b949e;flex-shrink:0;">{os.path.basename(fp)}</span>'
-                        f'<div style="flex:1;text-align:right;">{_media_html(fp, t)}</div>'
-                        f'<span style="font-size:0.65em;color:#484f58;min-width:180px;">{src_label}</span>'
-                        f'</div>'
-                    )
+                    cards.append(_asset_card(label, fp, t))
 
+            # LTX params meta (collapsed)
+            meta_parts = []
+            if ltx_entry:
+                params = ltx_entry.get("params", {})
+                prompt = ltx_entry.get("prompt", "")
+                if params:
+                    meta_parts.append(f"LTX params: {json.dumps(params)}")
+                if prompt:
+                    meta_parts.append(f"LTX prompt: {prompt}")
+            for t in ["tts_audio", "tts", "padded_audio", "depadded_video"]:
+                a = seg_assets.get(t)
+                if a:
+                    ts = a.get("timestamp", "")[:19]
+                    meta_parts.append(f"{TYPE_LABELS.get(t, t)} @ {ts}")
+            meta_body = "\n".join(meta_parts) if meta_parts else "(no metadata)"
+
+            seg_text_preview = seg_text[:240] + ("…" if len(seg_text) > 240 else "")
             seg_rows_html += (
-                f'<details style="margin:6px 0;padding:8px;background:#0d1117;border-radius:6px;border:1px solid #21262d;">'
-                f'<summary style="cursor:pointer;color:#c9d1d9;font-size:0.85em;">'
-                f'<strong style="color:#58a6ff;">Seg {sidx+1}</strong> — <span style="color:#8b949e;">{seg_text}...</span>'
-                f'</summary>'
-                f'<div style="margin-top:6px;">{chain_html}</div>'
+                f'<div class="li-seg-card">'
+                f'<div class="li-seg-head">'
+                f'<div class="li-seg-head-num">Seg {sidx+1}</div>'
+                f'<div class="li-seg-head-text">{seg_text_preview or "(no text)"}</div>'
+                f'</div>'
+                f'<div class="li-seg-assets">{"".join(cards)}</div>'
+                f'<details class="li-seg-meta"><summary>Paramètres &amp; timestamps</summary>'
+                f'<div class="li-seg-meta-body">{meta_body}</div>'
                 f'</details>'
+                f'</div>'
             )
 
         # Extract a representative LTX prompt (from any ltx_video in this run)
