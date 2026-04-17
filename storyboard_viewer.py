@@ -186,7 +186,7 @@ body.has-free-sidebar { margin-right: calc(50vw + 10px); }
 .cut-missing { font-size: 0.75em; color: #f85149; font-style: italic; }
 
 /* ── LinkedIn sections ─────────────────────────────────── */
-.li-section { margin: 16px 0; padding: 12px; background: #161b22; border-radius: 8px; border: 1px solid #30363d; }
+.li-section { margin: 16px 0; padding: 12px; background: #161b22; border-radius: 8px; border: 1px solid #30363d; max-width: 1100px; }
 .li-section-title { font-size: 0.85em; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #21262d; }
 .li-header { display: flex; gap: 20px; margin-bottom: 20px; align-items: flex-start; }
 .li-selfies { display: flex; gap: 8px; flex-shrink: 0; }
@@ -212,13 +212,13 @@ audio { height: 32px; max-width: 300px; }
 .li-seg-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
 .li-seg-head-num { font-weight: 700; color: #58a6ff; font-size: 1em; min-width: 60px; }
 .li-seg-head-text { flex: 1; color: #c9d1d9; font-size: 0.82em; line-height: 1.5; }
-.li-seg-assets { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-.li-seg-asset { background: #161b22; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.li-seg-assets { display: grid; grid-template-columns: repeat(auto-fill, 220px); gap: 10px; justify-content: start; }
+.li-seg-asset { background: #161b22; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 5px; width: 220px; box-sizing: border-box; }
 .li-seg-asset-label { font-size: 0.65em; color: #79c0ff; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
 .li-seg-asset-name { font-size: 0.65em; color: #6e7681; word-break: break-all; font-family: monospace; }
 .li-seg-asset audio { width: 100%; height: 30px; max-width: none; }
-.li-seg-asset video { width: 100%; max-height: 260px; border-radius: 4px; background: #000; }
-.li-seg-asset img { width: 100%; max-height: 260px; object-fit: contain; border-radius: 4px; background: #000; }
+.li-seg-asset video { width: 100%; max-height: 200px; border-radius: 4px; background: #000; }
+.li-seg-asset img { width: 100%; max-height: 200px; object-fit: contain; border-radius: 4px; background: #000; }
 .li-seg-asset-missing { font-size: 0.7em; color: #f85149; font-style: italic; padding: 6px 0; }
 .li-seg-asset-archived-badge { font-size: 0.6em; color: #d29922; font-weight: 700; }
 .li-seg-meta { margin-top: 8px; }
