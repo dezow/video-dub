@@ -1,0 +1,28 @@
+{
+  "post_id": "anis_ayari_200k_livre",
+  "author": "Anis Ayari",
+  "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7449497370188316674",
+  "source_canonical_url": "https://fr.linkedin.com/posts/anis-ayari_merci-mais-wow-je-ne-r%C3%A9alise-pas-on-vient-activity-7449497370188316674-8Xnk",
+  "topic": "Célébration 200k abonnés YouTube + sortie premier livre sur l'IA et le code",
+  "tone": "warm, enthusiastic, grateful, milestone celebration",
+  "target_mode": "cut",
+  "_mode_rationale": "Texte ~1300 chars, plusieurs idées successives (merci, mesure la chance, parcours, livre, DA) → mode cut multi-segments. one-pass serait trop long pour LTX stable.",
+  "_text_notes": "Emojis supprimés (TTS ne les lit pas). 'Rdv' → 'Rendez-vous' (évite abbréviation lue lettre-par-lettre). Parenthèses remplacées par phrases plates. 'PS' supprimé. 'DA' à la fin du post original retiré (jargon peu TTS-friendly).",
+  "segments": [
+    {
+      "text": "Merci ! Mais wow, je ne réalise pas. On vient de dépasser le cap des 200 000 abonnés sur YouTube, et aujourd'hui, j'ai mis pour la première fois la main sur mon premier livre ! Je mesure chaque jour la chance que j'ai de pouvoir vivre ce moment où l'IA prend de plus en plus de place dans nos vies, tout en ayant la chance de pouvoir en parler avec vous au quotidien, que ce soit dans le cadre professionnel, personnel, à travers des vidéos, des posts, des podcasts et maintenant par le biais d'un livre. En publiant ma première vidéo YouTube, pendant que je travaillais encore comme jeune Data Scientist dans une tour de La Défense, je n'aurais jamais pensé que ce clic m'aurait amené à vivre toutes les aventures de ces dernières années. Et maintenant, une nouvelle étape : le livre, qui est un prolongement de ma création de contenu. C'est la première fois que je me plie à cet exercice. J'ai essayé d'y mettre ma réflexion personnelle d'ingénieur qui a pris de plein fouet une révolution dans mon travail, dans mon quotidien, et qui observe les bouleversements en cours dans la société. J'ai tellement hâte de pouvoir en discuter avec vous. Rendez-vous en librairie le 23 avril. Précommande déjà dispo sur Amazon, Leclerc, Cultura, Fnac. Et merci encore pour les 200k abonnés.",
+      "emotion": "warm, enthusiastic, grateful, milestone celebration"
+    }
+  ],
+  "_segments_note": "Segment unique pour affichage viewer. Le mode cut re-splittera via Gemma 3 (text_splitter fixé 17/04) en plusieurs sous-segments. Validation manuelle avant TTS+LTX — aucun segment ne doit finir par ':', la liste Amazon/Leclerc/Cultura/Fnac doit rester groupée.",
+  "ltx_prompt": "Vertical selfie shot. A young bearded man in his late 20s wearing a plain white t-shirt, with a thin gold chain visible around his neck. Warm indoor background, soft natural lighting. He speaks directly to camera with warm enthusiasm and genuine gratitude. His mouth opens and closes continuously with every syllable of the audio, lips clearly articulating each word, jaw visibly moving, teeth briefly visible when speaking. Warm smile throughout, expressive grateful eyes, natural micro-expressions — eyebrow raises, small head nods when emphasizing key moments. Minimal body movement, upper body stable. Static camera, no movement, no zoom, no lateral motion.",
+  "_ltx_prompt_note": "v5 17/04: description de scène SIMPLIFIÉE (white tshirt + chaîne, pas de livre/laptop). Inspiré de LTX_00359 qui avait obtenu le lip-sync en simplifiant la scène de lui-même. Stratégie: décrire ce que LTX DOIT générer, pas ce qui est sur l'image source. L'image source complexe sera réinterprétée par LTX vers cette scène simple.",
+  "tts_config": {
+    "backend": "qwen3",
+    "voice_ref": "voice_reference.wav",
+    "instruct": "A warm, enthusiastic French man in his 30s speaking with genuine gratitude and excitement. Sounds like a data science content creator celebrating milestones — expressive but natural, not corporate.",
+    "seed": 700,
+    "temperature": 0.90,
+    "repetition_penalty": 1.05
+  }
+}

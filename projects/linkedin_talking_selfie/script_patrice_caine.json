@@ -1,0 +1,31 @@
+{
+  "post_id": "patrice_caine_mathematiques_urgence",
+  "author": "Patrice Caine",
+  "author_title": "CEO Thales",
+  "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7448275215966670848",
+  "source_canonical_url": "https://fr.linkedin.com/posts/patrice-caine_il-y-a-urgence-%C3%A0-agir-le-d%C3%A9crochage-en-activity-7448275215966670848-P4Dw",
+  "topic": "Décrochage en mathématiques — enjeu stratégique industrie française",
+  "tone": "serious, strategic, concerned but determined, CEO address",
+  "target_mode": "cut",
+  "_mode_rationale": "Texte ~880 chars, ton posé/stratégique, idées enchaînées → cut multi-segments avec pacing posé.",
+  "_text_notes": "URL 'https://lnkd.in/ea4GzPHg' retirée (TTS lirait lettre par lettre). 'J'y reviens dans une interview avec Frédéric Gouaillard pour Le Parisien' conservée mais sans URL.",
+  "segments": [
+    {
+      "text": "Il y a urgence à agir. Le décrochage en mathématiques n'est pas un simple sujet académique. C'est un enjeu stratégique pour notre pays. Moins de scientifiques, moins d'ingénieurs, moins de techniciens : à terme, c'est notre capacité à innover, à industrialiser et à maîtriser nos technologies qui est en jeu. Dans un monde où les équilibres se recomposent, renoncer à l'excellence scientifique, c'est prendre le risque de perdre la maîtrise de notre destin. Le futur n'est jamais écrit. Des solutions existent, mais elles requièrent un engagement collectif et une détermination claire : adapter la façon d'enseigner en partant du concret pour s'amuser en faisant des mathématiques, soutenir les vocations et valoriser les enseignants. J'y reviens dans une interview avec Frédéric Gouaillard pour Le Parisien.",
+      "emotion": "serious, strategic, determined"
+    }
+  ],
+  "_segments_note": "Segment unique pour affichage viewer. Le mode cut re-splittera via Gemma 3. Attention aux deux ':' dans le texte (après 'techniciens' et 'claire') — le validator garantit qu'aucun segment ne se termine dessus.",
+  "ltx_prompt": "Landscape corporate shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt (no tie), semi-seated on the edge of a modern executive desk in a bright office with white shelving and a brown leather chair behind him, natural daylight from left-side windows. ACTION (first ~1 second): he subtly shifts his posture from a relaxed perched pose to squared-up toward the camera, his gaze locking onto the lens with quiet executive authority. REST OF THE SHOT: he speaks directly to camera with composed strategic gravitas — serious, focused, determined. He SPEAKS CONTINUOUSLY — his mouth opens and closes precisely in sync with every syllable of the audio, lips clearly articulating each word, jaw visibly moving. Natural micro-expressions: slight brow furrow on urgent words, resolute eyes, occasional small head nod for emphasis. Upper body stable, hands may rest on the desk edge or move in a single measured gesture for emphasis (no wild motion). Static camera, no pan, no zoom, no lateral motion, no rotation.",
+  "_ltx_prompt_note": "v1 17/04 (leçons Anis v3): initial motion (square to camera) + lip-sync INSISTANT + single hand gesture autorisé. Pas de 'preserve' (hallucinations). Source image landscape 720x448 → LTX landscape. Ton CEO Thales strategic different d'Anis (excited) et Lucie (grateful).",
+  "tts_config": {
+    "backend": "qwen3",
+    "pipeline_script": "scripts/generators/generate_linkedin_cut.py",
+    "tts_subprocess": "04_tts/tts_qwen_clone.py",
+    "language": "French",
+    "seed": 42,
+    "temperature": 0.9,
+    "repetition_penalty": 1.05,
+    "_note": "Valeurs hardcodées dans le générateur."
+  }
+}

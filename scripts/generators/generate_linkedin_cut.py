@@ -52,6 +52,8 @@ def main():
     parser.add_argument("--skip-ltx", action="store_true", help="Skip LTX, use cached video")
     parser.add_argument("--pad-start", type=float, default=0.5, help="Padding at start of each segment (s)")
     parser.add_argument("--pad-end", type=float, default=0.5, help="Padding at end of each segment (s)")
+    parser.add_argument("--no-relay", action="store_true",
+        help="Disable relay-frame: use the original selfie_ltx.png for EVERY segment (prevents scene drift/object loss across segments)")
     parser.add_argument("--image-mode", choices=["relay", "pulid"], default="relay",
                         help="relay=same image for all, pulid=identity-preserving variants (requires PuLID)")
     parser.add_argument("--slm-model", default="gemma3:12b", help="Ollama model for text splitting")
@@ -198,7 +200,7 @@ def main():
             if ltx_path.exists() and ltx_path.stat().st_size > 1000:
                 print(f"  [{i+1}] cached")
                 frame = cut_dir / f"ltx_{i:03d}_lastframe.png"
-                if frame.exists():
+                if frame.exists() and not args.no_relay:
                     current_frame = frame
                 continue
 
@@ -232,10 +234,13 @@ def main():
                 ],
             )
 
-            # Relay frame for next segment
+            # Relay frame for next segment (or reset to selfie if --no-relay)
             frame = cut_dir / f"ltx_{i:03d}_lastframe.png"
             extract_last_frame(ltx_path, frame)
-            current_frame = frame
+            if args.no_relay:
+                current_frame = selfie
+            else:
+                current_frame = frame
     else:
         print(f"\n[STEP 4] LTX: skipped")
 

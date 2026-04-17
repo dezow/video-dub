@@ -1,0 +1,30 @@
+{
+  "post_id": "lucie_finet_choiseul100",
+  "author": "Lucie Finet",
+  "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7445711756993318912",
+  "source_canonical_url": "https://fr.linkedin.com/posts/lucie-finet_choiseul100-activity-7445711756993318912-s9__",
+  "topic": "Choiseul 100 — reconnaissance La French Tech",
+  "tone": "proud, grateful, corporate-professional, French Tech ecosystem",
+  "target_mode": "cut",
+  "_mode_rationale": "Texte ~770 chars, structure intro + argument + remerciements → cut multi-segments adapté.",
+  "_text_notes": "Hashtag #Choiseul100 retiré (TTS lirait 'hashtag'). Noms propres (Julie Huguet, Jérôme Gazzano, Orianne Chenain, Thomas Courbe) conservés tels quels (Qwen3 gère les noms français). Double-espace avant 'Ce collectif' supprimé.",
+  "segments": [
+    {
+      "text": "Le Choiseul 100 distingue celles et ceux qui construisent l'économie de demain. Je suis fière d'en faire partie et honorée d'y représenter La French Tech. Ce collectif qui construit la France de demain : des entrepreneurs qui prennent des risques, des investisseurs qui y croient, des chercheurs qui repoussent les limites, des hommes et femmes qui font vivre l'innovation partout sur le territoire. Ensemble ils transforment concrètement notre économie, dans la santé, l'énergie, l'industrie, l'intelligence artificielle, et démontrent que l'excellence française sait se réinventer. Un grand grand merci à l'Institut Choiseul pour cette reconnaissance et à Julie Huguet, Jérôme Gazzano, Orianne Chenain et Thomas Courbe pour leur confiance au quotidien.",
+      "emotion": "proud, grateful, professional"
+    }
+  ],
+  "_segments_note": "Segment unique pour affichage viewer. Le mode cut re-splittera via Gemma 3 (text_splitter fixé 17/04). La liste des personnes remerciées (Julie/Jérôme/Orianne/Thomas) doit rester groupée — le validator ':' la garantira.",
+  "ltx_prompt": "Landscape shot of a woman in her 40s with short dark bob hair, wearing a green olive cardigan over an off-white top, thin gold necklace. Conference/gala ambiance with dark sparkling bokeh background. ACTION (first ~1 second): she gently turns her head from a three-quarter side view toward the camera and settles her gaze directly on the camera lens, expression shifting from polite conference smile to warm engaged attention. REST OF THE SHOT: she speaks directly to camera with composed professional pride and warmth. She SPEAKS CONTINUOUSLY — her mouth actively opens and closes in sync with every syllable of the audio, lips clearly articulating each word, jaw visibly moving. Natural micro-expressions: subtle smile intensifying on positive words, warmer eyes when thanking colleagues, small head nods on key points. Upper body stable, hands out of frame. Static camera, no pan, no zoom, no lateral motion, no rotation.",
+  "_ltx_prompt_note": "v1 17/04 (leçons Anis v3): initial action (tourne la tête vers camera) + lip-sync INSISTANT. Pas de 'preserve details' (hallucinations textuelles). Source image landscape 720x472 → LTX landscape. Objets: collier doré présent, laisser LTX le gérer sans contraintes.",
+  "tts_config": {
+    "backend": "qwen3",
+    "pipeline_script": "scripts/generators/generate_linkedin_cut.py",
+    "tts_subprocess": "04_tts/tts_qwen_clone.py",
+    "language": "French",
+    "seed": 42,
+    "temperature": 0.9,
+    "repetition_penalty": 1.05,
+    "_note": "Valeurs hardcodées dans generate_linkedin_cut.py — ce tts_config du script est décoratif."
+  }
+}

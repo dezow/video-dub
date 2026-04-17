@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "created_at": "2026-04-17T00:59:00+02:00",
+  "speaker": "lucie_finet",
+  "voice_ref_source": {
+    "type": "youtube_shorts",
+    "url": "https://www.youtube.com/shorts/_j9B4hrwvuA",
+    "title": "Un euro d'un client vaut plus qu'un euro d'investisseur — Explication de Lucie",
+    "channel": "TBD (à renseigner après yt-dlp metadata)",
+    "downloaded_file": "workspace/input/downloads/_j9B4hrwvuA - *.mp4",
+    "identity_check": "LinkedIn post redirect confirmed author lucie-finet. Short YouTube visuellement présumé same person (La French Tech)."
+  },
+  "voice_ref_extraction": {
+    "step_1_separator": {
+      "tool": "01_separator/separator.py",
+      "model": "htdemucs_ft (Demucs)",
+      "job_id": "lucie_raw",
+      "status": "pending (awaiting Anis pipeline completion for GPU)"
+    },
+    "step_2_trim": {
+      "tool": "ffmpeg",
+      "_note": "Start/duration TBD après inspection du short. Cibler 10-15s de parole claire, sans musique résiduelle.",
+      "command_template": "ffmpeg -y -ss <START> -i vocals.wav -t <DURATION> -ac 1 -ar 24000 voice_reference.wav"
+    }
+  },
+  "voice_reference": {
+    "file": "voice_reference.wav",
+    "status": "NOT_YET_GENERATED",
+    "locked": false
+  },
+  "tts_config": {
+    "backend": "qwen3",
+    "pipeline_script": "scripts/generators/generate_linkedin_cut.py",
+    "tts_subprocess": "04_tts/tts_qwen_clone.py",
+    "language": "French",
+    "seed": 42,
+    "temperature": 0.9,
+    "repetition_penalty": 1.05
+  },
+  "selfie": {
+    "source_file_user_provided": "projects/linkedin_talking_selfie/lucie.jpeg",
+    "copied_to": "selfie.jpeg",
+    "source_dimensions": "800x532 (landscape)",
+    "ltx_resampled": "selfie_ltx.png",
+    "ltx_resolution": "720x472",
+    "_warning": "Selfie est LANDSCAPE, pas portrait 9:16. Vidéo LTX sera landscape 720x472. À discuter si besoin de crop portrait."
+  },
+  "history": []
+}

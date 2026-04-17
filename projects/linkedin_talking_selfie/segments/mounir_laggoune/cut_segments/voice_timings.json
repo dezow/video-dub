@@ -1,0 +1,32 @@
+{
+  "source": "full_voice_mounir.wav",
+  "voice_name": "mounir",
+  "language": "fr",
+  "n_transcript_words": 163,
+  "shots": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 12.86,
+      "text": "Ma priorité ce trimestre : fiabiliser le suivi de patrimoine sur Finary. Pour cela nous allons construire un système agnostique permettant de créer des transactions manuelles même lorsque la synchronisation est capricieuse. C'est notre priorité immédiate.",
+      "n_words_matched": 36,
+      "output_file": "shot_01_voice_mounir.wav"
+    },
+    {
+      "id": 2,
+      "start": 12.81,
+      "end": 32.38,
+      "text": "Il permettra notamment de sortir des fonctionnalités très attendues par la communauté Finary: Ajout de la vue par classe d'actifs et par enveloppe. Historique de patrimoine qui retracera l'ensemble de vos investissements. Différentiation l'apport et la performance et calcul des performances réalisées. Affichage des intérêt versés au bon endroit. Ajout d'indicateurs comme le TRI ou le CAGR.",
+      "n_words_matched": 61,
+      "output_file": "shot_02_voice_mounir.wav"
+    },
+    {
+      "id": 3,
+      "start": 32.33,
+      "end": 50.32,
+      "text": "C'est également la fondation nécessaire pour ajouter la gestion de la fiscalité, et l'accompagnement par un agent IA. Tout ceci ne sortira pas au Q1, mais comme ça vous savez à quoi vous attendre. Enfin, nous continuons à travailler sur nos produits, coucou la gestion libre Finary Life, et le futur CTO et notre PEA tant attendu, mais c'est un autre sujet.",
+      "n_words_matched": 65,
+      "output_file": "shot_03_voice_mounir.wav"
+    }
+  ]
+}

@@ -1,5 +1,1951 @@
 {
   "project_id": "linkedin_talking_selfie",
   "created": "2026-04-05",
-  "assets": []
+  "assets": [
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_000.wav@20260417_003608",
+      "file_path": "segments/anis_ayari/cut_segments/tts_000.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Merci ! Mais wow, je ne réalise pas. On vient de dépasser le cap des 200 000 abonnés sur YouTube, et aujourd'hui, j'ai mis pour la première fois la main sur mon premier livre !",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 8.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:36:08.264044",
+      "file_hash": "2b7bf40c",
+      "file_size": 414764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_001.wav@20260417_003620",
+      "file_path": "segments/anis_ayari/cut_segments/tts_001.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Je mesure chaque jour la chance que j'ai de pouvoir vivre ce moment où l'IA prend de plus en plus de place dans nos vies.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 5.84,
+        "segment_index": 1
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:36:20.805991",
+      "file_hash": "76b9973f",
+      "file_size": 280364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_002.wav@20260417_003632",
+      "file_path": "segments/anis_ayari/cut_segments/tts_002.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "J'ai la chance de pouvoir en parler avec vous au quotidien, que ce soit dans le cadre professionnel, personnel.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 5.12,
+        "segment_index": 2
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:36:32.711508",
+      "file_hash": "dbe23fc2",
+      "file_size": 245804,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_003.wav@20260417_003644",
+      "file_path": "segments/anis_ayari/cut_segments/tts_003.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Cela se fait à travers des vidéos, des posts, des podcasts et maintenant par le biais d'un livre.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 4.48,
+        "segment_index": 3
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:36:44.479968",
+      "file_hash": "47d89fab",
+      "file_size": 215084,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_004.wav@20260417_003700",
+      "file_path": "segments/anis_ayari/cut_segments/tts_004.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "En publiant ma première vidéo YouTube, pendant que je travaillais encore comme jeune Data Scientist dans une tour de La Défense, je n'aurais jamais pensé que ce clic m'aurait amené à vivre toutes les aventures de ces dernières années.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 10.72,
+        "segment_index": 4
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:00.589861",
+      "file_hash": "2cc9df6f",
+      "file_size": 514604,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_005.wav@20260417_003712",
+      "file_path": "segments/anis_ayari/cut_segments/tts_005.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Et maintenant, une nouvelle étape : le livre, qui est un prolongement de ma création de contenu.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 4.32,
+        "segment_index": 5
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:12.027069",
+      "file_hash": "4025f97e",
+      "file_size": 207404,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_006.wav@20260417_003726",
+      "file_path": "segments/anis_ayari/cut_segments/tts_006.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "C'est la première fois que je me plie à cet exercice. J'ai essayé d'y mettre ma réflexion personnelle d'ingénieur qui a pris de plein fouet une révolution dans mon travail, dans mon quotidien.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 8.16,
+        "segment_index": 6
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:26.138022",
+      "file_hash": "8b0d3adf",
+      "file_size": 391724,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_007.wav@20260417_003738",
+      "file_path": "segments/anis_ayari/cut_segments/tts_007.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "J'observe les bouleversements en cours dans la société. J'ai tellement hâte de pouvoir en discuter avec vous.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 5.76,
+        "segment_index": 7
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:38.764040",
+      "file_hash": "d0d1a68a",
+      "file_size": 276524,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_008.wav@20260417_003752",
+      "file_path": "segments/anis_ayari/cut_segments/tts_008.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Rendez-vous en librairie le 23 avril. Précommande déjà dispo sur Amazon, Leclerc, Cultura, Fnac. Et merci encore pour les 200k abonnés.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 7.76,
+        "segment_index": 8
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:52.760422",
+      "file_hash": "0933cb11",
+      "file_size": 372524,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_000_padded.wav@20260417_003752",
+      "file_path": "segments/anis_ayari/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 9.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:52.771760",
+      "file_hash": "41a11816",
+      "file_size": 462764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_001_padded.wav@20260417_003752",
+      "file_path": "segments/anis_ayari/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 6.84,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:52.776575",
+      "file_hash": "1a117e0d",
+      "file_size": 328364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_002_padded.wav@20260417_003752",
+      "file_path": "segments/anis_ayari/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 6.12,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:52.780338",
+      "file_hash": "956c8495",
+      "file_size": 293804,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_003_padded.wav@20260417_003752",
+      "file_path": "segments/anis_ayari/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 5.48,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:52.783740",
+      "file_hash": "93adfa13",
+      "file_size": 263084,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_004_padded.wav@20260417_003752",
+      "file_path": "segments/anis_ayari/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 11.72,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:52.789871",
+      "file_hash": "94abf84a",
+      "file_size": 562604,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_005_padded.wav@20260417_003752",
+      "file_path": "segments/anis_ayari/cut_segments/tts_005_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 5.32,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_005.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:52.793611",
+      "file_hash": "71b70afc",
+      "file_size": 255404,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_006_padded.wav@20260417_003752",
+      "file_path": "segments/anis_ayari/cut_segments/tts_006_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 9.16,
+        "segment_index": 6
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_006.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:52.798652",
+      "file_hash": "5a37b0bd",
+      "file_size": 439724,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_007_padded.wav@20260417_003752",
+      "file_path": "segments/anis_ayari/cut_segments/tts_007_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 6.76,
+        "segment_index": 7
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_007.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:52.802895",
+      "file_hash": "73b31c09",
+      "file_size": 324524,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_008_padded.wav@20260417_003752",
+      "file_path": "segments/anis_ayari/cut_segments/tts_008_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 8.76,
+        "segment_index": 8
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_008.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:37:52.807724",
+      "file_hash": "403aefbf",
+      "file_size": 420524,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_000_padded.wav@20260417_004119",
+      "file_path": "segments/anis_ayari/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 9.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:41:19.192145",
+      "file_hash": "41a11816",
+      "file_size": 462764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_001_padded.wav@20260417_004119",
+      "file_path": "segments/anis_ayari/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 6.84,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:41:19.192650",
+      "file_hash": "1a117e0d",
+      "file_size": 328364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_002_padded.wav@20260417_004119",
+      "file_path": "segments/anis_ayari/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 6.12,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:41:19.197788",
+      "file_hash": "956c8495",
+      "file_size": 293804,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_003_padded.wav@20260417_004119",
+      "file_path": "segments/anis_ayari/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 5.48,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:41:19.198174",
+      "file_hash": "93adfa13",
+      "file_size": 263084,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_004_padded.wav@20260417_004119",
+      "file_path": "segments/anis_ayari/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 11.72,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:41:19.198559",
+      "file_hash": "94abf84a",
+      "file_size": 562604,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_005_padded.wav@20260417_004119",
+      "file_path": "segments/anis_ayari/cut_segments/tts_005_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 5.32,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_005.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:41:19.198943",
+      "file_hash": "71b70afc",
+      "file_size": 255404,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_006_padded.wav@20260417_004119",
+      "file_path": "segments/anis_ayari/cut_segments/tts_006_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 9.16,
+        "segment_index": 6
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_006.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:41:19.199362",
+      "file_hash": "5a37b0bd",
+      "file_size": 439724,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_007_padded.wav@20260417_004119",
+      "file_path": "segments/anis_ayari/cut_segments/tts_007_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 6.76,
+        "segment_index": 7
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_007.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:41:19.199777",
+      "file_hash": "73b31c09",
+      "file_size": 324524,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_008_padded.wav@20260417_004119",
+      "file_path": "segments/anis_ayari/cut_segments/tts_008_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 8.76,
+        "segment_index": 8
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_008.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:41:19.200177",
+      "file_hash": "403aefbf",
+      "file_size": 420524,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_000_padded.wav@20260417_004735",
+      "file_path": "segments/anis_ayari/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 9.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:47:35.283722",
+      "file_hash": "41a11816",
+      "file_size": 462764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_001_padded.wav@20260417_004735",
+      "file_path": "segments/anis_ayari/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 6.84,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:47:35.284321",
+      "file_hash": "1a117e0d",
+      "file_size": 328364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_002_padded.wav@20260417_004735",
+      "file_path": "segments/anis_ayari/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 6.12,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:47:35.289669",
+      "file_hash": "956c8495",
+      "file_size": 293804,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_003_padded.wav@20260417_004735",
+      "file_path": "segments/anis_ayari/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 5.48,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:47:35.290155",
+      "file_hash": "93adfa13",
+      "file_size": 263084,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_004_padded.wav@20260417_004735",
+      "file_path": "segments/anis_ayari/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 11.72,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:47:35.290639",
+      "file_hash": "94abf84a",
+      "file_size": 562604,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_005_padded.wav@20260417_004735",
+      "file_path": "segments/anis_ayari/cut_segments/tts_005_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 5.32,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_005.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:47:35.291109",
+      "file_hash": "71b70afc",
+      "file_size": 255404,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_006_padded.wav@20260417_004735",
+      "file_path": "segments/anis_ayari/cut_segments/tts_006_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 9.16,
+        "segment_index": 6
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_006.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:47:35.292013",
+      "file_hash": "5a37b0bd",
+      "file_size": 439724,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_007_padded.wav@20260417_004735",
+      "file_path": "segments/anis_ayari/cut_segments/tts_007_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 6.76,
+        "segment_index": 7
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_007.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:47:35.293528",
+      "file_hash": "73b31c09",
+      "file_size": 324524,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_008_padded.wav@20260417_004735",
+      "file_path": "segments/anis_ayari/cut_segments/tts_008_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 8.76,
+        "segment_index": 8
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_008.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:47:35.294827",
+      "file_hash": "403aefbf",
+      "file_size": 420524,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_000.mp4@20260417_005339",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The man speaks warmly to camera with genuine enthusiasm and gratitude. His mouth opens and closes rhythmically synchronized with speech, lips forming syllables clearly. His expression is excited and joyful — wide smile at moments, grateful eyes, eyebrow raises when emphasizing milestones. Slight natural head nods when mentioning numbers or achievements. Subtle hand gestures possible, minimal body movement. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 9.64,
+        "segment_index": 0,
+        "file_size_mb": 2.0
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/anis_ayari/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:53:39.240730",
+      "file_hash": "5c694c7f",
+      "file_size": 1978768,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_001.mp4@20260417_005746",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The man speaks warmly to camera with genuine enthusiasm and gratitude. His mouth opens and closes rhythmically synchronized with speech, lips forming syllables clearly. His expression is excited and joyful — wide smile at moments, grateful eyes, eyebrow raises when emphasizing milestones. Slight natural head nods when mentioning numbers or achievements. Subtle hand gestures possible, minimal body movement. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 6.84,
+        "segment_index": 1,
+        "file_size_mb": 1.4
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/anis_ayari/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T00:57:46.204108",
+      "file_hash": "3e82bf9f",
+      "file_size": 1389277,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_002.mp4@20260417_010038",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The man speaks warmly to camera with genuine enthusiasm and gratitude. His mouth opens and closes rhythmically synchronized with speech, lips forming syllables clearly. His expression is excited and joyful — wide smile at moments, grateful eyes, eyebrow raises when emphasizing milestones. Slight natural head nods when mentioning numbers or achievements. Subtle hand gestures possible, minimal body movement. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 6.12,
+        "segment_index": 2,
+        "file_size_mb": 1.1
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/anis_ayari/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:00:38.272595",
+      "file_hash": "661f09e5",
+      "file_size": 1057504,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_003.mp4@20260417_010345",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_003.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The man speaks warmly to camera with genuine enthusiasm and gratitude. His mouth opens and closes rhythmically synchronized with speech, lips forming syllables clearly. His expression is excited and joyful — wide smile at moments, grateful eyes, eyebrow raises when emphasizing milestones. Slight natural head nods when mentioning numbers or achievements. Subtle hand gestures possible, minimal body movement. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 5.48,
+        "segment_index": 3,
+        "file_size_mb": 1.0
+      },
+      "sources": [
+        "ltx_002_lastframe.png",
+        "segments/anis_ayari/cut_segments/tts_003_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:03:45.063666",
+      "file_hash": "7e617c0d",
+      "file_size": 969572,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_000.wav@20260417_011101",
+      "file_path": "segments/anis_ayari/cut_segments/tts_000.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Merci ! Mais wow, je ne réalise pas. On vient de dépasser le cap des 200 000 abonnés sur YouTube, et aujourd'hui, j'ai mis pour la première fois la main sur mon premier livre !",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 8.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:11:01.124554",
+      "file_hash": "2b7bf40c",
+      "file_size": 414764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_001.wav@20260417_011118",
+      "file_path": "segments/anis_ayari/cut_segments/tts_001.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Je mesure chaque jour la chance que j'ai de pouvoir vivre ce moment où l'IA prend de plus en plus de place dans nos vies, tout en ayant la chance de pouvoir en parler avec vous au quotidien, que ce soit dans le cadre professionnel, personnel, à travers des vidéos, des posts, des podcasts.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 12.88,
+        "segment_index": 1
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:11:18.337350",
+      "file_hash": "796a9ff0",
+      "file_size": 618284,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_002.wav@20260417_011134",
+      "file_path": "segments/anis_ayari/cut_segments/tts_002.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Et maintenant par le biais d'un livre. En publiant ma première vidéo YouTube, pendant que je travaillais encore comme jeune Data Scientist dans une tour de La Défense, je n'aurais jamais pensé que ce clic m'aurait amené à vivre toutes les aventures de ces dernières années.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 11.2,
+        "segment_index": 2
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:11:34.376512",
+      "file_hash": "64700e36",
+      "file_size": 537644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_003.wav@20260417_011151",
+      "file_path": "segments/anis_ayari/cut_segments/tts_003.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Et maintenant, une nouvelle étape : le livre, qui est un prolongement de ma création de contenu. C'est la première fois que je me plie à cet exercice. J'ai essayé d'y mettre ma réflexion personnelle d'ingénieur qui a pris de plein fouet une révolution dans mon travail.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 12.8,
+        "segment_index": 3
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:11:51.466610",
+      "file_hash": "84fc76c3",
+      "file_size": 614444,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_004.wav@20260417_011209",
+      "file_path": "segments/anis_ayari/cut_segments/tts_004.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Dans mon quotidien, et qui observe les bouleversements en cours dans la société. J'ai tellement hâte de pouvoir en discuter avec vous. Rendez-vous en librairie le 23 avril. Précommande déjà dispo sur Amazon, Leclerc, Cultura, Fnac. Et merci encore pour les 200k abonnés.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 13.92,
+        "segment_index": 4
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:12:09.261494",
+      "file_hash": "a2926725",
+      "file_size": 668204,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_000_padded.wav@20260417_011209",
+      "file_path": "segments/anis_ayari/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 9.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:12:09.282092",
+      "file_hash": "41a11816",
+      "file_size": 462764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_001_padded.wav@20260417_011209",
+      "file_path": "segments/anis_ayari/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 13.88,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:12:09.295703",
+      "file_hash": "8abe465c",
+      "file_size": 666284,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_002_padded.wav@20260417_011209",
+      "file_path": "segments/anis_ayari/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 12.2,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:12:09.305952",
+      "file_hash": "8cdc30b6",
+      "file_size": 585644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_003_padded.wav@20260417_011209",
+      "file_path": "segments/anis_ayari/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 13.8,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:12:09.313730",
+      "file_hash": "7bb37b04",
+      "file_size": 662444,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_004_padded.wav@20260417_011209",
+      "file_path": "segments/anis_ayari/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 14.92,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:12:09.322379",
+      "file_hash": "61cca266",
+      "file_size": 716204,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_000_padded.wav@20260417_011548",
+      "file_path": "segments/anis_ayari/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 9.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:15:48.186321",
+      "file_hash": "41a11816",
+      "file_size": 462764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_001_padded.wav@20260417_011548",
+      "file_path": "segments/anis_ayari/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 13.88,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:15:48.187207",
+      "file_hash": "8abe465c",
+      "file_size": 666284,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_002_padded.wav@20260417_011548",
+      "file_path": "segments/anis_ayari/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 12.2,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:15:48.187948",
+      "file_hash": "8cdc30b6",
+      "file_size": 585644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_003_padded.wav@20260417_011548",
+      "file_path": "segments/anis_ayari/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 13.8,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:15:48.188742",
+      "file_hash": "7bb37b04",
+      "file_size": 662444,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_004_padded.wav@20260417_011548",
+      "file_path": "segments/anis_ayari/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 14.92,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:15:48.189454",
+      "file_hash": "61cca266",
+      "file_size": 716204,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_000.mp4@20260417_012109",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Vertical selfie view of a young bearded man in his late 20s wearing a plain black t-shirt. He smiles warmly at the camera. IN HIS RIGHT HAND, prominently held in the foreground, he grips a bright green hardcover book with the large white title 'LE SUPER POUVOIR DE L'IA' clearly visible on its cover — the book must remain perfectly stable, visible and in focus throughout the entire shot. TO HIS LEFT, an open silver MacBook laptop sits on a wooden surface; its screen displays a YouTube analytics d",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 9.64,
+        "segment_index": 0,
+        "file_size_mb": 2.4
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/anis_ayari/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:21:09.998010",
+      "file_hash": "fad3740b",
+      "file_size": 2369244,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_000_padded.wav@20260417_012949",
+      "file_path": "segments/anis_ayari/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 9.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:29:49.132306",
+      "file_hash": "41a11816",
+      "file_size": 462764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_001_padded.wav@20260417_012949",
+      "file_path": "segments/anis_ayari/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 13.88,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:29:49.133818",
+      "file_hash": "8abe465c",
+      "file_size": 666284,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_002_padded.wav@20260417_012949",
+      "file_path": "segments/anis_ayari/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 12.2,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:29:49.134896",
+      "file_hash": "8cdc30b6",
+      "file_size": 585644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_003_padded.wav@20260417_012949",
+      "file_path": "segments/anis_ayari/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 13.8,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:29:49.135910",
+      "file_hash": "7bb37b04",
+      "file_size": 662444,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_004_padded.wav@20260417_012949",
+      "file_path": "segments/anis_ayari/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 14.92,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:29:49.136955",
+      "file_hash": "61cca266",
+      "file_size": 716204,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_000.mp4@20260417_013534",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Vertical selfie shot. A young bearded man in a black t-shirt, warm indoor ambiance. He starts holding a green book in his right hand and has an open MacBook laptop to his left. ACTION (first ~1 second): he softly closes the MacBook lid with his left hand — the laptop is now closed and sits flat on the surface, its screen no longer visible. SHORTLY AFTER (~2 seconds in): he lowers the green book down out of the main frame so his right hand is free. For the rest of the shot, both hands are free an",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 9.64,
+        "segment_index": 0,
+        "file_size_mb": 2.1
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/anis_ayari/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:35:34.895968",
+      "file_hash": "8d57fb47",
+      "file_size": 2118538,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_000_padded.wav@20260417_014229",
+      "file_path": "segments/anis_ayari/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 9.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:42:29.629287",
+      "file_hash": "41a11816",
+      "file_size": 462764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_001_padded.wav@20260417_014229",
+      "file_path": "segments/anis_ayari/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 13.88,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:42:29.630987",
+      "file_hash": "8abe465c",
+      "file_size": 666284,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_002_padded.wav@20260417_014229",
+      "file_path": "segments/anis_ayari/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 12.2,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:42:29.632378",
+      "file_hash": "8cdc30b6",
+      "file_size": 585644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_003_padded.wav@20260417_014229",
+      "file_path": "segments/anis_ayari/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 13.8,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:42:29.633807",
+      "file_hash": "7bb37b04",
+      "file_size": 662444,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_004_padded.wav@20260417_014229",
+      "file_path": "segments/anis_ayari/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 14.92,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:42:29.635166",
+      "file_hash": "61cca266",
+      "file_size": 716204,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_000.mp4@20260417_014730",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "The young bearded man speaks directly to camera with warm enthusiasm and genuine gratitude. His mouth opens and closes continuously with every syllable of the speech, lips clearly articulating each word, jaw visibly moving, teeth briefly visible. Warm smile throughout, grateful eyes, natural micro-expressions. Slight head nods when emphasizing key moments. Minimal body movement, upper body stable. Static camera, no movement, no zoom, no lateral motion.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 9.64,
+        "segment_index": 0,
+        "file_size_mb": 3.5
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/anis_ayari/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:47:30.378631",
+      "file_hash": "4f707440",
+      "file_size": 3529667,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_000_padded.wav@20260417_015303",
+      "file_path": "segments/anis_ayari/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 9.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:53:03.099727",
+      "file_hash": "41a11816",
+      "file_size": 462764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_001_padded.wav@20260417_015303",
+      "file_path": "segments/anis_ayari/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 13.88,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:53:03.101389",
+      "file_hash": "8abe465c",
+      "file_size": 666284,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_002_padded.wav@20260417_015303",
+      "file_path": "segments/anis_ayari/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 12.2,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:53:03.102633",
+      "file_hash": "8cdc30b6",
+      "file_size": 585644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_003_padded.wav@20260417_015303",
+      "file_path": "segments/anis_ayari/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 13.8,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:53:03.103880",
+      "file_hash": "7bb37b04",
+      "file_size": 662444,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_004_padded.wav@20260417_015303",
+      "file_path": "segments/anis_ayari/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 14.92,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:53:03.105362",
+      "file_hash": "61cca266",
+      "file_size": 716204,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_000.mp4@20260417_015927",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Vertical selfie shot. A young bearded man in his late 20s wearing a plain white t-shirt, with a thin gold chain visible around his neck. Warm indoor background, soft natural lighting. He speaks directly to camera with warm enthusiasm and genuine gratitude. His mouth opens and closes continuously with every syllable of the audio, lips clearly articulating each word, jaw visibly moving, teeth briefly visible when speaking. Warm smile throughout, expressive grateful eyes, natural micro-expressions ",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 9.64,
+        "segment_index": 0,
+        "file_size_mb": 3.6
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/anis_ayari/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T01:59:27.852867",
+      "file_hash": "0181b4c0",
+      "file_size": 3555610,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_001.mp4@20260417_020635",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Vertical selfie shot. A young bearded man in his late 20s wearing a plain white t-shirt, with a thin gold chain visible around his neck. Warm indoor background, soft natural lighting. He speaks directly to camera with warm enthusiasm and genuine gratitude. His mouth opens and closes continuously with every syllable of the audio, lips clearly articulating each word, jaw visibly moving, teeth briefly visible when speaking. Warm smile throughout, expressive grateful eyes, natural micro-expressions ",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 13.88,
+        "segment_index": 1,
+        "file_size_mb": 3.1
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/anis_ayari/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:06:35.274025",
+      "file_hash": "bf3e1282",
+      "file_size": 3070913,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_002.mp4@20260417_021248",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Vertical selfie shot. A young bearded man in his late 20s wearing a plain white t-shirt, with a thin gold chain visible around his neck. Warm indoor background, soft natural lighting. He speaks directly to camera with warm enthusiasm and genuine gratitude. His mouth opens and closes continuously with every syllable of the audio, lips clearly articulating each word, jaw visibly moving, teeth briefly visible when speaking. Warm smile throughout, expressive grateful eyes, natural micro-expressions ",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 12.2,
+        "segment_index": 2,
+        "file_size_mb": 1.9
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/anis_ayari/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:12:48.481947",
+      "file_hash": "2ea6d3db",
+      "file_size": 1911098,
+      "status": "generated",
+      "notes": ""
+    }
+  ],
+  "last_updated": "2026-04-17T02:12:48.481953"
 }

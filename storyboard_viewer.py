@@ -1826,6 +1826,9 @@ def _build_linkedin_section(disco, tracking, script_name) -> str:
                     f'</div>'
                 )
 
+    # Archived versions (global snapshots) — scan cut_segments/_archive/*/
+    archive_html = _build_linkedin_archives_section(disco)
+
     # Assemble
     result = f"""
     <div class="li-header">
@@ -1840,8 +1843,103 @@ def _build_linkedin_section(disco, tracking, script_name) -> str:
     {'<div class="li-section"><div class="li-section-title">Voice Reference</div>' + voiceref_html + '</div>' if voiceref_html else ''}
     {'<div class="li-section"><div class="li-section-title">Cut Segments (' + str(len(cut_data)) + ')</div>' + cut_html + '</div>' if cut_html else ''}
     {'<div class="li-section"><div class="li-section-title">Final Output</div>' + final_html + '</div>' if final_html else ''}
+    {archive_html}
     """
     return result
+
+
+def _build_linkedin_archives_section(disco) -> str:
+    """Render archived LinkedIn project snapshots.
+
+    Convention (LinkedIn-specific, global per-version):
+      - `<speaker>/cut_segments/_archive/<label>/` = snapshot d'une version entière
+        (tts_*.wav + ltx_*.mp4 + depadded_*.mp4 + lastframes + segments.json)
+      - Un fichier plat `_archive/segments_YYYYMMDD.json` = snapshot segmentation seule
+      - Un fichier plat `_archive/<asset>_pre_vN.<ext>` = asset pré-version N
+
+    Contrairement au versioning fruit (per-asset A/B/C), ici chaque snapshot est
+    GLOBAL : tous les assets liés à cette version vont ensemble (segment count
+    peut différer entre versions → pas comparable asset-par-asset).
+    """
+    archive_root = disco.assets_dir / "cut_segments" / "_archive"
+    if not archive_root.exists():
+        return ""
+
+    blocks: list[str] = []
+
+    # Subdirs = full version snapshots
+    subdirs = sorted([d for d in archive_root.iterdir() if d.is_dir()])
+    for vdir in subdirs:
+        label = vdir.name
+        files = sorted(vdir.iterdir())
+        n_tts = sum(1 for f in files if f.name.startswith("tts_") and f.suffix == ".wav" and "padded" not in f.name)
+        n_ltx = sum(1 for f in files if f.name.startswith("ltx_") and f.suffix == ".mp4")
+        n_depad = sum(1 for f in files if f.name.startswith("depadded_") and f.suffix == ".mp4")
+        segs_json = vdir / "segments.json"
+        segs_rel = os.path.relpath(segs_json, ROOT) if segs_json.exists() else ""
+
+        # One row per main MP4 for playback
+        mp4s = [f for f in files if f.suffix == ".mp4"]
+        mp4_rows = ""
+        for mp in mp4s[:8]:
+            rel = os.path.relpath(mp, ROOT)
+            mp4_rows += (
+                f'<div class="li-asset-row li-video-row">'
+                f'<span class="li-asset-name">{mp.name}</span>'
+                f'<video controls preload="none" src="/{rel}" class="li-video-inline"></video>'
+                f'<span class="li-date">{_file_date(mp)}</span>'
+                f'</div>'
+            )
+
+        segs_preview = ""
+        if segs_json.exists():
+            try:
+                segs_data = json.loads(segs_json.read_text(encoding="utf-8"))
+                segs_preview = f'<div class="li-archive-segs"><a href="/{segs_rel}" target="_blank">segments.json</a> ({len(segs_data)} segments)</div>'
+            except Exception:
+                pass
+
+        blocks.append(f"""
+        <details class="li-archive-version" style="margin:8px 0;padding:10px;background:#0d1117;border:1px solid #30363d;border-radius:6px;">
+          <summary style="cursor:pointer;color:#8b949e;font-size:0.85em;">
+            📦 <strong>{label}</strong> — {n_tts} TTS, {n_ltx} LTX, {n_depad} depadded, {len(files)} files total
+          </summary>
+          <div style="margin-top:8px;">
+            {segs_preview}
+            {mp4_rows if mp4_rows else '<div style="color:#6e7681;font-size:0.75em;padding:4px 0;">Aucun MP4 lisible dans ce snapshot</div>'}
+          </div>
+        </details>""")
+
+    # Flat files = partial archives
+    flat_files = sorted([f for f in archive_root.iterdir() if f.is_file()])
+    if flat_files:
+        flat_rows = ""
+        for f in flat_files:
+            rel = os.path.relpath(f, ROOT)
+            flat_rows += (
+                f'<div class="li-asset-row" style="font-size:0.75em;">'
+                f'<a href="/{rel}" target="_blank">{f.name}</a> '
+                f'<span class="li-dur">{f.stat().st_size // 1024} KB</span> '
+                f'<span class="li-date">{_file_date(f)}</span>'
+                f'</div>'
+            )
+        blocks.append(f"""
+        <details class="li-archive-version" style="margin:8px 0;padding:10px;background:#0d1117;border:1px solid #30363d;border-radius:6px;">
+          <summary style="cursor:pointer;color:#8b949e;font-size:0.85em;">
+            🗂️ Fichiers archivés plats ({len(flat_files)} files)
+          </summary>
+          <div style="margin-top:8px;">{flat_rows}</div>
+        </details>""")
+
+    if not blocks:
+        return ""
+
+    return (
+        '<div class="li-section">'
+        '<div class="li-section-title">Versions archivées (snapshots globaux)</div>'
+        + "".join(blocks) +
+        '</div>'
+    )
 
 
 # ═══════════════════════════════════════════════════════════════════════

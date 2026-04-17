@@ -1,0 +1,27 @@
+{
+  "validated": true,
+  "date": "2026-03-31",
+  "project": "julien_song",
+  "tts": {
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "method": "generate_voice_clone",
+    "clone_mode": "x_vector",
+    "ref_audio": "voice_reference.wav (37.3s, Demucs from YouTube short)",
+    "language": "French",
+    "temperature": 0.9,
+    "repetition_penalty": 1.05,
+    "seed": 42,
+    "audio_pad_seconds": 1.0,
+    "output_duration_s": 31.8,
+    "padded_duration_s": 32.8
+  },
+  "ltx": {
+    "workflow": "CC1_copy_and_present.json",
+    "image": "selfie_ltx.png (1000x624, original landscape)",
+    "dimensions": "1000x624",
+    "fps": 30,
+    "prompt": "The man is talking, giving a speech to camera. His mouth opens wide and closes rhythmically as he pronounces words, jaw moving up and down, lips forming syllables. His facial expression shifts between serious and warm. Slight head nods when emphasizing points. Minimal body movement, focused on face and mouth. Static camera, no movement, no zoom, no lateral motion."
+  },
+  "output": "julien_song_qwen3clone.mp4",
+  "notes": "Validated by user. 1-pass, no segmentation. Qwen3 Base clone x-vector mode."
+}
