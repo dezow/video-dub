@@ -1945,7 +1945,3163 @@
       "file_size": 1911098,
       "status": "generated",
       "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_003.mp4@20260417_022022",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_003.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Vertical selfie shot. A young bearded man in his late 20s wearing a plain white t-shirt, with a thin gold chain visible around his neck. Warm indoor background, soft natural lighting. He speaks directly to camera with warm enthusiasm and genuine gratitude. His mouth opens and closes continuously with every syllable of the audio, lips clearly articulating each word, jaw visibly moving, teeth briefly visible when speaking. Warm smile throughout, expressive grateful eyes, natural micro-expressions ",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 13.8,
+        "segment_index": 3,
+        "file_size_mb": 2.2
+      },
+      "sources": [
+        "ltx_002_lastframe.png",
+        "segments/anis_ayari/cut_segments/tts_003_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:20:22.875235",
+      "file_hash": "dfc4bc6b",
+      "file_size": 2182628,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_004.mp4@20260417_022754",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_004.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Vertical selfie shot. A young bearded man in his late 20s wearing a plain white t-shirt, with a thin gold chain visible around his neck. Warm indoor background, soft natural lighting. He speaks directly to camera with warm enthusiasm and genuine gratitude. His mouth opens and closes continuously with every syllable of the audio, lips clearly articulating each word, jaw visibly moving, teeth briefly visible when speaking. Warm smile throughout, expressive grateful eyes, natural micro-expressions ",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 14.92,
+        "segment_index": 4,
+        "file_size_mb": 2.2
+      },
+      "sources": [
+        "ltx_003_lastframe.png",
+        "segments/anis_ayari/cut_segments/tts_004_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:27:54.341542",
+      "file_hash": "1b8045ee",
+      "file_size": 2237400,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/depadded_000.mp4@20260417_022755",
+      "file_path": "segments/anis_ayari/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:27:55.573758",
+      "file_hash": "366ae8c0",
+      "file_size": 5089362,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/depadded_001.mp4@20260417_022756",
+      "file_path": "segments/anis_ayari/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:27:56.526622",
+      "file_hash": "cea7a284",
+      "file_size": 4192934,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/depadded_002.mp4@20260417_022757",
+      "file_path": "segments/anis_ayari/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:27:57.337305",
+      "file_hash": "4e978bdd",
+      "file_size": 2604585,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/depadded_003.mp4@20260417_022758",
+      "file_path": "segments/anis_ayari/cut_segments/depadded_003.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/ltx_003.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:27:58.252601",
+      "file_hash": "a453996a",
+      "file_size": 3172165,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/depadded_004.mp4@20260417_022759",
+      "file_path": "segments/anis_ayari/cut_segments/depadded_004.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/ltx_004.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:27:59.227107",
+      "file_hash": "f6117dc5",
+      "file_size": 3172651,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/anis_ayari_cut.mp4@20260417_022803",
+      "file_path": "output/anis_ayari_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 59.034,
+        "num_segments": 5,
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/depadded_000.mp4",
+        "segments/anis_ayari/cut_segments/depadded_001.mp4",
+        "segments/anis_ayari/cut_segments/depadded_002.mp4",
+        "segments/anis_ayari/cut_segments/depadded_003.mp4",
+        "segments/anis_ayari/cut_segments/depadded_004.mp4",
+        "segments/anis_ayari/cut_segments/tts_000.wav",
+        "segments/anis_ayari/cut_segments/tts_001.wav",
+        "segments/anis_ayari/cut_segments/tts_002.wav",
+        "segments/anis_ayari/cut_segments/tts_003.wav",
+        "segments/anis_ayari/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:28:03.766290",
+      "file_hash": "ff93f2a7",
+      "file_size": 18135482,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_000_padded.wav@20260417_022924",
+      "file_path": "segments/anis_ayari/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 9.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:29:24.913757",
+      "file_hash": "41a11816",
+      "file_size": 462764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_001_padded.wav@20260417_022924",
+      "file_path": "segments/anis_ayari/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 13.88,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:29:24.915629",
+      "file_hash": "8abe465c",
+      "file_size": 666284,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_002_padded.wav@20260417_022924",
+      "file_path": "segments/anis_ayari/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 12.2,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:29:24.917243",
+      "file_hash": "8cdc30b6",
+      "file_size": 585644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_003_padded.wav@20260417_022924",
+      "file_path": "segments/anis_ayari/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 13.8,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:29:24.918896",
+      "file_hash": "7bb37b04",
+      "file_size": 662444,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/tts_004_padded.wav@20260417_022924",
+      "file_path": "segments/anis_ayari/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 14.92,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:29:24.920427",
+      "file_hash": "61cca266",
+      "file_size": 716204,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_000.mp4@20260417_023416",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up selfie of a young bearded man in a white crewneck t-shirt with a thin gold necklace. Candid speaking expression as if mid-conversation, lips moving continuously with every syllable of the speech, teeth briefly visible, eyes warm and engaged. Occasional small smile. Natural indoor lighting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 9.64,
+        "segment_index": 0,
+        "file_size_mb": 3.5
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/anis_ayari/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:34:16.540212",
+      "file_hash": "bf748aa3",
+      "file_size": 3522712,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_001.mp4@20260417_024059",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up selfie of a young bearded man in a white crewneck t-shirt with a thin gold necklace. Candid speaking expression as if mid-conversation, lips moving continuously with every syllable of the speech, teeth briefly visible, eyes warm and engaged. Occasional small smile. Natural indoor lighting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 13.88,
+        "segment_index": 1,
+        "file_size_mb": 3.3
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/anis_ayari/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:40:59.916744",
+      "file_hash": "4564b52f",
+      "file_size": 3250445,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_002.mp4@20260417_024700",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up selfie of a young bearded man in a white crewneck t-shirt with a thin gold necklace. Candid speaking expression as if mid-conversation, lips moving continuously with every syllable of the speech, teeth briefly visible, eyes warm and engaged. Occasional small smile. Natural indoor lighting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 12.2,
+        "segment_index": 2,
+        "file_size_mb": 2.8
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/anis_ayari/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:47:00.868206",
+      "file_hash": "5e4aae90",
+      "file_size": 2801164,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_003.mp4@20260417_025326",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_003.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up selfie of a young bearded man in a white crewneck t-shirt with a thin gold necklace. Candid speaking expression as if mid-conversation, lips moving continuously with every syllable of the speech, teeth briefly visible, eyes warm and engaged. Occasional small smile. Natural indoor lighting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 13.8,
+        "segment_index": 3,
+        "file_size_mb": 2.5
+      },
+      "sources": [
+        "ltx_002_lastframe.png",
+        "segments/anis_ayari/cut_segments/tts_003_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T02:53:26.230741",
+      "file_hash": "d4280cb1",
+      "file_size": 2513973,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/ltx_004.mp4@20260417_030033",
+      "file_path": "segments/anis_ayari/cut_segments/ltx_004.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up selfie of a young bearded man in a white crewneck t-shirt with a thin gold necklace. Candid speaking expression as if mid-conversation, lips moving continuously with every syllable of the speech, teeth briefly visible, eyes warm and engaged. Occasional small smile. Natural indoor lighting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 960,
+        "fps": 30,
+        "duration": 14.92,
+        "segment_index": 4,
+        "file_size_mb": 1.9
+      },
+      "sources": [
+        "ltx_003_lastframe.png",
+        "segments/anis_ayari/cut_segments/tts_004_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:00:33.761439",
+      "file_hash": "382be8a3",
+      "file_size": 1884718,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/depadded_000.mp4@20260417_030035",
+      "file_path": "segments/anis_ayari/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:00:35.173349",
+      "file_hash": "4eb34bda",
+      "file_size": 5189798,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/depadded_001.mp4@20260417_030036",
+      "file_path": "segments/anis_ayari/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:00:36.137445",
+      "file_hash": "32059613",
+      "file_size": 4473633,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/depadded_002.mp4@20260417_030037",
+      "file_path": "segments/anis_ayari/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:00:37.043177",
+      "file_hash": "43d3b486",
+      "file_size": 3913836,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/depadded_003.mp4@20260417_030038",
+      "file_path": "segments/anis_ayari/cut_segments/depadded_003.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/ltx_003.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:00:38.022027",
+      "file_hash": "2cc4da1f",
+      "file_size": 3754548,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/anis_ayari/cut_segments/depadded_004.mp4@20260417_030038",
+      "file_path": "segments/anis_ayari/cut_segments/depadded_004.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/ltx_004.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:00:38.975232",
+      "file_hash": "43e8dc9b",
+      "file_size": 3115380,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/anis_ayari_cut.mp4@20260417_030043",
+      "file_path": "output/anis_ayari_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 60.091,
+        "num_segments": 5,
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/anis_ayari/cut_segments/depadded_000.mp4",
+        "segments/anis_ayari/cut_segments/depadded_001.mp4",
+        "segments/anis_ayari/cut_segments/depadded_002.mp4",
+        "segments/anis_ayari/cut_segments/depadded_003.mp4",
+        "segments/anis_ayari/cut_segments/depadded_004.mp4",
+        "segments/anis_ayari/cut_segments/tts_000.wav",
+        "segments/anis_ayari/cut_segments/tts_001.wav",
+        "segments/anis_ayari/cut_segments/tts_002.wav",
+        "segments/anis_ayari/cut_segments/tts_003.wav",
+        "segments/anis_ayari/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:00:43.673613",
+      "file_hash": "66bb4780",
+      "file_size": 20366884,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_000_padded.wav@20260417_030635",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 13.86,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:06:35.631707",
+      "file_hash": "3cf0916e",
+      "file_size": 665324,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_001_padded.wav@20260417_030635",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 22.68,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:06:35.648368",
+      "file_hash": "01a3ef8a",
+      "file_size": 1088684,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_002_padded.wav@20260417_030635",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 18.99,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:06:35.650624",
+      "file_hash": "f06383c8",
+      "file_size": 911564,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_000_padded.wav@20260417_032314",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 13.86,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:23:14.521766",
+      "file_hash": "3cf0916e",
+      "file_size": 665324,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_001_padded.wav@20260417_032314",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 22.68,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:23:14.526412",
+      "file_hash": "01a3ef8a",
+      "file_size": 1088684,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_002_padded.wav@20260417_032314",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "duration": 18.99,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:23:14.529705",
+      "file_hash": "f06383c8",
+      "file_size": 911564,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/ltx_000.mp4@20260417_033106",
+      "file_path": "segments/mounir_laggoune/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a man speaking to camera with focused determination, delivering his message clearly. His mouth moves precisely with each word, lips forming every syllable, jaw visibly moving. Eyebrows raise briefly on emphasis, subtle nod when making a point. Natural corporate setting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 800,
+        "height": 1024,
+        "fps": 30,
+        "duration": 13.86,
+        "segment_index": 0,
+        "file_size_mb": 2.3
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/mounir_laggoune/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:31:06.467721",
+      "file_hash": "a058ca4d",
+      "file_size": 2283998,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/ltx_001.mp4@20260417_034514",
+      "file_path": "segments/mounir_laggoune/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a man speaking to camera with focused determination, delivering his message clearly. His mouth moves precisely with each word, lips forming every syllable, jaw visibly moving. Eyebrows raise briefly on emphasis, subtle nod when making a point. Natural corporate setting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 800,
+        "height": 1024,
+        "fps": 30,
+        "duration": 22.68,
+        "segment_index": 1,
+        "file_size_mb": 3.4
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/mounir_laggoune/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:45:14.715214",
+      "file_hash": "40047c86",
+      "file_size": 3398238,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/ltx_002.mp4@20260417_035652",
+      "file_path": "segments/mounir_laggoune/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a man speaking to camera with focused determination, delivering his message clearly. His mouth moves precisely with each word, lips forming every syllable, jaw visibly moving. Eyebrows raise briefly on emphasis, subtle nod when making a point. Natural corporate setting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 800,
+        "height": 1024,
+        "fps": 30,
+        "duration": 18.99,
+        "segment_index": 2,
+        "file_size_mb": 3.2
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/mounir_laggoune/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:56:52.719753",
+      "file_hash": "a75e233a",
+      "file_size": 3166918,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/depadded_000.mp4@20260417_035654",
+      "file_path": "segments/mounir_laggoune/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:56:54.332899",
+      "file_hash": "f4a981a6",
+      "file_size": 3534980,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/depadded_001.mp4@20260417_035655",
+      "file_path": "segments/mounir_laggoune/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:56:55.698859",
+      "file_hash": "f85b7211",
+      "file_size": 4920133,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/depadded_002.mp4@20260417_035656",
+      "file_path": "segments/mounir_laggoune/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:56:56.898819",
+      "file_hash": "248ce8f9",
+      "file_size": 4680488,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/mounir_laggoune_cut.mp4@20260417_035700",
+      "file_path": "output/mounir_laggoune_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 52.391,
+        "num_segments": 3,
+        "pad_start": 0.5,
+        "pad_end": 0.5,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/depadded_000.mp4",
+        "segments/mounir_laggoune/cut_segments/depadded_001.mp4",
+        "segments/mounir_laggoune/cut_segments/depadded_002.mp4",
+        "segments/mounir_laggoune/cut_segments/tts_000.wav",
+        "segments/mounir_laggoune/cut_segments/tts_001.wav",
+        "segments/mounir_laggoune/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T03:57:00.640951",
+      "file_hash": "fb3a01c7",
+      "file_size": 13200350,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_000.wav@20260417_040536",
+      "file_path": "segments/lucie_finet/cut_segments/tts_000.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Le Choiseul 100 distingue celles et ceux qui construisent l'économie de demain. Je suis fière d'en faire partie et honorée d'y représenter La French Tech.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 7.6,
+        "segment_index": 0
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:05:36.011316",
+      "file_hash": "7de138b0",
+      "file_size": 364844,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_001.wav@20260417_040547",
+      "file_path": "segments/lucie_finet/cut_segments/tts_001.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Ce collectif qui construit la France de demain : des entrepreneurs qui prennent des risques.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 4.56,
+        "segment_index": 1
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:05:47.250524",
+      "file_hash": "39e93dc9",
+      "file_size": 218924,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_002.wav@20260417_040600",
+      "file_path": "segments/lucie_finet/cut_segments/tts_002.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Des investisseurs qui y croient, des chercheurs qui repoussent les limites. Des hommes et femmes qui font vivre l'innovation partout sur le territoire.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 7.6,
+        "segment_index": 2
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:06:00.548628",
+      "file_hash": "a1c1941e",
+      "file_size": 364844,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_003.wav@20260417_040613",
+      "file_path": "segments/lucie_finet/cut_segments/tts_003.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Ensemble ils transforment concrètement notre économie. Dans la santé, l'énergie, l'industrie, l'intelligence artificielle.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 6.48,
+        "segment_index": 3
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:06:13.018822",
+      "file_hash": "7a797dcb",
+      "file_size": 311084,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_004.wav@20260417_040626",
+      "file_path": "segments/lucie_finet/cut_segments/tts_004.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Ils démontrent que l'excellence française sait se réinventer. Un grand grand merci à l'Institut Choiseul pour cette reconnaissance.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 7.36,
+        "segment_index": 4
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:06:26.083508",
+      "file_hash": "fe886b69",
+      "file_size": 353324,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_005.wav@20260417_040638",
+      "file_path": "segments/lucie_finet/cut_segments/tts_005.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Et à Julie Huguet, Jérôme Gazzano, Orianne Chenain et Thomas Courbe pour leur confiance au quotidien.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 5.52,
+        "segment_index": 5
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:06:38.240246",
+      "file_hash": "69e24f9b",
+      "file_size": 265004,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_000_padded.wav@20260417_040638",
+      "file_path": "segments/lucie_finet/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 8.2,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:06:38.250906",
+      "file_hash": "32198554",
+      "file_size": 393644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_001_padded.wav@20260417_040638",
+      "file_path": "segments/lucie_finet/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 5.16,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:06:38.256871",
+      "file_hash": "16514cc8",
+      "file_size": 247724,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_002_padded.wav@20260417_040638",
+      "file_path": "segments/lucie_finet/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 8.2,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:06:38.266023",
+      "file_hash": "32198554",
+      "file_size": 393644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_003_padded.wav@20260417_040638",
+      "file_path": "segments/lucie_finet/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 7.08,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:06:38.274452",
+      "file_hash": "ef7ac184",
+      "file_size": 339884,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_004_padded.wav@20260417_040638",
+      "file_path": "segments/lucie_finet/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 7.96,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:06:38.281917",
+      "file_hash": "66659ab5",
+      "file_size": 382124,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_005_padded.wav@20260417_040638",
+      "file_path": "segments/lucie_finet/cut_segments/tts_005_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 6.12,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_005.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:06:38.288954",
+      "file_hash": "956c8495",
+      "file_size": 293804,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_000_padded.wav@20260417_040926",
+      "file_path": "segments/lucie_finet/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 8.2,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:09:26.079142",
+      "file_hash": "32198554",
+      "file_size": 393644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_001_padded.wav@20260417_040926",
+      "file_path": "segments/lucie_finet/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 5.16,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:09:26.081024",
+      "file_hash": "16514cc8",
+      "file_size": 247724,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_002_padded.wav@20260417_040926",
+      "file_path": "segments/lucie_finet/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 8.2,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:09:26.086243",
+      "file_hash": "32198554",
+      "file_size": 393644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_003_padded.wav@20260417_040926",
+      "file_path": "segments/lucie_finet/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 7.08,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:09:26.088808",
+      "file_hash": "ef7ac184",
+      "file_size": 339884,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_004_padded.wav@20260417_040926",
+      "file_path": "segments/lucie_finet/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 7.96,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:09:26.090469",
+      "file_hash": "66659ab5",
+      "file_size": 382124,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_005_padded.wav@20260417_040926",
+      "file_path": "segments/lucie_finet/cut_segments/tts_005_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 6.12,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_005.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:09:26.092115",
+      "file_hash": "956c8495",
+      "file_size": 293804,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_000.mp4@20260417_041220",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape shot of a woman in her 40s with short dark bob hair, wearing a green olive cardigan over an off-white top, thin gold necklace. Conference/gala ambiance with dark sparkling bokeh background. ACTION (first ~1 second): she gently turns her head from a three-quarter side view toward the camera and settles her gaze directly on the camera lens, expression shifting from polite conference smile to warm engaged attention. REST OF THE SHOT: she speaks directly to camera with composed professiona",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 8.2,
+        "segment_index": 0,
+        "file_size_mb": 0.7
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/lucie_finet/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:12:20.660234",
+      "file_hash": "9bd1a075",
+      "file_size": 674837,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_001.mp4@20260417_041342",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape shot of a woman in her 40s with short dark bob hair, wearing a green olive cardigan over an off-white top, thin gold necklace. Conference/gala ambiance with dark sparkling bokeh background. ACTION (first ~1 second): she gently turns her head from a three-quarter side view toward the camera and settles her gaze directly on the camera lens, expression shifting from polite conference smile to warm engaged attention. REST OF THE SHOT: she speaks directly to camera with composed professiona",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 5.16,
+        "segment_index": 1,
+        "file_size_mb": 0.4
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/lucie_finet/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:13:42.673072",
+      "file_hash": "d181a097",
+      "file_size": 431145,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_002.mp4@20260417_041534",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape shot of a woman in her 40s with short dark bob hair, wearing a green olive cardigan over an off-white top, thin gold necklace. Conference/gala ambiance with dark sparkling bokeh background. ACTION (first ~1 second): she gently turns her head from a three-quarter side view toward the camera and settles her gaze directly on the camera lens, expression shifting from polite conference smile to warm engaged attention. REST OF THE SHOT: she speaks directly to camera with composed professiona",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 8.2,
+        "segment_index": 2,
+        "file_size_mb": 0.7
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/lucie_finet/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:15:34.376591",
+      "file_hash": "23f7b0d1",
+      "file_size": 659968,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_003.mp4@20260417_041705",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_003.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape shot of a woman in her 40s with short dark bob hair, wearing a green olive cardigan over an off-white top, thin gold necklace. Conference/gala ambiance with dark sparkling bokeh background. ACTION (first ~1 second): she gently turns her head from a three-quarter side view toward the camera and settles her gaze directly on the camera lens, expression shifting from polite conference smile to warm engaged attention. REST OF THE SHOT: she speaks directly to camera with composed professiona",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 7.08,
+        "segment_index": 3,
+        "file_size_mb": 0.5
+      },
+      "sources": [
+        "ltx_002_lastframe.png",
+        "segments/lucie_finet/cut_segments/tts_003_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:17:05.030630",
+      "file_hash": "35673ca7",
+      "file_size": 485455,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_004.mp4@20260417_041841",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_004.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape shot of a woman in her 40s with short dark bob hair, wearing a green olive cardigan over an off-white top, thin gold necklace. Conference/gala ambiance with dark sparkling bokeh background. ACTION (first ~1 second): she gently turns her head from a three-quarter side view toward the camera and settles her gaze directly on the camera lens, expression shifting from polite conference smile to warm engaged attention. REST OF THE SHOT: she speaks directly to camera with composed professiona",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 7.96,
+        "segment_index": 4,
+        "file_size_mb": 0.7
+      },
+      "sources": [
+        "ltx_003_lastframe.png",
+        "segments/lucie_finet/cut_segments/tts_004_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:18:41.557415",
+      "file_hash": "fe305149",
+      "file_size": 748342,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_005.mp4@20260417_042000",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_005.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape shot of a woman in her 40s with short dark bob hair, wearing a green olive cardigan over an off-white top, thin gold necklace. Conference/gala ambiance with dark sparkling bokeh background. ACTION (first ~1 second): she gently turns her head from a three-quarter side view toward the camera and settles her gaze directly on the camera lens, expression shifting from polite conference smile to warm engaged attention. REST OF THE SHOT: she speaks directly to camera with composed professiona",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 6.12,
+        "segment_index": 5,
+        "file_size_mb": 0.6
+      },
+      "sources": [
+        "ltx_004_lastframe.png",
+        "segments/lucie_finet/cut_segments/tts_005_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:20:00.016888",
+      "file_hash": "e47bc293",
+      "file_size": 626826,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_000.mp4@20260417_042000",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:20:00.703558",
+      "file_hash": "8e0cda1e",
+      "file_size": 923925,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_001.mp4@20260417_042001",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:20:01.063722",
+      "file_hash": "b7205c7e",
+      "file_size": 576987,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_002.mp4@20260417_042001",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:20:01.568450",
+      "file_hash": "4ba61818",
+      "file_size": 873898,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_003.mp4@20260417_042002",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_003.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_003.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:20:02.068963",
+      "file_hash": "0ff2c93b",
+      "file_size": 594659,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_004.mp4@20260417_042002",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_004.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_004.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:20:02.555094",
+      "file_hash": "087d4051",
+      "file_size": 1045690,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_005.mp4@20260417_042002",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_005.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_005.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:20:02.998600",
+      "file_hash": "eeb43b84",
+      "file_size": 840886,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/lucie_finet_cut.mp4@20260417_042005",
+      "file_path": "output/lucie_finet_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 38.358,
+        "num_segments": 6,
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/depadded_000.mp4",
+        "segments/lucie_finet/cut_segments/depadded_001.mp4",
+        "segments/lucie_finet/cut_segments/depadded_002.mp4",
+        "segments/lucie_finet/cut_segments/depadded_003.mp4",
+        "segments/lucie_finet/cut_segments/depadded_004.mp4",
+        "segments/lucie_finet/cut_segments/depadded_005.mp4",
+        "segments/lucie_finet/cut_segments/tts_000.wav",
+        "segments/lucie_finet/cut_segments/tts_001.wav",
+        "segments/lucie_finet/cut_segments/tts_002.wav",
+        "segments/lucie_finet/cut_segments/tts_003.wav",
+        "segments/lucie_finet/cut_segments/tts_004.wav",
+        "segments/lucie_finet/cut_segments/tts_005.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:20:05.871655",
+      "file_hash": "c57b9c68",
+      "file_size": 4816909,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_000_padded.wav@20260417_042221",
+      "file_path": "segments/lucie_finet/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 8.2,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:22:21.209113",
+      "file_hash": "32198554",
+      "file_size": 393644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_001_padded.wav@20260417_042221",
+      "file_path": "segments/lucie_finet/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 5.16,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:22:21.212113",
+      "file_hash": "16514cc8",
+      "file_size": 247724,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_002_padded.wav@20260417_042221",
+      "file_path": "segments/lucie_finet/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 8.2,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:22:21.214772",
+      "file_hash": "32198554",
+      "file_size": 393644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_003_padded.wav@20260417_042221",
+      "file_path": "segments/lucie_finet/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 7.08,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:22:21.216592",
+      "file_hash": "ef7ac184",
+      "file_size": 339884,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_004_padded.wav@20260417_042221",
+      "file_path": "segments/lucie_finet/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 7.96,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:22:21.218446",
+      "file_hash": "66659ab5",
+      "file_size": 382124,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_005_padded.wav@20260417_042221",
+      "file_path": "segments/lucie_finet/cut_segments/tts_005_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 6.12,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_005.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:22:21.220275",
+      "file_hash": "956c8495",
+      "file_size": 293804,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_000.mp4@20260417_042357",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up landscape portrait. A woman with short dark bob hair, olive green cardigan, thin gold necklace, smiling warmly at camera. Speaks naturally and engagingly, lips moving with each word, jaw visibly active, brief eye sparkles when emphasizing gratitude. Slight nod on key moments. Professional indoor setting. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 8.2,
+        "segment_index": 0,
+        "file_size_mb": 0.7
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/lucie_finet/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:23:57.520712",
+      "file_hash": "e44122b1",
+      "file_size": 671921,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_001.mp4@20260417_042516",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up landscape portrait. A woman with short dark bob hair, olive green cardigan, thin gold necklace, smiling warmly at camera. Speaks naturally and engagingly, lips moving with each word, jaw visibly active, brief eye sparkles when emphasizing gratitude. Slight nod on key moments. Professional indoor setting. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 5.16,
+        "segment_index": 1,
+        "file_size_mb": 0.4
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/lucie_finet/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:25:16.078487",
+      "file_hash": "7442d3c2",
+      "file_size": 422192,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_002.mp4@20260417_042655",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up landscape portrait. A woman with short dark bob hair, olive green cardigan, thin gold necklace, smiling warmly at camera. Speaks naturally and engagingly, lips moving with each word, jaw visibly active, brief eye sparkles when emphasizing gratitude. Slight nod on key moments. Professional indoor setting. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 8.2,
+        "segment_index": 2,
+        "file_size_mb": 0.7
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/lucie_finet/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:26:55.563028",
+      "file_hash": "f42fe8fa",
+      "file_size": 658414,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_003.mp4@20260417_042832",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_003.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up landscape portrait. A woman with short dark bob hair, olive green cardigan, thin gold necklace, smiling warmly at camera. Speaks naturally and engagingly, lips moving with each word, jaw visibly active, brief eye sparkles when emphasizing gratitude. Slight nod on key moments. Professional indoor setting. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 7.08,
+        "segment_index": 3,
+        "file_size_mb": 0.5
+      },
+      "sources": [
+        "ltx_002_lastframe.png",
+        "segments/lucie_finet/cut_segments/tts_003_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:28:32.479620",
+      "file_hash": "9fe4cb0a",
+      "file_size": 486542,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_004.mp4@20260417_043005",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_004.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up landscape portrait. A woman with short dark bob hair, olive green cardigan, thin gold necklace, smiling warmly at camera. Speaks naturally and engagingly, lips moving with each word, jaw visibly active, brief eye sparkles when emphasizing gratitude. Slight nod on key moments. Professional indoor setting. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 7.96,
+        "segment_index": 4,
+        "file_size_mb": 0.6
+      },
+      "sources": [
+        "ltx_003_lastframe.png",
+        "segments/lucie_finet/cut_segments/tts_004_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:30:05.993529",
+      "file_hash": "650b9b0a",
+      "file_size": 633466,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_005.mp4@20260417_043124",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_005.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up landscape portrait. A woman with short dark bob hair, olive green cardigan, thin gold necklace, smiling warmly at camera. Speaks naturally and engagingly, lips moving with each word, jaw visibly active, brief eye sparkles when emphasizing gratitude. Slight nod on key moments. Professional indoor setting. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 6.12,
+        "segment_index": 5,
+        "file_size_mb": 0.4
+      },
+      "sources": [
+        "ltx_004_lastframe.png",
+        "segments/lucie_finet/cut_segments/tts_005_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:31:24.444172",
+      "file_hash": "9d92b33f",
+      "file_size": 449779,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_000.mp4@20260417_043125",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:31:25.050758",
+      "file_hash": "813631f8",
+      "file_size": 922984,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_001.mp4@20260417_043125",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:31:25.418946",
+      "file_hash": "62a7bb9a",
+      "file_size": 553057,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_002.mp4@20260417_043125",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:31:25.900813",
+      "file_hash": "be69b43b",
+      "file_size": 836536,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_003.mp4@20260417_043126",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_003.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_003.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:31:26.316122",
+      "file_hash": "613d7af7",
+      "file_size": 661056,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_004.mp4@20260417_043126",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_004.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_004.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:31:26.789184",
+      "file_hash": "a11b0151",
+      "file_size": 820350,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_005.mp4@20260417_043127",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_005.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_005.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:31:27.204385",
+      "file_hash": "8e95bce0",
+      "file_size": 577859,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/lucie_finet_cut.mp4@20260417_043129",
+      "file_path": "output/lucie_finet_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 38.358,
+        "num_segments": 6,
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/depadded_000.mp4",
+        "segments/lucie_finet/cut_segments/depadded_001.mp4",
+        "segments/lucie_finet/cut_segments/depadded_002.mp4",
+        "segments/lucie_finet/cut_segments/depadded_003.mp4",
+        "segments/lucie_finet/cut_segments/depadded_004.mp4",
+        "segments/lucie_finet/cut_segments/depadded_005.mp4",
+        "segments/lucie_finet/cut_segments/tts_000.wav",
+        "segments/lucie_finet/cut_segments/tts_001.wav",
+        "segments/lucie_finet/cut_segments/tts_002.wav",
+        "segments/lucie_finet/cut_segments/tts_003.wav",
+        "segments/lucie_finet/cut_segments/tts_004.wav",
+        "segments/lucie_finet/cut_segments/tts_005.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:31:29.976355",
+      "file_hash": "e2601c0c",
+      "file_size": 4321566,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_000.wav@20260417_043559",
+      "file_path": "segments/patrice_caine/cut_segments/tts_000.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Il y a urgence à agir. Le décrochage en mathématiques n'est pas un simple sujet académique.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 5.36,
+        "segment_index": 0
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:35:59.157897",
+      "file_hash": "6ec8c985",
+      "file_size": 257324,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_001.wav@20260417_043615",
+      "file_path": "segments/patrice_caine/cut_segments/tts_001.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "C'est un enjeu stratégique pour notre pays. Moins de scientifiques, moins d'ingénieurs, moins de techniciens : à terme, c'est notre capacité à innover, à industrialiser et à maîtriser nos technologies qui est en jeu.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 12.32,
+        "segment_index": 1
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:36:15.471868",
+      "file_hash": "e501334e",
+      "file_size": 591404,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_002.wav@20260417_043628",
+      "file_path": "segments/patrice_caine/cut_segments/tts_002.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Dans un monde où les équilibres se recomposent, renoncer à l'excellence scientifique, c'est prendre le risque de perdre la maîtrise de notre destin.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 6.64,
+        "segment_index": 2
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:36:28.031066",
+      "file_hash": "c28cca32",
+      "file_size": 318764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_003.wav@20260417_043640",
+      "file_path": "segments/patrice_caine/cut_segments/tts_003.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Le futur n'est jamais écrit. Des solutions existent, mais elles requièrent un engagement collectif et une détermination claire.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 6.24,
+        "segment_index": 3
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:36:40.241790",
+      "file_hash": "fdd56654",
+      "file_size": 299564,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_004.wav@20260417_043655",
+      "file_path": "segments/patrice_caine/cut_segments/tts_004.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Adapter la façon d'enseigner en partant du concret pour s'amuser en faisant des mathématiques, soutenir les vocations et valoriser les enseignants. J'y reviens dans une interview avec Frédéric Gouaillard pour Le Parisien.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 10.48,
+        "segment_index": 4
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:36:55.246504",
+      "file_hash": "d94a1cdf",
+      "file_size": 503084,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_000_padded.wav@20260417_043655",
+      "file_path": "segments/patrice_caine/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 5.96,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:36:55.258828",
+      "file_hash": "c77b0d00",
+      "file_size": 286124,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_001_padded.wav@20260417_043655",
+      "file_path": "segments/patrice_caine/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 12.92,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:36:55.272356",
+      "file_hash": "ba32aed5",
+      "file_size": 620204,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_002_padded.wav@20260417_043655",
+      "file_path": "segments/patrice_caine/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 7.24,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:36:55.302985",
+      "file_hash": "6d056a32",
+      "file_size": 347564,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_003_padded.wav@20260417_043655",
+      "file_path": "segments/patrice_caine/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 6.84,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:36:55.314932",
+      "file_hash": "1a117e0d",
+      "file_size": 328364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_004_padded.wav@20260417_043655",
+      "file_path": "segments/patrice_caine/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 11.08,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:36:55.330217",
+      "file_hash": "f0c84e30",
+      "file_size": 531884,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_000_padded.wav@20260417_043944",
+      "file_path": "segments/patrice_caine/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 5.96,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:39:44.367750",
+      "file_hash": "c77b0d00",
+      "file_size": 286124,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_001_padded.wav@20260417_043944",
+      "file_path": "segments/patrice_caine/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 12.92,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:39:44.370277",
+      "file_hash": "ba32aed5",
+      "file_size": 620204,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_002_padded.wav@20260417_043944",
+      "file_path": "segments/patrice_caine/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 7.24,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:39:44.372680",
+      "file_hash": "6d056a32",
+      "file_size": 347564,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_003_padded.wav@20260417_043944",
+      "file_path": "segments/patrice_caine/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 6.84,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:39:44.375014",
+      "file_hash": "1a117e0d",
+      "file_size": 328364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_004_padded.wav@20260417_043944",
+      "file_path": "segments/patrice_caine/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 11.08,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:39:44.377221",
+      "file_hash": "f0c84e30",
+      "file_size": 531884,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_000.mp4@20260417_044321",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape corporate shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt (no tie), semi-seated on the edge of a modern executive desk in a bright office with white shelving and a brown leather chair behind him, natural daylight from left-side windows. ACTION (first ~1 second): he subtly shifts his posture from a relaxed perched pose to squared-up toward the camera, his gaze locking onto the lens with quiet executive authority. REST OF THE SHOT: he s",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 5.96,
+        "segment_index": 0,
+        "file_size_mb": 0.4
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/patrice_caine/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:43:21.026529",
+      "file_hash": "acc04fe1",
+      "file_size": 432099,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_001.mp4@20260417_044704",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape corporate shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt (no tie), semi-seated on the edge of a modern executive desk in a bright office with white shelving and a brown leather chair behind him, natural daylight from left-side windows. ACTION (first ~1 second): he subtly shifts his posture from a relaxed perched pose to squared-up toward the camera, his gaze locking onto the lens with quiet executive authority. REST OF THE SHOT: he s",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 12.92,
+        "segment_index": 1,
+        "file_size_mb": 0.9
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:47:04.207509",
+      "file_hash": "39cd2c97",
+      "file_size": 859434,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_002.mp4@20260417_044846",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape corporate shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt (no tie), semi-seated on the edge of a modern executive desk in a bright office with white shelving and a brown leather chair behind him, natural daylight from left-side windows. ACTION (first ~1 second): he subtly shifts his posture from a relaxed perched pose to squared-up toward the camera, his gaze locking onto the lens with quiet executive authority. REST OF THE SHOT: he s",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 7.24,
+        "segment_index": 2,
+        "file_size_mb": 0.4
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:48:46.821642",
+      "file_hash": "d0617901",
+      "file_size": 433740,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_003.mp4@20260417_045123",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_003.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape corporate shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt (no tie), semi-seated on the edge of a modern executive desk in a bright office with white shelving and a brown leather chair behind him, natural daylight from left-side windows. ACTION (first ~1 second): he subtly shifts his posture from a relaxed perched pose to squared-up toward the camera, his gaze locking onto the lens with quiet executive authority. REST OF THE SHOT: he s",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 6.84,
+        "segment_index": 3,
+        "file_size_mb": 0.4
+      },
+      "sources": [
+        "ltx_002_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_003_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:51:23.835525",
+      "file_hash": "35d74acd",
+      "file_size": 383276,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_004.mp4@20260417_045351",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_004.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape corporate shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt (no tie), semi-seated on the edge of a modern executive desk in a bright office with white shelving and a brown leather chair behind him, natural daylight from left-side windows. ACTION (first ~1 second): he subtly shifts his posture from a relaxed perched pose to squared-up toward the camera, his gaze locking onto the lens with quiet executive authority. REST OF THE SHOT: he s",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 11.08,
+        "segment_index": 4,
+        "file_size_mb": 0.7
+      },
+      "sources": [
+        "ltx_003_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_004_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:53:51.384948",
+      "file_hash": "c2eae2c4",
+      "file_size": 739915,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_000.mp4@20260417_045352",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:53:52.144495",
+      "file_hash": "e5bbc8ac",
+      "file_size": 620411,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_001.mp4@20260417_045352",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:53:52.883601",
+      "file_hash": "8287b893",
+      "file_size": 1192484,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_002.mp4@20260417_045353",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:53:53.412723",
+      "file_hash": "55535de1",
+      "file_size": 586883,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_003.mp4@20260417_045353",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_003.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_003.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:53:53.819625",
+      "file_hash": "8c3eb5f8",
+      "file_size": 497166,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_004.mp4@20260417_045354",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_004.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_004.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:53:54.448283",
+      "file_hash": "40499961",
+      "file_size": 1056439,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/patrice_caine_cut.mp4@20260417_045357",
+      "file_path": "output/patrice_caine_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 40.758,
+        "num_segments": 5,
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/depadded_000.mp4",
+        "segments/patrice_caine/cut_segments/depadded_001.mp4",
+        "segments/patrice_caine/cut_segments/depadded_002.mp4",
+        "segments/patrice_caine/cut_segments/depadded_003.mp4",
+        "segments/patrice_caine/cut_segments/depadded_004.mp4",
+        "segments/patrice_caine/cut_segments/tts_000.wav",
+        "segments/patrice_caine/cut_segments/tts_001.wav",
+        "segments/patrice_caine/cut_segments/tts_002.wav",
+        "segments/patrice_caine/cut_segments/tts_003.wav",
+        "segments/patrice_caine/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:53:57.242903",
+      "file_hash": "cec0d127",
+      "file_size": 4038747,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_000_padded.wav@20260417_045630",
+      "file_path": "segments/patrice_caine/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 5.96,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:56:30.159104",
+      "file_hash": "c77b0d00",
+      "file_size": 286124,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_001_padded.wav@20260417_045630",
+      "file_path": "segments/patrice_caine/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 12.92,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:56:30.163822",
+      "file_hash": "ba32aed5",
+      "file_size": 620204,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_002_padded.wav@20260417_045630",
+      "file_path": "segments/patrice_caine/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 7.24,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:56:30.167144",
+      "file_hash": "6d056a32",
+      "file_size": 347564,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_003_padded.wav@20260417_045630",
+      "file_path": "segments/patrice_caine/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 6.84,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:56:30.170401",
+      "file_hash": "1a117e0d",
+      "file_size": 328364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_004_padded.wav@20260417_045630",
+      "file_path": "segments/patrice_caine/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 11.08,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:56:30.173559",
+      "file_hash": "f0c84e30",
+      "file_size": 531884,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_000.mp4@20260417_045818",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape executive portrait. A man in his 50s with short greying hair, dark grey suit, direct eye contact with camera. Speaks with measured thoughtfulness, lips clearly articulate each word, jaw visible moving, subtle mouth corner tension on serious points. Small head nod when emphasizing urgency. Modern office background, natural light. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 5.96,
+        "segment_index": 0,
+        "file_size_mb": 0.4
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/patrice_caine/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T04:58:18.553912",
+      "file_hash": "95dddf7e",
+      "file_size": 412182,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_001.mp4@20260417_050113",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape executive portrait. A man in his 50s with short greying hair, dark grey suit, direct eye contact with camera. Speaks with measured thoughtfulness, lips clearly articulate each word, jaw visible moving, subtle mouth corner tension on serious points. Small head nod when emphasizing urgency. Modern office background, natural light. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 12.92,
+        "segment_index": 1,
+        "file_size_mb": 0.9
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:01:13.142362",
+      "file_hash": "2d1038d4",
+      "file_size": 861458,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_002.mp4@20260417_050317",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape executive portrait. A man in his 50s with short greying hair, dark grey suit, direct eye contact with camera. Speaks with measured thoughtfulness, lips clearly articulate each word, jaw visible moving, subtle mouth corner tension on serious points. Small head nod when emphasizing urgency. Modern office background, natural light. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 7.24,
+        "segment_index": 2,
+        "file_size_mb": 0.5
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:03:17.058499",
+      "file_hash": "1a3f024f",
+      "file_size": 471116,
+      "status": "generated",
+      "notes": ""
     }
   ],
-  "last_updated": "2026-04-17T02:12:48.481953"
+  "last_updated": "2026-04-17T05:03:17.058517"
 }

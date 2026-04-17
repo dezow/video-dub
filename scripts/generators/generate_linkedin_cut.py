@@ -214,7 +214,7 @@ def main():
                 .set_dimensions(w, h).set_duration(audio_info.duration)
                 .set_prompt(ltx_prompt).set_fps(30).build())
 
-            result = client.queue(prompt, timeout=600)
+            result = client.queue(prompt, timeout=1800)
             client.extract_latest_video(ltx_path)
             print(f"    -> {ltx_path.name} ({ltx_path.stat().st_size / 1e6:.1f} MB)")
             registry.register_asset(

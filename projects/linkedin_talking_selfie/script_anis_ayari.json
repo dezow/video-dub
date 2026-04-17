@@ -15,8 +15,8 @@
     }
   ],
   "_segments_note": "Segment unique pour affichage viewer. Le mode cut re-splittera via Gemma 3 (text_splitter fixé 17/04) en plusieurs sous-segments. Validation manuelle avant TTS+LTX — aucun segment ne doit finir par ':', la liste Amazon/Leclerc/Cultura/Fnac doit rester groupée.",
-  "ltx_prompt": "Vertical selfie shot. A young bearded man in his late 20s wearing a plain white t-shirt, with a thin gold chain visible around his neck. Warm indoor background, soft natural lighting. He speaks directly to camera with warm enthusiasm and genuine gratitude. His mouth opens and closes continuously with every syllable of the audio, lips clearly articulating each word, jaw visibly moving, teeth briefly visible when speaking. Warm smile throughout, expressive grateful eyes, natural micro-expressions — eyebrow raises, small head nods when emphasizing key moments. Minimal body movement, upper body stable. Static camera, no movement, no zoom, no lateral motion.",
-  "_ltx_prompt_note": "v5 17/04: description de scène SIMPLIFIÉE (white tshirt + chaîne, pas de livre/laptop). Inspiré de LTX_00359 qui avait obtenu le lip-sync en simplifiant la scène de lui-même. Stratégie: décrire ce que LTX DOIT générer, pas ce qui est sur l'image source. L'image source complexe sera réinterprétée par LTX vers cette scène simple.",
+  "ltx_prompt": "Close-up selfie of a young bearded man in a white crewneck t-shirt with a thin gold necklace. Candid speaking expression as if mid-conversation, lips moving continuously with every syllable of the speech, teeth briefly visible, eyes warm and engaged. Occasional small smile. Natural indoor lighting. Static camera, no movement.",
+  "_ltx_prompt_note": "v6 17/04 (Variant B A/B test). Plus court que v5 (310 vs 450 chars). Angle 'close-up candid' différent du 'vertical selfie simplifie' de v5. Objectif: comparer lequel donne meilleur lip-sync + rendu naturel.",
   "tts_config": {
     "backend": "qwen3",
     "voice_ref": "voice_reference.wav",

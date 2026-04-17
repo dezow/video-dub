@@ -15,8 +15,8 @@
     }
   ],
   "_segments_note": "Segment unique pour affichage viewer. Le mode cut re-splittera via Gemma 3 (text_splitter fixé 17/04). La liste des personnes remerciées (Julie/Jérôme/Orianne/Thomas) doit rester groupée — le validator ':' la garantira.",
-  "ltx_prompt": "Landscape shot of a woman in her 40s with short dark bob hair, wearing a green olive cardigan over an off-white top, thin gold necklace. Conference/gala ambiance with dark sparkling bokeh background. ACTION (first ~1 second): she gently turns her head from a three-quarter side view toward the camera and settles her gaze directly on the camera lens, expression shifting from polite conference smile to warm engaged attention. REST OF THE SHOT: she speaks directly to camera with composed professional pride and warmth. She SPEAKS CONTINUOUSLY — her mouth actively opens and closes in sync with every syllable of the audio, lips clearly articulating each word, jaw visibly moving. Natural micro-expressions: subtle smile intensifying on positive words, warmer eyes when thanking colleagues, small head nods on key points. Upper body stable, hands out of frame. Static camera, no pan, no zoom, no lateral motion, no rotation.",
-  "_ltx_prompt_note": "v1 17/04 (leçons Anis v3): initial action (tourne la tête vers camera) + lip-sync INSISTANT. Pas de 'preserve details' (hallucinations textuelles). Source image landscape 720x472 → LTX landscape. Objets: collier doré présent, laisser LTX le gérer sans contraintes.",
+  "ltx_prompt": "Close-up landscape portrait. A woman with short dark bob hair, olive green cardigan, thin gold necklace, smiling warmly at camera. Speaks naturally and engagingly, lips moving with each word, jaw visibly active, brief eye sparkles when emphasizing gratitude. Slight nod on key moments. Professional indoor setting. Static camera.",
+  "_ltx_prompt_note": "v2 Variant B 17/04. Plus court (format Anis v5). Pas d'action initiale (Variant A faisait turn head). Focus direct sur natural engaged speech.",
   "tts_config": {
     "backend": "qwen3",
     "pipeline_script": "scripts/generators/generate_linkedin_cut.py",
