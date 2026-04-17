@@ -54,8 +54,15 @@
     },
     "mounir_laggoune_cut.mp4": {
       "speaker": "mounir_laggoune",
-      "variant": "cut v1",
-      "generated_at": "2026-04-02T16:33:00"
+      "variant": "cut v6 (pad 0.5/0.3, acronym normalizer, 3 segs) — current canonical",
+      "generated_at": "2026-04-17T17:06:00",
+      "selected": true,
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "duration_s": 59.1,
+      "resolution": "768x1024",
+      "n_segments": 3,
+      "notes": "File `mounir_laggoune_cut.mp4` was overwritten v1→v4→v5_fix→v6 by the cut pipeline's default output path. Earlier v1 (2026-04-02) is no longer on disk; its historical run is referenced here for lineage only."
     },
     "mounir_laggoune_cut_v2.mp4": {
       "speaker": "mounir_laggoune",
@@ -64,9 +71,26 @@
     },
     "mounir_laggoune_cut_v3.mp4": {
       "speaker": "mounir_laggoune",
-      "variant": "cut v3 (latest)",
-      "generated_at": "2026-04-06T14:47:00",
-      "selected": true
+      "variant": "cut v3",
+      "generated_at": "2026-04-06T14:47:00"
+    },
+    "mounir_laggoune_cut_v4.mp4": {
+      "speaker": "mounir_laggoune",
+      "variant": "cut v4 (first pad 0.5/0.3 pass, pre-acronym-normalizer)",
+      "generated_at": "2026-04-17T03:22:00",
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "n_segments": 3
+    },
+    "mounir_laggoune_cut_v5_fix.mp4": {
+      "speaker": "mounir_laggoune",
+      "variant": "cut v5_fix (resolution fix + CAGR dup fix)",
+      "generated_at": "2026-04-17T15:50:00",
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "duration_s": 54.1,
+      "resolution": "768x1024",
+      "n_segments": 3
     },
     "thomas_pesquet_final.mp4": {
       "speaker": "thomas_pesquet",

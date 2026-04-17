@@ -57,9 +57,37 @@
     "v1": {"file": "output/mounir_laggoune_qwen3clone.mp4", "generated_at": "2026-04-01T15:37:00"},
     "v1_clean": {"file": "output/mounir_laggoune_qwen3clone_clean.mp4", "generated_at": "2026-04-01T15:37:00"},
     "v2": {"file": "output/mounir_laggoune_cut_v2.mp4", "generated_at": "2026-04-06T01:18:00"},
-    "v3": {"file": "output/mounir_laggoune_cut_v3.mp4", "generated_at": "2026-04-06T14:47:00", "selected": true}
+    "v3": {"file": "output/mounir_laggoune_cut_v3.mp4", "generated_at": "2026-04-06T14:47:00"},
+    "v4": {
+      "file": "output/mounir_laggoune_cut_v4.mp4",
+      "generated_at": "2026-04-17T03:22:00",
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "notes": "First pass with pad 0.5/0.3 standard; pre-acronym-normalizer (CAGR/T.R.I. still read syllabically)"
+    },
+    "v5_fix": {
+      "file": "output/mounir_laggoune_cut_v5_fix.mp4",
+      "generated_at": "2026-04-17T15:50:00",
+      "duration_s": 54.1,
+      "resolution": "768x1024",
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "notes": "Resolution fix + CAGR duplication removed from seg 3"
+    },
+    "v6": {
+      "file": "output/mounir_laggoune_cut.mp4",
+      "generated_at": "2026-04-17T17:06:00",
+      "duration_s": 59.1,
+      "resolution": "768x1024",
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "selected": true,
+      "notes": "Canonical current output. Full pipeline rerun with normalize_acronyms_for_tts (T.R.I. → letter-by-letter) + pad 0.5/0.3 v2 standard. 3 segments."
+    }
   },
 
-  "relay_technique": "Each segment uses the lastframe of the previous v3 as init image for continuity",
-  "notes": "v3 iterations used relay-frame technique for visual continuity between segments. Depadded versions have audio trimmed to exact speech duration."
+  "segment_asset_versioning_limitation": "The cut pipeline writes `ltx_000.mp4`, `ltx_001.mp4`, `ltx_002.mp4`, `depadded_*.mp4` to fixed paths and OVERWRITES them on each rerun. The current files in `cut_segments/` correspond to the v6 run (2026-04-17T17:06). v4/v5_fix segment intermediates were overwritten; the only surviving v4/v5_fix artifacts are the final `output/*.mp4` concats.",
+
+  "relay_technique": "Each segment uses the lastframe of the previous as init image for continuity",
+  "notes": "v3 and v6 runs used relay-frame technique. v6 (current) uses the v2 padding standard (0.5s start + 0.3s end) and acronym normalization."
 }
