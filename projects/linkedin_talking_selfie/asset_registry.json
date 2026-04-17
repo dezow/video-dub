@@ -8012,7 +8012,1410 @@
       "file_size": 3810310,
       "status": "generated",
       "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/ltx_002.mp4@20260417_170607",
+      "file_path": "segments/mounir_laggoune/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a man speaking to camera with focused determination, delivering his message clearly. His mouth moves precisely with each word, lips forming every syllable, jaw visibly moving. Eyebrows raise briefly on emphasis, subtle nod when making a point. Natural corporate setting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 800,
+        "height": 1024,
+        "fps": 30,
+        "duration": 21.84,
+        "segment_index": 2,
+        "file_size_mb": 2.7
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/mounir_laggoune/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:06:07.627698",
+      "file_hash": "49c13815",
+      "file_size": 2692822,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/depadded_000.mp4@20260417_170609",
+      "file_path": "segments/mounir_laggoune/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:06:09.173081",
+      "file_hash": "f34b4699",
+      "file_size": 4061496,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/depadded_001.mp4@20260417_170610",
+      "file_path": "segments/mounir_laggoune/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:06:10.914783",
+      "file_hash": "2ab61dec",
+      "file_size": 5484024,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/depadded_002.mp4@20260417_170612",
+      "file_path": "segments/mounir_laggoune/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:06:12.456808",
+      "file_hash": "cabd3f52",
+      "file_size": 4124210,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/mounir_laggoune_cut.mp4@20260417_170617",
+      "file_path": "output/mounir_laggoune_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 59.158,
+        "num_segments": 3,
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/depadded_000.mp4",
+        "segments/mounir_laggoune/cut_segments/depadded_001.mp4",
+        "segments/mounir_laggoune/cut_segments/depadded_002.mp4",
+        "segments/mounir_laggoune/cut_segments/tts_000.wav",
+        "segments/mounir_laggoune/cut_segments/tts_001.wav",
+        "segments/mounir_laggoune/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:06:17.296365",
+      "file_hash": "e41a157f",
+      "file_size": 14053219,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_000.wav@20260417_170703",
+      "file_path": "segments/patrice_caine/cut_segments/tts_000.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Il y a urgence à agir. Le décrochage en mathématiques n'est pas un simple sujet académique. C'est un enjeu stratégique pour notre pays. Moins de scientifiques, moins d'ingénieurs, moins de techniciens : à terme, c'est notre capacité à innover, à industrialiser et à maîtriser nos technologies qui est en jeu.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 16.56,
+        "segment_index": 0,
+        "raw_text": "Il y a urgence à agir. Le décrochage en mathématiques n'est pas un simple sujet académique. C'est un enjeu stratégique pour notre pays. Moins de scientifiques, moins d'ingénieurs, moins de techniciens : à terme, c'est notre capacité à innover, à industrialiser et à maîtriser nos technologies qui est en jeu.",
+        "normalized": false,
+        "n_chunks": 2,
+        "chars": 308
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:07:03.666600",
+      "file_hash": "86533edf",
+      "file_size": 794924,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_001.wav@20260417_170722",
+      "file_path": "segments/patrice_caine/cut_segments/tts_001.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Dans un monde où les équilibres se recomposent, renoncer à l'excellence scientifique, c'est prendre le risque de perdre la maîtrise de notre destin. Le futur n'est jamais écrit. Des solutions existent, mais elles requièrent un engagement collectif et une détermination claire.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 14.32,
+        "segment_index": 1,
+        "raw_text": "Dans un monde où les équilibres se recomposent, renoncer à l'excellence scientifique, c'est prendre le risque de perdre la maîtrise de notre destin. Le futur n'est jamais écrit. Des solutions existent, mais elles requièrent un engagement collectif et une détermination claire.",
+        "normalized": false,
+        "n_chunks": 1,
+        "chars": 276
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:07:22.411210",
+      "file_hash": "37e656a6",
+      "file_size": 687404,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_002.wav@20260417_170738",
+      "file_path": "segments/patrice_caine/cut_segments/tts_002.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Adapter la façon d'enseigner en partant du concret pour s'amuser en faisant des mathématiques, soutenir les vocations et valoriser les enseignants. J'y reviens dans une interview avec Frédéric Gouaillard pour Le Parisien.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 10.48,
+        "segment_index": 2,
+        "raw_text": "Adapter la façon d'enseigner en partant du concret pour s'amuser en faisant des mathématiques, soutenir les vocations et valoriser les enseignants. J'y reviens dans une interview avec Frédéric Gouaillard pour Le Parisien.",
+        "normalized": false,
+        "n_chunks": 1,
+        "chars": 221
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:07:38.208534",
+      "file_hash": "d94a1cdf",
+      "file_size": 503084,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_000_padded.wav@20260417_170738",
+      "file_path": "segments/patrice_caine/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 17.36,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:07:38.222233",
+      "file_hash": "c011b6b1",
+      "file_size": 833324,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_001_padded.wav@20260417_170738",
+      "file_path": "segments/patrice_caine/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 15.12,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:07:38.234218",
+      "file_hash": "7c3a5c7b",
+      "file_size": 725804,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_002_padded.wav@20260417_170738",
+      "file_path": "segments/patrice_caine/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 11.28,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:07:38.243204",
+      "file_hash": "bcaa6673",
+      "file_size": 541484,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_000.mp4@20260417_171222",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Corporate landscape shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt, seated on the edge of a modern executive desk in a bright office with white shelving and natural daylight from side windows. He speaks directly to camera with composed strategic authority. Lips clearly articulate each syllable, jaw visibly moving, subtle brow furrow on key points. Measured head nods when emphasizing urgency. Upper body stable, hands resting on desk edge. Stati",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 17.36,
+        "segment_index": 0,
+        "file_size_mb": 1.1
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/patrice_caine/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:12:22.993403",
+      "file_hash": "2abe79cb",
+      "file_size": 1119903,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_001.mp4@20260417_171542",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Corporate landscape shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt, seated on the edge of a modern executive desk in a bright office with white shelving and natural daylight from side windows. He speaks directly to camera with composed strategic authority. Lips clearly articulate each syllable, jaw visibly moving, subtle brow furrow on key points. Measured head nods when emphasizing urgency. Upper body stable, hands resting on desk edge. Stati",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 15.12,
+        "segment_index": 1,
+        "file_size_mb": 1.0
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:15:42.048703",
+      "file_hash": "b85f28f7",
+      "file_size": 976486,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_000.wav@20260417_174632",
+      "file_path": "segments/julie_huguet/cut_segments/tts_000.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Le reconditionné est désormais rentable. Douze ans après sa création, Back Market, membre du programme French Tech Next 40 120, atteint la rentabilité au niveau mondial. Avec 440 millions d'euros de chiffre d'affaires et 3 milliards d'euros de volume d'affaires, l'entreprise confirme la solidité de son modèle.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 17.28,
+        "segment_index": 0,
+        "raw_text": "Le reconditionné est désormais rentable. Douze ans après sa création, Back Market, membre du programme French Tech Next 40 120, atteint la rentabilité au niveau mondial. Avec 440 millions d'euros de chiffre d'affaires et 3 milliards d'euros de volume d'affaires, l'entreprise confirme la solidité de son modèle.",
+        "normalized": false,
+        "n_chunks": 2,
+        "chars": 311
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:46:32.724045",
+      "file_hash": "1799d14b",
+      "file_size": 829484,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_001.wav@20260417_174700",
+      "file_path": "segments/julie_huguet/cut_segments/tts_001.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Déployée dans 17 pays, elle compte 18 millions de clients et près de 700 collaborateurs. Comme beaucoup de scale-ups de La French Tech, Back Market s'inscrit dans une dynamique plus large, celle d'un écosystème qui représente aujourd'hui plus de 450 000 emplois en France et crée de la valeur sur l'ensemble du territoire.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 16.4,
+        "segment_index": 1,
+        "raw_text": "Déployée dans 17 pays, elle compte 18 millions de clients et près de 700 collaborateurs. Comme beaucoup de scale-ups de La French Tech, Back Market s'inscrit dans une dynamique plus large, celle d'un écosystème qui représente aujourd'hui plus de 450 000 emplois en France et crée de la valeur sur l'ensemble du territoire.",
+        "normalized": false,
+        "n_chunks": 2,
+        "chars": 322
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:47:00.644284",
+      "file_hash": "4222d857",
+      "file_size": 787244,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_002.wav@20260417_174730",
+      "file_path": "segments/julie_huguet/cut_segments/tts_002.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "À cette échelle elle incarne aussi une nouvelle maturité de la French Tech, aux côtés d'acteurs comme Alan, Qonto ou Swile. Une maturité qui se traduit aussi très concrètement sur le terrain : un partenariat stratégique avec Bouygues Telecom pour distribuer le reconditionné dans 500 boutiques partout en France, ainsi que l'ouverture récente d'un premier concept store à New York.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 19.84,
+        "segment_index": 2,
+        "raw_text": "À cette échelle elle incarne aussi une nouvelle maturité de la French Tech, aux côtés d'acteurs comme Alan, Qonto ou Swile. Une maturité qui se traduit aussi très concrètement sur le terrain : un partenariat stratégique avec Bouygues Telecom pour distribuer le reconditionné dans 500 boutiques partout en France, ainsi que l'ouverture récente d'un premier concept store à New York.",
+        "normalized": false,
+        "n_chunks": 2,
+        "chars": 381
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:47:30.838316",
+      "file_hash": "2217e3c2",
+      "file_size": 952364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_000.wav@20260417_174814",
+      "file_path": "segments/lucie_finet/cut_segments/tts_000.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Le Choiseul 100 distingue celles et ceux qui construisent l'économie de demain. Je suis fière d'en faire partie et honorée d'y représenter La French Tech. Ce collectif qui construit la France de demain : des entrepreneurs qui prennent des risques. Des investisseurs qui y croient, des chercheurs qui repoussent les limites. Des hommes et femmes qui font vivre l'innovation partout sur le territoire.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 19.2,
+        "segment_index": 0,
+        "raw_text": "Le Choiseul 100 distingue celles et ceux qui construisent l'économie de demain. Je suis fière d'en faire partie et honorée d'y représenter La French Tech. Ce collectif qui construit la France de demain : des entrepreneurs qui prennent des risques. Des investisseurs qui y croient, des chercheurs qui repoussent les limites. Des hommes et femmes qui font vivre l'innovation partout sur le territoire.",
+        "normalized": false,
+        "n_chunks": 2,
+        "chars": 399
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:48:14.402655",
+      "file_hash": "e5183269",
+      "file_size": 921644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_001.wav@20260417_174843",
+      "file_path": "segments/lucie_finet/cut_segments/tts_001.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Ensemble ils transforment concrètement notre économie. Dans la santé, l'énergie, l'industrie, l'intelligence artificielle. Ils démontrent que l'excellence française sait se réinventer. Un grand grand merci à l'Institut Choiseul pour cette reconnaissance. Et à Julie Huguet, Jérôme Gazzano, Orianne Chenain et Thomas Courbe pour leur confiance au quotidien.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 17.92,
+        "segment_index": 1,
+        "raw_text": "Ensemble ils transforment concrètement notre économie. Dans la santé, l'énergie, l'industrie, l'intelligence artificielle. Ils démontrent que l'excellence française sait se réinventer. Un grand grand merci à l'Institut Choiseul pour cette reconnaissance. Et à Julie Huguet, Jérôme Gazzano, Orianne Chenain et Thomas Courbe pour leur confiance au quotidien.",
+        "normalized": false,
+        "n_chunks": 2,
+        "chars": 356
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:48:43.821053",
+      "file_hash": "9ba86f36",
+      "file_size": 860204,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_000_padded.wav@20260417_174843",
+      "file_path": "segments/lucie_finet/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 20.0,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:48:43.845993",
+      "file_hash": "7804dc14",
+      "file_size": 960044,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_001_padded.wav@20260417_174843",
+      "file_path": "segments/lucie_finet/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 18.72,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:48:43.858328",
+      "file_hash": "bfa60974",
+      "file_size": 898604,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_000.mp4@20260417_175345",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up landscape portrait. A woman with short dark bob hair, olive green cardigan, thin gold necklace, smiling warmly at camera. Speaks naturally and engagingly, lips moving with each word, jaw visibly active, brief eye sparkles when emphasizing gratitude. Slight nod on key moments. Professional indoor setting. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 20.0,
+        "segment_index": 0,
+        "file_size_mb": 2.1
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/lucie_finet/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:53:45.761210",
+      "file_hash": "89d2aa08",
+      "file_size": 2093552,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/ltx_001.mp4@20260417_175749",
+      "file_path": "segments/lucie_finet/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up landscape portrait. A woman with short dark bob hair, olive green cardigan, thin gold necklace, smiling warmly at camera. Speaks naturally and engagingly, lips moving with each word, jaw visibly active, brief eye sparkles when emphasizing gratitude. Slight nod on key moments. Professional indoor setting. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 18.72,
+        "segment_index": 1,
+        "file_size_mb": 2.0
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/lucie_finet/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:57:49.921033",
+      "file_hash": "c9615536",
+      "file_size": 2025689,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_000.mp4@20260417_175751",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:57:51.330413",
+      "file_hash": "fc8e4429",
+      "file_size": 2833680,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_001.mp4@20260417_175752",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:57:52.324059",
+      "file_hash": "f11c802e",
+      "file_size": 2778552,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/lucie_finet_cut.mp4@20260417_175754",
+      "file_path": "output/lucie_finet_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 37.758,
+        "num_segments": 2,
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/depadded_000.mp4",
+        "segments/lucie_finet/cut_segments/depadded_001.mp4",
+        "segments/lucie_finet/cut_segments/tts_000.wav",
+        "segments/lucie_finet/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T17:57:54.416147",
+      "file_hash": "b0382870",
+      "file_size": 5866642,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_000_padded.wav@20260417_190910",
+      "file_path": "segments/patrice_caine/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 17.36,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:09:10.484577",
+      "file_hash": "c011b6b1",
+      "file_size": 833324,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_001_padded.wav@20260417_190910",
+      "file_path": "segments/patrice_caine/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 15.12,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:09:10.490563",
+      "file_hash": "7c3a5c7b",
+      "file_size": 725804,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_002_padded.wav@20260417_190910",
+      "file_path": "segments/patrice_caine/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 11.28,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:09:10.494449",
+      "file_hash": "bcaa6673",
+      "file_size": 541484,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_002.mp4@20260417_191351",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Corporate landscape shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt, seated on the edge of a modern executive desk in a bright office with white shelving and natural daylight from side windows. He speaks directly to camera with composed strategic authority. Lips clearly articulate each syllable, jaw visibly moving, subtle brow furrow on key points. Measured head nods when emphasizing urgency. Upper body stable, hands resting on desk edge. Stati",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 11.28,
+        "segment_index": 2,
+        "file_size_mb": 0.7
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:13:51.391655",
+      "file_hash": "4de98590",
+      "file_size": 686537,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_000.mp4@20260417_191352",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:13:52.604729",
+      "file_hash": "d6d05bfb",
+      "file_size": 1520520,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_001.mp4@20260417_191353",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:13:53.393884",
+      "file_hash": "2458735a",
+      "file_size": 1324166,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_002.mp4@20260417_191353",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:13:53.956712",
+      "file_hash": "fcefe902",
+      "file_size": 939236,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/patrice_caine_cut.mp4@20260417_191356",
+      "file_path": "output/patrice_caine_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 42.091,
+        "num_segments": 3,
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/depadded_000.mp4",
+        "segments/patrice_caine/cut_segments/depadded_001.mp4",
+        "segments/patrice_caine/cut_segments/depadded_002.mp4",
+        "segments/patrice_caine/cut_segments/tts_000.wav",
+        "segments/patrice_caine/cut_segments/tts_001.wav",
+        "segments/patrice_caine/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:13:56.303880",
+      "file_hash": "82cef498",
+      "file_size": 3821160,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_000_padded.wav@20260417_191432",
+      "file_path": "segments/lucie_finet/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 20.0,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:14:32.289109",
+      "file_hash": "7804dc14",
+      "file_size": 960044,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/tts_001_padded.wav@20260417_191432",
+      "file_path": "segments/lucie_finet/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 18.72,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:14:32.300123",
+      "file_hash": "bfa60974",
+      "file_size": 898604,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_000.mp4@20260417_191433",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:14:33.400484",
+      "file_hash": "fc8e4429",
+      "file_size": 2833680,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/cut_segments/depadded_001.mp4@20260417_191434",
+      "file_path": "segments/lucie_finet/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:14:34.425125",
+      "file_hash": "f11c802e",
+      "file_size": 2778552,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/lucie_finet_cut.mp4@20260417_191436",
+      "file_path": "output/lucie_finet_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 37.758,
+        "num_segments": 2,
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/lucie_finet/cut_segments/depadded_000.mp4",
+        "segments/lucie_finet/cut_segments/depadded_001.mp4",
+        "segments/lucie_finet/cut_segments/tts_000.wav",
+        "segments/lucie_finet/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:14:36.451306",
+      "file_hash": "b0382870",
+      "file_size": 5866642,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_003.wav@20260417_191748",
+      "file_path": "segments/julie_huguet/cut_segments/tts_003.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Au-delà de la performance économique, c'est aussi un changement d'usage qui s'installe durablement. La part du reconditionné est passée de 4 % à 36 % face au neuf. Ces derniers mois, la campagne flambant vieux, conçue en interne, a accompagné cette trajectoire en changeant le regard sur le reconditionné. Bravo à Thibaud Hug de Larauze et ses équipes pour cette trajectoire inspirante.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 20.8,
+        "segment_index": 3,
+        "raw_text": "Au-delà de la performance économique, c'est aussi un changement d'usage qui s'installe durablement. La part du reconditionné est passée de 4 % à 36 % face au neuf. Ces derniers mois, la campagne flambant vieux, conçue en interne, a accompagné cette trajectoire en changeant le regard sur le reconditionné. Bravo à Thibaud Hug de Larauze et ses équipes pour cette trajectoire inspirante.",
+        "normalized": false,
+        "n_chunks": 2,
+        "chars": 386
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:17:48.611884",
+      "file_hash": "ccc9d280",
+      "file_size": 998444,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_000_padded.wav@20260417_191748",
+      "file_path": "segments/julie_huguet/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 18.08,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:17:48.634591",
+      "file_hash": "04e4e6c8",
+      "file_size": 867884,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_001_padded.wav@20260417_191748",
+      "file_path": "segments/julie_huguet/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 17.2,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:17:48.658789",
+      "file_hash": "fc5b4f3d",
+      "file_size": 825644,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_002_padded.wav@20260417_191748",
+      "file_path": "segments/julie_huguet/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 20.64,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:17:48.676205",
+      "file_hash": "208b15cb",
+      "file_size": 990764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_003_padded.wav@20260417_191748",
+      "file_path": "segments/julie_huguet/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 21.6,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:17:48.691215",
+      "file_hash": "a8a37be7",
+      "file_size": 1036844,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_000.mp4@20260417_192539",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape shot of a woman in her 30s with long wavy hair and a floral patterned top, seated in a warm bright office. Her face is squared directly to the camera lens throughout the entire shot — no profile view, no head turning, maintained frontal eye contact from frame 1 to the last frame. She speaks with French Tech executive pride and warmth, lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible on open vowels. Natural micro-expressions: warm s",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 18.08,
+        "segment_index": 0,
+        "file_size_mb": 4.7
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/julie_huguet/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:25:39.645810",
+      "file_hash": "2750dd7c",
+      "file_size": 4736231,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_001.mp4@20260417_193329",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape shot of a woman in her 30s with long wavy hair and a floral patterned top, seated in a warm bright office. Her face is squared directly to the camera lens throughout the entire shot — no profile view, no head turning, maintained frontal eye contact from frame 1 to the last frame. She speaks with French Tech executive pride and warmth, lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible on open vowels. Natural micro-expressions: warm s",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 17.2,
+        "segment_index": 1,
+        "file_size_mb": 3.9
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:33:29.094618",
+      "file_hash": "e734e7dc",
+      "file_size": 3938119,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_002.mp4@20260417_194245",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape shot of a woman in her 30s with long wavy hair and a floral patterned top, seated in a warm bright office. Her face is squared directly to the camera lens throughout the entire shot — no profile view, no head turning, maintained frontal eye contact from frame 1 to the last frame. She speaks with French Tech executive pride and warmth, lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible on open vowels. Natural micro-expressions: warm s",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 20.64,
+        "segment_index": 2,
+        "file_size_mb": 3.8
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:42:45.668122",
+      "file_hash": "4e147e1d",
+      "file_size": 3822695,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_003.mp4@20260417_195247",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_003.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape shot of a woman in her 30s with long wavy hair and a floral patterned top, seated in a warm bright office. Her face is squared directly to the camera lens throughout the entire shot — no profile view, no head turning, maintained frontal eye contact from frame 1 to the last frame. She speaks with French Tech executive pride and warmth, lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible on open vowels. Natural micro-expressions: warm s",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 21.6,
+        "segment_index": 3,
+        "file_size_mb": 3.2
+      },
+      "sources": [
+        "ltx_002_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_003_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:52:47.413604",
+      "file_hash": "32761ab1",
+      "file_size": 3235880,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_000.mp4@20260417_195249",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:52:49.145817",
+      "file_hash": "6c85c299",
+      "file_size": 7416517,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_001.mp4@20260417_195250",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:52:50.181664",
+      "file_hash": "cb712820",
+      "file_size": 6015171,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_002.mp4@20260417_195251",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:52:51.392944",
+      "file_hash": "8c5a68d5",
+      "file_size": 5825004,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_003.mp4@20260417_195252",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_003.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_003.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:52:52.534961",
+      "file_hash": "1d2cd1f3",
+      "file_size": 4904258,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/julie_huguet_cut.mp4@20260417_195257",
+      "file_path": "output/julie_huguet_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 75.233,
+        "num_segments": 4,
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/depadded_000.mp4",
+        "segments/julie_huguet/cut_segments/depadded_001.mp4",
+        "segments/julie_huguet/cut_segments/depadded_002.mp4",
+        "segments/julie_huguet/cut_segments/depadded_003.mp4",
+        "segments/julie_huguet/cut_segments/tts_000.wav",
+        "segments/julie_huguet/cut_segments/tts_001.wav",
+        "segments/julie_huguet/cut_segments/tts_002.wav",
+        "segments/julie_huguet/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T19:52:57.307726",
+      "file_hash": "cd4577a2",
+      "file_size": 23690900,
+      "status": "generated",
+      "notes": ""
     }
   ],
-  "last_updated": "2026-04-17T16:51:14.529912"
+  "last_updated": "2026-04-17T19:52:57.307732"
 }
