@@ -5101,7 +5101,1940 @@
       "file_size": 471116,
       "status": "generated",
       "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_003.mp4@20260417_050514",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_003.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape executive portrait. A man in his 50s with short greying hair, dark grey suit, direct eye contact with camera. Speaks with measured thoughtfulness, lips clearly articulate each word, jaw visible moving, subtle mouth corner tension on serious points. Small head nod when emphasizing urgency. Modern office background, natural light. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 6.84,
+        "segment_index": 3,
+        "file_size_mb": 0.4
+      },
+      "sources": [
+        "ltx_002_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_003_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:05:14.557603",
+      "file_hash": "b05ea92e",
+      "file_size": 420601,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_004.mp4@20260417_050718",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_004.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Landscape executive portrait. A man in his 50s with short greying hair, dark grey suit, direct eye contact with camera. Speaks with measured thoughtfulness, lips clearly articulate each word, jaw visible moving, subtle mouth corner tension on serious points. Small head nod when emphasizing urgency. Modern office background, natural light. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 11.08,
+        "segment_index": 4,
+        "file_size_mb": 0.8
+      },
+      "sources": [
+        "ltx_003_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_004_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:07:18.039748",
+      "file_hash": "aa404b4c",
+      "file_size": 776834,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_000.mp4@20260417_050718",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:07:18.804230",
+      "file_hash": "5ea6f0ca",
+      "file_size": 600886,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_001.mp4@20260417_050719",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:07:19.532465",
+      "file_hash": "81d652ec",
+      "file_size": 1286992,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_002.mp4@20260417_050719",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:07:19.938894",
+      "file_hash": "d4506937",
+      "file_size": 618053,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_003.mp4@20260417_050720",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_003.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_003.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:07:20.390599",
+      "file_hash": "800dbbef",
+      "file_size": 586587,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_004.mp4@20260417_050720",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_004.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_004.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:07:20.989733",
+      "file_hash": "e0ca5375",
+      "file_size": 1037600,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/patrice_caine_cut.mp4@20260417_050723",
+      "file_path": "output/patrice_caine_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 40.758,
+        "num_segments": 5,
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/depadded_000.mp4",
+        "segments/patrice_caine/cut_segments/depadded_001.mp4",
+        "segments/patrice_caine/cut_segments/depadded_002.mp4",
+        "segments/patrice_caine/cut_segments/depadded_003.mp4",
+        "segments/patrice_caine/cut_segments/depadded_004.mp4",
+        "segments/patrice_caine/cut_segments/tts_000.wav",
+        "segments/patrice_caine/cut_segments/tts_001.wav",
+        "segments/patrice_caine/cut_segments/tts_002.wav",
+        "segments/patrice_caine/cut_segments/tts_003.wav",
+        "segments/patrice_caine/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:07:23.762028",
+      "file_hash": "e2a8abce",
+      "file_size": 4203214,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_000.wav@20260417_051108",
+      "file_path": "segments/julie_huguet/cut_segments/tts_000.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Le reconditionné est désormais rentable. Douze ans après sa création, Back Market, membre du programme French Tech Next 40 120, atteint la rentabilité au niveau mondial.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 9.84,
+        "segment_index": 0
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:11:08.604173",
+      "file_hash": "a2238a2d",
+      "file_size": 472364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_001.wav@20260417_051121",
+      "file_path": "segments/julie_huguet/cut_segments/tts_001.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Avec 440 millions d'euros de chiffre d'affaires et 3 milliards d'euros de volume d'affaires, l'entreprise confirme la solidité de son modèle.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 7.44,
+        "segment_index": 1
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:11:21.672445",
+      "file_hash": "80f420cc",
+      "file_size": 357164,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_002.wav@20260417_051140",
+      "file_path": "segments/julie_huguet/cut_segments/tts_002.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Déployée dans 17 pays, elle compte 18 millions de clients et près de 700 collaborateurs. Comme beaucoup de scale-ups de La French Tech, Back Market s'inscrit dans une dynamique plus large, celle d'un écosystème qui représente aujourd'hui plus de 450 000 emplois en France.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 15.28,
+        "segment_index": 2
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:11:40.033515",
+      "file_hash": "337cc0d9",
+      "file_size": 733484,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_003.wav@20260417_051153",
+      "file_path": "segments/julie_huguet/cut_segments/tts_003.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Il crée de la valeur sur l'ensemble du territoire. À cette échelle elle incarne aussi une nouvelle maturité de la French Tech, aux côtés d'acteurs comme Alan, Qonto ou Swile.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 8.96,
+        "segment_index": 3
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:11:53.857397",
+      "file_hash": "99f19a06",
+      "file_size": 430124,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_004.wav@20260417_051208",
+      "file_path": "segments/julie_huguet/cut_segments/tts_004.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Une maturité qui se traduit aussi très concrètement sur le terrain : un partenariat stratégique avec Bouygues Telecom pour distribuer le reconditionné dans 500 boutiques partout en France.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 10.0,
+        "segment_index": 4
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:12:08.470692",
+      "file_hash": "0adc8d23",
+      "file_size": 480044,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_005.wav@20260417_051221",
+      "file_path": "segments/julie_huguet/cut_segments/tts_005.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Ainsi que l'ouverture récente d'un premier concept store à New York. Au-delà de la performance économique, c'est aussi un changement d'usage qui s'installe durablement.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 7.68,
+        "segment_index": 5
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:12:21.531244",
+      "file_hash": "d2583575",
+      "file_size": 368684,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_006.wav@20260417_051239",
+      "file_path": "segments/julie_huguet/cut_segments/tts_006.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "La part du reconditionné est ainsi passée de 4 % à 36 % face au neuf. Ce basculement se retrouve dans la manière de le raconter : ces derniers mois, la campagne flambant vieux, conçue en interne, a accompagné cette trajectoire avec justesse en changeant le regard sur le reconditionné.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 15.76,
+        "segment_index": 6
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:12:39.944235",
+      "file_hash": "c7762ff3",
+      "file_size": 756524,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_007.wav@20260417_051251",
+      "file_path": "segments/julie_huguet/cut_segments/tts_007.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Bravo à Thibaud Hug de Larauze et à ses équipes pour cette trajectoire entrepreneuriale inspirante.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 5.52,
+        "segment_index": 7
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:12:51.883779",
+      "file_hash": "b97fd47d",
+      "file_size": 265004,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_000_padded.wav@20260417_051251",
+      "file_path": "segments/julie_huguet/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 10.44,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:12:51.898852",
+      "file_hash": "16d4aaa2",
+      "file_size": 501164,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_001_padded.wav@20260417_051251",
+      "file_path": "segments/julie_huguet/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 8.04,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:12:51.910975",
+      "file_hash": "0b87037b",
+      "file_size": 385964,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_002_padded.wav@20260417_051251",
+      "file_path": "segments/julie_huguet/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 15.88,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:12:51.927069",
+      "file_hash": "127f5c70",
+      "file_size": 762284,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_003_padded.wav@20260417_051251",
+      "file_path": "segments/julie_huguet/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 9.56,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:12:51.936700",
+      "file_hash": "0d3746c6",
+      "file_size": 458924,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_004_padded.wav@20260417_051251",
+      "file_path": "segments/julie_huguet/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 10.6,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:12:51.945796",
+      "file_hash": "a5f6f000",
+      "file_size": 508844,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_005_padded.wav@20260417_051251",
+      "file_path": "segments/julie_huguet/cut_segments/tts_005_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 8.28,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_005.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:12:51.953375",
+      "file_hash": "88505fcb",
+      "file_size": 397484,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_006_padded.wav@20260417_051251",
+      "file_path": "segments/julie_huguet/cut_segments/tts_006_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 16.36,
+        "segment_index": 6
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_006.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:12:51.963461",
+      "file_hash": "ae56ae41",
+      "file_size": 785324,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_007_padded.wav@20260417_051251",
+      "file_path": "segments/julie_huguet/cut_segments/tts_007_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 6.12,
+        "segment_index": 7
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_007.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:12:51.970150",
+      "file_hash": "956c8495",
+      "file_size": 293804,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_000_padded.wav@20260417_051542",
+      "file_path": "segments/julie_huguet/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 10.44,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:15:42.276195",
+      "file_hash": "16d4aaa2",
+      "file_size": 501164,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_001_padded.wav@20260417_051542",
+      "file_path": "segments/julie_huguet/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 8.04,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:15:42.279288",
+      "file_hash": "0b87037b",
+      "file_size": 385964,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_002_padded.wav@20260417_051542",
+      "file_path": "segments/julie_huguet/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 15.88,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:15:42.285000",
+      "file_hash": "127f5c70",
+      "file_size": 762284,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_003_padded.wav@20260417_051542",
+      "file_path": "segments/julie_huguet/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 9.56,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:15:42.287825",
+      "file_hash": "0d3746c6",
+      "file_size": 458924,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_004_padded.wav@20260417_051542",
+      "file_path": "segments/julie_huguet/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 10.6,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:15:42.290591",
+      "file_hash": "a5f6f000",
+      "file_size": 508844,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_005_padded.wav@20260417_051542",
+      "file_path": "segments/julie_huguet/cut_segments/tts_005_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 8.28,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_005.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:15:42.293351",
+      "file_hash": "88505fcb",
+      "file_size": 397484,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_006_padded.wav@20260417_051542",
+      "file_path": "segments/julie_huguet/cut_segments/tts_006_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 16.36,
+        "segment_index": 6
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_006.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:15:42.296215",
+      "file_hash": "ae56ae41",
+      "file_size": 785324,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_007_padded.wav@20260417_051542",
+      "file_path": "segments/julie_huguet/cut_segments/tts_007_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 6.12,
+        "segment_index": 7
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_007.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:15:42.299023",
+      "file_hash": "956c8495",
+      "file_size": 293804,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_000.mp4@20260417_052046",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Portrait of a woman with long wavy hair in a floral patterned top, sitting at a modern desk with a laptop near a window showing natural daylight. ACTION (first ~1 second): she turns her head from looking sideways at her laptop toward the camera, her gaze settling directly on the lens with a warm professional smile. REST OF THE SHOT: she speaks directly to camera with composed French Tech executive warmth. Lips moving continuously with every syllable of the speech, jaw visibly articulating each w",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 10.44,
+        "segment_index": 0,
+        "file_size_mb": 3.3
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/julie_huguet/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:20:46.081410",
+      "file_hash": "84404460",
+      "file_size": 3349245,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_001.mp4@20260417_052426",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Portrait of a woman with long wavy hair in a floral patterned top, sitting at a modern desk with a laptop near a window showing natural daylight. ACTION (first ~1 second): she turns her head from looking sideways at her laptop toward the camera, her gaze settling directly on the lens with a warm professional smile. REST OF THE SHOT: she speaks directly to camera with composed French Tech executive warmth. Lips moving continuously with every syllable of the speech, jaw visibly articulating each w",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 8.04,
+        "segment_index": 1,
+        "file_size_mb": 2.4
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:24:26.307366",
+      "file_hash": "b1395ab0",
+      "file_size": 2410292,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_002.mp4@20260417_053106",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Portrait of a woman with long wavy hair in a floral patterned top, sitting at a modern desk with a laptop near a window showing natural daylight. ACTION (first ~1 second): she turns her head from looking sideways at her laptop toward the camera, her gaze settling directly on the lens with a warm professional smile. REST OF THE SHOT: she speaks directly to camera with composed French Tech executive warmth. Lips moving continuously with every syllable of the speech, jaw visibly articulating each w",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 15.88,
+        "segment_index": 2,
+        "file_size_mb": 3.9
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:31:06.856033",
+      "file_hash": "96d35f9c",
+      "file_size": 3900959,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_003.mp4@20260417_053535",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_003.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Portrait of a woman with long wavy hair in a floral patterned top, sitting at a modern desk with a laptop near a window showing natural daylight. ACTION (first ~1 second): she turns her head from looking sideways at her laptop toward the camera, her gaze settling directly on the lens with a warm professional smile. REST OF THE SHOT: she speaks directly to camera with composed French Tech executive warmth. Lips moving continuously with every syllable of the speech, jaw visibly articulating each w",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 9.56,
+        "segment_index": 3,
+        "file_size_mb": 2.1
+      },
+      "sources": [
+        "ltx_002_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_003_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:35:35.174556",
+      "file_hash": "264b071b",
+      "file_size": 2061383,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_004.mp4@20260417_054012",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_004.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Portrait of a woman with long wavy hair in a floral patterned top, sitting at a modern desk with a laptop near a window showing natural daylight. ACTION (first ~1 second): she turns her head from looking sideways at her laptop toward the camera, her gaze settling directly on the lens with a warm professional smile. REST OF THE SHOT: she speaks directly to camera with composed French Tech executive warmth. Lips moving continuously with every syllable of the speech, jaw visibly articulating each w",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 10.6,
+        "segment_index": 4,
+        "file_size_mb": 1.9
+      },
+      "sources": [
+        "ltx_003_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_004_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:40:12.137388",
+      "file_hash": "582c9a33",
+      "file_size": 1910094,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_005.mp4@20260417_054355",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_005.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Portrait of a woman with long wavy hair in a floral patterned top, sitting at a modern desk with a laptop near a window showing natural daylight. ACTION (first ~1 second): she turns her head from looking sideways at her laptop toward the camera, her gaze settling directly on the lens with a warm professional smile. REST OF THE SHOT: she speaks directly to camera with composed French Tech executive warmth. Lips moving continuously with every syllable of the speech, jaw visibly articulating each w",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 8.28,
+        "segment_index": 5,
+        "file_size_mb": 1.3
+      },
+      "sources": [
+        "ltx_004_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_005_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:43:55.440948",
+      "file_hash": "4144d4ec",
+      "file_size": 1304422,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_006.mp4@20260417_055109",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_006.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Portrait of a woman with long wavy hair in a floral patterned top, sitting at a modern desk with a laptop near a window showing natural daylight. ACTION (first ~1 second): she turns her head from looking sideways at her laptop toward the camera, her gaze settling directly on the lens with a warm professional smile. REST OF THE SHOT: she speaks directly to camera with composed French Tech executive warmth. Lips moving continuously with every syllable of the speech, jaw visibly articulating each w",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 16.36,
+        "segment_index": 6,
+        "file_size_mb": 2.1
+      },
+      "sources": [
+        "ltx_005_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_006_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:51:09.030469",
+      "file_hash": "76d6814c",
+      "file_size": 2087793,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_007.mp4@20260417_055437",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_007.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Portrait of a woman with long wavy hair in a floral patterned top, sitting at a modern desk with a laptop near a window showing natural daylight. ACTION (first ~1 second): she turns her head from looking sideways at her laptop toward the camera, her gaze settling directly on the lens with a warm professional smile. REST OF THE SHOT: she speaks directly to camera with composed French Tech executive warmth. Lips moving continuously with every syllable of the speech, jaw visibly articulating each w",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 6.12,
+        "segment_index": 7,
+        "file_size_mb": 0.9
+      },
+      "sources": [
+        "ltx_006_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_007_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:54:37.326859",
+      "file_hash": "b6542aeb",
+      "file_size": 946920,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_000.mp4@20260417_055438",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:54:38.754053",
+      "file_hash": "0dd683f1",
+      "file_size": 5423995,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_001.mp4@20260417_055439",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:54:39.425846",
+      "file_hash": "017db022",
+      "file_size": 3602998,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_002.mp4@20260417_055440",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:54:40.409456",
+      "file_hash": "bda20bc3",
+      "file_size": 5961830,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_003.mp4@20260417_055441",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_003.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_003.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:54:41.074922",
+      "file_hash": "64622431",
+      "file_size": 3061890,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_004.mp4@20260417_055441",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_004.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_004.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:54:41.788277",
+      "file_hash": "6fb152db",
+      "file_size": 2892157,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_005.mp4@20260417_055442",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_005.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_005.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:54:42.366853",
+      "file_hash": "cf7806c8",
+      "file_size": 1639663,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_006.mp4@20260417_055443",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_006.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 6
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_006.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:54:43.312235",
+      "file_hash": "12dc36e6",
+      "file_size": 3178926,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_007.mp4@20260417_055443",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_007.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 7
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_007.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:54:43.796258",
+      "file_hash": "4c405a8d",
+      "file_size": 1322497,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/julie_huguet_cut.mp4@20260417_055449",
+      "file_path": "output/julie_huguet_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 79.925,
+        "num_segments": 8,
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/depadded_000.mp4",
+        "segments/julie_huguet/cut_segments/depadded_001.mp4",
+        "segments/julie_huguet/cut_segments/depadded_002.mp4",
+        "segments/julie_huguet/cut_segments/depadded_003.mp4",
+        "segments/julie_huguet/cut_segments/depadded_004.mp4",
+        "segments/julie_huguet/cut_segments/depadded_005.mp4",
+        "segments/julie_huguet/cut_segments/depadded_006.mp4",
+        "segments/julie_huguet/cut_segments/depadded_007.mp4",
+        "segments/julie_huguet/cut_segments/tts_000.wav",
+        "segments/julie_huguet/cut_segments/tts_001.wav",
+        "segments/julie_huguet/cut_segments/tts_002.wav",
+        "segments/julie_huguet/cut_segments/tts_003.wav",
+        "segments/julie_huguet/cut_segments/tts_004.wav",
+        "segments/julie_huguet/cut_segments/tts_005.wav",
+        "segments/julie_huguet/cut_segments/tts_006.wav",
+        "segments/julie_huguet/cut_segments/tts_007.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:54:49.616904",
+      "file_hash": "3e9994cf",
+      "file_size": 26572176,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_000_padded.wav@20260417_055626",
+      "file_path": "segments/julie_huguet/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 10.44,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:56:26.671798",
+      "file_hash": "16d4aaa2",
+      "file_size": 501164,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_001_padded.wav@20260417_055626",
+      "file_path": "segments/julie_huguet/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 8.04,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:56:26.677607",
+      "file_hash": "0b87037b",
+      "file_size": 385964,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_002_padded.wav@20260417_055626",
+      "file_path": "segments/julie_huguet/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 15.88,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:56:26.683179",
+      "file_hash": "127f5c70",
+      "file_size": 762284,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_003_padded.wav@20260417_055626",
+      "file_path": "segments/julie_huguet/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 9.56,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:56:26.691410",
+      "file_hash": "0d3746c6",
+      "file_size": 458924,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_004_padded.wav@20260417_055626",
+      "file_path": "segments/julie_huguet/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 10.6,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:56:26.697776",
+      "file_hash": "a5f6f000",
+      "file_size": 508844,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_005_padded.wav@20260417_055626",
+      "file_path": "segments/julie_huguet/cut_segments/tts_005_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 8.28,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_005.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:56:26.702260",
+      "file_hash": "88505fcb",
+      "file_size": 397484,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_006_padded.wav@20260417_055626",
+      "file_path": "segments/julie_huguet/cut_segments/tts_006_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 16.36,
+        "segment_index": 6
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_006.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:56:26.706582",
+      "file_hash": "ae56ae41",
+      "file_size": 785324,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/tts_007_padded.wav@20260417_055626",
+      "file_path": "segments/julie_huguet/cut_segments/tts_007_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "duration": 6.12,
+        "segment_index": 7
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/tts_007.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T05:56:26.711013",
+      "file_hash": "956c8495",
+      "file_size": 293804,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_000.mp4@20260417_060039",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a woman facing camera, long wavy hair, floral patterned top, natural warm office lighting. She speaks directly to camera with French Tech executive warmth and genuine pride. Lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible. Warm smile, occasional gentle nod. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 10.44,
+        "segment_index": 0,
+        "file_size_mb": 3.3
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/julie_huguet/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:00:39.320064",
+      "file_hash": "9f41991c",
+      "file_size": 3328235,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_001.mp4@20260417_060446",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a woman facing camera, long wavy hair, floral patterned top, natural warm office lighting. She speaks directly to camera with French Tech executive warmth and genuine pride. Lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible. Warm smile, occasional gentle nod. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 8.04,
+        "segment_index": 1,
+        "file_size_mb": 1.9
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:04:46.329939",
+      "file_hash": "3dafb1b5",
+      "file_size": 1859866,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_002.mp4@20260417_061138",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a woman facing camera, long wavy hair, floral patterned top, natural warm office lighting. She speaks directly to camera with French Tech executive warmth and genuine pride. Lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible. Warm smile, occasional gentle nod. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 15.88,
+        "segment_index": 2,
+        "file_size_mb": 3.5
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:11:38.829909",
+      "file_hash": "ba4c44ed",
+      "file_size": 3528140,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_003.mp4@20260417_061610",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_003.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a woman facing camera, long wavy hair, floral patterned top, natural warm office lighting. She speaks directly to camera with French Tech executive warmth and genuine pride. Lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible. Warm smile, occasional gentle nod. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 9.56,
+        "segment_index": 3,
+        "file_size_mb": 1.7
+      },
+      "sources": [
+        "ltx_002_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_003_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:16:10.195111",
+      "file_hash": "c53f63c1",
+      "file_size": 1671622,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_004.mp4@20260417_062044",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_004.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a woman facing camera, long wavy hair, floral patterned top, natural warm office lighting. She speaks directly to camera with French Tech executive warmth and genuine pride. Lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible. Warm smile, occasional gentle nod. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 10.6,
+        "segment_index": 4,
+        "file_size_mb": 1.5
+      },
+      "sources": [
+        "ltx_003_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_004_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:20:44.449259",
+      "file_hash": "3bda0752",
+      "file_size": 1471922,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_005.mp4@20260417_062503",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_005.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a woman facing camera, long wavy hair, floral patterned top, natural warm office lighting. She speaks directly to camera with French Tech executive warmth and genuine pride. Lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible. Warm smile, occasional gentle nod. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 8.28,
+        "segment_index": 5,
+        "file_size_mb": 1.5
+      },
+      "sources": [
+        "ltx_004_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_005_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:25:03.719760",
+      "file_hash": "a3b2a56f",
+      "file_size": 1515299,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_006.mp4@20260417_063235",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_006.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a woman facing camera, long wavy hair, floral patterned top, natural warm office lighting. She speaks directly to camera with French Tech executive warmth and genuine pride. Lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible. Warm smile, occasional gentle nod. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 16.36,
+        "segment_index": 6,
+        "file_size_mb": 2.2
+      },
+      "sources": [
+        "ltx_005_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_006_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:32:35.338837",
+      "file_hash": "5bf100e6",
+      "file_size": 2151182,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/ltx_007.mp4@20260417_063612",
+      "file_path": "segments/julie_huguet/cut_segments/ltx_007.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a woman facing camera, long wavy hair, floral patterned top, natural warm office lighting. She speaks directly to camera with French Tech executive warmth and genuine pride. Lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible. Warm smile, occasional gentle nod. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 952,
+        "fps": 30,
+        "duration": 6.12,
+        "segment_index": 7,
+        "file_size_mb": 0.9
+      },
+      "sources": [
+        "ltx_006_lastframe.png",
+        "segments/julie_huguet/cut_segments/tts_007_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:36:12.568122",
+      "file_hash": "e14fcfca",
+      "file_size": 864909,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_000.mp4@20260417_063613",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:36:13.937529",
+      "file_hash": "e2e400b4",
+      "file_size": 5383067,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_001.mp4@20260417_063614",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:36:14.582627",
+      "file_hash": "ac1e7b06",
+      "file_size": 2318475,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_002.mp4@20260417_063615",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:36:15.634953",
+      "file_hash": "4e987eda",
+      "file_size": 5086080,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_003.mp4@20260417_063616",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_003.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_003.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:36:16.306375",
+      "file_hash": "ab62060b",
+      "file_size": 2280604,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_004.mp4@20260417_063616",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_004.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_004.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:36:16.989007",
+      "file_hash": "bf36fae9",
+      "file_size": 2086928,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_005.mp4@20260417_063617",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_005.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 5
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_005.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:36:17.653715",
+      "file_hash": "87aa7ecb",
+      "file_size": 2065873,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_006.mp4@20260417_063618",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_006.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 6
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_006.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:36:18.621437",
+      "file_hash": "bb6d70ae",
+      "file_size": 3077601,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/julie_huguet/cut_segments/depadded_007.mp4@20260417_063619",
+      "file_path": "segments/julie_huguet/cut_segments/depadded_007.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "segment_index": 7
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/ltx_007.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:36:19.110410",
+      "file_hash": "5af07f48",
+      "file_size": 1070995,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/julie_huguet_cut.mp4@20260417_063625",
+      "file_path": "output/julie_huguet_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 79.925,
+        "num_segments": 8,
+        "pad_start": 0.5,
+        "pad_end": 0.1,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/julie_huguet/cut_segments/depadded_000.mp4",
+        "segments/julie_huguet/cut_segments/depadded_001.mp4",
+        "segments/julie_huguet/cut_segments/depadded_002.mp4",
+        "segments/julie_huguet/cut_segments/depadded_003.mp4",
+        "segments/julie_huguet/cut_segments/depadded_004.mp4",
+        "segments/julie_huguet/cut_segments/depadded_005.mp4",
+        "segments/julie_huguet/cut_segments/depadded_006.mp4",
+        "segments/julie_huguet/cut_segments/depadded_007.mp4",
+        "segments/julie_huguet/cut_segments/tts_000.wav",
+        "segments/julie_huguet/cut_segments/tts_001.wav",
+        "segments/julie_huguet/cut_segments/tts_002.wav",
+        "segments/julie_huguet/cut_segments/tts_003.wav",
+        "segments/julie_huguet/cut_segments/tts_004.wav",
+        "segments/julie_huguet/cut_segments/tts_005.wav",
+        "segments/julie_huguet/cut_segments/tts_006.wav",
+        "segments/julie_huguet/cut_segments/tts_007.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T06:36:25.172700",
+      "file_hash": "60585a34",
+      "file_size": 23248694,
+      "status": "generated",
+      "notes": ""
     }
   ],
-  "last_updated": "2026-04-17T05:03:17.058517"
+  "last_updated": "2026-04-17T06:36:25.172706"
 }

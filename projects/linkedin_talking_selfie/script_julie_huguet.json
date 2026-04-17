@@ -14,8 +14,8 @@
     }
   ],
   "_segments_note": "Segment unique pour viewer. Mode cut re-splittera via Gemma 3 en plusieurs sous-segments (~7-10). Attention nombres + noms propres (Thibaud Hug de Larauze, Alan, Qonto, Swile, Bouygues Telecom).",
-  "ltx_prompt": "Portrait of a woman with long wavy hair in a floral patterned top, sitting at a modern desk with a laptop near a window showing natural daylight. ACTION (first ~1 second): she turns her head from looking sideways at her laptop toward the camera, her gaze settling directly on the lens with a warm professional smile. REST OF THE SHOT: she speaks directly to camera with composed French Tech executive warmth. Lips moving continuously with every syllable of the speech, jaw visibly articulating each word, teeth briefly visible. Natural micro-expressions, occasional soft nod. Static camera, no movement, no zoom, no lateral motion.",
-  "_ltx_prompt_note": "v1 Variant A 17/04. Source image: Julie de profil gauche regardant son laptop. Action initiale 'turn head toward camera' nécessaire. Puis speaking standard style Anis v5.",
+  "ltx_prompt": "Close-up portrait of a woman facing camera, long wavy hair, floral patterned top, natural warm office lighting. She speaks directly to camera with French Tech executive warmth and genuine pride. Lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible. Warm smile, occasional gentle nod. Static camera.",
+  "_ltx_prompt_note": "v2 Variant B 17/04. Plus court, déjà face caméra (pas d'initial turn). Focus direct sur warm pride.",
   "tts_config": {
     "backend": "qwen3",
     "language": "French",
