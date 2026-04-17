@@ -16,8 +16,8 @@
     }
   ],
   "_segments_note": "Segment unique pour affichage viewer. Le mode cut re-splittera via Gemma 3. Attention aux deux ':' dans le texte (après 'techniciens' et 'claire') — le validator garantit qu'aucun segment ne se termine dessus.",
-  "ltx_prompt": "Landscape executive portrait. A man in his 50s with short greying hair, dark grey suit, direct eye contact with camera. Speaks with measured thoughtfulness, lips clearly articulate each word, jaw visible moving, subtle mouth corner tension on serious points. Small head nod when emphasizing urgency. Modern office background, natural light. Static camera.",
-  "_ltx_prompt_note": "v2 Variant B 17/04. Plus court (format Anis v5). Pas d'action initiale (Variant A faisait squaring). Focus direct sur measured speech CEO.",
+  "ltx_prompt": "Corporate landscape shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt, seated on the edge of a modern executive desk in a bright office with white shelving and natural daylight from side windows. He speaks directly to camera with composed strategic authority. Lips clearly articulate each syllable, jaw visibly moving, subtle brow furrow on key points. Measured head nods when emphasizing urgency. Upper body stable, hands resting on desk edge. Static camera, no zoom, no lateral motion.",
+  "_ltx_prompt_note": "v3 17/04 fix. Source image replaced: patrice2.jpg super-res → 720x448 (better quality lipsync). Long A-style prompt sans mot 'portrait' (qui trigger close-up crop).",
   "tts_config": {
     "backend": "qwen3",
     "pipeline_script": "scripts/generators/generate_linkedin_cut.py",

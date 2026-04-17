@@ -23,12 +23,20 @@ sys.path.insert(0, str(ROOT))
 
 from shared.asset_registry import AssetRegistry
 from shared.comfyui_client import ComfyUIClient, stop_comfyui, ensure_comfyui
-from shared.ffmpeg_utils import extract_last_frame, concat_segments, pad_audio_start
+from shared.ffmpeg_utils import (
+    extract_last_frame, concat_segments, pad_audio_start,
+    pad_audio, pad_audio_end, depad_video, replace_audio,
+)
+from shared.tts_text_normalizer import normalize_acronyms_for_tts
 from shared.workflow_builder import LTXWorkflowBuilder
 
 PROJECTS_DIR = ROOT / "projects" / "linkedin_talking_selfie"
 VENV_QWEN = ROOT / ".venv_qwen_tts" / "bin" / "python"
 TTS_QWEN_CLONE = ROOT / "04_tts" / "tts_qwen_clone.py"
+
+# Standard v2 (17/04/2026 pm) — same as generate_linkedin_cut.py.
+PAD_START_DEFAULT = 0.5
+PAD_END_DEFAULT = 0.3
 
 
 def generate_tts_qwen3_clone(text: str, reference_voice: str,
@@ -92,7 +100,8 @@ def main():
     parser.add_argument("--project", required=True, help="Project subfolder name")
     parser.add_argument("--skip-tts", action="store_true", help="Skip TTS, use cached audio")
     parser.add_argument("--skip-ltx", action="store_true", help="Skip LTX, use cached video")
-    parser.add_argument("--audio-pad", type=float, default=1.0, help="Seconds of silence prepended (LTX warm-up)")
+    parser.add_argument("--audio-pad", type=float, default=PAD_START_DEFAULT, help="Seconds of silence prepended (LTX warm-up). v2 default 0.5s.")
+    parser.add_argument("--pad-end", type=float, default=PAD_END_DEFAULT, help="Seconds of silence appended (LTX smooth-close, prevents brutal cut). v2 default 0.3s.")
     parser.add_argument("--tts-backend", choices=["qwen3", "xtts2"], default="qwen3",
                         help="TTS backend: qwen3 (voice clone, best FR) or xtts2 (legacy)")
     parser.add_argument("--speed", type=float, default=1.15, help="XTTS2 speed (ignored for qwen3)")
@@ -145,7 +154,10 @@ def main():
     print("=" * 70)
 
     # ── Step 1: Generate TTS (full text, 1 pass) ──────────────────────
-    full_text = " ".join(seg["text"] for seg in segments)
+    raw_full_text = " ".join(seg["text"] for seg in segments)
+    full_text = normalize_acronyms_for_tts(raw_full_text)
+    if full_text != raw_full_text:
+        print(f"\n[norm] acronyms normalized for TTS (raw → dotted)")
     tts_path = project_dir / f"tts_{args.tts_backend}_full.wav"
 
     if not args.skip_tts:
@@ -154,7 +166,7 @@ def main():
             print(f"\n[PHASE 1] TTS cached ({info.duration:.1f}s)")
         else:
             if args.tts_backend == "qwen3":
-                print(f"\n[PHASE 1] TTS — Qwen3 Clone (x-vector)")
+                print(f"\n[PHASE 1] TTS — Qwen3 Clone (x-vector), {len(full_text)} chars")
                 stop_comfyui()  # Free VRAM for Qwen3
                 generate_tts_qwen3_clone(full_text, str(voice_ref), tts_path)
             else:
@@ -177,29 +189,32 @@ def main():
                     "speed": args.speed if args.tts_backend == "xtts2" else 0.0,
                     "ref_audio": str(voice_ref.name),
                     "duration": info.duration,
+                    "raw_text": raw_full_text,
+                    "normalized": full_text != raw_full_text,
+                    "mode": "1-pass",
                 },
                 sources=[str(voice_ref.name)],
             )
     else:
         print(f"\n[PHASE 1] TTS skipped")
 
-    # Pad audio
-    import numpy as np
-    padded_path = project_dir / f"tts_{args.tts_backend}_full_padded.wav"
+    # Pad audio: v2 standard 0.5s start + 0.3s end (smooth close).
+    padded_path = project_dir / f"tts_{args.tts_backend}_full_padded_v2.wav"
     if not padded_path.exists() or padded_path.stat().st_size < 100:
-        pad_audio_start(tts_path, padded_path, pad_seconds=args.audio_pad)
+        pad_audio(tts_path, padded_path, pad_start=args.audio_pad, pad_end=args.pad_end)
     audio_info = sf.info(str(padded_path))
-    print(f"  Padded: {audio_info.duration:.1f}s ({args.audio_pad}s silence + audio)")
+    print(f"  Padded: {audio_info.duration:.1f}s ({args.audio_pad}s start + {args.pad_end}s end)")
     registry.register_asset(
         file_path=str(padded_path.relative_to(PROJECTS_DIR)),
         asset_type="padded_audio",
         model="ffmpeg",
-        params={"pad_seconds": args.audio_pad, "duration": audio_info.duration},
+        params={"pad_start": args.audio_pad, "pad_end": args.pad_end, "duration": audio_info.duration, "mode": "1-pass"},
         sources=[str(tts_path.relative_to(PROJECTS_DIR))],
     )
 
     # ── Step 2: Generate LTX video (1 pass) ───────────────────────────
-    video_path = output_dir / f"{args.project}_{args.tts_backend}.mp4"
+    # Raw LTX (with pad warm-up + smooth-close)
+    raw_ltx_path = project_dir / f"ltx_onepass_raw.mp4"
 
     if not args.skip_ltx:
         ensure_comfyui()
@@ -222,22 +237,55 @@ def main():
             .build())
 
         result = client.queue(prompt, timeout=1800)
-        client.extract_latest_video(video_path)
-        print(f"  → {video_path.name} ({video_path.stat().st_size / 1e6:.1f} MB)")
+        client.extract_latest_video(raw_ltx_path)
+        print(f"  → raw LTX {raw_ltx_path.name} ({raw_ltx_path.stat().st_size / 1e6:.1f} MB)")
         registry.register_asset(
-            file_path=str(video_path.relative_to(PROJECTS_DIR)),
+            file_path=str(raw_ltx_path.relative_to(PROJECTS_DIR)),
             asset_type="ltx_video",
             model="ltx_2.3_fp8",
             prompt=ltx_prompt,
             params={
                 "width": w, "height": h, "fps": 30,
                 "duration": audio_info.duration,
-                "file_size_mb": round(video_path.stat().st_size / 1e6, 1),
+                "file_size_mb": round(raw_ltx_path.stat().st_size / 1e6, 1),
+                "mode": "1-pass",
             },
             sources=[selfie.name, str(padded_path.relative_to(PROJECTS_DIR))],
         )
     else:
         print(f"\n[PHASE 2] LTX skipped")
+
+    # ── Step 2b: Depad + replace audio (v2 standard) ──────────────────
+    # Output naming: {project}_onepass.mp4 (matches Julien convention).
+    video_path = output_dir / f"{args.project}_onepass.mp4"
+    depadded_path = project_dir / f"ltx_onepass_depadded.mp4"
+    if raw_ltx_path.exists():
+        # Trim pad_start from beginning, keep end intact (LTX 0.3s smooth-close).
+        depad_video(raw_ltx_path, depadded_path,
+                    pad_start=args.audio_pad, pad_end=0.0)
+        registry.register_asset(
+            file_path=str(depadded_path.relative_to(PROJECTS_DIR)),
+            asset_type="depadded_video",
+            model="ffmpeg",
+            params={"pad_start": args.audio_pad, "pad_end_trim": 0.0,
+                    "audio_end_pad": args.pad_end, "mode": "1-pass"},
+            sources=[str(raw_ltx_path.relative_to(PROJECTS_DIR))],
+        )
+        # Replace audio with clean TTS + 0.3s silence tail (matches depadded video duration).
+        clean_audio = project_dir / f"tts_{args.tts_backend}_full_endpad.wav"
+        if not clean_audio.exists() or clean_audio.stat().st_size < 100:
+            pad_audio_end(tts_path, clean_audio, pad_end=args.pad_end)
+        replace_audio(depadded_path, clean_audio, video_path)
+        print(f"  → final {video_path.name} ({video_path.stat().st_size / 1e6:.1f} MB)")
+        registry.register_asset(
+            file_path=str(video_path.relative_to(PROJECTS_DIR)),
+            asset_type="final_video",
+            model="ffmpeg",
+            params={"mode": "1-pass", "pad_start": args.audio_pad, "pad_end": args.pad_end,
+                    "file_size_mb": round(video_path.stat().st_size / 1e6, 1)},
+            sources=[str(depadded_path.relative_to(PROJECTS_DIR)),
+                     str(clean_audio.relative_to(PROJECTS_DIR))],
+        )
 
     # ── Step 3: Subtitles (optional) ─────────────────────────────────
     subs_path = None

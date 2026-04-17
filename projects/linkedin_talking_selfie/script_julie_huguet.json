@@ -14,8 +14,10 @@
     }
   ],
   "_segments_note": "Segment unique pour viewer. Mode cut re-splittera via Gemma 3 en plusieurs sous-segments (~7-10). Attention nombres + noms propres (Thibaud Hug de Larauze, Alan, Qonto, Swile, Bouygues Telecom).",
-  "ltx_prompt": "Close-up portrait of a woman facing camera, long wavy hair, floral patterned top, natural warm office lighting. She speaks directly to camera with French Tech executive warmth and genuine pride. Lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible. Warm smile, occasional gentle nod. Static camera.",
-  "_ltx_prompt_note": "v2 Variant B 17/04. Plus court, déjà face caméra (pas d'initial turn). Focus direct sur warm pride.",
+  "max_segments": 4,
+  "_max_segments_rationale": "Texte ~100s — incompressible à 3 segs sous limite LTX ~30s/seg. 4 segs (~25s chacun) reste viable malgré DA rule MAX=3. Alternative: trimmer le texte de la moitié (perte de contenu post LinkedIn).",
+  "ltx_prompt": "Landscape shot of a woman in her 30s with long wavy hair and a floral patterned top, seated in a warm bright office. Her face is squared directly to the camera lens throughout the entire shot — no profile view, no head turning, maintained frontal eye contact from frame 1 to the last frame. She speaks with French Tech executive pride and warmth, lips moving continuously with every syllable, jaw visibly articulating each word, teeth briefly visible on open vowels. Natural micro-expressions: warm smile intensifying on milestones, grateful eyes on key figures, small nods when emphasizing a point. Upper body stable, gentle hand rest on lap. Static camera, no zoom, no lateral motion.",
+  "_ltx_prompt_note": "v3 17/04 pm. Pas de 'portrait' keyword (évite close-up crop). Face-cam décrit comme état constant, pas action transitoire (LTX ignore actions explicites sur poses fortes). 4 segments (vs 8 v1).",
   "tts_config": {
     "backend": "qwen3",
     "language": "French",

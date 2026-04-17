@@ -64,33 +64,63 @@ def pad_audio(audio_path: Path, output_path: Path,
     return output_path
 
 
+def pad_audio_end(audio_path: Path, output_path: Path,
+                  pad_end: float = 0.3) -> Path:
+    """Append silence at END of audio only (used to match depadded video end).
+
+    Standard v2 (17/04/2026): pad_end=0.3s keeps LTX smooth-close without
+    brutal-cut audio. This is called on the CLEAN TTS audio before
+    `replace_audio` so the final replaced audio matches the depadded video
+    end exactly (no truncation, no brutal cut)."""
+    if output_path.exists() and output_path.stat().st_size > 100:
+        return output_path
+    import soundfile as sf
+    import numpy as np
+    data, sr = sf.read(str(audio_path))
+    silence_end = np.zeros(int(sr * pad_end), dtype=data.dtype)
+    padded = np.concatenate([data, silence_end])
+    sf.write(str(output_path), padded, sr)
+    return output_path
+
+
 def depad_video(video_path: Path, output_path: Path,
-                pad_start: float = 0.5, pad_end: float = 0.5) -> Path:
-    """Remove padding from start and end of a video (mode cut dé-padding).
-    Cuts pad_start seconds from the beginning and pad_end seconds from the end."""
-    # Get video duration first
+                pad_start: float = 0.5, pad_end: float = 0.0) -> Path:
+    """Remove padding from a video (mode cut dé-padding).
+
+    New default (17/04/2026): pad_end=0. We only trim the beginning (LTX warm-up silence).
+    The end is left intact — the clean TTS audio replacement in replace_audio_per_segment
+    determines the effective final duration.
+
+    Why: historically pad_end > 0 caused "seg cut too early" bugs whenever LTX produced
+    slightly shorter video than padded audio (~0.1-0.5s). Keeping the end intact means
+    the video has more frames than needed; ffmpeg concat + audio replace with the clean
+    TTS audio (exact duration) will trim naturally without truncating speech content.
+    """
     probe = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
          "-of", "csv=p=0", str(video_path)],
         capture_output=True, text=True,
     )
     duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
-    if duration <= pad_start + pad_end:
-        # Video too short to depad, just copy
+    if duration <= pad_start + max(pad_end, 0):
         import shutil
         shutil.copy2(str(video_path), str(output_path))
         return output_path
 
-    target_duration = duration - pad_start - pad_end
-    _run_ffmpeg([
+    ffmpeg_cmd = [
         "ffmpeg", "-y",
         "-ss", str(pad_start),
         "-i", str(video_path),
-        "-t", str(target_duration),
+    ]
+    if pad_end > 0:
+        target_duration = duration - pad_start - pad_end
+        ffmpeg_cmd.extend(["-t", str(target_duration)])
+    ffmpeg_cmd.extend([
         "-c:v", "libx264", "-crf", "18", "-preset", "fast",
         "-c:a", "aac",
         str(output_path),
     ])
+    _run_ffmpeg(ffmpeg_cmd)
     return output_path
 
 
@@ -108,18 +138,28 @@ def replace_audio(video_path: Path, audio_path: Path, output_path: Path) -> Path
 
 
 def replace_audio_per_segment(ltx_segments: list, audio_segments: list,
-                              output_path: Path) -> Path:
+                              output_path: Path,
+                              audio_end_pad: float = 0.0) -> Path:
     """Replace audio in each LTX segment BEFORE concatenating.
     This prevents audio desync that occurs when replacing audio post-concat.
 
     ltx_segments: list of LTX video Paths
     audio_segments: list of corresponding WAV Paths (same order, same count)
     output_path: final concatenated video
+    audio_end_pad: silence seconds to append to each clean audio before
+                   replace. Standard v2 = 0.3 to match depadded video end
+                   (LTX smooth-close) and avoid brutal-cut audio.
     """
     clean_segments = []
     for vid, aud in zip(ltx_segments, audio_segments):
+        if audio_end_pad > 0:
+            padded_aud = vid.parent / (aud.stem + f"_endpad_{int(audio_end_pad*1000)}ms.wav")
+            pad_audio_end(aud, padded_aud, pad_end=audio_end_pad)
+            src_aud = padded_aud
+        else:
+            src_aud = aud
         clean = vid.parent / (vid.stem + "_clean.mp4")
-        replace_audio(vid, aud, clean)
+        replace_audio(vid, src_aud, clean)
         clean_segments.append(clean)
     return concat_segments(clean_segments, output_path)
 

@@ -1764,51 +1764,9 @@ def _build_linkedin_section(disco, tracking, script_name) -> str:
             f'</div>'
         )
 
-    # Cut segments
-    cut_html = ""
+    # Cut segments (lineage-based runs from asset_registry)
+    cut_html = _build_linkedin_lineage_runs(disco, script_name)
     cut_data = disco.get_cut_segments()
-    if cut_data:
-        for cseg in cut_data:
-            ci = cseg["index"]
-            text_preview = cseg["text"]
-            est = cseg["est_duration"]
-
-            tts_tag = (
-                f'<audio controls preload="none" src="/{cseg["tts"]}"></audio> '
-                f'<span class="li-dur">{_audio_dur(disco.assets_dir / "cut_segments" / f"tts_{ci:03d}.wav")}</span>'
-            ) if cseg["tts_exists"] else '<span class="cut-missing">pas de TTS</span>'
-
-            vid_tag = (
-                f'<video controls preload="none" src="/{cseg["video"]}" class="cut-video"></video>'
-            ) if cseg["video_exists"] else ""
-
-            v_tts = get_verdict(tracking, script_name, ci, "A", "image") or ""
-            v_vid = get_verdict(tracking, script_name, ci, "A", "video") or ""
-            tts_verdict_attr = f' data-initial-verdict="{v_tts}"' if v_tts else ""
-            vid_verdict_attr = f' data-initial-verdict="{v_vid}"' if v_vid else ""
-
-            cut_html += f"""
-            <div class="cut-seg" data-line="{ci}">
-              <div class="cut-header">
-                <span class="li-seg-num">Seg {ci+1}</span>
-                <span class="cut-text">{text_preview}</span>
-                <span class="li-dur">(~{est:.0f}s)</span>
-              </div>
-              <div class="cut-assets">
-                <div class="cut-col{' variant-' + v_tts if v_tts in ('approved','passable','rejected') else ' variant-new' if cseg['tts_exists'] else ''}"
-                     data-line="{ci}" data-variant="A" data-asset="tts" data-asset-type="image"{tts_verdict_attr}>
-                  <div class="cut-label">TTS</div>
-                  {tts_tag}
-                  {_html_verdict_buttons()}
-                </div>
-                <div class="cut-col{' variant-' + v_vid if v_vid in ('approved','passable','rejected') else ' variant-new' if cseg['video_exists'] else ''}"
-                     data-line="{ci}" data-variant="A" data-asset="video" data-asset-type="video"{vid_verdict_attr}>
-                  <div class="cut-label">LTX</div>
-                  {vid_tag}
-                  {_html_verdict_buttons()}
-                </div>
-              </div>
-            </div>"""
 
     # Final outputs
     final_html = ""
@@ -1846,6 +1804,202 @@ def _build_linkedin_section(disco, tracking, script_name) -> str:
     {archive_html}
     """
     return result
+
+
+def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
+    """Render LinkedIn runs grouped by asset_registry timestamp clusters.
+
+    For each run cluster (assets generated within the same hour):
+      - Group by asset_type (tts_audio, padded_audio, ltx_video, depadded_video, final_video)
+      - Show lineage: sources → derived asset
+      - Render playable media + metadata (prompt, seed, params, timestamp)
+    """
+    from collections import defaultdict
+
+    # Load registry
+    registry_path = disco.pdir / "asset_registry.json"
+    if not registry_path.exists():
+        return '<div class="li-section"><div class="li-section-title">Lineage</div><div style="padding:16px;color:#6e7681;">Pas de asset_registry.json</div></div>'
+
+    try:
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    except Exception as e:
+        return f'<div class="li-section">Registry error: {e}</div>'
+
+    all_assets = registry.get("assets", [])
+    # Filter assets for this speaker
+    speaker_assets = [a for a in all_assets if script_name in a.get("file_path", "")]
+    if not speaker_assets:
+        return '<div class="li-section"><div class="li-section-title">Lineage</div><div style="padding:16px;color:#6e7681;">Aucun asset registré pour ' + script_name + '</div></div>'
+
+    # Group by hour bucket (YYYY-MM-DDTHH) = one "run"
+    runs = defaultdict(list)
+    for a in speaker_assets:
+        ts = a.get("timestamp", "")[:13]
+        if ts:
+            runs[ts].append(a)
+
+    # Also scan filesystem for assets not in registry (source TTS, selfie refs)
+    # Build path → latest_asset map for quick lookup
+    path_to_asset = {}
+    for a in speaker_assets:
+        p = a.get("file_path", "")
+        if p and (p not in path_to_asset or a.get("timestamp", "") > path_to_asset[p].get("timestamp", "")):
+            path_to_asset[p] = a
+
+    TYPE_LABELS = {
+        "tts_audio": "🎙️ TTS Audio (source)",
+        "padded_audio": "🔉 Padded Audio (LTX input)",
+        "ltx_video": "🎬 LTX Video",
+        "depadded_video": "✂️ Depadded Video",
+        "final_video": "🏁 Final Output",
+        "concat": "🔗 Concat",
+    }
+    TYPE_ORDER = ["tts_audio", "padded_audio", "ltx_video", "depadded_video", "final_video", "concat"]
+
+    def _resolve_archived(rel_path: str) -> tuple[str, bool]:
+        """If rel_path is missing, search sibling _archive/*/ dirs for the same basename.
+        Returns (resolved_rel_path, is_archived)."""
+        abs_p = ROOT / rel_path
+        if abs_p.exists():
+            return rel_path, False
+        parent = abs_p.parent
+        archive_root = parent / "_archive"
+        if archive_root.is_dir():
+            for sub in archive_root.iterdir():
+                if sub.is_dir():
+                    candidate = sub / abs_p.name
+                    if candidate.exists():
+                        return str(candidate.relative_to(ROOT)), True
+        return rel_path, False
+
+    def _media_html(rel_path: str, asset_type: str, extra: str = "") -> str:
+        resolved, archived = _resolve_archived(rel_path)
+        abs_p = ROOT / resolved
+        if not abs_p.exists():
+            return f'<span style="color:#f85149;font-size:0.75em;">❌ {rel_path} (missing)</span>'
+        archive_badge = ' <span style="color:#d29922;font-size:0.7em;">(archived)</span>' if archived else ''
+        if resolved.endswith(('.wav', '.mp3')):
+            return f'<audio controls preload="none" src="/{resolved}" style="max-width:260px;height:28px;"></audio>{archive_badge}'
+        if resolved.endswith('.mp4'):
+            return f'<video controls preload="none" src="/{resolved}" style="max-width:220px;max-height:200px;"></video>{archive_badge}'
+        if resolved.endswith(('.png', '.jpg', '.jpeg')):
+            return f'<img src="/{resolved}" style="max-width:120px;max-height:120px;border-radius:4px;">{archive_badge}'
+        return f'<a href="/{resolved}" target="_blank" style="color:#58a6ff;">{os.path.basename(resolved)}</a>{archive_badge}'
+
+    html_parts: list[str] = []
+    for run_ts in sorted(runs.keys(), reverse=True):
+        assets = runs[run_ts]
+        # Group by asset_type
+        by_type = defaultdict(list)
+        for a in assets:
+            by_type[a.get("asset_type", "?")].append(a)
+
+        # Find the final video for this run (if any) → headline
+        final_videos = [a for a in assets if a.get("asset_type") == "final_video"]
+        finals_tag = ""
+        for fv in final_videos:
+            fp = fv.get("file_path", "")
+            abs_fv = ROOT / fp
+            if abs_fv.exists():
+                sz_mb = abs_fv.stat().st_size / 1e6
+                dur = fv.get("params", {}).get("duration", 0)
+                finals_tag += (
+                    f'<div class="li-asset-row li-video-row" style="background:#161b22;border-radius:6px;padding:8px;margin:6px 0;">'
+                    f'<span class="li-asset-name" style="color:#7ee787;font-weight:600;">🏁 {os.path.basename(fp)} ({sz_mb:.1f} MB, {dur:.1f}s)</span>'
+                    f'{_media_html(fp, "final_video")}'
+                    f'</div>'
+                )
+
+        # Count per-type
+        type_counts = " • ".join(f'{TYPE_LABELS.get(t, t)}: {len(by_type[t])}' for t in TYPE_ORDER if t in by_type)
+
+        # Per-segment rows
+        # Group by segment_index
+        by_seg = defaultdict(dict)
+        for a in assets:
+            sidx = a.get("params", {}).get("segment_index", -1)
+            atype = a.get("asset_type", "?")
+            # Keep latest per (seg, type) in case of duplicates within run
+            existing = by_seg[sidx].get(atype)
+            if not existing or a.get("timestamp", "") > existing.get("timestamp", ""):
+                by_seg[sidx][atype] = a
+
+        seg_rows_html = ""
+        for sidx in sorted(by_seg.keys()):
+            if sidx < 0:
+                continue
+            seg_assets = by_seg[sidx]
+            # Get text from cut_segments segments.json if available
+            seg_text = ""
+            segjson = disco.assets_dir / "cut_segments" / "segments.json"
+            if segjson.exists():
+                try:
+                    segs = json.loads(segjson.read_text())
+                    if sidx < len(segs):
+                        seg_text = segs[sidx].get("text", "")[:120]
+                except Exception:
+                    pass
+
+            # Build chain: tts → padded → ltx → depadded
+            chain_html = ""
+            for t in ["tts_audio", "padded_audio", "ltx_video", "depadded_video"]:
+                if t in seg_assets:
+                    a = seg_assets[t]
+                    fp = a.get("file_path", "")
+                    srcs = a.get("sources", [])
+                    src_label = " ← " + ", ".join(os.path.basename(s) for s in srcs[:2]) if srcs else ""
+                    chain_html += (
+                        f'<div style="display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dashed #21262d;">'
+                        f'<span style="min-width:150px;font-size:0.7em;color:#6e7681;">{TYPE_LABELS.get(t, t)}</span>'
+                        f'<span style="font-size:0.72em;color:#8b949e;flex-shrink:0;">{os.path.basename(fp)}</span>'
+                        f'<div style="flex:1;text-align:right;">{_media_html(fp, t)}</div>'
+                        f'<span style="font-size:0.65em;color:#484f58;min-width:180px;">{src_label}</span>'
+                        f'</div>'
+                    )
+
+            seg_rows_html += (
+                f'<details style="margin:6px 0;padding:8px;background:#0d1117;border-radius:6px;border:1px solid #21262d;">'
+                f'<summary style="cursor:pointer;color:#c9d1d9;font-size:0.85em;">'
+                f'<strong style="color:#58a6ff;">Seg {sidx+1}</strong> — <span style="color:#8b949e;">{seg_text}...</span>'
+                f'</summary>'
+                f'<div style="margin-top:6px;">{chain_html}</div>'
+                f'</details>'
+            )
+
+        # Extract a representative LTX prompt (from any ltx_video in this run)
+        ltx_prompt_sample = ""
+        for a in assets:
+            if a.get("asset_type") == "ltx_video":
+                ltx_prompt_sample = a.get("prompt", "")[:350]
+                break
+
+        counts_block = f'<div style="background:#161b22;border-radius:4px;padding:6px 10px;margin:6px 0;font-size:0.7em;color:#79c0ff;">{type_counts}</div>'
+        prompt_block = ""
+        if ltx_prompt_sample:
+            prompt_block = f'<div style="background:#161b22;border-radius:4px;padding:8px 12px;margin:6px 0;font-size:0.7em;color:#a5d6ff;font-style:italic;"><strong>LTX prompt:</strong> {ltx_prompt_sample}…</div>'
+
+        html_parts.append(
+            f'<details class="li-run" open style="margin:12px 0;padding:14px;background:#0d1117;border:2px solid #30363d;border-radius:8px;">'
+            f'<summary style="cursor:pointer;">'
+            f'<strong style="color:#f0883e;font-size:1em;">📦 Run {run_ts}:00</strong>'
+            f'<span style="color:#8b949e;font-size:0.75em;margin-left:8px;">{len(assets)} assets</span>'
+            f'</summary>'
+            f'<div style="margin-top:10px;">'
+            f'{finals_tag}'
+            f'{counts_block}'
+            f'{prompt_block}'
+            f'<div style="margin-top:10px;"><strong style="color:#d2a8ff;font-size:0.85em;">Segments &amp; Lineage chains:</strong>{seg_rows_html}</div>'
+            f'</div>'
+            f'</details>'
+        )
+
+    return (
+        f'<div class="li-section">'
+        f'<div class="li-section-title">🔗 Runs &amp; Lineage ({len(runs)} runs, {len(speaker_assets)} assets)</div>'
+        + "".join(html_parts) +
+        '</div>'
+    )
 
 
 def _build_linkedin_archives_section(disco) -> str:

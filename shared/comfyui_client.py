@@ -223,16 +223,27 @@ def stop_comfyui(wait: float = 3.0):
         pass
 
 
-def ensure_comfyui(timeout: int = 120):
-    """Start ComfyUI if not running, wait until ready."""
+def ensure_comfyui(timeout: int = 180):
+    """Start ComfyUI if not running, wait until ready.
+    Always uses .venv_comfyui/bin/python regardless of caller venv — ComfyUI has
+    its own torch build and deps that don't belong in the main .venv.
+    """
     client = ComfyUIClient()
     if client.is_running():
         return
     print("  [ComfyUI] Starting...")
+    comfy_python = ROOT / ".venv_comfyui" / "bin" / "python"
+    if not comfy_python.exists():
+        raise RuntimeError(f"ComfyUI venv python not found at {comfy_python}")
+    log_path = ROOT / "workspace" / ".cache" / "comfyui_startup.log"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log_fh = open(log_path, "a")
+    log_fh.write(f"\n=== ensure_comfyui() start {time.strftime('%H:%M:%S')} ===\n")
+    log_fh.flush()
     subprocess.Popen(
-        ["python", "comfyui/main.py", "--listen", "127.0.0.1", "--port", "8188",
+        [str(comfy_python), "comfyui/main.py", "--listen", "127.0.0.1", "--port", "8188",
          "--extra-model-paths-config", "comfyui/extra_model_paths.yaml"],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        stdout=log_fh, stderr=log_fh,
         cwd=str(ROOT),
     )
     for _ in range(timeout // 2):
@@ -240,4 +251,4 @@ def ensure_comfyui(timeout: int = 120):
         if client.is_running():
             print("  [ComfyUI] Ready")
             return
-    raise RuntimeError("ComfyUI failed to start")
+    raise RuntimeError(f"ComfyUI failed to start (check {log_path})")

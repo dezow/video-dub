@@ -7034,7 +7034,985 @@
       "file_size": 23248694,
       "status": "generated",
       "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_000_padded.wav@20260417_150507",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "duration": 13.38,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:05:07.537187",
+      "file_hash": "6f0dfcf2",
+      "file_size": 642284,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_001_padded.wav@20260417_150507",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "duration": 22.18,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:05:07.553090",
+      "file_hash": "878c912f",
+      "file_size": 1064684,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_002_padded.wav@20260417_150507",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "duration": 20.18,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:05:07.578743",
+      "file_hash": "083280ab",
+      "file_size": 968684,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/ltx_000.mp4@20260417_151402",
+      "file_path": "segments/mounir_laggoune/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a man speaking to camera with focused determination, delivering his message clearly. His mouth moves precisely with each word, lips forming every syllable, jaw visibly moving. Eyebrows raise briefly on emphasis, subtle nod when making a point. Natural corporate setting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 800,
+        "height": 1024,
+        "fps": 30,
+        "duration": 13.38,
+        "segment_index": 0,
+        "file_size_mb": 2.5
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/mounir_laggoune/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:14:02.735116",
+      "file_hash": "07068f7d",
+      "file_size": 2511411,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/ltx_001.mp4@20260417_152844",
+      "file_path": "segments/mounir_laggoune/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a man speaking to camera with focused determination, delivering his message clearly. His mouth moves precisely with each word, lips forming every syllable, jaw visibly moving. Eyebrows raise briefly on emphasis, subtle nod when making a point. Natural corporate setting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 800,
+        "height": 1024,
+        "fps": 30,
+        "duration": 22.18,
+        "segment_index": 1,
+        "file_size_mb": 3.9
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/mounir_laggoune/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:28:44.027610",
+      "file_hash": "7f51dcc7",
+      "file_size": 3853521,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/ltx_002.mp4@20260417_154131",
+      "file_path": "segments/mounir_laggoune/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a man speaking to camera with focused determination, delivering his message clearly. His mouth moves precisely with each word, lips forming every syllable, jaw visibly moving. Eyebrows raise briefly on emphasis, subtle nod when making a point. Natural corporate setting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 800,
+        "height": 1024,
+        "fps": 30,
+        "duration": 20.18,
+        "segment_index": 2,
+        "file_size_mb": 3.3
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/mounir_laggoune/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:41:31.049000",
+      "file_hash": "df52269c",
+      "file_size": 3338159,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/depadded_000.mp4@20260417_154132",
+      "file_path": "segments/mounir_laggoune/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:41:32.701573",
+      "file_hash": "a5f8f451",
+      "file_size": 3658890,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/depadded_001.mp4@20260417_154134",
+      "file_path": "segments/mounir_laggoune/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:41:34.208765",
+      "file_hash": "72319dea",
+      "file_size": 6077596,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/depadded_002.mp4@20260417_154135",
+      "file_path": "segments/mounir_laggoune/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:41:35.485324",
+      "file_hash": "d0e70fd7",
+      "file_size": 4783013,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/mounir_laggoune_cut.mp4@20260417_154139",
+      "file_path": "output/mounir_laggoune_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 54.099,
+        "num_segments": 3,
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/depadded_000.mp4",
+        "segments/mounir_laggoune/cut_segments/depadded_001.mp4",
+        "segments/mounir_laggoune/cut_segments/depadded_002.mp4",
+        "segments/mounir_laggoune/cut_segments/tts_000.wav",
+        "segments/mounir_laggoune/cut_segments/tts_001.wav",
+        "segments/mounir_laggoune/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:41:39.497208",
+      "file_hash": "75ce5791",
+      "file_size": 14629941,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_000_padded.wav@20260417_155316",
+      "file_path": "segments/patrice_caine/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "duration": 5.86,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:53:16.281638",
+      "file_hash": "b9b398ea",
+      "file_size": 281324,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_001_padded.wav@20260417_155316",
+      "file_path": "segments/patrice_caine/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "duration": 12.82,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:53:16.294981",
+      "file_hash": "a528a241",
+      "file_size": 615404,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_002_padded.wav@20260417_155316",
+      "file_path": "segments/patrice_caine/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "duration": 7.14,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:53:16.304696",
+      "file_hash": "7f66aa50",
+      "file_size": 342764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_003_padded.wav@20260417_155316",
+      "file_path": "segments/patrice_caine/cut_segments/tts_003_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "duration": 6.74,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_003.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:53:16.314609",
+      "file_hash": "27c38095",
+      "file_size": 323564,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/tts_004_padded.wav@20260417_155316",
+      "file_path": "segments/patrice_caine/cut_segments/tts_004_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "duration": 10.98,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:53:16.325817",
+      "file_hash": "9d27bd0f",
+      "file_size": 527084,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_000.mp4@20260417_155534",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Corporate landscape shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt, seated on the edge of a modern executive desk in a bright office with white shelving and natural daylight from side windows. He speaks directly to camera with composed strategic authority. Lips clearly articulate each syllable, jaw visibly moving, subtle brow furrow on key points. Measured head nods when emphasizing urgency. Upper body stable, hands resting on desk edge. Stati",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 5.86,
+        "segment_index": 0,
+        "file_size_mb": 0.3
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/patrice_caine/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:55:34.758867",
+      "file_hash": "77c6d8eb",
+      "file_size": 340534,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_001.mp4@20260417_155805",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Corporate landscape shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt, seated on the edge of a modern executive desk in a bright office with white shelving and natural daylight from side windows. He speaks directly to camera with composed strategic authority. Lips clearly articulate each syllable, jaw visibly moving, subtle brow furrow on key points. Measured head nods when emphasizing urgency. Upper body stable, hands resting on desk edge. Stati",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 12.82,
+        "segment_index": 1,
+        "file_size_mb": 0.9
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:58:05.888246",
+      "file_hash": "2f3434ec",
+      "file_size": 877098,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_002.mp4@20260417_155948",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_002.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Corporate landscape shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt, seated on the edge of a modern executive desk in a bright office with white shelving and natural daylight from side windows. He speaks directly to camera with composed strategic authority. Lips clearly articulate each syllable, jaw visibly moving, subtle brow furrow on key points. Measured head nods when emphasizing urgency. Upper body stable, hands resting on desk edge. Stati",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 7.14,
+        "segment_index": 2,
+        "file_size_mb": 0.4
+      },
+      "sources": [
+        "ltx_001_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_002_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T15:59:48.461605",
+      "file_hash": "96257385",
+      "file_size": 449664,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_003.mp4@20260417_160201",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_003.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Corporate landscape shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt, seated on the edge of a modern executive desk in a bright office with white shelving and natural daylight from side windows. He speaks directly to camera with composed strategic authority. Lips clearly articulate each syllable, jaw visibly moving, subtle brow furrow on key points. Measured head nods when emphasizing urgency. Upper body stable, hands resting on desk edge. Stati",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 6.74,
+        "segment_index": 3,
+        "file_size_mb": 0.4
+      },
+      "sources": [
+        "ltx_002_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_003_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:02:01.516719",
+      "file_hash": "d4312dad",
+      "file_size": 403102,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/ltx_004.mp4@20260417_160414",
+      "file_path": "segments/patrice_caine/cut_segments/ltx_004.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Corporate landscape shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt, seated on the edge of a modern executive desk in a bright office with white shelving and natural daylight from side windows. He speaks directly to camera with composed strategic authority. Lips clearly articulate each syllable, jaw visibly moving, subtle brow furrow on key points. Measured head nods when emphasizing urgency. Upper body stable, hands resting on desk edge. Stati",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 10.98,
+        "segment_index": 4,
+        "file_size_mb": 0.7
+      },
+      "sources": [
+        "ltx_003_lastframe.png",
+        "segments/patrice_caine/cut_segments/tts_004_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:04:14.178151",
+      "file_hash": "ba46704e",
+      "file_size": 736544,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_000.mp4@20260417_160415",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_000.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_000.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:04:15.042834",
+      "file_hash": "9b75add2",
+      "file_size": 411575,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_001.mp4@20260417_160415",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_001.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_001.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:04:15.730546",
+      "file_hash": "d11373d9",
+      "file_size": 1226292,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_002.mp4@20260417_160416",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_002.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_002.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:04:16.137681",
+      "file_hash": "0e985065",
+      "file_size": 593443,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_003.mp4@20260417_160416",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_003.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "segment_index": 3
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_003.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:04:16.551100",
+      "file_hash": "86ae2b5e",
+      "file_size": 516165,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/cut_segments/depadded_004.mp4@20260417_160417",
+      "file_path": "segments/patrice_caine/cut_segments/depadded_004.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "segment_index": 4
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/ltx_004.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:04:17.178590",
+      "file_hash": "561c5a51",
+      "file_size": 1062534,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/patrice_caine_cut.mp4@20260417_160419",
+      "file_path": "output/patrice_caine_cut.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 40.637,
+        "num_segments": 5,
+        "pad_start": 0.5,
+        "pad_end": 0.0,
+        "image_mode": "relay"
+      },
+      "sources": [
+        "segments/patrice_caine/cut_segments/depadded_000.mp4",
+        "segments/patrice_caine/cut_segments/depadded_001.mp4",
+        "segments/patrice_caine/cut_segments/depadded_002.mp4",
+        "segments/patrice_caine/cut_segments/depadded_003.mp4",
+        "segments/patrice_caine/cut_segments/depadded_004.mp4",
+        "segments/patrice_caine/cut_segments/tts_000.wav",
+        "segments/patrice_caine/cut_segments/tts_001.wav",
+        "segments/patrice_caine/cut_segments/tts_002.wav",
+        "segments/patrice_caine/cut_segments/tts_003.wav",
+        "segments/patrice_caine/cut_segments/tts_004.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:04:19.864750",
+      "file_hash": "18dd3c4c",
+      "file_size": 3905953,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_000.wav@20260417_162032",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_000.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Ma priorité ce trimestre : fiabiliser le suivi de patrimoine sur Finary. Pour cela nous allons construire un système agnostique permettant de créer des transactions manuelles même lorsque la synchronisation est capricieuse. C'est notre priorité immédiate.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 13.84,
+        "segment_index": 0,
+        "raw_text": "Ma priorité ce trimestre : fiabiliser le suivi de patrimoine sur Finary. Pour cela nous allons construire un système agnostique permettant de créer des transactions manuelles même lorsque la synchronisation est capricieuse. C'est notre priorité immédiate.",
+        "normalized": false,
+        "n_chunks": 1,
+        "chars": 255
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:20:32.655518",
+      "file_hash": "175022f7",
+      "file_size": 664364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_001.wav@20260417_162107",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_001.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "Il permettra notamment de sortir des fonctionnalités très attendues par la communauté Finary: Ajout de la vue par classe d'actifs et par enveloppe. Historique de patrimoine qui retracera l'ensemble de vos investissements. Différentiation l'apport et la performance et calcul des performances réalisées. Affichage des intérêt versés au bon endroit. Ajout d'indicateurs comme le T.R.I. ou le C.A.G.R.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 23.76,
+        "segment_index": 1,
+        "raw_text": "Il permettra notamment de sortir des fonctionnalités très attendues par la communauté Finary: Ajout de la vue par classe d'actifs et par enveloppe. Historique de patrimoine qui retracera l'ensemble de vos investissements. Différentiation l'apport et la performance et calcul des performances réalisées. Affichage des intérêt versés au bon endroit. Ajout d'indicateurs comme le TRI ou le CAGR.",
+        "normalized": true,
+        "n_chunks": 2,
+        "chars": 398
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:21:07.349063",
+      "file_hash": "7fd739c8",
+      "file_size": 1140524,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_002.wav@20260417_162140",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_002.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "C'est également la fondation nécessaire pour ajouter la gestion de la fiscalité, et l'accompagnement par un agent I.A. Tout ceci ne sortira pas au Q1, mais comme ça vous savez à quoi vous attendre. Enfin, nous continuons à travailler sur nos produits, coucou la gestion libre Finary Life, et le futur C.T.O. et notre P.E.A. tant attendu, mais c'est un autre sujet.",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "ref_audio": "voice_reference.wav",
+        "duration": 21.04,
+        "segment_index": 2,
+        "raw_text": "C'est également la fondation nécessaire pour ajouter la gestion de la fiscalité, et l'accompagnement par un agent IA. Tout ceci ne sortira pas au Q1, mais comme ça vous savez à quoi vous attendre. Enfin, nous continuons à travailler sur nos produits, coucou la gestion libre Finary Life, et le futur CTO et notre PEA tant attendu, mais c'est un autre sujet.",
+        "normalized": true,
+        "n_chunks": 2,
+        "chars": 364
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:21:40.107443",
+      "file_hash": "b50e07ab",
+      "file_size": 1009964,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_000_padded.wav@20260417_162140",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 14.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:21:40.124709",
+      "file_hash": "b6dbf3d7",
+      "file_size": 702764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_001_padded.wav@20260417_162140",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 24.56,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:21:40.139103",
+      "file_hash": "742b21b8",
+      "file_size": 1178924,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_002_padded.wav@20260417_162140",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 21.84,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:21:40.155731",
+      "file_hash": "c16cd3b1",
+      "file_size": 1048364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_000_padded.wav@20260417_162539",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_000_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 14.64,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_000.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:25:39.994862",
+      "file_hash": "b6dbf3d7",
+      "file_size": 702764,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_001_padded.wav@20260417_162539",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_001_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 24.56,
+        "segment_index": 1
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_001.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:25:39.999272",
+      "file_hash": "742b21b8",
+      "file_size": 1178924,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/tts_002_padded.wav@20260417_162540",
+      "file_path": "segments/mounir_laggoune/cut_segments/tts_002_padded.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 21.84,
+        "segment_index": 2
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/tts_002.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:25:40.003003",
+      "file_hash": "c16cd3b1",
+      "file_size": 1048364,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/ltx_000.mp4@20260417_163412",
+      "file_path": "segments/mounir_laggoune/cut_segments/ltx_000.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a man speaking to camera with focused determination, delivering his message clearly. His mouth moves precisely with each word, lips forming every syllable, jaw visibly moving. Eyebrows raise briefly on emphasis, subtle nod when making a point. Natural corporate setting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 800,
+        "height": 1024,
+        "fps": 30,
+        "duration": 14.64,
+        "segment_index": 0,
+        "file_size_mb": 2.8
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/mounir_laggoune/cut_segments/tts_000_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:34:12.086353",
+      "file_hash": "0ed26e94",
+      "file_size": 2801510,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/mounir_laggoune/cut_segments/ltx_001.mp4@20260417_165114",
+      "file_path": "segments/mounir_laggoune/cut_segments/ltx_001.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up portrait of a man speaking to camera with focused determination, delivering his message clearly. His mouth moves precisely with each word, lips forming every syllable, jaw visibly moving. Eyebrows raise briefly on emphasis, subtle nod when making a point. Natural corporate setting. Static camera, no movement.",
+      "seed": -1,
+      "params": {
+        "width": 800,
+        "height": 1024,
+        "fps": 30,
+        "duration": 24.56,
+        "segment_index": 1,
+        "file_size_mb": 3.8
+      },
+      "sources": [
+        "ltx_000_lastframe.png",
+        "segments/mounir_laggoune/cut_segments/tts_001_padded.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-17T16:51:14.529905",
+      "file_hash": "b93d4c2e",
+      "file_size": 3810310,
+      "status": "generated",
+      "notes": ""
     }
   ],
-  "last_updated": "2026-04-17T06:36:25.172706"
+  "last_updated": "2026-04-17T16:51:14.529912"
 }
