@@ -9523,7 +9523,115 @@
       "file_size": 3921536,
       "status": "generated",
       "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/tts_qwen3_full_padded_v2.wav@20260418_021932",
+      "file_path": "segments/lucie_finet/tts_qwen3_full_padded_v2.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 37.92,
+        "mode": "1-pass",
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/lucie_finet/tts_qwen3_full.wav"
+      ],
+      "episode": "",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-18T02:19:32.100508",
+      "file_hash": "7f096b4f",
+      "file_size": 1820204,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/ltx_onepass_raw.mp4@20260418_022809",
+      "file_path": "segments/lucie_finet/ltx_onepass_raw.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Close-up landscape portrait. A woman with short dark bob hair, olive green cardigan, thin gold necklace, smiling warmly at camera. Speaks naturally and engagingly, lips moving with each word, jaw visibly active, brief eye sparkles when emphasizing gratitude. Slight nod on key moments. Professional indoor setting. Static camera.",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 472,
+        "fps": 30,
+        "duration": 37.92,
+        "file_size_mb": 3.6,
+        "mode": "1-pass",
+        "segment_index": 0
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/lucie_finet/tts_qwen3_full_padded_v2.wav"
+      ],
+      "episode": "",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-18T02:28:09.008401",
+      "file_hash": "205fd993",
+      "file_size": 3559077,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/lucie_finet/ltx_onepass_depadded.mp4@20260418_022810",
+      "file_path": "segments/lucie_finet/ltx_onepass_depadded.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "mode": "1-pass",
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/lucie_finet/ltx_onepass_raw.mp4"
+      ],
+      "episode": "",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-18T02:28:10.924412",
+      "file_hash": "5ca47760",
+      "file_size": 5221675,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/lucie_finet_onepass.mp4@20260418_022811",
+      "file_path": "output/lucie_finet_onepass.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "mode": "1-pass",
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "file_size_mb": 4.9,
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/lucie_finet/ltx_onepass_depadded.mp4",
+        "segments/lucie_finet/tts_qwen3_full_endpad.wav"
+      ],
+      "episode": "",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-18T02:28:11.076944",
+      "file_hash": "e99e2660",
+      "file_size": 4935515,
+      "status": "generated",
+      "notes": ""
     }
   ],
-  "last_updated": "2026-04-18T02:30:00"
+  "last_updated": "2026-04-18T02:28:11.076949"
 }

@@ -1,0 +1,54 @@
+{
+  "model": "LTX Video (audio-conditioned)",
+  "format": "landscape 704x448 (LTX crop natif 720x472→704x448)",
+  "source_image": "selfie_ltx.png",
+  "source_image_resolution": "720x472",
+  "source_image_note": "Landscape low-res relative to portrait subjects. Voir feedback_linkedin_relay_low_res_degradation.md",
+  "assets_dir": "cut_segments/",
+  "author": "Lucie Finet",
+  "script": "script_lucie_finet.json",
+
+  "versions": {
+    "v1_A_B": {
+      "mode": "cut",
+      "n_segments": 6,
+      "generated_at": "2026-04-17T00:00:00",
+      "notes": "6 segs → 5 relays → drift cumulatif inacceptable, rejeté"
+    },
+    "v2": {
+      "mode": "cut",
+      "n_segments": 2,
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "duration_s": 37.8,
+      "resolution": "704x448",
+      "generated_at": "2026-04-17T18:40:00",
+      "final_output": "output/lucie_finet_cut_v2.mp4",
+      "selected": true,
+      "notes": "2 segs = 1 cut = 1 seul relay-frame. User feedback 17/04: 'très bons, léger perte de qualité à cause du mode relay au milieu, totalement acceptable.'",
+      "segment_intermediates": "cut_segments/ltx_00{0,1}.mp4, depadded_00{0,1}_clean.mp4"
+    },
+    "1pass": {
+      "mode": "1-pass",
+      "n_segments": 1,
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "duration_s": 37.4,
+      "resolution": "704x448",
+      "generated_at": "2026-04-18T02:28:00",
+      "final_output": "output/lucie_finet_onepass.mp4",
+      "selected": false,
+      "tts_source": "Concat des 2 tts_00{0,1}.wav → tts_qwen3_full.wav (37.12s). Même voix que v2.",
+      "ltx_intermediate_raw": "ltx_onepass_raw.mp4",
+      "ltx_intermediate_depadded": "ltx_onepass_depadded.mp4",
+      "notes": "Test 1-pass à 37s. Au-dessus du sweet spot LTX 2.3 (~20-25s) donc possible drift single-shot. À comparer avec v2 cut pour valider quelle approche gagne sur low-res 720x472."
+    }
+  },
+
+  "ltx_prompt": "Close-up landscape portrait. A woman with short dark bob hair, olive green cardigan, thin gold necklace, smiling warmly at camera. Speaks naturally and engagingly, lips moving with each word, jaw visibly active, brief eye sparkles when emphasizing gratitude. Slight nod on key moments. Professional indoor setting. Static camera.",
+  "ltx_prompt_note": "v2 Variant B 17/04. Plus court (format Anis v5). Pas d'action initiale (Variant A faisait turn head). Focus direct sur natural engaged speech.",
+
+  "relay_technique": "v1 (6 relays) rejeté, v2 (1 relay) acceptable. 1-pass = zero relay mais single-shot length drift à évaluer.",
+
+  "notes": "Lucie = cas-test 37s sur low-res 720x472. Compare v2 cut (2 relays ou 1?) vs 1-pass (zéro relay mais 37s single-shot) pour valider/raffiner feedback_linkedin_relay_low_res_degradation.md."
+}

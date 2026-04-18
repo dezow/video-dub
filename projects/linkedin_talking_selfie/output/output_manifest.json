@@ -129,6 +129,20 @@
       "tts_source": "concat tts_00{0,1,2}.wav → tts_qwen3_full.wav (même voix que v4, voice_reference.wav, seed 700)",
       "notes": "Test 1-pass pour éviter dégradation relay-frame low-res. TTS total 41.4s, audio padded 42.2s, LTX single inference ~12min. Awaiting user validation to decide selected v4 vs 1-pass."
     },
+    "lucie_finet_onepass.mp4": {
+      "speaker": "lucie_finet",
+      "variant": "1-pass (single LTX inference, no relay-frame)",
+      "generated_at": "2026-04-18T02:28:00",
+      "selected": false,
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "duration_s": 37.4,
+      "resolution": "704x448",
+      "n_segments": 1,
+      "mode": "1-pass",
+      "tts_source": "concat tts_00{0,1}.wav → tts_qwen3_full.wav (37.1s, même voix que v2 cut)",
+      "notes": "Test 1-pass pour comparer avec v2 cut 2-segs. LTX single-shot à 37s peut dépasser la zone confort (~20-25s) : user doit valider. Awaiting feedback."
+    },
     "lucie_finet_cut_v2.mp4": {
       "speaker": "lucie_finet",
       "variant": "v2 (pad 0.5/0.3 regen)",
