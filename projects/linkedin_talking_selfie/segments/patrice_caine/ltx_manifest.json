@@ -1,0 +1,54 @@
+{
+  "model": "LTX Video (audio-conditioned)",
+  "format": "landscape 704x448 (LTX crop natif 720x448→704x448)",
+  "source_image": "selfie_ltx.png",
+  "source_image_resolution": "720x448",
+  "source_image_note": "Super-res from patrice2.jpg — landscape, low-res relative to portrait subjects. Voir feedback_linkedin_relay_low_res_degradation.md",
+  "assets_dir": "cut_segments/",
+  "author": "Patrice Caine",
+  "script": "script_patrice_caine.json",
+
+  "versions": {
+    "v3_A_B": {
+      "mode": "cut",
+      "n_segments": 5,
+      "pad_start": 1.0,
+      "pad_end": 0.0,
+      "generated_at": "2026-04-17T00:00:00",
+      "final_output": "output/patrice_caine_cut_A.mp4",
+      "notes": "5 segs avec pad_end=0 brutal — rejeté"
+    },
+    "v4": {
+      "mode": "cut",
+      "n_segments": 3,
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "duration_s": 42.1,
+      "generated_at": "2026-04-17T18:30:00",
+      "final_output": "output/patrice_caine_cut_v4.mp4",
+      "selected": true,
+      "notes": "Pad 0.5/0.3 standard v2 + acronym normalizer. User feedback 18/04: seg 1 excellent, segs 2-3 dégradés (relay low-res 720x448 amplifie)",
+      "segment_intermediates": "cut_segments/ltx_00{0,1,2}.mp4, depadded_00{0,1,2}_clean.mp4"
+    },
+    "1pass": {
+      "mode": "1-pass",
+      "n_segments": 1,
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "duration_s": 41.7,
+      "generated_at": "2026-04-18T02:06:00",
+      "final_output": "output/patrice_caine_onepass.mp4",
+      "selected": false,
+      "tts_source": "Concat des 3 tts_00{0,1,2}.wav → tts_qwen3_full.wav (41.36s). Même voix que v4.",
+      "ltx_intermediate_raw": "ltx_onepass_raw.mp4",
+      "ltx_intermediate_depadded": "ltx_onepass_depadded.mp4",
+      "notes": "Test 1-pass pour éliminer relay-frame degradation. Single LTX inference ~12min. Awaiting user validation vs v4."
+    }
+  },
+
+  "ltx_prompt": "Corporate landscape shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt, seated on the edge of a modern executive desk in a bright office with white shelving and natural daylight from side windows. He speaks directly to camera with composed strategic authority. Lips clearly articulate each syllable, jaw visibly moving, subtle brow furrow on key points. Measured head nods when emphasizing urgency. Upper body stable, hands resting on desk edge. Static camera, no zoom, no lateral motion.",
+
+  "relay_technique": "v3/v4 cut-mode: lastframe de seg N = init image de seg N+1. 1-pass: ZERO relay-frame (qualité homogène par design).",
+
+  "notes": "Patrice = cas-type du feedback_linkedin_relay_low_res_degradation.md : source 720x448 → relay amplifie le déficit. 1-pass = test d'hypothèse validante."
+}

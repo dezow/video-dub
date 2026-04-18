@@ -112,7 +112,22 @@
       "pad_end": 0.3,
       "duration_s": 42.1,
       "resolution": "704x448",
-      "n_segments": 3
+      "n_segments": 3,
+      "notes": "User feedback 18/04: seg 1 excellent, segs 2-3 dégradés (relay-frame amplifie la low-res 720x448 source). Voir patrice_caine_onepass.mp4 pour la comparaison sans relay."
+    },
+    "patrice_caine_onepass.mp4": {
+      "speaker": "patrice_caine",
+      "variant": "1-pass (single LTX inference, no relay-frame)",
+      "generated_at": "2026-04-18T02:06:00",
+      "selected": false,
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "duration_s": 41.7,
+      "resolution": "704x448",
+      "n_segments": 1,
+      "mode": "1-pass",
+      "tts_source": "concat tts_00{0,1,2}.wav → tts_qwen3_full.wav (même voix que v4, voice_reference.wav, seed 700)",
+      "notes": "Test 1-pass pour éviter dégradation relay-frame low-res. TTS total 41.4s, audio padded 42.2s, LTX single inference ~12min. Awaiting user validation to decide selected v4 vs 1-pass."
     },
     "lucie_finet_cut_v2.mp4": {
       "speaker": "lucie_finet",

@@ -9415,7 +9415,111 @@
       "file_size": 23690900,
       "status": "generated",
       "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/tts_qwen3_full_padded_v2.wav@20260418_015444",
+      "file_path": "segments/patrice_caine/tts_qwen3_full_padded_v2.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 42.16,
+        "mode": "1-pass"
+      },
+      "sources": [
+        "segments/patrice_caine/tts_qwen3_full.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-18T01:54:44.682326",
+      "file_hash": "7b1ddd06",
+      "file_size": 2023724,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/ltx_onepass_raw.mp4@20260418_020611",
+      "file_path": "segments/patrice_caine/ltx_onepass_raw.mp4",
+      "asset_type": "ltx_video",
+      "model": "ltx_2.3_fp8",
+      "prompt": "Corporate landscape shot of a man in his 50s with short greying hair, wearing a dark grey tailored suit and white shirt, seated on the edge of a modern executive desk in a bright office with white shelving and natural daylight from side windows. He speaks directly to camera with composed strategic authority. Lips clearly articulate each syllable, jaw visibly moving, subtle brow furrow on key points. Measured head nods when emphasizing urgency. Upper body stable, hands resting on desk edge. Stati",
+      "seed": -1,
+      "params": {
+        "width": 720,
+        "height": 448,
+        "fps": 30,
+        "duration": 42.16,
+        "file_size_mb": 3.0,
+        "mode": "1-pass"
+      },
+      "sources": [
+        "selfie_ltx.png",
+        "segments/patrice_caine/tts_qwen3_full_padded_v2.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-18T02:06:11.073413",
+      "file_hash": "a1e4f24a",
+      "file_size": 3009875,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/patrice_caine/ltx_onepass_depadded.mp4@20260418_020613",
+      "file_path": "segments/patrice_caine/ltx_onepass_depadded.mp4",
+      "asset_type": "depadded_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end_trim": 0.0,
+        "audio_end_pad": 0.3,
+        "mode": "1-pass"
+      },
+      "sources": [
+        "segments/patrice_caine/ltx_onepass_raw.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-18T02:06:13.328537",
+      "file_hash": "e9cf0265",
+      "file_size": 4237847,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/patrice_caine_onepass.mp4@20260418_020613",
+      "file_path": "output/patrice_caine_onepass.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "mode": "1-pass",
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "file_size_mb": 3.9
+      },
+      "sources": [
+        "segments/patrice_caine/ltx_onepass_depadded.mp4",
+        "segments/patrice_caine/tts_qwen3_full_endpad.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-04-18T02:06:13.514271",
+      "file_hash": "36b99412",
+      "file_size": 3921536,
+      "status": "generated",
+      "notes": ""
     }
   ],
-  "last_updated": "2026-04-17T19:52:57.307732"
+  "last_updated": "2026-04-18T02:06:13.514275"
 }
