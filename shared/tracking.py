@@ -83,6 +83,18 @@ def update_verdict(
 ) -> dict:
     """Update user verdict for a specific line+variant+asset_type.
 
+    INDEXING CONVENTION (critical):
+      - `line` param is 0-INDEXED (JS/API contract). It's computed as
+        `parseInt(panel.dataset.shot) - 1` in the viewer's JS.
+      - Disk files use 1-INDEXED naming: `line_001_speaker_*.png`
+        corresponds to scene 1 in the script (== displayed shot 1
+        == tracking line ID "0").
+      - Translation rule:
+          tracking_line_id N  ↔  displayed_shot (N+1)  ↔  disk line_{N+1:03d}
+      - A convenience field `displayed_shot` (1-indexed) is added to each
+        line_data entry so tracking.json is self-explanatory when read
+        by humans or tools (avoids the off-by-one trap).
+
     verdict: "approved" | "rejected" | null (to clear)
     asset_type: "image" | "video"
     """
@@ -93,6 +105,9 @@ def update_verdict(
 
     line_data = ep["lines"][line_key]
     verdict_key = f"verdict_{variant}_{asset_type}"
+
+    # Always set the displayed_shot convenience field (1-indexed)
+    line_data["displayed_shot"] = line + 1
 
     # Clear other approvals/passables for this line+asset_type if selecting (only 1 selected per type)
     if verdict in ("approved", "passable"):

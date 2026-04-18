@@ -1236,11 +1236,52 @@ Les scripts de generation supportent le resume : si une image/audio existe deja,
 
 ## PART 9 — ERREURS COURANTES
 
-### 9.1 CORPS HUMAIN AU LIEU DE CORPS FRUIT
+### 9.1 CORPS HUMAIN AU LIEU DE CORPS FRUIT — **WORDING FORT OBLIGATOIRE (18/04/2026)**
 
-**Symptome :** Flux genere un corps caucasien normal avec juste une tete de fruit.
-**Cause :** Character card tronquee, "tinted skin" au lieu de "made entirely of [fruit] material", ou clause fruit body manquante.
-**Solution :** Full character card + clause fruit body + couleur redundante 2-3x + JAMAIS "tinted skin".
+**Symptome :** Flux genere un corps caucasien/tan normal avec juste une tete de fruit. Pire cas observe : scene 23 Cerise EP02, rendue en fille humaine avec t-shirt imprime cerises et deux cerises en accessoire — aucun body-fruit du tout.
+
+**Cause :** Wording faible `"Humanoid [gender] body made entirely of smooth [X]-colored skin"` = interprete comme "filtre/teinte" par Flux, pas comme "matiere". Le mot "Humanoid" declenche le default humain.
+
+**Solution (validee 18/04/2026 sur Ananas, Fraise, Citron, Banane, Mangue, Melon, Cerise)** — formulation FORTE :
+
+```
+[CHARACTER] character. His/Her entire body is sculpted from [color] [fruit] material — 
+every inch of his/her face, neck, chest, shoulders, arms, hands, [legs if visible] 
+is [color] [fruit] flesh with [texture signature] covering ALL visible skin. 
+No human skin anywhere[, no tan skin, no pale skin, no pink skin — 
+only [color] [fruit] material everywhere].
+```
+
+**Clauses obligatoires** :
+- `sculpted from [fruit] material` (remplace `made entirely of smooth [X]-colored skin`)
+- Enumeration explicite body parts visibles (face, neck, shoulders, arms, hands, chest, legs si framing)
+- `No human skin anywhere` en positif (Flux ne fait pas de negation)
+- Pour cas extremes (Cerise) : preambule `NOT a human [gender], NOT a person with [fruit] accessories. She/He IS literally a living [fruit] fruit.`
+- Pour Melon (si cardigan/posture casual) : ajouter `ADULT [gender] in his/her late 20s, adult proportions, NOT a toddler, NOT a child` pour eviter aesthetic baby.
+- RETIRER `Humanoid male/female body` (declencheur human default).
+
+Voir `memory/feedback_fruit_body.md` + `feedback_linkedin_1pass_preferred_default.md` pour exemples complets.
+
+### 9.1-bis AUTO-FEEDBACK SUR LES IMAGES (18/04/2026)
+
+**Processus critique** : quand un user signale un rejet sur un sous-ensemble de shots :
+1. **Lire les images moi-meme** via le tool Read (multimodal PNG).
+2. **Confirmer le failure mode** decrit.
+3. **Auditer TOUS les shots du script** par lecture visuelle, pas juste ceux signales — les patterns sont cross-shot (ex: fruit body failure touche tous les shots Ananas avec chemise ouverte).
+4. **Proposer liste exhaustive** avec diagnostic avant regen, eviter les allers-retours user.
+5. **Cross-check prompt vs feedback DA** : si le wording ne contient pas `sculpted from`, marquer suspect.
+
+Voir `memory/feedback_auto_image_audit.md`.
+
+### 9.1-ter INDEXING SEMANTICS tracking.json (critique 18/04/2026)
+
+**Piege** : tracking.json utilise des line IDs **0-INDEXES** (0..N-1), disk files **1-INDEXES** (line_001..line_NNN).
+
+```
+tracking["lines"]["6"]  <-->  displayed shot 7  <-->  disk line_007_speaker_*.png
+```
+
+Depuis 18/04, chaque entry tracking inclut un champ `displayed_shot` (1-indexe) pour clarte. Voir `memory/feedback_tracking_index_semantics.md`. **Regle** : `displayed_shot = int(tracking_line_id) + 1`.
 
 ### 9.2 DEUX BOUCHES VISIBLES EN DUO
 
