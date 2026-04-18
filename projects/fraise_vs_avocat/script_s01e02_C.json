@@ -122,7 +122,7 @@
       "scene_id": 9,
       "shot_type": "DUO",
       "description": "MELON TENTE -- Melon essaie de participer au jeu, propose un quiz culturel. Citron a cote, incredule.",
-      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium shot. Villa living room, party atmosphere. On the LEFT facing camera: An anthropomorphic cantaloupe melon with a smooth pale green-beige cantaloupe-shaped head with subtle net-pattern texture, small round glasses, intense dark eyes bright with enthusiasm, thin lips open in a lecture gesture. Humanoid male body made entirely of smooth pale green-beige cantaloupe-colored skin matching his fruit head, same subtle net-pattern texture on entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Average build, slightly hunched from gaming posture. Oversized vintage brown cardigan over white t-shirt. His entire body from face to fingers to toes is uniformly smooth pale green-beige cantaloupe material with net pattern on all skin. Pale green-beige cantaloupe hand raised as if in class. He sits bolt upright on the sofa. On the RIGHT three-quarter back, no mouth visible: An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two green leaves. Humanoid male body made entirely of smooth bright yellow lemon-colored skin matching his fruit head. The fruit color and texture covers the ENTIRE body uniformly. Lean but toned. Oversized neon green hoodie. His entire body from face to fingers to toes is uniformly smooth bright yellow lemon material on all skin. He slouches on the sofa, one bright yellow lemon hand covering his face in disbelief. Party pink and purple lights. Academic fish-out-of-water energy.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit flesh. Medium shot. Villa living room, party atmosphere, pink and purple lights. On the LEFT facing camera: An anthropomorphic cantaloupe melon character — an ADULT MAN in his late 20s with adult male proportions (NOT a toddler, NOT a child, average-adult-man body build). His entire body is sculpted from pale green-beige cantaloupe material — every inch of his face, neck, hands, and any exposed skin is pale cantaloupe flesh with subtle net-pattern texture. No human skin anywhere. Smooth pale green-beige cantaloupe-shaped head with net-pattern texture, small round glasses, intense adult dark eyes bright with enthusiasm, thin adult lips open in lecture gesture. Slim adult male frame in oversized vintage brown cardigan over white t-shirt. His pale cantaloupe hand raised as if in class. He sits bolt upright on the sofa. On the RIGHT three-quarter back: An anthropomorphic lemon character. His entire body is sculpted from bright yellow lemon material — every inch of his face, neck, hands, and any exposed skin is bright yellow lemon flesh. No human skin anywhere, no tan hands, no beige hands — only lemon-yellow material on ALL visible skin. Smooth bright yellow lemon-shaped head, two green leaf antennae, no mouth visible from this angle. Lean fruit-sculpted build in oversized neon green hoodie. One bright yellow lemon hand — with lemon-yellow fingers and lemon-yellow palm — covers his lemon face in disbelief. He slouches on the sofa. Party pink and purple lights. Academic fish-out-of-water energy.",
       "image_seed": 1108,
       "ltx_prompt": "The melon man sits bolt upright with one hand raised as if in class, speaking with earnest enthusiasm. Mouth opens and closes with visible lip movements synchronized with speech. The lemon man slouches beside him covering his face. Party lighting. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
@@ -130,7 +130,8 @@
           "speaker": "melon",
           "text": "On pourrait poser des vraies questions. Genre des trucs de culture. Non ? Personne ?"
         }
-      ]
+      ],
+      "_image_prompt_note": "v2 18/04 — wording fort + clarif Citron mains lemon (pas humaines) + Melon ADULT MAN."
     },
     {
       "scene_id": 10,
@@ -166,7 +167,7 @@
       "scene_id": 12,
       "shot_type": "OVER_THE_SHOULDER",
       "description": "ANANAS DRAGUE MANGUE -- Par-dessus l'epaule de Mangue, Ananas se penche vers elle, voix basse.",
-      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Over-the-shoulder shot. Camera behind the mango woman, her gradient orange-to-red mango head and bare golden-orange mango shoulder in soft focus on the RIGHT foreground, gold bracelet catching party light. In the background CENTER facing camera: An anthropomorphic pineapple with a smooth golden-brown pineapple-shaped head with diamond cross-hatch texture, spiky green leaf crown. Humanoid male body made entirely of smooth golden-brown pineapple-colored skin matching his fruit head, with the same diamond cross-hatch texture visible on his entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Tall and muscular. Large confident dark brown eyes locked on target, charming smirk with gold grill gleaming. Open black silk shirt, gold chain. His entire body from face to fingers to toes is uniformly smooth golden-brown pineapple material with diamond cross-hatch pattern on all skin. Bare golden-brown pineapple chest visible through open shirt. He leans forward, eyes intense. Warm amber and purple seductive lighting. Smooth operator energy.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit flesh. Over-the-shoulder shot. Camera behind the mango woman on the RIGHT — her gradient orange-to-red mango-shaped head and bare golden-orange mango shoulder visible in soft focus foreground. Her entire body is sculpted from golden-orange mango material — neck, shoulder, arm visible are golden-orange mango flesh with golden highlights. No human skin anywhere on her. Gold bracelet catching party light on her golden-orange mango wrist. In the background CENTER facing camera: An anthropomorphic pineapple character. His entire body is sculpted from golden-brown pineapple material — every inch of his face, neck, chest, shoulders, arms, and hands is golden-brown pineapple flesh with the signature diamond cross-hatch pattern covering ALL visible skin. No human skin anywhere. Smooth golden-brown pineapple-shaped head with diamond cross-hatch texture, spiky green leaf crown. Large confident dark brown eyes locked on target, charming smirk with gold grill gleaming. Tall muscular fruit-sculpted build: his bare chest visible through open black silk shirt is golden-brown pineapple with cross-hatch pattern — not human skin, pineapple-textured anatomy. Thick gold chain over his golden-brown pineapple neck. He leans forward, his golden-brown pineapple face intense. Warm amber and purple seductive lighting. Smooth operator energy.",
       "image_seed": 1111,
       "ltx_prompt": "Over-the-shoulder from behind the mango woman. The pineapple man faces camera leaning forward with an intense charming smirk, gold grill gleaming. Mouth opens and closes with visible lip movements synchronized with speech. Warm amber party lighting. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
@@ -174,7 +175,8 @@
           "speaker": "ananas",
           "text": "Toi et moi on est pas comme les autres ici. Les autres c'est des perdants. Nous c'est different."
         }
-      ]
+      ],
+      "_image_prompt_note": "v2 18/04 — wording fort, chest pineapple explicite (v1 chest humain dans shirt ouvert)."
     },
     {
       "scene_id": 13,
@@ -210,7 +212,7 @@
       "scene_id": 15,
       "shot_type": "SOLO_CONF",
       "description": "CONF ANANAS AGACE -- Ananas au confessionnal, agace par Banane. Rivalite qui monte.",
-      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. The confessional booth: harsh gold-amber neon. An anthropomorphic pineapple with a smooth golden-brown pineapple-shaped head with diamond cross-hatch texture, a natural spiky green leaf crown on top like a mohawk bristling. Large confident dark brown eyes darkened with irritation, strong jaw, gold grill in a forced smirk that is more threat than charm. Humanoid male body made entirely of smooth golden-brown pineapple-colored skin matching his fruit head, with the same diamond cross-hatch texture visible on his entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Tall and muscular, broad shoulders. Open black silk shirt, thick gold Cuban link chain. His entire body from face to fingers to toes is uniformly smooth golden-brown pineapple material with diamond cross-hatch pattern on all skin. One golden-brown pineapple fist clenched on the armrest, other hand dismissively waving. Territorial frustration energy. Harsh gold-amber neon.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit flesh. Medium close-up. The confessional booth: harsh gold-amber neon. An anthropomorphic pineapple character. His entire body is sculpted from golden-brown pineapple material — every inch of his face, neck, chest, shoulders, arms, hands, and torso visible is golden-brown pineapple flesh with the signature diamond cross-hatch pattern covering ALL visible skin. No human skin anywhere, no tan skin, no human arms — only golden-brown pineapple material with cross-hatch everywhere. Smooth golden-brown pineapple-shaped head with diamond cross-hatch texture, natural spiky green leaf crown on top like a mohawk bristling. Large confident dark brown eyes darkened with irritation, strong jaw, gold grill in a forced smirk more threat than charm. Tall muscular fruit-sculpted build: broad golden-brown pineapple shoulders, his chest visible through open black silk shirt is golden-brown pineapple with cross-hatch, his forearms are golden-brown pineapple with diamond pattern — not human muscles, pineapple-textured anatomy throughout. Thick gold Cuban link chain over his golden-brown pineapple neck. One golden-brown pineapple fist clenched on the armrest, his other golden-brown pineapple hand dismissively waving. Territorial frustration energy. Harsh gold-amber neon.",
       "image_seed": 1114,
       "ltx_prompt": "The pineapple man sits with a clenched fist and dismissive wave, speaking with irritated force. Mouth opens and closes with visible lip movements synchronized with speech. Harsh gold-amber neon. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
@@ -218,7 +220,8 @@
           "speaker": "ananas",
           "text": "Le Banane il se la ramene a chaque fois. T'as pas de couronne, t'as pas de chance. Degage."
         }
-      ]
+      ],
+      "_image_prompt_note": "v2 18/04 — wording fort explicit pour bras/torse/mains pineapple (v1 bras humain levé stop)."
     },
     {
       "scene_id": 16,
@@ -281,7 +284,7 @@
       "scene_id": 20,
       "shot_type": "SEXY_CONFESSION",
       "description": "CONF FRAISE BLESSEE -- Fraise au confessionnal en camisole, la rage masque la douleur.",
-      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Tight close-up. The confessional booth: hot pink neon behind. An anthropomorphic strawberry with a smooth red strawberry-shaped head, green leaf crown, large green eyes glistening with unshed angry tears. Humanoid female body made entirely of smooth red strawberry-colored skin matching her fruit head, with visible seed texture covering her entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly. Generous voluptuous curves, tiny waist, wide hips. Sheer red lace camisole, gold hoop earrings. Her entire body from face to fingers to toes is uniformly smooth red strawberry material with visible seed dimples on all skin. Bare red strawberry hands grip her knees. She leans forward gripping her knees, jaw clenched. Hot pink neon wash. Wounded pride energy.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit flesh. Tight close-up. The confessional booth: hot pink neon behind. An anthropomorphic strawberry character. Her entire body is sculpted from red strawberry material — every inch of her face, neck, shoulders, collarbone, arms, hands, knees, legs visible in frame is red strawberry flesh with visible seed dimples covering ALL visible skin. No human skin anywhere, no peach skin, no pink skin — only red strawberry material with seeds. Red strawberry-shaped head with green leaf crown, large green cartoon eyes with long black eyelashes glistening with unshed angry tears. Generous voluptuous fruit-sculpted curves, tiny red strawberry waist, wide red strawberry hips. Sheer red lace camisole over her red strawberry torso with seed dimples visible through the lace, gold hoop earrings against her red strawberry neck. Both red strawberry hands — with red strawberry fingers and red strawberry palms with seed dimples — grip her red strawberry knees. She leans forward gripping her strawberry knees, jaw clenched. Hot pink neon wash. Wounded pride energy.",
       "image_seed": 1119,
       "ltx_prompt": "The strawberry woman in a lace camisole leans forward gripping her knees, speaking through angry near-tears. Mouth opens and closes with visible lip movements synchronized with speech. Hot pink neon wash. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
@@ -289,7 +292,8 @@
           "speaker": "fraise",
           "text": "Personne s'interesse a moi. Mais c'est pas grave. Demain ils vont tous regretter. Tous."
         }
-      ]
+      ],
+      "_image_prompt_note": "v2 18/04 — wording fort pour mains/bras/genoux (v1 corps humain assis mains humaines sur genoux humains)."
     },
     {
       "scene_id": 21,
@@ -324,7 +328,7 @@
       "scene_id": 23,
       "shot_type": "SOLO_CONF",
       "description": "CONF CERISE -- Cerise au confessionnal, fausse desolation, vraie satisfaction.",
-      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit skin. Close-up. The confessional booth: soft pink neon. An anthropomorphic cherry pair connected by a green stem — main cherry with smooth glossy dark red cherry-shaped head, second cherry behind shoulder with closed eyes. Humanoid female body made entirely of smooth dark red glossy cherry-colored skin matching her fruit head. The fruit color and texture covers the ENTIRE body uniformly. Petite but curvy, generous proportions on a small frame, doll-like figure. Large innocent dark eyes with a tell-tale glitter of satisfaction, rosebud mouth in a worried pout. White crop top with cherry print. Her entire body from face to fingers to toes is uniformly smooth dark red glossy cherry material on all skin. Dark red glossy cherry hands clutched together in fake worry. Soft pink neon. False-concern energy.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on glossy fruit flesh. Close-up. The confessional booth: soft pink neon. An anthropomorphic cherry character — NOT a human girl, NOT a girl with cherry accessories, NOT a person wearing cherry clothing. She IS literally a living cherry fruit: her head is a large dark red glossy cherry, and a twin cherry connected by a shared green stem rests against her shoulder (eyes closed on the twin cherry). Her entire body is sculpted from dark red glossy cherry material — every inch of her face, neck, shoulders, arms, hands, fingers, and any exposed skin is dark red glossy cherry flesh with subsurface scattering glow. No human skin anywhere, no tan skin, no beige skin, no pink skin — only dark red glossy cherry material everywhere on her body. Her face IS a cherry-shaped face (not a human face). Large innocent dark eyes with a tell-tale glitter of satisfaction on her cherry face, rosebud mouth in a worried pout. Petite fruit-sculpted figure, small frame with modest curves. White crop top on her dark red cherry torso. Both dark red cherry hands — with dark red cherry fingers and dark red cherry palms — clutched together in fake worry. Soft pink neon. False-concern energy.",
       "image_seed": 1122,
       "ltx_prompt": "The cherry woman clutches her hands in fake worry, speaking with false concern. Mouth opens and closes with visible lip movements synchronized with speech. Soft pink neon. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
@@ -332,7 +336,8 @@
           "speaker": "cerise",
           "text": "Oh mon dieu c'est horrible pour elle. Ma jumelle pleure. On est devastees. Enfin, presque."
         }
-      ]
+      ],
+      "_image_prompt_note": "v2 18/04 — wording FORT anti-human (v1 rendait humaine fille avec accessoires cerise, body humain complet avec cheveux brun)."
     },
     {
       "scene_id": 24,
