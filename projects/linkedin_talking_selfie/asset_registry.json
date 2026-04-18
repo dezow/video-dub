@@ -9427,13 +9427,14 @@
         "pad_start": 0.5,
         "pad_end": 0.3,
         "duration": 42.16,
-        "mode": "1-pass"
+        "mode": "1-pass",
+        "segment_index": 0
       },
       "sources": [
         "segments/patrice_caine/tts_qwen3_full.wav"
       ],
       "episode": "",
-      "line": -1,
+      "line": 0,
       "variant": "",
       "timestamp": "2026-04-18T01:54:44.682326",
       "file_hash": "7b1ddd06",
@@ -9454,14 +9455,15 @@
         "fps": 30,
         "duration": 42.16,
         "file_size_mb": 3.0,
-        "mode": "1-pass"
+        "mode": "1-pass",
+        "segment_index": 0
       },
       "sources": [
         "selfie_ltx.png",
         "segments/patrice_caine/tts_qwen3_full_padded_v2.wav"
       ],
       "episode": "",
-      "line": -1,
+      "line": 0,
       "variant": "",
       "timestamp": "2026-04-18T02:06:11.073413",
       "file_hash": "a1e4f24a",
@@ -9480,13 +9482,14 @@
         "pad_start": 0.5,
         "pad_end_trim": 0.0,
         "audio_end_pad": 0.3,
-        "mode": "1-pass"
+        "mode": "1-pass",
+        "segment_index": 0
       },
       "sources": [
         "segments/patrice_caine/ltx_onepass_raw.mp4"
       ],
       "episode": "",
-      "line": -1,
+      "line": 0,
       "variant": "",
       "timestamp": "2026-04-18T02:06:13.328537",
       "file_hash": "e9cf0265",
@@ -9505,14 +9508,15 @@
         "mode": "1-pass",
         "pad_start": 0.5,
         "pad_end": 0.3,
-        "file_size_mb": 3.9
+        "file_size_mb": 3.9,
+        "segment_index": 0
       },
       "sources": [
         "segments/patrice_caine/ltx_onepass_depadded.mp4",
         "segments/patrice_caine/tts_qwen3_full_endpad.wav"
       ],
       "episode": "",
-      "line": -1,
+      "line": 0,
       "variant": "",
       "timestamp": "2026-04-18T02:06:13.514271",
       "file_hash": "36b99412",
@@ -9521,5 +9525,5 @@
       "notes": ""
     }
   ],
-  "last_updated": "2026-04-18T02:06:13.514275"
+  "last_updated": "2026-04-18T02:30:00"
 }

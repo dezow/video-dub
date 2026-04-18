@@ -1993,12 +1993,23 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
             except Exception:
                 pass
 
+        # Detect 1-pass run (any asset has params.mode == "1-pass")
+        is_onepass = any(a.get("params", {}).get("mode") == "1-pass" for a in assets)
+        full_text_concat = " ".join(seg_texts[i] for i in sorted(seg_texts.keys())) if seg_texts else ""
+
         seg_rows_html = ""
         for sidx in sorted(by_seg.keys()):
             if sidx < 0:
                 continue
             seg_assets = by_seg[sidx]
-            seg_text = seg_texts.get(sidx, "")
+            # For 1-pass runs: show full concatenated text (LTX saw it all at once)
+            # and relabel the card as "1-pass (full)" instead of "Seg 1".
+            if is_onepass:
+                seg_text = full_text_concat or seg_texts.get(sidx, "")
+                seg_label = "1-pass (full)"
+            else:
+                seg_text = seg_texts.get(sidx, "")
+                seg_label = f"Seg {sidx+1}"
 
             # Resolve the input (source) image for this segment's LTX.
             # Registry LTX sources[0] is `selfie_ltx.png` (seg 0) or `ltx_{N-1}_lastframe.png` (seg N>=1).
@@ -2049,7 +2060,7 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
             seg_rows_html += (
                 f'<div class="li-seg-card">'
                 f'<div class="li-seg-head">'
-                f'<div class="li-seg-head-num">Seg {sidx+1}</div>'
+                f'<div class="li-seg-head-num">{seg_label}</div>'
                 f'<div class="li-seg-head-text">{seg_text_preview or "(no text)"}</div>'
                 f'</div>'
                 f'<div class="li-seg-assets">{"".join(cards)}</div>'

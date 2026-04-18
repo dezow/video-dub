@@ -184,6 +184,7 @@ def main():
                 model="qwen3_clone" if args.tts_backend == "qwen3" else "xtts2",
                 prompt=full_text,
                 seed=42 if args.tts_backend == "qwen3" else -1,
+                line=0,
                 params={
                     "temperature": 0.9 if args.tts_backend == "qwen3" else 0.0,
                     "speed": args.speed if args.tts_backend == "xtts2" else 0.0,
@@ -192,6 +193,7 @@ def main():
                     "raw_text": raw_full_text,
                     "normalized": full_text != raw_full_text,
                     "mode": "1-pass",
+                    "segment_index": 0,
                 },
                 sources=[str(voice_ref.name)],
             )
@@ -208,7 +210,8 @@ def main():
         file_path=str(padded_path.relative_to(PROJECTS_DIR)),
         asset_type="padded_audio",
         model="ffmpeg",
-        params={"pad_start": args.audio_pad, "pad_end": args.pad_end, "duration": audio_info.duration, "mode": "1-pass"},
+        line=0,
+        params={"pad_start": args.audio_pad, "pad_end": args.pad_end, "duration": audio_info.duration, "mode": "1-pass", "segment_index": 0},
         sources=[str(tts_path.relative_to(PROJECTS_DIR))],
     )
 
@@ -244,11 +247,13 @@ def main():
             asset_type="ltx_video",
             model="ltx_2.3_fp8",
             prompt=ltx_prompt,
+            line=0,
             params={
                 "width": w, "height": h, "fps": 30,
                 "duration": audio_info.duration,
                 "file_size_mb": round(raw_ltx_path.stat().st_size / 1e6, 1),
                 "mode": "1-pass",
+                "segment_index": 0,
             },
             sources=[selfie.name, str(padded_path.relative_to(PROJECTS_DIR))],
         )
@@ -267,8 +272,9 @@ def main():
             file_path=str(depadded_path.relative_to(PROJECTS_DIR)),
             asset_type="depadded_video",
             model="ffmpeg",
+            line=0,
             params={"pad_start": args.audio_pad, "pad_end_trim": 0.0,
-                    "audio_end_pad": args.pad_end, "mode": "1-pass"},
+                    "audio_end_pad": args.pad_end, "mode": "1-pass", "segment_index": 0},
             sources=[str(raw_ltx_path.relative_to(PROJECTS_DIR))],
         )
         # Replace audio with clean TTS + 0.3s silence tail (matches depadded video duration).
@@ -281,8 +287,9 @@ def main():
             file_path=str(video_path.relative_to(PROJECTS_DIR)),
             asset_type="final_video",
             model="ffmpeg",
+            line=0,
             params={"mode": "1-pass", "pad_start": args.audio_pad, "pad_end": args.pad_end,
-                    "file_size_mb": round(video_path.stat().st_size / 1e6, 1)},
+                    "file_size_mb": round(video_path.stat().st_size / 1e6, 1), "segment_index": 0},
             sources=[str(depadded_path.relative_to(PROJECTS_DIR)),
                      str(clean_audio.relative_to(PROJECTS_DIR))],
         )
@@ -335,9 +342,12 @@ def main():
             file_path=str(final_path.relative_to(PROJECTS_DIR)),
             asset_type="final_video",
             model="ffmpeg",
+            line=0,
             params={
                 "subtitle_style": args.subtitle_style,
                 "duration": duration,
+                "mode": "1-pass",
+                "segment_index": 0,
             },
             sources=[
                 str(video_path.relative_to(PROJECTS_DIR)),
