@@ -1,0 +1,24 @@
+Voice reference — Grenadine (Présentatrice on-screen, Zizi Fruits Mega Fruits)
+
+Source:       YouTube https://www.youtube.com/watch?v=_tvWHPjUZ4Y
+Extraction:   ffmpeg -ss 0 -t 30 → Demucs htdemucs_ft (two-stems=vocals, CPU) → ffmpeg -ss 0 -t 13 -ac 1 -ar 24000
+Duration:     13.00s
+Format:       WAV, 24000 Hz, mono, 16-bit PCM
+Locked:       2026-04-18 (pending user final validation after first TTS test)
+
+TTS pipeline (Qwen3 Clone ICL):
+- seed:       700 (per config_C.json)
+- temperature: 0.85
+- repetition_penalty: 1.05
+- language:   French
+- character:  Grenadine — présentatrice TV, tutoie viewers ("mes bébés"),
+              narre les drames, énergie TV de choc
+
+Character card (excerpt):
+"Deep garnet-red pomegranate material, seed cluster pattern visible under skin.
+TV host energy, warm + authoritative, addresses audience directly."
+
+Replaces previous voice_test_grenadine_s700.wav (seed generation test, not locked).
+
+Pipeline version: Demucs htdemucs_ft 4.0 + ffmpeg 4.4.2
+Date: 2026-04-18T12:51
