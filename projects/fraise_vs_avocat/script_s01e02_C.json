@@ -136,7 +136,7 @@
       "scene_id": 10,
       "shot_type": "SEXY_SHOWER",
       "description": "CITRON REACT -- Citron sort de la douche, serviette autour du cou, commente le Melon.",
-      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. Medium close-up. Luxury villa bathroom, steam, warm lighting. An anthropomorphic lemon with a smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes squeezed in laughter, thin sarcastic mouth wide open. Humanoid male body made entirely of smooth bright yellow lemon-colored skin matching his fruit head. The fruit color and texture covers the ENTIRE body uniformly. Lean but toned, narrow waist, slightly shorter than other characters. Shirtless with a small white towel draped around neck, neon green swim shorts. His entire body from face to fingers to toes is uniformly smooth bright yellow lemon material on all skin. Water droplets on bright yellow lemon skin catching warm light. Bare bright yellow lemon chest visible. He leans against the steamy shower glass, one hand gripping the towel, laughing. Steamy warm lighting.",
+      "image_prompt": "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit flesh. Medium close-up. Luxury villa bathroom, steam, warm lighting. An anthropomorphic lemon character. His entire body is sculpted from bright yellow lemon material — every inch of his face, neck, chest, abs, shoulders, arms, hands, and legs is bright yellow lemon flesh with smooth lemon peel texture covering all visible skin. No human skin anywhere, no tan skin, no pale skin — only bright yellow lemon material everywhere. Smooth bright yellow lemon-shaped head, two small green leaves on top like antennae, large round dark eyes squeezed in laughter, thin sarcastic mouth wide open. Lean fruit-sculpted build: his bare lemon-yellow chest, lemon-yellow abs, lemon-yellow shoulders, and lemon-yellow arms all visible — not human abs, not human muscles, lemon-textured anatomy throughout. Narrow lemon waist. Shirtless with small white towel draped around his lemon-yellow neck, neon green swim shorts on his lemon-yellow hips. Water droplets on his bright yellow lemon skin catching warm light. He leans against the steamy shower glass, one bright yellow lemon hand gripping the towel, laughing. Steamy warm lighting, amber glow on his lemon skin.",
       "image_seed": 1109,
       "ltx_prompt": "The lemon man leans shirtless against steamy shower glass with towel around neck, laughing, speaking between laughs. Mouth opens and closes with visible lip movements synchronized with speech. Steamy warm lighting. Static camera, no movement, no zoom, no lateral motion.",
       "lines": [
@@ -144,7 +144,8 @@
           "speaker": "citron",
           "text": "Frere il a sorti un quiz culture en plein milieu d'un jeu de seduction. C'est la honte. La honte."
         }
-      ]
+      ],
+      "_image_prompt_note": "v2 18/04/2026 — wording fort 'sculpted from [fruit] material' appliqué. Fix failure mode tête citron sur torse humain avec abs humains."
     },
     {
       "scene_id": 11,
