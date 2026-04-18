@@ -4,7 +4,7 @@
 # trim 0.4s auto post-gen (attack artifact Qwen3).
 #
 # Refs + params per config_C.json (v2 2026-04-18).
-set -e
+set +u  # allow unset array keys (skip speakers without locked ref)
 
 ROOT=/media/adam/ssd1to/ClaudeCode_video-dub
 cd "$ROOT"
@@ -30,11 +30,14 @@ gen_line() {
   local speaker=$2
   local disp_shot=$((scene_idx + 1))
   local out="$OUT_DIR/line_$(printf '%03d' $disp_shot)_${speaker}.wav"
-  local ref="${REF[$speaker]}"
+  local ref="${REF[$speaker]:-}"
+  if [ -z "$ref" ]; then
+    echo "[SKIP] $speaker: voice not locked yet (scene $disp_shot)"
+    return 0
+  fi
   local txt_file="${ref%.wav}_transcript.txt"
-
   if [ ! -f "$ref" ]; then
-    echo "[SKIP] $speaker: ref $ref missing (voice not locked yet)"
+    echo "[SKIP] $speaker: ref $ref missing"
     return 0
   fi
   if [ ! -f "$txt_file" ]; then
