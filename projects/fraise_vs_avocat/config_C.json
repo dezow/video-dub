@@ -3,14 +3,11 @@
   "title": "Zizi Fruits Mega Fruits",
   "title_tts": "Zizi fruits Méga fruits",
   "style": "3D Pixar reality TV",
-
   "image_width": 720,
   "image_height": 1280,
-
   "ltx_prompt": "Character speaks directly to camera with animated facial expressions and mouth movement. Expressive 3D animation. Pink and purple mood lighting shifting and pulsing gently on the luxury reality TV set background. Soft studio lights flickering.",
   "ltx_width": 720,
   "ltx_height": 1280,
-
   "speakers": {
     "fraise": {
       "name": "Fraise",
@@ -21,9 +18,11 @@
       "image_seed": 555,
       "backend": "qwen3",
       "instruct": "A sensual, confident French woman in her mid 20s. Warm breathy voice with a seductive undertone, like a reality TV star who knows she is attractive. Clear Parisian French, expressive and dramatic but never shrill. Smooth vocal delivery with occasional playful inflections.",
-      "temperature": 0.85,
-      "repetition_penalty": 1.10,
-      "seed": 200
+      "temperature": 1.0,
+      "repetition_penalty": 1.08,
+      "seed": 200,
+      "max_tokens": 2048,
+      "_tts_params_note": "v2 2026-04-18 — bumped temp for drama-brut expressivity + max_tokens 2048 (audio stretch fix)"
     },
     "ananas": {
       "name": "Ananas",
@@ -34,9 +33,11 @@
       "image_seed": 570,
       "backend": "qwen3",
       "instruct": "A smooth, deep French male voice, late 20s. Rapper swagger mixed with charm. Reality TV player voice — calm under pressure, slightly arrogant, with a seductive undertone. Slow, deliberate pacing with occasional fast-flow moments. Sounds like a French trap artist doing a confessional.",
-      "temperature": 1.0,
+      "temperature": 1.05,
       "repetition_penalty": 1.05,
-      "seed": 300
+      "seed": 300,
+      "max_tokens": 2048,
+      "_tts_params_note": "v2 2026-04-18 — bumped temp for drama-brut expressivity + max_tokens 2048 (audio stretch fix)"
     },
     "mangue": {
       "name": "Mangue",
@@ -47,9 +48,11 @@
       "image_seed": 557,
       "backend": "qwen3",
       "instruct": "A husky, slow French woman's voice, mid 20s. Slightly exotic accent as if she just returned from Dubai. Every word is a purr, with suggestive pauses between sentences. Confident, materialistic, speaks about herself in the third person. Sensual and commanding.",
-      "temperature": 0.90,
-      "repetition_penalty": 1.08,
-      "seed": 400
+      "temperature": 1.0,
+      "repetition_penalty": 1.03,
+      "seed": 400,
+      "max_tokens": 2048,
+      "_tts_params_note": "v2 2026-04-18 — bumped temp for drama-brut expressivity + max_tokens 2048 (audio stretch fix)"
     },
     "citron": {
       "name": "Citron",
@@ -60,9 +63,11 @@
       "image_seed": 558,
       "backend": "qwen3",
       "instruct": "A young French man, 22 years old. Nasal, fast-paced voice like a YouTuber or streamer reacting live. Constantly sarcastic intonations, laughs at his own jokes. Says 'frère' and 'wallah' naturally. Energetic, chaotic, loyal. The comic relief narrator.",
-      "temperature": 0.95,
-      "repetition_penalty": 1.12,
-      "seed": 500
+      "temperature": 1.05,
+      "repetition_penalty": 1.05,
+      "seed": 500,
+      "max_tokens": 2048,
+      "_tts_params_note": "v2 2026-04-18 — bumped temp for drama-brut expressivity + max_tokens 2048 (audio stretch fix)"
     },
     "grenadine": {
       "name": "Grenadine",
@@ -73,9 +78,11 @@
       "image_seed": 560,
       "backend": "qwen3",
       "instruct": "A French woman, 28-30 years old. Clear, confident TV presenter voice that alternates between professional and familiar. Warm and engaging but with a hint of mischief — she loves the drama. Tutoie everyone, says 'mes bébés' to the audience. Natural authority, like a reality TV host who has seen it all.",
-      "temperature": 0.85,
+      "temperature": 0.95,
       "repetition_penalty": 1.05,
-      "seed": 700
+      "seed": 700,
+      "max_tokens": 2048,
+      "_tts_params_note": "v2 2026-04-18 — bumped temp for drama-brut expressivity + max_tokens 2048 (audio stretch fix)"
     },
     "cerise": {
       "name": "Cerise",
@@ -86,9 +93,11 @@
       "image_seed": 559,
       "backend": "qwen3",
       "instruct": "A young French woman, 21 years old. High-pitched, sweet, falsely innocent voice. Whispers her cruelties, goes high-pitched when pretending to be shocked. Giggles nervously after her own backstabs. Says 'oh mon dieu' every few sentences. The manipulative ingenue.",
-      "temperature": 0.80,
-      "repetition_penalty": 1.15,
-      "seed": 600
+      "temperature": 0.95,
+      "repetition_penalty": 1.05,
+      "seed": 600,
+      "max_tokens": 2048,
+      "_tts_params_note": "v2 2026-04-18 — bumped temp for drama-brut expressivity + max_tokens 2048 (audio stretch fix)"
     },
     "banane": {
       "name": "Banane",
@@ -99,9 +108,11 @@
       "image_seed": 575,
       "backend": "qwen3",
       "instruct": "A French man, 26 years old. Low, smooth, slightly raspy voice like he just woke up. Every sentence sounds like a pickup line, even when ordering coffee. Speaks slowly, leaves suggestive pauses. Laughs softly at his own innuendos. The human embodiment of a wink emoji.",
-      "temperature": 0.90,
-      "repetition_penalty": 1.08,
-      "seed": 350
+      "temperature": 1.0,
+      "repetition_penalty": 1.05,
+      "seed": 350,
+      "max_tokens": 2048,
+      "_tts_params_note": "v2 2026-04-18 — bumped temp for drama-brut expressivity + max_tokens 2048 (audio stretch fix)"
     },
     "melon": {
       "name": "Melon",
@@ -112,9 +123,12 @@
       "image_seed": 580,
       "backend": "qwen3",
       "instruct": "A French man, 24 years old. Precise, fast-talking voice like a Twitch streamer explaining game mechanics. Corrects everyone constantly with 'en fait' and 'techniquement'. Gets passionate about random trivia nobody asked for. Socially awkward but endearing. Accidentally funny because he takes everything literally. Inspired by Etoiles streamer energy.",
-      "temperature": 0.88,
-      "repetition_penalty": 1.10,
-      "seed": 450
+      "temperature": 0.9,
+      "repetition_penalty": 1.05,
+      "seed": 450,
+      "max_tokens": 2048,
+      "_tts_params_note": "v2 2026-04-18 — bumped temp for drama-brut expressivity + max_tokens 2048 (audio stretch fix)"
     }
-  }
+  },
+  "_version_note": " | 2026-04-18: TTS params tuning (temp+rep_pen+max_tokens)"
 }
