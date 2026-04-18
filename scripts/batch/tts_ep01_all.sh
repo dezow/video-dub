@@ -73,20 +73,23 @@ print(normalize_acronyms_for_tts(d['scenes'][$scene_idx]['lines'][0]['text']))
   # Trim 0.4s attack artifact (règle feedback_voicedesign_quality.md)
   if [ -f "$out" ] && [ $(stat -c %s "$out") -gt 100 ]; then
     local tmp="${out%.wav}.tmp.wav"
-    if ffmpeg -y -ss 0.4 -i "$out" -c:a pcm_s16le "$tmp" 2>/dev/null; then
+    if ffmpeg -y -ss 0.2 -i "$out" -c:a pcm_s16le "$tmp" 2>/dev/null; then
       mv "$tmp" "$out"
       echo "  [TRIM] 0.4s attack removed"
     fi
   fi
 }
 
-# Run through all EP01_C scenes, gen_line for each speaker (skips if ref missing)
-python3 -c "
+# Run through all EP01_C scenes via readarray (avoids pipeline subshell bugs)
+readarray -t LINES < <(python3 -c "
 import json
 d = json.load(open('projects/fraise_vs_avocat/script_s01e01_C.json'))
 for i, s in enumerate(d['scenes']):
     print(f'{i} {s[\"lines\"][0][\"speaker\"]}')
-" | while read idx sp; do
+")
+for line in "${LINES[@]}"; do
+  idx=$(echo "$line" | cut -d' ' -f1)
+  sp=$(echo "$line" | cut -d' ' -f2)
   gen_line "$idx" "$sp"
 done
 

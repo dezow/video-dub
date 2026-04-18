@@ -62,7 +62,7 @@ print(normalize_acronyms_for_tts(d['scenes'][$scene_idx]['lines'][0]['text']))
 
   if [ -f "$out" ] && [ $(stat -c %s "$out") -gt 100 ]; then
     local tmp="${out%.wav}.tmp.wav"
-    if ffmpeg -y -ss 0.4 -i "$out" -c:a pcm_s16le "$tmp" 2>/dev/null; then
+    if ffmpeg -y -ss 0.2 -i "$out" -c:a pcm_s16le "$tmp" 2>/dev/null; then
       mv "$tmp" "$out"
     fi
   fi
