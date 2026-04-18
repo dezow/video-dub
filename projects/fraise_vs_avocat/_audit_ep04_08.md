@@ -81,3 +81,136 @@ EP08: s20 banane, s23 fraise, s30 banane (3 shots)
 
 ### Viewer v1/v2 compare
 Actuellement viewer ne supporte pas `_v2` suffix — stratégie minimale : archive v1, v2 écrase. User peut aller dans archive pour compare. Si besoin d'améliorer : extend `asset_discovery.get_images()` pour matcher `line_{NNN}_{speaker}_{A|B|C}_v2.png`.
+
+
+## EP05 audit — v1 images (variant A)
+
+### Verdicts
+
+| Shot | Speaker | Verdict | Raison |
+|---|---|---|---|
+| 001 | grenadine | ✓ OK | Red long dress, pomegranate head — smooth body |
+| 002 | citron | ✓ OK | Green hoodie covered |
+| 003 | fraise | ✗ REJECT | Pink jumpsuit mais seed dimples visibles sur bras+chest |
+| 004 | citron | ✓ OK | Green hoodie |
+| 005 | fraise | ✗ REJECT | Pink dress, seed dimples visibles cuisses+bras |
+| 006 | fraise | ✗ REJECT | Fraise + Cerise scene, Fraise belly visible with seed dimples abs+arms |
+| 007 | fraise | ✗ REJECT | Pool close-up, seed dimples full chest+arms |
+| 008 | cerise | ✓ OK | Red silk dress smooth, twin cherry head |
+| 009 | citron | ✓ OK | Green hoodie |
+| 010 | citron | ✓ OK | Green hoodie with phone |
+| 011 | melon | ~ borderline | Cardigan body covered, mais scale toddler vs Fraise adulte |
+| 012 | melon | ~ borderline | Cardigan OK mais face toddler-ish |
+| 013 | cerise | ✓ OK | Red silk dress, twin cherry head, smooth |
+| 014 | cerise | ✓ OK | Triple cherries head (artistic), red smooth silk |
+| 015 | fraise | ✗ REJECT | Pink dress seat, seed dimples visibles bras+legs |
+| 016 | mangue | ~ borderline | Head = egg shape (PAS mango) — head shape wrong |
+| 017 | ananas | ✗ REJECT | Shirtless full body cross-hatch pineapple texture |
+| 018 | ananas | ✗ REJECT | Close-up cross-hatch on face+body |
+| 019 | banane | ✓ OK | Poolside shirtless, body SMOOTH yellow, no peel lines — v4 prompt worked |
+| 020 | citron | ✓ OK | Green hoodie |
+| 021 | melon | ~ borderline | Cardigan OK mais melon net pattern visible sur legs bares |
+| 022 | melon | ~ borderline | Cardigan OK mais surreal (multiple Melons) |
+| 023 | citron | ✓ OK | Green hoodie hands on head |
+| 024 | banane | ✓ OK | Banane towel + Cerise from back, both bodies smooth |
+| 025 | fraise | ✗ REJECT | Backless dress, seed dimples full back+legs |
+| 026 | banane | ✓ OK | Towel draped, body smooth yellow |
+| 027 | ananas | ✗ REJECT | Shirtless shower, cross-hatch full body |
+| 028 | mangue | ✓ OK | Gold dress covered, mango-shape head (seed-dependent — this one OK) |
+| 029 | citron | ✓ OK | Green hoodie hallway |
+| 030 | grenadine | ✓ OK | Red dress villa microphone |
+
+### EP05 summary
+- **7 REJECT** (003, 005, 006, 007, 015, 017, 018, 025, 027) = 9/30 reject → 30% reject rate
+- **4 borderline** (011, 012, 016, 021, 022) = 5/30 = 17% borderline
+- **Reste OK** : 16/30 = 53%
+- Pattern confirmé : **Fraise exposée + Ananas shirtless** = REJECT. Banane surprise = SMOOTH sur EP05 (v4 prompt tient mieux).
+- Melon: issues mineures (toddler-ish face, net visible sur legs nus).
+- Mangue: head shape inconsistante (egg vs mango selon seed).
+
+### EP05 HIGH risk pour v2 regen
+- 003, 005, 006, 007, 015, 025 (Fraise seeded)
+- 017, 018, 027 (Ananas cross-hatch)
+- Soit **9 shots HIGH** (vs initial risk analysis qui comptait 3 — c'est plus car l'analyse prompt-only sous-estimait).
+
+## EP06 audit — v1 images (variant A)
+
+### Verdicts
+
+| Shot | Speaker | Verdict | Raison |
+|---|---|---|---|
+| 001 | grenadine | ✓ OK | Red long dress, smooth body |
+| 002 | citron | ✓ OK | Green hoodie |
+| 003 | fraise | ✗ REJECT | Gold dress — seed dimples visibles FACE+chest+arms |
+| 004 | fraise | ✗ REJECT | Fraise seed dimples + Mangue HEAD BLANK (no face features) |
+| 005 | mangue | ✓ OK | Gold dress seated, mango head shape OK |
+| 006 | mangue | ✗ REJECT | Mangue HEAD BLANK (no eyes/mouth) golden dress |
+| 007 | ananas | ✗ REJECT | Cross-hatch torse visible via chemise open |
+| 008 | ananas | ✗ REJECT | Cross-hatch full body |
+| 009 | melon | ✓ OK | Cardigan + stop gesture, multiple Melons in room — surreal OK |
+| 010 | citron | ✓ OK | Green hoodie hands face |
+| 011 | cerise | ✓ OK | Red silk dress, twin cherry head OK |
+| 012 | cerise | ~ borderline | Cerise topless wet, body smooth cherry-red, jumelle face BLANK |
+| 013 | banane | ~ borderline | Shirt open shirtless, body mostly smooth, abs subtle pattern |
+| 014 | melon | ✓ OK | Cardigan + reading |
+| 015 | citron | ✓ OK | Close-up hoodie |
+| 016 | citron | ✗ REJECT | CITRON FACE BLANK (no features) tank top |
+| 017 | citron | ✓ OK | Close-up annoyed expression |
+| 018 | grenadine | ✗ REJECT | Grenadine — seeds visibles FACE+décolleté red dress |
+| 019 | mangue | ✓ OK | Mangue head shape OK, bodice gold |
+| 020 | mangue | ✓ OK | Gold dress hallway, head mango |
+| 021 | ananas | ✗ REJECT | Cross-hatch full torso via shirt open |
+| 022 | banane | ~ borderline | Shirtless towel, body mostly smooth abs subtle |
+| 023 | melon | ✓ OK | Cardigan glasses notebook |
+| 024 | citron | ✓ OK | Green hoodie |
+| 025 | fraise | ✗ REJECT | Pink dress sit, seed dimples FACE+chest+arms+legs |
+| 026 | cerise | ✓ OK | White tank + red skirt smooth, twin cherry |
+| 027 | mangue | ✓ OK | Gold dress seated, mango head |
+| 028 | citron | ✓ OK | Green hoodie airpods |
+| 029 | grenadine | ✗ REJECT | Red dress, pomegranate seed texture sur FACE+chest |
+| 030 | melon | ~ borderline | Close-up glasses, net-pattern visible sur face |
+| 031 | ? | — | (not yet reviewed) |
+| 032 | grenadine | ~ borderline | Backshot, pomegranate texture dos visible |
+| 033 | mangue | ✓ OK | Backless gold dress, head mango OK |
+
+### EP06 summary
+- **8 REJECT** : 003, 004, 006, 007, 008, 016, 018, 021, 025, 029 = 10/33 reject → 30% reject rate
+- **5 borderline** : 012, 013, 022, 030, 032 = 15%
+- **OK** : ~18/33 = 55%
+- Nouveau pattern : **Grenadine face-seeds** (EP06 pomegranate texture sur visage!). Pas vu précédemment.
+- Pattern **blank face** : shot 004 Mangue, shot 006 Mangue, shot 016 Citron. Le Flux efface les features quand head = blob fruit.
+
+### EP06 HIGH risk pour v2 regen
+- 003, 004, 025 (Fraise seed disease)
+- 006 (Mangue blank face)
+- 007, 008, 021 (Ananas cross-hatch)
+- 016 (Citron blank face)
+- 018, 029 (Grenadine face-seed new)
+- Soit **10 shots HIGH** EP06.
+
+
+## Prompt fix v5 (face+body blank/disease)
+
+Constat après EP04-05-06 audit :
+- v4 "smooth body" tient pour Banane/Cerise/Melon/Citron mais PAS pour Fraise/Ananas/Grenadine (disease persist).
+- Nouveau problème : **Flux efface les features faciaux** quand head = blob fruit brut (shot 004-016-006 EP06).
+
+### Nouveau prompt pattern v5 (à tester sur regen)
+```
+CHARACTER: [name], a humanoid fruit creature.
+HEAD: [fruit]-shaped head, WITH CLEAR HUMAN FACIAL FEATURES (large expressive eyes, eyebrows, human mouth).
+BODY: solid [color] smooth skin, PLAIN matte finish, NO pattern NO texture NO dimples NO seeds NO cross-hatch.
+CLOTHING: [specific outfit — MUST cover torso/arms for Fraise/Ananas/Grenadine].
+```
+
+Explicite "WITH CLEAR HUMAN FACIAL FEATURES" + "PLAIN matte finish" + double negation textures.
+
+### Plan final v5 regen list (accumulé EP04+05+06)
+**EP04** : 002, 003, 004, 005, 006, 007, 008, 009, 013, 019, 021 = 11 shots
+**EP05** : 003, 005, 006, 007, 015, 017, 018, 025, 027 = 9 shots
+**EP06** : 003, 004, 006, 007, 008, 016, 018, 021, 025, 029 = 10 shots
+**EP07+EP08** : pending (Flux en cours)
+**Total EP04-06 HIGH risk** : **30 shots** pour v2 regen.
+
+
+
