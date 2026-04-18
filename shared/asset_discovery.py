@@ -496,11 +496,16 @@ class AssetDiscovery:
             if f:
                 return AudioAsset(path=f, rel=os.path.relpath(f, ROOT), name=voice_name)
 
-        # Episode audio: {NNN}_{speaker}.wav
+        # Episode audio
+        # Try V-C convention first: line_{NNN}_{speaker}.wav (1-indexed, matches image naming)
+        # then legacy V-B: {NNN}_{speaker}.wav (0-indexed)
         sid = shot.speaker
-        f = self.assets_dir / f"{idx:03d}_{sid}.wav"
-        if f.exists():
-            return AudioAsset(path=f, rel=os.path.relpath(f, ROOT), name=sid)
+        for candidate in (
+            self.assets_dir / f"line_{idx + 1:03d}_{sid}.wav",  # V-C 1-based
+            self.assets_dir / f"{idx:03d}_{sid}.wav",           # V-B legacy 0-based
+        ):
+            if candidate.exists():
+                return AudioAsset(path=candidate, rel=os.path.relpath(candidate, ROOT), name=sid)
 
         return None
 
