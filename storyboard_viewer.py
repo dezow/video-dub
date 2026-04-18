@@ -204,6 +204,18 @@ body.has-free-sidebar { margin-right: calc(50vw + 10px); }
 .li-dur { font-size: 0.75em; color: #6e7681; }
 .li-date { font-size: 0.7em; color: #484f58; font-family: monospace; margin-left: auto; }
 audio { height: 32px; max-width: 300px; }
+
+/* ── Per-shot inline audio preview (episodes) ────────── */
+.shot-audio-inline { display: flex; align-items: center; gap: 10px; margin: 8px 0 4px; padding: 6px 10px;
+                     background: rgba(88,166,255,0.08); border-left: 3px solid #58a6ff; border-radius: 4px; }
+.shot-audio-inline.missing { background: rgba(248,81,73,0.08); border-left-color: #f85149; }
+.shot-audio-inline audio { flex: 0 0 260px; height: 30px; max-width: 260px; }
+.shot-audio-inline .audio-meta { font-size: 0.75em; color: #8b949e; font-family: monospace; line-height: 1.3; }
+.shot-audio-inline .audio-badge { font-size: 0.7em; color: #4ade80; font-weight: 700; padding: 2px 6px;
+                                   background: rgba(74,222,128,0.1); border-radius: 3px; }
+.shot-audio-inline.missing .audio-badge { color: #f85149; background: rgba(248,81,73,0.1); }
+.shot-audio-inline .audio-file { color: #6e7681; font-size: 0.7em; word-break: break-all; }
+.shot-audio-inline .audio-dur { color: #58a6ff; font-weight: 700; }
 .li-video-inline { max-width: 200px; max-height: 360px; border-radius: 4px; }
 .li-video-row { align-items: flex-start; }
 
@@ -1342,6 +1354,27 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 extra_css="episode-card",
             )
 
+        # Build per-shot inline audio preview (LTX input) ────────────
+        if audio:
+            audio_fname = os.path.basename(audio.rel)
+            shot_audio_inline_html = (
+                f'<div class="shot-audio-inline">'
+                f'<audio controls preload="none" src="/{audio.rel}"></audio>'
+                f'<div class="audio-meta">'
+                f'<span class="audio-badge">🎙️ LTX input</span> '
+                f'<span class="audio-dur">{audio.duration:.2f}s</span> '
+                f'<span class="audio-file">{audio_fname}</span>'
+                f'</div></div>'
+            )
+        else:
+            shot_audio_inline_html = (
+                f'<div class="shot-audio-inline missing">'
+                f'<div class="audio-meta">'
+                f'<span class="audio-badge">⚠️ audio missing</span> '
+                f'<span class="audio-file">expected: line_{shot.id:03d}_{shot.speaker}.wav</span>'
+                f'</div></div>'
+            )
+
         # ── Build shot panel ─────────────────────────────────────────
         # For episode projects with videos: skeleton + images + videos modes
         if has_any_video:
@@ -1367,6 +1400,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 {badges}
                 <button class="reject-all-btn" data-shot="{shot.id}" title="Rejeter tout">&#10007; tout</button>
               </div>
+              {shot_audio_inline_html}
               {skeleton}
               {images_mode}
               {videos_mode}
@@ -1384,6 +1418,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 {badges}
                 <button class="reject-all-btn" data-shot="{shot.id}" title="Rejeter tout">&#10007; tout</button>
               </div>
+              {shot_audio_inline_html}
               <div class="shot-text">{shot.text}</div>
               {'<div class="shot-prompt"><span class="prompt-prefix">' + img_prefix + '</span>' + shot.image_prompt + '<span class="prompt-suffix">' + img_suffix + '</span></div>' if shot.image_prompt else ''}
               {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX A:</span> ' + flux_prompts.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts.get(shot.id) else ''}

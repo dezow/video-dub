@@ -505,7 +505,17 @@ class AssetDiscovery:
             self.assets_dir / f"{idx:03d}_{sid}.wav",           # V-B legacy 0-based
         ):
             if candidate.exists():
-                return AudioAsset(path=candidate, rel=os.path.relpath(candidate, ROOT), name=sid)
+                # Fast duration via file size (24kHz mono 16-bit = 48000 B/s; fallback soundfile)
+                try:
+                    size = candidate.stat().st_size
+                    # WAV header = 44 bytes, then PCM samples
+                    dur = max(0.0, (size - 44) / 48000.0)
+                except Exception:
+                    dur = 0
+                return AudioAsset(
+                    path=candidate, rel=os.path.relpath(candidate, ROOT),
+                    name=sid, duration=round(dur, 2),
+                )
 
         return None
 
