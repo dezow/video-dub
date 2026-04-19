@@ -212,5 +212,32 @@ Explicite "WITH CLEAR HUMAN FACIAL FEATURES" + "PLAIN matte finish" + double neg
 **EP07+EP08** : pending (Flux en cours)
 **Total EP04-06 HIGH risk** : **30 shots** pour v2 regen.
 
+## v2 regen resultats (19/04 ~05:00)
+
+Les 30 v2 ont été générés (commit ea4cb88). Spot-check 4 samples :
+
+| Shot | v1 → v2 | Verdict |
+|---|---|---|
+| EP06 s18 grenadine | face-seeds → face smooth clear features | ✓ IMPROVED |
+| EP06 s06 mangue | blank face → features clear, covered body | ✓ IMPROVED |
+| EP05 s03 fraise | seeds → seeds still visible | ✗ NOT IMPROVED |
+| EP05 s17 ananas | cross-hatch → cross-hatch persist | ✗ NOT IMPROVED |
+
+**Pattern détecté** : v5 prompt (PLAIN matte + face features) aide pour Grenadine et Mangue (problèmes face). Échoue pour Fraise (seeds) et Ananas (cross-hatch) car Flux associe trop fortement `strawberry/pineapple` à ces textures.
+
+### Piste v3 (à tester si user valide)
+1. **Seed shift significatif** : +500 ou +1000 au lieu de +42 (structure d'image différente)
+2. **Retirer fruit name du body clause** : "character with [color] smooth skin" au lieu de "strawberry-shaped character"
+3. **Forcer clothing up to neck** : "high-neck turtleneck / long-sleeve shirt / full bodysuit" dans le prompt
+4. **Combo** : seed +500 + head-only fruit mention + closed clothing = forcer la différenciation
+
+### EP07+EP08 spot audit (pas exhaustif)
+- line_005_banane EP07 : ✓ OK (shirtless pool, body smooth)
+- line_023_banane EP07 : ✓ OK (shirtless confessional, smooth)
+- line_020_banane EP08 : ✓ OK (shirtless pool, smooth)
+- line_023_fraise EP08 : ✗ REJECT (seed dimples face+body)
+
+**Constat** : Banane tient mieux sur EP07+EP08 (prompt v4 smooth fonctionne). Fraise toujours problématique même sur ces épisodes. Si user veut fixer Fraise : piste v3 ci-dessus avec seed shift.
+
 
 
