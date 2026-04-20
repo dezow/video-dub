@@ -1,6 +1,6 @@
 {
   "project_id": "fraise_vs_avocat",
-  "last_updated": "2026-04-20T20:12:08.047115",
+  "last_updated": "2026-04-20T23:44:32.209891",
   "voices": {},
   "episodes": {
     "s01e01": {
@@ -397,16 +397,18 @@
           "selected_image": "A"
         },
         "13": {
-          "verdict_A_image": "rejected",
-          "verdict_A_image_timestamp": "2026-04-18T03:19:00.241356",
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-20T23:38:27.671399",
           "verdict_B_image": "rejected",
           "verdict_B_image_timestamp": "2026-04-18T03:19:00.243243",
           "displayed_shot": 14,
-          "selected_image": "C",
+          "selected_image": "A",
           "verdict_C_image_version": "v1",
           "verdict_C_image_file": "projects/fraise_vs_avocat/segments/s01e02_C/line_014_banane_C.png",
-          "selected_image_version": "v1",
-          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e02_C/line_014_banane_C.png"
+          "selected_image_version": "v3",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e02_C/line_014_banane_A_v3.png",
+          "verdict_A_image_version": "v3",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e02_C/line_014_banane_A_v3.png"
         },
         "14": {
           "verdict_B_image": "rejected",
@@ -415,10 +417,12 @@
           "verdict_C_image_timestamp": "2026-04-18T03:19:01.668592",
           "displayed_shot": 15,
           "selected_image": "A",
-          "verdict_A_image_version": "v1",
-          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e02_C/line_015_ananas_A.png",
-          "selected_image_version": "v1",
-          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e02_C/line_015_ananas_A.png"
+          "verdict_A_image_version": "v3",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e02_C/line_015_ananas_A_v3.png",
+          "selected_image_version": "v3",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e02_C/line_015_ananas_A_v3.png",
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-20T23:39:16.892016"
         },
         "17": {
           "verdict_C_image": "approved",
@@ -583,8 +587,8 @@
           "verdict_C_image_timestamp": "2026-04-18T03:44:06.157301"
         },
         "10": {
-          "verdict_A_image": "rejected",
-          "verdict_A_image_timestamp": "2026-04-18T03:44:23.428072",
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-20T23:40:33.536901",
           "selected_image": "A",
           "verdict_A_image_version": "v1",
           "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e03/scene_06_C.png",
@@ -593,8 +597,8 @@
           "displayed_shot": 11,
           "verdict_B_image": "rejected",
           "verdict_B_image_timestamp": "2026-04-18T03:44:23.429220",
-          "verdict_C_image": "rejected",
-          "verdict_C_image_timestamp": "2026-04-18T03:44:23.434094"
+          "verdict_C_image": null,
+          "verdict_C_image_timestamp": "2026-04-20T23:40:29.878685"
         },
         "9": {
           "verdict_A_image": "rejected",
@@ -722,11 +726,12 @@
         "14": {
           "verdict_A_image": "rejected",
           "verdict_A_image_timestamp": "2026-04-18T03:44:38.434553",
-          "verdict_B_image": "approved",
+          "verdict_B_image": null,
           "verdict_B_image_timestamp": "2026-04-18T03:44:41.458226",
-          "verdict_C_image": "rejected",
-          "verdict_C_image_timestamp": "2026-04-18T03:44:38.440684",
-          "selected_image": "B"
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-20T23:40:44.700799",
+          "selected_image": "C",
+          "displayed_shot": 15
         },
         "15": {
           "verdict_A_image": "rejected",
@@ -775,28 +780,32 @@
         "23": {
           "verdict_A_image": "rejected",
           "verdict_A_image_timestamp": "2026-04-18T03:45:19.670372",
-          "verdict_B_image": "rejected",
-          "verdict_B_image_timestamp": "2026-04-18T03:45:19.671471",
-          "verdict_C_image": "rejected",
-          "verdict_C_image_timestamp": "2026-04-18T03:45:19.676595"
+          "verdict_B_image": null,
+          "verdict_B_image_timestamp": "2026-04-20T23:41:34.911079",
+          "verdict_C_image": "approved",
+          "verdict_C_image_timestamp": "2026-04-20T23:42:13.908474",
+          "displayed_shot": 24,
+          "selected_image": "C"
         },
         "24": {
           "verdict_A_image": "rejected",
-          "verdict_A_image_timestamp": "2026-04-18T03:45:35.043571",
+          "verdict_A_image_timestamp": "2026-04-20T23:42:05.983960",
           "verdict_B_image": "rejected",
-          "verdict_B_image_timestamp": "2026-04-18T03:45:35.047977",
-          "verdict_C_image": "approved",
-          "verdict_C_image_timestamp": "2026-04-20T20:10:51.845586",
+          "verdict_B_image_timestamp": "2026-04-20T23:42:05.992715",
+          "verdict_C_image": "rejected",
+          "verdict_C_image_timestamp": "2026-04-20T23:42:05.999412",
           "displayed_shot": 25,
           "selected_image": "C"
         },
         "26": {
           "verdict_A_image": "rejected",
           "verdict_A_image_timestamp": "2026-04-18T03:45:48.769735",
-          "verdict_C_image": "rejected",
-          "verdict_C_image_timestamp": "2026-04-18T03:45:48.779475",
-          "verdict_B_image": "rejected",
-          "verdict_B_image_timestamp": "2026-04-18T03:45:48.774394"
+          "verdict_C_image": null,
+          "verdict_C_image_timestamp": "2026-04-20T23:41:54.989228",
+          "verdict_B_image": "approved",
+          "verdict_B_image_timestamp": "2026-04-20T23:41:57.253387",
+          "displayed_shot": 27,
+          "selected_image": "B"
         },
         "25": {
           "verdict_B_image": "approved",
@@ -872,12 +881,18 @@
           "verdict_B_image_timestamp": "2026-04-18T03:48:05.978148"
         },
         "1": {
-          "verdict_A_image": null,
-          "verdict_A_image_timestamp": "2026-04-14T14:14:22.661362",
-          "selected_image": "B",
-          "verdict_B_image": "approved",
-          "verdict_B_image_timestamp": "2026-04-14T15:44:56.543292",
-          "displayed_shot": 2
+          "verdict_A_image": "approved",
+          "verdict_A_image_timestamp": "2026-04-20T23:43:02.807480",
+          "selected_image": "A",
+          "verdict_B_image": "rejected",
+          "verdict_B_image_timestamp": "2026-04-20T23:42:56.809028",
+          "displayed_shot": 2,
+          "verdict_C_image": "rejected",
+          "verdict_C_image_timestamp": "2026-04-20T23:42:56.816145",
+          "verdict_A_image_version": "v2",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e04_C/line_002_mangue_A_v2.png",
+          "selected_image_version": "v2",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e04_C/line_002_mangue_A_v2.png"
         },
         "0": {
           "verdict_C_image": "approved",
@@ -887,9 +902,13 @@
         },
         "2": {
           "verdict_A_image": "approved",
-          "verdict_A_image_timestamp": "2026-04-14T15:45:01.181123",
+          "verdict_A_image_timestamp": "2026-04-20T23:43:12.290887",
           "selected_image": "A",
-          "displayed_shot": 3
+          "displayed_shot": 3,
+          "verdict_A_image_version": "v2",
+          "verdict_A_image_file": "projects/fraise_vs_avocat/segments/s01e04_C/line_003_ananas_A_v2.png",
+          "selected_image_version": "v2",
+          "selected_image_file": "projects/fraise_vs_avocat/segments/s01e04_C/line_003_ananas_A_v2.png"
         },
         "10": {
           "verdict_C_image": null,
@@ -936,13 +955,13 @@
         },
         "27": {
           "verdict_B_image": "rejected",
-          "verdict_B_image_timestamp": "2026-04-18T03:50:47.910556",
+          "verdict_B_image_timestamp": "2026-04-20T23:44:32.204747",
           "selected_image": "B",
           "displayed_shot": 28,
           "verdict_A_image": "rejected",
-          "verdict_A_image_timestamp": "2026-04-18T03:50:47.909364",
+          "verdict_A_image_timestamp": "2026-04-20T23:44:32.202928",
           "verdict_C_image": "rejected",
-          "verdict_C_image_timestamp": "2026-04-18T03:50:47.915503"
+          "verdict_C_image_timestamp": "2026-04-20T23:44:32.209884"
         },
         "28": {
           "verdict_A_image": "approved",
@@ -978,9 +997,14 @@
           "selected_image": "C"
         },
         "18": {
-          "verdict_C_image": "approved",
-          "verdict_C_image_timestamp": "2026-04-18T03:49:28.447956",
-          "selected_image": "C"
+          "verdict_C_image": "rejected",
+          "verdict_C_image_timestamp": "2026-04-20T23:43:59.783751",
+          "selected_image": "C",
+          "displayed_shot": 19,
+          "verdict_A_image": "rejected",
+          "verdict_A_image_timestamp": "2026-04-20T23:43:59.775402",
+          "verdict_B_image": "rejected",
+          "verdict_B_image_timestamp": "2026-04-20T23:43:59.777415"
         },
         "20": {
           "selected_image": "B",
