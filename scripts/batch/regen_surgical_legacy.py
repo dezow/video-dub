@@ -105,6 +105,13 @@ GRENADINE_CLAUSE = (
     "from smooth garnet-red pomegranate material."
 )
 
+CITRON_CLAUSE = (
+    "An anthropomorphic lemon character. His head is a smooth bright yellow lemon-shaped head with two small "
+    "curled green leaves at the top like mischievous antennae. His face IS a lemon-shaped face (not a human "
+    "face). Sharp narrow eyes with a perpetual sarcastic smirk, one eyebrow permanently raised. His entire "
+    "body is sculpted from smooth bright yellow lemon material (no texture patterns on body — uniform yellow)."
+)
+
 HEADER = (
     "Vertical 9:16, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin. "
 )
@@ -112,9 +119,182 @@ HEADER = (
 
 # ═══════════════════════════════════════════════════════════════════════════
 # SHOTS — (ep, shot_num_1idx, speaker, suffix, base_seed, prompt)
+# Viewer # = shot_num_1idx = tracking line +1. Filename = line_{NNN}_{speaker}_{variant}_{suffix}.png
 # ═══════════════════════════════════════════════════════════════════════════
 
-SHOTS = [
+SHOTS_EP03_PENDING = [
+    # ─────────── EP03 priority: 4 shots pending (user-flagged 2026-04-20 23:42) ───────────
+    # Base seeds 1200 + scene_id for EP03 (per VOICE_PLAN / config_C convention).
+
+    ("03", 14, "banane", "v2", 1214,
+     HEADER + "Medium close-up. Luxury villa bathroom with steam, large gilded mirror on the wall, warm amber "
+     "sconce lighting, marble counter visible. "
+     + BANANE_CLAUSE +
+     " Shirtless with bare bright yellow chest and defined abs catching amber light, small white towel wrapped "
+     "around waist (fabric clearly visible on yellow hips). He stands half-turned toward the mirror, flexing "
+     "one bicep with a cocky suggestive half-smile, heavy-lidded bedroom eyes looking off-camera with arrogant "
+     "confidence. The other yellow banana hand rests on his bare yellow hip. Steam swirling, warm amber glow. "
+     "Territorial fuckboy flex energy — dismissive physique brag."
+     ),
+
+    ("03", 16, "fraise", "v2", 1216,
+     HEADER + "Wide medium shot. Luxury villa kitchen at 2am: marble island center, copper pots hanging, "
+     "stainless-steel appliances in soft focus. Three pillar candles on the marble casting warm amber pools "
+     "of light, NO overhead lights — everything else dark. "
+     + FRAISE_CLAUSE +
+     " On the LEFT foreground facing camera, full face visible: she stands with one red strawberry arm raised, "
+     "one red strawberry finger pointing accusingly forward, large expressive green cartoon eyes blazing with "
+     "furious tears, mouth open mid-accusation. Wearing a silk pink slip dress with thin straps (fabric clearly "
+     "visible as cloth — distinct from her seed-textured red skin). "
+     "On the RIGHT background in soft focus: the back-of-head and one shoulder of an anthropomorphic pineapple "
+     "character with golden-brown pineapple cross-hatch skin — he is TURNED AWAY (3/4 back view), we see only "
+     "the back of his spiky green pineapple leaf crown and one shoulder silhouette (no face visible because of "
+     "the back-turn, NOT faceless). Warm candlelight only, deep amber shadows. Raw 2am confrontation drama."
+     ),
+
+    ("03", 18, "ananas", "v2", 1218,
+     HEADER + "Medium close-up. The confessional booth: harsh white overhead spotlight, dark walls in soft focus "
+     "behind, single chair. "
+     + ANANAS_CLAUSE +
+     " Tall muscular fruit-sculpted build framed shoulders-up: broad golden-brown pineapple cross-hatch shoulders, "
+     "chest visible through open white silk shirt shows the cross-hatch pineapple texture, forearms cross-hatch. "
+     "Both pineapple hands raised defensively with palms toward camera, pupils dilated with nervous guilt, "
+     "eyebrows raised pleading, mouth open explaining himself. Harsh clinical white spotlight from above. "
+     "Caught-out defensive guilt energy (NOT menacing, vulnerable and exposed)."
+     ),
+
+    ("03", 23, "cerise", "v2", 1223,
+     HEADER + "Medium shot. Villa terrace at night, warm string lights glowing overhead connecting across the "
+     "terrace, the blue pool glowing in the far background, soft night sky. "
+     "On the LEFT foreground facing camera: "
+     + CERISE_CLAUSE +
+     " Wearing a tight red satin slip dress with thin straps (fabric clearly visible as cloth on her dark red "
+     "cherry skin). She tilts her cherry head with a sweet innocent sympathetic smile, one dark red cherry hand "
+     "extended gently forward toward off-screen, long eyelashes fluttering softly. The twin cherry on her shared "
+     "stem rests against her right shoulder (tiny eyes closed on the twin cherry). "
+     "On the RIGHT background in soft focus: the back of an anthropomorphic pineapple character (3/4 turned away "
+     "from camera) — we see only the back of his spiky green pineapple leaf crown and one cross-hatch shoulder "
+     "in blurred soft focus (no face visible due to back-turn, NOT faceless). "
+     "Warm string-light bokeh, magic-hour amber atmosphere. Sweet manipulative villain-arc energy — sympathetic "
+     "surface hiding calculation."
+     ),
+]
+
+SHOTS_EP04_08_PENDING = [
+    # ─────────── EP04 (3 shots pending: #24 #26 #27) ───────────
+
+    ("04", 24, "citron", "v2", 1324,
+     HEADER + "Over-the-shoulder shot. Camera positioned behind the cherry woman: her glossy dark red cherry "
+     "back-of-head and one dark red cherry shoulder in soft focus on the RIGHT foreground, the twin cherry "
+     "visible resting against her shoulder (tiny eyes closed on the twin cherry, NOT faceless — just back-turn). "
+     "In the background CENTER sharp focus: "
+     + CITRON_CLAUSE +
+     " Lean toned bright yellow lemon torso visible, wearing neon green swim shorts (fabric clearly visible on "
+     "his yellow hips) and one small white AirPod in his lemon ear. His razor-sharp suspicious narrow eyes lock "
+     "onto camera direction, one eyebrow arched high, mouth twisted in a knowing sarcastic half-smirk. Both "
+     "bright yellow lemon arms crossed tight over his chest, leaning back against a white villa pillar. "
+     "Cool turquoise pool light mixing with amber villa glow. Detective accusation energy."
+     ),
+
+    ("04", 26, "mangue", "v2", 1326,
+     HEADER + "Medium close-up. Poolside lounge at night: turquoise pool glow from below, tiki torches "
+     "flickering warm amber, villa in soft focus background. "
+     + MANGUE_CLAUSE +
+     " Extremely generous hourglass figure with voluptuous curves, wide golden-orange mango hips, tiny waist, "
+     "thick mango thighs. Wearing a gold string bikini (fabric clearly visible as cloth on her golden-orange "
+     "mango skin), gold belly chain draped across her mango stomach, gold bangles on her mango wrists. "
+     "She reclines on a white poolside lounge chair, one golden-orange mango arm behind her head, the other "
+     "hand holding a champagne flute casually. Large sultry amber eyes with gold eyeshadow half-lidded, lazy "
+     "satisfied smile on mango lips. Warm amber tiki-torch glow mixing with turquoise pool light. "
+     "Supreme untouchable satisfaction energy."
+     ),
+
+    ("04", 27, "fraise", "v2", 1327,
+     HEADER + "Extreme tight close-up filling the vertical frame — her strawberry face fills 80% of the frame. "
+     + FRAISE_CLAUSE +
+     " Small green leaf crown slightly askew on top of her strawberry head. Large expressive green cartoon "
+     "eyes stretched impossibly wide with tiny pupils, whites showing all around — nuclear shock expression. "
+     "Gold hoop earrings caught sideways dangling off her strawberry ears. Mouth dropped open in a silent "
+     "gasp. Both red strawberry hands pressed flat to the sides of her strawberry face in Home Alone pose, "
+     "seed-textured fingers splayed wide. Her seed-textured red strawberry skin gone two shades paler from "
+     "shock. Sharp red gel light cutting in from RIGHT, cold white flash from LEFT. Nuclear-betrayal shock "
+     "energy — the moment she saw it."
+     ),
+
+    # ─────────── EP05 (2 shots pending: #13 #25) ───────────
+
+    ("05", 13, "cerise", "v2", 1413,
+     HEADER + "Medium shot. The villa living room at night, all lights shifted to emergency red alarm glow — "
+     "dramatic red saturation everywhere, harsh shadows. "
+     + CERISE_CLAUSE +
+     " Petite but curvy figure with generous proportions on a small frame. Wearing a dark red silk slip dress "
+     "with thin spaghetti straps and a deep V neckline (fabric clearly visible as cloth on her dark red cherry "
+     "skin), glossy dark red cherry shoulders bare. CRITICAL VILLAIN REVEAL: the twin cherry on her shared "
+     "green stem now has ONE EYE CRACKED OPEN menacingly (not fully closed anymore). Cold calculating dark "
+     "eyes on the main cherry face, small rosebud mouth twisted into a vindictive smirk. One dark red cherry "
+     "hand on her cherry hip, the other extended forward in theatrical accusation. Dramatic red emergency "
+     "lighting flooding everything. Femme-fatale nuclear-option energy."
+     ),
+
+    ("05", 25, "fraise", "v2", 1425,
+     HEADER + "Medium wide shot. Villa terrace at golden sunset, warm amber backlighting, pool shimmering "
+     "behind. She is walking away from camera toward the villa doors. "
+     + FRAISE_CLAUSE +
+     " Seen from 3/4 back angle — her back and profile visible, seed-textured red strawberry back and shoulders. "
+     "One red strawberry arm raised dismissively over her seed-textured shoulder in a back-handed sarcastic wave. "
+     "Wearing a hot pink silk slip dress with thin straps (fabric clearly visible), pink stiletto heels on her "
+     "strawberry feet clicking on the terrace. Her small green leaf crown slightly tilted. "
+     "In the far background on the RIGHT in soft focus: An anthropomorphic banana man with smooth bright yellow "
+     "banana skin covering his entire body uniformly (humanoid muscular build, head humanoid-shape with yellow "
+     "banana skin and peeled-quiff top). He stands static and dejected, bright yellow banana shoulders slumped "
+     "low, both yellow arms hanging limp, bedroom eyes cast downward, mouth in a deflated small frown (NOT "
+     "faceless — clearly visible but dejected). He is blurred in soft focus, background role only. "
+     "Warm golden sunset backlighting everywhere. Queen-exit savage dismissal energy."
+     ),
+
+    # ─────────── EP06 (2 shots pending: #30 #32) ───────────
+
+    ("06", 30, "melon", "v2", 1530,
+     HEADER + "Medium close-up. The confessional booth: blue-white clinical lighting from above, dark walls "
+     "in soft focus behind, single chair. "
+     + MELON_CLAUSE_ADULT +
+     " Small round wire-rim glasses catching light on his pale green-beige cantaloupe face, intense focused "
+     "dark eyes wide with enthusiastic precision, thin pursed lips pressed together mid-sentence. Wearing a "
+     "brown wool cardigan buttoned over a white t-shirt (fabric clearly visible as cloth on his pale "
+     "green-beige skin). One pale green-beige cantaloupe finger raised assertively in the air, explaining a "
+     "point. Clinical blue-white overhead spotlight only. Unsolicited botanical-factoid pedantic energy."
+     ),
+
+    ("06", 32, "grenadine", "v2", 1532,
+     HEADER + "Over-the-shoulder shot. Camera positioned behind the pomegranate presenter: her smooth "
+     "garnet-red pomegranate back-of-head and one glinting gold earring visible in soft focus foreground "
+     "(only the back of her head and one shoulder silhouette — she is turned 3/4 away from camera, NOT "
+     "faceless, just back-turn). "
+     "In the background sharp focus: the luxury villa glowing warm golden at night, string lights overhead "
+     "connecting across the terrace, turquoise pool glow in the far distance. The villa itself is the hero "
+     "of the frame as backdrop — no second character needed. "
+     "Warm string-light bokeh, night atmosphere. Cliffhanger TV-host tease energy — she's looking off toward "
+     "tomorrow's drama."
+     ),
+
+    # ─────────── EP08 (1 shot pending: #15) ───────────
+
+    ("08", 15, "mangue", "v2", 1715,
+     HEADER + "Tight close-up filling the vertical frame. The confessional booth: warm golden-amber neon "
+     "spotlight from above, dark background. "
+     + MANGUE_CLAUSE +
+     " Gold eyeshadow catching light on her mango face, large sultry amber eyes half-lidded with lazy "
+     "confidence, mango lips parted in a predatory satisfied smile. Wearing a gold satin slip top (fabric "
+     "clearly visible as cloth on her golden-orange mango skin), gold bangles on her mango wrist. One "
+     "golden-orange mango hand holds a tilted champagne flute casually near her jaw, the other rests off-screen. "
+     "Warm amber golden spotlight isolating her against darkness. Final-warning predatory queen energy — "
+     "untouchable exit."
+     ),
+]
+
+
+# Historical SHOTS round-4 — kept for lineage / future regen extension
+SHOTS_ROUND4_LEGACY = [
     # ─────────── EP02 ───────────
     ("02", 14, "banane", "v3", 1113,
      HEADER + "Medium shot. Luxury villa bathroom: blurred gilded mirror, marble counter, warm amber sconce lighting. "
@@ -273,6 +453,10 @@ SHOTS = [
      "just a lit fruit-head outline). Night terrace lighting, string lights, villa as hero backdrop. Cliffhanger tease energy."
      ),
 ]
+
+
+# Active batch — switch here between pending scopes
+SHOTS = SHOTS_EP04_08_PENDING
 
 
 def regen(client, ep, shot_num, speaker, suffix, variant, base_seed, prompt, dry_run=False):
