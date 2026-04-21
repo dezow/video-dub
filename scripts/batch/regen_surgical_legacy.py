@@ -877,7 +877,7 @@ SHOTS_ROUND4_LEGACY = [
 
 
 # Active batch — switch here between pending scopes
-SHOTS = SHOTS_EP04_08_PENDING
+SHOTS = SHOTS_EP07_PENDING
 
 
 def regen(client, ep, shot_num, speaker, suffix, variant, base_seed, prompt, dry_run=False):
