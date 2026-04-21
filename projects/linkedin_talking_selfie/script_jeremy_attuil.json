@@ -1,0 +1,55 @@
+{
+  "post_id": "jeremy_attuil_virement_40k",
+  "author": "Jeremy Attuil",
+  "author_title": "Co-fondateur Libeo",
+  "source_url": "https://www.linkedin.com/posts/jeremy-attuil_jai-perdu-40-000-sur-un-virement-en-3-activity-7449803907222011904-N4hG",
+  "source_canonical_url": "https://fr.linkedin.com/posts/jeremy-attuil_jai-perdu-40-000-sur-un-virement-en-3-activity-7449803907222011904-N4hG",
+  "topic": "Fraude au virement — 40 000€ perdus + feature vérification IBAN Libeo",
+  "tone": "serious, vulnerable personal anecdote transitioning to pragmatic product pitch",
+  "target_mode": "one-pass",
+  "_mode_rationale": "User directive 21/04/2026: 1-pass LTX demandé explicitement. v2 TTS chunked + concat pour pauses naturelles et éviter monotonie (v1 trop plat). LTX tourne ensuite en 1-pass sur concat final.",
+  "_text_notes": "v2 (21/04/2026): acronymes en lowercase (rib/iban/daf) pour FORCER lecture mot-par-mot au lieu de letter-by-letter (feedback user v1: R.I.B. + I.B.A.N. lus lettre par lettre à éviter). Ponctuation renforcée (`...` pauses, `!` emphase) pour casser monotonie (feedback drama). Temperature 1.0 au lieu de 0.9. '40 000€' → 'quarante mille euros'.",
+  "segments": [
+    {
+      "text": "J'ai perdu quarante mille euros sur un virement... En trois minutes ! C'était il y a quelques années, quand je gérais des restaurants.",
+      "emotion": "shocked opener, hook"
+    },
+    {
+      "text": "Un fournisseur. Un mail. Un nouveau rib. « Merci de mettre à jour vos coordonnées. » On met à jour. On paie. L'argent part chez un fraudeur ! Le vrai fournisseur, lui, attend toujours.",
+      "emotion": "rhythmic storytelling, punch on 'fraudeur'"
+    },
+    {
+      "text": "Ce qui m'a tué : personne n'avait fait d'erreur. Personne ! Pas de négligence. Pas d'inattention... Juste un process sans filet.",
+      "emotion": "painful realization, weight"
+    },
+    {
+      "text": "En 2024, une entreprise française sur deux a subi une tentative de fraude au virement. Et le principal problème identifié par les daf : aucun contrôle automatique sur les ibane.",
+      "emotion": "serious factual, statistic emphasis",
+      "_spelling_note": "'ibane' avec e final silencieux → force prononciation finale du n (v2 user feedback: 'iban' seul lu 'i-banc' en fin de phrase)"
+    },
+    {
+      "text": "C'est exactement pour ça qu'on a construit la vérification iban automatique dans Libeo. Chaque iban contrôlé avant tout paiement. Automatiquement. Ce que j'aurais voulu avoir à l'époque. Vous avez déjà vécu ça ?",
+      "emotion": "resolute pitch, ends on curious question"
+    }
+  ],
+  "_segments_note": "v2: 5 chunks naturels (~130-220 chars chacun). TTS subprocess par chunk puis concat WAV → tts_qwen3_full.wav. Pauses naturelles entre chunks = moins monotone. Evite aussi risque troncature Qwen3 (<250 chars safe).",
+  "ltx_prompt": "Vertical portrait shot of a man in his early 40s with dark wavy messy hair and a dark beard with grey patches, wearing a burgundy red t-shirt under a black jacket, seated in a black mesh office chair, with an orange-yellow neon LIBEO sign glowing on the wall behind him. He speaks directly to camera with serious vulnerable intensity that gradually becomes resolute. Lips clearly articulate each syllable, jaw visibly moving with every word, subtle brow furrow on painful recollection, mouth softening when he shifts to product pitch. Occasional slow measured head nods on emphasized words. Eyes locked on camera throughout. Upper body stable, shoulders relaxed, hands out of frame. Static camera, no pan, no zoom, no lateral motion, no rotation.",
+  "_ltx_prompt_note": "Source 800x1000 portrait aspect. État constant (prompt DA Julie): pas de transition 'turns to camera', il parle face caméra du début à la fin. Emphase lip-sync fort (v3 Anis pattern).",
+  "tts_config": {
+    "backend": "qwen3",
+    "pipeline_script": "scripts/generators/generate_linkedin.py",
+    "tts_subprocess": "04_tts/tts_qwen_clone.py",
+    "language": "French",
+    "seed": 42,
+    "temperature": 1.0,
+    "repetition_penalty": 1.05,
+    "voice_source": {
+      "youtube_url": "https://www.youtube.com/watch?v=vp6Z-nGqciE",
+      "extraction_start": "42:09.5",
+      "duration_s": 15,
+      "demucs_model": "htdemucs_ft",
+      "target_sr": 24000,
+      "target_channels": 1
+    }
+  }
+}

@@ -9631,7 +9631,114 @@
       "file_size": 4935515,
       "status": "generated",
       "notes": ""
+    },
+    {
+      "id": "segments/jeremy_attuil/tts_qwen3_full.wav@20260421_011214",
+      "file_path": "segments/jeremy_attuil/tts_qwen3_full.wav",
+      "asset_type": "tts",
+      "model": "qwen3_clone",
+      "prompt": "J'ai perdu quarante mille euros sur un virement. En trois minutes. C'était il y a quelques années quand je gérais des restaurants. Un fournisseur. Un mail. Un nouveau R.I.B. « Merci de mettre à jour vos coordonnées. » On met à jour. On paie. L'argent part chez un fraudeur. Le vrai fournisseur attend toujours. Ce qui m'a tué : personne n'avait fait d'erreur. Pas de négligence. Pas d'inattention. Juste un process sans filet. En 2024, une entreprise française sur deux a subi une tentative de fraude",
+      "seed": 42,
+      "params": {
+        "temperature": 0.9,
+        "speed": 0.0,
+        "ref_audio": "voice_reference.wav",
+        "duration": 39.68,
+        "raw_text": "J'ai perdu quarante mille euros sur un virement. En trois minutes. C'était il y a quelques années quand je gérais des restaurants. Un fournisseur. Un mail. Un nouveau R.I.B. « Merci de mettre à jour vos coordonnées. » On met à jour. On paie. L'argent part chez un fraudeur. Le vrai fournisseur attend toujours. Ce qui m'a tué : personne n'avait fait d'erreur. Pas de négligence. Pas d'inattention. Juste un process sans filet. En 2024, une entreprise française sur deux a subi une tentative de fraude au virement. Et le principal problème identifié par les D.A.F. : aucun contrôle automatique sur les I.B.A.N. C'est exactement pour ça qu'on a construit la vérification I.B.A.N. automatique dans Libeo. Chaque I.B.A.N. contrôlé avant tout paiement. Automatiquement. Ce que j'aurais voulu avoir à l'époque. Vous avez déjà vécu ça ?",
+        "normalized": false,
+        "mode": "1-pass",
+        "segment_index": 0
+      },
+      "sources": [
+        "voice_reference.wav"
+      ],
+      "episode": "",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-21T01:12:14.197327",
+      "file_hash": "aa6cf004",
+      "file_size": 1904684,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/jeremy_attuil/tts_qwen3_full_padded_v2.wav@20260421_011214",
+      "file_path": "segments/jeremy_attuil/tts_qwen3_full_padded_v2.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 40.48,
+        "mode": "1-pass",
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/jeremy_attuil/tts_qwen3_full.wav"
+      ],
+      "episode": "",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-21T01:12:14.299480",
+      "file_hash": "13a8ce48",
+      "file_size": 1943084,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/jeremy_attuil/tts_qwen3_full_padded_v2.wav@20260421_013345",
+      "file_path": "segments/jeremy_attuil/tts_qwen3_full_padded_v2.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 49.44,
+        "mode": "1-pass",
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/jeremy_attuil/tts_qwen3_full.wav"
+      ],
+      "episode": "",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-21T01:33:45.547648",
+      "file_hash": "3d4ad2e5",
+      "file_size": 2373164,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "segments/jeremy_attuil/tts_qwen3_full_padded_v2.wav@20260421_021954",
+      "file_path": "segments/jeremy_attuil/tts_qwen3_full_padded_v2.wav",
+      "asset_type": "padded_audio",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "duration": 49.44,
+        "mode": "1-pass",
+        "segment_index": 0
+      },
+      "sources": [
+        "segments/jeremy_attuil/tts_qwen3_full.wav"
+      ],
+      "episode": "",
+      "line": 0,
+      "variant": "",
+      "timestamp": "2026-04-21T02:19:54.048245",
+      "file_hash": "3d4ad2e5",
+      "file_size": 2373164,
+      "status": "generated",
+      "notes": ""
     }
   ],
-  "last_updated": "2026-04-18T02:28:11.076949"
+  "last_updated": "2026-04-21T02:19:54.048250"
 }

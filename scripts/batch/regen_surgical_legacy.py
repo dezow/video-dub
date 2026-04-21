@@ -180,6 +180,166 @@ SHOTS_EP03_PENDING = [
      ),
 ]
 
+SHOTS_EP07_PENDING = [
+    # ─────────── EP07 (14 shots pending) ───────────
+    # Scene 8 is a duo scene — melon foreground speaking, ananas partial BG.
+
+    ("07", 8, "melon", "v2", 1608,
+     HEADER + "Medium shot. Villa terrace, warm afternoon light, ocean in soft focus behind. "
+     "On the LEFT facing camera: "
+     + MELON_CLAUSE_ADULT +
+     " Small round wire-rim glasses perched catching sunlight on his pale green-beige cantaloupe face, "
+     "intense focused dark eyes locked forward in lecturing mode, thin pursed lips mid-word. Wearing a brown "
+     "wool cardigan over white t-shirt (fabric clearly visible as cloth on his pale green-beige skin). "
+     "One pale green-beige cantaloupe hand pointing assertively forward, the other holding a small notebook. "
+     "On the RIGHT background partially off-frame (only one shoulder and side of his head visible in soft focus): "
+     "an anthropomorphic pineapple character with golden-brown pineapple cross-hatch skin — 3/4 turned toward "
+     "the camera from the right edge, we see one cross-hatch shoulder and the side of his spiky green leaf "
+     "crown (blurred, not faceless, just partial-frame). Warm amber afternoon sunlight. Game-theory lecturing energy."
+     ),
+
+    ("07", 9, "ananas", "v2", 1609,
+     HEADER + "Medium close-up. The confessional booth: warm pink neon spotlight from above, dark walls. "
+     + ANANAS_CLAUSE +
+     " Tall muscular fruit-sculpted build visible shoulders-up: broad golden-brown pineapple cross-hatch "
+     "shoulders, chest visible through open black silk shirt shows cross-hatch, thick gold Cuban link chain "
+     "over pineapple neck. Dark brown eyes wide with genuine surprise, eyebrows raised, mouth slightly open "
+     "mid-exclamation. One golden-brown pineapple hand pointing vaguely toward off-screen, the other gesturing "
+     "disbelief. Warm pink neon glow. Unexpected-clarity stunned energy."
+     ),
+
+    ("07", 10, "melon", "v2", 1610,
+     HEADER + "Medium close-up. The confessional booth: warm pink neon spotlight from above. "
+     + MELON_CLAUSE_ADULT +
+     " Small round wire-rim glasses slightly askew from excitement catching pink neon, intense dark eyes "
+     "sparkling, a rare genuine delighted smile spreading across his thin lips. Wearing a brown wool cardigan "
+     "over white t-shirt (fabric clearly visible). One pale green-beige cantaloupe hand holding a small open "
+     "notebook, the other hand with a pen poised to write. Warm pink neon glow catching the glasses. "
+     "First-time-recognized pride energy."
+     ),
+
+    ("07", 13, "banane", "v2", 1613,
+     HEADER + "Tight close-up. The confessional booth: warm pink-amber neon spotlight from above, dark behind. "
+     + BANANE_CLAUSE +
+     " Shirtless — white silk bed sheet draped dramatically across his bright yellow banana chest and one "
+     "shoulder (fabric clearly visible as cloth, distinct from his yellow banana skin), gold hoop earring "
+     "glinting in his banana ear. Heavy-lidded bedroom eyes locked on camera with cocky arrogance, permanent "
+     "suggestive half-smile, one dimple, peeled-quiff top slightly tousled. One yellow banana hand resting on "
+     "his bare yellow chest possessively. Warm pink-amber neon glow. Vain fuckboy self-confidence energy — "
+     "body as argument."
+     ),
+
+    ("07", 15, "ananas", "v2", 1615,
+     HEADER + "Medium close-up. Villa terrace at sunset: sky gradient deep orange into coral pink into warm "
+     "purple, ocean in background with golden reflections, the spiky green leaf crown silhouetted against sky. "
+     + ANANAS_CLAUSE +
+     " Tall and muscular fruit-sculpted build: broad golden-brown pineapple cross-hatch shoulders, bare "
+     "golden-brown pineapple chest visible (shirtless, cross-hatch skin catching sunset glow), thick gold "
+     "Cuban link chain over his pineapple neck, gold ring on cross-hatch finger. Dark brown eyes wide with "
+     "raw honesty, eyebrows furrowed with intensity, mouth open mid-confession. Both golden-brown pineapple "
+     "hands open at his sides, vulnerable. Warm golden sunset backlight. Raw honest-love confession energy "
+     "(NOT demonic — vulnerable, truthful)."
+     ),
+
+    ("07", 17, "fraise", "v2", 1617,
+     HEADER + "Medium shot. Villa terrace at night: warm string lights overhead creating golden bokeh canopy, "
+     "white lounge cushions, starry sky visible. "
+     "On the LEFT facing camera: "
+     + FRAISE_CLAUSE +
+     " Large expressive green cartoon eyes softened with genuine affection, long black eyelashes, warm tender "
+     "half-smile on her strawberry lips. Generous curvy figure. Wearing a pastel pink silk slip dress with "
+     "thin straps (fabric clearly visible as cloth on her seed-textured red skin). "
+     "On the RIGHT background in soft focus partially off-frame: "
+     + CITRON_CLAUSE +
+     " (only one bright yellow lemon shoulder and side of his lemon head visible, 3/4 turned away, NOT "
+     "faceless — just partial frame, blurred). "
+     "Warm string-light bokeh canopy. Tender platonic-friendship energy."
+     ),
+
+    ("07", 19, "melon", "v2", 1619,
+     HEADER + "Medium close-up. The confessional booth: warm pink neon spotlight from above. "
+     + MELON_CLAUSE_ADULT +
+     " Small round wire-rim glasses slightly fogged catching pink neon glow, intense dark eyes blinking "
+     "rapidly, thin lips pressed together emotionally. Wearing a brown wool cardigan over white t-shirt "
+     "(fabric clearly visible). Both pale green-beige cantaloupe hands holding his small open notebook to his "
+     "chest protectively. Warm pink neon glow. Poetic-science-tenderness energy."
+     ),
+
+    ("07", 20, "ananas", "v2", 1620,
+     HEADER + "Over-the-shoulder shot. Camera positioned behind the strawberry woman: her smooth red "
+     "seed-textured strawberry back-of-head and one red strawberry shoulder in soft focus on the RIGHT "
+     "foreground (gold hoop earring glinting), her small green leaf crown visible (back-turn only, NOT "
+     "faceless). "
+     "In the background CENTER sharp focus: "
+     + ANANAS_CLAUSE +
+     " Tall and muscular fruit-sculpted build, broad golden-brown cross-hatch shoulders, bare cross-hatch "
+     "chest visible (shirtless, thick gold Cuban link chain). Dark brown eyes locked onto the strawberry "
+     "woman with total focus, eyebrows raised with conviction, mouth open mid-declaration. Both golden-brown "
+     "pineapple hands spread open at his sides publicly. Standing in the salon with other blurred fruit-shape "
+     "silhouettes watching in far background. Warm golden salon light. Public-exclusive-declaration energy."
+     ),
+
+    ("07", 22, "citron", "v2", 1622,
+     HEADER + "Medium close-up. The confessional booth: warm pink neon spotlight from above, dark walls. "
+     + CITRON_CLAUSE +
+     " Both eyebrows raised sky-high in genuine shock, sharp narrow eyes widened, mouth forming a perfect O "
+     "of astonishment (not sarcastic this time — genuinely stunned). His phone slipping slightly from one "
+     "bright yellow lemon hand, the other hand raised near his lemon face. Pink neon glow catching his "
+     "yellow cheek from below (phone glow). Genuinely-stunned broken-fourth-wall energy."
+     ),
+
+    ("07", 26, "fraise", "v2", 1626,
+     HEADER + "Extreme close-up filling the vertical frame — her strawberry face fills 80% of the frame. "
+     + FRAISE_CLAUSE +
+     " Large expressive green cartoon eyes luminous with raw emotion, a single tear escaping down her "
+     "seed-textured red strawberry cheek. Mouth trembling caught between smile and sob. Her seed-textured "
+     "red strawberry skin flushed crimson warm. Warm rosy-pink neon glow. Fighting-true-feelings energy — "
+     "vulnerable, caught off-guard."
+     ),
+
+    ("07", 27, "melon", "v2", 1627,
+     HEADER + "Medium close-up. The confessional booth: warm pink neon spotlight from above. "
+     + MELON_CLAUSE_ADULT +
+     " Small round wire-rim glasses catching pink neon, intense dark eyes wobbling with unexpected emotion, "
+     "thin lips wobbling into a small genuine smile. Wearing a brown wool cardigan over white t-shirt "
+     "(fabric clearly visible). One pale green-beige cantaloupe hand clutching the small notebook to his "
+     "chest, the other wiping the corner of his dark eye. Warm pink neon glow. Unexpected-emotional-factoid "
+     "energy — science-tenderness."
+     ),
+
+    ("07", 28, "cerise", "v2", 1628,
+     HEADER + "Medium close-up. The confessional booth: warm pink neon spotlight from above, dark walls. "
+     + CERISE_CLAUSE +
+     " Wearing a dark red silk slip dress with thin straps (fabric clearly visible on her dark red cherry "
+     "skin). CRITICAL VILLAIN REVEAL: the twin cherry on her shared stem now has BOTH EYES CRACKED OPEN "
+     "menacingly — villain arc full disclosure. Main cherry face: cold calculating dark eyes, innocent "
+     "doe-eyed surface expression betrayed by a vindictive smirk at the corner of her cherry mouth. One "
+     "dark red cherry hand resting on her cherry lap, the other twirling her green stem. Warm pink neon "
+     "glow. Villain-arc full-reveal energy — innocent mask slipping."
+     ),
+
+    ("07", 33, "ananas", "v2", 1633,
+     HEADER + "Medium shot. Villa terrace at night, starry sky above, moonlight silvery. "
+     + ANANAS_CLAUSE +
+     " Tall and muscular fruit-sculpted build leaning against the terrace railing, cross-hatch pineapple "
+     "skin catching silver moonlight, the spiky green leaf crown silhouetted against stars. Wearing a simple "
+     "dark green cotton t-shirt (fabric clearly visible on his cross-hatch skin), thick gold Cuban link chain "
+     "catching starlight on pineapple neck. Dark brown eyes gazing off into the night with resolved determination, "
+     "mouth in a quiet confident half-smile, jaw set. One golden-brown pineapple hand resting on the railing, "
+     "the other in his pocket. Cool silvery moonlight, warm distant villa glow. Resolved-exclusive-commitment energy."
+     ),
+
+    ("07", 35, "melon", "v2", 1635,
+     HEADER + "Medium close-up. The confessional booth: dim pink neon spotlight from above, dark walls. "
+     + MELON_CLAUSE_ADULT +
+     " Small round wire-rim glasses off and held in one pale green-beige cantaloupe hand, intense dark eyes "
+     "tiredly half-closed, pale green-beige cantaloupe fingers of the other hand rubbing the bridge of his "
+     "nose wearily. The small notebook clutched under his cantaloupe arm. Wearing a brown wool cardigan "
+     "slightly rumpled over a wrinkled white t-shirt (fabric clearly visible). Dim pink neon glow, "
+     "late-night atmosphere. Exhausted-end-of-day philosophical energy."
+     ),
+]
+
 SHOTS_EP04_08_PENDING = [
     # ─────────── EP04 (3 shots pending: #24 #26 #27) ───────────
 
@@ -289,6 +449,267 @@ SHOTS_EP04_08_PENDING = [
      "golden-orange mango hand holds a tilted champagne flute casually near her jaw, the other rests off-screen. "
      "Warm amber golden spotlight isolating her against darkness. Final-warning predatory queen energy — "
      "untouchable exit."
+     ),
+
+    # ═══════════════════ NEW PENDING (user audit 21/04/2026 00:39) ═══════════════════
+    # EP05 (+2), EP06 (+3), EP07 (+1). EP08 mass-rejection (+14) à traiter séparément.
+
+    ("05", 4, "citron", "v2", 1403,
+     HEADER + "Over-the-shoulder shot. Camera positioned behind the strawberry woman: her smooth red "
+     "seed-textured strawberry back-of-head and one red strawberry shoulder in soft focus on the RIGHT "
+     "foreground (small green leaf crown visible from behind, gold hoop earring glinting, NOT faceless — "
+     "just back-turn), her pink silk dress strap visible. "
+     "In the background CENTER sharp focus: "
+     + CITRON_CLAUSE +
+     " Lean toned bright yellow lemon torso visible, wearing a black t-shirt (fabric clearly visible on "
+     "his yellow chest). His razor-sharp narrow eyes unusually grave and serious (not sarcastic this time), "
+     "one eyebrow slightly raised in grave disclosure, thin lemon mouth set in a tight line. He holds his "
+     "phone in one bright yellow lemon hand, screen turned toward her showing incriminating text. "
+     "Villa interior, cool turquoise pool light through window. Grave truth-dropping energy, gossip bombshell."
+     ),
+
+    ("05", 7, "fraise", "v2", 1406,
+     HEADER + "Extreme tight close-up from chin to forehead filling the vertical frame. "
+     + FRAISE_CLAUSE +
+     " Large expressive green cartoon eyes blazing with righteous fury, pupils dilated with rage, long black "
+     "eyelashes, jaw clenched tight, mouth open mid-insult. Small green leaf crown on top slightly tilted "
+     "from agitation. Wearing a hot pink strappy crop top with fabric clearly visible as cloth on her "
+     "shoulders and collarbones (distinct from seed-textured red skin). Gold hoop earrings catching light. "
+     "Harsh overhead kitchen fluorescent lighting. One red strawberry finger entering bottom-left of frame "
+     "pointed accusingly. Queen-energy confrontation, nuclear fury."
+     ),
+
+    ("06", 13, "banane", "v2", 1513,
+     HEADER + "Medium shot. Villa doorway at golden hour, warm amber backlight spilling in from outside, "
+     "interior white walls, string lights bokeh beyond. "
+     + BANANE_CLAUSE +
+     " Shirtless with bare bright yellow chest and defined abs catching warm amber backlight, tight white "
+     "swim trunks (fabric clearly visible on yellow hips), gold anklet. He leans against the doorframe, one "
+     "yellow banana arm raised and resting on the frame above his head, cocky suggestive half-smile aimed "
+     "directly at camera, heavy-lidded bedroom eyes conspiratorial. The other yellow hand points subtly "
+     "off-screen. Warm golden backlight rim-lighting his yellow shoulders. Strategic fuckboy-calculation energy."
+     ),
+
+    ("06", 14, "melon", "v2", 1514,
+     HEADER + "Medium close-up. The confessional booth: warm pink neon spotlight from above, dark walls. "
+     + MELON_CLAUSE_ADULT +
+     " Small round wire-rim glasses catching pink neon, intense dark eyes in an analytical focused pout, "
+     "thin lips pursed mid-calculation. Wearing a brown wool cardigan over white t-shirt (fabric clearly "
+     "visible as cloth on his pale green-beige cantaloupe skin). One pale green-beige cantaloupe hand holding "
+     "a small open notebook, the other hand with a pen tip touching his cantaloupe chin in thought. Warm pink "
+     "neon glow. Bureaucratic electoral-theory pedantry energy — trailing off when nobody listens."
+     ),
+
+    ("06", 23, "melon", "v2", 1523,
+     HEADER + "Medium close-up. The confessional booth: warm pink neon spotlight from above, dark walls. "
+     + MELON_CLAUSE_ADULT +
+     " Small round wire-rim glasses reflecting pink neon, intense focused dark eyes mid-lecture about "
+     "botanical reproduction, thin lips pursed with academic precision. Wearing a brown wool cardigan over "
+     "white t-shirt (fabric clearly visible). One pale green-beige cantaloupe finger raised in the air "
+     "assertively, the other hand holding a small open notebook. Warm pink neon glow. "
+     "Unsolicited-cucurbitaceae-factoid energy — lectures even when nobody cares."
+     ),
+
+    # ═══════════════════ EP08 SEASON FINALE — 13 shots (audit 21/04 1-by-1) ═══════════════════
+    # #15 mangue couvert plus haut dans SHOTS_EP04_08_PENDING avec MANGUE_CLAUSE
+    # Failure mode global EP08: Flux drift vers "Pixar mascot" (fruit entier + chibi body) OU
+    # "human + fruit skin tint". Fix = clauses LEGACY + négations spécifiques par shot.
+
+    ("08", 12, "melon", "v2", 1712,
+     HEADER + "Medium close-up. The confessional booth: cool blue-white clinical light from above. "
+     + MELON_CLAUSE_ADULT +
+     " EXPLICIT ADULT PROPORTIONS: TALL lean adult male torso (shoulders broader than head width), "
+     "adult-male neck length, adult-male arms — NOT a chibi toddler, NOT a short rounded mascot, "
+     "NOT a literal whole cantaloupe fruit with stick arms. Small round wire-rim glasses catching "
+     "clinical light on his pale green-beige cantaloupe-shaped face, intense dark eyes in academic "
+     "precision mode. Wearing a brown wool cardigan over white t-shirt (fabric clearly visible as cloth "
+     "on his pale green-beige cantaloupe skin covering his adult torso). One pale green-beige cantaloupe "
+     "hand raised with finger pointing up lecturing, the other holding a small open notebook. "
+     "Cool blue-white clinical lighting. Taxonomy-lecture pedantry energy."
+     ),
+
+    ("08", 17, "citron", "v2", 1717,
+     HEADER + "Medium close-up. The confessional booth with disco ball reflections and pink foil streamers "
+     "hanging. "
+     + CITRON_CLAUSE +
+     " EXPLICIT HUMANOID PROPORTIONS: adult male torso with visible shoulders and arms — NOT a literal "
+     "whole lemon fruit with attached hoodie, NOT a stacked-fruits chibi, NOT a wide cartoon emoji smile. "
+     "Wearing a neon green zip-up hoodie (fabric clearly visible as cloth on his bright yellow lemon skin, "
+     "hood down around his lemon neck), one small white AirPod visible in his lemon ear. Both bright "
+     "yellow lemon hands relaxed behind his head, slouched comfortably. Signature narrow sarcastic smirk "
+     "(not wide grin), razor-sharp narrow eyes satisfied with the season's drama. Disco ball reflections "
+     "scatter light on his yellow cardigan-skin. Multicolor streamers soft focus behind. Satisfied "
+     "narrator energy — eyes speaking volumes."
+     ),
+
+    ("08", 18, "citron", "v2", 1718,
+     HEADER + "Extreme tight close-up from chin to forehead filling the vertical frame. "
+     + CITRON_CLAUSE +
+     " ONLY ONE head visible in frame — NOT a stack of two lemons, NOT a fruit mascot. His lemon-shaped "
+     "face fills most of the frame at adult-male head proportions. Two small curled green lemon-leaves "
+     "at the top of his head. Bright yellow lemon skin covering his face with the signature narrow "
+     "sarcastic smirk at peak wattage, razor-sharp narrow eyes bright with satisfaction, one eyebrow "
+     "arched knowingly. Multicolor disco neon reflections on his yellow cheeks from the confessional "
+     "lights. A hint of green hoodie fabric visible at the bottom of frame on his lemon shoulders. "
+     "Victorious narrator energy — season-winner satisfaction."
+     ),
+
+    ("08", 19, "banane", "v2", 1719,
+     HEADER + "Medium close-up. The confessional booth: warm amber neon from above. "
+     + BANANE_CLAUSE +
+     " EXPLICIT HUMANOID FULL BODY: adult male muscular torso visible from waist-up — NOT a literal whole "
+     "standing banana fruit, NOT a toga-wrapped body. Shirtless with a white silk bed sheet draped "
+     "casually across ONE shoulder only (fabric clearly visible as cloth, leaves his other yellow "
+     "shoulder and yellow chest visible with defined yellow abs — NOT a full toga covering the torso), "
+     "gold hoop earring glinting. Heavy-lidded bedroom eyes at maximum seduction, permanent suggestive "
+     "half-smile at peak smolder, one dimple. One yellow banana hand resting on his bare yellow chest "
+     "possessively. Warm amber neon glow. Peacock-flex energy — 'mon corps a fait parler'."
+     ),
+
+    ("08", 20, "banane", "v2", 1720,
+     HEADER + "Medium wide shot. Villa poolside at golden hour, turquoise pool reflections, warm amber "
+     "sunset light raking across everything, villa blurred soft-focus behind. "
+     + BANANE_CLAUSE +
+     " EXPLICIT ADULT HUMANOID FULL BODY: visible from thigh-up, muscular adult male proportions — NOT a "
+     "chibi stick-figure banana mascot. Shirtless, bare bright yellow chest with defined yellow abs "
+     "catching golden-amber sunset, tight white swim trunks on his yellow hips (fabric clearly visible). "
+     "Both yellow banana arms spread wide in a confident flex pose, biceps visible. Heavy-lidded bedroom "
+     "eyes challenging the camera, permanent suggestive half-smile, one dimple. Warm amber sunset "
+     "backlight rim-lighting his yellow shoulders. Peak fuckboy-confidence energy — 'season 2 inarrêtable'."
+     ),
+
+    ("08", 21, "melon", "v2", 1721,
+     HEADER + "Medium close-up. The confessional booth: cool neutral light from above. "
+     + MELON_CLAUSE_ADULT +
+     " EXPLICIT ADULT PROPORTIONS: TALL lean adult male torso (shoulders broader than head width), "
+     "adult-male shoulder-span — NOT a chubby-cheeked toddler, NOT a short rounded child-mascot, "
+     "NOT a literal whole cantaloupe fruit perched on a stool. Small round wire-rim glasses catching "
+     "cool light, intense dark eyes amused with his own observation, thin lips in a half-smirk of "
+     "botanical superiority. Wearing a brown wool cardigan over white t-shirt (fabric clearly visible "
+     "on his adult-male cantaloupe torso). One pale green-beige cantaloupe finger raised in the air "
+     "dramatic-factoid gesture, the other hand holding a notebook. Cool neutral lighting. "
+     "Faux-fruits-revelation smugness energy."
+     ),
+
+    ("08", 23, "fraise", "v2", 1723,
+     HEADER + "Medium shot. Villa confessional-couch scene: warm pink rosé neon glow, rose petals on "
+     "cushions, two champagne flutes on a side table, two characters visible. "
+     "FRAISE on the LEFT foreground facing camera (FULL FACE VISIBLE, she is the speaker): "
+     + FRAISE_CLAUSE +
+     " Wearing a rose-gold silk slip dress (fabric clearly visible as cloth on her seed-textured red "
+     "strawberry skin, one thin strap slipped off her red shoulder), gold hoop earrings. Large "
+     "expressive green cartoon eyes softened with a reluctant tender warning-smile, mouth in mid-threat. "
+     "One red strawberry hand rests on her knee, the other pointing warningly off-screen. "
+     "On the RIGHT background in soft focus partially off-frame: an anthropomorphic pineapple character "
+     "with golden-brown pineapple cross-hatch skin — 3/4 turned away from camera, we see ONLY his back "
+     "and one cross-hatch shoulder silhouette (no face visible due to back-turn, NOT faceless — just "
+     "partial frame, blurred). NOT a giant pineapple-fruit-head-mask, NOT a human body. "
+     "Warm rose-pink neon atmosphere. Love-warning-with-bite energy."
+     ),
+
+    ("08", 24, "ananas", "v2", 1724,
+     HEADER + "Over-the-shoulder shot. Camera positioned behind the strawberry woman: her smooth red "
+     "seed-textured strawberry back-of-head and one red strawberry shoulder in soft focus on the RIGHT "
+     "foreground (small green leaf crown visible from behind, gold hoop earring, gold gown strap visible "
+     "on her red shoulder — NOT a giant fruit mascot head, just her stylized strawberry back-turn). "
+     "In the background CENTER sharp focus: "
+     + ANANAS_CLAUSE +
+     " EXPLICIT HUMANOID: adult male muscular fruit-sculpted torso visible — NOT a literal whole "
+     "pineapple fruit standing alone, NOT a giant pineapple-head mascot. Tall and muscular build, broad "
+     "golden-brown cross-hatch shoulders, bare cross-hatch chest (shirtless, thick gold Cuban link chain "
+     "over his pineapple neck). Dark brown eyes with CLEAR NORMAL PUPILS AND IRISES (NOT blank white "
+     "eyes, NOT blacked-out eyes) locked onto the strawberry woman with sincere commitment, eyebrows "
+     "raised with conviction, mouth open mid-declaration. Warm rose-pink neon backlight. "
+     "Public-exclusive-commitment energy."
+     ),
+
+    ("08", 27, "ananas", "v2", 1727,
+     HEADER + "Medium close-up. The confessional booth: warm amber rosy glow from above. "
+     + ANANAS_CLAUSE +
+     " EXPLICIT HUMANOID: adult male fruit-sculpted torso visible from shoulders-up — NOT a literal "
+     "whole pineapple-fruit head mascot, NOT a giant pineapple perched on a hidden t-shirt. Pineapple-"
+     "shaped head at adult proportions (not giant), with the natural spiky green leaf crown relaxed "
+     "for the first time, diamond cross-hatch texture covering face and visible torso uniformly. "
+     "Dark brown eyes with CLEAR NORMAL PUPILS AND IRISES — peaceful and content, mouth in a small "
+     "genuine smile (NOT menacing, NOT blank). Wearing a simple dark green cotton t-shirt (fabric "
+     "clearly visible as cloth on his cross-hatch golden-brown pineapple skin), thick gold Cuban link "
+     "chain over his pineapple neck. Warm amber rosy glow. Bad-boy-turned-good peaceful energy."
+     ),
+
+    ("08", 28, "cerise", "v2", 1728,
+     HEADER + "Medium close-up. The confessional booth: warm amber neon from above with dark purple "
+     "undertones creeping into the shadows — ominous villain-reveal atmosphere. "
+     + CERISE_CLAUSE +
+     " CRITICAL: her head IS the cherry itself (NOT two cherries dangling like antennae above a human "
+     "head, NOT a human woman with a cherry headband). The twin cherry on her shared green stem rests "
+     "against her right shoulder (tiny eyes on the twin cherry now FULLY OPEN menacingly — full "
+     "villain-arc reveal). Cold calculating dark eyes on the main cherry face, a vindictive smirk at "
+     "the corner of her cherry mouth betraying the fake-innocent surface, one eyebrow arched darkly. "
+     "Wearing a dark red silk slip dress with thin straps (fabric clearly visible as cloth on her dark "
+     "red glossy cherry skin). One dark red cherry hand resting languidly on her cherry lap. "
+     "Warm amber neon with creeping dark purple shadows. Season-2-villain-hungry energy."
+     ),
+
+    ("08", 29, "melon", "v2", 1729,
+     HEADER + "Medium close-up. The confessional booth: warm pink neon from above. "
+     + MELON_CLAUSE_ADULT +
+     " EXPLICIT ADULT PROPORTIONS: TALL lean adult male torso and shoulders (NOT chibi, NOT toddler, "
+     "NOT literal-cantaloupe-fruit perched on a cardigan body). Small round wire-rim glasses slightly "
+     "askew from proud excitement, intense dark eyes sparkling with rare self-satisfaction, thin lips "
+     "in a proud small smile. Wearing a brown wool cardigan over white t-shirt (fabric clearly visible "
+     "on his adult-male cantaloupe torso). Both pale green-beige cantaloupe hands clutching a small "
+     "open notebook to his chest proudly. Warm pink neon glow. Rare-moment-of-validation energy — "
+     "scientific-usefulness confirmed."
+     ),
+
+    ("08", 30, "banane", "v2", 1730,
+     HEADER + "Medium shot. Villa pool at night, turquoise underwater lights glowing, dark night sky, "
+     "villa lights blurred soft focus in far background. "
+     + BANANE_CLAUSE +
+     " EXPLICIT ADULT HUMANOID FULL BODY: adult male muscular body sitting at the pool edge with feet "
+     "in the turquoise water — NOT a literal whole banana fruit sitting in the water, NOT a chibi "
+     "mascot. Shirtless, bare bright yellow chest with defined yellow abs, tight white swim trunks "
+     "on his yellow hips (fabric clearly visible). Turquoise pool reflections dancing on his yellow "
+     "banana skin. Heavy-lidded bedroom eyes in philosophical contemplation mode, half-smile thoughtful "
+     "(not smirking now). Both yellow banana arms resting on the pool edge. Cool turquoise underwater "
+     "lights + warm distant villa glow. Philosophical-season-finale energy — 'le corps ça reste'."
+     ),
+
+    ("08", 31, "citron", "v2", 1731,
+     HEADER + "Medium close-up. The confessional booth with disco ball above + pink foil streamers. "
+     + CITRON_CLAUSE +
+     " EXPLICIT HUMANOID ADULT PROPORTIONS: adult male seated leaning forward, shoulders and arms "
+     "visible — NOT a literal whole lemon fruit, NOT a stacked-fruits chibi, NOT a wide cartoon emoji "
+     "mouth. Wearing a yellow tank-top (fabric clearly visible as cloth on his bright yellow lemon "
+     "skin), one small white AirPod visible in his lemon ear. His phone held in one bright yellow "
+     "lemon hand, screen glow underlighting his lemon chin. He leans slightly forward toward camera "
+     "with his signature narrow sarcastic smirk at peak wattage, razor-sharp narrow eyes bright and "
+     "knowing. Disco ball light scattering multicolor reflections. Narrator-signoff energy — "
+     "'c'est votre Citron qui vous le dit'."
+     ),
+
+    ("08", 40, "grenadine", "v2", 1740,
+     HEADER + "Extreme close-up. Pure black background, only the pomegranate woman visible centered. "
+     + GRENADINE_CLAUSE +
+     " CRITICAL: her face IS a pomegranate-shaped face (NOT a human woman's face with pomegranate-red "
+     "skin-tint, NOT a bald human with gold crown). Adult stylized Pixar-anthropomorphic features "
+     "painted ON the garnet-red pomegranate face — large warm confident brown eyes with subtle gold "
+     "eyeliner making direct contact with camera, slow knowing slight smile on her pomegranate lips, "
+     "small gold calyx-crown on top of her pomegranate-shaped head. Her entire visible body is "
+     "uniformly smooth garnet-red pomegranate material from face to neck. Rim-lit against pure black. "
+     "Season-finale-tease TV-host energy — mysterious, knowing, 'saison 2 on remet le blender'."
+     ),
+
+    ("07", 1, "grenadine", "v2", 1601,
+     HEADER + "Medium close-up. The confessional booth: warm pink neon tube casting electric glow, dark "
+     "walls in soft focus behind. "
+     + GRENADINE_CLAUSE +
+     " Small gold crown-like calyx on top of her pomegranate head, subtle gold eyeliner, large warm "
+     "confident dark brown eyes widened with barely contained excitement, mouth open in a joyful disbelief "
+     "gasp — about to announce chaos. Wearing a sparkling sequin top (fabric clearly visible as shimmering "
+     "cloth on her garnet-red pomegranate skin), gold hoop earrings swaying. Both garnet-red pomegranate "
+     "hands raised near her face in a classic presenter-bombshell gesture. Warm pink electric neon glow. "
+     "TV-host explosive-announcement energy — scandal is about to drop."
      ),
 ]
 
