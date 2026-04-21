@@ -1,6 +1,6 @@
 {
   "project_id": "microlearning_youtube",
-  "last_updated": "2026-04-14T02:02:01.526073",
+  "last_updated": "2026-04-21T00:46:12.088361",
   "voices": {},
   "episodes": {
     "v03_anxiete": {
@@ -1063,23 +1063,26 @@
         },
         "4": {
           "verdict_B_image": "rejected",
-          "verdict_B_image_timestamp": "2026-04-07T15:40:24.160698",
-          "selected_image": "F",
+          "verdict_B_image_timestamp": "2026-04-21T00:46:12.077614",
+          "selected_image": "C",
           "zoom_B_image": 1.05,
           "verdict_B_image_version": "v1",
           "selected_image_version": "v2",
-          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_05_flux_D_v2.png",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_05_flux_C.png",
           "verdict_C_image": "rejected",
-          "verdict_C_image_timestamp": "2026-04-07T15:40:24.166908",
-          "verdict_D_image": null,
-          "verdict_D_image_timestamp": "2026-04-07T16:23:20.096059",
+          "verdict_C_image_timestamp": "2026-04-21T00:46:12.081266",
+          "verdict_D_image": "rejected",
+          "verdict_D_image_timestamp": "2026-04-21T00:46:12.084718",
           "verdict_D_image_notes": "Hallucinations sur le bouton",
           "verdict_D_image_fix_action": "soit être très précis sur les détails, soit ne pas les inclure",
           "verdict_D_image_fix_status": "pending",
           "verdict_D_image_version": "v2",
           "verdict_D_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_05_flux_D_v2.png",
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T18:18:04.822689"
+          "verdict_F_image": "rejected",
+          "verdict_F_image_timestamp": "2026-04-21T00:46:12.088354",
+          "displayed_shot": 5,
+          "verdict_C_image_version": "v2",
+          "verdict_C_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_05_flux_C.png"
         },
         "6": {
           "verdict_B_image": null,
@@ -1416,13 +1419,16 @@
           "verdict_F_image_timestamp": "2026-04-13T19:21:31.093403"
         },
         "28": {
-          "verdict_D_image": "approved",
+          "verdict_D_image": null,
           "verdict_D_image_timestamp": "2026-04-07T16:56:14.161615",
-          "selected_image": "D",
+          "selected_image": "F",
           "verdict_D_image_version": "v3",
           "verdict_D_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_29_flux_D.png",
           "selected_image_version": "v3",
-          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_29_flux_D.png"
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_29_flux_D.png",
+          "displayed_shot": 29,
+          "verdict_F_image": "approved",
+          "verdict_F_image_timestamp": "2026-04-21T00:42:00.532311"
         },
         "31": {
           "verdict_D_image": "approved",
@@ -1472,10 +1478,12 @@
           "selected_image": "E"
         },
         "96": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T19:57:40.123927",
+          "verdict_F_image": "approved",
+          "verdict_F_image_timestamp": "2026-04-21T00:42:48.732865",
           "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-13T19:57:40.119839"
+          "verdict_E_image_timestamp": "2026-04-13T19:57:40.119839",
+          "displayed_shot": 97,
+          "selected_image": "F"
         },
         "35": {
           "verdict_F_image": "approved",
@@ -1631,7 +1639,10 @@
         },
         "69": {
           "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T19:56:02.972947"
+          "verdict_F_image_timestamp": "2026-04-13T19:56:02.972947",
+          "displayed_shot": 70,
+          "verdict_E_image": "rejected",
+          "verdict_E_image_timestamp": "2026-04-21T00:43:54.556486"
         },
         "70": {
           "verdict_F_image": "approved",
@@ -1650,7 +1661,10 @@
         },
         "74": {
           "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T19:56:25.115812"
+          "verdict_F_image_timestamp": "2026-04-13T19:56:25.115812",
+          "displayed_shot": 75,
+          "verdict_E_image": "rejected",
+          "verdict_E_image_timestamp": "2026-04-21T00:43:41.514435"
         },
         "77": {
           "verdict_F_image": "approved",
@@ -1664,7 +1678,11 @@
         },
         "78": {
           "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T19:56:41.805915"
+          "verdict_F_image_timestamp": "2026-04-13T19:56:41.805915",
+          "displayed_shot": 79,
+          "verdict_E_image": "approved",
+          "verdict_E_image_timestamp": "2026-04-21T00:43:17.898829",
+          "selected_image": "E"
         },
         "80": {
           "verdict_F_image": "approved",
@@ -1679,7 +1697,10 @@
         "82": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-13T19:56:53.552655",
-          "selected_image": "F"
+          "selected_image": "E",
+          "displayed_shot": 83,
+          "verdict_E_image": "approved",
+          "verdict_E_image_timestamp": "2026-04-21T00:43:10.426567"
         },
         "83": {
           "verdict_F_image": "approved",
@@ -1693,7 +1714,11 @@
         },
         "85": {
           "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T19:57:05.552360"
+          "verdict_F_image_timestamp": "2026-04-13T19:57:05.552360",
+          "displayed_shot": 86,
+          "verdict_E_image": "approved",
+          "verdict_E_image_timestamp": "2026-04-21T00:42:59.427112",
+          "selected_image": "E"
         },
         "86": {
           "verdict_F_image": "approved",
@@ -1727,7 +1752,11 @@
         },
         "92": {
           "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T19:57:22.004577"
+          "verdict_F_image_timestamp": "2026-04-13T19:57:22.004577",
+          "displayed_shot": 93,
+          "verdict_E_image": "approved",
+          "verdict_E_image_timestamp": "2026-04-21T00:42:53.292922",
+          "selected_image": "E"
         },
         "93": {
           "verdict_F_image": "approved",
@@ -1751,7 +1780,10 @@
         },
         "75": {
           "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T20:24:41.079817"
+          "verdict_F_image_timestamp": "2026-04-13T20:24:41.079817",
+          "displayed_shot": 76,
+          "verdict_E_image": "rejected",
+          "verdict_E_image_timestamp": "2026-04-21T00:43:36.352083"
         },
         "72": {
           "verdict_F_image": "approved",
