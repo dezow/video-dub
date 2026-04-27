@@ -61,13 +61,20 @@ Le pipeline est toujours le même, dans cet ordre :
 5. Channels B (close-up cahier) : quand GPU libre, pas prioritaire
 6. Channels A + C : premier + dernier shot seulement
 
-### État actuel (mis à jour 08/04/2026)
-- **ep02 dopamine** (104 shots) : script long finalisé, 3/3 voix OK, images F à générer
-- **ep03 anxiété** (146 shots) : **RÉFÉRENCE** — ne pas modifier. F=146/146, E=35, 3/3 voix, 146/146 shots couverts
-- **ep04 confiance** (115 shots) : F=115/115, E=11 fallback, 3/3 voix OK
-- **ep05 procrastination** (122 shots) : F=122/122, 3/3 voix OK
-- **ep06 sommeil** (130 shots) : F=130/130, 3/3 voix OK
-- **ep07 mémoire** (130 shots) : F=130/130, 3/3 voix OK
+### État actuel (mis à jour 22/04/2026 — après audit complet, voir AUDIT_STATUS_20260422.md)
+
+| Ep | Shots | F | E | D | A | B | C | Audio 3 voix | MP4 assemblé |
+|----|-------|---|---|---|---|---|---|--------------|--------------|
+| v02 dopamine | 104* | 104 | 17 | 38 | 18 | 16 | 16 | ✓ | 3/3 |
+| v03 anxiete | 146 | 146 | 31 | 25 | 21 | 24 | 24 | ✓ | 3/3 |
+| v04 confiance | 115 | 115 | 22 | 23 | 16 | 23 | 23 | ✓ | 3/3 |
+| v05 procrastination | 122 | 122 | 18 | 16 | 0 | 0 | 0 | ✓ | 3/3 |
+| v06 sommeil | 130 | 130 | 2 | 0 | 0 | 0 | 0 | ✓ | 3/3 |
+| v07 memoire | 130 | 130 | 30 | 0 | 0 | 0 | 0 | ✓ | 3/3 |
+
+*v02 : hook rework en cours (voir `_TODO_QUEUE.md`) — passera à 109 shots.
+
+**Status production** : toutes les images F sont générées, les 18 MP4 finaux sont assemblés. Les épisodes sont au stade **review user** (verdicts partiellement saisis, aucun épisode 100% validé). Cf `tracking.json` + `AUDIT_STATUS_20260422.md` pour le détail par épisode.
 
 ### Guide opérationnel
 Voir `CHECKLIST_PRODUCTION.md` pour le processus complet étape par étape (script → audio → images → review → assemblage).
@@ -272,7 +279,7 @@ warm resonant timbre. Slightly faster pace than conversational, with natural emp
 7. MANIFEST JSON avec lineage complète
 ```
 
-**Script** : `scripts/batch/clone_icl_v02.py`
+**Script** : `scripts/batch/clone_icl_all.py` (V02-only `clone_icl_v02.py` est archivé — il supprimait les chunks après concat).
 
 ### Ce qui NE FONCTIONNE PAS (documenté pour ne pas refaire)
 

@@ -7,13 +7,13 @@
   "voice_name": "deep800",
   "n_shots": 122,
   "n_chunks": 8,
-  "full_text_chars": 5836,
+  "full_text_chars": 5843,
   "max_tokens_per_chunk": 2048,
   "temperature": 0.9,
   "repetition_penalty": 1.05,
   "language": "French",
   "trim_per_chunk_s": 0.4,
-  "total_duration": 288.8,
+  "total_duration": 290.4,
   "sample_rate": 24000,
-  "generated_at": "2026-04-08T02:35:04.594203"
+  "generated_at": "2026-04-23T14:49:12.091163"
 }

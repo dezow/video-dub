@@ -1091,11 +1091,11 @@
     {
       "id": 121,
       "section": "cta",
-      "text": "La semaine prochaine, on parle de sommeil.",
-      "image_prompt": "A sleeping brain with a moon and stars, teaser preview",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with closed curved peaceful eyes resting on a simple horizontal surface. Above it a crescent moon shape and three small dot stars. A teaser for the next episode. Calm and intriguing. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A sleeping brain with a moon and stars, teaser preview, black ink on white"
+      "text": "Le changement commence dès maintenant.",
+      "image_prompt": "Stick figure taking one determined step forward with a clear footprint trail behind",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure shown mid-stride taking one large determined step forward. Behind the figure a short trail of two or three footprint outlines. Motion lines behind the heel. A beginning. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure mid-stride taking a determined step forward, footprints trail behind, motion lines, black ink on white"
     },
     {
       "id": 122,
@@ -1105,6 +1105,12 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A large bold right-pointing arrow in the center with small excitement radiating lines around the arrowhead. The arrow points to the future to the next video. Energy and anticipation. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A bold forward arrow pointing to the next episode, excitement lines, black ink on white"
+    }
+  ],
+  "_revisions": [
+    {
+      "date": "2026-04-23",
+      "action": "CTA purge: removed next-episode announcement shots (for standalone publishing order). Shots: [121]"
     }
   ]
 }

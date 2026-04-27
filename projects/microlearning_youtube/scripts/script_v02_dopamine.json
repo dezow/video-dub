@@ -23,31 +23,76 @@
       "id": 2,
       "section": "hook",
       "text": "T'as pas envie.",
-      "image_prompt": "Same stick figure still in bed, hand hovering over alarm but not moving, zero motivation",
+      "image_prompt": "Stick figure lying flat on back in bed, one arm raised up with empty hand suspended mid-air",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure in bed. One arm reaches limply toward a rectangle shape on the nightstand but stops halfway. The hand just hovers. No strength to move further. Complete flatness. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same stick figure still in bed, hand hovering limply over nightstand but not moving, zero motivation, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure lying flat on back inside a rectangular bed. One arm is raised straight up with hand open palm facing the ceiling, suspended mid-air with no object, frozen motion. Blanket pulled up to chest level. Eyes drawn as two small x marks showing surrender. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure flat on back in bed, one arm raised up with empty hand suspended mid-air, eyes x-shaped, surrendered posture, black ink on white"
     },
     {
-      "id": 3,
       "section": "hook",
-      "text": "Pas envie de te lever. Pas envie de bosser. Pas envie de voir tes potes.",
-      "image_prompt": "Stick figure looking at three icons: a desk, friends, a gym, all grayed out with no appeal",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in the center with flat empty eyes. Three icons float around: a rectangle desk on the left, two stick figures representing friends on the right, a dumbbell above. All three are drawn with faint dashed lines showing zero appeal. Nothing interests the figure. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure looking at three icons: a desk, friends, a gym, all grayed out with no appeal, black ink on white"
+      "text": "Pas envie de te lever.",
+      "duration_est": 1,
+      "image_prompt": "Stick figure hidden under blanket in bed, only top of head peeking, alarm clock crossed out beside",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure lies in a rectangular bed fully covered by a blanket with only the top of the round head peeking out. Eyes are closed tight horizontal lines. On the nightstand beside the bed a small rectangle alarm clock has a bold X drawn through it. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure hidden under blanket in bed, alarm clock crossed out on nightstand, black ink on white",
+      "id": 3
     },
     {
-      "id": 4,
       "section": "hook",
-      "text": "Même les trucs que t'adorais avant. Les jeux vidéo. La musique. Le sport.",
-      "image_prompt": "Abandoned hobbies scattered around: controller, guitar, basketball, all gathering dust lines",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head and flat expression stands in center. Around the figure on the ground: a rectangle game controller, a guitar shape, a circle basketball. Each object has small horizontal dust lines on top. Abandoned. No longer interesting. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Abandoned hobbies scattered around: controller, guitar, basketball, all gathering dust lines, black ink on white"
+      "text": "Pas envie de bosser.",
+      "duration_est": 1,
+      "image_prompt": "Stick figure collapsed at desk, arms flat forward, head face-down between arms, laptop at edge",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure seated on a simple chair in front of a wooden desk. Both arms stretched flat forward on the desk surface. The head rests face-down between the arms. A closed laptop shape stands on its edge at the far side of the desk. Posture is completely collapsed. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure seated at desk, arms flat forward, head face-down between arms, closed laptop at far edge, collapsed posture, black ink on white",
+      "id": 4
     },
     {
-      "id": 5,
+      "section": "hook",
+      "text": "Pas envie de voir tes potes.",
+      "duration_est": 1,
+      "image_prompt": "Stick figure alone on couch, phone face-down beside, two friends walking away as silhouettes on the right",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure sits alone on a rectangular couch with knees drawn up to chest. A rectangle phone lies face-down on the cushion beside. On the right edge of the frame two smaller stick figures walk away shown only as back silhouettes. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure alone curled up on couch, phone face-down beside, two friends walking away on right, black ink on white",
+      "id": 5
+    },
+    {
+      "section": "hook",
+      "text": "Même les trucs que t'adorais avant.",
+      "duration_est": 1,
+      "image_prompt": "Stick figure staring down at an open box with an empty heart outline inside, no fill, no feeling",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with flat empty eyes stares down at a small open rectangular box on the ground. Inside the box a heart shape is drawn only as an empty outline with no fill. The love is gone. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure staring at an open box with an empty heart outline inside, black ink on white",
+      "id": 6
+    },
+    {
+      "section": "hook",
+      "text": "Les jeux vidéo.",
+      "duration_est": 1,
+      "image_prompt": "Abandoned game controller on the floor with dust lines above and a cobweb connecting to the wall",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangular game controller with two small circle buttons lies flat on the floor. Above it two small horizontal dust lines float. A thin zigzag cobweb line connects the controller to the wall on the left. No stick figure. Just the abandoned object. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Abandoned game controller on the floor with dust lines and cobweb to the wall, black ink on white",
+      "id": 7
+    },
+    {
+      "section": "hook",
+      "text": "La musique.",
+      "duration_est": 1,
+      "image_prompt": "Headphones hanging silently from a wall hook, unplugged cable dangling, dashed musical note beside",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A pair of headphones hangs from a small hook on the wall. The audio cable dangles unplugged below. Beside the headphones a single musical note shape is drawn with dashed lines showing it is silent. No stick figure. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Headphones hanging from wall hook, unplugged cable dangling, dashed silent musical note beside, black ink on white",
+      "id": 8
+    },
+    {
+      "section": "hook",
+      "text": "Le sport.",
+      "duration_est": 1,
+      "image_prompt": "Dumbbells and a basketball abandoned in a corner with dust lines above, no stick figure",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A pair of dumbbells drawn as two circles connected by a short bar rest on the floor in a corner. A circle basketball sits beside them. Above the equipment two small horizontal dust lines float. No stick figure. Just the abandoned gear. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Dumbbells and basketball abandoned in a corner with dust lines above, black ink on white",
+      "id": 9
+    },
+    {
+      "id": 10,
       "section": "hook",
       "text": "Tu les regardes et tu ressens... rien.",
       "image_prompt": "Stick figure staring at a hobby with completely flat face, a flatline where emotions should be",
@@ -56,16 +101,16 @@
       "flux_prompt_E": "Stick figure staring at a hobby with completely flat face, a flatline where emotions should be, black ink on white"
     },
     {
-      "id": 6,
+      "id": 11,
       "section": "hook",
-      "text": "Tu scrolles ton téléphone pendant 2 heures.",
+      "text": "Tu scrolles pendant 2 heures.",
       "image_prompt": "Stick figure slumped on couch scrolling phone, clock showing 2 hours passed, zombie expression",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure slouches on a simple couch shape. One arm holds a rectangle phone. Eyes are glazed half-open. Above the couch a small hourglass with all sand at the bottom. The figure scrolls on autopilot. A zombie doing nothing. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Stick figure slumped on couch scrolling phone, hourglass fully emptied beside, zombie expression, black ink on white"
     },
     {
-      "id": 7,
+      "id": 12,
       "section": "hook",
       "text": "Et après tu te sens coupable de n'avoir rien fait.",
       "image_prompt": "Same stick figure now with guilt cloud above, phone dropped to the side, face in hands",
@@ -74,7 +119,7 @@
       "flux_prompt_E": "Same stick figure now with guilt cloud above, phone dropped to the side, face in hands, black ink on white"
     },
     {
-      "id": 8,
+      "id": 13,
       "section": "hook",
       "text": "C'est pas de la paresse.",
       "image_prompt": "A crossed-out laziness label, being peeled away revealing something underneath",
@@ -83,7 +128,7 @@
       "flux_prompt_E": "A crossed-out rectangle being peeled away revealing a brain underneath, black ink on white"
     },
     {
-      "id": 9,
+      "id": 14,
       "section": "hook",
       "text": "C'est ton cerveau qui est en panne de carburant.",
       "image_prompt": "A brain with an empty fuel gauge, engine sputtering, no power",
@@ -92,7 +137,7 @@
       "flux_prompt_E": "A brain with an empty battery bar, engine sputtering, no power, black ink on white"
     },
     {
-      "id": 10,
+      "id": 15,
       "section": "hook",
       "text": "Ce carburant, c'est la dopamine.",
       "image_prompt": "A small molecule shape next to the empty brain, labeled as the missing fuel",
@@ -101,7 +146,7 @@
       "flux_prompt_E": "A small molecule shape with an arrow pointing toward an empty brain, black ink on white"
     },
     {
-      "id": 11,
+      "id": 16,
       "section": "hook",
       "text": "Et cette vidéo va t'expliquer comment la relancer.",
       "image_prompt": "A stick figure hand holding a fuel pump nozzle approaching the brain's tank, ready to refuel",
@@ -110,7 +155,7 @@
       "flux_prompt_E": "A stick figure hand holding a fuel pump nozzle approaching the brain's tank, ready to refuel, black ink on white"
     },
     {
-      "id": 12,
+      "id": 17,
       "section": "hook",
       "text": "4 techniques. Validées par les neurosciences.",
       "image_prompt": "Four fuel can icons in a row, each distinct and ready to pour",
@@ -119,7 +164,7 @@
       "flux_prompt_E": "Four fuel can icons in a row, each distinct and ready to pour, black ink on white"
     },
     {
-      "id": 13,
+      "id": 18,
       "section": "explication",
       "text": "La dopamine, c'est pas ce que tu crois.",
       "image_prompt": "A brain with a crossed-out smiley, debunking the myth",
@@ -128,7 +173,7 @@
       "flux_prompt_E": "A brain with a crossed-out smiley, debunking the myth, black ink on white"
     },
     {
-      "id": 14,
+      "id": 19,
       "section": "explication",
       "text": "Tout le monde dit que c'est l'hormone du plaisir.",
       "image_prompt": "A brain on a couch eating candy with a smiley, the common misconception",
@@ -137,7 +182,7 @@
       "flux_prompt_E": "A brain on a couch eating candy with a smiley, the common misconception, black ink on white"
     },
     {
-      "id": 15,
+      "id": 20,
       "section": "explication",
       "text": "C'est faux.",
       "image_prompt": "A large bold X over the previous scene, myth busted",
@@ -146,7 +191,7 @@
       "flux_prompt_E": "A large bold X over the previous scene, myth busted, black ink on white"
     },
     {
-      "id": 16,
+      "id": 21,
       "section": "explication",
       "text": "La dopamine, c'est l'hormone de l'anticipation.",
       "image_prompt": "A brain leaning forward eagerly, eyes focused on something ahead, excited about what's coming",
@@ -155,7 +200,7 @@
       "flux_prompt_E": "A brain leaning forward eagerly, eyes focused on something ahead, excited about what's coming, black ink on white"
     },
     {
-      "id": 17,
+      "id": 22,
       "section": "explication",
       "text": "C'est elle qui te fait vouloir les choses.",
       "image_prompt": "A brain with a magnet pulling it toward a goal, desire and drive",
@@ -164,7 +209,7 @@
       "flux_prompt_E": "A stick figure leaning forward eagerly reaching toward a star, intense wanting, motion lines, black ink on white"
     },
     {
-      "id": 18,
+      "id": 23,
       "section": "explication",
       "text": "C'est elle qui te fait te lever le matin.",
       "image_prompt": "A stick figure springing out of bed energized, dopamine arrow pushing from behind",
@@ -173,7 +218,7 @@
       "flux_prompt_E": "A stick figure springing out of bed energized, dopamine arrow pushing from behind, black ink on white"
     },
     {
-      "id": 19,
+      "id": 24,
       "section": "explication",
       "text": "Qui te fait commencer un projet.",
       "image_prompt": "A stick figure opening a laptop with eager expression, ready to create",
@@ -182,7 +227,7 @@
       "flux_prompt_E": "A stick figure opening a laptop with eager expression, ready to create, black ink on white"
     },
     {
-      "id": 20,
+      "id": 25,
       "section": "explication",
       "text": "Qui te fait courir un marathon.",
       "image_prompt": "A stick figure at the starting line of a race, coiled to sprint, dopamine arrow behind",
@@ -191,7 +236,7 @@
       "flux_prompt_E": "A stick figure at the starting line of a race, coiled to sprint, dopamine arrow behind, black ink on white"
     },
     {
-      "id": 21,
+      "id": 26,
       "section": "explication",
       "text": "Sans dopamine, tu peux encore ressentir du plaisir.",
       "image_prompt": "A stick figure eating ice cream but with a flat expression, feeling it but not caring",
@@ -200,7 +245,7 @@
       "flux_prompt_E": "A stick figure eating ice cream but with a flat expression, feeling it but not caring, black ink on white"
     },
     {
-      "id": 22,
+      "id": 27,
       "section": "explication",
       "text": "Mais tu n'as plus envie de rien.",
       "image_prompt": "Same stick figure surrounded by pleasurable things but with zero desire to reach for any of them",
@@ -209,7 +254,7 @@
       "flux_prompt_E": "Same stick figure surrounded by pleasurable things but with zero desire to reach for any of them, black ink on white"
     },
     {
-      "id": 23,
+      "id": 28,
       "section": "explication",
       "text": "C'est exactement ce qui se passe quand tu scrolles.",
       "image_prompt": "A phone pouring tiny dopamine drops into a brain, each drop smaller than the last",
@@ -218,7 +263,7 @@
       "flux_prompt_E": "A phone pouring tiny dopamine drops into a brain, each drop smaller than the last, black ink on white"
     },
     {
-      "id": 24,
+      "id": 29,
       "section": "explication",
       "text": "Chaque vidéo, chaque like, chaque notification donne un micro-shot de dopamine.",
       "image_prompt": "Three icons: play button, heart, bell, each shooting a tiny spark into the brain",
@@ -227,7 +272,7 @@
       "flux_prompt_E": "Three icons: phone screen, heart, bell, each shooting a tiny spark into the brain, black ink on white"
     },
     {
-      "id": 25,
+      "id": 30,
       "section": "explication",
       "text": "Ton cerveau s'y habitue.",
       "image_prompt": "A brain with tolerance building: same stimuli producing smaller and smaller reactions",
@@ -236,7 +281,7 @@
       "flux_prompt_E": "A brain with tolerance building: same stimuli producing smaller and smaller reactions, black ink on white"
     },
     {
-      "id": 26,
+      "id": 31,
       "section": "explication",
       "text": "Il en veut toujours plus.",
       "image_prompt": "A brain reaching for bigger and bigger stimuli, never satisfied, always wanting more",
@@ -245,7 +290,7 @@
       "flux_prompt_E": "A brain reaching for bigger and bigger stimuli, never satisfied, always wanting more, black ink on white"
     },
     {
-      "id": 27,
+      "id": 32,
       "section": "explication",
       "text": "Et les vrais trucs — le sport, le travail, la créativité — ça produit moins de dopamine que ton téléphone.",
       "image_prompt": "A comparison: tiny dopamine drops from real activities vs a flood from the phone",
@@ -254,7 +299,7 @@
       "flux_prompt_E": "A comparison: tiny dopamine drops from real activities vs a flood from the phone, black ink on white"
     },
     {
-      "id": 28,
+      "id": 33,
       "section": "explication",
       "text": "Donc ton cerveau ne voit plus l'intérêt.",
       "image_prompt": "A brain looking at real activities and shrugging dismissively, turning toward the phone instead",
@@ -263,7 +308,7 @@
       "flux_prompt_E": "A brain looking at real activities and shrugging dismissively, turning toward the phone instead, black ink on white"
     },
     {
-      "id": 29,
+      "id": 34,
       "section": "explication",
       "text": "Résultat : t'es bloqué.",
       "image_prompt": "A stick figure stuck in place, feet heavy, unable to move in any direction",
@@ -272,16 +317,16 @@
       "flux_prompt_E": "A stick figure stuck in place, feet heavy, unable to move in any direction, black ink on white"
     },
     {
-      "id": 30,
+      "id": 35,
       "section": "explication",
       "text": "Tu veux faire des trucs. Mais ton corps dit non.",
-      "image_prompt": "Same stuck stick figure with a thought bubble showing goals but body not responding",
+      "image_prompt": "Stick figure sitting on ground heavy, thin dashed arrow rising upward from head",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same stuck stick figure. Above the head a thought bubble shows a desk with work, a gym with weights, friends laughing. The goals are clear. But the body below remains stuck and heavy. The mind knows what to do but the body won't cooperate. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same stuck stick figure with a thought bubble showing goals but body not responding, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure sitting on the ground with heavy slumped shoulders, drawn with extra-thick ink strokes for the body. A thin dashed arrow rises from the figure's head toward the upper right pointing forward. The body below does not follow. The direction is clear but the body is anchored heavy to the ground. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure sitting on ground with heavy thick body, thin dashed arrow rising upward from head toward upper right, body anchored heavy, black ink on white"
     },
     {
-      "id": 31,
+      "id": 36,
       "section": "explication",
       "text": "C'est pas un problème de volonté.",
       "image_prompt": "A crossed-out flexing arm, willpower is not the issue",
@@ -290,7 +335,7 @@
       "flux_prompt_E": "A crossed-out flexing arm, willpower is not the issue, black ink on white"
     },
     {
-      "id": 32,
+      "id": 37,
       "section": "explication",
       "text": "C'est un problème de chimie.",
       "image_prompt": "A brain with molecular structures highlighted, the issue is chemical not psychological",
@@ -299,7 +344,7 @@
       "flux_prompt_E": "A brain with molecular structures highlighted, the issue is chemical not psychological, black ink on white"
     },
     {
-      "id": 33,
+      "id": 38,
       "section": "explication",
       "text": "Et la chimie, ça se corrige.",
       "image_prompt": "A hand adjusting molecular balance inside the brain, like tuning an instrument",
@@ -308,7 +353,7 @@
       "flux_prompt_E": "A hand adjusting molecular balance inside the brain, like tuning an instrument, black ink on white"
     },
     {
-      "id": 34,
+      "id": 39,
       "section": "technique_1",
       "text": "Technique numéro un : le jeûne dopaminergique réaliste.",
       "image_prompt": "Bold number 1 next to a brain with a pause/reset symbol",
@@ -317,7 +362,7 @@
       "flux_prompt_E": "Bold number 1 next to a brain with two vertical parallel lines for pause, black ink on white"
     },
     {
-      "id": 35,
+      "id": 40,
       "section": "technique_1",
       "text": "Non, t'as pas besoin de passer un week-end dans le noir sans ton téléphone.",
       "image_prompt": "A crossed-out scene of a person in a dark room suffering, extreme approach rejected",
@@ -326,7 +371,7 @@
       "flux_prompt_E": "A crossed-out scene of a person in a dark room suffering, extreme approach rejected, black ink on white"
     },
     {
-      "id": 36,
+      "id": 41,
       "section": "technique_1",
       "text": "Juste 2 heures par jour. Sans stimulation facile.",
       "image_prompt": "A clock showing 2 hours, a phone placed in a drawer, simple and doable",
@@ -335,7 +380,7 @@
       "flux_prompt_E": "An hourglass next to a phone placed in a drawer, simple and doable, black ink on white"
     },
     {
-      "id": 37,
+      "id": 42,
       "section": "technique_1",
       "text": "Pas de réseaux. Pas de vidéos. Pas de notifications.",
       "image_prompt": "Three icons crossed out: social media, play button, bell notification, all off",
@@ -344,7 +389,7 @@
       "flux_prompt_E": "Three icons crossed out: phone, screen, bell, all disabled, black ink on white"
     },
     {
-      "id": 38,
+      "id": 43,
       "section": "technique_1",
       "text": "Tu lis. Tu marches. Tu t'ennuies.",
       "image_prompt": "A stick figure reading a book on a bench, simple peaceful boredom, no phone",
@@ -353,7 +398,7 @@
       "flux_prompt_E": "A stick figure reading a book on a bench, simple peaceful boredom, no phone, black ink on white"
     },
     {
-      "id": 39,
+      "id": 44,
       "section": "technique_1",
       "text": "Ton cerveau va résister.",
       "image_prompt": "A brain throwing a tantrum, arms flailing, wanting its phone back",
@@ -362,7 +407,7 @@
       "flux_prompt_E": "A brain throwing a tantrum, arms flailing, wanting its phone back, black ink on white"
     },
     {
-      "id": 40,
+      "id": 45,
       "section": "technique_1",
       "text": "Les 30 premières minutes sont dures.",
       "image_prompt": "A stick figure looking uncomfortable, fidgeting, clock showing 30 minutes of struggle",
@@ -371,7 +416,7 @@
       "flux_prompt_E": "A stick figure looking uncomfortable fidgeting in a chair, hourglass beside, black ink on white"
     },
     {
-      "id": 41,
+      "id": 46,
       "section": "technique_1",
       "text": "Et puis un truc bizarre se passe.",
       "image_prompt": "The same stick figure now looking around with slight curiosity, something shifting",
@@ -380,7 +425,7 @@
       "flux_prompt_E": "The same stick figure now looking around with slight curiosity, something shifting, black ink on white"
     },
     {
-      "id": 42,
+      "id": 47,
       "section": "technique_1",
       "text": "L'ennui.",
       "image_prompt": "A brain with an empty thought bubble, boredom settling in, quiet",
@@ -389,7 +434,7 @@
       "flux_prompt_E": "A brain with an empty thought bubble, boredom settling in, quiet, black ink on white"
     },
     {
-      "id": 43,
+      "id": 48,
       "section": "technique_1",
       "text": "L'ennui, c'est le signal que ton cerveau cherche de la dopamine ailleurs.",
       "image_prompt": "A brain looking around the empty room, starting to generate its own ideas",
@@ -398,7 +443,7 @@
       "flux_prompt_E": "A brain looking around the empty room, starting to generate its own ideas, black ink on white"
     },
     {
-      "id": 44,
+      "id": 49,
       "section": "technique_1",
       "text": "Et 'ailleurs', c'est les vrais trucs. Le sport. La créativité. Les projets.",
       "image_prompt": "The brain now interested in real activities again: gym, art, work, eyes lit up",
@@ -407,7 +452,7 @@
       "flux_prompt_E": "The brain now interested in real activities again: gym, art, work, eyes lit up, black ink on white"
     },
     {
-      "id": 45,
+      "id": 50,
       "section": "technique_1",
       "text": "Tu viens de recalibrer tes récepteurs.",
       "image_prompt": "A brain with restored sensitivity: small stimuli now produce big reactions again",
@@ -416,16 +461,16 @@
       "flux_prompt_E": "A brain with restored sensitivity: small stimuli now produce big reactions again, black ink on white"
     },
     {
-      "id": 46,
+      "id": 51,
       "section": "technique_1",
       "text": "2 heures par jour. Pas plus.",
-      "image_prompt": "A simple daily schedule: 2 hours of digital quiet, the rest normal, achievable habit",
+      "image_prompt": "Large bold number 2 with hourglass below, sand flowing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal daily timeline bar. A 2-hour section in the middle is marked as quiet zone with no phone icon. The rest of the bar is normal. A bold checkmark above the quiet zone. Simple sustainable daily habit. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A simple daily schedule: 2 hours of digital quiet, the rest normal, achievable habit, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large bold numeral 2 in the center of the frame. Below the 2 a simple hourglass shape with sand flowing from the top chamber down to the bottom chamber. Small radiating straight lines around the hourglass to emphasize duration. Just these two elements. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Large bold number 2 in center, hourglass below with sand flowing from top to bottom, small radiating lines around hourglass, black ink on white"
     },
     {
-      "id": 47,
+      "id": 52,
       "section": "technique_1",
       "text": "En une semaine, tu vas sentir la différence.",
       "image_prompt": "A before-after: left flat zombie stick figure, right energized alive stick figure, one week apart",
@@ -434,7 +479,7 @@
       "flux_prompt_E": "A before-after: left flat zombie stick figure, right energized alive stick figure, one week apart, black ink on white"
     },
     {
-      "id": 48,
+      "id": 53,
       "section": "technique_2",
       "text": "Technique numéro deux : les micro-victoires.",
       "image_prompt": "Bold number 2 next to a tiny trophy with a checkmark",
@@ -443,7 +488,7 @@
       "flux_prompt_E": "Bold number 2 next to a tiny trophy with a checkmark, black ink on white"
     },
     {
-      "id": 49,
+      "id": 54,
       "section": "technique_2",
       "text": "Ton cerveau produit de la dopamine chaque fois que tu termines quelque chose.",
       "image_prompt": "A brain releasing a spark each time a checkbox gets ticked, cause and effect",
@@ -452,7 +497,7 @@
       "flux_prompt_E": "A brain releasing a spark each time a checkbox gets ticked, cause and effect, black ink on white"
     },
     {
-      "id": 50,
+      "id": 55,
       "section": "technique_2",
       "text": "N'importe quoi. Même un truc minuscule.",
       "image_prompt": "Three tiny tasks: making bed, washing a cup, sending one message, all with checkmarks",
@@ -461,7 +506,7 @@
       "flux_prompt_E": "Three tiny tasks: making bed, washing a cup, sending one message, all with checkmarks, black ink on white"
     },
     {
-      "id": 51,
+      "id": 56,
       "section": "technique_2",
       "text": "Range ton bureau. Ça prend 3 minutes.",
       "image_prompt": "A stick figure quickly organizing a messy desk, timer showing 3 minutes",
@@ -470,7 +515,7 @@
       "flux_prompt_E": "A stick figure quickly organizing a messy desk, timer showing 3 minutes, black ink on white"
     },
     {
-      "id": 52,
+      "id": 57,
       "section": "technique_2",
       "text": "Fais 10 pompes. Ça prend 1 minute.",
       "image_prompt": "A stick figure doing one pushup, timer showing 1 minute, tiny effort big reward",
@@ -479,7 +524,7 @@
       "flux_prompt_E": "A stick figure doing one pushup, timer showing 1 minute, tiny effort big reward, black ink on white"
     },
     {
-      "id": 53,
+      "id": 58,
       "section": "technique_2",
       "text": "Écris 3 phrases. N'importe lesquelles.",
       "image_prompt": "A hand writing three short lines on paper, tiny creative output",
@@ -488,7 +533,7 @@
       "flux_prompt_E": "A hand writing three short lines on paper, tiny creative output, black ink on white"
     },
     {
-      "id": 54,
+      "id": 59,
       "section": "technique_2",
       "text": "Chaque micro-tâche terminée envoie un signal à ton cerveau.",
       "image_prompt": "A brain receiving signal pulses from completed tasks, lighting up gradually",
@@ -497,16 +542,16 @@
       "flux_prompt_E": "A brain receiving signal pulses from completed tasks, lighting up gradually, black ink on white"
     },
     {
-      "id": 55,
+      "id": 60,
       "section": "technique_2",
       "text": "Le signal dit : t'es capable. Continue.",
-      "image_prompt": "A brain with a growing confidence meter, refilling from empty",
+      "image_prompt": "Stick figure with fist raised in triumph, three growing dots behind showing momentum",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with a vertical confidence meter shape on its side. The meter was at the bottom empty. Now it fills upward with each completed task. Small upward arrows show the refilling. The brain regains confidence. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with a growing confidence meter, refilling from empty, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing upright with one arm raised high in a triumphant fist pump and chin lifted upward. Three dots behind the figure arranged left to right progressively larger from small to medium to large showing accumulated momentum. Posture is confident and forward-leaning. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure standing with one arm raised in triumphant fist pump, three progressively larger dots behind him showing momentum, confident forward posture, black ink on white"
     },
     {
-      "id": 56,
+      "id": 61,
       "section": "technique_2",
       "text": "Et ça crée un effet boule de neige.",
       "image_prompt": "A tiny snowball at the top of a hill growing enormous rolling downhill, unstoppable momentum",
@@ -515,7 +560,7 @@
       "flux_prompt_E": "A tiny snowball at the top of a hill growing enormous rolling downhill, unstoppable momentum, black ink on white"
     },
     {
-      "id": 57,
+      "id": 62,
       "section": "technique_2",
       "text": "Un truc rangé mène à un projet commencé.",
       "image_prompt": "A chain reaction: tidy desk → open laptop → write one line → full document, chain links",
@@ -524,7 +569,7 @@
       "flux_prompt_E": "A chain of four steps with arrows: tidy desk, open laptop, one wavy line on screen, full screen of wavy lines, black ink on white"
     },
     {
-      "id": 58,
+      "id": 63,
       "section": "technique_2",
       "text": "Un projet commencé mène à un projet fini.",
       "image_prompt": "Same chain continuing: document → presentation → applause → pride, momentum carries through",
@@ -533,7 +578,7 @@
       "flux_prompt_E": "Same chain continuing: document → presentation → applause → pride, momentum carries through, black ink on white"
     },
     {
-      "id": 59,
+      "id": 64,
       "section": "technique_2",
       "text": "La motivation vient après l'action.",
       "image_prompt": "A bold arrow going from an action icon to a lightning bolt motivation icon, not the reverse",
@@ -542,7 +587,7 @@
       "flux_prompt_E": "A bold arrow going from an action icon to a lightning bolt motivation icon, not the reverse, black ink on white"
     },
     {
-      "id": 60,
+      "id": 65,
       "section": "technique_2",
       "text": "Pas avant.",
       "image_prompt": "The reverse arrow crossed out: motivation → action has a big X through it",
@@ -551,7 +596,7 @@
       "flux_prompt_E": "The reverse arrow crossed out: motivation → action has a big X through it, black ink on white"
     },
     {
-      "id": 61,
+      "id": 66,
       "section": "technique_2",
       "text": "Commence par la tâche la plus ridicule. Et regarde ce qui se passe.",
       "image_prompt": "A stick figure picking up one sock from the floor, the tiniest possible first step",
@@ -560,7 +605,7 @@
       "flux_prompt_E": "A stick figure picking up one sock from the floor, the tiniest possible first step, black ink on white"
     },
     {
-      "id": 62,
+      "id": 67,
       "section": "technique_3",
       "text": "Technique numéro trois : le dopamine stacking.",
       "duration_est": 2,
@@ -569,7 +614,7 @@
       "flux_prompt_E": "A bold number 3 in a circle next to three stacked blocks forming a rising tower with an upward arrow, black ink on white"
     },
     {
-      "id": 63,
+      "id": 68,
       "section": "technique_3",
       "text": "L'idée : empiler plusieurs sources naturelles de dopamine en même temps.",
       "duration_est": 3,
@@ -578,7 +623,7 @@
       "flux_prompt_E": "Three small sparks on the left merging via arrows into one large starburst on the right, combination is powerful, black ink on white"
     },
     {
-      "id": 64,
+      "id": 69,
       "section": "technique_3",
       "text": "Tu cours. Bien. Mais si tu cours au soleil avec ta playlist préférée, c'est triple dose.",
       "duration_est": 4,
@@ -587,7 +632,7 @@
       "flux_prompt_E": "A stick figure running with motion lines, sun with rays above, musical notes floating nearby, energized smile, black ink on white"
     },
     {
-      "id": 65,
+      "id": 70,
       "section": "technique_3",
       "text": "Lumière naturelle. Mouvement. Musique.",
       "duration_est": 2,
@@ -596,7 +641,7 @@
       "flux_prompt_E": "Three icons in a row: sun with rays, running legs, musical note, each with a small upward arrow below, black ink on white"
     },
     {
-      "id": 66,
+      "id": 71,
       "section": "technique_3",
       "text": "Chacun libère un peu de dopamine. Ensemble, l'effet est multiplié.",
       "duration_est": 3,
@@ -605,7 +650,7 @@
       "flux_prompt_E": "Three short bars with plus signs between them, equals sign, then one tall bar three times the height, multiplication effect, black ink on white"
     },
     {
-      "id": 67,
+      "id": 72,
       "section": "technique_3",
       "text": "Andrew Huberman appelle ça le stacking. Et c'est validé par la recherche.",
       "duration_est": 3,
@@ -614,7 +659,7 @@
       "flux_prompt_E": "A stick figure in a lab coat pointing at three stacked blocks with a bold checkmark, validated by research, black ink on white"
     },
     {
-      "id": 68,
+      "id": 73,
       "section": "technique_3",
       "text": "Autre combo : cuisiner un nouveau plat en écoutant un podcast.",
       "duration_est": 3,
@@ -623,7 +668,7 @@
       "flux_prompt_E": "A stick figure stirring a pan on a stove wearing headphones, steam rising, creating while learning, black ink on white"
     },
     {
-      "id": 69,
+      "id": 74,
       "section": "technique_3",
       "text": "Création manuelle plus apprentissage plus résultat tangible.",
       "duration_est": 3,
@@ -632,7 +677,7 @@
       "flux_prompt_E": "Three icons with plus signs: hands shaping something, brain with waves, plate with food, creation plus learning plus result, black ink on white"
     },
     {
-      "id": 70,
+      "id": 75,
       "section": "technique_3",
       "text": "Le piège, c'est de stacker avec des sources faciles.",
       "duration_est": 2,
@@ -641,7 +686,7 @@
       "flux_prompt_E": "A warning triangle with exclamation mark above three icons: phone, food container, screen, the trap of easy stimulation, black ink on white"
     },
     {
-      "id": 71,
+      "id": 76,
       "section": "technique_3",
       "text": "Scroller en mangeant en regardant une série : triple dose, zéro effort.",
       "duration_est": 3,
@@ -650,7 +695,7 @@
       "flux_prompt_E": "A stick figure slumped on couch holding phone, food tray on lap, screen in front, glazed eyes, triple stimulation zero effort, black ink on white"
     },
     {
-      "id": 72,
+      "id": 77,
       "section": "technique_3",
       "text": "Ça crée une tolérance. Et le lendemain, t'as besoin de plus.",
       "duration_est": 3,
@@ -659,7 +704,7 @@
       "flux_prompt_E": "A staircase with each step taller than the last, tiny circle on first step huge circle on last, stick figure looking up worried, tolerance building, black ink on white"
     },
     {
-      "id": 73,
+      "id": 78,
       "section": "technique_3",
       "text": "La règle : au moins une des sources doit demander un effort physique ou mental.",
       "duration_est": 3,
@@ -668,7 +713,7 @@
       "flux_prompt_E": "A balanced scale with dumbbell and book on one side, musical note and sun on the other, perfectly level, bold checkmark above, black ink on white"
     },
     {
-      "id": 74,
+      "id": 79,
       "section": "technique_4",
       "text": "Technique numéro quatre : l'alternance effort-récompense.",
       "image_prompt": "Bold number 4 next to alternating work-play blocks in a rhythm",
@@ -677,7 +722,7 @@
       "flux_prompt_E": "Bold number 4 next to alternating work-play blocks in a rhythm, black ink on white"
     },
     {
-      "id": 75,
+      "id": 80,
       "section": "technique_4",
       "text": "Le problème, c'est pas le plaisir.",
       "image_prompt": "A checkmark next to a happy relaxing icon, pleasure itself is fine",
@@ -686,16 +731,16 @@
       "flux_prompt_E": "A checkmark next to a happy relaxing icon, pleasure itself is fine, black ink on white"
     },
     {
-      "id": 76,
+      "id": 81,
       "section": "technique_4",
       "text": "C'est le plaisir sans effort.",
-      "image_prompt": "A stick figure getting pleasure without having done anything, the real problem circled",
+      "image_prompt": "Stick figure reclined on couch, phone floating above with arrows flowing into open mouth, large X overlay",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure on a couch getting candy from a phone without moving. A bold circle drawn around this scene as the problem. Pleasure WITHOUT preceding effort is what breaks the system. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure getting pleasure without having done anything, the real problem circled, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure lying reclined on a rectangular couch, mouth drawn wide open. A rectangular phone floats above the figure. Three downward arrows flow from the phone into the figure's open mouth. A large bold X shape is drawn overlapping the entire scene from corner to corner marking this as wrong. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure reclined on couch with mouth wide open, phone floating above, three downward arrows flowing into open mouth, large X overlay from corner to corner, black ink on white"
     },
     {
-      "id": 77,
+      "id": 82,
       "section": "technique_4",
       "text": "Quand tu récompenses ton cerveau sans effort, il désapprend l'effort.",
       "image_prompt": "A brain with the effort pathway fading while the shortcut pathway grows stronger",
@@ -704,7 +749,7 @@
       "flux_prompt_E": "A brain with the effort pathway fading while the shortcut pathway grows stronger, black ink on white"
     },
     {
-      "id": 78,
+      "id": 83,
       "section": "technique_4",
       "text": "La règle : pour chaque bloc d'effort, un bloc de plaisir.",
       "image_prompt": "Simple blocks: 45 min work → 15 min play → repeat, clean rhythm",
@@ -713,7 +758,7 @@
       "flux_prompt_E": "Alternating big and small blocks: big dark block with desk, small light block with controller, repeating, black ink on white"
     },
     {
-      "id": 79,
+      "id": 84,
       "section": "technique_4",
       "text": "45 minutes de travail. 15 minutes de ce que tu veux.",
       "image_prompt": "A stick figure working focused at desk, then same figure relaxing with phone, structured rotation",
@@ -722,7 +767,7 @@
       "flux_prompt_E": "A stick figure working focused at desk, then same figure relaxing with phone, structured rotation, black ink on white"
     },
     {
-      "id": 80,
+      "id": 85,
       "section": "technique_4",
       "text": "Le plaisir est le même. Mais il est mérité.",
       "image_prompt": "Same relaxation scene but now with a golden earned-it star above, different feeling",
@@ -731,7 +776,7 @@
       "flux_prompt_E": "Same relaxation scene but now with a golden earned-it star above, different feeling, black ink on white"
     },
     {
-      "id": 81,
+      "id": 86,
       "section": "technique_4",
       "text": "Et ton cerveau réapprend que l'effort mène à la récompense.",
       "image_prompt": "A brain with the effort→reward pathway growing stronger and bolder",
@@ -740,7 +785,7 @@
       "flux_prompt_E": "A brain with the effort→reward pathway growing stronger and bolder, black ink on white"
     },
     {
-      "id": 82,
+      "id": 87,
       "section": "technique_4",
       "text": "Petit à petit, l'effort lui-même devient satisfaisant.",
       "image_prompt": "A stick figure smiling WHILE working, not just after, the work itself is the reward",
@@ -749,7 +794,7 @@
       "flux_prompt_E": "A stick figure smiling WHILE working, not just after, the work itself is the reward, black ink on white"
     },
     {
-      "id": 83,
+      "id": 88,
       "section": "technique_4",
       "text": "C'est le cercle vertueux.",
       "image_prompt": "A positive loop: effort → dopamine → motivation → more effort → more dopamine, upward spiral",
@@ -758,7 +803,7 @@
       "flux_prompt_E": "A positive loop: effort → dopamine → motivation → more effort → more dopamine, upward spiral, black ink on white"
     },
     {
-      "id": 84,
+      "id": 89,
       "section": "technique_4",
       "text": "L'opposé exact du cercle vicieux du scroll.",
       "image_prompt": "Two spirals side by side: left going down (scroll cycle), right going up (effort cycle)",
@@ -767,7 +812,7 @@
       "flux_prompt_E": "Two spirals side by side: left going down (scroll cycle), right going up (effort cycle), black ink on white"
     },
     {
-      "id": 85,
+      "id": 90,
       "section": "mindset",
       "text": "Un dernier truc.",
       "image_prompt": "A stick figure leaning forward with a knowing expression, about to share something important",
@@ -776,7 +821,7 @@
       "flux_prompt_E": "A stick figure leaning forward with a knowing expression, about to share something important, black ink on white"
     },
     {
-      "id": 86,
+      "id": 91,
       "section": "mindset",
       "text": "Ta motivation ne va pas revenir d'un coup.",
       "image_prompt": "A dimmer switch slowly being turned up, not a light switch being flipped",
@@ -785,7 +830,7 @@
       "flux_prompt_E": "A crossed-out candle on the left, a gradual sunrise with growing rays on the right, black ink on white"
     },
     {
-      "id": 87,
+      "id": 92,
       "section": "mindset",
       "text": "C'est un muscle. Il se renforce à l'usage.",
       "image_prompt": "A brain doing bicep curls, small but getting stronger with each rep",
@@ -794,7 +839,7 @@
       "flux_prompt_E": "A brain doing bicep curls, small but getting stronger with each rep, black ink on white"
     },
     {
-      "id": 88,
+      "id": 93,
       "section": "mindset",
       "text": "Chaque fois que tu choisis l'effort au lieu du scroll, tu renforces le circuit.",
       "image_prompt": "A pathway in the brain getting wider and bolder with each choice of effort over phone",
@@ -803,7 +848,7 @@
       "flux_prompt_E": "A pathway in the brain getting wider and bolder with each choice of effort over phone, black ink on white"
     },
     {
-      "id": 89,
+      "id": 94,
       "section": "mindset",
       "text": "Au début c'est dur.",
       "image_prompt": "A stick figure struggling to take the first step, heavy legs, effort lines",
@@ -812,7 +857,7 @@
       "flux_prompt_E": "A stick figure struggling to take the first step, heavy legs, effort lines, black ink on white"
     },
     {
-      "id": 90,
+      "id": 95,
       "section": "mindset",
       "text": "Après 2 semaines, c'est une habitude.",
       "image_prompt": "Same stick figure now walking easily, light feet, the path is established",
@@ -821,7 +866,7 @@
       "flux_prompt_E": "Same stick figure now walking easily, light feet, the path is established, black ink on white"
     },
     {
-      "id": 91,
+      "id": 96,
       "section": "mindset",
       "text": "Après un mois, c'est qui tu es.",
       "image_prompt": "The stick figure walking confidently on a wide bright path, identity changed",
@@ -830,7 +875,7 @@
       "flux_prompt_E": "The stick figure walking confidently on a wide bright path, identity changed, black ink on white"
     },
     {
-      "id": 92,
+      "id": 97,
       "section": "recap",
       "text": "On récap.",
       "image_prompt": "Notebook opening to summary page",
@@ -839,7 +884,7 @@
       "flux_prompt_E": "Notebook opening to summary page, black ink on white"
     },
     {
-      "id": 93,
+      "id": 98,
       "section": "recap",
       "text": "4 outils pour relancer ta dopamine.",
       "image_prompt": "Four fuel can icons glowing in a row",
@@ -848,7 +893,7 @@
       "flux_prompt_E": "Four fuel can icons glowing in a row, black ink on white"
     },
     {
-      "id": 94,
+      "id": 99,
       "section": "recap",
       "text": "Un : le jeûne dopaminergique. 2 heures par jour sans stimulation facile.",
       "image_prompt": "Number 1 and a phone in a drawer with a 2-hour clock",
@@ -857,7 +902,7 @@
       "flux_prompt_E": "Number 1 and a phone in a drawer with a small hourglass, black ink on white"
     },
     {
-      "id": 95,
+      "id": 100,
       "section": "recap",
       "text": "Deux : les micro-victoires. Range un truc, fais 10 pompes, écris 3 phrases.",
       "image_prompt": "Number 2 and three tiny checkmarks for tiny tasks",
@@ -866,7 +911,7 @@
       "flux_prompt_E": "Number 2 and three tiny checkmarks for tiny tasks, black ink on white"
     },
     {
-      "id": 96,
+      "id": 101,
       "section": "recap",
       "text": "Trois : le hack du juste 2 minutes. Commence, et laisse l'inertie faire le reste.",
       "image_prompt": "Number 3 and a tiny timer next to a boulder rolling downhill",
@@ -875,7 +920,7 @@
       "flux_prompt_E": "Number 3 and a tiny timer next to a boulder rolling downhill, black ink on white"
     },
     {
-      "id": 97,
+      "id": 102,
       "section": "recap",
       "text": "Quatre : l'alternance effort-récompense. 45 minutes de travail, 15 de plaisir mérité.",
       "image_prompt": "Number 4 and alternating work-play blocks",
@@ -884,7 +929,7 @@
       "flux_prompt_E": "Number 4 in a circle, stick figure working at desk then relaxing on couch, work-play rhythm, black ink on white"
     },
     {
-      "id": 98,
+      "id": 103,
       "section": "recap",
       "text": "T'es pas paresseux.",
       "image_prompt": "A crossed-out lazy label, the brain fuel gauge being refilled",
@@ -893,7 +938,7 @@
       "flux_prompt_E": "A crossed-out rectangle on the left, a brain with battery bar refilling on the right, black ink on white"
     },
     {
-      "id": 99,
+      "id": 104,
       "section": "recap",
       "text": "T'as juste un cerveau qui tourne à vide.",
       "image_prompt": "A brain sputtering on fumes, but with the four fuel cans now available",
@@ -902,7 +947,7 @@
       "flux_prompt_E": "A brain sputtering on fumes, but with the four fuel cans now available, black ink on white"
     },
     {
-      "id": 100,
+      "id": 105,
       "section": "recap",
       "text": "Et maintenant tu sais comment le remplir.",
       "image_prompt": "A confident stick figure holding the four tools, brain above with full fuel gauge, energized",
@@ -911,7 +956,7 @@
       "flux_prompt_E": "A confident stick figure with four tool icons around, brain above with full battery bar, energized, black ink on white"
     },
     {
-      "id": 101,
+      "id": 106,
       "section": "cta",
       "text": "Dis-moi en commentaire : quel est ton plus gros piège à dopamine facile ?",
       "image_prompt": "Thought bubble with question mark, inviting engagement",
@@ -920,7 +965,7 @@
       "flux_prompt_E": "Thought bubble with question mark, inviting engagement, black ink on white"
     },
     {
-      "id": 102,
+      "id": 107,
       "section": "cta",
       "text": "Like et abonne-toi pour reprendre le contrôle de ton cerveau.",
       "image_prompt": "Thumbs up next to bell icon",
@@ -929,16 +974,16 @@
       "flux_prompt_E": "Thumbs up next to bell icon, black ink on white"
     },
     {
-      "id": 103,
+      "id": 108,
       "section": "cta",
-      "text": "La semaine prochaine : pourquoi tu penses trop et comment arrêter ton cerveau.",
-      "image_prompt": "A brain in overdrive with a stop button teaser, next episode preview",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline spinning with rapid circular motion lines around it. A stick hand reaching toward the brain trying to slow it down. Teaser for the anxiety episode. The brain that will not stop. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain spinning in overdrive, a hand reaching to slow it down, black ink on white"
+      "text": "Ton cerveau a encore plein de secrets à te révéler.",
+      "image_prompt": "Stick figure looking up at a thought bubble with three small sparkles inside",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing upright, looking up. Above the figure a simple thought bubble shape containing three small sparkle star marks. Anticipation and wonder. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure looking up at a thought bubble with three sparkle stars inside, anticipation, black ink on white"
     },
     {
-      "id": 104,
+      "id": 109,
       "section": "cta",
       "text": "Et crois-moi, ça va tout changer.",
       "image_prompt": "A bold forward arrow with excitement lines, anticipation for what's next",
@@ -953,5 +998,42 @@
   "flux_prompt_B_suffix": ". The drawing is centered on the page with generous white space. Crisp sharp focus on every ink stroke. The spiral rings are slightly out of focus at the top edge. Pure white paper with faint ruled lines. 16:9 horizontal composition.",
   "flux_prompt_C_prefix": "Hyper-realistic photograph looking down at an open spiral-bound notebook that has been flipped so the spiral binding runs along the RIGHT edge of the frame instead of the left. The notebook is rotated about 25 degrees counter-clockwise on a warm wooden desk. a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel lies horizontally above the notebook. On the white page, a hand-drawn black ink doodle shows: ",
   "flux_prompt_C_suffix": ". Only a thin strip of wooden desk is visible at the very top and bottom edges. The spiral rings on the right side catch a glint of warm light. Afternoon sunlight creates soft shadows. The drawing has a casual spontaneous quality. 16:9 horizontal composition.",
-  "pen_description": "a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel"
+  "pen_description": "a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel",
+  "_revisions": [
+    {
+      "date": "2026-04-22",
+      "action": "hook rework + image shift: old shot 3 split → new 3,4,5; old shot 4 split → new 6,7,8,9; old shot 6 shortened → new 11 \"Tu scrolles pendant 2 heures.\"; old IDs >= 5 shifted +5 on disk (copies in backup)",
+      "shots_before": 104,
+      "shots_after": 109,
+      "archive": "projects/microlearning_youtube/scripts/_archive/script_v02_dopamine_pre_hook_rework_20260422.json",
+      "image_shift_executed": true,
+      "images_backup": "projects/microlearning_youtube/segments/v02_dopamine/_archive/pre_hook_rework_20260422/",
+      "new_shots_needing_F_generation": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "date": "2026-04-23",
+      "action": "hook rework v2: prompts rewritten for shots [2, 4, 35, 51, 60, 81] (rejected, needed DA-compliant simplification)",
+      "shots_affected": [
+        2,
+        4,
+        35,
+        51,
+        60,
+        81
+      ],
+      "reasons": "Removed: vague \"rectangle on nightstand\", thought bubble multi-elements, jauge/meter, labels in timeline. Added: concrete physical metaphors, digits only, bold visual markers."
+    },
+    {
+      "date": "2026-04-23",
+      "action": "CTA purge: removed next-episode announcement shots (for standalone publishing order). Shots: [108]"
+    }
+  ]
 }

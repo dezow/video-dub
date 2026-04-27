@@ -2,1048 +2,1046 @@
   "source": "full_voice_deep600.wav",
   "voice_name": "deep600",
   "language": "fr",
-  "method": "chunked_proportional",
-  "n_chunks": 9,
-  "total_duration": 353.6,
+  "n_shots": 130,
   "shots": [
     {
       "id": 1,
       "start": 0.0,
-      "end": 0.871,
+      "end": 0.86,
       "text": "Tu dors 7 heures.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 2,
-      "start": 0.871,
-      "end": 1.691,
-      "text": "Tu te réveilles.",
-      "n_words_matched": 3,
+      "start": 1.26,
+      "end": 3.18,
+      "text": "Tu ouvres les yeux après sept heures de sommeil.",
+      "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 3,
-      "start": 1.691,
-      "end": 3.536,
+      "start": 3.52,
+      "end": 5.04,
       "text": "Et t'es aussi fatigué que la veille.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 4,
-      "start": 3.536,
-      "end": 6.662,
+      "start": 5.36,
+      "end": 8.88,
       "text": "T'as pourtant fait ce qu'on t'a dit. Pas d'écran. Couché tôt.",
       "n_words_matched": 15,
       "output_file": ""
     },
     {
       "id": 5,
-      "start": 6.662,
-      "end": 9.276,
+      "start": 9.42,
+      "end": 11.62,
       "text": "35% des adultes dorment moins de 6 heures par nuit.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 6,
-      "start": 9.276,
-      "end": 11.992,
+      "start": 11.62,
+      "end": 14.08,
       "text": "Et même ceux qui dorment assez se réveillent épuisés.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 7,
-      "start": 11.992,
-      "end": 13.939,
+      "start": 14.08,
+      "end": 16.16,
       "text": "Le problème c'est pas combien tu dors.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 8,
-      "start": 13.939,
-      "end": 15.067,
+      "start": 16.16,
+      "end": 17.72,
       "text": "C'est comment tu dors.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 9,
-      "start": 15.067,
-      "end": 17.988,
+      "start": 17.72,
+      "end": 20.58,
       "text": "Et presque tout ce qu'on t'a dit sur le sommeil est faux.",
       "n_words_matched": 14,
       "output_file": ""
     },
     {
       "id": 10,
-      "start": 17.988,
-      "end": 19.782,
+      "start": 20.58,
+      "end": 22.62,
       "text": "La lumière bleue ? C'est un détail.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 11,
-      "start": 19.782,
-      "end": 21.678,
+      "start": 22.62,
+      "end": 24.62,
       "text": "Le vrai ennemi, c'est dans ta chimie.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 12,
-      "start": 21.678,
-      "end": 26.188,
+      "start": 24.62,
+      "end": 29.48,
       "text": "Dans cette vidéo, 4 hacks basés sur les neurosciences. Pour enfin te réveiller en forme.",
       "n_words_matched": 15,
       "output_file": ""
     },
     {
       "id": 13,
-      "start": 26.188,
-      "end": 29.058,
+      "start": 29.48,
+      "end": 31.72,
       "text": "Voilà ce qui se passe vraiment quand tu fermes les yeux.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 14,
-      "start": 29.058,
-      "end": 30.8,
+      "start": 31.72,
+      "end": 33.66,
       "text": "Ton sommeil fonctionne par cycles.",
-      "n_words_matched": 5,
+      "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 15,
-      "start": 30.8,
-      "end": 32.982,
+      "start": 33.92,
+      "end": 36.02,
       "text": "Chaque cycle dure environ 90 minutes.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 16,
-      "start": 32.982,
-      "end": 35.165,
+      "start": 36.44,
+      "end": 39.12,
       "text": "Phase 1 : endormissement. Tu glisses.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 17,
-      "start": 35.165,
-      "end": 37.819,
+      "start": 39.3,
+      "end": 42.5,
       "text": "Phase 2 : sommeil léger. Le cerveau ralentit.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 18,
-      "start": 37.819,
-      "end": 41.063,
+      "start": 42.56,
+      "end": 46.06,
       "text": "Phase 3 : sommeil profond. C'est là que tout se répare.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 19,
-      "start": 41.063,
-      "end": 46.784,
+      "start": 46.28,
+      "end": 50.98,
       "text": "Tes muscles se reconstruisent. Ton système immunitaire se renforce. Tes souvenirs se consolident.",
       "n_words_matched": 13,
       "output_file": ""
     },
     {
       "id": 20,
-      "start": 46.784,
-      "end": 49.084,
-      "text": "Phase 4 : le sommeil paradoxal. Le REM.",
-      "n_words_matched": 7,
+      "start": 51.34,
+      "end": 56.04,
+      "text": "Phase 4 : le sommeil paradoxal. Le R.E.M.",
+      "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 21,
-      "start": 49.084,
-      "end": 52.977,
+      "start": 56.04,
+      "end": 59.64,
       "text": "Ton cerveau rêve. Il traite les émotions. Il résout des problèmes.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 22,
-      "start": 52.977,
-      "end": 54.51,
+      "start": 59.64,
+      "end": 61.32,
       "text": "Et voilà le vrai problème.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 23,
-      "start": 54.51,
-      "end": 57.518,
+      "start": 61.32,
+      "end": 63.52,
       "text": "Si ton alarme te réveille en plein sommeil profond.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 24,
-      "start": 57.518,
-      "end": 60.055,
+      "start": 63.52,
+      "end": 65.5,
       "text": "T'es dans le brouillard pendant des heures.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 25,
-      "start": 60.055,
-      "end": 61.647,
+      "start": 65.5,
+      "end": 67.32,
       "text": "C'est l'inertie du sommeil.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 26,
-      "start": 61.647,
-      "end": 64.537,
+      "start": 67.32,
+      "end": 70.12,
       "text": "Et ça arrive à des millions de gens chaque matin.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 27,
-      "start": 64.537,
-      "end": 65.953,
+      "start": 70.12,
+      "end": 71.44,
       "text": "Maintenant, l'adénosine.",
       "n_words_matched": 3,
       "output_file": ""
     },
     {
       "id": 28,
-      "start": 65.953,
-      "end": 67.84,
+      "start": 71.44,
+      "end": 72.24,
       "text": "C'est la molécule de la fatigue.",
-      "n_words_matched": 7,
+      "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 29,
-      "start": 67.84,
-      "end": 70.815,
+      "start": 72.56,
+      "end": 74.62,
       "text": "Elle s'accumule dans ton cerveau toute la journée.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 30,
-      "start": 70.815,
-      "end": 73.196,
+      "start": 75.04,
+      "end": 77.26,
       "text": "Plus tu restes éveillé, plus elle monte.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 31,
-      "start": 73.196,
-      "end": 74.921,
+      "start": 77.62,
+      "end": 78.92,
       "text": "C'est la pression de sommeil.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 32,
-      "start": 74.921,
-      "end": 77.718,
+      "start": 79.2,
+      "end": 81.7,
       "text": "Et la caféine ? Elle ne te donne pas d'énergie.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 33,
-      "start": 77.718,
-      "end": 80.039,
+      "start": 81.7,
+      "end": 83.6,
       "text": "Elle bloque les récepteurs d'adénosine.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 34,
-      "start": 80.039,
-      "end": 83.55,
+      "start": 83.6,
+      "end": 87.18,
       "text": "Elle cache la fatigue. Comme un pansement sur une fracture.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 35,
-      "start": 83.55,
-      "end": 86.049,
+      "start": 87.18,
+      "end": 89.7,
       "text": "La demi-vie de la caféine, c'est 6 heures.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 36,
-      "start": 86.049,
-      "end": 89.679,
+      "start": 89.7,
+      "end": 93.64,
       "text": "Ton café de 16h, à 22h t'en as encore la moitié dans le sang.",
       "n_words_matched": 15,
       "output_file": ""
     },
     {
       "id": 37,
-      "start": 89.679,
-      "end": 92.655,
+      "start": 93.64,
+      "end": 95.88,
       "text": "Ton cerveau ne peut pas entrer en sommeil profond.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 38,
-      "start": 92.655,
-      "end": 95.154,
+      "start": 95.88,
+      "end": 98.98,
       "text": "Résultat : un cerveau qui ne récupère pas.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 39,
-      "start": 95.154,
-      "end": 99.022,
+      "start": 98.98,
+      "end": 102.3,
       "text": "Mémoire en baisse. Humeur instable. Système immunitaire affaibli.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 40,
-      "start": 99.022,
-      "end": 103.366,
+      "start": 102.84,
+      "end": 107.0,
       "text": "Après une seule nuit de mauvais sommeil, tes performances chutent de 40%.",
       "n_words_matched": 12,
       "output_file": ""
     },
     {
       "id": 41,
-      "start": 103.366,
-      "end": 106.223,
+      "start": 107.0,
+      "end": 109.68,
       "text": "C'est comme travailler en étant à moitié bourré.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 42,
-      "start": 106.223,
-      "end": 108.96,
+      "start": 109.68,
+      "end": 113.32,
       "text": "Technique numéro un : la règle des 90 minutes.",
-      "n_words_matched": 8,
+      "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 43,
-      "start": 108.96,
-      "end": 111.432,
+      "start": 113.68,
+      "end": 115.92,
       "text": "Ton sommeil fonctionne par blocs de 90 minutes.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 44,
-      "start": 111.432,
-      "end": 114.22,
+      "start": 116.32,
+      "end": 118.9,
       "text": "Si ton réveil coupe un cycle au milieu, t'es détruit.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 45,
-      "start": 114.22,
-      "end": 117.218,
+      "start": 119.3,
+      "end": 121.64,
       "text": "Mais si tu te réveilles entre deux cycles, c'est magique.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 46,
-      "start": 117.218,
-      "end": 120.058,
+      "start": 121.9,
+      "end": 124.48,
       "text": "Le hack : compte en arrière depuis ton heure de lever.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 47,
-      "start": 120.058,
-      "end": 122.162,
+      "start": 124.92,
+      "end": 127.64,
       "text": "Si tu te lèves à 7h, endors-toi à 23h30.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 48,
-      "start": 122.162,
-      "end": 123.424,
+      "start": 128.06,
+      "end": 129.64,
       "text": "Pas à minuit. Pas à 23h.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 49,
-      "start": 123.424,
-      "end": 125.16,
+      "start": 130.06,
+      "end": 131.28,
       "text": "Tu te réveilles en sommeil léger.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 50,
-      "start": 125.16,
-      "end": 126.895,
+      "start": 131.64,
+      "end": 133.24,
       "text": "Et tu te sens 3 fois plus reposé.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 51,
-      "start": 126.895,
-      "end": 129.999,
+      "start": 133.52,
+      "end": 136.64,
       "text": "6 heures bien calées valent mieux que 8 heures mal coupées.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 52,
-      "start": 129.999,
-      "end": 132.944,
+      "start": 136.64,
+      "end": 139.22,
       "text": "Utilise un calculateur de cycles. Y'en a plein en ligne.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 53,
-      "start": 132.944,
-      "end": 135.574,
+      "start": 139.22,
+      "end": 142.62,
       "text": "Ou fais le calcul toi-même. 5 fois 90, c'est 7h30.",
       "n_words_matched": 12,
       "output_file": ""
     },
     {
       "id": 54,
-      "start": 135.574,
-      "end": 139.466,
+      "start": 142.62,
+      "end": 146.0,
       "text": "Un truc que personne te dit : les cycles varient d'une personne à l'autre.",
       "n_words_matched": 15,
       "output_file": ""
     },
     {
       "id": 55,
-      "start": 139.466,
-      "end": 142.359,
+      "start": 146.0,
+      "end": 148.72,
       "text": "Certains ont des cycles de 80 minutes, d'autres de 100.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 56,
-      "start": 142.359,
-      "end": 147.04,
+      "start": 148.72,
+      "end": 151.62,
       "text": "Comment trouver le tien ? Pendant une semaine, note l'heure où tu t'endors naturellement.",
-      "n_words_matched": 15,
+      "n_words_matched": 12,
       "output_file": ""
     },
     {
       "id": 57,
-      "start": 147.04,
-      "end": 149.063,
+      "start": 151.76,
+      "end": 153.56,
       "text": "Et l'heure où tu te réveilles sans alarme.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 58,
-      "start": 149.063,
-      "end": 151.616,
+      "start": 153.68,
+      "end": 155.78,
       "text": "La différence te donne ta durée de cycle personnelle.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 59,
-      "start": 151.616,
-      "end": 154.554,
+      "start": 156.24,
+      "end": 158.64,
       "text": "Et une fois que tu connais ton cycle, tu deviens inarrêtable.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 60,
-      "start": 154.554,
-      "end": 156.963,
+      "start": 158.98,
+      "end": 161.18,
       "text": "Technique numéro deux : le hack de la température.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 61,
-      "start": 156.963,
-      "end": 159.66,
+      "start": 161.5,
+      "end": 164.32,
       "text": "Pour t'endormir, ton corps doit baisser de 1 à 2 degrés.",
       "n_words_matched": 12,
       "output_file": ""
     },
     {
       "id": 62,
-      "start": 159.66,
-      "end": 161.539,
+      "start": 164.44,
+      "end": 166.3,
       "text": "C'est non négociable. C'est biologique.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 63,
-      "start": 161.539,
-      "end": 162.647,
+      "start": 166.58,
+      "end": 167.96,
       "text": "Chambre à 18-19 degrés.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 64,
-      "start": 162.647,
-      "end": 164.766,
+      "start": 168.34,
+      "end": 169.88,
       "text": "Pieds hors de la couette si t'as trop chaud.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 65,
-      "start": 164.766,
-      "end": 166.79,
+      "start": 170.06,
+      "end": 171.7,
       "text": "Mais le vrai hack, c'est la douche chaude.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 66,
-      "start": 166.79,
-      "end": 169.246,
+      "start": 171.86,
+      "end": 174.44,
       "text": "Le timing idéal : 1 à 2 heures avant de te coucher.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 67,
-      "start": 169.246,
-      "end": 172.907,
+      "start": 174.76,
+      "end": 178.18,
       "text": "Trop tôt et l'effet se dissipe. Trop tard et t'as pas le temps de refroidir.",
       "n_words_matched": 17,
       "output_file": ""
     },
     {
       "id": 68,
-      "start": 172.907,
-      "end": 176.713,
+      "start": 178.5,
+      "end": 181.54,
       "text": "Si t'as pas le temps pour une douche, trempe juste tes pieds dans l'eau chaude.",
       "n_words_matched": 17,
       "output_file": ""
     },
     {
       "id": 69,
-      "start": 176.713,
-      "end": 179.892,
+      "start": 181.58,
+      "end": 184.52,
       "text": "Ça suffit pour déclencher la vasodilatation et le refroidissement.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 70,
-      "start": 179.892,
-      "end": 183.36,
+      "start": 184.94,
+      "end": 187.84,
       "text": "Et évite les chaussettes au lit. Tes pieds sont des radiateurs naturels.",
       "n_words_matched": 12,
       "output_file": ""
     },
     {
       "id": 71,
-      "start": 183.36,
-      "end": 184.772,
+      "start": 188.08,
+      "end": 189.38,
       "text": "Oui, chaude. Pas froide.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 72,
-      "start": 184.772,
-      "end": 187.538,
+      "start": 190.02,
+      "end": 191.74,
       "text": "La douche chaude dilate tes vaisseaux sanguins.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 73,
-      "start": 187.538,
-      "end": 190.657,
+      "start": 192.28,
+      "end": 194.54,
       "text": "En sortant, ta chaleur corporelle s'évacue d'un coup.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 74,
-      "start": 190.657,
-      "end": 192.953,
+      "start": 195.02,
+      "end": 197.32,
       "text": "Ton cerveau reçoit le signal : on dort.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 75,
-      "start": 192.953,
-      "end": 195.13,
+      "start": 198.2,
+      "end": 200.18,
       "text": "Résultat : tu t'endors 36% plus vite.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 76,
-      "start": 195.13,
-      "end": 198.19,
+      "start": 200.18,
+      "end": 202.84,
       "text": "Une étude de 2019 le confirme sur 5000 participants.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 77,
-      "start": 198.19,
-      "end": 200.956,
+      "start": 202.84,
+      "end": 206.06,
       "text": "Technique numéro trois : la fenêtre de caféine.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 78,
-      "start": 200.956,
-      "end": 204.017,
+      "start": 206.06,
+      "end": 208.8,
       "text": "Le matin, ton cortisol est au maximum naturellement.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 79,
-      "start": 204.017,
-      "end": 207.312,
+      "start": 208.8,
+      "end": 212.12,
       "text": "Si tu bois du café à ce moment-là, tu gaspilles l'effet.",
       "n_words_matched": 13,
       "output_file": ""
     },
     {
       "id": 80,
-      "start": 207.312,
-      "end": 212.491,
+      "start": 212.12,
+      "end": 216.42,
       "text": "Et c'est pas que le café. Le thé, le chocolat, certains sodas contiennent de la caféine.",
       "n_words_matched": 17,
       "output_file": ""
     },
     {
       "id": 81,
-      "start": 212.491,
-      "end": 215.963,
+      "start": 216.42,
+      "end": 219.88,
       "text": "Un thé vert à 17h, c'est l'équivalent d'un demi-café à 23h.",
       "n_words_matched": 15,
       "output_file": ""
     },
     {
       "id": 82,
-      "start": 215.963,
-      "end": 219.141,
+      "start": 219.88,
+      "end": 223.12,
       "text": "Le décaféiné ? Il contient encore 15 à 30% de caféine.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 83,
-      "start": 219.141,
-      "end": 221.319,
+      "start": 223.12,
+      "end": 225.38,
       "text": "Si tu es sensible, coupe tout à midi.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 84,
-      "start": 221.319,
-      "end": 224.32,
+      "start": 225.38,
+      "end": 228.66,
       "text": "Remplace par de la tisane, de l'eau, ou du rooibos.",
-      "n_words_matched": 11,
+      "n_words_matched": 13,
       "output_file": ""
     },
     {
       "id": 85,
-      "start": 224.32,
-      "end": 225.717,
+      "start": 229.04,
+      "end": 230.0,
       "text": "Et tu crées de la tolérance.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 86,
-      "start": 225.717,
-      "end": 228.562,
+      "start": 230.38,
+      "end": 232.48,
       "text": "Attends 90 minutes après le réveil pour ton premier café.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 87,
-      "start": 228.562,
-      "end": 231.905,
+      "start": 233.08,
+      "end": 236.68,
       "text": "Ton cortisol descend naturellement. Et là, le café prend le relais.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 88,
-      "start": 231.905,
-      "end": 233.851,
+      "start": 236.9,
+      "end": 238.5,
       "text": "Tu as le même boost avec moins de café.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 89,
-      "start": 233.851,
-      "end": 235.099,
+      "start": 238.62,
+      "end": 239.82,
       "text": "Et le soir, c'est simple.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 90,
-      "start": 235.099,
-      "end": 236.247,
+      "start": 240.32,
+      "end": 241.4,
       "text": "Zéro caféine après 14h.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 91,
-      "start": 236.247,
-      "end": 237.594,
+      "start": 241.4,
+      "end": 242.92,
       "text": "La demi-vie c'est 6 heures.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 92,
-      "start": 237.594,
-      "end": 240.638,
-      "text": "Ton café de 16h, à 22h t'en as encore la moitié dans le sang.",
-      "n_words_matched": 15,
+      "start": 242.92,
+      "end": 245.26,
+      "text": "Cette demi-vie de la caféine, c'est un piège invisible.",
+      "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 93,
-      "start": 240.638,
-      "end": 243.283,
+      "start": 245.26,
+      "end": 247.42,
       "text": "Et ton cerveau ne peut pas entrer en sommeil profond.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 94,
-      "start": 243.283,
-      "end": 245.578,
+      "start": 247.42,
+      "end": 249.5,
       "text": "C'est la cause numéro un d'insomnie invisible.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 95,
-      "start": 245.578,
-      "end": 249.121,
+      "start": 249.5,
+      "end": 253.38,
       "text": "Andrew Huberman, neuroscientifique à Stanford, fait ça tous les matins.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 96,
-      "start": 249.121,
-      "end": 251.666,
+      "start": 253.38,
+      "end": 255.98,
       "text": "Il dit que c'est le hack numéro un pour le sommeil.",
       "n_words_matched": 12,
       "output_file": ""
     },
     {
       "id": 97,
-      "start": 251.666,
-      "end": 257.255,
+      "start": 255.98,
+      "end": 261.44,
       "text": "Les jours nuageux ? Ça marche quand même. La lumière naturelle est 50 fois plus forte que la lumière intérieure.",
       "n_words_matched": 19,
       "output_file": ""
     },
     {
       "id": 98,
-      "start": 257.255,
-      "end": 260.0,
+      "start": 261.44,
+      "end": 264.9,
       "text": "Le soir, les lunettes anti-lumière bleue aident un peu.",
-      "n_words_matched": 10,
-      "output_file": ""
-    },
-    {
-      "id": 99,
-      "start": 260.0,
-      "end": 263.263,
-      "text": "Mais le mieux, c'est le mode nuit sur tous tes écrans.",
-      "n_words_matched": 12,
-      "output_file": ""
-    },
-    {
-      "id": 100,
-      "start": 263.263,
-      "end": 266.829,
-      "text": "Et si possible, pas d'écran du tout dans la dernière heure.",
-      "n_words_matched": 12,
-      "output_file": ""
-    },
-    {
-      "id": 101,
-      "start": 266.829,
-      "end": 270.394,
-      "text": "Lis un livre. Médite. Étire-toi. Ton cerveau te remerciera.",
-      "n_words_matched": 10,
-      "output_file": ""
-    },
-    {
-      "id": 102,
-      "start": 270.394,
-      "end": 272.268,
-      "text": "Tu dors, mais tu récupères pas.",
-      "n_words_matched": 6,
-      "output_file": ""
-    },
-    {
-      "id": 103,
-      "start": 272.268,
-      "end": 274.987,
-      "text": "Technique numéro quatre : le reset circadien.",
-      "n_words_matched": 6,
-      "output_file": ""
-    },
-    {
-      "id": 104,
-      "start": 274.987,
-      "end": 276.921,
-      "text": "Ton corps a une horloge interne.",
-      "n_words_matched": 6,
-      "output_file": ""
-    },
-    {
-      "id": 105,
-      "start": 276.921,
-      "end": 280.305,
-      "text": "Elle contrôle quand tu as sommeil et quand tu es alerte.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
-      "id": 106,
-      "start": 280.305,
-      "end": 282.662,
-      "text": "Et elle se synchronise avec la lumière.",
-      "n_words_matched": 7,
-      "output_file": ""
-    },
-    {
-      "id": 107,
-      "start": 282.662,
-      "end": 287.376,
-      "text": "Le matin, 10 minutes de lumière naturelle dans les 30 minutes après le réveil.",
+      "id": 99,
+      "start": 265.12,
+      "end": 268.5,
+      "text": "Mais le mieux, c'est le mode nuit sur tous tes écrans.",
       "n_words_matched": 14,
       "output_file": ""
     },
     {
+      "id": 100,
+      "start": 268.5,
+      "end": 272.78,
+      "text": "Et si possible, pas d'écran du tout dans la dernière heure.",
+      "n_words_matched": 14,
+      "output_file": ""
+    },
+    {
+      "id": 101,
+      "start": 273.14,
+      "end": 276.52,
+      "text": "Lis un livre. Médite. Étire-toi. Ton cerveau te remerciera.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 102,
+      "start": 276.52,
+      "end": 278.96,
+      "text": "Tu dors, mais tu récupères pas.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 103,
+      "start": 278.96,
+      "end": 281.38,
+      "text": "Technique numéro quatre : le reset circadien.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 104,
+      "start": 281.62,
+      "end": 283.32,
+      "text": "Ton corps a une horloge interne.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 105,
+      "start": 283.32,
+      "end": 286.4,
+      "text": "Elle contrôle quand tu as sommeil et quand tu es alerte.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 106,
+      "start": 286.4,
+      "end": 288.22,
+      "text": "Et elle se synchronise avec la lumière.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 107,
+      "start": 288.22,
+      "end": 292.78,
+      "text": "Le matin, 10 minutes de lumière naturelle dans les 30 minutes après le réveil.",
+      "n_words_matched": 16,
+      "output_file": ""
+    },
+    {
       "id": 108,
-      "start": 287.376,
-      "end": 289.309,
+      "start": 292.78,
+      "end": 293.94,
       "text": "Pas à travers une vitre. Dehors.",
-      "n_words_matched": 6,
+      "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 109,
-      "start": 289.309,
-      "end": 293.842,
+      "start": 293.94,
+      "end": 298.24,
       "text": "Ça synchronise ton horloge et lance le compte à rebours vers la mélatonine.",
-      "n_words_matched": 13,
-      "output_file": ""
-    },
-    {
-      "id": 110,
-      "start": 293.842,
-      "end": 299.341,
-      "text": "14 heures après ton exposition à la lumière, ton cerveau commence à produire la mélatonine.",
       "n_words_matched": 15,
       "output_file": ""
     },
     {
+      "id": 110,
+      "start": 298.24,
+      "end": 303.84,
+      "text": "14 heures après ton exposition à la lumière, ton cerveau commence à produire la mélatonine.",
+      "n_words_matched": 17,
+      "output_file": ""
+    },
+    {
       "id": 111,
-      "start": 299.341,
-      "end": 300.973,
+      "start": 303.84,
+      "end": 305.94,
       "text": "C'est l'hormone du sommeil.",
-      "n_words_matched": 6,
+      "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 112,
-      "start": 300.973,
-      "end": 302.0,
+      "start": 306.46,
+      "end": 306.86,
       "text": "Le soir, inverse.",
-      "n_words_matched": 3,
+      "n_words_matched": 1,
       "output_file": ""
     },
     {
       "id": 113,
-      "start": 302.0,
-      "end": 304.195,
+      "start": 307.12,
+      "end": 309.58,
       "text": "Lumière tamisée 2 heures avant de dormir.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 114,
-      "start": 304.195,
-      "end": 306.71,
+      "start": 309.84,
+      "end": 311.98,
       "text": "Ton cerveau produit la mélatonine dans le noir.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 115,
-      "start": 306.71,
-      "end": 310.778,
+      "start": 312.44,
+      "end": 315.82,
       "text": "Si ta chambre est éclairée comme un stade, ton cerveau croit qu'il est midi.",
       "n_words_matched": 15,
       "output_file": ""
     },
     {
       "id": 116,
-      "start": 310.778,
-      "end": 314.151,
+      "start": 316.9,
+      "end": 320.46,
       "text": "Résultat : zéro mélatonine. Et tu mets 45 minutes à t'endormir.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 117,
-      "start": 314.151,
-      "end": 318.219,
+      "start": 320.54,
+      "end": 324.28,
       "text": "La lumière du matin et l'obscurité du soir. C'est le combo le plus puissant.",
       "n_words_matched": 16,
       "output_file": ""
     },
     {
       "id": 118,
-      "start": 318.219,
-      "end": 318.7,
+      "start": 324.46,
+      "end": 325.0,
       "text": "On récap.",
       "n_words_matched": 2,
       "output_file": ""
     },
     {
       "id": 119,
-      "start": 318.7,
-      "end": 320.681,
+      "start": 325.26,
+      "end": 327.16,
       "text": "4 hacks pour transformer ton sommeil.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 120,
-      "start": 320.681,
-      "end": 323.357,
+      "start": 327.4,
+      "end": 330.36,
       "text": "Un : cale ton réveil sur des cycles de 90 minutes.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 121,
-      "start": 323.357,
-      "end": 327.479,
+      "start": 330.78,
+      "end": 334.52,
       "text": "Deux : refroidis ton corps avec une douche chaude et une chambre à 18 degrés.",
       "n_words_matched": 14,
       "output_file": ""
     },
     {
       "id": 122,
-      "start": 327.479,
-      "end": 330.958,
+      "start": 334.92,
+      "end": 338.2,
       "text": "Trois : zéro café après 14h et pas dans les 90 premières minutes.",
       "n_words_matched": 12,
       "output_file": ""
     },
     {
       "id": 123,
-      "start": 330.958,
-      "end": 333.902,
+      "start": 338.2,
+      "end": 341.76,
       "text": "Quatre : lumière naturelle le matin, obscurité le soir.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 124,
-      "start": 333.902,
-      "end": 336.15,
+      "start": 341.76,
+      "end": 344.06,
       "text": "C'est pas compliqué. C'est de la biologie.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 125,
-      "start": 336.15,
-      "end": 338.345,
+      "start": 344.06,
+      "end": 346.82,
       "text": "Répare ton sommeil et tout le reste suit.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 126,
-      "start": 338.345,
-      "end": 340.486,
+      "start": 346.82,
+      "end": 348.84,
       "text": "Ton sommeil, c'est le fondement de tout.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 127,
-      "start": 340.486,
-      "end": 343.537,
+      "start": 348.84,
+      "end": 353.1,
       "text": "Mémoire, humeur, énergie, créativité. Tout repose dessus.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 128,
-      "start": 343.537,
-      "end": 346.802,
+      "start": 353.1,
+      "end": 355.34,
       "text": "Dis-moi en commentaire à quelle heure tu te couches vraiment.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 129,
-      "start": 346.802,
-      "end": 349.639,
+      "start": 355.34,
+      "end": 357.72,
       "text": "Et abonne-toi pour hacker ton cerveau chaque semaine.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 130,
-      "start": 349.639,
-      "end": 353.6,
-      "text": "La semaine prochaine : comment retenir absolument tout ce que tu apprends.",
-      "n_words_matched": 11,
+      "start": 357.72,
+      "end": 359.8,
+      "text": "Tes nuits ne seront plus jamais les mêmes.",
+      "n_words_matched": 9,
       "output_file": ""
     }
   ]

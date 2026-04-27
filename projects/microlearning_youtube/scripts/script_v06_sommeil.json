@@ -1172,11 +1172,11 @@
     {
       "id": 130,
       "section": "cta",
-      "text": "La semaine prochaine : comment retenir absolument tout ce que tu apprends.",
-      "image_prompt": "A brain absorbing information like a sponge, teaser for next episode",
-      "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline shaped slightly like a sponge absorbing small information shapes flowing into it from all sides. A bold forward arrow next to the brain points to the next episode. Teaser for memory episode. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain absorbing information like a sponge, teaser for next episode, black ink on white"
+      "text": "Tes nuits ne seront plus jamais les mêmes.",
+      "image_prompt": "Stick figure sleeping peacefully in bed with a crescent moon and three small sparkles above",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure lying peacefully in a rectangular bed with blanket pulled up. Eyes closed in relaxed curves. Above the bed a crescent moon shape with three small sparkle stars around it. Peaceful transformation. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure sleeping peacefully in bed with blanket, crescent moon and three sparkle stars above, black ink on white"
     }
   ],
   "image_style_prefix": "doodle, doodleredm, ",
@@ -1187,5 +1187,11 @@
   "flux_prompt_B_suffix": ". The drawing is centered on the page with generous white space. Crisp sharp focus on every ink stroke. The spiral rings are slightly out of focus at the top edge. Pure white paper with faint ruled lines. 16:9 horizontal composition.",
   "flux_prompt_C_prefix": "Hyper-realistic photograph looking down at an open spiral-bound notebook that has been flipped so the spiral binding runs along the RIGHT edge of the frame instead of the left. The notebook is rotated about 25 degrees counter-clockwise on a warm wooden desk. a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel lies horizontally above the notebook. On the white page, a hand-drawn black ink doodle shows: ",
   "flux_prompt_C_suffix": ". Only a thin strip of wooden desk is visible at the very top and bottom edges. The spiral rings on the right side catch a glint of warm light. Afternoon sunlight creates soft shadows. The drawing has a casual spontaneous quality. 16:9 horizontal composition.",
-  "pen_description": "a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel"
+  "pen_description": "a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel",
+  "_revisions": [
+    {
+      "date": "2026-04-23",
+      "action": "CTA purge: removed next-episode announcement shots (for standalone publishing order). Shots: [130]"
+    }
+  ]
 }

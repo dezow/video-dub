@@ -1,0 +1,1190 @@
+{
+  "date": "2026-04-22",
+  "phase": "shift_execution",
+  "total_ops": 236,
+  "creates": 80,
+  "overwrites": 156,
+  "backup_dir": "projects/microlearning_youtube/segments/v02_dopamine/_archive/pre_hook_rework_20260422",
+  "ops": [
+    {
+      "src_backup": "shot_104_flux_F.png",
+      "tgt": "shot_109_flux_F.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_103_flux_F.png",
+      "tgt": "shot_108_flux_F.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_102_flux_F.png",
+      "tgt": "shot_107_flux_F.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_101_flux_F.png",
+      "tgt": "shot_106_flux_F.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_100_flux_F.png",
+      "tgt": "shot_105_flux_F.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_99_flux_F.png",
+      "tgt": "shot_104_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_98_flux_E.png",
+      "tgt": "shot_103_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_98_flux_F.png",
+      "tgt": "shot_103_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_97_flux_E.png",
+      "tgt": "shot_102_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_97_flux_F.png",
+      "tgt": "shot_102_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_96_flux_F.png",
+      "tgt": "shot_101_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_95_flux_F.png",
+      "tgt": "shot_100_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_94_flux_F.png",
+      "tgt": "shot_99_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_93_flux_E.png",
+      "tgt": "shot_98_flux_E.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_93_flux_F.png",
+      "tgt": "shot_98_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_92_flux_F.png",
+      "tgt": "shot_97_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_91_flux_F.png",
+      "tgt": "shot_96_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_90_flux_F.png",
+      "tgt": "shot_95_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_89_flux_F.png",
+      "tgt": "shot_94_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_88_flux_F.png",
+      "tgt": "shot_93_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_87_flux_F.png",
+      "tgt": "shot_92_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_86_flux_E.png",
+      "tgt": "shot_91_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_86_flux_F.png",
+      "tgt": "shot_91_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_85_flux_F.png",
+      "tgt": "shot_90_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_84_flux_F.png",
+      "tgt": "shot_89_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_83_flux_E.png",
+      "tgt": "shot_88_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_83_flux_F.png",
+      "tgt": "shot_88_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_82_flux_F.png",
+      "tgt": "shot_87_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_81_flux_F.png",
+      "tgt": "shot_86_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_80_flux_F.png",
+      "tgt": "shot_85_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_79_flux_E.png",
+      "tgt": "shot_84_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_79_flux_F.png",
+      "tgt": "shot_84_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_78_flux_F.png",
+      "tgt": "shot_83_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_77_flux_F.png",
+      "tgt": "shot_82_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_76_flux_E.png",
+      "tgt": "shot_81_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_76_flux_F.png",
+      "tgt": "shot_81_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_75_flux_E.png",
+      "tgt": "shot_80_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_75_flux_F.png",
+      "tgt": "shot_80_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_74_flux_F.png",
+      "tgt": "shot_79_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_73_flux_F.png",
+      "tgt": "shot_78_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_72_flux_F.png",
+      "tgt": "shot_77_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_71_flux_F.png",
+      "tgt": "shot_76_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_70_flux_E.png",
+      "tgt": "shot_75_flux_E.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_70_flux_F.png",
+      "tgt": "shot_75_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_69_flux_F.png",
+      "tgt": "shot_74_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_68_flux_F.png",
+      "tgt": "shot_73_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_67_flux_F.png",
+      "tgt": "shot_72_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_66_flux_E.png",
+      "tgt": "shot_71_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_66_flux_F.png",
+      "tgt": "shot_71_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_65_flux_F.png",
+      "tgt": "shot_70_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_64_flux_F.png",
+      "tgt": "shot_69_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_63_flux_F.png",
+      "tgt": "shot_68_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_62_flux_E.png",
+      "tgt": "shot_67_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_62_flux_F.png",
+      "tgt": "shot_67_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_61_flux_F.png",
+      "tgt": "shot_66_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_60_flux_E.png",
+      "tgt": "shot_65_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_60_flux_F.png",
+      "tgt": "shot_65_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_59_flux_F.png",
+      "tgt": "shot_64_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_58_flux_F.png",
+      "tgt": "shot_63_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_57_flux_F.png",
+      "tgt": "shot_62_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_56_flux_F.png",
+      "tgt": "shot_61_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_55_flux_F.png",
+      "tgt": "shot_60_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_54_flux_F.png",
+      "tgt": "shot_59_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_53_flux_F.png",
+      "tgt": "shot_58_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_52_flux_F.png",
+      "tgt": "shot_57_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_51_flux_F.png",
+      "tgt": "shot_56_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_50_flux_F.png",
+      "tgt": "shot_55_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_49_flux_F.png",
+      "tgt": "shot_54_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_48_flux_F.png",
+      "tgt": "shot_53_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_47_flux_F.png",
+      "tgt": "shot_52_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_46_flux_E.png",
+      "tgt": "shot_51_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_46_flux_F.png",
+      "tgt": "shot_51_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_45_flux_F.png",
+      "tgt": "shot_50_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_44_flux_F.png",
+      "tgt": "shot_49_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_43_flux_F.png",
+      "tgt": "shot_48_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_42_flux_F.png",
+      "tgt": "shot_47_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_41_flux_F.png",
+      "tgt": "shot_46_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_40_flux_F.png",
+      "tgt": "shot_45_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_39_flux_F.png",
+      "tgt": "shot_44_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_38_flux_A.png",
+      "tgt": "shot_43_flux_A.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_38_flux_B_v1.png",
+      "tgt": "shot_43_flux_B_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_38_flux_D.png",
+      "tgt": "shot_43_flux_D.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_38_flux_F.png",
+      "tgt": "shot_43_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_37_flux_A.png",
+      "tgt": "shot_42_flux_A.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_37_flux_B.png",
+      "tgt": "shot_42_flux_B.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_37_flux_B_v1.png",
+      "tgt": "shot_42_flux_B_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_37_flux_C.png",
+      "tgt": "shot_42_flux_C.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_37_flux_C_v1.png",
+      "tgt": "shot_42_flux_C_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_37_flux_D.png",
+      "tgt": "shot_42_flux_D.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_37_flux_F.png",
+      "tgt": "shot_42_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_36_flux_D.png",
+      "tgt": "shot_41_flux_D.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_36_flux_D_v2.png",
+      "tgt": "shot_41_flux_D_v2.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_36_flux_F.png",
+      "tgt": "shot_41_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_35_flux_D.png",
+      "tgt": "shot_40_flux_D.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_35_flux_D_v2.png",
+      "tgt": "shot_40_flux_D_v2.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_35_flux_F.png",
+      "tgt": "shot_40_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_34_flux_A.png",
+      "tgt": "shot_39_flux_A.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_34_flux_B.png",
+      "tgt": "shot_39_flux_B.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_34_flux_B_v1.png",
+      "tgt": "shot_39_flux_B_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_34_flux_B_v2.png",
+      "tgt": "shot_39_flux_B_v2.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_34_flux_C.png",
+      "tgt": "shot_39_flux_C.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_34_flux_C_v2.png",
+      "tgt": "shot_39_flux_C_v2.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_34_flux_D.png",
+      "tgt": "shot_39_flux_D.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_34_flux_F.png",
+      "tgt": "shot_39_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_33_flux_B.png",
+      "tgt": "shot_38_flux_B.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_33_flux_B_v2.png",
+      "tgt": "shot_38_flux_B_v2.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_33_flux_C_v2.png",
+      "tgt": "shot_38_flux_C_v2.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_33_flux_D.png",
+      "tgt": "shot_38_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_33_flux_F.png",
+      "tgt": "shot_38_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_32_flux_D.png",
+      "tgt": "shot_37_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_32_flux_D_v2.png",
+      "tgt": "shot_37_flux_D_v2.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_32_flux_F.png",
+      "tgt": "shot_37_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_31_flux_A.png",
+      "tgt": "shot_36_flux_A.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_31_flux_B.png",
+      "tgt": "shot_36_flux_B.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_31_flux_B_v1.png",
+      "tgt": "shot_36_flux_B_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_31_flux_B_v2.png",
+      "tgt": "shot_36_flux_B_v2.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_31_flux_C.png",
+      "tgt": "shot_36_flux_C.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_31_flux_C_v1.png",
+      "tgt": "shot_36_flux_C_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_31_flux_C_v2.png",
+      "tgt": "shot_36_flux_C_v2.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_31_flux_D.png",
+      "tgt": "shot_36_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_31_flux_F.png",
+      "tgt": "shot_36_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_30_flux_A.png",
+      "tgt": "shot_35_flux_A.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_30_flux_B_v1.png",
+      "tgt": "shot_35_flux_B_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_30_flux_D.png",
+      "tgt": "shot_35_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_30_flux_F.png",
+      "tgt": "shot_35_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_29_flux_D.png",
+      "tgt": "shot_34_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_29_flux_D_v2.png",
+      "tgt": "shot_34_flux_D_v2.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_29_flux_F.png",
+      "tgt": "shot_34_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_28_flux_B.png",
+      "tgt": "shot_33_flux_B.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_28_flux_D.png",
+      "tgt": "shot_33_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_28_flux_F.png",
+      "tgt": "shot_33_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_27_flux_D.png",
+      "tgt": "shot_32_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_27_flux_D_v2.png",
+      "tgt": "shot_32_flux_D_v2.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_27_flux_F.png",
+      "tgt": "shot_32_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_26_flux_A.png",
+      "tgt": "shot_31_flux_A.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_26_flux_B.png",
+      "tgt": "shot_31_flux_B.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_26_flux_B_v1.png",
+      "tgt": "shot_31_flux_B_v1.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_26_flux_C.png",
+      "tgt": "shot_31_flux_C.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_26_flux_D.png",
+      "tgt": "shot_31_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_26_flux_F.png",
+      "tgt": "shot_31_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_25_flux_D.png",
+      "tgt": "shot_30_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_25_flux_F.png",
+      "tgt": "shot_30_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_24_flux_D.png",
+      "tgt": "shot_29_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_24_flux_D_v2.png",
+      "tgt": "shot_29_flux_D_v2.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_24_flux_F.png",
+      "tgt": "shot_29_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_23_flux_A.png",
+      "tgt": "shot_28_flux_A.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_23_flux_B_v1.png",
+      "tgt": "shot_28_flux_B_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_23_flux_C.png",
+      "tgt": "shot_28_flux_C.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_23_flux_C_v1.png",
+      "tgt": "shot_28_flux_C_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_23_flux_D.png",
+      "tgt": "shot_28_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_23_flux_F.png",
+      "tgt": "shot_28_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_22_flux_D.png",
+      "tgt": "shot_27_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_22_flux_D_v2.png",
+      "tgt": "shot_27_flux_D_v2.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_22_flux_F.png",
+      "tgt": "shot_27_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_21_flux_A.png",
+      "tgt": "shot_26_flux_A.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_21_flux_B.png",
+      "tgt": "shot_26_flux_B.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_21_flux_B_v1.png",
+      "tgt": "shot_26_flux_B_v1.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_21_flux_C.png",
+      "tgt": "shot_26_flux_C.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_21_flux_D.png",
+      "tgt": "shot_26_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_21_flux_F.png",
+      "tgt": "shot_26_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_20_flux_B.png",
+      "tgt": "shot_25_flux_B.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_20_flux_B_v1.png",
+      "tgt": "shot_25_flux_B_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_20_flux_C.png",
+      "tgt": "shot_25_flux_C.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_20_flux_C_v1.png",
+      "tgt": "shot_25_flux_C_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_20_flux_D.png",
+      "tgt": "shot_25_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_20_flux_E.png",
+      "tgt": "shot_25_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_20_flux_F.png",
+      "tgt": "shot_25_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_19_flux_D.png",
+      "tgt": "shot_24_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_19_flux_D_v2.png",
+      "tgt": "shot_24_flux_D_v2.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_19_flux_F.png",
+      "tgt": "shot_24_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_18_flux_A.png",
+      "tgt": "shot_23_flux_A.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_18_flux_B.png",
+      "tgt": "shot_23_flux_B.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_18_flux_B_v1.png",
+      "tgt": "shot_23_flux_B_v1.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_18_flux_C.png",
+      "tgt": "shot_23_flux_C.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_18_flux_C_v1.png",
+      "tgt": "shot_23_flux_C_v1.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_18_flux_D.png",
+      "tgt": "shot_23_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_18_flux_E.png",
+      "tgt": "shot_23_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_18_flux_F.png",
+      "tgt": "shot_23_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_17_flux_D.png",
+      "tgt": "shot_22_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_17_flux_D_v2.png",
+      "tgt": "shot_22_flux_D_v2.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_17_flux_E.png",
+      "tgt": "shot_22_flux_E.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_17_flux_F.png",
+      "tgt": "shot_22_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_16_flux_A.png",
+      "tgt": "shot_21_flux_A.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_16_flux_D.png",
+      "tgt": "shot_21_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_16_flux_F.png",
+      "tgt": "shot_21_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_15_flux_B.png",
+      "tgt": "shot_20_flux_B.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_15_flux_B_v1.png",
+      "tgt": "shot_20_flux_B_v1.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_15_flux_C.png",
+      "tgt": "shot_20_flux_C.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_15_flux_C_v1.png",
+      "tgt": "shot_20_flux_C_v1.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_15_flux_D.png",
+      "tgt": "shot_20_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_15_flux_E.png",
+      "tgt": "shot_20_flux_E.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_15_flux_F.png",
+      "tgt": "shot_20_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_14_flux_D.png",
+      "tgt": "shot_19_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_14_flux_F.png",
+      "tgt": "shot_19_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_13_flux_A.png",
+      "tgt": "shot_18_flux_A.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_13_flux_D.png",
+      "tgt": "shot_18_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_13_flux_F.png",
+      "tgt": "shot_18_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_12_flux_D.png",
+      "tgt": "shot_17_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_12_flux_F.png",
+      "tgt": "shot_17_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_11_flux_A.png",
+      "tgt": "shot_16_flux_A.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_11_flux_B.png",
+      "tgt": "shot_16_flux_B.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_11_flux_B_v1.png",
+      "tgt": "shot_16_flux_B_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_11_flux_C.png",
+      "tgt": "shot_16_flux_C.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_11_flux_C_v1.png",
+      "tgt": "shot_16_flux_C_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_11_flux_D.png",
+      "tgt": "shot_16_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_11_flux_F.png",
+      "tgt": "shot_16_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_10_flux_A.png",
+      "tgt": "shot_15_flux_A.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_10_flux_B_v1.png",
+      "tgt": "shot_15_flux_B_v1.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_10_flux_C.png",
+      "tgt": "shot_15_flux_C.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_10_flux_D.png",
+      "tgt": "shot_15_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_10_flux_F.png",
+      "tgt": "shot_15_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_09_flux_A.png",
+      "tgt": "shot_14_flux_A.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_09_flux_B.png",
+      "tgt": "shot_14_flux_B.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_09_flux_B_v1.png",
+      "tgt": "shot_14_flux_B_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_09_flux_C.png",
+      "tgt": "shot_14_flux_C.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_09_flux_C_v1.png",
+      "tgt": "shot_14_flux_C_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_09_flux_D.png",
+      "tgt": "shot_14_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_09_flux_F.png",
+      "tgt": "shot_14_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_08_flux_D.png",
+      "tgt": "shot_13_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_08_flux_F.png",
+      "tgt": "shot_13_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_07_flux_A.png",
+      "tgt": "shot_12_flux_A.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_07_flux_B.png",
+      "tgt": "shot_12_flux_B.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_07_flux_B_v1.png",
+      "tgt": "shot_12_flux_B_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_07_flux_C.png",
+      "tgt": "shot_12_flux_C.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_07_flux_C_v1.png",
+      "tgt": "shot_12_flux_C_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_07_flux_D.png",
+      "tgt": "shot_12_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_07_flux_F.png",
+      "tgt": "shot_12_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_06_flux_D.png",
+      "tgt": "shot_11_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_06_flux_F.png",
+      "tgt": "shot_11_flux_F.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_05_flux_B.png",
+      "tgt": "shot_10_flux_B.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_05_flux_B_v1.png",
+      "tgt": "shot_10_flux_B_v1.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_05_flux_C.png",
+      "tgt": "shot_10_flux_C.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_05_flux_C_v1.png",
+      "tgt": "shot_10_flux_C_v1.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_05_flux_D.png",
+      "tgt": "shot_10_flux_D.png",
+      "overwrite": true
+    },
+    {
+      "src_backup": "shot_05_flux_D_v2.png",
+      "tgt": "shot_10_flux_D_v2.png",
+      "overwrite": false
+    },
+    {
+      "src_backup": "shot_05_flux_F.png",
+      "tgt": "shot_10_flux_F.png",
+      "overwrite": true
+    }
+  ]
+}

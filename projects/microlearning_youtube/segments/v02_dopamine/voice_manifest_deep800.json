@@ -5,15 +5,15 @@
   "ref_text_file": "segments/voice_samples/ref_deep800_14s.txt",
   "episode": "v02_dopamine",
   "voice_name": "deep800",
-  "n_shots": 104,
+  "n_shots": 109,
   "n_chunks": 7,
-  "full_text_chars": 4944,
+  "full_text_chars": 4903,
   "max_tokens_per_chunk": 2048,
   "temperature": 0.9,
   "repetition_penalty": 1.05,
   "language": "French",
   "trim_per_chunk_s": 0.4,
-  "total_duration": 250.56,
+  "total_duration": 247.84,
   "sample_rate": 24000,
-  "generated_at": "2026-04-13T19:50:53.432563"
+  "generated_at": "2026-04-23T14:36:36.187768"
 }

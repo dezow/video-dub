@@ -66,10 +66,10 @@
       "id": 7,
       "section": "hook",
       "text": "80% de ce que tu apprends disparaît en 48 heures.",
-      "image_prompt": "A dramatic declining curve from 100 to 20 in 48 hours, steep cliff drop",
+      "image_prompt": "Brain with many small shapes flowing out as arrows, only a few remain inside",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A line graph. The line starts at the top left at 100 percent and drops steeply like a cliff to about 20 percent on the right. The horizontal axis shows 48 hours. Most knowledge disappears fast. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A dramatic declining curve from 100 to 20 in 48 hours, steep cliff drop, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. Most of its contents drawn as many small shapes flow outward through arrow lines going in several directions. Only two or three small shapes remain inside the brain. Content escaping fast. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain outline with many small shapes flowing out as arrows in several directions, only two or three remain inside, escaping content, black ink on white"
     },
     {
       "id": 8,
@@ -273,10 +273,10 @@
       "id": 30,
       "section": "explication",
       "text": "Pendant la nuit, il transfère les souvenirs vers le cortex.",
-      "image_prompt": "The hippocampus sending data packets to the outer brain cortex during sleep, transfer process",
+      "image_prompt": "Crescent moon upper corner, brain below with three curved arrows from center to outer edges",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain cross-section. The central hippocampus area has small arrow lines pointing outward toward the outer cortex edges. Small rectangle data packet shapes travel along the arrows. A moon icon above indicates nighttime transfer. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The hippocampus sending data packets to the outer brain cortex during sleep, transfer process, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A crescent moon shape in the upper right corner. Below it a brain outline. Inside the brain: from a small oval at the center three curved arrows flow outward to the outer edge of the brain. Nighttime memory flow. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Crescent moon in upper right, brain below with three curved arrows flowing from center oval to outer edges, nighttime transfer, black ink on white"
     },
     {
       "id": 31,
@@ -300,10 +300,10 @@
       "id": 33,
       "section": "technique_1",
       "text": "Ses notes sont passées de 12 à 17 sur 20.",
-      "image_prompt": "A simple grade chart jumping from 12 to 17, dramatic improvement",
+      "image_prompt": "Stick figure with arm raised in triumph, paper with three stars flying above",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A vertical scale from 0 to 20. A dot at 12 with a line crossing to a dot at 17. A bold upward arrow between them. Five points of improvement just from changing the method. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A simple grade chart jumping from 12 to 17, dramatic improvement, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing with one arm raised high in a triumphant fist pump. Above the figure's head a simple rectangular paper shape floats with three bold star shapes drawn on it. Academic success celebration. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure with one arm raised in triumphant fist pump, a paper with three stars flying above the head, academic success, black ink on white"
     },
     {
       "id": 34,
@@ -345,10 +345,10 @@
       "id": 38,
       "section": "technique_1",
       "text": "Et le plus fou : plus c'est dur, mieux tu retiens.",
-      "image_prompt": "A difficulty meter going up on the left, a retention meter going up on the right, both correlated",
+      "image_prompt": "Stick figure lifting a heavy barbell overhead, brain shape with sparkles above head",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two vertical meters side by side. Left meter topped with a weight shape goes up. Right meter topped with a brain shape goes up in sync. They rise together. More difficulty means more retention. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A difficulty meter going up on the left, a retention meter going up on the right, both correlated, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in a wide stance lifting a large horizontal barbell shape directly over the head. Above the figure's head a round brain-like circle with three small sparkle marks around it showing activation. Effort creates activation. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure in wide stance lifting a heavy barbell overhead, round brain circle above head with three sparkle marks, effort activates brain, black ink on white"
     },
     {
       "id": 39,
@@ -561,10 +561,10 @@
       "id": 62,
       "section": "technique_1",
       "text": "Après chaque cours, chaque chapitre, chaque vidéo : ferme et rappelle.",
-      "image_prompt": "A simple 3-step process: consume, close, recall, repeated cycle",
+      "image_prompt": "Stick figure seated with closed book on lap, hand on forehead, wavy lines above head",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three icons in a horizontal cycle connected by arrows. Left: an open book icon representing consume. Center: a closed book icon representing close. Right: a brain with effort lines representing recall. An arrow loops back from recall to consume. Repeat. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A simple 3-step process: consume, close, recall, repeated cycle, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure seated on a simple stool. A closed rectangular book rests on the lap. One hand placed flat against the forehead. Eyes closed as flat lines. Three small wavy lines float above the head indicating active mental recall. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure seated on stool with closed book on lap, one hand on forehead, eyes closed, three wavy lines above head showing active recall, black ink on white"
     },
     {
       "id": 63,
@@ -606,10 +606,10 @@
       "id": 67,
       "section": "technique_2",
       "text": "Jour 3 : tu commences à oublier. Et tu révises.",
-      "image_prompt": "The declining curve starting to dip, but a stick figure catches it with a recall session, pushing it back up",
+      "image_prompt": "Pile of sand leaning and about to collapse, stick figure pushes it back upright",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. The declining memory curve dips on day 3. A stick figure at the bottom reaches up and pushes the curve back upward with both hands. A quiz card icon next to the figure. The first rescue intervention. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The declining curve starting to dip, but a stick figure catches it with a recall session, pushing it back up, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A pile of sand leaning heavily to one side about to collapse. A stick figure crouches beside the pile with both hands firmly pressed against it pushing it back upright. Two small arrows drawn at the hands showing the push direction. Catching forgetfulness before it happens. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Pile of sand leaning heavily about to collapse, stick figure crouched beside pushing it back upright with both hands, two small arrows showing push, black ink on white"
     },
     {
       "id": 68,
@@ -777,10 +777,10 @@
       "id": 86,
       "section": "technique_3",
       "text": "Commence ce soir. Choisis 5 infos que tu veux retenir.",
-      "image_prompt": "A stick figure choosing 5 items from a list, placing them into house rooms mentally",
+      "image_prompt": "Stick figure with arms outstretched, five distinct shapes floating in an arc around",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure points at a list choosing five items. Dotted lines connect each chosen item to a different room in a simple house outline. The palace is being built right now. Start tonight. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure choosing 5 items from a list, placing them into house rooms mentally, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing centered with both arms outstretched open. Around the figure in an arc five distinct simple small shapes float: a star, a circle, a triangle, a square, and a heart. The figure intently chooses each one. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure standing with both arms outstretched, five distinct simple shapes floating in an arc around — star, circle, triangle, square, heart, black ink on white"
     },
     {
       "id": 87,
@@ -840,10 +840,10 @@
       "id": 93,
       "section": "technique_3",
       "text": "C'est pour ça que les numéros de téléphone sont découpés comme ça.",
-      "image_prompt": "A phone display showing a number in grouped format",
+      "image_prompt": "Phone in center with screen showing three groups of dots separated by dashes",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle phone screen showing a row of digit circles grouped into pairs with dashes between groups. The grouping format makes it natural to read and remember. Design based on chunking. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A phone display showing a number in grouped format, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangular phone shape centered in the frame seen face-on. On the phone screen: three separate groups of two small dots each, with short horizontal dash lines between the groups forming a dot-dot dash dot-dot dash dot-dot visual pattern. Chunking pattern. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Rectangular phone seen face-on, screen shows three groups of two dots each separated by short dashes, chunking pattern, black ink on white"
     },
     {
       "id": 94,
@@ -858,10 +858,10 @@
       "id": 95,
       "section": "technique_3",
       "text": "Un joueur d'échecs ne voit pas 32 pièces individuelles.",
-      "image_prompt": "A chess board where a novice sees chaos but a master sees 5 grouped patterns",
+      "image_prompt": "Chessboard grid with several pieces, three large dashed circles grouping pieces",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A chessboard grid. Left perspective: many individual small piece shapes scattered looking chaotic for a novice. Right perspective: same pieces but now grouped into five circled strategic patterns by a master. Experts chunk automatically. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A chess board where a novice sees chaos but a master sees 5 grouped patterns, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangular chessboard grid shown from above with several simple piece silhouettes placed on some squares. Drawn on top three large dashed-line circles each loosely grouping three or four pieces together into strategic clusters. Vision of patterns not individuals. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Chessboard grid from above with several simple piece silhouettes, three large dashed circles on top each grouping three or four pieces into clusters, black ink on white"
     },
     {
       "id": 96,
@@ -876,10 +876,10 @@
       "id": 97,
       "section": "technique_3",
       "text": "Regroupe. Catégorise. Structure.",
-      "image_prompt": "Three-step process: scattered items, then categorized, then structured into hierarchy",
+      "image_prompt": "Triangular pyramid with scattered shapes at base, grouped in middle, structured at top",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three stages left to right. Left: scattered random shapes. Center: same shapes sorted by type into rows. Right: the rows organized into a tree hierarchy. Three steps to mastery: group categorize structure. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Three-step process: scattered items, then categorized, then structured into hierarchy, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large triangular pyramid outline. At the base six scattered small shapes. In the middle row the shapes are grouped into two small piles. At the top of the pyramid a single organized tidy structure of the shapes. A vertical arrow on the left side of the pyramid points upward showing progression. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Triangular pyramid with six scattered shapes at base, grouped into two piles in middle, a single organized structure at top, upward arrow on left side, black ink on white"
     },
     {
       "id": 98,
@@ -1038,10 +1038,10 @@
       "id": 115,
       "section": "technique_4",
       "text": "Des champions retiennent 52 cartes en moins de 30 secondes.",
-      "image_prompt": "A stick figure looking at a deck of cards, then walking through a house, recalling perfectly",
+      "image_prompt": "Stick figure holding fanned deck of cards, speed motion lines to a brain circle at head",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Left: a stick figure looking at a fanned-out deck of rectangle cards. Center: same figure walking through a house with rooms. Right: same figure reciting all cards from memory with a perfect checkmark. 52 cards in 30 seconds. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure looking at a deck of cards, then walking through a house, recalling perfectly, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing and holding a fanned-out deck of rectangular card shapes in one outstretched hand. From the cards toward the figure's head several bold straight motion speed lines are drawn. At the figure's head a large circular brain shape is outlined. Rapid absorption. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure holding a fanned deck of rectangular cards in one outstretched hand, bold motion speed lines from cards to a large brain circle at the head, black ink on white"
     },
     {
       "id": 116,
@@ -1101,10 +1101,10 @@
       "id": 122,
       "section": "recap",
       "text": "Deux : la répétition espacée. Jour 1, 3, 7, 21.",
-      "image_prompt": "Number 2 and calendar with spaced marks",
+      "image_prompt": "Large bold 2 on left, four dots arranged with progressively increasing spacing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 2 in circle on left. On right a calendar with dot marks at increasing intervals: 1 3 7 21. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 2 and calendar with spaced marks, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large bold numeral 2 on the left side of the frame. To the right of the 2 four small filled dots arranged in a single horizontal line with progressively increasing spacing between each dot — very close very close, then close, then medium, then wide. Spaced repetition. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Large bold number 2 on left side, four filled dots arranged in a horizontal line to the right with progressively increasing spacing between each dot, black ink on white"
     },
     {
       "id": 123,
@@ -1155,10 +1155,10 @@
       "id": 128,
       "section": "cta",
       "text": "Avec les bonnes techniques, tu retiens 5 fois plus en étudiant moins longtemps.",
-      "image_prompt": "A bar chart: study less but retain 5x more, counterintuitive win",
+      "image_prompt": "Stick figure with small book, large brain circle above head, confident smile",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two bars. Left bar: tall study hours but short retention. Right bar: short study hours but tall retention 5x higher. Bold arrow showing the counterintuitive improvement. Study less remember more. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A bar chart: study less but retain 5x more, counterintuitive win, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure centered holding a small rectangular book shape in one hand. Directly above the figure's head a large bold circle outline representing a filled brain. The figure is drawn with a confident small smile curve and upright posture. Less input bigger result. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure centered holding a small rectangular book in one hand, a large bold brain circle above the head, confident smile, upright posture, black ink on white"
     },
     {
       "id": 129,
@@ -1187,5 +1187,27 @@
   "flux_prompt_B_suffix": ". The drawing is centered on the page with generous white space. Crisp sharp focus on every ink stroke. The spiral rings are slightly out of focus at the top edge. Pure white paper with faint ruled lines. 16:9 horizontal composition.",
   "flux_prompt_C_prefix": "Hyper-realistic photograph looking down at an open spiral-bound notebook that has been flipped so the spiral binding runs along the RIGHT edge of the frame instead of the left. The notebook is rotated about 25 degrees counter-clockwise on a warm wooden desk. a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel lies horizontally above the notebook. On the white page, a hand-drawn black ink doodle shows: ",
   "flux_prompt_C_suffix": ". Only a thin strip of wooden desk is visible at the very top and bottom edges. The spiral rings on the right side catch a glint of warm light. Afternoon sunlight creates soft shadows. The drawing has a casual spontaneous quality. 16:9 horizontal composition.",
-  "pen_description": "a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel"
+  "pen_description": "a sleek black fine-tip felt pen with a silver clip, cap removed showing the pen tip, matte black barrel",
+  "_revisions": [
+    {
+      "date": "2026-04-23",
+      "action": "Prompt rewrites for 13 shots (F+E both rejected — hallucinated text in charts/meters/multi-panel). Replaced with concrete physical metaphors per DA.",
+      "shots_affected": [
+        7,
+        30,
+        33,
+        38,
+        62,
+        67,
+        86,
+        93,
+        95,
+        97,
+        115,
+        122,
+        128
+      ],
+      "reasons": "Removed: line graphs, meters, calendar-with-numbers, multi-panel stories. Added: stick figure postures, single-concept X-overlays, arrows, shape-only groupings."
+    }
+  ]
 }

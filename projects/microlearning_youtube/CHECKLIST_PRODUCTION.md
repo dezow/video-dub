@@ -195,14 +195,16 @@ Pour chaque voix (deep600, deep800, youtube500) dans `segments/{episode}/` :
 Utiliser le champ `klein_prompt` de chaque shot du script JSON.
 Pas de template/prefix/suffix — le klein_prompt est le prompt complet.
 
-### Nommage
+### Nommage (corrigé 22/04/2026)
 ```
-shot_{NN}_flux_F_s900.png
+shot_{NN}_flux_F.png
 ```
-Où `NN` = ID du shot (01, 02, ..., padded 2 ou 3 digits).
+Où `NN` = ID du shot (01, 02, ..., padded 2-digits jusqu'à 99, 3-digits à partir de 100). **Pas de suffixe `_s900`** dans le filename — le seed est stocké dans `_channel_F_manifest.json`.
+
+Regens versionnés : `shot_{NN}_flux_F_v2.png`, `_v3.png`.
 
 ### Output
-`segments/{episode}/shot_{NN}_flux_F_s900.png` — 1 image par shot
+`segments/{episode}/shot_{NN}_flux_F.png` — 1 image par shot
 
 ### Vérifications images F
 - [ ] Nombre d'images F = nombre de shots du script
@@ -258,10 +260,11 @@ Pas besoin de générer les images E.
 ### Prompt
 Utiliser le champ `flux_prompt_E` de chaque shot rejeté en F.
 
-### Nommage
+### Nommage (corrigé 22/04/2026)
 ```
-shot_{NN}_flux_E_s900.png
+shot_{NN}_flux_E.png
 ```
+Pas de suffixe `_s900` (seed dans manifest). Regens : `_v2.png`, `_v3.png`.
 
 ### Ne générer QUE les shots rejetés en F
 Consulter `tracking.json` pour identifier les shots avec `verdict_F_image: "rejected"`.
@@ -342,10 +345,10 @@ projects/microlearning_youtube/
 │   ├── _chunk_deep600_{1..N}.wav                # Chunks intermédiaires
 │   ├── _chunk_deep800_{1..N}.wav
 │   ├── _chunk_youtube500_{1..N}.wav
-│   ├── shot_01_flux_F_s900.png                  # Images F (Klein)
-│   ├── shot_02_flux_F_s900.png
+│   ├── shot_01_flux_F.png                       # Images F (Klein)
+│   ├── shot_02_flux_F.png
 │   ├── ...
-│   └── shot_{NN}_flux_E_s900.png                # Images E (fallback, si besoin)
+│   └── shot_{NN}_flux_E.png                     # Images E (fallback, si besoin)
 ├── tracking.json                                 # Verdicts + sélection image
 └── DIRECTION_ARTISTIQUE.md                       # Guidelines de référence
 ```
