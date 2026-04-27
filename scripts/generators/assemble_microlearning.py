@@ -35,6 +35,55 @@ def _run(cmd: list, desc: str = "") -> subprocess.CompletedProcess:
     return r
 
 
+def _resolve_shot_image(seg_dir: Path, sid: int, line_data: dict):
+    """Resolve which image file to use for a shot, honoring the verdict cascade.
+
+    Priority — derived from `tracking.json` verdicts at assembly time, NOT from
+    stale `selected_image_file` paths (which can desync after script shifts or
+    verdict changes):
+
+      1. `selected_image` X if `verdict_X_image == "approved"` AND the version
+         declared in `verdict_X_image_file` (e.g. `_v2.png`) exists on disk.
+      2. Otherwise scan F → E → D → C → B → A; pick the first channel whose
+         verdict is "approved" and whose canonical file exists.
+      3. Last resort (unreviewed shot): canonical `shot_NN_flux_X.png` for any
+         channel that exists, F first.
+
+    File naming: 2-digit `shot_NN_` for sid<100, 3-digit `shot_NNN_` otherwise.
+    Returns (Path, channel_letter) or (None, None) if nothing on disk.
+    """
+    def _canonical(channel: str) -> Path:
+        n = f"{sid:02d}" if sid < 100 else f"{sid:03d}"
+        return seg_dir / f"shot_{n}_flux_{channel}.png"
+
+    def _approved_file_for(channel: str) -> Path | None:
+        rel = line_data.get(f"verdict_{channel}_image_file") or ""
+        if rel:
+            p = ROOT / rel
+            if p.exists():
+                return p
+        p = _canonical(channel)
+        return p if p.exists() else None
+
+    sel = line_data.get("selected_image")
+    if sel and line_data.get(f"verdict_{sel}_image") == "approved":
+        f = _approved_file_for(sel)
+        if f:
+            return f, sel
+
+    for ch in "FEDCBA":
+        if line_data.get(f"verdict_{ch}_image") == "approved":
+            f = _approved_file_for(ch)
+            if f:
+                return f, ch
+
+    for ch in "FEDCBA":
+        p = _canonical(ch)
+        if p.exists():
+            return p, ch
+    return None, None
+
+
 def assemble(project: str, episode: str, voice: str,
              output: Path, resolution: str = "1920x1080", fps: int = 30) -> Path:
     """Assemble a microlearning video from continuous audio + timed images.
@@ -100,26 +149,11 @@ def assemble(project: str, episode: str, voice: str,
         line_idx = str(sid - 1)
         line_data = ep_lines.get(line_idx, {})
 
-        # Find selected image
-        selected_variant = line_data.get("selected_image", "A")
-        img_file = line_data.get("selected_image_file", "")
+        img_path, selected_variant = _resolve_shot_image(seg_dir, sid, line_data)
+        if img_path is None:
+            print(f"  Shot {sid}: NO IMAGE FOUND, skipping")
+            continue
 
-        if img_file:
-            img_path = ROOT / img_file
-        else:
-            img_path = seg_dir / f"shot_{sid:02d}_flux_{selected_variant}.png"
-
-        if not img_path.exists():
-            # Fallback: any flux image for this shot
-            fallbacks = sorted(seg_dir.glob(f"shot_{sid:02d}_flux_*.png"))
-            fallbacks = [f for f in fallbacks if "_v" not in f.stem]  # Skip versioned
-            if fallbacks:
-                img_path = fallbacks[0]
-            else:
-                print(f"  Shot {sid}: NO IMAGE FOUND, skipping")
-                continue
-
-        # Apply zoom if locked
         zoom_key = f"zoom_{selected_variant}_image"
         zoom_level = float(line_data.get(zoom_key, 1.0))
         final_img = get_assembly_image(img_path, zoom_level)

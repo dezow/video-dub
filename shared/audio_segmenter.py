@@ -89,15 +89,22 @@ def _normalize_text(text: str) -> list[str]:
 
 
 def _match_shots_to_words(shots: list[dict], words: list[dict]) -> list[ShotTiming]:
-    """Match shots to Whisper words using proportional word budget.
+    """Match shots to Whisper words via global sequence alignment.
 
-    Instead of greedy word-by-word matching (which cascades errors), this
-    allocates a proportional number of Whisper words to each shot based on
-    its script word count, then reads timestamps at those boundaries.
+    Uses difflib.SequenceMatcher to align script words ↔ Whisper words in one
+    global pass (longest common subsequence). Each script word lands on the
+    Whisper word it corresponds to; shot boundaries inherit Whisper-precise
+    start/end timestamps. Insertions/deletions don't cascade because alignment
+    is global, not greedy.
 
-    This is robust: no false-positive matching, no cascading errors,
-    and the timestamps come directly from Whisper word boundaries.
+    This replaces the proportional matcher (commit c0de56b) which spread error
+    uniformly across shots, causing slight drift. Restores the precision of the
+    pre-13/04 greedy matcher with robust sequence alignment instead of fuzzy
+    look-ahead.
     """
+    from difflib import SequenceMatcher
+    import re as _re
+
     timings = []
     total_words = len(words)
 
@@ -107,40 +114,175 @@ def _match_shots_to_words(shots: list[dict], words: list[dict]) -> list[ShotTimi
                                       text=shot["text"], n_words_matched=0))
         return timings
 
-    # Count script words per shot
-    shot_word_counts = [len(_normalize_text(s["text"])) for s in shots]
-    total_script_words = sum(shot_word_counts) or 1
+    _STRIP_RE = _re.compile(r"[«»\"'’`\-—…,;:!?.()\[\]{} ]+")
 
-    # Allocate Whisper words proportionally with bounds safety
-    cursor = 0
-    for i, shot in enumerate(shots):
-        is_last = (i == len(shots) - 1)
+    def _tokens(text: str) -> list[str]:
+        # Single canonical tokenizer: lowercase, strip ALL punctuation including
+        # apostrophes (so "T'as" → "tas"), split on whitespace remnants.
+        s = _STRIP_RE.sub(" ", text.lower())
+        return [w for w in s.split() if w]
 
-        if is_last:
-            # Last shot absorbs all remaining words to avoid overflow
-            n_words_budget = max(1, total_words - cursor)
+    flat_script: list[tuple[str, int]] = []
+    for shot_idx, shot in enumerate(shots):
+        for w in _tokens(shot["text"]):
+            flat_script.append((w, shot_idx))
+    if not flat_script:
+        for shot in shots:
+            timings.append(ShotTiming(id=shot["id"], start=0, end=0,
+                                      text=shot["text"], n_words_matched=0))
+        return timings
+
+    script_norm = [w for w, _ in flat_script]
+    whisper_norm = [_tokens(w["word"])[0] if _tokens(w["word"]) else "" for w in words]
+
+    matcher = SequenceMatcher(a=script_norm, b=whisper_norm, autojunk=False)
+    script_to_whisper = [-1] * len(flat_script)
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                script_to_whisper[i1 + k] = j1 + k
+
+    # Forward-fill then backward-fill unaligned positions, preserving monotonic
+    # order across the script. Each unaligned word inherits the next aligned
+    # neighbor's index (clamped to be ≥ previous), which guarantees that shot
+    # boundaries never go backwards in time.
+    next_aligned = [-1] * len(flat_script)
+    nxt = -1
+    for k in range(len(flat_script) - 1, -1, -1):
+        if script_to_whisper[k] >= 0:
+            nxt = script_to_whisper[k]
+        next_aligned[k] = nxt
+
+    prev_aligned = [-1] * len(flat_script)
+    prv = -1
+    for k in range(len(flat_script)):
+        if script_to_whisper[k] >= 0:
+            prv = script_to_whisper[k]
+        prev_aligned[k] = prv
+
+    resolved = [0] * len(flat_script)
+    last_idx = 0
+    for k in range(len(flat_script)):
+        if script_to_whisper[k] >= 0:
+            cand = script_to_whisper[k]
+        elif next_aligned[k] >= 0:
+            cand = next_aligned[k]
+        elif prev_aligned[k] >= 0:
+            cand = prev_aligned[k]
         else:
-            proportion = shot_word_counts[i] / total_script_words
-            n_words_budget = max(1, round(proportion * total_words))
-            # Clamp: ensure we leave at least 1 word for each remaining shot
-            remaining_shots = len(shots) - i - 1
-            max_budget = total_words - cursor - remaining_shots
-            n_words_budget = min(n_words_budget, max(1, max_budget))
+            cand = 0
+        cand = max(cand, last_idx)
+        cand = min(cand, total_words - 1)
+        resolved[k] = cand
+        last_idx = cand
 
-        start_idx = min(cursor, total_words - 1)
-        end_idx = min(cursor + n_words_budget - 1, total_words - 1)
+    # Each shot's start = its first script word's mapped Whisper word time.
+    # Each shot's end = next shot's start (or end of last Whisper word for the
+    # final shot). This means a shot's END is naturally the next shot's START,
+    # so a partially-unaligned shot (last word missed) inherits the correct end
+    # from the next shot's first word — no fragile last-word lookup.
+    shot_first_aligned: list[bool] = []
+    shot_first_wi: list[int] = []
+    shot_n_matched: list[int] = []
+    for i, shot in enumerate(shots):
+        my_indices = [k for k, (_, sid) in enumerate(flat_script) if sid == i]
+        if not my_indices:
+            shot_first_aligned.append(False)
+            shot_first_wi.append(shot_first_wi[-1] if shot_first_wi else 0)
+            shot_n_matched.append(0)
+            continue
+        first_k = my_indices[0]
+        shot_first_aligned.append(script_to_whisper[first_k] >= 0)
+        shot_first_wi.append(resolved[first_k])
+        shot_n_matched.append(
+            sum(1 for k in my_indices if script_to_whisper[k] >= 0)
+        )
 
-        start_time = words[start_idx]["start"]
-        end_time = words[end_idx]["end"]
+    for i, shot in enumerate(shots):
+        wi_start = shot_first_wi[i]
+        if i + 1 < len(shots):
+            wi_end = max(wi_start, shot_first_wi[i + 1] - 1)
+            end_time = round(words[wi_end]["end"], 3) if shot_first_aligned[i + 1] else round(words[wi_end]["start"], 3)
+            if shot_first_aligned[i + 1]:
+                end_time = round(words[shot_first_wi[i + 1]]["start"], 3)
+        else:
+            wi_end = max(wi_start, total_words - 1)
+            end_time = round(words[wi_end]["end"], 3)
 
+        start_time = round(words[wi_start]["start"], 3)
         timings.append(ShotTiming(
-            id=shot["id"], start=start_time, end=end_time,
-            text=shot["text"], n_words_matched=n_words_budget,
+            id=shot["id"],
+            start=start_time,
+            end=end_time,
+            text=shot["text"],
+            n_words_matched=shot_n_matched[i],
         ))
 
-        cursor += n_words_budget
-
     return timings
+
+
+def _redistribute_unreliable(timings: list, shots: list, audio_end: float) -> None:
+    """Spread runs of unreliable shots proportionally across reliable anchors.
+
+    A shot is "reliable" only when a substantial fraction of its script words
+    got matched to Whisper words (≥50%, floor 2). A single match in a 10-word
+    shot is likely a false positive on a common token (un/le/à) and shouldn't
+    anchor the timeline. Unreliable runs get redistributed proportionally to
+    their character count between the nearest reliable anchors. Trailing runs
+    use `audio_end` as the anchor-after.
+    """
+    n = len(timings)
+
+    def _shot_word_count(text: str) -> int:
+        import re as _re
+        s = _re.sub(r"[«»\"'’`\-—…,;:!?.()\[\]{} ]+", " ", text.lower())
+        return len([w for w in s.split() if w])
+
+    reliable = []
+    for i in range(n):
+        wc = _shot_word_count(shots[i]["text"]) if i < len(shots) else 0
+        if wc == 0:
+            reliable.append(False)
+            continue
+        threshold = max(2, wc // 2) if wc > 2 else 1
+        reliable.append(timings[i].n_words_matched >= threshold)
+
+    j = 0
+    while j < n:
+        if reliable[j]:
+            j += 1
+            continue
+        run_start = j
+        while j < n and not reliable[j]:
+            j += 1
+        run_end = j  # exclusive
+        anchor_before = timings[run_start - 1].end if run_start > 0 else timings[run_start].start
+        if run_end < n:
+            anchor_after = timings[run_end].start
+        else:
+            anchor_after = audio_end
+        if anchor_after <= anchor_before:
+            anchor_after = anchor_before + 0.01
+        run_chars = [max(1, len(timings[k].text)) for k in range(run_start, run_end)]
+        total_chars = sum(run_chars)
+        cursor = anchor_before
+        budget = anchor_after - anchor_before
+        for idx, k in enumerate(range(run_start, run_end)):
+            slice_dur = budget * run_chars[idx] / total_chars
+            timings[k].start = round(cursor, 3)
+            timings[k].end = round(cursor + slice_dur, 3)
+            cursor += slice_dur
+
+    # Snap shot boundaries: shot N+1.start must equal shot N.end (no gap, no
+    # overlap). Silence between phrases is absorbed by the earlier shot so the
+    # image stays on screen until the next phrase starts.
+    for k in range(n - 1):
+        if timings[k].end > timings[k + 1].start:
+            mid = round((timings[k].end + timings[k + 1].start) / 2, 3)
+            timings[k].end = mid
+            timings[k + 1].start = mid
+        elif timings[k].end < timings[k + 1].start:
+            timings[k].end = timings[k + 1].start
 
 
 def _cut_audio(audio_path: str, timings: list[ShotTiming], output_dir: str,
@@ -332,6 +474,10 @@ def segment_narration_chunked(
     if tmp_path.exists():
         tmp_path.unlink()
 
+    # Redistribute unreliable runs across reliable anchors using global
+    # timestamps (after cumulative offset). audio_end = total trimmed duration.
+    _redistribute_unreliable(all_timings, shots, audio_end=cumulative_offset)
+
     # Fix shot boundaries: ensure no overlaps, each shot ends at next shot's start
     for i in range(len(all_timings) - 1):
         if all_timings[i].end > all_timings[i + 1].start:
@@ -343,7 +489,7 @@ def segment_narration_chunked(
         "source": f"full_voice_{voice_name}.wav",
         "voice_name": voice_name,
         "language": language,
-        "method": "chunked_whisper_proportional",
+        "method": "chunked_whisper_seqmatch",
         "n_chunks": n_chunks,
         "total_duration": round(cumulative_offset, 3),
         "shots": [asdict(t) for t in all_timings],

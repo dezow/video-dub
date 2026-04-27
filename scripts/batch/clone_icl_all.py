@@ -124,7 +124,7 @@ def concat_wavs(parts, output):
     list_file.unlink()
 
 
-def process_episode(episode_name, script_path):
+def process_episode(episode_name, script_path, force=False):
     """Generate all 3 voices for one episode."""
     import soundfile as sf
 
@@ -153,7 +153,7 @@ def process_episode(episode_name, script_path):
             continue
 
         full_wav = seg_dir / f"full_voice_{voice_name}.wav"
-        if full_wav.exists():
+        if full_wav.exists() and not force:
             info = sf.info(str(full_wav))
             logger.info(f"  Already exists: {full_wav.name} ({info.duration:.1f}s) — skipping")
             # Still check if clips exist
@@ -163,6 +163,8 @@ def process_episode(episode_name, script_path):
                 logger.info(f"  But only {clip_count}/{len(shots)} clips — re-segmenting...")
             else:
                 continue
+        if full_wav.exists() and force:
+            logger.info(f"  --force: regenerating {full_wav.name} (existing content preserved in backup)")
 
         ref_text = get_ref_text(ref_path)
         logger.info(f"  Ref text: {len(ref_text)} chars")
@@ -265,6 +267,7 @@ def main():
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--episode", help="Episode name (e.g. v03_anxiete)")
+    parser.add_argument("--force", action="store_true", help="Regenerate even if full_voice_*.wav exists")
     args = parser.parse_args()
 
     # Check ComfyUI
@@ -280,7 +283,7 @@ def main():
         if args.episode not in EPISODES:
             logger.info(f"Unknown episode: {args.episode}. Available: {list(EPISODES.keys())}")
             sys.exit(1)
-        process_episode(args.episode, EPISODES[args.episode])
+        process_episode(args.episode, EPISODES[args.episode], force=args.force)
     else:
         for ep_name, ep_path in EPISODES.items():
             process_episode(ep_name, ep_path)

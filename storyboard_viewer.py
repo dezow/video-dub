@@ -111,6 +111,7 @@ body.microlearning .variant-card { width: 288px; }
 body.episode .variant-card { width: 220px; }
 .variant-card { flex: 0 0 auto; width: 180px; border-radius: 6px; overflow: hidden; transition: border 0.2s, box-shadow 0.2s, opacity 0.2s; position: relative; border: 3px solid transparent; display: flex; flex-direction: column; }
 .variant-card.variant-new { border: 4px solid #d4a017; box-shadow: 0 0 8px rgba(212,160,23,0.4); }
+.new-badge { position: absolute; top: 3px; right: 3px; background: #d4a017; color: #000; font-size: 0.55em; font-weight: 800; padding: 2px 6px; border-radius: 3px; z-index: 2; letter-spacing: 0.5px; }
 .variant-card.variant-approved { border: 4px solid #22c55e; box-shadow: 0 0 10px rgba(34,197,94,0.5); }
 .variant-card.variant-passable { border: 4px solid #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.4); opacity: 0.7; }
 .variant-card.variant-rejected { border: 4px solid #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.3); opacity: 0.35; }
@@ -838,10 +839,17 @@ def _html_variant_card(
     video_src: str = "",
     extra_css: str = "",
     zoom_level: float = 1.0,
+    is_new: bool = False,
 ) -> str:
-    """One variant card: image/video + label + version selector + verdict buttons."""
-    # Initial verdict data attribute
-    verdict_attr = f' data-initial-verdict="{verdict}"' if verdict else ""
+    """One variant card: image/video + label + version selector + verdict buttons.
+
+    If is_new=True (image mtime > last verdict timestamp), the verdict is
+    treated as stale: the card shows variant-new (gold border) instead of
+    approved/rejected color, and no data-initial-verdict is emitted so the
+    client-side init doesn't re-apply the old class.
+    """
+    # Initial verdict data attribute — suppressed when stale (user must re-review)
+    verdict_attr = f' data-initial-verdict="{verdict}"' if (verdict and not is_new) else ""
     video_attr = f' data-video-src="{video_src}"' if video_src else ""
 
     # Zoom data attributes
@@ -877,11 +885,14 @@ def _html_variant_card(
     else:
         ver_html = '<div></div>'
 
-    card_css = f"variant-card {extra_css}{zoom_css}".strip()
+    new_badge = '<span class="new-badge" title="Regenerated after last verdict">NEW</span>' if is_new else ''
+    new_css = " variant-new" if is_new else ""
+    card_css = f"variant-card {extra_css}{zoom_css}{new_css}".strip()
 
     return (
         f'<div class="{card_css}" data-variant="{variant_letter}"{verdict_attr}{video_attr}{zoom_attr}>'
         f'<div class="variant-label">{variant_letter}</div>'
+        f'{new_badge}'
         f'<span class="zoom-badge">{zoom_badge_text}</span>'
         f'{asset_tag}'
         f'<div class="variant-toolbar">{ver_html}{_html_verdict_buttons()}</div>'
@@ -1306,6 +1317,20 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
             v = get_verdict(tracking, tracking_episode, line_idx, letter, "image")
             initial_verdict = v if v else ""
 
+            # Stale detection: image regenerated after last verdict → mark as NEW
+            is_new = False
+            if v and versions:
+                verdict_ts_str = line_trk.get(f"verdict_{letter}_image_timestamp", "")
+                if verdict_ts_str:
+                    try:
+                        from datetime import datetime as _dt_cmp
+                        v_ts = _dt_cmp.fromisoformat(verdict_ts_str).timestamp()
+                        img_mtime = os.path.getmtime(ROOT / versions[active_idx][1])
+                        if img_mtime > v_ts + 1.0:  # 1s margin to avoid races
+                            is_new = True
+                    except (ValueError, OSError):
+                        pass
+
             extra_css = "episode-card" if has_any_video else ""
             saved_zoom = float(line_trk.get(f"zoom_{letter}_image", 1.0))
             img_cards += _html_variant_card(
@@ -1317,6 +1342,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 active_ver_idx=active_idx,
                 extra_css=extra_css,
                 zoom_level=saved_zoom,
+                is_new=is_new,
             )
 
         # ── Video variant cards ──────────────────────────────────────
@@ -2238,6 +2264,181 @@ def _build_linkedin_archives_section(disco) -> str:
 #  Index page (kept as-is, not refactored)
 # ═══════════════════════════════════════════════════════════════════════
 
+def _microlearning_completion(seg_dir, output_dir, ep_key: str, script_mtime: float) -> dict:
+    """Lineage-driven completion state for a microlearning episode.
+
+    An episode is considered complete when the 3 voice MP4s exist in `output/`
+    AND each MP4 is newer than every relevant upstream input:
+      - the script JSON
+      - all `shot_*.png` in the segment dir
+      - the matching `full_voice_{voice}.wav` and `voice_timings_{voice}.json`
+
+    No tracking field is consulted; the state derives from filesystem mtimes
+    only, so any regen of an upstream asset flips the state to "stale" until
+    the MP4 is rebuilt.
+    """
+    voices = ["deep600", "deep800", "youtube500"]
+
+    common_mtimes = [script_mtime]
+    if seg_dir.exists():
+        for p in seg_dir.glob("shot_*.png"):
+            try:
+                common_mtimes.append(p.stat().st_mtime)
+            except OSError:
+                pass
+    common_max = max(common_mtimes) if common_mtimes else 0.0
+
+    n_ready = 0
+    n_stale = 0
+    last_mp4_mtime = 0.0
+    stale_reasons = []
+
+    for v in voices:
+        voice_inputs = [common_max]
+        for fname in (f"full_voice_{v}.wav", f"voice_timings_{v}.json"):
+            fp = seg_dir / fname
+            if fp.exists():
+                voice_inputs.append(fp.stat().st_mtime)
+        latest_input = max(voice_inputs)
+
+        candidates = list(output_dir.glob(f"{ep_key}*_{v}.mp4")) if output_dir.exists() else []
+        if not candidates:
+            continue
+        mp4 = max(candidates, key=lambda p: p.stat().st_mtime)
+        mt = mp4.stat().st_mtime
+        if mt + 1.0 >= latest_input:
+            n_ready += 1
+        else:
+            n_stale += 1
+            from datetime import datetime as _dt
+            stale_reasons.append(
+                f"{v}: MP4 {_dt.fromtimestamp(mt).strftime('%d/%m %H:%M')} < "
+                f"input {_dt.fromtimestamp(latest_input).strftime('%d/%m %H:%M')}"
+            )
+        last_mp4_mtime = max(last_mp4_mtime, mt)
+
+    n_total = len(voices)
+    if n_ready == n_total:
+        state = "complete"
+    elif n_ready > 0 and n_stale == 0:
+        state = "partial"
+    elif n_stale > 0:
+        state = "stale"
+    else:
+        state = "none"
+
+    from datetime import datetime
+    last_str = datetime.fromtimestamp(last_mp4_mtime).strftime("%d/%m %H:%M") if last_mp4_mtime else ""
+
+    return {
+        "state": state,
+        "n_ready": n_ready,
+        "n_stale": n_stale,
+        "n_total": n_total,
+        "last_mp4_date": last_str,
+        "stale_reasons": stale_reasons,
+    }
+
+
+def _linkedin_completion(output_dir, speaker_key: str, script_mtime: float, seg_dir) -> dict:
+    """Lineage-driven completion state for a LinkedIn speaker.
+
+    Source of truth: `output/output_manifest.json`. A speaker's output is
+    "complete" when at least one entry for that speaker has `"selected": true`,
+    the corresponding file exists on disk, AND its mtime is newer than every
+    upstream input (script JSON + all files under `segments/{speaker}/`).
+
+    Possible states:
+      - "complete"         : ≥1 selected file, all selected files fresh & present
+      - "stale"            : selected file(s) exist but older than upstream inputs
+      - "selected_missing" : selected:true in manifest but file gone from disk
+      - "pending"          : outputs exist for this speaker but none selected
+      - "none"             : no manifest entry at all for this speaker
+    """
+    manifest_path = output_dir / "output_manifest.json"
+    if not manifest_path.exists():
+        return {"state": "none"}
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {"state": "none"}
+
+    outputs = manifest.get("outputs", {}) or {}
+    speaker_entries = {fn: meta for fn, meta in outputs.items()
+                       if meta.get("speaker") == speaker_key}
+
+    if not speaker_entries:
+        return {"state": "none", "n_outputs": 0}
+
+    selected_files = [fn for fn, meta in speaker_entries.items()
+                      if meta.get("selected") is True]
+
+    input_mtimes = [script_mtime] if script_mtime else []
+    if seg_dir.exists():
+        canonical_input_globs = [
+            "voice_reference.wav",
+            "selfie.jpeg", "selfie.jpg", "selfie.png",
+            "tts_qwen3_full.wav",
+        ]
+        for pattern in canonical_input_globs:
+            for p in seg_dir.glob(pattern):
+                try:
+                    if p.is_file():
+                        input_mtimes.append(p.stat().st_mtime)
+                except OSError:
+                    pass
+    latest_input = max(input_mtimes) if input_mtimes else 0.0
+
+    if not selected_files:
+        return {
+            "state": "pending",
+            "n_outputs": len(speaker_entries),
+            "n_selected": 0,
+        }
+
+    n_complete = 0
+    n_stale = 0
+    n_missing = 0
+    last_mp4_mtime = 0.0
+    selected_label = None
+    for fn in selected_files:
+        fp = output_dir / fn
+        if not fp.exists():
+            n_missing += 1
+            continue
+        mt = fp.stat().st_mtime
+        if mt + 1.0 >= latest_input:
+            n_complete += 1
+            if selected_label is None:
+                selected_label = fn
+        else:
+            n_stale += 1
+        last_mp4_mtime = max(last_mp4_mtime, mt)
+
+    if n_missing > 0 and n_complete == 0 and n_stale == 0:
+        state = "selected_missing"
+    elif n_stale > 0:
+        state = "stale"
+    elif n_complete >= 1:
+        state = "complete"
+    else:
+        state = "pending"
+
+    from datetime import datetime
+    last_str = datetime.fromtimestamp(last_mp4_mtime).strftime("%d/%m %H:%M") if last_mp4_mtime else ""
+
+    return {
+        "state": state,
+        "n_complete": n_complete,
+        "n_stale": n_stale,
+        "n_missing": n_missing,
+        "n_selected": len(selected_files),
+        "n_outputs": len(speaker_entries),
+        "selected_label": selected_label,
+        "last_mp4_date": last_str,
+    }
+
+
 def list_projects() -> list:
     """List all projects with their available scripts and detailed asset counts."""
     projects = []
@@ -2299,9 +2500,18 @@ def list_projects() -> list:
                 "name": name, "title": script_title,
                 "n_scenes": n_scenes, "n_lines": n_lines,
                 "format": fmt, "date": date_str, "is_s00": is_s00,
+                "mtime": mtime,
                 "sort_key": ("0" if is_s00 else "1") + name,
             })
         scripts.sort(key=lambda s: s["sort_key"])
+
+        # Build ep_key -> latest script mtime map for downstream completion checks
+        script_mtimes_by_ep = {}
+        for s in scripts:
+            m_ep = re.match(r"(v\d+|s\d+e\d+)", s["name"])
+            ek = m_ep.group(1) if m_ep else s["name"]
+            if ek not in script_mtimes_by_ep or s["mtime"] > script_mtimes_by_ep[ek]:
+                script_mtimes_by_ep[ek] = s["mtime"]
 
         # Load tracking.json for verdicts
         tracking_path = pdir / "tracking.json"
@@ -2358,6 +2568,15 @@ def list_projects() -> list:
                             active_voices.append(vname)
                     info["voices"] = active_voices
                     info["n_voices"] = len(active_voices)
+
+                    m_ep = re.match(r"(v\d+|s\d+e\d+)", ep_name)
+                    ep_key_for_completion = m_ep.group(1) if m_ep else ep_name
+                    info["completion"] = _microlearning_completion(
+                        seg_dir=sdir,
+                        output_dir=pdir / "output",
+                        ep_key=ep_key_for_completion,
+                        script_mtime=script_mtimes_by_ep.get(ep_key_for_completion, 0.0),
+                    )
                 else:
                     info["n_images"] = len(list(sdir.glob("*.png")))
                     n_vid = len(list(sdir.glob("*_ltx*.mp4")))
@@ -2382,6 +2601,14 @@ def list_projects() -> list:
                     info["vid_total"] = vid_total
                     info["vid_approved"] = vid_approved
                     info["vid_passable"] = vid_passable
+
+                    if pdir.name == "linkedin_talking_selfie":
+                        info["completion"] = _linkedin_completion(
+                            output_dir=pdir / "output",
+                            speaker_key=ep_name,
+                            script_mtime=script_mtimes_by_ep.get(ep_name, 0.0),
+                            seg_dir=sdir,
+                        )
 
                 m = re.match(r"(v\d+|s\d+e\d+)", ep_name)
                 ep_key = m.group(1) if m else ep_name
@@ -2490,6 +2717,24 @@ def generate_index_html(projects: list) -> str:
                 images_html = _channel_pills(channels, channels_approved, n_content)
                 voice_bar = _progress_bar(len(voices), 3, width=48)
 
+                comp = assets.get("completion", {}) or {}
+                comp_state = comp.get("state", "none")
+                n_ready = comp.get("n_ready", 0)
+                n_total = comp.get("n_total", 3)
+                last_date = comp.get("last_mp4_date", "")
+                if comp_state == "complete":
+                    title = f"Vidéo complète — {n_ready}/{n_total} voix prêtes (dernier MP4 {last_date})"
+                    final_html = f'<span class="final-pill final-complete" title="{title}">✓ complète</span>'
+                elif comp_state == "partial":
+                    title = f"{n_ready}/{n_total} voix prêtes, {n_total - n_ready} manquantes (dernier MP4 {last_date})"
+                    final_html = f'<span class="final-pill final-partial" title="{title}">{n_ready}/{n_total}</span>'
+                elif comp_state == "stale":
+                    reasons = "; ".join(comp.get("stale_reasons", [])) or "input plus récent que MP4"
+                    title = f"À ré-assembler — {reasons}"
+                    final_html = f'<span class="final-pill final-stale" title="{title}">⟳ stale</span>'
+                else:
+                    final_html = '<span class="ch-none" title="Aucun MP4 final assemblé">—</span>'
+
                 rows_html += (
                     f'<tr>'
                     f'<td class="col-ep"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="{link_class}">{ep_label}</a></td>'
@@ -2497,7 +2742,7 @@ def generate_index_html(projects: list) -> str:
                     f'<td class="{shots_cls}">{n_content}</td>'
                     f'<td class="col-detail">{images_html}</td>'
                     f'<td class="col-progress">{voice_bar}</td>'
-                    f'<td class="col-progress">{vid_bar}</td>'
+                    f'<td class="col-progress col-final">{final_html}</td>'
                     f'<td class="col-date">{main["date"]}</td>'
                     f'</tr>'
                 )
@@ -2522,6 +2767,31 @@ def generate_index_html(projects: list) -> str:
 
                 content_cls = "col-shots shots-ok" if (vid_ok >= n_content and n_content > 0) else "col-shots"
 
+                comp = assets.get("completion") or {}
+                if comp:
+                    cstate = comp.get("state", "none")
+                    last_date = comp.get("last_mp4_date", "")
+                    sel = comp.get("selected_label", "")
+                    if cstate == "complete":
+                        title = f"Vidéo complète — {sel} ({last_date})"
+                        final_html = f'<span class="final-pill final-complete" title="{title}">✓ complète</span>'
+                    elif cstate == "stale":
+                        title = f"Sélection obsolète — {comp.get('n_stale',0)} fichier(s) plus ancien(s) que les inputs"
+                        final_html = f'<span class="final-pill final-stale" title="{title}">⟳ stale</span>'
+                    elif cstate == "selected_missing":
+                        title = "selected:true dans manifest mais fichier absent du disque"
+                        final_html = f'<span class="final-pill final-stale" title="{title}">⚠ missing</span>'
+                    elif cstate == "pending":
+                        n_outs = comp.get("n_outputs", 0)
+                        title = f"{n_outs} sortie(s) générée(s), aucune marquée selected:true dans output_manifest.json"
+                        final_html = f'<span class="final-pill final-partial" title="{title}">⊘ pending</span>'
+                    else:
+                        title = "Aucune entrée dans output_manifest.json pour ce locuteur"
+                        final_html = f'<span class="ch-none" title="{title}">—</span>'
+                    final_cell = f'<td class="col-progress col-final">{final_html}</td>'
+                else:
+                    final_cell = f'<td class="col-progress">{vid_bar}</td>'
+
                 rows_html += (
                     f'<tr>'
                     f'<td class="col-ep"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="{link_class}">{ep_label}</a></td>'
@@ -2529,7 +2799,7 @@ def generate_index_html(projects: list) -> str:
                     f'<td class="{content_cls}">{n_content} <span class="unit">{unit}</span></td>'
                     f'<td class="col-detail">{detail_html}</td>'
                     f'<td class="col-progress"></td>'
-                    f'<td class="col-progress">{vid_bar}</td>'
+                    f'{final_cell}'
                     f'<td class="col-date">{main["date"]}</td>'
                     f'</tr>'
                 )
@@ -2551,10 +2821,13 @@ def generate_index_html(projects: list) -> str:
             th_content = "Shots"
             th_detail = "Images (approved/generated)"
             th_extra = "Voix"
+            th_video = "Final"
         else:
             th_content = "Contenu"
             th_detail = "Images (approved/reviewed)"
             th_extra = ""
+            uses_completion = any(a.get("completion") for a in ep_assets.values())
+            th_video = "Final" if uses_completion else "Vidéo"
 
         sections_html += f"""
         <div class="project-section">
@@ -2572,7 +2845,7 @@ def generate_index_html(projects: list) -> str:
               <th class="col-shots">{th_content}</th>
               <th class="col-detail">{th_detail}</th>
               <th class="col-progress">{th_extra}</th>
-              <th class="col-progress">Vidéo</th>
+              <th class="col-progress col-final">{th_video}</th>
               <th class="col-date">Modifié</th>
             </tr></thead>
             <tbody>{rows_html}</tbody>
@@ -2614,7 +2887,13 @@ def generate_index_html(projects: list) -> str:
   .col-shots.shots-ok {{ color: #4ade80; }}
   .col-detail {{ }}
   .col-progress {{ width: 62px; }}
+  .col-final {{ width: 88px; text-align: center; }}
   .col-date {{ width: 80px; text-align: right; color: #555; font-size: 0.76em; font-family: monospace; }}
+
+  .final-pill {{ display: inline-block; font-size: 0.7em; padding: 2px 7px; border-radius: 4px; font-weight: 700; letter-spacing: 0.02em; border: 1px solid; white-space: nowrap; }}
+  .final-pill.final-complete {{ background: #052e1a; color: #4ade80; border-color: #22543d; }}
+  .final-pill.final-partial {{ background: #2a1f05; color: #fbbf24; border-color: #78350f; }}
+  .final-pill.final-stale {{ background: #2e1a05; color: #fb923c; border-color: #7c2d12; }}
   .unit {{ font-size: 0.76em; color: #555; }}
 
   .ep-link {{ color: #a78bfa; font-weight: 700; text-decoration: none; font-family: monospace; font-size: 0.86em; }}
