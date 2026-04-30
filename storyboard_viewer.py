@@ -2439,6 +2439,487 @@ def _linkedin_completion(output_dir, speaker_key: str, script_mtime: float, seg_
     }
 
 
+def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
+    """Render a sosie personality page.
+
+    Layout: header (display name, bio, character_block, differentiation strategy)
+    + per-post grid showing all variant outputs side-by-side. Click any image
+    to open it fullscreen with its full manifest (prompt, seed, model,
+    resolution — every parameter needed to reproduce the image).
+    """
+    pdir = ROOT / "projects" / project_id
+    pers_path = pdir / "personalities" / f"{personality_id}.json"
+    if not pers_path.exists():
+        return f"<h1>Personality not found: {personality_id}</h1>"
+    pers = json.loads(pers_path.read_text(encoding="utf-8"))
+
+    seg_dir = pdir / "segments" / personality_id
+    posts = pers.get("posts", [])
+    variants = pers.get("variants", [])
+
+    def _img_url(rel: Path) -> str:
+        return "/" + str(rel.relative_to(ROOT)).replace("\\", "/")
+
+    posts_html = ""
+    for post in posts:
+        post_id = post["post_id"]
+        slug = post["situation_slug"]
+        trope = post.get("trope", "")
+        comedy = post.get("comedy_layer", "")
+        caption = post.get("caption_idea", "")
+
+        tiles_html = ""
+        # Glob ALL outputs matching post_id_slug_*_F.png (default + every variant
+        # + PuLID/RefLatent/swap suffix combinations). Sort so default appears
+        # first, then variants in stable order. Each filename's "tag" between
+        # slug and "_F.png" is the unique identifier shown on the tile.
+        rendered_paths = set()
+        # 1) default first (no variant tag at all)
+        default_img = seg_dir / f"{post_id}_{slug}_F.png"
+        if default_img.exists():
+            tiles_html += _sosie_tile(
+                img_path=default_img,
+                manifest_path=seg_dir / f"{post_id}_{slug}_manifest.json",
+                variant_label="default",
+                variant_id="default",
+                hypothesis="Top-level character_block (no variant tag)",
+            )
+            rendered_paths.add(default_img)
+        # 2) Every other matching PNG, sorted by mtime desc so newest variants
+        # appear left-most in the grid
+        all_pngs = sorted(
+            (p for p in seg_dir.glob(f"{post_id}_{slug}_*_F.png") if p not in rendered_paths),
+            key=lambda p: p.stat().st_mtime, reverse=True,
+        )
+        # Build a quick lookup of variant metadata by id
+        variant_by_id = {v["variant_id"]: v for v in variants}
+        for img_path in all_pngs:
+            stem = img_path.stem  # e.g. "post_01_macarons_..._MIN_PuLID_R2_s05_F"
+            # Tag = everything between f"{post_id}_{slug}_" and "_F"
+            prefix = f"{post_id}_{slug}_"
+            tag = stem[len(prefix):-2] if stem.startswith(prefix) and stem.endswith("_F") else stem
+            # Try to detect a known variant id at the START of the tag
+            vid = next((v for v in sorted(variant_by_id, key=len, reverse=True)
+                        if tag == v or tag.startswith(v + "_")), None)
+            label_parts = []
+            hypo = ""
+            if vid:
+                meta = variant_by_id[vid]
+                label_parts.append(meta.get("label", vid))
+                hypo = meta.get("hypothesis", "")
+                # remainder after the variant id (e.g. "PuLID_R2_s05" or "swap")
+                remainder = tag[len(vid):].lstrip("_")
+            else:
+                remainder = tag
+            if remainder:
+                label_parts.append(remainder)
+            label = " · ".join(label_parts) or tag
+            # Manifest path: try same prefix + _manifest.json
+            manifest_path = seg_dir / f"{stem[:-2]}_manifest.json"  # drop "_F"
+            tiles_html += _sosie_tile(
+                img_path=img_path,
+                manifest_path=manifest_path,
+                variant_label=label,
+                variant_id=vid or tag,
+                hypothesis=hypo,
+            )
+
+        if not tiles_html:
+            tiles_html = '<div class="empty-tile">Aucune image générée pour ce post</div>'
+
+        posts_html += f"""
+        <section class="post-block">
+          <header>
+            <h3><span class="post-id">{post_id}</span> — {slug}</h3>
+            <div class="post-meta"><b>Trope</b> {trope}</div>
+            <div class="post-meta"><b>Comedy</b> {comedy}</div>
+            <div class="post-caption">{caption}</div>
+          </header>
+          <div class="tiles">{tiles_html}</div>
+        </section>
+        """
+
+    diff = pers.get("differentiation_strategy", {})
+    diff_keep = "<br>".join(f"• {x}" for x in diff.get("real_person_traits_we_keep", []))
+    diff_dep = "<br>".join(f"• {x}" for x in diff.get("deliberate_departures_from_real_person", []))
+
+    char_block = pers.get("character_block", "")
+    bio = pers.get("bio_suggestion", "")
+
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Sosie · {pers.get('display_name', personality_id)}</title>
+<style>
+  * {{ margin:0; padding:0; box-sizing:border-box; }}
+  body {{ font-family:'Segoe UI',system-ui,sans-serif; background:#0f0f1e; color:#e0e0e0; padding:20px 32px; }}
+  a {{ color:#a78bfa; text-decoration:none; }}
+  a:hover {{ color:#c4b5fd; }}
+  header.top {{ margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid #334155; }}
+  h1 {{ font-size:1.4em; color:#fff; margin-bottom:6px; }}
+  .breadcrumb {{ font-size:0.78em; color:#64748b; margin-bottom:14px; }}
+  .bio {{ background:#16213e; padding:10px 14px; border-radius:6px; font-size:0.86em; color:#94a3b8; border-left:3px solid #6366f1; margin-bottom:12px; }}
+  .char-block {{ background:#1a1a2e; padding:10px 14px; border-radius:6px; font-size:0.82em; color:#cbd5e1; font-family:monospace; line-height:1.5; margin-bottom:12px; border-left:3px solid #4ade80; }}
+  .diff {{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:12px; }}
+  .diff > div {{ background:#1a1a2e; padding:10px 14px; border-radius:6px; font-size:0.82em; }}
+  .diff h4 {{ color:#fbbf24; font-size:0.74em; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px; }}
+  .post-block {{ background:#16213e; border:1px solid #334155; border-radius:10px; margin-bottom:18px; padding:14px 16px; }}
+  .post-block header h3 {{ font-size:1em; color:#fff; margin-bottom:6px; }}
+  .post-id {{ background:#1e1b4b; color:#a78bfa; padding:2px 8px; border-radius:4px; font-family:monospace; font-size:0.78em; margin-right:6px; }}
+  .post-meta {{ font-size:0.8em; color:#94a3b8; margin-bottom:3px; }}
+  .post-meta b {{ color:#64748b; margin-right:4px; }}
+  .post-caption {{ font-size:0.84em; color:#cbd5e1; font-style:italic; margin-top:4px; padding:4px 8px; background:#0f172a; border-radius:4px; }}
+  .tiles {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin-top:12px; }}
+  .tile {{ background:#0f172a; border:1px solid #334155; border-radius:8px; overflow:hidden; transition:all 0.15s; }}
+  .tile:hover {{ border-color:#6366f1; transform:translateY(-2px); }}
+  .tile img {{ width:100%; display:block; cursor:zoom-in; aspect-ratio:1080/1352; object-fit:cover; }}
+  .tile .meta {{ padding:8px 10px; font-size:0.74em; }}
+  .tile .vid {{ display:inline-block; padding:1px 6px; border-radius:3px; background:#1e1b4b; color:#a78bfa; font-family:monospace; font-weight:700; margin-bottom:4px; }}
+  .tile .label {{ color:#cbd5e1; font-size:0.72em; margin-bottom:4px; }}
+  .tile .hypo {{ color:#64748b; font-size:0.68em; line-height:1.3; }}
+  .tile .manifest-link {{ display:block; margin-top:6px; font-size:0.68em; color:#6366f1; }}
+  .empty-tile {{ padding:20px; color:#475569; font-style:italic; font-size:0.84em; }}
+
+  .view-toggle {{ display:inline-flex; align-items:center; gap:8px; background:#16213e; border:1px solid #334155; border-radius:999px; padding:4px; margin-bottom:18px; user-select:none; }}
+  .view-toggle button {{ background:transparent; border:none; color:#94a3b8; padding:6px 16px; border-radius:999px; font-size:0.82em; cursor:pointer; transition:all 0.15s; font-weight:600; }}
+  .view-toggle button.active {{ background:#6366f1; color:#fff; }}
+  .view-toggle button:not(.active):hover {{ color:#cbd5e1; }}
+
+  /* Instagram gallery view: flat 3-col square grid, no metadata, no headers */
+  .all-posts.view-instagram {{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; max-width:935px; margin:0 auto; }}
+  .all-posts.view-instagram .post-block {{ display:contents; background:transparent; border:none; padding:0; margin:0; border-radius:0; }}
+  .all-posts.view-instagram .post-block > header {{ display:none; }}
+  .all-posts.view-instagram .tiles {{ display:contents; gap:0; margin:0; }}
+  .all-posts.view-instagram .tile {{ background:transparent; border:none; border-radius:0; aspect-ratio:1/1; overflow:hidden; position:relative; }}
+  .all-posts.view-instagram .tile:hover {{ transform:none; }}
+  .all-posts.view-instagram .tile:hover::after {{ content:""; position:absolute; inset:0; background:rgba(0,0,0,0.4); pointer-events:none; }}
+  .all-posts.view-instagram .tile img {{ aspect-ratio:1/1; object-fit:cover; height:100%; }}
+  .all-posts.view-instagram .tile .meta {{ display:none; }}
+  .lightbox {{ position:fixed; inset:0; background:rgba(0,0,0,0.95); display:none; align-items:flex-start; justify-content:center; z-index:1000; overflow-y:auto; padding:20px; }}
+  .lightbox.open {{ display:flex; }}
+  .lightbox-content {{ display:flex; gap:20px; max-width:1400px; width:100%; }}
+  .lightbox img {{ max-width:600px; height:fit-content; border-radius:8px; }}
+  .manifest-pane {{ flex:1; background:#0f172a; padding:18px 22px; border-radius:8px; max-height:90vh; overflow-y:auto; }}
+  .manifest-pane h3 {{ font-size:1em; color:#fff; margin-bottom:12px; }}
+  .manifest-pane pre {{ font-family:monospace; font-size:0.75em; color:#cbd5e1; white-space:pre-wrap; line-height:1.5; }}
+  .close-btn {{ position:absolute; top:14px; right:18px; font-size:2em; color:#94a3b8; cursor:pointer; background:none; border:none; }}
+</style>
+</head><body>
+<div class="breadcrumb"><a href="/">← Index</a> / Sosies / {pers.get('display_name', personality_id)}</div>
+<header class="top">
+  <h1>{pers.get('display_name', personality_id)}</h1>
+  <div class="bio">{bio}</div>
+  <h4 style="color:#4ade80; font-size:0.78em; text-transform:uppercase; letter-spacing:0.04em; margin-top:8px; margin-bottom:6px;">Character block (substitué dans tous les prompts)</h4>
+  <div class="char-block">{char_block}</div>
+  <div class="diff">
+    <div>
+      <h4>Traits gardés du vrai</h4>
+      {diff_keep}
+    </div>
+    <div>
+      <h4>Dérives explicites</h4>
+      {diff_dep}
+    </div>
+  </div>
+</header>
+
+<div class="view-toggle" role="tablist">
+  <button id="btn-detailed" class="active" onclick="setView('detailed')">📋 Vue détaillée</button>
+  <button id="btn-instagram" onclick="setView('instagram')">📷 Vue Instagram</button>
+  <a href="/sosie/compare?project={project_id}&personality={personality_id}" style="margin-left:14px; padding:6px 16px; background:#1e1b4b; color:#a78bfa; border-radius:999px; font-size:0.82em; font-weight:600; text-decoration:none;">⚖ Comparer algos</a>
+</div>
+
+<div id="all-posts" class="all-posts view-detailed">
+{posts_html}
+</div>
+
+<div class="lightbox" id="lb"><button class="close-btn" onclick="document.getElementById('lb').classList.remove('open')">✕</button>
+  <div class="lightbox-content">
+    <img id="lb-img" src="">
+    <div class="manifest-pane">
+      <h3>Manifest</h3>
+      <pre id="lb-manifest">Loading…</pre>
+    </div>
+  </div>
+</div>
+<script>
+async function openTile(imgUrl, manifestUrl) {{
+  document.getElementById('lb-img').src = imgUrl;
+  const pre = document.getElementById('lb-manifest');
+  pre.textContent = 'Loading…';
+  document.getElementById('lb').classList.add('open');
+  if (manifestUrl) {{
+    try {{
+      const r = await fetch(manifestUrl);
+      const j = await r.json();
+      pre.textContent = JSON.stringify(j, null, 2);
+    }} catch(e) {{
+      pre.textContent = 'Manifest not found';
+    }}
+  }} else {{
+    pre.textContent = '(no manifest)';
+  }}
+}}
+document.getElementById('lb').addEventListener('click', e => {{
+  if (e.target.id === 'lb') document.getElementById('lb').classList.remove('open');
+}});
+document.addEventListener('keydown', e => {{
+  if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+}});
+
+function setView(mode) {{
+  const container = document.getElementById('all-posts');
+  const btnDet = document.getElementById('btn-detailed');
+  const btnIg = document.getElementById('btn-instagram');
+  if (mode === 'instagram') {{
+    container.classList.remove('view-detailed');
+    container.classList.add('view-instagram');
+    btnDet.classList.remove('active');
+    btnIg.classList.add('active');
+    localStorage.setItem('sosie-view-mode', 'instagram');
+  }} else {{
+    container.classList.remove('view-instagram');
+    container.classList.add('view-detailed');
+    btnIg.classList.remove('active');
+    btnDet.classList.add('active');
+    localStorage.setItem('sosie-view-mode', 'detailed');
+  }}
+}}
+// Restore last-used view mode from localStorage
+(function() {{
+  const saved = localStorage.getItem('sosie-view-mode');
+  if (saved === 'instagram') setView('instagram');
+}})();
+</script>
+</body></html>"""
+
+
+def generate_sosie_compare_html(project_id: str, personality_id: str) -> str:
+    """Side-by-side comparison: Standard Flux 2 vs PuLID R1/R2/R3 vs RefLatent R1/R2/R3.
+
+    For each test scene (post_01, post_18, post_24 — chic / banal / ridicule),
+    aligns the 7 outputs in a single row so the user can compare identity
+    preservation across the 3 algos × 3 reference images. Click any image →
+    lightbox + manifest like the main /sosie page.
+    """
+    pdir = ROOT / "projects" / project_id
+    pers_path = pdir / "personalities" / f"{personality_id}.json"
+    if not pers_path.exists():
+        return f"<h1>Personality not found: {personality_id}</h1>"
+    pers = json.loads(pers_path.read_text(encoding="utf-8"))
+
+    seg_dir = pdir / "segments" / personality_id
+    refs_dir = pdir / "_pulid_refs"
+
+    # Hardcoded test matrix scenes — match the bash script that generated them
+    test_scenes = ["post_01", "post_18", "post_24"]
+    refs_order = ["R1", "R2", "R3"]
+    ref_files = {
+        "R1": "ref1_closer_06_2024.jpg",
+        "R2": "ref2_closer_04_2024.jpg",
+        "R3": "ref3_purepeople_sosie.jpg",
+    }
+
+    def _resolve_ref(filename: str) -> Path:
+        """After the v1/v2 reorg, refs may be at root or in v*/ subdir."""
+        for cand in [refs_dir / filename] + sorted(refs_dir.glob(f"v*/{filename}")):
+            if cand.exists():
+                return cand
+        return refs_dir / filename  # default (will show as missing)
+
+    def _url(p: Path) -> str:
+        return "/" + str(p.relative_to(ROOT)).replace("\\", "/") if p.exists() else ""
+
+    def _tile_html(img_path: Path, manifest_path: Path, label: str) -> str:
+        if not img_path.exists():
+            return f'<div class="cmp-tile cmp-empty"><span>—</span><div class="cmp-label">{label}</div></div>'
+        img_url = _url(img_path)
+        manifest_url = _url(manifest_path) if manifest_path.exists() else ""
+        return (f'<div class="cmp-tile">'
+                f'<img src="{img_url}" loading="lazy" '
+                f'onclick="openCmp(\'{img_url}\', \'{manifest_url}\')">'
+                f'<div class="cmp-label">{label}</div>'
+                f'</div>')
+
+    # Resolve scene metadata from posts[]
+    posts_by_id = {p["post_id"]: p for p in pers.get("posts", [])}
+
+    rows_html = ""
+    for scene_id in test_scenes:
+        post = posts_by_id.get(scene_id)
+        if not post:
+            rows_html += f'<section class="cmp-row"><h3>{scene_id} — post non trouvé dans le JSON</h3></section>'
+            continue
+        slug = post["situation_slug"]
+        trope = post.get("trope", "")
+
+        # Standard Flux 2 (no ref)
+        std_img = seg_dir / f"{scene_id}_{slug}_F.png"
+        std_manifest = seg_dir / f"{scene_id}_{slug}_manifest.json"
+        std_tile = _tile_html(std_img, std_manifest, "Standard")
+
+        # PuLID R1/R2/R3
+        pulid_tiles = ""
+        for r in refs_order:
+            img = seg_dir / f"{scene_id}_{slug}_PuLID_{r}_F.png"
+            mnf = seg_dir / f"{scene_id}_{slug}_PuLID_{r}_manifest.json"
+            pulid_tiles += _tile_html(img, mnf, f"PuLID {r}")
+
+        # RefLatent R1/R2/R3
+        rl_tiles = ""
+        for r in refs_order:
+            img = seg_dir / f"{scene_id}_{slug}_RefLatent_{r}_F.png"
+            mnf = seg_dir / f"{scene_id}_{slug}_RefLatent_{r}_manifest.json"
+            rl_tiles += _tile_html(img, mnf, f"RefLatent {r}")
+
+        rows_html += f"""
+        <section class="cmp-row">
+          <header>
+            <h3><span class="post-id">{scene_id}</span> {slug}</h3>
+            <div class="cmp-trope">{trope}</div>
+          </header>
+          <div class="cmp-grid">
+            <div class="cmp-group cmp-group-std">
+              <div class="cmp-group-label">STANDARD</div>
+              {std_tile}
+            </div>
+            <div class="cmp-group cmp-group-pulid">
+              <div class="cmp-group-label">PULID</div>
+              <div class="cmp-group-row">{pulid_tiles}</div>
+            </div>
+            <div class="cmp-group cmp-group-rl">
+              <div class="cmp-group-label">REFERENCE LATENT</div>
+              <div class="cmp-group-row">{rl_tiles}</div>
+            </div>
+          </div>
+        </section>
+        """
+
+    # Reference images thumbnail strip
+    refs_html = ""
+    for r in refs_order:
+        ref_path = _resolve_ref(ref_files[r])
+        url = _url(ref_path) if ref_path.exists() else ""
+        if url:
+            refs_html += f'<div class="ref-thumb"><img src="{url}"><div class="ref-label">{r} <span>{ref_files[r]}</span></div></div>'
+        else:
+            refs_html += f'<div class="ref-thumb cmp-empty"><span>—</span><div class="ref-label">{r} (missing)</div></div>'
+
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Compare · {pers.get('display_name', personality_id)}</title>
+<style>
+  * {{ margin:0; padding:0; box-sizing:border-box; }}
+  body {{ font-family:'Segoe UI',system-ui,sans-serif; background:#0f0f1e; color:#e0e0e0; padding:20px 32px; }}
+  a {{ color:#a78bfa; text-decoration:none; }}
+  a:hover {{ color:#c4b5fd; }}
+  .breadcrumb {{ font-size:0.78em; color:#64748b; margin-bottom:14px; }}
+  h1 {{ font-size:1.4em; color:#fff; margin-bottom:6px; }}
+  .subtitle {{ font-size:0.86em; color:#94a3b8; margin-bottom:18px; }}
+
+  .ref-strip {{ display:flex; gap:14px; margin-bottom:24px; padding:14px; background:#16213e; border:1px solid #334155; border-radius:8px; }}
+  .ref-strip h4 {{ flex-shrink:0; align-self:center; color:#fbbf24; font-size:0.78em; text-transform:uppercase; letter-spacing:0.04em; margin-right:10px; }}
+  .ref-thumb {{ flex:0 0 110px; }}
+  .ref-thumb img {{ width:110px; height:140px; object-fit:cover; border-radius:6px; border:1px solid #334155; }}
+  .ref-label {{ font-size:0.74em; color:#cbd5e1; margin-top:4px; font-family:monospace; }}
+  .ref-label span {{ color:#64748b; font-size:0.86em; display:block; }}
+
+  .cmp-row {{ background:#16213e; border:1px solid #334155; border-radius:10px; margin-bottom:18px; padding:14px 16px; }}
+  .cmp-row header {{ margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #283348; }}
+  .cmp-row h3 {{ font-size:1em; color:#fff; margin-bottom:4px; }}
+  .post-id {{ background:#1e1b4b; color:#a78bfa; padding:2px 8px; border-radius:4px; font-family:monospace; font-size:0.78em; margin-right:6px; }}
+  .cmp-trope {{ font-size:0.82em; color:#94a3b8; }}
+
+  .cmp-grid {{ display:grid; grid-template-columns:auto 1fr 1fr; gap:14px; align-items:start; }}
+  .cmp-group {{ background:#0f172a; border-radius:8px; padding:8px; }}
+  .cmp-group-label {{ font-size:0.7em; color:#64748b; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px; font-weight:700; }}
+  .cmp-group-std .cmp-group-label {{ color:#94a3b8; }}
+  .cmp-group-pulid .cmp-group-label {{ color:#4ade80; }}
+  .cmp-group-rl .cmp-group-label {{ color:#fbbf24; }}
+  .cmp-group-row {{ display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }}
+
+  .cmp-tile {{ background:#1a1a2e; border:1px solid #334155; border-radius:6px; overflow:hidden; transition:all 0.15s; cursor:zoom-in; }}
+  .cmp-tile:hover {{ border-color:#6366f1; transform:translateY(-1px); }}
+  .cmp-tile img {{ width:100%; aspect-ratio:1080/1352; object-fit:cover; display:block; }}
+  .cmp-tile .cmp-label {{ font-size:0.66em; color:#cbd5e1; padding:3px 6px; font-family:monospace; }}
+  .cmp-empty {{ display:flex; flex-direction:column; align-items:center; justify-content:center; color:#475569; aspect-ratio:1080/1352; }}
+  .cmp-empty span {{ font-size:1.5em; }}
+
+  .lightbox {{ position:fixed; inset:0; background:rgba(0,0,0,0.95); display:none; align-items:flex-start; justify-content:center; z-index:1000; overflow-y:auto; padding:20px; }}
+  .lightbox.open {{ display:flex; }}
+  .lightbox-content {{ display:flex; gap:20px; max-width:1400px; width:100%; }}
+  .lightbox img {{ max-width:600px; height:fit-content; border-radius:8px; }}
+  .manifest-pane {{ flex:1; background:#0f172a; padding:18px 22px; border-radius:8px; max-height:90vh; overflow-y:auto; }}
+  .manifest-pane h3 {{ font-size:1em; color:#fff; margin-bottom:12px; }}
+  .manifest-pane pre {{ font-family:monospace; font-size:0.75em; color:#cbd5e1; white-space:pre-wrap; line-height:1.5; }}
+  .close-btn {{ position:absolute; top:14px; right:18px; font-size:2em; color:#94a3b8; cursor:pointer; background:none; border:none; }}
+</style>
+</head><body>
+<div class="breadcrumb"><a href="/">← Index</a> / Sosies / <a href="/sosie?project={project_id}&personality={personality_id}">{pers.get('display_name', personality_id)}</a> / Compare</div>
+<h1>Identity-preservation comparison</h1>
+<div class="subtitle">3 algos × 3 references × 3 scenes = 27 cells. Standard = Flux 2 sans ref. PuLID = face embedding ArcFace injecté. RefLatent = Flux 2 natif multi-ref via VAE-encoded latent.</div>
+
+<div class="ref-strip">
+  <h4>Refs</h4>
+  {refs_html}
+</div>
+
+{rows_html}
+
+<div class="lightbox" id="lb"><button class="close-btn" onclick="document.getElementById('lb').classList.remove('open')">✕</button>
+  <div class="lightbox-content">
+    <img id="lb-img" src="">
+    <div class="manifest-pane">
+      <h3>Manifest</h3>
+      <pre id="lb-manifest">Loading…</pre>
+    </div>
+  </div>
+</div>
+<script>
+async function openCmp(imgUrl, manifestUrl) {{
+  document.getElementById('lb-img').src = imgUrl;
+  const pre = document.getElementById('lb-manifest');
+  pre.textContent = 'Loading…';
+  document.getElementById('lb').classList.add('open');
+  if (manifestUrl) {{
+    try {{
+      const r = await fetch(manifestUrl);
+      const j = await r.json();
+      pre.textContent = JSON.stringify(j, null, 2);
+    }} catch(e) {{
+      pre.textContent = 'Manifest not found';
+    }}
+  }} else {{
+    pre.textContent = '(no manifest)';
+  }}
+}}
+document.getElementById('lb').addEventListener('click', e => {{
+  if (e.target.id === 'lb') document.getElementById('lb').classList.remove('open');
+}});
+document.addEventListener('keydown', e => {{
+  if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+}});
+</script>
+</body></html>"""
+
+
+def _sosie_tile(img_path: Path, manifest_path: Path, variant_label: str,
+                variant_id: str, hypothesis: str) -> str:
+    """One image tile in the sosie page grid."""
+    img_url = "/" + str(img_path.relative_to(ROOT)).replace("\\", "/")
+    manifest_url = ("/" + str(manifest_path.relative_to(ROOT)).replace("\\", "/")
+                    if manifest_path.exists() else "")
+    hypo_short = (hypothesis[:120] + "…") if len(hypothesis) > 120 else hypothesis
+    return f"""
+    <div class="tile">
+      <img src="{img_url}" onclick="openTile('{img_url}', '{manifest_url}')" loading="lazy">
+      <div class="meta">
+        <span class="vid">{variant_id}</span>
+        <div class="label">{variant_label}</div>
+        <div class="hypo">{hypo_short}</div>
+        {f'<a class="manifest-link" href="{manifest_url}" target="_blank">→ manifest</a>' if manifest_url else ''}
+      </div>
+    </div>
+    """
+
+
 def list_projects() -> list:
     """List all projects with their available scripts and detailed asset counts."""
     projects = []
@@ -2521,6 +3002,40 @@ def list_projects() -> list:
                 tracking = json.loads(tracking_path.read_text(encoding="utf-8")).get("episodes", {})
             except Exception:
                 pass
+
+        # Sosie projects have a different structure: personalities/*.json
+        # instead of scripts/*.json. We surface each personality as if it were
+        # a "script" so the index table treats it uniformly.
+        is_sosie = config.get("project_type") == "instagram_lookalike"
+        if is_sosie:
+            scripts = []
+            pers_dir = pdir / "personalities"
+            if pers_dir.exists():
+                for pers_path in sorted(pers_dir.glob("*.json")):
+                    try:
+                        pers_data = json.loads(pers_path.read_text(encoding="utf-8"))
+                    except Exception:
+                        continue
+                    pers_id = pers_path.stem
+                    pers_seg = pdir / "segments" / pers_id
+                    img_count = len(list(pers_seg.glob("*_F.png"))) if pers_seg.exists() else 0
+                    n_posts = len(pers_data.get("posts", []))
+                    n_variants = len(pers_data.get("variants", []))
+                    mtime = pers_path.stat().st_mtime
+                    date_str = datetime.fromtimestamp(mtime).strftime("%d/%m %H:%M")
+                    scripts.append({
+                        "name": pers_id,
+                        "title": pers_data.get("display_name", pers_id),
+                        "n_scenes": n_variants,
+                        "n_lines": n_posts,
+                        "format": "personality",
+                        "date": date_str,
+                        "is_s00": False,
+                        "mtime": mtime,
+                        "sort_key": "1" + pers_id,
+                        "_sosie_img_count": img_count,
+                        "_sosie_n_variants": n_variants,
+                    })
 
         # Build per-episode asset details
         seg_dir = pdir / "segments"
@@ -2621,6 +3136,7 @@ def list_projects() -> list:
             "scripts": scripts,
             "episode_assets": episode_assets,
             "is_microlearning": is_microlearning,
+            "is_sosie": is_sosie,
         })
     return projects
 
@@ -2667,6 +3183,7 @@ def generate_index_html(projects: list) -> str:
         "bebe_animaux": "TikTok Dialogue",
         "fraise_vs_avocat": "TikTok Dialogue",
         "linkedin_talking_selfie": "LinkedIn Talking Selfie",
+        "sosie_instagram": "Instagram Sosies (Parodie)",
     }
 
     sections_html = ""
@@ -2706,7 +3223,32 @@ def generate_index_html(projects: list) -> str:
             else:
                 vid_bar = '<span class="ch-none">—</span>'
 
-            if p.get("is_microlearning"):
+            if p.get("is_sosie"):
+                unit = "posts"
+                n_variants = main.get("_sosie_n_variants", 0)
+                img_count = main.get("_sosie_img_count", 0)
+                shots_cls = "col-shots shots-ok" if img_count > 0 else "col-shots"
+                detail_html = (
+                    f'<span class="ch-pill ch-full"><b>V</b> {n_variants}</span>'
+                    if n_variants else '<span class="ch-none">—</span>'
+                )
+                if img_count > 0:
+                    final_html = f'<span class="final-pill final-complete" title="{img_count} image(s) générée(s)">{img_count} img</span>'
+                else:
+                    final_html = '<span class="ch-none" title="Aucune image générée">—</span>'
+
+                rows_html += (
+                    f'<tr>'
+                    f'<td class="col-ep"><a href="/sosie?project={p["id"]}&personality={main["name"]}" class="{link_class}">{ep_label}</a></td>'
+                    f'<td class="col-title"><a href="/sosie?project={p["id"]}&personality={main["name"]}" class="title-link">{topic}</a></td>'
+                    f'<td class="{shots_cls}">{n_content} <span class="unit">{unit}</span></td>'
+                    f'<td class="col-detail">{detail_html}</td>'
+                    f'<td class="col-progress"></td>'
+                    f'<td class="col-progress col-final">{final_html}</td>'
+                    f'<td class="col-date">{main["date"]}</td>'
+                    f'</tr>'
+                )
+            elif p.get("is_microlearning"):
                 unit = "shots"
                 channels = assets.get("channels", {})
                 channels_approved = assets.get("channels_approved", {})
@@ -2822,6 +3364,11 @@ def generate_index_html(projects: list) -> str:
             th_detail = "Images (approved/generated)"
             th_extra = "Voix"
             th_video = "Final"
+        elif p.get("is_sosie"):
+            th_content = "Posts"
+            th_detail = "Variants"
+            th_extra = ""
+            th_video = "Images"
         else:
             th_content = "Contenu"
             th_detail = "Images (approved/reviewed)"
@@ -3040,6 +3587,24 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self._send_html(html)
             else:
                 self._send_html("<h1>Missing project or script parameter</h1>")
+        elif parsed.path == "/sosie":
+            params = parse_qs(parsed.query)
+            project = params.get("project", [""])[0]
+            personality = params.get("personality", [""])[0]
+            if project and personality:
+                html = generate_sosie_page_html(project, personality)
+                self._send_html(html)
+            else:
+                self._send_html("<h1>Missing project or personality parameter</h1>")
+        elif parsed.path == "/sosie/compare":
+            params = parse_qs(parsed.query)
+            project = params.get("project", [""])[0]
+            personality = params.get("personality", [""])[0]
+            if project and personality:
+                html = generate_sosie_compare_html(project, personality)
+                self._send_html(html)
+            else:
+                self._send_html("<h1>Missing project or personality parameter</h1>")
         elif parsed.path == "/ab_test":
             # Legacy route kept for backwards compatibility
             params = parse_qs(parsed.query)

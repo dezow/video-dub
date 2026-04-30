@@ -1,0 +1,42 @@
+{
+  "project_id": "sosie_instagram",
+  "project_type": "instagram_lookalike",
+  "title": "Sosies — Instagram Parodie",
+  "description": "Comptes Instagram parodiques de sosies génériques de personnalités publiques (politiques, CEOs, célébrités). Chaque sosie est mis en scène dans des situations clichés de la vie quotidienne sous l'angle 'compte d'influenceur'. Toutes les images sont générées (pas de vraie photo) ; le ressemblant est un type physique générique, pas une représentation nominative.",
+
+  "format": "instagram_4_5",
+  "image_width": 1080,
+  "image_height": 1352,
+  "model": "flux2_dev_fp8mixed",
+  "default_seed": 4242,
+  "default_steps": 28,
+  "default_cfg": 3.5,
+
+  "pipeline": [
+    "1. Personality file: physical bio (générique, sans nom) + 10+ situations clichés",
+    "2. Each post: detailed Flux 2 prompt + caption + hashtags",
+    "3. Generation: Flux 2 Dev FP8, 1080×1352 (4:5 Instagram natif)",
+    "4. Selection: per-post verdict tracking (approved / rejected / regen)",
+    "5. Output: PNG image + caption.txt ready for Instagram upload"
+  ],
+
+  "naming": {
+    "image": "post_{NN}_{situation_slug}_F.png",
+    "caption": "post_{NN}_{situation_slug}_caption.txt"
+  },
+
+  "consistency_strategy": "Each personality file repeats the IDENTICAL physical description block at the start of every prompt. Flux 2 has no built-in cross-image identity persistence; the literal repetition of distinctive features (haircut, eye color, jaw, build) is the consistency mechanism.",
+
+  "ethics": {
+    "framing": "parody / satire — comptes positionnés explicitement comme parodiques en bio Instagram",
+    "avoid": [
+      "minors",
+      "recently deceased public figures",
+      "sexually explicit content",
+      "defamatory situations (illegal acts, false specific quotes)",
+      "named representation (always 'sosie de' or generic physical type, never 'this is X')"
+    ],
+    "watermark": "recommandé : tag @sosies_parodie discret en bas, ou texte fictif visible",
+    "see": "CHARTE_ETHIQUE.md"
+  }
+}

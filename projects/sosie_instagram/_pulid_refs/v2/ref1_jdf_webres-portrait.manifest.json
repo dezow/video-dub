@@ -1,0 +1,15 @@
+{
+  "ref_id": "v2_ref1",
+  "filename": "ref1_jdf_webres-portrait.jpg",
+  "source_url": "https://img-3.journaldesfemmes.fr/HeJYFwhbeKolt2jy9EucgwyszkA=/1500x/smart/33af09100b844120b9df84b05e63c411/ccmcms-jdf/40027217.jpg",
+  "downloaded_at": "2026-04-30T01:04:00Z",
+  "pixel_dimensions": [1500, 1000],
+  "file_size_kb": 113,
+  "lighting_tag": "event_warm",
+  "expression_tag": "frontal_smile",
+  "makeup_tag": "moderate",
+  "background_tag": "event_blurred",
+  "quality_assessment": "1.5 MP, web-compressed JPG, lumière chaude type event presse — ~tier-1 qualité (proche v1, marginalement plus large)",
+  "test_jobs": [],
+  "notes": "Fournie par user 29/04. Cadrage 3/2 paysage (1500×1000), pas portrait. Visage occupe ~30% de l'image. Probablement insuffisant pour PuLID — gardée pour cross-validation RefLatent multi-ref."
+}

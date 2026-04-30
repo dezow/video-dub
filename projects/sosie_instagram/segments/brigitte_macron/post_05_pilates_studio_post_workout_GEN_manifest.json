@@ -1,0 +1,40 @@
+{
+  "post_id": "post_05",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "pilates_studio_post_workout",
+  "post_type": "fitness_lifestyle",
+  "variant": {
+    "variant_id": "GEN",
+    "label": "generic_70yo_french_woman_no_brigitte",
+    "name_in_prompt": false,
+    "framing": "Totally generic — for face-swap test base. No 'Brigitte' anywhere. Identity provided 100% by post-gen face-swap.",
+    "departure_intensity": "n/a (generic base)",
+    "hypothesis": "Face-swap pipeline: generate clean scene with neutral face, then InsightFace inswapper_128 stamps real Brigitte face on top. Decouples scene generation from identity."
+  },
+  "pulid": null,
+  "reflatent": null,
+  "workflow": "flux2",
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 20,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram fitness lifestyle selfie shot on iPhone 15 Pro Max, ultra-realistic 8K soft natural light. {CHARACTER}. She sits cross-legged on a beige Pilates reformer machine inside a minimalist white Parisian Pilates studio, holding her phone at slightly extended arm's length for a half-length selfie at a soft slight low angle. In her free hand she holds a slim aluminum Stanley water bottle in pale sage green. Her expression: a warm satisfied half-smile, eyes squinting gently, slight glow on her cheeks from the workout, hair smoothed back behind her ears with a few wisps escaping at the temples. She wears a fitted ribbed sand-colored sleeveless tank top, matching high-waist sand cropped athletic leggings, a thin gold layered chain necklace, no makeup but glowing skin from light sweat, a tiny gold ring on the right pinky. The studio behind her: a high-ceilinged Parisian Haussmannian apartment converted to Pilates studio, polished light oak parquet flooring, a row of three Pilates reformer machines lined up in soft focus, large arched windows letting in pure soft daylight, white walls with a single large abstract beige painting, beige rolled towels stacked on a wooden stool, a small basket of chalk powder, a beige yoga mat folded against the wall. Soft diffused natural daylight from the tall windows, even slightly cool tone, shallow depth of field favoring her with the reformer line in dreamy bokeh. Curated lifestyle aesthetic, candid post-workout glow, slight angle. Photorealistic skin texture with subtle pores and the natural shine of post-exercise sweat, no smoothing filter.",
+  "character_block": "an elegant slim French woman in her early 70s, neutral facial expression, soft subtle natural makeup",
+  "prompt_full": "Vertical 4:5 Instagram fitness lifestyle selfie shot on iPhone 15 Pro Max, ultra-realistic 8K soft natural light. an elegant slim French woman in her early 70s, neutral facial expression, soft subtle natural makeup. She sits cross-legged on a beige Pilates reformer machine inside a minimalist white Parisian Pilates studio, holding her phone at slightly extended arm's length for a half-length selfie at a soft slight low angle. In her free hand she holds a slim aluminum Stanley water bottle in pale sage green. Her expression: a warm satisfied half-smile, eyes squinting gently, slight glow on her cheeks from the workout, hair smoothed back behind her ears with a few wisps escaping at the temples. She wears a fitted ribbed sand-colored sleeveless tank top, matching high-waist sand cropped athletic leggings, a thin gold layered chain necklace, no makeup but glowing skin from light sweat, a tiny gold ring on the right pinky. The studio behind her: a high-ceilinged Parisian Haussmannian apartment converted to Pilates studio, polished light oak parquet flooring, a row of three Pilates reformer machines lined up in soft focus, large arched windows letting in pure soft daylight, white walls with a single large abstract beige painting, beige rolled towels stacked on a wooden stool, a small basket of chalk powder, a beige yoga mat folded against the wall. Soft diffused natural daylight from the tall windows, even slightly cool tone, shallow depth of field favoring her with the reformer line in dreamy bokeh. Curated lifestyle aesthetic, candid post-workout glow, slight angle. Photorealistic skin texture with subtle pores and the natural shine of post-exercise sweat, no smoothing filter.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-30T01:48:57",
+  "elapsed_s": 345.6,
+  "output_file": "post_05_pilates_studio_post_workout_GEN_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

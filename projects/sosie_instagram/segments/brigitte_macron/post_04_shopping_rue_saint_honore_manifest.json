@@ -1,0 +1,30 @@
+{
+  "post_id": "post_04",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "shopping_rue_saint_honore",
+  "post_type": "street_style",
+  "variant": null,
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram street style photo shot on iPhone 15 Pro Max, ultra-realistic 8K daylight. {CHARACTER}. She walks past the Hermès flagship store window on rue du Faubourg Saint-Honoré, captured at full length from a slight low angle as she strides confidently toward the camera. In her right hand she carries a small orange Hermès paper shopping bag with the iconic brown ribbon handle, in her left a slim crocodile-textured handbag pressed against her hip. Her expression: cool composed half-smile, oversized black square sunglasses shielding her eyes, head held high as she walks, mid-stride. She wears an immaculately tailored cream wool coat with broad lapels open over a black cashmere turtleneck, slim black tailored trousers, pointed black patent flats, a Hermès silk scarf in burgundy and orange tones tied loosely at the neck, small gold hoop earrings. The setting: the historic rue du Faubourg Saint-Honoré with limestone Haussmann facades, the iconic Hermès store window display visible to her left with leather goods on minimalist pedestals and warm window lighting, polished granite sidewalk, a few blurry well-dressed pedestrians in the background, a black taxi blur passing on the right, late morning soft light. Soft cool daylight from above, slight side rim light from the window reflections, shallow depth of field favoring her with the boutique window in soft bokeh. Cinematic lifestyle composition, slightly low angle, hint of candid stride mid-step, slight motion blur on the orange shopping bag swinging. Photorealistic skin texture with subtle warmth, no smoothing filter.",
+  "character_block": "Brigitte Macron herself, the former First Lady of France, in her exact iconic look — a slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left side of her head, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural makeup, sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick. Her exact recognizable real-life likeness — photo-accurate to how Brigitte Macron actually looks in her press photographs",
+  "prompt_full": "Vertical 4:5 Instagram street style photo shot on iPhone 15 Pro Max, ultra-realistic 8K daylight. Brigitte Macron herself, the former First Lady of France, in her exact iconic look — a slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left side of her head, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural makeup, sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick. Her exact recognizable real-life likeness — photo-accurate to how Brigitte Macron actually looks in her press photographs. She walks past the Hermès flagship store window on rue du Faubourg Saint-Honoré, captured at full length from a slight low angle as she strides confidently toward the camera. In her right hand she carries a small orange Hermès paper shopping bag with the iconic brown ribbon handle, in her left a slim crocodile-textured handbag pressed against her hip. Her expression: cool composed half-smile, oversized black square sunglasses shielding her eyes, head held high as she walks, mid-stride. She wears an immaculately tailored cream wool coat with broad lapels open over a black cashmere turtleneck, slim black tailored trousers, pointed black patent flats, a Hermès silk scarf in burgundy and orange tones tied loosely at the neck, small gold hoop earrings. The setting: the historic rue du Faubourg Saint-Honoré with limestone Haussmann facades, the iconic Hermès store window display visible to her left with leather goods on minimalist pedestals and warm window lighting, polished granite sidewalk, a few blurry well-dressed pedestrians in the background, a black taxi blur passing on the right, late morning soft light. Soft cool daylight from above, slight side rim light from the window reflections, shallow depth of field favoring her with the boutique window in soft bokeh. Cinematic lifestyle composition, slightly low angle, hint of candid stride mid-step, slight motion blur on the orange shopping bag swinging. Photorealistic skin texture with subtle warmth, no smoothing filter.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-27T23:59:19",
+  "elapsed_s": 432.6,
+  "output_file": "post_04_shopping_rue_saint_honore_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

@@ -1,0 +1,30 @@
+{
+  "post_id": "post_02",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "marche_aux_fleurs_dimanche",
+  "post_type": "outdoor_lifestyle",
+  "variant": null,
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram outdoor lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K morning light. {CHARACTER}. She walks slowly through the open-air flower market on Île de la Cité in Paris, captured at three-quarter length from a slight low angle as she moves toward the camera. In her arms, cradled gently, she carries a generous fresh bouquet of pale pink peonies, white roses, and sprigs of eucalyptus, the stems wrapped in brown craft paper twine. Her expression: a serene soft-lipped smile, eyes squinting slightly against the morning sun, head tilted in a candid moment, looking just past the camera. She wears a light camel trench coat draped open over a fine knit ivory turtleneck, slim dark blue jeans, beige suede ankle boots, an elegant tan leather handbag on her shoulder, a long thin silk scarf in dusty rose loosely knotted at the neck. The setting: cobblestone street still wet from morning dew, dozens of metal flower stalls bursting with peonies, ranunculus, dahlias, hydrangeas in every pastel shade, vintage wrought-iron stall frames, hand-chalked price signs in French, a few other shoppers visible in soft blur, the early-morning light golden through the metal Belle Époque glass roof of the historic flower market. Warm soft morning sunlight from camera-side, shallow depth of field with her sharp and the market dreamy soft, lifestyle composition slightly off-center favoring her face and the bouquet. Photorealistic skin texture with subtle natural pores and fine lines, soft warm tone.",
+  "character_block": "Brigitte Macron herself, the former First Lady of France, in her exact iconic look — a slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left side of her head, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural makeup, sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick. Her exact recognizable real-life likeness — photo-accurate to how Brigitte Macron actually looks in her press photographs",
+  "prompt_full": "Vertical 4:5 Instagram outdoor lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K morning light. Brigitte Macron herself, the former First Lady of France, in her exact iconic look — a slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left side of her head, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural makeup, sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick. Her exact recognizable real-life likeness — photo-accurate to how Brigitte Macron actually looks in her press photographs. She walks slowly through the open-air flower market on Île de la Cité in Paris, captured at three-quarter length from a slight low angle as she moves toward the camera. In her arms, cradled gently, she carries a generous fresh bouquet of pale pink peonies, white roses, and sprigs of eucalyptus, the stems wrapped in brown craft paper twine. Her expression: a serene soft-lipped smile, eyes squinting slightly against the morning sun, head tilted in a candid moment, looking just past the camera. She wears a light camel trench coat draped open over a fine knit ivory turtleneck, slim dark blue jeans, beige suede ankle boots, an elegant tan leather handbag on her shoulder, a long thin silk scarf in dusty rose loosely knotted at the neck. The setting: cobblestone street still wet from morning dew, dozens of metal flower stalls bursting with peonies, ranunculus, dahlias, hydrangeas in every pastel shade, vintage wrought-iron stall frames, hand-chalked price signs in French, a few other shoppers visible in soft blur, the early-morning light golden through the metal Belle Époque glass roof of the historic flower market. Warm soft morning sunlight from camera-side, shallow depth of field with her sharp and the market dreamy soft, lifestyle composition slightly off-center favoring her face and the bouquet. Photorealistic skin texture with subtle natural pores and fine lines, soft warm tone.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-27T23:44:36",
+  "elapsed_s": 444.6,
+  "output_file": "post_02_marche_aux_fleurs_dimanche_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

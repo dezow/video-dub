@@ -1,0 +1,32 @@
+{
+  "post_id": "post_23",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "ridicule_yaourt_chemise_blanche",
+  "post_type": "ridiculous_embarrassing",
+  "variant": null,
+  "pulid": null,
+  "workflow": "flux2",
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram candid ridiculous-embarrassing lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K natural café morning light. {CHARACTER}. She is seated at a small marble bistro table on a chic Parisian café terrasse, captured at chest-and-shoulders level, mid-disaster moment. A small white porcelain pot of natural yogurt has just tipped and spilled across the front of her immaculate white silk blouse, a dramatic visible white-on-white smear of creamy yogurt running diagonally from collarbone to mid-chest, a few drops on the marble table. Her facial expression: silent horror in slow motion — eyes very wide and round, eyebrows shot up to her hairline, mouth small and tight in shocked 'O', head tilted forward looking down at the catastrophe. Her right hand is frozen mid-air still holding the empty yogurt pot at an angle, her left hand instinctively raised to half-cover her chest in a 'pourquoi moi' gesture. She wears the white silk blouse (now stained), a slim camel cashmere blazer hung over the chair back, simple pearl earrings, hair perfectly styled. On the table: a tipped-over delicate gold spoon, an espresso cup, a half-eaten croissant on a small plate, a glass of orange juice, a folded white linen napkin (also caught some splatter). The café terrasse: classic Parisian café with marble tables, woven wicker chairs, a striped awning visible above (plain stripes, no text), passers-by in soft blur on the pavement behind, soft golden morning light filtering through the awning. Action-frozen catastrophic moment, slight micro-motion-blur on the dripping yogurt. NO visible text or brand names anywhere. Photorealistic skin texture with the flushed pink of embarrassment.",
+  "character_block": "Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her",
+  "prompt_full": "Vertical 4:5 Instagram candid ridiculous-embarrassing lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K natural café morning light. Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her. She is seated at a small marble bistro table on a chic Parisian café terrasse, captured at chest-and-shoulders level, mid-disaster moment. A small white porcelain pot of natural yogurt has just tipped and spilled across the front of her immaculate white silk blouse, a dramatic visible white-on-white smear of creamy yogurt running diagonally from collarbone to mid-chest, a few drops on the marble table. Her facial expression: silent horror in slow motion — eyes very wide and round, eyebrows shot up to her hairline, mouth small and tight in shocked 'O', head tilted forward looking down at the catastrophe. Her right hand is frozen mid-air still holding the empty yogurt pot at an angle, her left hand instinctively raised to half-cover her chest in a 'pourquoi moi' gesture. She wears the white silk blouse (now stained), a slim camel cashmere blazer hung over the chair back, simple pearl earrings, hair perfectly styled. On the table: a tipped-over delicate gold spoon, an espresso cup, a half-eaten croissant on a small plate, a glass of orange juice, a folded white linen napkin (also caught some splatter). The café terrasse: classic Parisian café with marble tables, woven wicker chairs, a striped awning visible above (plain stripes, no text), passers-by in soft blur on the pavement behind, soft golden morning light filtering through the awning. Action-frozen catastrophic moment, slight micro-motion-blur on the dripping yogurt. NO visible text or brand names anywhere. Photorealistic skin texture with the flushed pink of embarrassment.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-28T11:27:20",
+  "elapsed_s": 450.6,
+  "output_file": "post_23_ridicule_yaourt_chemise_blanche_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

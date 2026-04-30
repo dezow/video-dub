@@ -1,0 +1,32 @@
+{
+  "post_id": "post_30",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "scandaleux_pantalon_coince_cabine",
+  "post_type": "scandaleux_embarrassing",
+  "variant": null,
+  "pulid": null,
+  "workflow": "flux2",
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram candid scandalously embarrassing photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm boutique fitting-room light. {CHARACTER}. She is inside a small fitting room of a high-end Parisian boutique, captured at three-quarter length from slight angle. She is half-stuck in a pair of slim white tailored trousers — they're pulled up only to mid-thigh and absolutely refuse to go higher, the waistband visibly straining and the fabric stretched tight across the hips. Her elegant cream silk blouse is rumpled and half-untucked, sliding off one shoulder. Her facial expression: pure comedic frustrated grimace at the mirror — lips pulled back baring her teeth in effort, eyes squinting tightly with strain, eyebrows knitted, sweat barely visible on her temple, head tilted forward in concentration. Both her hands grip the waistband of the trousers firmly, knuckles white, mid-pull as if trying to defy physics. Her stance: legs slightly apart, knees slightly bent in fighting-stance for leverage. The fitting room around her: a small intimate space with a heavy velvet curtain pulled halfway closed (the curtain in deep emerald green), a tall full-length mirror on the wall directly facing her in which her struggle is reflected, a small wooden bench with a neat folded pile of her discarded coat and her crocodile handbag and a few other clothes hangers with garments tried-and-rejected, soft warm boutique sconce lighting, an ornate gilt-framed wall hook, polished wooden floor. Warm intimate fitting-room lighting, slight intimate-yet-claustrophobic atmosphere, candid catastrophe-in-progress. NO visible text, brand names, price tags, or store logos anywhere in the frame. Photorealistic skin texture, slight reddened cheeks from exertion.",
+  "character_block": "Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her",
+  "prompt_full": "Vertical 4:5 Instagram candid scandalously embarrassing photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm boutique fitting-room light. Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her. She is inside a small fitting room of a high-end Parisian boutique, captured at three-quarter length from slight angle. She is half-stuck in a pair of slim white tailored trousers — they're pulled up only to mid-thigh and absolutely refuse to go higher, the waistband visibly straining and the fabric stretched tight across the hips. Her elegant cream silk blouse is rumpled and half-untucked, sliding off one shoulder. Her facial expression: pure comedic frustrated grimace at the mirror — lips pulled back baring her teeth in effort, eyes squinting tightly with strain, eyebrows knitted, sweat barely visible on her temple, head tilted forward in concentration. Both her hands grip the waistband of the trousers firmly, knuckles white, mid-pull as if trying to defy physics. Her stance: legs slightly apart, knees slightly bent in fighting-stance for leverage. The fitting room around her: a small intimate space with a heavy velvet curtain pulled halfway closed (the curtain in deep emerald green), a tall full-length mirror on the wall directly facing her in which her struggle is reflected, a small wooden bench with a neat folded pile of her discarded coat and her crocodile handbag and a few other clothes hangers with garments tried-and-rejected, soft warm boutique sconce lighting, an ornate gilt-framed wall hook, polished wooden floor. Warm intimate fitting-room lighting, slight intimate-yet-claustrophobic atmosphere, candid catastrophe-in-progress. NO visible text, brand names, price tags, or store logos anywhere in the frame. Photorealistic skin texture, slight reddened cheeks from exertion.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-28T12:19:23",
+  "elapsed_s": 480.7,
+  "output_file": "post_30_scandaleux_pantalon_coince_cabine_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

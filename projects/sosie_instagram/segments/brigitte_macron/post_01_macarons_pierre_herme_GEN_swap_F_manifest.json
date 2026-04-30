@@ -1,0 +1,17 @@
+{
+  "face_swap": {
+    "source_image": "projects/sosie_instagram/_pulid_refs/v2/ref2_wikipedia_highres-official.png",
+    "target_image": "projects/sosie_instagram/segments/brigitte_macron/post_01_macarons_pierre_herme_GEN_F.png",
+    "output_image": "projects/sosie_instagram/segments/brigitte_macron/post_01_macarons_pierre_herme_GEN_swap_F.png",
+    "source_face_index": 0,
+    "target_face_index": 0,
+    "n_source_faces_detected": 1,
+    "n_target_faces_detected": 1,
+    "swap_model": "inswapper_128.onnx",
+    "swap_model_path": "workspace/.cache/insightface_swapper/inswapper_128.onnx",
+    "detection_model": "buffalo_l (insightface)",
+    "provider": "CPUExecutionProvider",
+    "swap_elapsed_s": 1.2,
+    "performed_at": "2026-04-30T01:42:40"
+  }
+}

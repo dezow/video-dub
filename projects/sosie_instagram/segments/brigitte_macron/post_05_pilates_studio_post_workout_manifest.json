@@ -1,0 +1,30 @@
+{
+  "post_id": "post_05",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "pilates_studio_post_workout",
+  "post_type": "fitness_lifestyle",
+  "variant": null,
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram fitness lifestyle selfie shot on iPhone 15 Pro Max, ultra-realistic 8K soft natural light. {CHARACTER}. She sits cross-legged on a beige Pilates reformer machine inside a minimalist white Parisian Pilates studio, holding her phone at slightly extended arm's length for a half-length selfie at a soft slight low angle. In her free hand she holds a slim aluminum Stanley water bottle in pale sage green. Her expression: a warm satisfied half-smile, eyes squinting gently, slight glow on her cheeks from the workout, hair smoothed back behind her ears with a few wisps escaping at the temples. She wears a fitted ribbed sand-colored sleeveless tank top, matching high-waist sand cropped athletic leggings, a thin gold layered chain necklace, no makeup but glowing skin from light sweat, a tiny gold ring on the right pinky. The studio behind her: a high-ceilinged Parisian Haussmannian apartment converted to Pilates studio, polished light oak parquet flooring, a row of three Pilates reformer machines lined up in soft focus, large arched windows letting in pure soft daylight, white walls with a single large abstract beige painting, beige rolled towels stacked on a wooden stool, a small basket of chalk powder, a beige yoga mat folded against the wall. Soft diffused natural daylight from the tall windows, even slightly cool tone, shallow depth of field favoring her with the reformer line in dreamy bokeh. Curated lifestyle aesthetic, candid post-workout glow, slight angle. Photorealistic skin texture with subtle pores and the natural shine of post-exercise sweat, no smoothing filter.",
+  "character_block": "Brigitte Macron herself, the former First Lady of France, in her exact iconic look — a slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left side of her head, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural makeup, sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick. Her exact recognizable real-life likeness — photo-accurate to how Brigitte Macron actually looks in her press photographs",
+  "prompt_full": "Vertical 4:5 Instagram fitness lifestyle selfie shot on iPhone 15 Pro Max, ultra-realistic 8K soft natural light. Brigitte Macron herself, the former First Lady of France, in her exact iconic look — a slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left side of her head, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural makeup, sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick. Her exact recognizable real-life likeness — photo-accurate to how Brigitte Macron actually looks in her press photographs. She sits cross-legged on a beige Pilates reformer machine inside a minimalist white Parisian Pilates studio, holding her phone at slightly extended arm's length for a half-length selfie at a soft slight low angle. In her free hand she holds a slim aluminum Stanley water bottle in pale sage green. Her expression: a warm satisfied half-smile, eyes squinting gently, slight glow on her cheeks from the workout, hair smoothed back behind her ears with a few wisps escaping at the temples. She wears a fitted ribbed sand-colored sleeveless tank top, matching high-waist sand cropped athletic leggings, a thin gold layered chain necklace, no makeup but glowing skin from light sweat, a tiny gold ring on the right pinky. The studio behind her: a high-ceilinged Parisian Haussmannian apartment converted to Pilates studio, polished light oak parquet flooring, a row of three Pilates reformer machines lined up in soft focus, large arched windows letting in pure soft daylight, white walls with a single large abstract beige painting, beige rolled towels stacked on a wooden stool, a small basket of chalk powder, a beige yoga mat folded against the wall. Soft diffused natural daylight from the tall windows, even slightly cool tone, shallow depth of field favoring her with the reformer line in dreamy bokeh. Curated lifestyle aesthetic, candid post-workout glow, slight angle. Photorealistic skin texture with subtle pores and the natural shine of post-exercise sweat, no smoothing filter.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-28T00:06:56",
+  "elapsed_s": 456.7,
+  "output_file": "post_05_pilates_studio_post_workout_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

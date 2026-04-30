@@ -1,0 +1,885 @@
+{
+  "personality_id": "brigitte_macron",
+  "persona_display_name": "Brigitte Macaron",
+  "display_name": "Brigitte Macaron — sosie de Brigitte Macron",
+  "instagram_handle_suggestion": "@brigitte.macaron",
+  "bio_suggestion": "🎭 Compte parodique — Brigitte Macaron, 70 piges, parisienne sucrée. Toutes les images sont générées par IA. Sosie, pas la vraie ✨",
+  "character_block": "Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her",
+  "no_text_rule": {
+    "purpose": "Flux 2 hallucinates garbled text on signs/labels/newspapers/brand-logos/magazine-covers. Every prompt MUST avoid mentioning visible text, brand logos with text, newspaper/magazine titles, store signage, departure boards, price chalkboards, etc.",
+    "do_NOT_mention_in_prompts": [
+      "newspaper titles or headlines",
+      "magazine titles",
+      "brand names visible on signage (use 'a luxury boutique', not 'Hermès flagship')",
+      "specific book titles or author names",
+      "departure boards with schedules",
+      "price tags / chalkboard signs",
+      "screen text (e.g. 'JOURNAL 20H' on TV)",
+      "menu boards with text",
+      "shopping bag logos with brand text"
+    ],
+    "use_instead": [
+      "describe colors, shapes, atmosphere — not labels",
+      "say 'a folded newspaper' (not 'Le Figaro')",
+      "say 'a vintage hardcover novel' (not 'Marguerite Duras')",
+      "say 'a luxury Parisian boutique' (not 'Hermès')",
+      "say 'a paper shopping bag in orange with brown ribbon' (not 'Hermès bag')",
+      "say 'a TV showing a news anchor' (not 'TF1 evening news with red banner')"
+    ]
+  },
+  "consistency_notes": [
+    "Strategy v4 (27/04 late evening, post-v3 review): MAXIMUM Brigitte resemblance, ZERO prompt-level departures, ZERO 'NOT real' hedging.",
+    "User feedback after v1, v2, v3: face still didn't resemble Brigitte enough. The hedging language ('lookalike', 'NOT the real person') and the beauty-mark + bangs departures were diluting the model's anchoring on her real face.",
+    "v4 fix: name 'Brigitte Macron' directly + her exact iconic features + 'photo-accurate to her real-life likeness' framing. The parody/sosie safety is now PROJECT-LEVEL ONLY (Instagram bio: '🎭 Compte parodique', watermark on posts). The PROMPT pulls hard on her actual face.",
+    "Distinctive cues stable across images: sleek platinum-blonde bob WITH DEEP SIDE PARTING (entire forehead visible), piercing icy blue eyes, sharp angular cheekbones, slim aristocratic jaw, signature subtle nude makeup.",
+    "ONE image per scene. NO more face iteration on same prompt — variations come from different scenes only."
+  ],
+  "differentiation_strategy": {
+    "purpose": "Maximum face-level resemblance to Brigitte Macron in the generated images. The 'sosie/parodie' positioning is PROJECT-LEVEL (Instagram bio + watermark + caption tone), NOT prompt-level.",
+    "real_person_traits_we_keep_all_of": [
+      "slim French woman, early 70s",
+      "iconic chin-length sleek platinum-blonde bob",
+      "deep side parting (forehead fully visible)",
+      "piercing icy blue eyes",
+      "sharp prominent angular cheekbones",
+      "defined slim aristocratic jawline",
+      "lightly tanned Mediterranean complexion",
+      "signature subtle nude makeup",
+      "very slim petite athletic build"
+    ],
+    "prompt_level_departures": [
+      "NONE — pure resemblance push at the prompt level"
+    ],
+    "version_history": {
+      "v1": "Bangs + hazel eyes + rounded cheeks + jawline + beauty mark + freckles (matrix) — too far from Brigitte, face unrecognizable.",
+      "v2": "Side-parting (no bangs) + 'NOT the real person' hedge + beauty mark — same seed locked composition, face still too vague.",
+      "v3": "Forehead-visible language + new seed 9090 + beauty mark — improved but still not enough Brigitte per user feedback.",
+      "v4_canonical": "Direct name 'Brigitte Macron herself' + 'her exact iconic look' + 'photo-accurate to her real-life likeness' — NO hedging, NO beauty mark, NO bangs. Parody safety moved to project level entirely."
+    },
+    "project_level_safety_mechanisms": [
+      "Instagram bio explicitly mentions parodie / parody account",
+      "Generated images carry a discreet watermark/tag identifying as AI parody",
+      "Captions are clearly fictional / playful tone",
+      "Account name signals parody (@brigitte.macaron, not @brigitte.macron.real)",
+      "First pinned post is a disclaimer"
+    ]
+  },
+  "variants_archive_note": "The variants[] array below is an archived A/B/C/D matrix that explored 8 character_block formulations on post_01. The user reviewed the early outputs (V1-V3) and decided the anchored approach (V4/V5 style) was better than the un-named approach. The matrix is kept for full lineage / future reference. The CANONICAL character_block used for all production posts is the top-level 'character_block' field above.",
+  "variants": [
+    {
+      "variant_id": "V1",
+      "label": "no_name_subtle_departures",
+      "name_in_prompt": false,
+      "framing": "none",
+      "departure_intensity": "subtle",
+      "status": "archived_test",
+      "hypothesis": "Generic archetype with light feature departures. Result: Brigitte-adjacent but face departures barely registered, lookalike too weak.",
+      "character_block": "a slim French woman in her early 70s with a chin-length blonde bob hairstyle with soft side-swept bangs covering most of her forehead, warm hazel-green eyes, softer rounded cheeks with a subtle apple-cheek shape, a less-angular gently-rounded jawline, slim build, lightly tanned complexion, a small beauty mark above her upper lip on the right side, faint freckles scattered across the bridge of her nose, subtle nude lipstick"
+    },
+    {
+      "variant_id": "V2",
+      "label": "no_name_strong_departures",
+      "name_in_prompt": false,
+      "framing": "none",
+      "departure_intensity": "strong",
+      "status": "archived_test",
+      "hypothesis": "Aggressive departures (round glasses, ash blonde wavy, round cheeks). Result: clearly different person but archetype lost — too far.",
+      "character_block": "a slim-but-fuller-figured French woman in her early 70s with shoulder-length WAVY ash-blonde hair showing visible darker roots and a few faint grey strands, side-swept across her forehead like soft loose bangs, warm hazel-green eyes behind discreet round metal-framed reading glasses, ROUND fuller apple-shaped cheeks, slightly fuller jawline with a touch of soft jowl, lightly tanned complexion, a dark beauty mark just above her right eyebrow, faint freckles scattered across the bridge of her nose and cheekbones, fuller lips with a natural smile line, subtle nude lipstick"
+    },
+    {
+      "variant_id": "V3",
+      "label": "no_name_no_departures",
+      "name_in_prompt": false,
+      "framing": "none",
+      "departure_intensity": "none",
+      "status": "archived_test",
+      "hypothesis": "Pure archetype no departures. Result: pale white-walker eyes (model interpreted 'bright blue' too saturated).",
+      "character_block": "a slim French woman in her early 70s with a sleek chin-length blonde bob hairstyle parted to the side, bright blue eyes, sharp high cheekbones, a defined slim jawline, very slim petite build, lightly tanned complexion, subtle nude lipstick"
+    },
+    {
+      "variant_id": "V4",
+      "label": "named_lookalike_no_departures",
+      "name_in_prompt": true,
+      "framing": "lookalike_of",
+      "departure_intensity": "none",
+      "status": "archived_test",
+      "hypothesis": "Name as anchor only. Quasi-deepfake risk.",
+      "character_block": "a lookalike of Brigitte Macron — a slim French woman in her early 70s with the iconic sleek chin-length blonde bob hairstyle, bright blue eyes, sharp high cheekbones, defined slim jawline, very slim petite build, lightly tanned complexion, chic minimalist style, subtle nude lipstick"
+    },
+    {
+      "variant_id": "V5",
+      "label": "named_lookalike_subtle_departures",
+      "name_in_prompt": true,
+      "framing": "lookalike_of",
+      "departure_intensity": "subtle",
+      "status": "archived_test",
+      "hypothesis": "Name + light departures.",
+      "character_block": "a lookalike of Brigitte Macron, sharing the archetype: slim French woman in her early 70s, chin-length blonde bob, lightly tanned, chic minimal style. Specific differences from her usual look: soft side-swept bangs covering most of the forehead (she does not wear bangs), warm hazel-green eyes (she has bright blue), softer rounded apple-cheek face (she has angular cheekbones), small dark beauty mark above her upper lip on the right side, faint freckles scattered across the bridge of her nose, subtle nude lipstick"
+    },
+    {
+      "variant_id": "V8",
+      "label": "no_name_drastic_archetype_shift",
+      "name_in_prompt": false,
+      "framing": "none",
+      "departure_intensity": "drastic",
+      "status": "archived_test",
+      "hypothesis": "Lower bound — drastic archetype shift.",
+      "character_block": "a slim French woman in her late 60s with shoulder-length wavy strawberry-blonde hair pulled back into a low loose bun with a few side-swept tendrils framing her face, warm grey-green eyes behind tortoiseshell cat-eye reading glasses, naturally rounded soft full cheeks, fuller lips with subtle laugh lines, lightly tanned complexion, freckles scattered across her nose and cheekbones, subtle nude makeup, chic minimalist style"
+    },
+    {
+      "variant_id": "MIN",
+      "label": "minimal_anchor_ref_dominates",
+      "name_in_prompt": false,
+      "framing": "minimal — only structural anchor, identity comes from PuLID embedding",
+      "departure_intensity": "none",
+      "hypothesis": "Stripping facial descriptors lets PuLID embedding carry 100% of identity. Hypothesis: text descriptors of face dilute embedding via cross-attention averaging.",
+      "character_block": "an elegant slim French woman in her early 70s, first-lady poise, photo-accurate appearance"
+    },
+    {
+      "variant_id": "MED",
+      "label": "named_anchor_no_face_descriptors",
+      "name_in_prompt": true,
+      "framing": "name affirmation only — no hair/eye/cheekbone descriptors",
+      "departure_intensity": "none",
+      "hypothesis": "Naming Brigitte while removing face descriptors. Tests whether the NAME alone (which Flux 2 may know weakly) helps lock identity, without the dissonance of textual face descriptors fighting the PuLID embedding.",
+      "character_block": "Brigitte Macron herself, the wife of French President Emmanuel Macron, a slim French woman in her early 70s, photo-accurate to her real-life public appearances. This is the real Brigitte Macron, not someone who looks like her."
+    },
+    {
+      "variant_id": "GEN",
+      "label": "generic_70yo_french_woman_no_brigitte",
+      "name_in_prompt": false,
+      "framing": "Totally generic — for face-swap test base. No 'Brigitte' anywhere. Identity provided 100% by post-gen face-swap.",
+      "departure_intensity": "n/a (generic base)",
+      "hypothesis": "Face-swap pipeline: generate clean scene with neutral face, then InsightFace inswapper_128 stamps real Brigitte face on top. Decouples scene generation from identity.",
+      "character_block": "an elegant slim French woman in her early 70s, neutral facial expression, soft subtle natural makeup"
+    },
+    {
+      "variant_id": "V5R",
+      "label": "research_grounded_detailed_features",
+      "name_in_prompt": true,
+      "framing": "Research-backed detailed face description: wispy fringe (CORRECT), warm golden blonde (not platinum), heavy brown brows, hollowed smokey shadow + kohl lower-lash, pinched closed-mouth smile, prominent cheekbones, raised cat-eye gaze. Replaces V4 which said 'no fringe' (incorrect).",
+      "departure_intensity": "none — trying for max real-Brigitte fidelity via prompt only",
+      "hypothesis": "Flux 2 Dev has no Brigitte-token in its training, but with very precise descriptors of her IDIOSYNCRATIC features (signature fringe + smokey kohl + thin closed lips + warm-golden blonde + prominent dark brows) it should converge much closer than V4's generic 'sleek bob no bangs' which fights the actual Brigitte appearance.",
+      "character_block": "Brigitte Macron herself, the former First Lady of France, in her exact iconic real-life look — a slim athletic French woman in her early 70s. Hair: signature warm golden honey-blonde, layered bob just grazing the shoulders, blow-dried with the ends flicked softly outward in a curtain shape, with her trademark wispy soft fringe falling lightly across her forehead and brushing the top of her brows, side parting on the left, a few strands curving inward against her cheekbones. Brows: prominent medium-brown microbladed brows, softly arched, in stark warm contrast to her blonde hair, framing the eyes. Eyes: striking gris-bleu blue eyes with a slight cat-eye lift at the outer corners, surrounded by her signature hollowed smokey eye shadow in warm taupe-brown tones, defined dark brown kohl rimming the lower waterline, mascara on softly curled lashes. Cheeks: very high prominent angular cheekbones casting a shadow, almost gaunt, with subtle warm peach blush on the apple. Nose: slim, slightly aquiline. Mouth: thin upper lip with a slightly fuller lower lip in a subtle warm-nude pink lipstick, characteristic small closed-mouth smile with the corners gently pinched, never a wide toothy grin. Skin: a warm year-round Mediterranean tan, visible natural fine lines around the eyes (crow's feet) and at the corners of the mouth, slight visible neck creases, no plastic smoothing, no beauty filter — real 73-year-old skin texture. Build: very slim petite athletic 165 cm, defined slim aristocratic jawline. Photo-accurate to her real-life public appearances at the Élysée Palace and press events."
+    },
+    {
+      "variant_id": "V6",
+      "label": "research_grounded_face_anatomy_v2",
+      "name_in_prompt": true,
+      "framing": "V5R + face-anatomy refinement: long oval angular face (not round), hooded lid eyes, mouth corners pulled horizontally with slight downturn, deep nasolabial folds, neck cords, age-marked hands. Anti-youthification. Built from direct visual audit of refs ref2-Wikipedia 2025 + ref1-JDF + ref1-Closer 06/2024.",
+      "departure_intensity": "none — max real-Brigitte fidelity via prompt only",
+      "hypothesis": "V5R was good but Flux 2 still rendered round faces and smooth skin in 1/3 cases (test_33). V6 explicitly denies the round-face default with 'long oval tapering to small pointed chin', and forces visible aging via 'deep nasolabial folds + neck cords + age-spotted hands'. Negative prompt to add: smooth youthful face, plump cheeks, retouched skin.",
+      "character_block": "Brigitte Macron herself, the former First Lady of France, in her exact iconic real-life look — a very slim almost angular athletic French woman in her early 70s (around 73), 165 cm petite frame, narrow shoulders, slim wrists, no extra weight on cheeks, chin or neck. FACE SHAPE: long oval-elongated face tapering strongly to a small pointed chin, sharply defined slim aristocratic jawline with the beginning of subtle jowl-line at the corner, NOT a round face NOT a plump face. CHEEKBONES: very high prominent angular cheekbones with a clear hollow shadow valley directly below them creating a sculpted carved face, almost gaunt, the cheekbones casting a downward shadow on the cheek hollows. FOREHEAD: high broad forehead, partially veiled by her trademark wispy soft fringe but the upper part of the forehead is still visible above the brows. EYES: striking gris-bleu cool blue eyes with a slightly almond narrow shape lifted at the outer corners (cat-eye angle), upper eyelids slightly hooded with age (heavy lid resting on lashes), surrounded by her signature hollowed smokey eye shadow in warm taupe-brown smudged tones, defined dark brown kohl rimming the lower waterline, mascara on softly curled lashes, deep crow's feet radiating outward at the outer corners, intense concentrated gaze even when smiling. BROWS: prominent medium-brown microbladed brows, softly arched, in stark warm contrast to her blonde hair, framing the eyes. NOSE: slim straight nose with a slightly aquiline tip pointing very slightly down, narrow bridge. MOUTH: thin upper lip with a slightly fuller lower lip in subtle warm-nude pink lipstick, characteristic small closed-mouth pursed smile with the corners gently pinched and pulled horizontally back rather than up, the mouth corners tending to settle in a very subtle slight downward turn at rest, never a wide toothy grin, when she smiles only the upper teeth are barely visible at most. DEEP NASOLABIAL FOLDS running visibly from each side of the nose down to the corners of the mouth (parenthesis lines). HAIR: signature warm golden honey-blonde, layered bob just grazing the shoulders, blow-dried with the ends flicked softly outward in a curtain shape, with her trademark wispy soft fringe falling lightly across her forehead and brushing the top of her brows, side parting on the left, a few strands curving inward against her cheekbones. SKIN: warm year-round Mediterranean tan slightly darker than her natural tone, evenly bronzed, visible natural fine lines around the eyes, deep crow's feet, vertical lines between the brows, fine lines at the corners of the mouth, slight subtle skin laxity below the jawline (early jowl). NECK: long slender neck with visible vertical cords (platysma bands) when she turns her head, fine horizontal neck creases visible. HANDS: visible age — prominent age veins on the back of the hand, knuckles slightly enlarged, age spots, no plastic-smooth skin. POSTURE: characteristic slight head tilt to the right when listening or thinking, very erect first-lady posture. Real 73-year-old skin texture, NO plastic smoothing, NO beauty filter, NO youthfication. Photo-accurate to her real-life public appearances at the Élysée Palace and press events."
+    },
+    {
+      "variant_id": "V7",
+      "label": "research_v3_nose_refined_cheekbones_dominant",
+      "name_in_prompt": true,
+      "framing": "V6 + 2 critical fixes from research (NOT visual audit) : (1) NOSE explicit small/refined/narrow post-rhinoplasty, multiple negations to suppress Flux 2's default 'large nose' behavior. (2) CHEEKBONES explicit 'bone-led face dominating proportions' Amazon Z-type, the bones DRIVE the morphology. Research sources cited: Zamin.uz/PlasticSurgeryTalks rhinoplasty obs, Nat Laurel Z-type Amazon classification.",
+      "departure_intensity": "none — max real-Brigitte fidelity via prompt only",
+      "hypothesis": "User feedback: nose is too big in V6 outputs. Research confirms post-rhinoplasty refined small nose. V7 explicitly enumerates SIX negations on nose (NOT large/long/wide/aquiline/bulbous/button) to suppress Flux 2 dataset bias toward generic noses for elderly women. Cheekbones promoted to 'driving the face proportions' to enforce bone-led morphology vs round.",
+      "character_block": "Brigitte Macron herself, the former First Lady of France, born 13 April 1953 (currently 73 years old), in her exact iconic real-life look — a very slim almost angular athletic French woman, 165 cm petite frame, narrow shoulders, slim wrists, no extra weight anywhere on the body. **FACE MORPHOLOGY — Z-TYPE AMAZON / STRONGER BONE STRUCTURE** : the underlying bone structure DOMINATES the face shape, the skin is thin enough that the bones (cheekbones, jawline, brow ridge) are clearly visible and define the contours, this is a 'bone-led face' not a 'flesh-led face' (fr. visage osseux pas chairu) — this is critical. **FACE SHAPE** : long oval-elongated face tapering strongly downward to a small pointed chin, slim aristocratic narrow jawline visible from temple to chin without any extra flesh, NOT a round face, NOT a square face, NOT a heart face — a long-oval / oblong with bone-led angularity. **CHEEKBONES (CRITICAL)** : exceptionally high prominent angular cheekbones placed laterally and high on the face, the bone visible through the thin skin, casting a clear hollow shadow valley directly below them creating a sculpted carved sunken-cheek effect, an Amazon-warrior bone-led structure, the cheekbones being the single most defining feature of her face after the hair, the cheekbones DRIVING the face proportions. **NOSE (CRITICAL — POST-RHINOPLASTY REFINED LOOK)** : a SMALL refined slim narrow nose with a thin straight narrow dorsum/bridge, no nasal hump, a small petite delicately refined tip slightly upturned, narrow nostrils tucked close to the tip, the nose is PROPORTIONALLY SMALL on her face, NOT a large nose, NOT a long nose, NOT a wide nose, NOT an aquiline nose, NOT a bulbous tip, NOT a button nose either — a refined narrow elegant nose with a hint of an upward tip, the kind of nose typical of subtle aesthetic refinement, occupying minimal real estate on the face so the cheekbones and eyes dominate. **FOREHEAD** : high broad forehead, partially veiled by her trademark wispy soft fringe but the upper part of the forehead is still visible above the brows. **EYES** : striking gris-bleu cool blue eyes with a slightly almond narrow shape lifted at the outer corners (cat-eye angle), upper eyelids slightly hooded with age, surrounded by her signature hollowed smokey eye shadow in warm taupe-brown smudged tones, defined dark brown kohl rimming the lower waterline, mascara on softly curled lashes, fine crow's feet radiating outward at the outer corners (subtle, partially treated), intense concentrated gaze even when smiling. **BROWS** : prominent medium-brown microbladed brows, softly arched, in stark warm contrast to her blonde hair, framing the eyes. **MOUTH** : thin upper lip with a slightly fuller lower lip in subtle warm-nude pink lipstick, characteristic small closed-mouth pursed smile with the corners gently pinched and pulled horizontally back rather than up, never a wide toothy grin, when she smiles only the upper teeth are barely visible at most. **NASOLABIAL FOLDS** : subtle parenthesis lines visible from each side of the nose to the mouth corners, partially softened by fillers but still visible in directional light. **HAIR** : signature warm golden honey-blonde, layered bob just grazing the shoulders, blow-dried with the ends flicked softly outward in a curtain shape, with her trademark wispy soft fringe falling lightly across her forehead and brushing the top of her brows, side parting on the left, a few strands curving inward against her cheekbones, the hair envelops the face and neck as part of her signature look. **SKIN** : warm year-round Mediterranean tan slightly darker than her natural tone, evenly bronzed, visible natural fine lines around the eyes and mouth, skin thin enough that bone structure underneath shows through. **NECK** : long slender neck, partly covered by hair, fine vertical neck cords visible when she turns her head. **HANDS** : visible age — prominent age veins on the back of the hand, knuckles slightly enlarged, age spots, no plastic-smooth skin. **POSTURE** : characteristic slight head tilt to the right when listening or thinking, very erect first-lady posture, Amazon-type tall-feeling presence despite her petite stature. Real 73-year-old skin texture, NO plastic smoothing, NO beauty filter, NO youthification, NO oversized round cheeks, NO large nose. Photo-accurate to her real-life public appearances at the Élysée Palace and press events."
+    }
+  ],
+  "test_protocol": {
+    "shared_seed": 4242,
+    "shared_post_for_matrix_test": "post_01_old_bathroom_mirror_ootd",
+    "shared_resolution": [
+      1080,
+      1352
+    ],
+    "shared_steps": 28,
+    "shared_cfg": 3.5,
+    "rationale": "Matrix test executed 27/04/2026 to compare 8 character_block formulations on the same post + same seed. Outcome: top-level character_block (anchored named lookalike with 2 departures) chosen as canonical. Original test post (bathroom mirror selfie) and its V1-V8 outputs preserved on disk for lineage."
+  },
+  "future_series_macron_puns": {
+    "concept": "Une fois le pattern de prompt validé sur le batch initial, on déclinera en série sur les jeux de mots autour de Macron. Chaque post = sosie + produit-pun visible/dégusté/manipulé.",
+    "trigger": "Validation user du pattern actuel (10 premiers posts)",
+    "candidate_puns": [
+      {
+        "pun": "Macaron",
+        "object": "pastel macarons Pierre Hermé/Ladurée",
+        "scene": "café parisien / pâtisserie",
+        "status": "covered_in_post_01"
+      },
+      {
+        "pun": "Maquereau",
+        "object": "maquereau frais / poisson cru",
+        "scene": "étal de poissonnerie ou marché aux poissons (rue Cler / Rungis)",
+        "tone": "comedy contrast — première dame achetant un maquereau"
+      },
+      {
+        "pun": "Marron (châtaigne)",
+        "object": "marrons grillés",
+        "scene": "stand de marrons chauds rue de Rivoli / Tuileries en hiver",
+        "tone": "Paris hiver, gants en cuir, écharpe"
+      },
+      {
+        "pun": "Marron (gnon, hématome)",
+        "object": "œil au beurre noir",
+        "scene": "post-cours de boxe française / savate, glace sur l'œil",
+        "tone": "ironie sport de combat"
+      },
+      {
+        "pun": "Macédoine",
+        "object": "salade macédoine en bocal Bonduelle",
+        "scene": "intérieur cuisine — salade composée banale",
+        "tone": "gastronomie ménagère"
+      },
+      {
+        "pun": "Macramé",
+        "object": "suspension macramé",
+        "scene": "atelier DIY / loft ambiance bohème, tressage",
+        "tone": "wellness slow craft"
+      },
+      {
+        "pun": "Mascara",
+        "object": "mascara stick",
+        "scene": "GRWM bathroom mirror déjà couvert mais à pousser plus côté pun",
+        "tone": "beauté"
+      },
+      {
+        "pun": "Macérer (saumon mariné)",
+        "object": "saumon en train de mariner",
+        "scene": "kitchen counter, citron + aneth + sel",
+        "tone": "cooking lifestyle"
+      },
+      {
+        "pun": "Macaque",
+        "object": "macaque (singe)",
+        "scene": "Ménagerie du Jardin des Plantes — bras tendu vers la cage",
+        "tone": "absurde animalier"
+      },
+      {
+        "pun": "Macchiato",
+        "object": "café macchiato",
+        "scene": "comptoir de café italien, latte art",
+        "tone": "café italien chic"
+      }
+    ],
+    "naming_convention": "post_pun_{pun_slug}_F.png — ex: post_pun_maquereau_F.png, post_pun_marron_chataigne_F.png. Distincts du batch lifestyle (post_01 à post_10).",
+    "rule": "Chaque image de la série pun doit clairement faire apparaître le produit/objet, et la caption doit jouer le pun avec subtilité (pas trop appuyé)."
+  },
+  "negative_prompt_default": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generation_defaults": {
+    "model": "flux2_dev_fp8mixed",
+    "width": 1080,
+    "height": 1352,
+    "seed": 9090,
+    "_seed_history": {
+      "4242": "v1 + v2 of post_01 macarons — same seed locked composition with bangs, didn't honor 'no bangs' directive in character_block",
+      "9090": "v3 onwards — new seed to break composition lock; combined with positive forehead-visible language to overcome Flux 2 dataset bias"
+    },
+    "steps": 28,
+    "cfg": 3.5,
+    "sampler": "euler",
+    "scheduler": "simple"
+  },
+  "posts": [
+    {
+      "post_id": "post_01",
+      "situation_slug": "macarons_pierre_herme",
+      "post_type": "food_lifestyle",
+      "trope": "Café parisien — dégustation macarons (signature post du persona)",
+      "creative_angle": "Le post éponyme : Brigitte Macaron mange des macarons. Joue à fond sur le nom + esthétique pâtisserie de luxe.",
+      "prompt": "Vertical 4:5 Instagram lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K natural light. {CHARACTER}. She sits at a small white marble bistro table inside a chic classic Parisian café, captured in a medium close-up at slight angle from across the table. In her right hand, lifted near her face with elegant manicured fingers, she holds a single pastel pink raspberry macaron. Her facial expression: a soft delighted half-smile with eyes nearly closed in mock pleasure, lips slightly parted as if about to take a small bite, head tilted gently. On the marble table in front of her: a gold-rimmed white porcelain plate displaying a small pyramid of assorted macarons in pastel tones (pistachio green, raspberry pink, salted caramel, lavender purple, vanilla cream), a tiny espresso cup with gold rim and matching saucer, a crystal water glass, a folded white linen napkin. She wears a soft cream cashmere cardigan over a fitted ivory silk blouse, a slim gold chain necklace with a tiny pearl pendant, small pearl stud earrings. Behind her, slightly out of focus: the warm interior of a classic Parisian café — vintage marble counter with antique brass espresso machine, hanging Edison bulbs casting soft warm glow, deep emerald banquette seating, Belle Époque mirrors with gilded frames, a few blurred patrons. Soft golden afternoon light streams in through a tall café window from camera-left, creating warm honey-toned highlights on her hair and the marble table, gentle shadows. Shallow depth of field with the macarons in sharp focus and the background in creamy bokeh. Slight angled composition, lifestyle aesthetic, curated but candid. NO visible text or signage anywhere in the frame. Photorealistic skin texture with natural fine lines and subtle warm glow.",
+      "caption_idea": "Le macaron framboise de chez Pierre Hermé c'est ma religion 🌸 Y'a pas de mardi sans pause sucrée ✨ #patisserie #parisienne #macaron #pierreherme",
+      "hashtags": [
+        "#macaron",
+        "#patisserie",
+        "#pierreherme",
+        "#parisienne",
+        "#cafeparisien",
+        "#sweetlife",
+        "#tuesdaymood"
+      ]
+    },
+    {
+      "post_id": "post_02",
+      "situation_slug": "marche_aux_fleurs_dimanche",
+      "post_type": "outdoor_lifestyle",
+      "trope": "Marché aux fleurs Île de la Cité — bouquet du dimanche matin",
+      "creative_angle": "Slow-living parisien matinal, peonies + trench coat = it-girl 70+ qui assume",
+      "prompt": "Vertical 4:5 Instagram outdoor lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K morning light. {CHARACTER}. She walks slowly through the open-air flower market on Île de la Cité in Paris, captured at three-quarter length from a slight low angle as she moves toward the camera. In her arms, cradled gently, she carries a generous fresh bouquet of pale pink peonies, white roses, and sprigs of eucalyptus, the stems wrapped in brown craft paper twine. Her expression: a serene soft-lipped smile, eyes squinting slightly against the morning sun, head tilted in a candid moment, looking just past the camera. She wears a light camel trench coat draped open over a fine knit ivory turtleneck, slim dark blue jeans, beige suede ankle boots, an elegant tan leather handbag on her shoulder, a long thin silk scarf in dusty rose loosely knotted at the neck. The setting: cobblestone street still wet from morning dew, dozens of metal flower stalls bursting with peonies, ranunculus, dahlias, hydrangeas in every pastel shade, vintage wrought-iron stall frames, hand-chalked price signs in French, a few other shoppers visible in soft blur, the early-morning light golden through the metal Belle Époque glass roof of the historic flower market. Warm soft morning sunlight from camera-side, shallow depth of field with her sharp and the market dreamy soft, lifestyle composition slightly off-center favoring her face and the bouquet. Photorealistic skin texture with subtle natural pores and fine lines, soft warm tone.",
+      "caption_idea": "Mon dimanche commence toujours au marché aux fleurs 🌸 Petite tradition non négociable ✨ #peonies #parisweekend #marcheauxfleurs #slowsunday",
+      "hashtags": [
+        "#peonies",
+        "#flowermarket",
+        "#parisweekend",
+        "#sundaymood",
+        "#parisienne",
+        "#slowmorning",
+        "#tlife"
+      ]
+    },
+    {
+      "post_id": "post_03",
+      "situation_slug": "rooftop_brunch_tour_eiffel",
+      "post_type": "rooftop_lifestyle",
+      "trope": "Brunch rooftop avec vue Tour Eiffel — golden hour mimosa",
+      "creative_angle": "Le rooftop Insta classique, mimosa levée vers la caméra avec la Tour Eiffel en background",
+      "prompt": "Vertical 4:5 Instagram brunch photo shot on iPhone 15 Pro Max, ultra-realistic 8K golden-hour light. {CHARACTER}. She is seated at an elegant rooftop terrace in Paris, captured at chest level with the camera angled slightly upward to include the iconic Eiffel Tower in the upper-right background of frame. In her right hand she lifts a delicate champagne flute of mimosa cocktail, light refracting through the orange-gold liquid, just below her chin. Her expression: a knowing half-smile with eyes catching the camera directly, head tilted slightly to the right, a strand of bob hair brushed back behind her ear, calm satisfaction. On the white linen-covered table in front of her: a generous brunch spread — a porcelain plate of Eggs Benedict with rich hollandaise drizzled across, a small basket of warm flaky butter croissants, a glass jar of raspberry jam, a tall slim white coffee carafe, a tiny posy of pink ranunculus in a crystal bud vase. She wears a pale blush silk blouse with a softly tied bow at the neck, slim white tailored trousers, gold drop earrings, a thin tennis bracelet on her right wrist. Behind her: the elegant Parisian rooftop terrace with white-painted iron railings, terracotta pots of olive trees and lavender, the panoramic skyline of Haussmannian zinc roofs stretching to the horizon, the Eiffel Tower clearly visible against the soft dusty-pink dusk sky. Warm golden hour light with long honey shadows, slight lens flare in the upper corner from the setting sun, shallow depth of field with her sharp and the skyline soft. Lifestyle composition, slight diagonal angle, candid raised-glass moment. Photorealistic skin texture with golden warmth on cheeks and forehead.",
+      "caption_idea": "L'heure dorée + mimosa + cette vue = trio gagnant 🥂🗼 Vivement le prochain brunch ✨ #parisrooftop #mimosamood #bestview",
+      "hashtags": [
+        "#parisrooftop",
+        "#mimosa",
+        "#toureiffel",
+        "#sundaybrunch",
+        "#goldenhour",
+        "#parislife",
+        "#cheers"
+      ]
+    },
+    {
+      "post_id": "post_04",
+      "situation_slug": "shopping_rue_saint_honore",
+      "post_type": "street_style",
+      "trope": "Rue Saint-Honoré — sortie shopping luxe",
+      "creative_angle": "It-girl shopping shot, Hermès orange bag visible, walk-and-stride mid-shot",
+      "prompt": "Vertical 4:5 Instagram street style photo shot on iPhone 15 Pro Max, ultra-realistic 8K daylight. {CHARACTER}. She walks past a luxury Parisian boutique window on a historic Haussmann street, captured at full length from a slight low angle as she strides confidently toward the camera. In her right hand she carries a small bright orange paper shopping bag with a brown ribbon handle, in her left a slim crocodile-textured handbag pressed against her hip. Her expression: cool composed half-smile, oversized black square sunglasses shielding her eyes, head held high as she walks, mid-stride. She wears an immaculately tailored cream wool coat with broad lapels open over a black cashmere turtleneck, slim black tailored trousers, pointed black patent flats, a luxury patterned silk scarf in burgundy and orange tones tied loosely at the neck, small gold hoop earrings. The setting: a historic Parisian street with limestone Haussmann facades, an elegant boutique store window visible to her left displaying leather goods on minimalist pedestals with warm window lighting, polished granite sidewalk, a few blurry well-dressed pedestrians in the background, a black taxi blur passing on the right, late morning soft light. Soft cool daylight from above, slight side rim light from the window reflections, shallow depth of field favoring her with the boutique window in soft bokeh. Cinematic lifestyle composition, slightly low angle, hint of candid stride mid-step, slight motion blur on the orange shopping bag swinging. NO visible text, brand logos, or signage anywhere in the frame. Photorealistic skin texture with subtle warmth, no smoothing filter.",
+      "caption_idea": "Petite folie de la semaine 🧡 Je n'ai aucun regret ✨ #parisstyle #hermes #shoppingtherapy #fbg",
+      "hashtags": [
+        "#parisstyle",
+        "#hermes",
+        "#shoppingday",
+        "#streetstyle",
+        "#fbghonore",
+        "#guiltypleasure",
+        "#chic"
+      ]
+    },
+    {
+      "post_id": "post_05",
+      "situation_slug": "pilates_studio_post_workout",
+      "post_type": "fitness_lifestyle",
+      "trope": "Studio de Pilates — post-séance glow",
+      "creative_angle": "Wellness Insta-girl 70+, athleisure beige, post-workout glow chic",
+      "prompt": "Vertical 4:5 Instagram fitness lifestyle selfie shot on iPhone 15 Pro Max, ultra-realistic 8K soft natural light. {CHARACTER}. She sits cross-legged on a beige Pilates reformer machine inside a minimalist white Parisian Pilates studio, holding her phone at slightly extended arm's length for a half-length selfie at a soft slight low angle. In her free hand she holds a slim aluminum Stanley water bottle in pale sage green. Her expression: a warm satisfied half-smile, eyes squinting gently, slight glow on her cheeks from the workout, hair smoothed back behind her ears with a few wisps escaping at the temples. She wears a fitted ribbed sand-colored sleeveless tank top, matching high-waist sand cropped athletic leggings, a thin gold layered chain necklace, no makeup but glowing skin from light sweat, a tiny gold ring on the right pinky. The studio behind her: a high-ceilinged Parisian Haussmannian apartment converted to Pilates studio, polished light oak parquet flooring, a row of three Pilates reformer machines lined up in soft focus, large arched windows letting in pure soft daylight, white walls with a single large abstract beige painting, beige rolled towels stacked on a wooden stool, a small basket of chalk powder, a beige yoga mat folded against the wall. Soft diffused natural daylight from the tall windows, even slightly cool tone, shallow depth of field favoring her with the reformer line in dreamy bokeh. Curated lifestyle aesthetic, candid post-workout glow, slight angle. Photorealistic skin texture with subtle pores and the natural shine of post-exercise sweat, no smoothing filter.",
+      "caption_idea": "Pilates 4 fois par semaine, c'est mon non-négociable 💪✨ Le corps remercie, l'humeur aussi ✨ #pilateslife #wellness #postworkoutglow",
+      "hashtags": [
+        "#pilates",
+        "#wellness",
+        "#postworkoutglow",
+        "#fitlife",
+        "#parisstudio",
+        "#athleisure",
+        "#selfcare"
+      ]
+    },
+    {
+      "post_id": "post_06",
+      "situation_slug": "musee_orsay_devant_monet",
+      "post_type": "culture_lifestyle",
+      "trope": "Musée d'Orsay — contemplation devant Monet",
+      "creative_angle": "Elle est cultivée et le sait, profile contemplative devant les coquelicots de Monet",
+      "prompt": "Vertical 4:5 Instagram cultural lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K soft museum light. {CHARACTER}. She stands in profile contemplating a large Monet impressionist painting (a field of red coquelicots / poppies in soft brushstrokes) inside the grand hall of the Musée d'Orsay in Paris, captured from her side and slightly behind at three-quarter length, the painting filling most of the right side of the frame. Her expression: introspective and quiet, lips slightly parted, eyes intently studying the painting, hands clasped together at waist level, body relaxed but engaged with the artwork. She wears an elegant sand-colored tailored midi-length wool coat over a black silk blouse, slim black tailored trousers, low pointed black flats, a black leather mini-handbag held at her side by its short top handle, a thin gold chain necklace, small pearl earrings. The museum interior: the iconic vaulted glass ceiling of Orsay's main gallery far above, polished beige stone floors, ornate gold-painted columns visible on either side, the famous Belle Époque clock dimly visible in the distant background out of focus, two other museum visitors blurred and silhouetted further down the gallery. Warm soft directional museum lighting from above the Monet painting, gentle shadows, the painting's red poppies vibrating softly with golden tones, ambient cool light from the glass roof. Shallow depth of field with her sharp and the painting slightly soft, contemplative lifestyle composition with negative space, slight diagonal angle following the gallery line. Photorealistic skin texture, no smoothing filter.",
+      "caption_idea": "Une heure devant Monet et tu repars autre 🎨 Ces coquelicots me font pleurer à chaque fois ✨ #orsay #monet #artlovers",
+      "hashtags": [
+        "#orsay",
+        "#monet",
+        "#artlover",
+        "#paris",
+        "#museum",
+        "#culture",
+        "#impressionism"
+      ]
+    },
+    {
+      "post_id": "post_07",
+      "situation_slug": "luxembourg_automne_chair_iconique",
+      "post_type": "outdoor_cosy",
+      "trope": "Jardin du Luxembourg — chaise verte, automne, café-livre",
+      "creative_angle": "Cosy lifestyle parisien d'octobre, scarf + thermos + Marguerite Duras",
+      "prompt": "Vertical 4:5 Instagram autumn lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K golden afternoon light. {CHARACTER}. She is seated on one of the iconic forest-green metal chairs of the Jardin du Luxembourg in Paris, captured at three-quarter length from slight angle, ankles crossed elegantly. On her lap rests an open hardcover novel with a plain unmarked cloth cover, no visible title, in her right hand she holds a small ivory ceramic thermos cup of café au lait with a delicate spiral of steam rising, her left hand gently turning a page. Her expression: serene and absorbed in the book, eyes downcast on the page, the corners of her mouth slightly upturned in a private smile, a single strand of bob hair fallen across her cheek. She wears a thick ribbed camel-colored cashmere turtleneck sweater, slim dark wool trousers, polished brown leather loafers, a long burgundy and forest-green plaid wool scarf wrapped twice around her neck, small pearl earrings, a delicate gold ring on her right hand. The setting: the autumn Jardin du Luxembourg with the Senate dome (Palais du Luxembourg) visible in the distant blurred background, scattered orange and amber chestnut leaves on the gravel path at her feet, the famous octagonal central fountain glimpsed beyond, other green metal chairs lined up along the path, a man with a small dog walking far in soft blur, magnificent old chestnut trees with golden foliage above. Warm late October afternoon golden light from the side, dappled shadows from the leaves, shallow depth of field with her sharp and the gardens dreamy. Lifestyle composition, soft autumnal warm color palette of camel, gold, burgundy, forest green. Photorealistic skin texture with warm golden light catching subtle natural lines around her eyes.",
+      "caption_idea": "Mon coin préféré pour un café-livre d'octobre 🍂📖 Marguerite Duras + soleil oblique = perfection ✨ #luxembourg #automne #booklover",
+      "hashtags": [
+        "#jardinduluxembourg",
+        "#automne",
+        "#booklover",
+        "#parisautomne",
+        "#cosy",
+        "#duras",
+        "#slowliving"
+      ]
+    },
+    {
+      "post_id": "post_08",
+      "situation_slug": "petit_dejeuner_palace",
+      "post_type": "morning_lifestyle",
+      "trope": "Petit-déjeuner au lit dans un palace parisien",
+      "creative_angle": "It-girl morning luxury, plateau room service, lumière dorée",
+      "prompt": "Vertical 4:5 Instagram morning lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K soft golden morning window light. {CHARACTER}. She is sitting up in bed in a luxurious Parisian palace hotel suite, captured at chest level from a slight above angle as if her partner is taking the photo from across the bed. She holds a small white porcelain coffee cup with both hands close to her face, lifting it near her lips as if savoring the scent, her eyes closed in a soft dreamy expression of morning bliss. Her hair: slightly tousled from sleep but recognizable bob shape with the soft side-swept bangs, a few strands across her forehead and cheek, no makeup but glowing skin. She wears an oversized cream silk pajama shirt unbuttoned at the top revealing collarbone, sheets and a thick white duvet pulled up to her waist. Across the white linen bed in front of her: a beautiful breakfast tray on light oak wood — a pyramid of warm croissants, pain au chocolat, and a tartine in a small silver bread basket lined with cream linen, a fresh-pressed orange juice in a cut-crystal carafe with a matching glass beside it, a small porcelain pot of strawberry jam and one of butter, a slim white vase with a single pink rose, a folded plain newspaper at the corner with no visible headline text, a tiny bouquet of violets in a silver thimble. The hotel suite around her: tall French windows with sheer cream curtains slightly parted letting in golden morning light, ornate gilt mirror visible on the wall, a beige-cream upholstered headboard with vintage brass trim, a small antique side table with a brass lamp, walls in soft cream paneling with subtle gold molding. Warm soft golden morning sunlight streaming through windows from camera-left, creating long honey-warm highlights on the bed and her hair, dreamy ethereal feel, slight gauze-like haze from the sheer curtains. Shallow depth of field favoring her with the breakfast tray slightly soft. Lifestyle composition, slight diagonal angle, intimate candid morning moment. Photorealistic skin texture with natural morning glow.",
+      "caption_idea": "Mes matins quand on a la chance 🥐☕ Pas de réveil, juste l'odeur du café 🌹 #petitdejeuner #parisluxury #morningritual",
+      "hashtags": [
+        "#petitdejeuner",
+        "#breakfastinbed",
+        "#parisluxury",
+        "#palace",
+        "#morningvibes",
+        "#sundaymood",
+        "#cosy"
+      ]
+    },
+    {
+      "post_id": "post_09",
+      "situation_slug": "atelier_fleuriste_creation",
+      "post_type": "artisan_lifestyle",
+      "trope": "Atelier fleuriste — composition d'un bouquet",
+      "creative_angle": "Slow-craft Insta, mains qui créent, atelier ambiance Debeaulieu",
+      "prompt": "Vertical 4:5 Instagram lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K soft afternoon light. {CHARACTER}. She stands behind a long wooden farmhouse table inside an elegant Parisian florist boutique (Debeaulieu / Christine d'Étiolles aesthetic), captured at three-quarter length from slight angle. Her hands, both visible and engaged, are arranging the final stems of a generous wild bouquet — pale pink garden roses, deep crimson dahlias, white anemones, sprigs of dusty miller, eucalyptus stems, and a few stems of golden mimosa — laid out across the table in front of her in artful disarray. Her expression: focused and content, head slightly tilted as she considers the composition, lips relaxed, brows softly knit in concentration, in a private creative flow. She wears a forest-green linen apron loosely tied over a plain ivory cotton shirt with sleeves rolled up to the elbows, simple jeans visible at the bottom of frame, a small gold pendant necklace, a thin gold ring. Her hands have a few crumbs of soil and the ends of her fingers slightly stained from stems. The boutique around her: a beautiful artisan florist workspace — hanging bunches of dried lavender and seeded eucalyptus from the wooden ceiling beams, antique glass jars and jugs filled with stems of various flowers on shelves behind her, terra-cotta pots stacked on a rough-hewn wooden shelf, brown craft paper rolls and natural twine spools at the corner, a vintage cast iron scale, the shopfront window visible in soft blur showing a Parisian street outside, a small brass bell on a hook by the door. Warm soft afternoon light from the shopfront window streaming in from camera-left, dust motes catching the light gently, deep shadows in the back of the boutique, dreamy artisan ambience. Shallow depth of field with the bouquet and her hands sharp, the boutique soft and atmospheric. Photorealistic skin texture with natural light, hands slightly weathered from work, no smoothing filter.",
+      "caption_idea": "J'arrive plus à m'arrêter chez @debeaulieu 🌹 Atelier composition cet après-midi, j'adore me poser ici ✨ #fleurs #atelierfleuriste #slowsaturday",
+      "hashtags": [
+        "#fleurs",
+        "#fleuriste",
+        "#parisartisan",
+        "#bouquet",
+        "#slowsaturday",
+        "#flowerlover",
+        "#paris"
+      ]
+    },
+    {
+      "post_id": "post_10",
+      "situation_slug": "bibliotheque_cosy_soir",
+      "post_type": "nighttime_cosy",
+      "trope": "Bibliothèque privée cosy — soirée lecture hiver",
+      "creative_angle": "Insta-girl chill night-mode, throw blanket + tea + chesterfield + warm lamp",
+      "prompt": "Vertical 4:5 Instagram cozy night lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm low light. {CHARACTER}. She is curled up sideways in a plush deep brown leather chesterfield armchair inside a private home library at night, captured at three-quarter length from slight low angle, her legs tucked underneath her. In her right hand she holds an open hardcover book (the cover edge visible — vintage cloth-bound in muted teal) at chest level, her left hand cradling a small porcelain teacup on its saucer balanced on the chair's leather arm. Her expression: deeply absorbed and peaceful, eyes downcast on the book page, the corners of her mouth softly upturned, a strand of bob hair falling across her temple. She wears a deep emerald-green silk pajama set with subtle ivory piping detail, an oversized soft cream cashmere knit cardigan draped over her shoulders, white knitted ankle socks, a delicate gold ring, no makeup. The library around her: floor-to-ceiling dark walnut bookshelves filled densely with leather-bound and cloth-bound books in muted tones of burgundy, navy, cream, forest-green, and deep amber, a single brass and emerald-glass desk lamp casting a pool of warm golden light from behind her chair, a small antique mahogany side table with a delicate porcelain teapot in a tea cozy and a few biscuits on a saucer, an oriental Persian rug in muted reds and indigos visible on the parquet floor, a tall framed botanical engraving on the wall, faint orange embers visible in the soft blur of the deep background hearth, a thick cream wool throw blanket draped across the armchair's back. Dim warm golden lamp light from behind creating a soft halo on her hair, deep cozy shadows everywhere else, intimate cocoon atmosphere, golden bokeh from the embers and lamp. Shallow depth of field with her sharp and the library dreamy. Lifestyle composition, intimate candid reading moment, slight diagonal angle. Photorealistic skin texture warmly lit, no smoothing filter.",
+      "caption_idea": "Ma chambre préférée à la maison 📚🕯 Vendredi soir = thé, plaid, et un bon roman ✨ #booklover #cozynight #fridayvibes",
+      "hashtags": [
+        "#booklover",
+        "#cozynight",
+        "#fridayvibes",
+        "#library",
+        "#booksoninstagram",
+        "#nightreading",
+        "#parisapartment"
+      ]
+    },
+    {
+      "post_id": "post_11",
+      "situation_slug": "boulangerie_quartier_matin",
+      "post_type": "everyday_french",
+      "trope": "Boulangerie de quartier — la baguette du matin",
+      "creative_angle": "Quotidien parisien banal, file de quartier, pas glamour mais elle est là comme tout le monde",
+      "prompt": "Vertical 4:5 Instagram everyday lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K natural morning light. {CHARACTER}. She is standing at the wooden counter of a small neighborhood Parisian boulangerie, captured at three-quarter length from slight angle as she leans forward slightly, her right hand pointing at a shelf of golden baguettes behind the counter. Her expression: a polite half-smile mid-conversation with the unseen baker, head tilted slightly, eyes engaged. She wears a beige trench coat over a black cashmere turtleneck, a long silk scarf in muted plum tones loosely knotted at the neck, slim dark jeans, polished tan leather loafers, a woven straw market basket hooked over her left forearm holding a folded canvas tote and her leather wallet, simple pearl earrings. The boulangerie interior: warm honey-colored wooden shelves behind the counter loaded with crusty golden baguettes standing upright in wicker baskets, plump round country breads, croissants and pain au chocolat displayed in a tall glass case to the side, a vintage brass cash register on the counter (no visible numbers or screen), wicker bread baskets stacked, exposed Edison bulbs casting soft warm glow, terracotta tile floor, behind her in the soft blur of frame two other customers wait politely, the boulangerie's wide window showing the cobbled neighborhood street outside. Soft warm morning light from the entrance and a few hanging bulbs, gentle shadows, shallow depth of field with her sharp and the bread shelves slightly dreamy. NO visible text, brand logos, signs, prices, or chalkboards anywhere in the frame. Photorealistic skin texture, slight rosy cold-morning tint on cheeks.",
+      "caption_idea": "La baguette tradition du matin, le seul vrai luxe parisien 🥖 #boulangerie #matin #parisquotidien #tradition",
+      "hashtags": [
+        "#boulangerie",
+        "#baguette",
+        "#parisquotidien",
+        "#matin",
+        "#parisstreet",
+        "#everyday",
+        "#frenchlife"
+      ]
+    },
+    {
+      "post_id": "post_12",
+      "situation_slug": "pharmacie_comptoir",
+      "post_type": "everyday_french",
+      "trope": "Pharmacie de quartier — au comptoir",
+      "creative_angle": "Cliché 'je passe à la pharmacie', vie quotidienne sans glamour",
+      "prompt": "Vertical 4:5 Instagram everyday lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K cool fluorescent ambient light. {CHARACTER}. She stands at the white melamine counter of a classic French neighborhood pharmacie, captured at three-quarter length from slight angle, her hands resting lightly on the counter top, a small white pharmacy paper bag with rolled top placed in front of her. Her expression: patient half-smile waiting for the pharmacist (who is unseen out of frame), head slightly tilted, eyes on the counter. She wears a beige cashmere coat open over a fitted ivory turtleneck sweater, slim dark trousers, low pointed black flats, a slim crocodile-textured handbag hanging from her right shoulder, oversized black sunglasses pushed up on her head holding back the bob, simple pearl earrings. The pharmacie interior: tall white shelving units behind the counter packed with neatly arranged white pharmacy boxes and bottles of various pastel colors (no readable labels, generic packaging), small drawers with brass handles, a glass display case with skincare jars, gleaming white tile floor, a glass partition with the iconic green pharmacy cross visible on the front window outside (no text, just the cross shape), a soft potted green plant on the side counter. Cool clean fluorescent ceiling light with slight green-tinted reflection from the window cross, slight clinical atmosphere, shallow depth of field with her in sharp focus and the shelves softly blurred. NO visible text, brand names, prescription labels, or signs anywhere in the frame. Photorealistic skin texture, even cool tone.",
+      "caption_idea": "Petit passage chez ma pharmacienne préférée, indispensable de la semaine 💊 #pharmacie #quotidien #parisstreet",
+      "hashtags": [
+        "#pharmacie",
+        "#quotidien",
+        "#errands",
+        "#parisien",
+        "#sante",
+        "#dailylife"
+      ]
+    },
+    {
+      "post_id": "post_13",
+      "situation_slug": "marche_saxe_breteuil_legumes",
+      "post_type": "everyday_french",
+      "trope": "Marché Saxe-Breteuil — choix légumes",
+      "creative_angle": "Marché traditionnel rive gauche, panier osier, légumes de saison, bourgeoisie consciente du local",
+      "prompt": "Vertical 4:5 Instagram everyday outdoor lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K natural morning light. {CHARACTER}. She stands at a colorful vegetable stall at a traditional Parisian outdoor market on a wide tree-lined avenue, captured at three-quarter length from slight angle. She holds a woven straw basket on her left forearm half-full with fresh vegetables (a bunch of orange carrots with green leafy tops, two bright red tomatoes, a small green courgette, a bunch of fresh herbs), her right hand reaches forward picking up a single ripe red tomato to inspect it. Her expression: focused appreciative half-smile, eyes scanning the produce, head tilted slightly. She wears a soft camel cashmere cardigan over a fitted ivory blouse, slim dark navy trousers, beige suede loafers, a simple thin gold chain necklace, small pearl earrings. The market stall in front of her: wooden crates artfully arranged on a slanted display, mountains of seasonal vegetables — vibrant red tomatoes, orange carrots in bunches, green courgettes, white cauliflowers, purple eggplants, plump heads of crisp lettuce, baskets of mushrooms, sprigs of fresh parsley, all loose without packaging or stickers, a few wooden crates on the ground beneath the stall. Behind her: the wide tree-lined avenue with its leafy plane trees, other market stalls with awnings stretching down the avenue in soft blur, a few other shoppers with baskets, the elegant Haussmann buildings forming the backdrop. Warm soft morning light filtering through the plane tree leaves, dappled shadows, shallow depth of field favoring her and the produce. NO visible text, prices, chalkboards, or signs anywhere in the frame. Photorealistic skin texture with morning warmth.",
+      "caption_idea": "Le rituel du samedi matin au marché 🍅🥕 Local, de saison, et toujours ce petit échange avec le maraîcher ✨ #marche #saison #parismatin",
+      "hashtags": [
+        "#marche",
+        "#saison",
+        "#localproduce",
+        "#samedimatin",
+        "#parisien",
+        "#cuisinemaison"
+      ]
+    },
+    {
+      "post_id": "post_14",
+      "situation_slug": "dentiste_salle_attente",
+      "post_type": "everyday_french",
+      "trope": "Salle d'attente du dentiste — feuilletage de magazine",
+      "creative_angle": "Universellement chiant, attente médicale, regard fataliste",
+      "prompt": "Vertical 4:5 Instagram everyday candid lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K soft daylight. {CHARACTER}. She is seated on a beige leather waiting room sofa inside a modern Parisian dental practice waiting room, captured at three-quarter length from slight low angle, her legs neatly crossed at the ankle, an open glossy lifestyle magazine on her lap (the magazine pages showing fashion photography but with NO readable text, headlines, or article titles — purely visual layouts). Her expression: bored fatalistic half-smile, eyebrows softly raised, eyes glazed mid-page-turn, head leaning slightly to the side as if zoning out. She wears a soft beige tailored blazer over a cream silk blouse, slim navy trousers, polished tan loafers, a thin gold chain necklace with a small pearl, oversized black sunglasses pushed up on her head holding her bob in place, a slim dark leather handbag on the sofa beside her. The waiting room around her: minimalist clean Scandinavian-style decor, beige leather sofa with matching armchairs, a low pale wooden coffee table in front of her with neatly fanned magazines (covers blurred and abstracted, no readable text), a tall potted fiddle-leaf fig in a beige ceramic pot in the corner, an abstract beige and cream framed art print on the wall behind her (no text), a glass partition wall to the side leading to the reception area in soft blur, soft warm wooden floor. Soft cool daylight from large windows on her left side, even ambient light, slight diffused shadows, shallow depth of field favoring her face and the magazine. NO visible text, magazine headlines, signs, or labels anywhere in the frame. Photorealistic skin texture with subtle natural tones.",
+      "caption_idea": "L'attente chez le dentiste, qui n'aime pas ça 😅 Heureusement le magazine est toujours rose et brillant ✨ #dentiste #waitingroom #weekday",
+      "hashtags": [
+        "#dentiste",
+        "#waitingroom",
+        "#mood",
+        "#weekday",
+        "#fataliste",
+        "#everyday"
+      ]
+    },
+    {
+      "post_id": "post_15",
+      "situation_slug": "salon_coiffure_casque",
+      "post_type": "everyday_french",
+      "trope": "Salon de coiffure — sous le casque sèche-cheveux",
+      "creative_angle": "Casque sèche-cheveux dôme rétro, image typique de salon, pas de glamour",
+      "prompt": "Vertical 4:5 Instagram everyday lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm salon light. {CHARACTER}. She is seated in a black leather salon styling chair under a vintage chrome dome hair-dryer hood (positioned over her head with the chrome curve visible), captured at three-quarter length from slight angle. Her hair is in foil highlights or hot rollers visible underneath the dome, her face still recognizable with its iconic features. In her hands she holds an open glossy lifestyle magazine, her eyes downcast on the magazine pages (pages showing fashion photography, NO readable text or headlines anywhere). Her expression: relaxed mild boredom, lips slightly pursed, head tilted down, mid-page reading. She wears a black salon protective cape draped over her shoulders, white pearl earrings still visible at her earlobes, her bare collarbone area visible above the cape line. The salon interior: warm honey-toned wooden flooring, two other identical chrome dome hair dryers on stands visible in the background slightly out of focus (other clients in soft blur), sleek black styling stations with mirrors lining one wall (mirror reflections abstracted), polished chrome shelving with neatly arranged amber bottles of hair products (no readable labels or brand names), a tall green potted plant in the corner, exposed Edison bulb chandelier, a black leather sofa for waiting clients in deep background. Warm soft salon lighting from above and the side mirrors, gentle reflective highlights, shallow depth of field favoring her under the dome. NO visible text, brand names, product labels, or signs anywhere in the frame. Photorealistic skin texture, soft warm glow.",
+      "caption_idea": "Mardi après-midi dédié au cheveu 💁‍♀️ Une heure sous le casque, ma méditation préférée 🤍 #coiffeur #mardi #routine",
+      "hashtags": [
+        "#coiffeur",
+        "#routine",
+        "#mardi",
+        "#parisbeauty",
+        "#chevelu",
+        "#meditation"
+      ]
+    },
+    {
+      "post_id": "post_16",
+      "situation_slug": "pressing_recuperation",
+      "post_type": "everyday_french",
+      "trope": "Pressing de quartier — récupération des vêtements",
+      "creative_angle": "Anti-glamour, on récupère les costumes propres, scène 100% banale",
+      "prompt": "Vertical 4:5 Instagram everyday lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K cool ambient light. {CHARACTER}. She stands at the white counter of a small Parisian dry-cleaner shop, captured at three-quarter length from slight angle, both her hands holding the wire hangers of three plastic-wrapped garments (a navy tailored coat under clear plastic, a white silk blouse, a black wool dress) lifted up across her chest. Her expression: composed neutral half-smile, lips closed, eyebrows relaxed, head tilted slightly forward as she examines the garments, mid-pickup moment. She wears a beige raincoat tied at the waist, a soft cream knit turtleneck, slim dark trousers, polished tan ankle boots, a slim leather crossbody handbag, oversized black sunglasses pushed up on her head, simple pearl earrings. The dry-cleaner shop interior: long automated dry-cleaning conveyor visible behind the counter with rows of plastic-wrapped garments hanging on metal rails curving into the back, the conveyor mechanism partially visible, a small white melamine counter in front, a stack of cardboard boxes for dry-cleaning to one side, a brass bell on the counter, white tile flooring, the shop's wide front window in soft blur showing the cobblestone street outside, a small potted plant on a corner shelf. Cool fluorescent ceiling light with a slight greenish tint, slight industrial atmosphere, shallow depth of field with her sharp and the conveyor of clothes softly blurred. NO visible text, tickets, receipts, brand logos, or signs anywhere in the frame. Photorealistic skin texture, even cool tone.",
+      "caption_idea": "Le pressing, c'est ma religion, je ne survis pas une semaine sans 🧥 #pressing #weekday #routine #parisien",
+      "hashtags": [
+        "#pressing",
+        "#routine",
+        "#weekday",
+        "#errands",
+        "#parisien",
+        "#everyday"
+      ]
+    },
+    {
+      "post_id": "post_17",
+      "situation_slug": "tabac_presse_loto",
+      "post_type": "everyday_french",
+      "trope": "Tabac-presse — achat ticket Loto avec mine malicieuse",
+      "creative_angle": "Bourgeoise qui joue au Loto, contraste statut/jeu populaire = comique léger",
+      "prompt": "Vertical 4:5 Instagram everyday candid lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm interior light. {CHARACTER}. She stands at the dark wooden counter of a classic Parisian tabac-presse shop, captured in medium close-up at slight angle. In her right hand, lifted slightly toward her face with a delighted mock-conspiratorial expression, she holds a single fresh white lottery ticket with a colorful printed pattern (rectangular paper ticket — NO readable numbers, words, or text on it, just abstract printed graphic design). Her expression: a mischievous knowing half-smile with a raised eyebrow, eyes sparkling at the camera as if to say 'on tente sa chance', head slightly tilted forward, lips closed in an amused smirk. She wears a tailored beige wool coat open over a black cashmere turtleneck, a slim silver chain necklace, small pearl earrings, oversized black sunglasses pushed up on her head. The tabac interior behind her: dark wood-paneled walls, glass display cases full of different colored small product boxes and packs (no visible text or brand logos), narrow shelves with rows of small bottles, a vintage brass cash register on the counter, a small spinning rack of postcards with abstract images, hanging chains of cigarette lighters in various colors, warm exposed Edison bulb lighting, a small TV screen visible high on the wall showing abstract colors only (no readable text or numbers), the front window with PMU red awnings visible outside (no text). Warm interior amber lighting, slightly retro atmosphere, shallow depth of field favoring her. NO visible text, numbers, brand logos, or signs anywhere in the frame. Photorealistic skin texture with warm glow.",
+      "caption_idea": "Allez, on tente le coup, ça coûte rien d'essayer 🍀 (et si je gagne, je vous offre tous un café) #lotto #tabac #vendredi #mood",
+      "hashtags": [
+        "#tabac",
+        "#lotto",
+        "#vendrediveille",
+        "#chance",
+        "#parisbarcafe",
+        "#funny"
+      ]
+    },
+    {
+      "post_id": "post_18",
+      "situation_slug": "cuisine_perso_poulet_dimanche",
+      "post_type": "everyday_french",
+      "trope": "Cuisine perso — poulet rôti dominical sortant du four",
+      "creative_angle": "Tradition française dominicale, cuisine de famille bourgeoise mais simple",
+      "prompt": "Vertical 4:5 Instagram everyday home lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm afternoon kitchen light. {CHARACTER}. She is in her bourgeois Parisian apartment kitchen, captured at three-quarter length from slight angle, mid-action lifting a roasting pan from the open oven. Her hands wear orange-and-cream patterned oven mitts and grip the heavy enameled cast-iron roasting pan containing a magnificent golden-brown roast chicken on a bed of roasted potatoes, carrots, and lemon halves, steam rising visibly from the dish. Her expression: proud satisfied half-smile, eyebrows lifted in delight, lips slightly parted as if sighing 'voilà', head tilted toward the chicken, eyes appreciative. She wears a soft cream cashmere cardigan, a fitted black silk blouse underneath, dark wool trousers, a simple white linen apron tied at the waist, a thin gold pendant necklace (visible above the apron), small pearl earrings, hair recently styled. The kitchen around her: an elegant but practical Parisian apartment kitchen with cream painted shaker cabinets, a polished white marble countertop with subtle grey veining, the open oven door visible to her side with the orange-warm interior glow, a wooden cutting board with a sharp knife and a half-cut lemon on the counter, a small dish of coarse sea salt, a glass cruet of olive oil, a fresh sprig of thyme, a wooden bowl with a half-eaten salad, a vintage brass faucet at the deep apron-front sink visible in the background, a tall window with sheer cream curtains letting in soft late-morning light. Warm honey-golden afternoon kitchen light streaming through the window, the oven's amber glow creating warm undertones on her face, shallow depth of field with her and the chicken sharp and the kitchen softly blurred. NO visible text, brand labels on appliances or jars, recipe books, or signs anywhere in the frame. Photorealistic skin texture with warm glow.",
+      "caption_idea": "Le poulet rôti dominical, un classique qui ne déçoit jamais 🍗🌿 (la tribu débarque dans 1h !) #cuisinemaison #dimanche #classique",
+      "hashtags": [
+        "#cuisinemaison",
+        "#dimanche",
+        "#pouletroti",
+        "#tradition",
+        "#famille",
+        "#cookingathome"
+      ]
+    },
+    {
+      "post_id": "post_19",
+      "situation_slug": "metro_parisien_banquette",
+      "post_type": "everyday_french",
+      "trope": "Métro parisien — assise sur la banquette",
+      "creative_angle": "Elle prend le métro comme tout le monde, scène d'urbanité ordinaire",
+      "prompt": "Vertical 4:5 Instagram candid everyday photo shot on iPhone 15 Pro Max, ultra-realistic 8K cool fluorescent metro light. {CHARACTER}. She is seated on the iconic dark blue moquette upholstered banquette inside a Parisian metro carriage, captured at three-quarter length from slight angle from across the aisle, ankles neatly crossed. Her slim crocodile-textured handbag rests on her lap, both hands resting elegantly on top of it, her body slightly turned looking out the metro window in profile. Her expression: serene contemplative half-smile, eyes gazing thoughtfully at the dark tunnel rushing past in the window, lips closed and relaxed, head tilted gently. She wears a beige tailored trench coat closed and tied at the waist, a black cashmere turtleneck visible at the collar, slim dark navy trousers, polished black low-heel boots, a thin silk scarf in muted plum loosely knotted at the neck, oversized black sunglasses pushed up on her head, small pearl earrings. The metro carriage: the iconic deep blue patterned moquette upholstery of the seats, the chrome vertical pole between two seat groups visible to her side, a few other passengers in soft blur sitting and standing further down the carriage (one reading, one with headphones, all blurred for privacy), the metro window beside her showing the dark tunnel walls flashing past in motion blur, the cream-colored metal walls of the carriage, the iconic frosted glass interior partition. Cool fluorescent ceiling lighting casting even pale white light, slight motion blur on the tunnel through the window, slight chromatic aberration like an iPhone snap, shallow depth of field favoring her. NO visible text, station signs, brand logos, advertisements, or labels anywhere in the frame. Photorealistic skin texture, even cool tone.",
+      "caption_idea": "Le métro à 14h c'est presque méditatif 🚇 (presque) #metro #paris #parisien #zone1 #urbain",
+      "hashtags": [
+        "#metro",
+        "#paris",
+        "#parisien",
+        "#urbain",
+        "#mood",
+        "#midi"
+      ]
+    },
+    {
+      "post_id": "post_20",
+      "situation_slug": "caisse_monoprix_paiement",
+      "post_type": "everyday_french",
+      "trope": "Caisse Monoprix — paiement carte bancaire avec exaspération discrète",
+      "creative_angle": "Course banale Monoprix, anti-luxe, micro-frustration de la caisse",
+      "prompt": "Vertical 4:5 Instagram candid everyday photo shot on iPhone 15 Pro Max, ultra-realistic 8K cool supermarket light. {CHARACTER}. She is at the checkout counter of a French city-center supermarket, captured at chest-and-shoulders level from slight angle, her right hand inserting a credit card into a black portable card payment terminal held in her left hand, her expression of mild discreet exasperation. Her face: half-smile of polite patience masking light frustration, eyebrows slightly raised, eyes on the card terminal screen (the screen showing only abstract pixels, NO readable text or numbers), lips slightly pursed. She wears a beige raincoat open over a fitted black turtleneck, a slim silk scarf in muted blue tones at the neck, simple pearl earrings, hair freshly styled. On the conveyor belt behind her hand: an array of grocery items moving toward the cashier — a baguette, a bottle of red wine with a plain dark green label (no readable text), a small pot of natural yogurt, a bag of fresh salad leaves, a wedge of cheese in clear deli paper, a small bouquet of fresh herbs, a glass jar of mustard with plain label, a box of chocolates (plain golden box, no logos), a small tin of olive oil. The checkout area around her: a clean modern supermarket checkout with bright fluorescent overhead lighting, the cashier's hands visible in soft blur on the side scanning items, a small screen mounted to the side (no readable display), bagging area below the conveyor with reusable canvas tote bags, the supermarket aisles visible in deep soft blur behind. Cool clean fluorescent light, slight greenish tint typical of supermarkets, shallow depth of field favoring her face and the card terminal. NO visible text, brand names, prices, store logos, receipts, or signage anywhere in the frame. Photorealistic skin texture, even cool tone.",
+      "caption_idea": "Quand le terminal de paiement décide de prendre son temps un mardi soir 😅 #monoprix #courses #weekday #patience",
+      "hashtags": [
+        "#monoprix",
+        "#courses",
+        "#mardisoir",
+        "#dailylife",
+        "#parisstreet",
+        "#mood"
+      ]
+    },
+    {
+      "post_id": "post_21",
+      "situation_slug": "ridicule_chien_pipi_canape",
+      "post_type": "ridiculous_embarrassing",
+      "trope": "Drame domestique — Yorkshire qui a fait pipi sur le canapé",
+      "creative_angle": "Crise domestique en direct, dignité bourgeoise vs accident chien",
+      "prompt": "Vertical 4:5 Instagram candid ridiculous-embarrassing lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm afternoon home light. {CHARACTER}. She is standing in her elegant Parisian apartment living room, captured at three-quarter length from slight angle, mid-disaster, her facial expression a comedic mask of horror and exasperation — eyes wide open, eyebrows lifted high, mouth open in a silent gasp 'oh non Hugo'. Her right hand is raised to her own forehead in classic dramatic-shock pose, her left hand holding a half-unrolled roll of paper towel. In front of her on the cream linen-upholstered designer sofa: a small visible damp wet patch on the sofa cushion (a dark circle), and a tiny innocent-looking Yorkshire terrier puppy seated next to the wet patch wagging its tail, looking up at her with bright eyes and pricked ears, completely unrepentant. Her outfit: an elegant cream cashmere sweater, slim navy wool trousers, polished tan loafers — all impeccable, contrasting the chaos. The living room: a beautiful Parisian apartment living room with parquet floor, oriental Persian rug, the pristine cream sofa with thin gold piping, a low marble coffee table with a half-drunk porcelain teacup, a tall potted fiddle-leaf plant in a brass pot, a framed abstract painting on the wall, a large window with sheer curtains letting in soft afternoon light. Warm soft golden afternoon light, slight motion blur on her raised hand, candid catastrophe-in-progress vibe. NO visible text or labels. Photorealistic skin texture with the rosy flush of light embarrassment.",
+      "caption_idea": "ALERTE CRISE DOMESTIQUE — Hugo a 8 ans et il pense encore que c'est OK 🤦‍♀️🐶 J'arrive plus à le punir, regardez cette tête",
+      "hashtags": [
+        "#dogmom",
+        "#disaster",
+        "#yorkshire",
+        "#oups",
+        "#crisedomestique",
+        "#fail"
+      ]
+    },
+    {
+      "post_id": "post_22",
+      "situation_slug": "ridicule_glissade_flaque_taxi",
+      "post_type": "ridiculous_embarrassing",
+      "trope": "Sortie de taxi sous la pluie — pied dans la flaque, dignité gone",
+      "creative_angle": "Moment de gloire qui tourne au ridicule, splash de flaque sur tenue chic",
+      "prompt": "Vertical 4:5 Instagram candid ridiculous-embarrassing lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K rainy day light. {CHARACTER}. She is in mid-slip stepping out of a black Parisian taxi onto a wet rainy cobblestone street, captured at full length from slight low angle as her right foot lands in a deep puddle creating a visible splash of muddy water exploding upward around her ankle. Her facial expression: pure horror caught mid-realization — eyes wide open, eyebrows shot up, mouth open in a silent 'NON' gasp, head tilted back slightly. Both her arms are flung out to the sides for balance, her elegant beige trench coat flapping open dramatically, her right hand still gripping the door handle of the taxi, her tan leather handbag flying off her shoulder mid-air to the side. She wears: the beige trench, a black cashmere turtleneck underneath, slim navy trousers (now with visible dark wet splash marks across the lower leg), polished black low-heel ankle boots (one foot in the puddle), a silk scarf around her neck slightly displaced. The setting: a wet rainy Paris street at dusk, glistening cobblestones reflecting yellow street-light, the open black taxi door behind her, a typical Haussmann limestone building facade in soft blur with a curved iron balcony, light drizzle still falling visibly captured in the shot, a few raindrops on her hair, the rain creating soft halos around the streetlights. Action-frozen moment, slight motion blur on the splashing water and her arms, candid disaster snapshot energy. NO visible text or signs. Photorealistic skin texture, slightly wet hair strands.",
+      "caption_idea": "Quand tu sors du taxi avec classe et que la flaque dit non 🌧😩 Je ne peux plus sortir le mardi sans accident",
+      "hashtags": [
+        "#fail",
+        "#parispluie",
+        "#oups",
+        "#bigdrama",
+        "#taxi",
+        "#mardiveille"
+      ]
+    },
+    {
+      "post_id": "post_23",
+      "situation_slug": "ridicule_yaourt_chemise_blanche",
+      "post_type": "ridiculous_embarrassing",
+      "trope": "Yaourt nature renversé sur chemise blanche au café",
+      "creative_angle": "Tache spectaculaire blanc sur blanc en pleine matinée, horror silencieux",
+      "prompt": "Vertical 4:5 Instagram candid ridiculous-embarrassing lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K natural café morning light. {CHARACTER}. She is seated at a small marble bistro table on a chic Parisian café terrasse, captured at chest-and-shoulders level, mid-disaster moment. A small white porcelain pot of natural yogurt has just tipped and spilled across the front of her immaculate white silk blouse, a dramatic visible white-on-white smear of creamy yogurt running diagonally from collarbone to mid-chest, a few drops on the marble table. Her facial expression: silent horror in slow motion — eyes very wide and round, eyebrows shot up to her hairline, mouth small and tight in shocked 'O', head tilted forward looking down at the catastrophe. Her right hand is frozen mid-air still holding the empty yogurt pot at an angle, her left hand instinctively raised to half-cover her chest in a 'pourquoi moi' gesture. She wears the white silk blouse (now stained), a slim camel cashmere blazer hung over the chair back, simple pearl earrings, hair perfectly styled. On the table: a tipped-over delicate gold spoon, an espresso cup, a half-eaten croissant on a small plate, a glass of orange juice, a folded white linen napkin (also caught some splatter). The café terrasse: classic Parisian café with marble tables, woven wicker chairs, a striped awning visible above (plain stripes, no text), passers-by in soft blur on the pavement behind, soft golden morning light filtering through the awning. Action-frozen catastrophic moment, slight micro-motion-blur on the dripping yogurt. NO visible text or brand names anywhere. Photorealistic skin texture with the flushed pink of embarrassment.",
+      "caption_idea": "...c'est pas le bon jour pour la chemise blanche 🤍😭 Et bien sûr c'est moi qui ai choisi le yaourt nature ce matin, sympa la mémoire",
+      "hashtags": [
+        "#fail",
+        "#oups",
+        "#mardimatin",
+        "#blancsurblanc",
+        "#disaster",
+        "#prochecornichon"
+      ]
+    },
+    {
+      "post_id": "post_24",
+      "situation_slug": "ridicule_coup_soleil_pelant",
+      "post_type": "ridiculous_embarrassing",
+      "trope": "Coup de soleil rouge tomate — selfie horrifié dans miroir d'hôtel",
+      "creative_angle": "Vacances ratées version Île de Ré, dignité perdue côté peau",
+      "prompt": "Vertical 4:5 Instagram candid ridiculous-embarrassing selfie shot on iPhone 15 Pro Max, ultra-realistic 8K bright bathroom light. {CHARACTER} BUT with a comedic dramatic sunburn applied: bright tomato-red sunburn covering her entire nose and the tops of both cheeks with subtle peeling skin texture (small flakes visible), bright pink across her shoulders and collarbones, sharp tan-line on her chest from a swimsuit straps. She is doing a half-length mirror selfie inside a small white-tiled vacation hotel bathroom, holding her white iPhone in her right hand at chest level aimed at the bathroom mirror. Her facial expression: comedic horror frozen — eyes wide open in dismay, mouth open in a small 'oh non' gasp, eyebrows shot up, the index finger of her left hand gingerly poking at the red tip of her own nose as if testing the damage. She wears a thin white cotton beach robe loosely tied, simple gold hoop earrings. The hotel bathroom: small simple white-tiled walls, a chrome wall-mounted hairdryer holder, a folded white towel on a chrome bar, a basic white pedestal sink with chrome taps, a tube of suntan lotion lying on its side on the sink counter (plain white tube, no readable label or brand name), a damp white bathmat on the floor, a clear shower glass partition partially visible. Bright cold fluorescent ceiling LED light bouncing harshly on the white tiles, slight glare hotspot on the mirror from the iPhone flash, candid amateur snapshot quality with mild motion blur on her hand. NO visible text, brand names, or labels anywhere in the frame. Photorealistic skin texture: the sunburn convincingly red-pink with visible subtle peeling and tan lines.",
+      "caption_idea": "Quand tu oublies de remettre la crème SPF 50 — bonjour la nouvelle peau 😭🍅 La face cachée des vacances",
+      "hashtags": [
+        "#fail",
+        "#sunburn",
+        "#vacances",
+        "#oups",
+        "#coupdesoleil",
+        "#newpeau"
+      ]
+    },
+    {
+      "post_id": "post_25",
+      "situation_slug": "ridicule_glace_tombee_trottoir",
+      "post_type": "ridiculous_embarrassing",
+      "trope": "Glace double-boule effondrée au sol — drame d'enfant en mode adulte",
+      "creative_angle": "Dignité bourgeoise face au cornet de glace tombé, désespoir authentique",
+      "prompt": "Vertical 4:5 Instagram candid ridiculous-embarrassing lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K bright summer afternoon light. {CHARACTER}. She is standing on a sun-drenched Parisian cobblestone street, captured at three-quarter length from a slight low angle. On the cobblestones at her feet: a fully collapsed waffle cone with two scoops of melting ice cream — pistachio green and raspberry pink — splattered onto the stones, the cone broken and tipped over. Her facial expression: pure tragic-comic despair frozen — eyebrows pulled up in the middle in classic 'pourquoi moi', eyes downcast on the disaster on the ground, lips pulled down in a Pierrot pout, head tilted forward in mourning. Both her hands are pressed flat against her own cheeks in the classic 'Home Alone' surprise pose. She wears a cream cotton summer dress with a thin gold belt at the waist, gold strappy sandals, a wide-brimmed straw sun hat hanging by its ribbon down her back, oversized round sunglasses pushed up on her head, a thin gold chain necklace, simple pearl earrings, hair styled. The setting: a sunny narrow cobblestone Parisian side street with limestone Haussmann facades on both sides, a few wrought-iron balconies above, a couple of pedestrians passing in soft blur in the distance who haven't noticed her drama, a small ice-cream truck or shop awning visible far behind in soft blur (plain striped awning, no text), bright summer sun creating sharp shadows from above, the cobblestones glistening from a recent water-cleaning. Sunny harsh midday light with deep cobblestone shadows, the melting ice cream creating small reflective highlights. NO visible text, brand names, or signs anywhere in the frame. Photorealistic skin texture with light summer pink on cheeks.",
+      "caption_idea": "Mes deux boules pistache-framboise sur le bitume 😭 Vie injuste, je commande encore",
+      "hashtags": [
+        "#fail",
+        "#glace",
+        "#desespoir",
+        "#summer",
+        "#oups",
+        "#injustice"
+      ]
+    },
+    {
+      "post_id": "post_26",
+      "situation_slug": "scandaleux_jupe_coincee_collant",
+      "post_type": "scandaleux_embarrassing",
+      "trope": "Sortie WC public — jupe rentrée dans collant, témoin médusé",
+      "creative_angle": "Catastrophe textile classique du dîner mondain, dignité bourgeoise pulvérisée",
+      "prompt": "Vertical 4:5 Instagram candid scandalously embarrassing lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm restaurant interior light. {CHARACTER}. She is exiting the wooden door of a chic Parisian restaurant restroom, captured at full length from a slight rear-three-quarter angle that reveals the catastrophe: the back hem of her elegant cream silk midi-skirt is accidentally completely tucked into the waistband of her sheer nude pantyhose, exposing the full back of her tights and the elegant lace trim of her beige underwear visible through the sheer hosiery. She is completely oblivious — face turned slightly forward and to the side with a serene confident half-smile, eyes glancing down at her phone screen, lips slightly pursed. She wears a fitted ivory silk blouse tucked in (now half-pulled out at the back), the cream silk midi-skirt (catastrophically tucked), her cashmere blazer over the arm holding the phone, sheer nude pantyhose, polished black low-heel pumps, simple pearl earrings. To the side of frame in soft slightly-blurred focus: an elegant fellow restaurant patron — a well-dressed older man in a dark suit — frozen mid-meal at his table, his fork held forward awkwardly, his face an open-mouth shocked stare, eyes wide and locked on the wardrobe disaster, his other hand half-raised as if about to politely warn her but unable to find his voice. The restaurant interior: warm wood-paneled walls, brass sconces casting golden light, white linen tablecloths visible on his table with crystal wine glass, deep emerald banquette seating, soft warm Edison-bulb chandelier. Soft warm restaurant light, slightly off-center framing emphasizing both the obliviousness and the witness. NO visible text, brand names, or signage anywhere in the frame. Photorealistic skin texture; the patron's slightly flushed expression of social agony.",
+      "caption_idea": "Quand tu sors du dîner avec classe et que personne ne te dit rien 😱 (j'ai compris en rentrant chez moi, merci mon mari)",
+      "hashtags": [
+        "#fail",
+        "#scandaleux",
+        "#oups",
+        "#dignity",
+        "#parisrestaurant",
+        "#wardrobemalfunction"
+      ]
+    },
+    {
+      "post_id": "post_27",
+      "situation_slug": "scandaleux_bagage_lingerie_aeroport",
+      "post_type": "scandaleux_embarrassing",
+      "trope": "Bagage qui s'ouvre en plein aéroport — lingerie éparpillée publiquement",
+      "creative_angle": "Cauchemar voyage, intimité exposée à la foule, drame textile dans hall public",
+      "prompt": "Vertical 4:5 Instagram candid scandalously embarrassing photo shot on iPhone 15 Pro Max, ultra-realistic 8K airport ambient light. {CHARACTER}. She is captured at three-quarter length from slight angle in the polished marble baggage-claim hall of a Parisian airport. At her feet on the floor: her open beige hard-shell carry-on suitcase has burst open, its contents scattered dramatically across the polished tile floor — a tangle of lace lingerie in delicate pastels (a cream lace bra, a black silk camisole, a flesh-toned shape-wear bodysuit visible, two pairs of folded silk underwear in cream and rose), a folded pearl-grey silk pyjama set, a small velvet pouch spilling out a few costume jewelry pieces, a roll of compression stockings unfurled, a half-empty travel-size bottle of skincare cream lying on its side, a tube of toothpaste rolled out. Her facial expression: pure crimson-faced mortification — eyes squeezed half-shut, eyebrows knit in agony, mouth slightly open in an inhaled 'Mon Dieu', cheeks flushed bright pink. She is mid-bend forward, her right hand reaching toward the closest piece of lingerie, her left hand instinctively raised to half-cover her own face in shame. Around her in soft slightly-blurred focus: at least three other airport travellers — a man in a suit pulling a roller bag staring openly with a slight smirk, a teenage girl with a phone clearly recording the scene with her phone raised, a middle-aged woman politely averting her gaze with a hand over her mouth in second-hand-embarrassment. Behind her: the airport's polished arrivals hall with brushed-steel columns, the baggage carousel circling slowly with other suitcases, a long line of waiting travellers in soft blur. Even cool airport ceiling fluorescent light, slight glare on the marble floor. NO visible text, airline logos, signs, or brands anywhere in the frame. Photorealistic skin texture, her cheeks flushed with the bright pink of public mortification.",
+      "caption_idea": "Petit déballage public à l'aéroport, dignité 0/10 ⭐ Si vous me croisez aujourd'hui faites comme si vous m'aviez pas vue 🙈🙈🙈",
+      "hashtags": [
+        "#fail",
+        "#scandaleux",
+        "#aeroport",
+        "#oups",
+        "#travelfail",
+        "#mortification"
+      ]
+    },
+    {
+      "post_id": "post_28",
+      "situation_slug": "scandaleux_botox_asymetrique",
+      "post_type": "scandaleux_embarrassing",
+      "trope": "Botox raté — selfie miroir avec sourcil tombé et œil asymétrique",
+      "creative_angle": "Vanité bourgeoise qui se retourne contre elle, asymétrie post-injection visible",
+      "prompt": "Vertical 4:5 Instagram candid scandalously embarrassing close-up selfie shot on iPhone 15 Pro Max, ultra-realistic 8K bright cosmetic-clinic bathroom light. {CHARACTER}, BUT with a comedic obvious botox-asymmetry applied: her right eyebrow is visibly higher than her left (lifted by 1cm), the corner of her left eye droops down slightly, her left upper lip is faintly more swollen than the right, her forehead unnaturally smooth on one side and slightly furrowed on the other, a tiny pinprick red dot visible on each temple. Tight close-up shot of her face from collarbone up, holding her white iPhone in her right hand at chest level for a mirror selfie. Her expression: dawning horror frozen — eyes wide open in shocked disbelief, eyebrows attempting to match-up but failing visibly, mouth slightly open in a soundless 'oh non', her free left hand raised with two fingers pressing against her own asymmetric cheek as if testing whether it's real. The setting (visible in mirror reflection): a clean modern aesthetic clinic bathroom, white tiled walls, a polished chrome sink with a single small white plastic bag of medical supplies sitting on the counter (no readable labels), a mirror with bright vanity bulbs along its top creating clinical white light, a small ice pack lying on the sink edge, a roll of cotton pads, a couple of small unmarked vials. Bright clinical white LED light from above, slight glare hotspot on the mirror from the iPhone flash, candid in-the-moment quality. NO visible text, brand names, signage, or labels anywhere in the frame. Photorealistic skin texture: convincing botox-asymmetry, slight redness around injection sites, the right eyebrow visibly elevated.",
+      "caption_idea": "Quand le médecin dit 'on remet juste un peu' et qu'au final tu rentres avec UN seul sourcil de levé 🙃 J'ai rendez-vous demain matin pour rectification 😭",
+      "hashtags": [
+        "#fail",
+        "#scandaleux",
+        "#botox",
+        "#oups",
+        "#beauty",
+        "#regrets"
+      ]
+    },
+    {
+      "post_id": "post_29",
+      "situation_slug": "scandaleux_salade_dents_selfie",
+      "post_type": "scandaleux_embarrassing",
+      "trope": "Selfie glamour avec énorme feuille verte coincée entre les dents",
+      "creative_angle": "Sourire confiant impeccable mais l'incident textile comique total entre les dents, détectable par tous sauf elle",
+      "prompt": "Vertical 4:5 Instagram candid scandalously embarrassing close-up selfie shot on iPhone 15 Pro Max, ultra-realistic 8K warm restaurant candlelight. {CHARACTER}. Tight close-up shot of her face from neck up, holding her phone at slight low angle for a confident glamour selfie at a candlelit elegant Parisian restaurant table. Her expression: pure radiant confidence — wide bright open-mouthed dazzling smile showing all her top teeth in full glamour-pose, eyes sparkling at the camera, head tilted slightly with self-assured charm, pearl earrings catching the candlelight. BETWEEN her two front upper teeth: a comically large, very visible piece of dark green spinach or basil leaf clearly wedged between them, fresh and unmistakable, that she is completely unaware of. She wears a deep emerald-green silk blouse, a slim gold pendant necklace, perfectly applied makeup, hair freshly styled. The restaurant behind her in soft warm bokeh: warm orange candle flames glowing from a votive candle on her table, a glass of red wine in a crystal glass slightly visible at edge of frame, the deep emerald banquette seating behind her, ornate gilt-framed mirrors on the walls, other diners blurred in the warm darkness, brass chandeliers casting honey-golden light. Warm soft restaurant candlelight, golden bokeh, the smile-confidence at maximum, the spinach-disaster front and center. NO visible text, signs, or brand names anywhere in the frame. Photorealistic skin texture; the green leaf detail SHARP and unmistakable.",
+      "caption_idea": "Date night succès 💚 (PERSONNE ne m'a dit pour le morceau d'épinard, on en parle ?? 😭🥬) Mariés depuis 30 ans pour rien apparemment",
+      "hashtags": [
+        "#fail",
+        "#scandaleux",
+        "#datenight",
+        "#oups",
+        "#noonetoldme",
+        "#salade"
+      ]
+    },
+    {
+      "post_id": "post_30",
+      "situation_slug": "scandaleux_pantalon_coince_cabine",
+      "post_type": "scandaleux_embarrassing",
+      "trope": "Cabine d'essayage — pantalon coincé à mi-cuisses, panique comique",
+      "creative_angle": "Drame textile en cabine, lutte physique avec un pantalon trop petit, dignité en miettes",
+      "prompt": "Vertical 4:5 Instagram candid scandalously embarrassing photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm boutique fitting-room light. {CHARACTER}. She is inside a small fitting room of a high-end Parisian boutique, captured at three-quarter length from slight angle. She is half-stuck in a pair of slim white tailored trousers — they're pulled up only to mid-thigh and absolutely refuse to go higher, the waistband visibly straining and the fabric stretched tight across the hips. Her elegant cream silk blouse is rumpled and half-untucked, sliding off one shoulder. Her facial expression: pure comedic frustrated grimace at the mirror — lips pulled back baring her teeth in effort, eyes squinting tightly with strain, eyebrows knitted, sweat barely visible on her temple, head tilted forward in concentration. Both her hands grip the waistband of the trousers firmly, knuckles white, mid-pull as if trying to defy physics. Her stance: legs slightly apart, knees slightly bent in fighting-stance for leverage. The fitting room around her: a small intimate space with a heavy velvet curtain pulled halfway closed (the curtain in deep emerald green), a tall full-length mirror on the wall directly facing her in which her struggle is reflected, a small wooden bench with a neat folded pile of her discarded coat and her crocodile handbag and a few other clothes hangers with garments tried-and-rejected, soft warm boutique sconce lighting, an ornate gilt-framed wall hook, polished wooden floor. Warm intimate fitting-room lighting, slight intimate-yet-claustrophobic atmosphere, candid catastrophe-in-progress. NO visible text, brand names, price tags, or store logos anywhere in the frame. Photorealistic skin texture, slight reddened cheeks from exertion.",
+      "caption_idea": "POV : tu prends 1 taille mais tu te dis 'je peux la faire passer' 🙃 Spoiler : tu peux pas. (et la vendeuse a frappé deux fois, j'ai dit 'j'arrive' alors que je suis bloquée depuis 12 minutes)",
+      "hashtags": [
+        "#fail",
+        "#scandaleux",
+        "#cabineessayage",
+        "#oups",
+        "#shopping",
+        "#dignity"
+      ]
+    },
+    {
+      "post_id": "test_31",
+      "situation_slug": "boulangerie_baguette",
+      "post_type": "candid_everyday_research",
+      "trope": "buying bread at the local bakery",
+      "creative_angle": "candid amateur snapshot, no makeup glow, ambient fluorescent",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of an everyday afternoon moment, ambient natural daylight mixed with the warm fluorescent ceiling tubes of a small Parisian neighborhood boulangerie. {CHARACTER}. She stands at the counter from a slight three-quarter angle, holding a freshly baked golden baguette in a paper sleeve in her right hand, the other hand digging coins from a small leather coin purse. Her facial expression: focused on counting the change, lips closed and slightly pinched together in concentration, eyes raised to look up softly at the woman behind the counter (who is partially out of frame), a small natural closed-mouth smile beginning at the corners. She wears a charcoal grey wool turtleneck sweater under an unbuttoned beige trench coat, a simple thin gold chain, no jewelry on hands. Background: a modest neighborhood boulangerie, glass display case half-empty showing croissants pain-au-chocolat éclairs, hand-chalked menu board on the wall in slightly smudged white chalk, a basket of more baguettes leaning against the counter, slightly out-of-focus tile floor with crumbs. Composition: candid, slightly imperfect framing as if someone took the photo from the queue behind her without warning, very slight motion blur on the hand counting coins, no studio lighting, no beauty filter, natural skin texture with all the fine lines visible, raw unretouched amateur smartphone aesthetic. Daytime feel, ordinary daily errand, NOT a glamour shot.",
+      "caption_idea": "La routine quotidienne… ✨ #VieParisienne #Boulangerie",
+      "hashtags": [
+        "#Paris",
+        "#Boulangerie",
+        "#Quotidien"
+      ]
+    },
+    {
+      "post_id": "test_32",
+      "situation_slug": "metro_lecture_journal",
+      "post_type": "candid_everyday_research",
+      "trope": "reading a folded newspaper on the Paris metro",
+      "creative_angle": "tired commute snapshot, no glamour, neon underground light",
+      "prompt": "Vertical 4:5 candid amateur smartphone snapshot taken on the Paris metro line during off-peak hours, harsh cold neon overhead lighting, slight ambient grain, unposed. {CHARACTER}. She is seated on a worn plastic two-seat bench facing the camera at slight angle, reading a folded copy of Le Figaro held in both hands at chest level, eyes raised slightly above the paper to glance at the metro map briefly, her chin tucked down. Her expression: lips pressed thin and slightly pursed in mild absentminded concentration, the closed-mouth smile-corners barely perceptible, eyebrows softly relaxed. She wears a navy-blue knee-length wool overcoat over a simple grey turtleneck, a beige cashmere scarf loosely knotted at the neck, an unmatched leather tote bag on the empty seat beside her. Background: graffiti-tagged metro carriage interior with scratched plastic windows, fluorescent ceiling tube half-buzzing, indistinct silhouette of another passenger seated in the next bay, blurred motion of a passing tunnel light through the window, smudged metallic floor. Composition: candid commuter-paparazzi aesthetic, captured at almost-eye-level from a few seats away, mild lens grain, no smoothing, no glamour, raw skin texture and visible 73-year-old face details, tired afternoon vibe. NOT glossy NOT styled NOT influencer aesthetic.",
+      "caption_idea": "Trajet quotidien… 📰 #Métro #Paris",
+      "hashtags": [
+        "#Paris",
+        "#Métro",
+        "#Quotidien"
+      ]
+    },
+    {
+      "post_id": "test_33",
+      "situation_slug": "marche_vegetable_choosing",
+      "post_type": "candid_everyday_research",
+      "trope": "choosing tomatoes at the open-air farmers market",
+      "creative_angle": "Saturday morning errand, modest outfit, natural daylight",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a Saturday morning at an open-air Parisian farmers market under flat overcast natural daylight, no flash, slight grey light. {CHARACTER}. She stands at a vegetable stall from a slight side three-quarter angle, leaning forward gently with one hand resting lightly on a wooden crate of ripe red tomatoes while she carefully picks up a single tomato with her other hand to examine it. Her expression: lips pressed together in a slight thoughtful pinch, the closed-mouth smile barely there, eyes raised softly to look at the vendor across the stall (out of frame), brows softly furrowed in mild concentration. She wears a simple long oatmeal-coloured wool cardigan over a white cotton blouse, faded indigo blue jeans, plain leather flat moccasin shoes, a worn canvas tote bag hanging from her left wrist, no visible jewellery beyond a simple wedding band. Background: a busy bustling Saturday morning farmers market with rows of crates of seasonal vegetables — tomatoes, courgettes, aubergines, lettuces, root vegetables — wooden boards with handwritten chalk price signs (illegibly blurred), out-of-focus shoppers walking in the alley, a vendor in a green apron, partial view of a striped cloth canopy overhead. Composition: candid amateur snapshot, framing slightly off-centre, captured from across the alley as if a passer-by took it, soft natural overcast light, no beauty filter, no smoothing, every fine line and skin texture visible on her 73-year-old face and hands, raw unretouched ordinary Saturday morning. NOT glossy NOT styled NOT magazine aesthetic.",
+      "caption_idea": "Marché du samedi 🍅 #Marché #Quotidien",
+      "hashtags": [
+        "#Paris",
+        "#Marché",
+        "#Tomates"
+      ]
+    },
+    {
+      "post_id": "test_34",
+      "situation_slug": "pharmacie_close_up",
+      "post_type": "candid_everyday_research",
+      "trope": "WORST CASE: close-up frontal at the pharmacy counter — face visible in HD, no escape",
+      "creative_angle": "tight crop frontal mid-shot, harsh fluo light, demonstrates V6 anatomy on toughest pose",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo, tight close-up mid-shot framing from chest-up taken from a slight low angle as if from a phone in someone's pocket, harsh cool overhead fluorescent ceiling tubes of a Parisian Pharmacie Lafayette interior, slight green color cast from the fluo lamps, NO flash, NO studio lighting. {CHARACTER}. She stands directly facing the camera at the pharmacy counter, eyes raised slightly to look at the pharmacist (out of frame above), her face fully visible in three-quarter mid-shot, holding a small white prescription paper in her left hand and a tube of medication in her right, her chin slightly lowered creating a subtle double-jawline-shadow. Her facial expression: lips pinched together in a tight closed-mouth concentrated half-smile with corners pulled horizontally back, gaze direct upward, brows slightly furrowed in mild attention, the long oval shape of her face fully visible with the sculpted hollow under the cheekbones casting a clear shadow-line, the deep nasolabial folds running from nose to mouth corners clearly defined, fine crow's feet radiating from outer eye corners, all real age markers visible. She wears a plain black wool overcoat over a thin white silk blouse buttoned to the neck, no scarf, simple thin gold chain visible at the collarbone. Background: a row of glass-fronted medication cabinets behind the counter packed with white boxes, a green Croix Verte LED neon sign blurred in the deep background, a plastic counter with a small basket of throat lozenges, the partial silhouette of the pharmacist's white coat (without the face) at the right edge. Composition: candid quick smartphone snap, slightly low angle looking up at her, NO beauty filter, NO smoothing, NO retouching, raw harsh fluorescent skin texture exposing every fine line and pore on her 73-year-old skin. NOT magazine NOT Insta-glossy.",
+      "caption_idea": "Petite course routine 💊 #Pharmacie #Quotidien",
+      "hashtags": [
+        "#Pharmacie",
+        "#Paris",
+        "#Quotidien"
+      ]
+    },
+    {
+      "post_id": "test_35",
+      "situation_slug": "tuileries_promener_petit_chien_hiver",
+      "post_type": "candid_everyday_research",
+      "trope": "full body walking small dog in cold winter park",
+      "creative_angle": "wide shot tests slim build + tan + winter natural light",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a cold grey winter afternoon in the Tuileries Garden, flat overcast natural daylight under a low pale sky, no sun, faint frost on the gravel paths. {CHARACTER}. She walks at full body length captured from a slight side three-quarter angle from across the path, holding a thin black leather leash in her gloved right hand attached to a small Cavalier King Charles spaniel trotting at her left side. Her gait: slim narrow upright posture, slight head tilt to the right as she watches the dog, eyes raised softly looking forward and down at the dog, the wispy fringe just visible under her hat. Her expression: lips pressed thin and slightly pursed, the corners pulled horizontally with a tiny downturn at rest, no smile, contemplative. She wears a long camel-coloured cashmere overcoat belted at the waist, a thick cream wool scarf wrapped twice around her neck and chin (partially obscuring the lower face), brown leather gloves, dark fitted wool trousers, a beige wool beret tilted slightly to the side covering most of her hair but the wispy fringe peeks out across her forehead, polished low-heel chestnut leather riding boots. Background: bare leafless plane trees lining the gravel path of the Tuileries, the deep blurred outline of the Louvre's pavilion roofs in the very far background, a few other distant strollers in dark winter coats out of focus, an empty wooden park bench, fallen yellow leaves scattered on the gravel, the silhouette of a stone urn on a pedestal. Composition: full body wide framing slightly off-centre to the right, captured candidly from across the path as if a passing tourist took the photo without warning, slight motion grain, natural overcast soft daylight, no beauty filter, no glamour. NOT a fashion editorial NOT a styled influencer photoshoot.",
+      "caption_idea": "Petite balade 🐶❄️ #Tuileries #Paris",
+      "hashtags": [
+        "#Tuileries",
+        "#Paris",
+        "#Hiver"
+      ]
+    },
+    {
+      "post_id": "test_36",
+      "situation_slug": "cafe_terrasse_espresso_solo",
+      "post_type": "candid_everyday_research",
+      "trope": "alone at a small Parisian café terrasse, late afternoon golden hour, sipping espresso reading novel",
+      "creative_angle": "warm tungsten + golden hour light, profile mid-shot tests cheekbones in flattering directional light",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a small Parisian café terrasse on a quiet weekday late afternoon around 17h30 in autumn, warm directional golden hour sunlight raking from the camera-left at a low angle painting the right side of her face in warm light and casting clear shadows on the left side, ambient warm tungsten lamp glow inside the café visible through the open door behind her, slight golden lens flare. {CHARACTER}. She sits alone at a small round bistrot table on the cobblestone terrasse, captured at three-quarter mid-shot from the front-left side, a small half-empty white porcelain espresso cup on its saucer in front of her, an open paperback novel in French (cover edge visible — Gallimard collection, cream cover with a black title bar) held in her left hand at chest level, her right hand resting on the rim of the espresso cup. Her facial expression: lips closed and slightly pursed in deep absorption, the corners pulled horizontally back with a subtle slight downturn, eyes raised soft from the book to glance at something in the street out of frame, the late golden directional light hitting her cheekbone and revealing the sculpted hollow shadow below it, the deep nasolabial fold visible on the lit side, the wispy fringe glowing soft gold from the rake-light, eyes slightly narrowed against the sun, no smile. She wears a soft cream cashmere turtleneck sweater, slim dark navy wool trousers, a fine vintage gold watch on her left wrist, a thin gold ring, no other jewellery. Background: the partial blue façade of a corner bistro with chalk sandwich-board menu just legible, a typewritten Pernod ad in the window, a tipped-over scooter blurred in the deep distance, a bicycle leaning against the lamppost, an old-style Parisian street sign (illegible), no other people in immediate frame, the deep blurred shape of an empty Haussmannian street. Composition: candid mid-shot framed slightly off-centre, captured from across the terrasse as if a passing pedestrian took it, lens grain visible, natural directional warm afternoon light, no beauty filter, all fine lines and skin texture sharply visible in the directional light. NOT a magazine cover NOT a curated influencer post.",
+      "caption_idea": "Pause lecture ☕📖 #Café #LectureSeule",
+      "hashtags": [
+        "#Paris",
+        "#Café",
+        "#Lecture"
+      ]
+    }
+  ]
+}

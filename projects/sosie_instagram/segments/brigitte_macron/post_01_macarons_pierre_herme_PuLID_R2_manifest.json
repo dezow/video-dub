@@ -1,0 +1,40 @@
+{
+  "post_id": "post_01",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "macarons_pierre_herme",
+  "post_type": "food_lifestyle",
+  "variant": null,
+  "pulid": {
+    "ref_local_path": "projects/sosie_instagram/_pulid_refs/ref2_closer_04_2024.jpg",
+    "ref_filename_in_comfyui_input": "sosie_pulidref_ref2_closer_04_2024.jpg",
+    "pulid_strength": 1.0,
+    "pulid_weights": "pulid_flux2_klein_v2.safetensors"
+  },
+  "reflatent": null,
+  "workflow": "flux2_pulid",
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors",
+    "pulid": "pulid/pulid_flux2_klein_v2.safetensors",
+    "insightface": "insightface/models/antelopev2/*.onnx"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K natural light. {CHARACTER}. She sits at a small white marble bistro table inside a chic classic Parisian café, captured in a medium close-up at slight angle from across the table. In her right hand, lifted near her face with elegant manicured fingers, she holds a single pastel pink raspberry macaron. Her facial expression: a soft delighted half-smile with eyes nearly closed in mock pleasure, lips slightly parted as if about to take a small bite, head tilted gently. On the marble table in front of her: a gold-rimmed white porcelain plate displaying a small pyramid of assorted macarons in pastel tones (pistachio green, raspberry pink, salted caramel, lavender purple, vanilla cream), a tiny espresso cup with gold rim and matching saucer, a crystal water glass, a folded white linen napkin. She wears a soft cream cashmere cardigan over a fitted ivory silk blouse, a slim gold chain necklace with a tiny pearl pendant, small pearl stud earrings. Behind her, slightly out of focus: the warm interior of a classic Parisian café — vintage marble counter with antique brass espresso machine, hanging Edison bulbs casting soft warm glow, deep emerald banquette seating, Belle Époque mirrors with gilded frames, a few blurred patrons. Soft golden afternoon light streams in through a tall café window from camera-left, creating warm honey-toned highlights on her hair and the marble table, gentle shadows. Shallow depth of field with the macarons in sharp focus and the background in creamy bokeh. Slight angled composition, lifestyle aesthetic, curated but candid. NO visible text or signage anywhere in the frame. Photorealistic skin texture with natural fine lines and subtle warm glow.",
+  "character_block": "Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her",
+  "prompt_full": "Vertical 4:5 Instagram lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K natural light. Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her. She sits at a small white marble bistro table inside a chic classic Parisian café, captured in a medium close-up at slight angle from across the table. In her right hand, lifted near her face with elegant manicured fingers, she holds a single pastel pink raspberry macaron. Her facial expression: a soft delighted half-smile with eyes nearly closed in mock pleasure, lips slightly parted as if about to take a small bite, head tilted gently. On the marble table in front of her: a gold-rimmed white porcelain plate displaying a small pyramid of assorted macarons in pastel tones (pistachio green, raspberry pink, salted caramel, lavender purple, vanilla cream), a tiny espresso cup with gold rim and matching saucer, a crystal water glass, a folded white linen napkin. She wears a soft cream cashmere cardigan over a fitted ivory silk blouse, a slim gold chain necklace with a tiny pearl pendant, small pearl stud earrings. Behind her, slightly out of focus: the warm interior of a classic Parisian café — vintage marble counter with antique brass espresso machine, hanging Edison bulbs casting soft warm glow, deep emerald banquette seating, Belle Époque mirrors with gilded frames, a few blurred patrons. Soft golden afternoon light streams in through a tall café window from camera-left, creating warm honey-toned highlights on her hair and the marble table, gentle shadows. Shallow depth of field with the macarons in sharp focus and the background in creamy bokeh. Slight angled composition, lifestyle aesthetic, curated but candid. NO visible text or signage anywhere in the frame. Photorealistic skin texture with natural fine lines and subtle warm glow.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-29T14:16:57",
+  "elapsed_s": 546.9,
+  "output_file": "post_01_macarons_pierre_herme_PuLID_R2_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

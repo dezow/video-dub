@@ -1,0 +1,30 @@
+{
+  "post_id": "post_12",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "pharmacie_comptoir",
+  "post_type": "everyday_french",
+  "variant": null,
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram everyday lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K cool fluorescent ambient light. {CHARACTER}. She stands at the white melamine counter of a classic French neighborhood pharmacie, captured at three-quarter length from slight angle, her hands resting lightly on the counter top, a small white pharmacy paper bag with rolled top placed in front of her. Her expression: patient half-smile waiting for the pharmacist (who is unseen out of frame), head slightly tilted, eyes on the counter. She wears a beige cashmere coat open over a fitted ivory turtleneck sweater, slim dark trousers, low pointed black flats, a slim crocodile-textured handbag hanging from her right shoulder, oversized black sunglasses pushed up on her head holding back the bob, simple pearl earrings. The pharmacie interior: tall white shelving units behind the counter packed with neatly arranged white pharmacy boxes and bottles of various pastel colors (no readable labels, generic packaging), small drawers with brass handles, a glass display case with skincare jars, gleaming white tile floor, a glass partition with the iconic green pharmacy cross visible on the front window outside (no text, just the cross shape), a soft potted green plant on the side counter. Cool clean fluorescent ceiling light with slight green-tinted reflection from the window cross, slight clinical atmosphere, shallow depth of field with her in sharp focus and the shelves softly blurred. NO visible text, brand names, prescription labels, or signs anywhere in the frame. Photorealistic skin texture, even cool tone.",
+  "character_block": "Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her",
+  "prompt_full": "Vertical 4:5 Instagram everyday lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K cool fluorescent ambient light. Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her. She stands at the white melamine counter of a classic French neighborhood pharmacie, captured at three-quarter length from slight angle, her hands resting lightly on the counter top, a small white pharmacy paper bag with rolled top placed in front of her. Her expression: patient half-smile waiting for the pharmacist (who is unseen out of frame), head slightly tilted, eyes on the counter. She wears a beige cashmere coat open over a fitted ivory turtleneck sweater, slim dark trousers, low pointed black flats, a slim crocodile-textured handbag hanging from her right shoulder, oversized black sunglasses pushed up on her head holding back the bob, simple pearl earrings. The pharmacie interior: tall white shelving units behind the counter packed with neatly arranged white pharmacy boxes and bottles of various pastel colors (no readable labels, generic packaging), small drawers with brass handles, a glass display case with skincare jars, gleaming white tile floor, a glass partition with the iconic green pharmacy cross visible on the front window outside (no text, just the cross shape), a soft potted green plant on the side counter. Cool clean fluorescent ceiling light with slight green-tinted reflection from the window cross, slight clinical atmosphere, shallow depth of field with her in sharp focus and the shelves softly blurred. NO visible text, brand names, prescription labels, or signs anywhere in the frame. Photorealistic skin texture, even cool tone.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-28T01:52:28",
+  "elapsed_s": 435.6,
+  "output_file": "post_12_pharmacie_comptoir_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

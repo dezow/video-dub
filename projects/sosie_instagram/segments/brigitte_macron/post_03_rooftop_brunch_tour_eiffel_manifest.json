@@ -1,0 +1,30 @@
+{
+  "post_id": "post_03",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "rooftop_brunch_tour_eiffel",
+  "post_type": "rooftop_lifestyle",
+  "variant": null,
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram brunch photo shot on iPhone 15 Pro Max, ultra-realistic 8K golden-hour light. {CHARACTER}. She is seated at an elegant rooftop terrace in Paris, captured at chest level with the camera angled slightly upward to include the iconic Eiffel Tower in the upper-right background of frame. In her right hand she lifts a delicate champagne flute of mimosa cocktail, light refracting through the orange-gold liquid, just below her chin. Her expression: a knowing half-smile with eyes catching the camera directly, head tilted slightly to the right, a strand of bob hair brushed back behind her ear, calm satisfaction. On the white linen-covered table in front of her: a generous brunch spread — a porcelain plate of Eggs Benedict with rich hollandaise drizzled across, a small basket of warm flaky butter croissants, a glass jar of raspberry jam, a tall slim white coffee carafe, a tiny posy of pink ranunculus in a crystal bud vase. She wears a pale blush silk blouse with a softly tied bow at the neck, slim white tailored trousers, gold drop earrings, a thin tennis bracelet on her right wrist. Behind her: the elegant Parisian rooftop terrace with white-painted iron railings, terracotta pots of olive trees and lavender, the panoramic skyline of Haussmannian zinc roofs stretching to the horizon, the Eiffel Tower clearly visible against the soft dusty-pink dusk sky. Warm golden hour light with long honey shadows, slight lens flare in the upper corner from the setting sun, shallow depth of field with her sharp and the skyline soft. Lifestyle composition, slight diagonal angle, candid raised-glass moment. Photorealistic skin texture with golden warmth on cheeks and forehead.",
+  "character_block": "Brigitte Macron herself, the former First Lady of France, in her exact iconic look — a slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left side of her head, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural makeup, sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick. Her exact recognizable real-life likeness — photo-accurate to how Brigitte Macron actually looks in her press photographs",
+  "prompt_full": "Vertical 4:5 Instagram brunch photo shot on iPhone 15 Pro Max, ultra-realistic 8K golden-hour light. Brigitte Macron herself, the former First Lady of France, in her exact iconic look — a slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left side of her head, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural makeup, sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick. Her exact recognizable real-life likeness — photo-accurate to how Brigitte Macron actually looks in her press photographs. She is seated at an elegant rooftop terrace in Paris, captured at chest level with the camera angled slightly upward to include the iconic Eiffel Tower in the upper-right background of frame. In her right hand she lifts a delicate champagne flute of mimosa cocktail, light refracting through the orange-gold liquid, just below her chin. Her expression: a knowing half-smile with eyes catching the camera directly, head tilted slightly to the right, a strand of bob hair brushed back behind her ear, calm satisfaction. On the white linen-covered table in front of her: a generous brunch spread — a porcelain plate of Eggs Benedict with rich hollandaise drizzled across, a small basket of warm flaky butter croissants, a glass jar of raspberry jam, a tall slim white coffee carafe, a tiny posy of pink ranunculus in a crystal bud vase. She wears a pale blush silk blouse with a softly tied bow at the neck, slim white tailored trousers, gold drop earrings, a thin tennis bracelet on her right wrist. Behind her: the elegant Parisian rooftop terrace with white-painted iron railings, terracotta pots of olive trees and lavender, the panoramic skyline of Haussmannian zinc roofs stretching to the horizon, the Eiffel Tower clearly visible against the soft dusty-pink dusk sky. Warm golden hour light with long honey shadows, slight lens flare in the upper corner from the setting sun, shallow depth of field with her sharp and the skyline soft. Lifestyle composition, slight diagonal angle, candid raised-glass moment. Photorealistic skin texture with golden warmth on cheeks and forehead.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-27T23:52:06",
+  "elapsed_s": 450.7,
+  "output_file": "post_03_rooftop_brunch_tour_eiffel_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

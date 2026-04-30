@@ -1,0 +1,30 @@
+{
+  "post_id": "post_06",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "musee_orsay_devant_monet",
+  "post_type": "culture_lifestyle",
+  "variant": null,
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram cultural lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K soft museum light. {CHARACTER}. She stands in profile contemplating a large Monet impressionist painting (a field of red coquelicots / poppies in soft brushstrokes) inside the grand hall of the Musée d'Orsay in Paris, captured from her side and slightly behind at three-quarter length, the painting filling most of the right side of the frame. Her expression: introspective and quiet, lips slightly parted, eyes intently studying the painting, hands clasped together at waist level, body relaxed but engaged with the artwork. She wears an elegant sand-colored tailored midi-length wool coat over a black silk blouse, slim black tailored trousers, low pointed black flats, a black leather mini-handbag held at her side by its short top handle, a thin gold chain necklace, small pearl earrings. The museum interior: the iconic vaulted glass ceiling of Orsay's main gallery far above, polished beige stone floors, ornate gold-painted columns visible on either side, the famous Belle Époque clock dimly visible in the distant background out of focus, two other museum visitors blurred and silhouetted further down the gallery. Warm soft directional museum lighting from above the Monet painting, gentle shadows, the painting's red poppies vibrating softly with golden tones, ambient cool light from the glass roof. Shallow depth of field with her sharp and the painting slightly soft, contemplative lifestyle composition with negative space, slight diagonal angle following the gallery line. Photorealistic skin texture, no smoothing filter.",
+  "character_block": "Brigitte Macron herself, the former First Lady of France, in her exact iconic look — a slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left side of her head, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural makeup, sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick. Her exact recognizable real-life likeness — photo-accurate to how Brigitte Macron actually looks in her press photographs",
+  "prompt_full": "Vertical 4:5 Instagram cultural lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K soft museum light. Brigitte Macron herself, the former First Lady of France, in her exact iconic look — a slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left side of her head, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural makeup, sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick. Her exact recognizable real-life likeness — photo-accurate to how Brigitte Macron actually looks in her press photographs. She stands in profile contemplating a large Monet impressionist painting (a field of red coquelicots / poppies in soft brushstrokes) inside the grand hall of the Musée d'Orsay in Paris, captured from her side and slightly behind at three-quarter length, the painting filling most of the right side of the frame. Her expression: introspective and quiet, lips slightly parted, eyes intently studying the painting, hands clasped together at waist level, body relaxed but engaged with the artwork. She wears an elegant sand-colored tailored midi-length wool coat over a black silk blouse, slim black tailored trousers, low pointed black flats, a black leather mini-handbag held at her side by its short top handle, a thin gold chain necklace, small pearl earrings. The museum interior: the iconic vaulted glass ceiling of Orsay's main gallery far above, polished beige stone floors, ornate gold-painted columns visible on either side, the famous Belle Époque clock dimly visible in the distant background out of focus, two other museum visitors blurred and silhouetted further down the gallery. Warm soft directional museum lighting from above the Monet painting, gentle shadows, the painting's red poppies vibrating softly with golden tones, ambient cool light from the glass roof. Shallow depth of field with her sharp and the painting slightly soft, contemplative lifestyle composition with negative space, slight diagonal angle following the gallery line. Photorealistic skin texture, no smoothing filter.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-28T00:14:08",
+  "elapsed_s": 432.7,
+  "output_file": "post_06_musee_orsay_devant_monet_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

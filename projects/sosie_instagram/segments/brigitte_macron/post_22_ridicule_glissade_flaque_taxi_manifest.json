@@ -1,0 +1,30 @@
+{
+  "post_id": "post_22",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "ridicule_glissade_flaque_taxi",
+  "post_type": "ridiculous_embarrassing",
+  "variant": null,
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram candid ridiculous-embarrassing lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K rainy day light. {CHARACTER}. She is in mid-slip stepping out of a black Parisian taxi onto a wet rainy cobblestone street, captured at full length from slight low angle as her right foot lands in a deep puddle creating a visible splash of muddy water exploding upward around her ankle. Her facial expression: pure horror caught mid-realization — eyes wide open, eyebrows shot up, mouth open in a silent 'NON' gasp, head tilted back slightly. Both her arms are flung out to the sides for balance, her elegant beige trench coat flapping open dramatically, her right hand still gripping the door handle of the taxi, her tan leather handbag flying off her shoulder mid-air to the side. She wears: the beige trench, a black cashmere turtleneck underneath, slim navy trousers (now with visible dark wet splash marks across the lower leg), polished black low-heel ankle boots (one foot in the puddle), a silk scarf around her neck slightly displaced. The setting: a wet rainy Paris street at dusk, glistening cobblestones reflecting yellow street-light, the open black taxi door behind her, a typical Haussmann limestone building facade in soft blur with a curved iron balcony, light drizzle still falling visibly captured in the shot, a few raindrops on her hair, the rain creating soft halos around the streetlights. Action-frozen moment, slight motion blur on the splashing water and her arms, candid disaster snapshot energy. NO visible text or signs. Photorealistic skin texture, slightly wet hair strands.",
+  "character_block": "Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her",
+  "prompt_full": "Vertical 4:5 Instagram candid ridiculous-embarrassing lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K rainy day light. Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her. She is in mid-slip stepping out of a black Parisian taxi onto a wet rainy cobblestone street, captured at full length from slight low angle as her right foot lands in a deep puddle creating a visible splash of muddy water exploding upward around her ankle. Her facial expression: pure horror caught mid-realization — eyes wide open, eyebrows shot up, mouth open in a silent 'NON' gasp, head tilted back slightly. Both her arms are flung out to the sides for balance, her elegant beige trench coat flapping open dramatically, her right hand still gripping the door handle of the taxi, her tan leather handbag flying off her shoulder mid-air to the side. She wears: the beige trench, a black cashmere turtleneck underneath, slim navy trousers (now with visible dark wet splash marks across the lower leg), polished black low-heel ankle boots (one foot in the puddle), a silk scarf around her neck slightly displaced. The setting: a wet rainy Paris street at dusk, glistening cobblestones reflecting yellow street-light, the open black taxi door behind her, a typical Haussmann limestone building facade in soft blur with a curved iron balcony, light drizzle still falling visibly captured in the shot, a few raindrops on her hair, the rain creating soft halos around the streetlights. Action-frozen moment, slight motion blur on the splashing water and her arms, candid disaster snapshot energy. NO visible text or signs. Photorealistic skin texture, slightly wet hair strands.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-28T11:19:49",
+  "elapsed_s": 486.7,
+  "output_file": "post_22_ridicule_glissade_flaque_taxi_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

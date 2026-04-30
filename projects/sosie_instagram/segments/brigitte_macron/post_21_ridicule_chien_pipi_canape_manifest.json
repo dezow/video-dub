@@ -1,0 +1,30 @@
+{
+  "post_id": "post_21",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "ridicule_chien_pipi_canape",
+  "post_type": "ridiculous_embarrassing",
+  "variant": null,
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram candid ridiculous-embarrassing lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm afternoon home light. {CHARACTER}. She is standing in her elegant Parisian apartment living room, captured at three-quarter length from slight angle, mid-disaster, her facial expression a comedic mask of horror and exasperation — eyes wide open, eyebrows lifted high, mouth open in a silent gasp 'oh non Hugo'. Her right hand is raised to her own forehead in classic dramatic-shock pose, her left hand holding a half-unrolled roll of paper towel. In front of her on the cream linen-upholstered designer sofa: a small visible damp wet patch on the sofa cushion (a dark circle), and a tiny innocent-looking Yorkshire terrier puppy seated next to the wet patch wagging its tail, looking up at her with bright eyes and pricked ears, completely unrepentant. Her outfit: an elegant cream cashmere sweater, slim navy wool trousers, polished tan loafers — all impeccable, contrasting the chaos. The living room: a beautiful Parisian apartment living room with parquet floor, oriental Persian rug, the pristine cream sofa with thin gold piping, a low marble coffee table with a half-drunk porcelain teacup, a tall potted fiddle-leaf plant in a brass pot, a framed abstract painting on the wall, a large window with sheer curtains letting in soft afternoon light. Warm soft golden afternoon light, slight motion blur on her raised hand, candid catastrophe-in-progress vibe. NO visible text or labels. Photorealistic skin texture with the rosy flush of light embarrassment.",
+  "character_block": "Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her",
+  "prompt_full": "Vertical 4:5 Instagram candid ridiculous-embarrassing lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm afternoon home light. Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her. She is standing in her elegant Parisian apartment living room, captured at three-quarter length from slight angle, mid-disaster, her facial expression a comedic mask of horror and exasperation — eyes wide open, eyebrows lifted high, mouth open in a silent gasp 'oh non Hugo'. Her right hand is raised to her own forehead in classic dramatic-shock pose, her left hand holding a half-unrolled roll of paper towel. In front of her on the cream linen-upholstered designer sofa: a small visible damp wet patch on the sofa cushion (a dark circle), and a tiny innocent-looking Yorkshire terrier puppy seated next to the wet patch wagging its tail, looking up at her with bright eyes and pricked ears, completely unrepentant. Her outfit: an elegant cream cashmere sweater, slim navy wool trousers, polished tan loafers — all impeccable, contrasting the chaos. The living room: a beautiful Parisian apartment living room with parquet floor, oriental Persian rug, the pristine cream sofa with thin gold piping, a low marble coffee table with a half-drunk porcelain teacup, a tall potted fiddle-leaf plant in a brass pot, a framed abstract painting on the wall, a large window with sheer curtains letting in soft afternoon light. Warm soft golden afternoon light, slight motion blur on her raised hand, candid catastrophe-in-progress vibe. NO visible text or labels. Photorealistic skin texture with the rosy flush of light embarrassment.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-28T11:11:42",
+  "elapsed_s": 492.7,
+  "output_file": "post_21_ridicule_chien_pipi_canape_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

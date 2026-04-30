@@ -1,0 +1,30 @@
+{
+  "post_id": "post_07",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "luxembourg_automne_chair_iconique",
+  "post_type": "outdoor_cosy",
+  "variant": null,
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram autumn lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K golden afternoon light. {CHARACTER}. She is seated on one of the iconic forest-green metal chairs of the Jardin du Luxembourg in Paris, captured at three-quarter length from slight angle, ankles crossed elegantly. On her lap rests an open hardcover book (a vintage Marguerite Duras novel cover visible at the spine), in her right hand she holds a small ivory ceramic thermos cup of café au lait with a delicate spiral of steam rising, her left hand gently turning a page. Her expression: serene and absorbed in the book, eyes downcast on the page, the corners of her mouth slightly upturned in a private smile, a single strand of bob hair fallen across her cheek. She wears a thick ribbed camel-colored cashmere turtleneck sweater, slim dark wool trousers, polished brown leather loafers, a long burgundy and forest-green plaid wool scarf wrapped twice around her neck, small pearl earrings, a delicate gold ring on her right hand. The setting: the autumn Jardin du Luxembourg with the Senate dome (Palais du Luxembourg) visible in the distant blurred background, scattered orange and amber chestnut leaves on the gravel path at her feet, the famous octagonal central fountain glimpsed beyond, other green metal chairs lined up along the path, a man with a small dog walking far in soft blur, magnificent old chestnut trees with golden foliage above. Warm late October afternoon golden light from the side, dappled shadows from the leaves, shallow depth of field with her sharp and the gardens dreamy. Lifestyle composition, soft autumnal warm color palette of camel, gold, burgundy, forest green. Photorealistic skin texture with warm golden light catching subtle natural lines around her eyes.",
+  "character_block": "Brigitte Macron herself, the former First Lady of France, in her exact iconic look — a slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left side of her head, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural makeup, sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick. Her exact recognizable real-life likeness — photo-accurate to how Brigitte Macron actually looks in her press photographs",
+  "prompt_full": "Vertical 4:5 Instagram autumn lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K golden afternoon light. Brigitte Macron herself, the former First Lady of France, in her exact iconic look — a slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left side of her head, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural makeup, sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick. Her exact recognizable real-life likeness — photo-accurate to how Brigitte Macron actually looks in her press photographs. She is seated on one of the iconic forest-green metal chairs of the Jardin du Luxembourg in Paris, captured at three-quarter length from slight angle, ankles crossed elegantly. On her lap rests an open hardcover book (a vintage Marguerite Duras novel cover visible at the spine), in her right hand she holds a small ivory ceramic thermos cup of café au lait with a delicate spiral of steam rising, her left hand gently turning a page. Her expression: serene and absorbed in the book, eyes downcast on the page, the corners of her mouth slightly upturned in a private smile, a single strand of bob hair fallen across her cheek. She wears a thick ribbed camel-colored cashmere turtleneck sweater, slim dark wool trousers, polished brown leather loafers, a long burgundy and forest-green plaid wool scarf wrapped twice around her neck, small pearl earrings, a delicate gold ring on her right hand. The setting: the autumn Jardin du Luxembourg with the Senate dome (Palais du Luxembourg) visible in the distant blurred background, scattered orange and amber chestnut leaves on the gravel path at her feet, the famous octagonal central fountain glimpsed beyond, other green metal chairs lined up along the path, a man with a small dog walking far in soft blur, magnificent old chestnut trees with golden foliage above. Warm late October afternoon golden light from the side, dappled shadows from the leaves, shallow depth of field with her sharp and the gardens dreamy. Lifestyle composition, soft autumnal warm color palette of camel, gold, burgundy, forest green. Photorealistic skin texture with warm golden light catching subtle natural lines around her eyes.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-28T00:21:57",
+  "elapsed_s": 468.7,
+  "output_file": "post_07_luxembourg_automne_chair_iconique_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

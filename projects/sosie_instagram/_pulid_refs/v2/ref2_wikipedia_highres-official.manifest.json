@@ -1,0 +1,19 @@
+{
+  "ref_id": "v2_ref2",
+  "filename": "ref2_wikipedia_highres-official.png",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Brigitte_Macron_-_June_2025_%28cropped%29.png",
+  "wikipedia_page_url": "https://fr.wikipedia.org/wiki/Brigitte_Macron",
+  "downloaded_at": "2026-04-30T01:04:00Z",
+  "pixel_dimensions": [1409, 1598],
+  "file_size_kb": 2128,
+  "lighting_tag": "natural_diffuse",
+  "expression_tag": "frontal_neutral",
+  "makeup_tag": "natural",
+  "background_tag": "outdoor_neutral",
+  "license": "CC BY 4.0",
+  "copyright_notice": "European Union 2026 — European Commission Audiovisual Service",
+  "capture_event": "2025 UN Ocean Conference, Nice — August 11, 2025 (cropped)",
+  "quality_assessment": "2.25 MP, PNG quasi-loss, portrait frontal cadré serré, visage ~50% — TIER-1 qualité, conforme aux critères v2 README",
+  "test_jobs": [],
+  "notes": "Excellent candidat pour PuLID single-ref ET pour RefLatent. Source officielle Commission Européenne, image récente (08/2025), proche de l'apparence actuelle. À utiliser comme ref principale pour le matrix v2."
+}

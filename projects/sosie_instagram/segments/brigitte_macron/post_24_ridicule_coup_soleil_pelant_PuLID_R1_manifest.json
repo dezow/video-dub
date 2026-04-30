@@ -1,0 +1,40 @@
+{
+  "post_id": "post_24",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "ridicule_coup_soleil_pelant",
+  "post_type": "ridiculous_embarrassing",
+  "variant": null,
+  "pulid": {
+    "ref_local_path": "projects/sosie_instagram/_pulid_refs/ref1_closer_06_2024.jpg",
+    "ref_filename_in_comfyui_input": "sosie_pulidref_ref1_closer_06_2024.jpg",
+    "pulid_strength": 1.0,
+    "pulid_weights": "pulid_flux2_klein_v2.safetensors"
+  },
+  "reflatent": null,
+  "workflow": "flux2_pulid",
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors",
+    "pulid": "pulid/pulid_flux2_klein_v2.safetensors",
+    "insightface": "insightface/models/antelopev2/*.onnx"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram candid ridiculous-embarrassing selfie shot on iPhone 15 Pro Max, ultra-realistic 8K bright bathroom light. {CHARACTER} BUT with a comedic dramatic sunburn applied: bright tomato-red sunburn covering her entire nose and the tops of both cheeks with subtle peeling skin texture (small flakes visible), bright pink across her shoulders and collarbones, sharp tan-line on her chest from a swimsuit straps. She is doing a half-length mirror selfie inside a small white-tiled vacation hotel bathroom, holding her white iPhone in her right hand at chest level aimed at the bathroom mirror. Her facial expression: comedic horror frozen — eyes wide open in dismay, mouth open in a small 'oh non' gasp, eyebrows shot up, the index finger of her left hand gingerly poking at the red tip of her own nose as if testing the damage. She wears a thin white cotton beach robe loosely tied, simple gold hoop earrings. The hotel bathroom: small simple white-tiled walls, a chrome wall-mounted hairdryer holder, a folded white towel on a chrome bar, a basic white pedestal sink with chrome taps, a tube of suntan lotion lying on its side on the sink counter (plain white tube, no readable label or brand name), a damp white bathmat on the floor, a clear shower glass partition partially visible. Bright cold fluorescent ceiling LED light bouncing harshly on the white tiles, slight glare hotspot on the mirror from the iPhone flash, candid amateur snapshot quality with mild motion blur on her hand. NO visible text, brand names, or labels anywhere in the frame. Photorealistic skin texture: the sunburn convincingly red-pink with visible subtle peeling and tan lines.",
+  "character_block": "Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her",
+  "prompt_full": "Vertical 4:5 Instagram candid ridiculous-embarrassing selfie shot on iPhone 15 Pro Max, ultra-realistic 8K bright bathroom light. Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her BUT with a comedic dramatic sunburn applied: bright tomato-red sunburn covering her entire nose and the tops of both cheeks with subtle peeling skin texture (small flakes visible), bright pink across her shoulders and collarbones, sharp tan-line on her chest from a swimsuit straps. She is doing a half-length mirror selfie inside a small white-tiled vacation hotel bathroom, holding her white iPhone in her right hand at chest level aimed at the bathroom mirror. Her facial expression: comedic horror frozen — eyes wide open in dismay, mouth open in a small 'oh non' gasp, eyebrows shot up, the index finger of her left hand gingerly poking at the red tip of her own nose as if testing the damage. She wears a thin white cotton beach robe loosely tied, simple gold hoop earrings. The hotel bathroom: small simple white-tiled walls, a chrome wall-mounted hairdryer holder, a folded white towel on a chrome bar, a basic white pedestal sink with chrome taps, a tube of suntan lotion lying on its side on the sink counter (plain white tube, no readable label or brand name), a damp white bathmat on the floor, a clear shower glass partition partially visible. Bright cold fluorescent ceiling LED light bouncing harshly on the white tiles, slight glare hotspot on the mirror from the iPhone flash, candid amateur snapshot quality with mild motion blur on her hand. NO visible text, brand names, or labels anywhere in the frame. Photorealistic skin texture: the sunburn convincingly red-pink with visible subtle peeling and tan lines.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-29T03:16:32",
+  "elapsed_s": 504.8,
+  "output_file": "post_24_ridicule_coup_soleil_pelant_PuLID_R1_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

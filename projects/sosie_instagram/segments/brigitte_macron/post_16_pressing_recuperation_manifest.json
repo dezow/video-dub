@@ -1,0 +1,30 @@
+{
+  "post_id": "post_16",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "pressing_recuperation",
+  "post_type": "everyday_french",
+  "variant": null,
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram everyday lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K cool ambient light. {CHARACTER}. She stands at the white counter of a small Parisian dry-cleaner shop, captured at three-quarter length from slight angle, both her hands holding the wire hangers of three plastic-wrapped garments (a navy tailored coat under clear plastic, a white silk blouse, a black wool dress) lifted up across her chest. Her expression: composed neutral half-smile, lips closed, eyebrows relaxed, head tilted slightly forward as she examines the garments, mid-pickup moment. She wears a beige raincoat tied at the waist, a soft cream knit turtleneck, slim dark trousers, polished tan ankle boots, a slim leather crossbody handbag, oversized black sunglasses pushed up on her head, simple pearl earrings. The dry-cleaner shop interior: long automated dry-cleaning conveyor visible behind the counter with rows of plastic-wrapped garments hanging on metal rails curving into the back, the conveyor mechanism partially visible, a small white melamine counter in front, a stack of cardboard boxes for dry-cleaning to one side, a brass bell on the counter, white tile flooring, the shop's wide front window in soft blur showing the cobblestone street outside, a small potted plant on a corner shelf. Cool fluorescent ceiling light with a slight greenish tint, slight industrial atmosphere, shallow depth of field with her sharp and the conveyor of clothes softly blurred. NO visible text, tickets, receipts, brand logos, or signs anywhere in the frame. Photorealistic skin texture, even cool tone.",
+  "character_block": "Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her",
+  "prompt_full": "Vertical 4:5 Instagram everyday lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K cool ambient light. Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her. She stands at the white counter of a small Parisian dry-cleaner shop, captured at three-quarter length from slight angle, both her hands holding the wire hangers of three plastic-wrapped garments (a navy tailored coat under clear plastic, a white silk blouse, a black wool dress) lifted up across her chest. Her expression: composed neutral half-smile, lips closed, eyebrows relaxed, head tilted slightly forward as she examines the garments, mid-pickup moment. She wears a beige raincoat tied at the waist, a soft cream knit turtleneck, slim dark trousers, polished tan ankle boots, a slim leather crossbody handbag, oversized black sunglasses pushed up on her head, simple pearl earrings. The dry-cleaner shop interior: long automated dry-cleaning conveyor visible behind the counter with rows of plastic-wrapped garments hanging on metal rails curving into the back, the conveyor mechanism partially visible, a small white melamine counter in front, a stack of cardboard boxes for dry-cleaning to one side, a brass bell on the counter, white tile flooring, the shop's wide front window in soft blur showing the cobblestone street outside, a small potted plant on a corner shelf. Cool fluorescent ceiling light with a slight greenish tint, slight industrial atmosphere, shallow depth of field with her sharp and the conveyor of clothes softly blurred. NO visible text, tickets, receipts, brand logos, or signs anywhere in the frame. Photorealistic skin texture, even cool tone.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-28T02:21:35",
+  "elapsed_s": 444.6,
+  "output_file": "post_16_pressing_recuperation_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}

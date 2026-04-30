@@ -1,0 +1,40 @@
+{
+  "post_id": "post_18",
+  "personality_id": "brigitte_macron",
+  "situation_slug": "cuisine_perso_poulet_dimanche",
+  "post_type": "everyday_french",
+  "variant": null,
+  "pulid": {
+    "ref_local_path": "projects/sosie_instagram/_pulid_refs/ref2_closer_04_2024.jpg",
+    "ref_filename_in_comfyui_input": "sosie_pulidref_ref2_closer_04_2024.jpg",
+    "pulid_strength": 1.0,
+    "pulid_weights": "pulid_flux2_klein_v2.safetensors"
+  },
+  "reflatent": null,
+  "workflow": "flux2_pulid",
+  "model": "flux2_dev_fp8mixed",
+  "model_files": {
+    "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
+    "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
+    "vae": "vae/flux2-vae.safetensors",
+    "pulid": "pulid/pulid_flux2_klein_v2.safetensors",
+    "insightface": "insightface/models/antelopev2/*.onnx"
+  },
+  "resolution": [
+    1080,
+    1352
+  ],
+  "seed": 9090,
+  "steps": 28,
+  "cfg": 3.5,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "prompt_template": "Vertical 4:5 Instagram everyday home lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm afternoon kitchen light. {CHARACTER}. She is in her bourgeois Parisian apartment kitchen, captured at three-quarter length from slight angle, mid-action lifting a roasting pan from the open oven. Her hands wear orange-and-cream patterned oven mitts and grip the heavy enameled cast-iron roasting pan containing a magnificent golden-brown roast chicken on a bed of roasted potatoes, carrots, and lemon halves, steam rising visibly from the dish. Her expression: proud satisfied half-smile, eyebrows lifted in delight, lips slightly parted as if sighing 'voilà', head tilted toward the chicken, eyes appreciative. She wears a soft cream cashmere cardigan, a fitted black silk blouse underneath, dark wool trousers, a simple white linen apron tied at the waist, a thin gold pendant necklace (visible above the apron), small pearl earrings, hair recently styled. The kitchen around her: an elegant but practical Parisian apartment kitchen with cream painted shaker cabinets, a polished white marble countertop with subtle grey veining, the open oven door visible to her side with the orange-warm interior glow, a wooden cutting board with a sharp knife and a half-cut lemon on the counter, a small dish of coarse sea salt, a glass cruet of olive oil, a fresh sprig of thyme, a wooden bowl with a half-eaten salad, a vintage brass faucet at the deep apron-front sink visible in the background, a tall window with sheer cream curtains letting in soft late-morning light. Warm honey-golden afternoon kitchen light streaming through the window, the oven's amber glow creating warm undertones on her face, shallow depth of field with her and the chicken sharp and the kitchen softly blurred. NO visible text, brand labels on appliances or jars, recipe books, or signs anywhere in the frame. Photorealistic skin texture with warm glow.",
+  "character_block": "Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her",
+  "prompt_full": "Vertical 4:5 Instagram everyday home lifestyle photo shot on iPhone 15 Pro Max, ultra-realistic 8K warm afternoon kitchen light. Brigitte Macron, the wife of French President Emmanuel Macron and former First Lady of France, in her exact iconic real-life appearance — Madame Brigitte Macron herself, slim French woman in her early 70s, signature platinum-blonde sleek straight chin-length bob with a deep clean side parting on the left, hair smoothly tucked behind both ears revealing the entire forehead from hairline to eyebrows, no fringe of any kind across the brow, piercing icy blue eyes with subtle natural eye makeup, very sharp prominent high angular cheekbones, defined slim aristocratic jawline, very slim petite athletic build, lightly tanned Mediterranean complexion, signature subtle nude lipstick, elegant first-lady poise. Photo-accurate to her real-life public appearances at the Élysée Palace and press events. This is Brigitte Macron, not someone else who looks like her. She is in her bourgeois Parisian apartment kitchen, captured at three-quarter length from slight angle, mid-action lifting a roasting pan from the open oven. Her hands wear orange-and-cream patterned oven mitts and grip the heavy enameled cast-iron roasting pan containing a magnificent golden-brown roast chicken on a bed of roasted potatoes, carrots, and lemon halves, steam rising visibly from the dish. Her expression: proud satisfied half-smile, eyebrows lifted in delight, lips slightly parted as if sighing 'voilà', head tilted toward the chicken, eyes appreciative. She wears a soft cream cashmere cardigan, a fitted black silk blouse underneath, dark wool trousers, a simple white linen apron tied at the waist, a thin gold pendant necklace (visible above the apron), small pearl earrings, hair recently styled. The kitchen around her: an elegant but practical Parisian apartment kitchen with cream painted shaker cabinets, a polished white marble countertop with subtle grey veining, the open oven door visible to her side with the orange-warm interior glow, a wooden cutting board with a sharp knife and a half-cut lemon on the counter, a small dish of coarse sea salt, a glass cruet of olive oil, a fresh sprig of thyme, a wooden bowl with a half-eaten salad, a vintage brass faucet at the deep apron-front sink visible in the background, a tall window with sheer cream curtains letting in soft late-morning light. Warm honey-golden afternoon kitchen light streaming through the window, the oven's amber glow creating warm undertones on her face, shallow depth of field with her and the chicken sharp and the kitchen softly blurred. NO visible text, brand labels on appliances or jars, recipe books, or signs anywhere in the frame. Photorealistic skin texture with warm glow.",
+  "negative_prompt": "deepfake of the real Brigitte Macron, exact replica of any specific living person, official portrait, presidential first lady portrait, formal stage event, podium, magazine editorial, glamour beauty shot, perfect retouched skin, plastic skin, smooth filter, runway pose, fashion magazine, cover photo, official press photograph",
+  "generated_at": "2026-04-29T14:24:55",
+  "elapsed_s": 477.7,
+  "output_file": "post_18_cuisine_perso_poulet_dimanche_PuLID_R2_F.png",
+  "comfyui_workflow_node_id_image": "8"
+}
