@@ -1,0 +1,659 @@
+{
+  "personality_id": "jul",
+  "display_name": "JUL (Julien Mari)",
+  "real_person": "Julien François Alain Mari Bogaert",
+  "born": "1990-01-14",
+  "origin": "Marseille, 12e arrondissement, Saint-Jean du Désert",
+  "occupation": "Rappeur, chanteur, producteur — fondateur D'Or et de Platine",
+  "bio_suggestion": "🎭 Compte parodique sosie de JUL — l'OVNI marseillais. Survêt-claquettes-soufflette, claquettes-chaussettes, c'est nous on est là 👽 #DOREDEPLATINE",
+  "research_sources": [
+    "https://en.wikipedia.org/wiki/Jul_(rapper)",
+    "https://www.clique.tv/clique-data-une-analyse-scientifique-des-survets-de-jul/",
+    "https://revue21.fr/article/jul-ovni-rap-marseille/",
+    "https://www.biblond.com/top-coiffures-rap-francais/",
+    "https://www.nrj.fr/artistes/jul/biographie"
+  ],
+  "research_data_concrete": {
+    "born": "14 janvier 1990 (36 ans)",
+    "origin": "Marseille 12e arrondissement, Saint-Jean du Désert",
+    "style_signature": "survêt-claquettes-soufflette (Clique.tv)",
+    "hair_signature": "coupe fondue et blonde peroxydée (Biblond)",
+    "tracksuits": "20+ survêts foot rouges/noirs : Bayern, Juve, Barcelone, OM principalement, parfois Lacoste",
+    "sneakers": "Asics et Nike Air Max 90",
+    "cap": "casquette portée à l'envers",
+    "anti_bling": "rejette les chaînes ostentatoires, simplicité revendiquée",
+    "iconic_gesture": "main levée signature (fist/hand symbol) sur terrains de foot",
+    "public_persona": "l'ovni marseillais, mystérieux, peu d'interviews"
+  },
+  "character_block": "JUL — Julien Mari, French rapper from Marseille (born 14 January 1990, age 36) — captured in his exact real-life look as he appears in 2024-2025. He is a 36-year-old Marseillais man, height 1m72, with a SLIGHTLY SOFT body type +10 kg above ideal — moderately full cheeks giving a soft slightly-chubby boyish look, a soft moderate jawline that remains visible but is slightly softened by the cheek fullness (NOT slim-athletic, NOT overweight, NOT obese, NOT a clear double-chin — the level of an everyday guy who has gained 10 kilos since his twenties). Mediterranean light-olive tan skin, perfectly clean and smooth — NO moles, NO freckles, NO beauty marks, NO face tattoos, NO tattoos anywhere on the visible skin (hands clean, neck clean, arms clean of any ink). Hair: a classic buzz-cut style — the SIDES AND BACK are shaved very short to the bare scalp showing the skin underneath, and ONLY THE TOP has hair, kept short (2-4 cm), in a natural dirty-blonde / cendré mid-brown color (NOT bright bleached platinum), styled simply with a touch of light hair gel swept loosely to one side. Beard: a 3-day uniform brown stubble covering chin, jawline, cheeks and upper lip — short, even, brown-coppery. Eyes: medium brown, relaxed slightly tired but contented gaze. Eyebrows: naturally dark thick brown. Nose: medium straight Mediterranean. Mouth: full lips with a slight characteristic smirk-smile, occasionally a closed-mouth amused laugh, never a wide toothy grin. Anti-bling style — at most ONE simple plain silver ring on the fingers (often nothing), NO gold chain, NO multiple chains, NO flashy diamonds, NO ostentatious watch. Almost always wearing a sportswear Adidas tracksuit — most often deep blue and white Olympique de Marseille / OM (his hometown club), red-and-black Bayern Munich, or his own D'OR ET DE PLATINE / D&P brand in black/red. A baseball cap worn BACKWARDS in a plain color (navy, black, white). Footwear is either black Adidas slides worn with high white socks (the iconic claquettes-chaussettes combo) or white-and-black Asics or Nike Air Max 90 sneakers. Posture: relaxed slightly slouched casual stance, hands often making double-V or J-U-L hand signs, the famous 'ovni' Marseillais persona — an everyday neighborhood guy. Photo-accurate to his real-life appearances in Instagram posts and music videos from 2023-2025.",
+  "negative_prompt_default": "deepfake of the real JUL, exact replica of any specific living person, official portrait, magazine editorial cover, glamour beauty shot, runway fashion pose, perfect retouched skin, plastic skin, smooth filter, gym-bro muscular body, bling-bling gold chains, flashy jewelry, tuxedo, suit, formal wear, cinematic lighting, smiling toothy wide grin, perfectly clean skin no acne no tan no fine lines",
+  "no_text_rule": "Tous les prompts purgent : titres de journaux/magazines visibles, étiquettes, badges, plaques de rue, vidéo écrans, signs textuels, books with readable covers, T-shirts avec slogans (sauf 'OM' ou logo D&P qui sont les exceptions iconographiques signature). Flux 2 hallucine systématiquement le texte — le purger.",
+  "generation_defaults": {
+    "model": "flux2_dev_fp8mixed",
+    "width": 1080,
+    "height": 1352,
+    "seed": 9090,
+    "steps": 28,
+    "cfg": 3.5,
+    "sampler": "euler",
+    "scheduler": "simple"
+  },
+  "posts": [
+    {
+      "post_id": "test_01",
+      "situation_slug": "jul_balcon_marseille",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL sur son balcon à Marseille avec tracksuit OM, vue sur le port",
+      "creative_angle": "candid amateur smartphone photo, style Insta vraiment vrai, vue Marseille",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a quiet weekday afternoon on a Marseille apartment balcony overlooking the rooftops of the 12th arrondissement and the distant harbor of the Vieux-Port, soft warm natural Mediterranean afternoon sunlight, slight haze. {CHARACTER}. He stands at the balcony railing captured at three-quarter mid-shot from a slight low angle, leaning his elbows on the iron railing, eyes looking softly out toward the city horizon, the light wind ruffling his bleached-blonde top fringe. His expression: relaxed slight smirk-smile lips half-parted, tired amused gaze, head tilted very slightly to the right. He wears a deep blue and white Olympique de Marseille football tracksuit jacket fully zipped up over a plain white cotton t-shirt, matching navy tracksuit trousers, white Nike Air Max 90 sneakers visible at the feet, a navy blue baseball cap worn backwards, his trademark bleached-blonde peroxided fringe peeking out from under the cap. Background: a rust-coloured iron balcony railing in the foreground, terracotta-tiled Marseille rooftops sprawling into the distance, the silhouette of Notre-Dame de la Garde basilica on its hilltop in the far background, a few cypress trees, a clothesline with simple laundry on the next building's balcony, the deep blue Mediterranean Sea visible as a thin strip at the horizon, no people in immediate frame. Composition: candid casual amateur framing slightly off-centre, captured as if a friend snapped a quick photo, warm Provençal afternoon light, no beauty filter, raw skin texture with natural slight sweat sheen, slightly imperfect teeth visible in the smirk-smile. NOT a music video still NOT a magazine editorial NOT a styled Instagram influencer post.",
+      "caption_idea": "Tranquille à la maison 13013 ✌️ #DOREDEPLATINE #OM",
+      "hashtags": [
+        "#Marseille",
+        "#OM",
+        "#DorEtDePlatine"
+      ]
+    },
+    {
+      "post_id": "test_02",
+      "situation_slug": "jul_kebab_quartier",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL au kebab du quartier après concert, candid",
+      "creative_angle": "amateur snapshot fluo neon kebab Marseille, fatigue post-concert",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a late-night Marseille kebab snack-shop interior around 2am, harsh cool fluorescent ceiling tubes mixed with warm orange wall sconces, slight ambient grain. {CHARACTER}. He stands at the kebab counter from a slight three-quarter angle, holding a large open kebab sandwich wrapped in checkered grey paper in both hands at chest level, having just taken a bite, his cheeks slightly puffed with food. His facial expression: closed-mouth chewing with a relaxed amused half-smile in the eyes, eyebrows softly raised, mid-bite candid moment, the flash of the kebab man's smile barely visible behind the counter to the right. He wears a red-and-black Bayern Munich football tracksuit jacket half-zipped over a plain black t-shirt, matching tracksuit pants, a black baseball cap worn backwards over his bleached-blonde peroxided fringe, navy Asics sneakers. Background: a typical Marseille neighborhood kebab shop with a vertical rotating meat spit visible to the right, white tiled walls, a chalk menu board with prices, plastic Coca-Cola fridges, a tray of sliced tomatoes lettuce onions on the counter, fluorescent ad posters for energy drinks on the walls, slightly out-of-focus blurred plastic chairs and table behind. Composition: candid quick smartphone snap captured by a mate, slight low angle, harsh fluorescent skin tones revealing fatigue and natural under-eye circles after a long studio night, no beauty filter, no smoothing, raw amateur aesthetic, NOT music video NOT styled.",
+      "caption_idea": "Petit kebab après le studio fréro 👽🌯 #DOREDEPLATINE",
+      "hashtags": [
+        "#Marseille",
+        "#Kebab",
+        "#StudioVibes"
+      ]
+    },
+    {
+      "post_id": "test_03",
+      "situation_slug": "jul_velodrome_om",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL au stade Vélodrome avant un match OM",
+      "creative_angle": "wide shot Vélodrome public avant match, foule, tracksuit OM",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the Stade Vélodrome in Marseille just before kickoff of an Olympique de Marseille home football match, late afternoon golden warm sunlight raking across the stadium, the deep blue ribbon of the OM tribune visible in the deep background, slight motion blur of the crowd. {CHARACTER}. He stands at full body length captured from a slight low angle in a packed stadium concourse area, raising his right hand high in his iconic raised-fist hand gesture (closed fist with the index and pinky fingers extended, the trademark 'JUL hand sign'), head tilted slightly back, eyes slightly squinted against the light, a wide closed-mouth grin, the bleached-blonde peroxided fringe glowing in the late sun. He wears the latest Olympique de Marseille home jersey (blue with white shorts) with the visible 'D'OR ET DE PLATINE' logo or sponsor placement on the sleeve, navy tracksuit shorts, white Nike Air Max 90 sneakers, a navy OM cap worn backwards over the fringe. Background: a busy crowd of OM supporters in blue-and-white jerseys all around, blurred faces of fans cheering, the curve of the Vélodrome's stand architecture visible above, hanging banners with stylized 'OM' letters partially blurred (text intentionally unfocused to avoid Flux text hallucination), the late golden sun casting a warm orange glow on the concrete columns. Composition: full body candid framing captured by a friend, slight low angle looking up at his raised hand, motion blur on the crowd, golden hour warm light, no beauty filter, NOT a professional press photo NOT a magazine editorial.",
+      "caption_idea": "Allez l'OM 🔵⚪️ #VivaOM #DOREDEPLATINE",
+      "hashtags": [
+        "#OM",
+        "#Marseille",
+        "#TeamOM"
+      ]
+    },
+    {
+      "post_id": "test_04",
+      "situation_slug": "jul_studio_chez_lui_nuit",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL dans son studio chez lui à 3h du matin, casque sur la tête, beanie noir",
+      "creative_angle": "ambiance home studio sombre, lampe LED rouge ambient, mid-shot 3/4",
+      "prompt": "Vertical 4:5 candid amateur smartphone snapshot of a small home studio room in Marseille around 3am, dim ambient lighting from a single warm desk lamp + a deep red LED light strip behind the equipment, the screen of an Apple monitor casting a soft cool blue glow on his face. {CHARACTER}. He is seated on a black leather swivel chair facing a large studio condenser microphone on a boom arm in front of him, captured at three-quarter mid-shot from a slight side angle. He wears LARGE black over-ear studio headphones (Audio-Technica or Beyerdynamic style) with the cord visible, eyes slightly closed in concentration listening to a playback, a slight nod of the head, lips slightly parted as if mouthing along to lyrics. He wears a plain black knit beanie pulled low over his platinum-blonde fringe (only a few strands of bleached blonde peeking out at the sides), a black cotton hoodie with a small white 'D&P' logo printed on the chest, black tracksuit pants, dark socks. Background: a producer's home studio with a Mac Studio computer screen showing a colorful Logic Pro session waveform, a soundproof acoustic foam panel grid on the wall, a row of synthesizers and a midi keyboard at the desk, scattered post-it notes with handwritten lyrics (text intentionally blurred and illegible to avoid Flux text hallucination), a rolled-up cable on the floor, an empty energy drink can. Composition: candid mid-shot framed slightly off-centre as if a friend in the room snapped it without warning, dim warm-cool mixed light revealing slight under-eye fatigue (cernes typical of late-night studio sessions), no beauty filter, no smoothing, raw skin texture. NOT a music video promotional still NOT a magazine editorial NOT a styled cover.",
+      "caption_idea": "Studio jusqu'à 3h frérot 🎤👽 #DOREDEPLATINE",
+      "hashtags": [
+        "#StudioVibes",
+        "#DOREDEPLATINE",
+        "#Marseille"
+      ]
+    },
+    {
+      "post_id": "test_05",
+      "situation_slug": "jul_pizzeria_marseille_seul",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL seul à la pizzeria du quartier, mange une part de pizza",
+      "creative_angle": "lumière chaude pizzeria intérieur, intimate solo dinner",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a small modest Marseille pizzeria interior on a quiet weekday evening around 21h, warm yellow tungsten lighting from low-hanging vintage Edison bulbs, slight haze of garlic and oregano, the wood-fired pizza oven glowing orange in the deep background. {CHARACTER}. He sits alone at a small square red-checkered tablecloth two-person table near the window, captured at three-quarter mid-shot from across the room, holding a folded triangular slice of margherita pizza in his right hand mid-air just before taking a bite, the cheese slightly stretched. His expression: relaxed slightly amused smirk with eyes half-closed in anticipation of the bite, lips slightly parted, head tilted very slightly to the right. He wears a deep blue Olympique de Marseille tracksuit jacket fully zipped over a plain white t-shirt, matching navy tracksuit pants, white socks visible above black Adidas slides (claquettes-chaussettes signature combo), a navy OM cap on the table next to him (off his head, his bleached-blonde peroxided hair fully visible with the platinum top contrasting against the dark fade sides), a subtle. Background: terracotta tile flooring, white-painted brick walls with framed black-and-white photos of Marseille (the Vieux-Port, Notre-Dame de la Garde) on the wall, a small red-checkered laminated menu standing on his table, a green glass bottle of San Pellegrino half-empty, a small breadbasket, the silhouette of a waiter behind a counter in the deep blurred background. Composition: candid solo dinner snap, slightly imperfect framing, warm tungsten light revealing his Mediterranean tan and slight under-eye circles, no beauty filter, raw amateur smartphone aesthetic. NOT a magazine food photoshoot NOT styled.",
+      "caption_idea": "Pizza simple, seul, après le studio 🍕 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Pizza",
+        "#13013"
+      ]
+    },
+    {
+      "post_id": "test_06",
+      "situation_slug": "jul_calanques_bateau_pote",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL sur petit bateau dans les calanques avec un pote, journée",
+      "creative_angle": "wide shot bateau mer turquoise calanques, été casual",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a sunny summer morning in the Calanques de Cassis near Marseille, brilliant Mediterranean sunlight reflecting off the turquoise sea, slight haze of salt and humidity, the dramatic limestone white cliffs visible in the deep background. {CHARACTER}. He stands at full body length on the deck of a small modest fishing boat captured from a slight low angle, leaning casually against the metal railing with his right elbow, his trademark JUL hand sign formed with his hands held mid-chest level (right hand making a 'J' with curved index, left hand making an 'L' with thumb and index forming a 90-degree angle, the two hands meeting in the centre forming a 'U'), eyes slightly squinted against the bright sunlight, a wide closed-mouth smirk-smile. He wears a simple plain white cotton tank top with the small black 'D&P' logo printed on the chest, navy blue board shorts, white socks visible above black Adidas slides (claquettes-chaussettes), the bleached-blonde peroxided fringe ruffled by the sea breeze, no cap (visible full bleached top), small subtle silver hoop or. Background: the small boat's deck with a blue-and-white striped rope, a fishing rod leaning, a friend at the rear of the boat partially blurred (only the silhouette and a tracksuit visible, face out of frame), the steering wheel and a small open cooler with bottled water, the deep turquoise blue sea with white limestone calanques cliffs in the deep background, no other boats nearby. Composition: candid full body framing slightly off-centre captured by the friend, bright Mediterranean sunlight, slight lens flare, tan visible everywhere, no beauty filter, raw amateur. NOT a styled influencer summer post NOT a polished professional photoshoot.",
+      "caption_idea": "Calanques tranquille avec le frère 🌊👽 #Marseille",
+      "hashtags": [
+        "#Calanques",
+        "#Marseille",
+        "#Mer"
+      ]
+    },
+    {
+      "post_id": "test_07",
+      "situation_slug": "jul_voiture_nuit_marseille_ville",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL au volant d'une voiture allemande noire la nuit à Marseille, smartphone driver POV passenger",
+      "creative_angle": "ambiance voiture nuit Marseille, néons rouge réflexion vitre",
+      "prompt": "Vertical 4:5 candid amateur smartphone snapshot taken from the passenger seat of a moving black German sedan (Mercedes C-Class or BMW 3-series style) driving through Marseille's Rue de la République at night around 23h, the streetlamps and red neon shop signs reflecting on the windshield, slight motion blur of the city passing by. {CHARACTER}. He is in the driver's seat captured from a three-quarter angle by the friend in the passenger seat, his right hand resting on the steering wheel, his left elbow leaning casually on the open driver's window frame, head turned slightly toward the camera with a mid-conversation expression, lips slightly parted as if mid-sentence, the bleached-blonde fringe glowing from the streetlight reflections. His expression: relaxed laid-back amused look, eyes slightly tired but warm, the under-eye cernes visible in the harsh shifting urban lights, a faint smirk-smile. He wears a plain black t-shirt with a small white 'D&P' chest logo, a subtle, no cap (full bleached-blonde top visible). Background: through the driver's window the blurred motion of red and yellow neon shop signs (text intentionally blurred unreadable to avoid hallucination), a passing tram, the silhouettes of pedestrians, the rear-view mirror reflecting the city lights, the dashboard barely visible at the bottom showing a steering wheel logo. Composition: candid passenger-snap framing slightly off-centre, harsh artificial urban night lighting, slight motion blur, no beauty filter, raw amateur smartphone aesthetic, NOT a styled magazine cover NOT a music video shot.",
+      "caption_idea": "Petit virage avec le frérot 🚗🌃 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#NightVibes",
+        "#13013"
+      ]
+    },
+    {
+      "post_id": "test_08",
+      "situation_slug": "jul_foot_amateur_quartier",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL joue au foot amateur en quartier sur un city stade béton",
+      "creative_angle": "action sport, tracksuit, action shot",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a sunny weekday afternoon at a small concrete urban football pitch (city stade) in a Marseille neighborhood, hard shadows, faded fading paint markings on the asphalt, a low chain-link fence around the pitch. {CHARACTER}. He stands at full body length captured from a slight side angle, mid-action just after kicking a worn leather football, his right leg still extended forward in the follow-through pose, the ball visible in the air a few metres away. His expression: focused concentration just after the kick, lips slightly pressed, eyebrows softly furrowed, eyes locked on where the ball is going, the bleached-blonde fringe slightly disheveled from the movement, the platinum top contrasting sharply with the dark fade sides. He wears a deep blue Olympique de Marseille training top (3/4 sleeve mesh), matching navy training shorts, white knee-high socks pulled up high, white-and-black Adidas Predator football boots. Background: the chain-link fence, a cracked concrete wall with faded graffiti tags (illegibly blurred), low-rise apartment buildings of a typical Marseille banlieue beyond the fence with white facades and flat terracotta roofs, a few palm trees in the distance, two other guys in tracksuits visible in motion-blur as silhouettes (out of focus), no spectators. Composition: candid mid-action shot from a friend on the sideline, slight motion blur on the ball and the kicking leg, harsh midday natural sunlight, slight grain, no beauty filter, raw amateur sports snapshot. NOT a professional sports magazine NOT styled.",
+      "caption_idea": "Petit match tranquille avec les frères ⚽️ #Marseille",
+      "hashtags": [
+        "#Football",
+        "#Marseille",
+        "#OM"
+      ]
+    },
+    {
+      "post_id": "test_09",
+      "situation_slug": "jul_terrasse_cafe_apero_match",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL terrasse café Marseille, regarde un match OM à la TV avec verre et chips",
+      "creative_angle": "ambiance bar PMU classique Marseille, écran TV match en fond",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a typical small neighborhood café-bar terrasse in Marseille on a weekday evening around 20h30, warm late golden-hour sunlight streaming in from the camera-left, a TV mounted on the interior wall visible through the open café window showing an Olympique de Marseille football match in progress (the broadcast graphics visible as colored bars without legible text, intentionally blurred). {CHARACTER}. He sits alone at a small round metal bistrot table on the cobblestone terrasse captured at three-quarter mid-shot from across the table, leaning forward slightly to watch the match through the window, a half-empty Heineken green bottle and a small bowl of peanuts and chips on the table, his right hand resting on the bottle. His expression: tense engaged concentration on the match, lips slightly pressed, eyebrows raised in anticipation of a goal, a faint hopeful half-smile, eyes locked on the screen, head tilted slightly forward. He wears a deep blue OM home jersey (current season) untucked over a plain white t-shirt collar visible at the neck, matching navy track shorts, white socks visible above black Adidas slides (claquettes-chaussettes), a navy OM cap worn backwards over the bleached-blonde top, the platinum-blonde fringe peeking out. Background: the worn-paint façade of the café behind him in classic Marseille blue-and-cream colours, a small handwritten chalkboard menu (illegibly blurred), the open café window framing the TV inside, a couple of bistrot chairs and tables, a passing pedestrian blurred in the alleyway, golden hour warm light. Composition: candid table-side framing captured by a friend across the table, no beauty filter, raw skin texture revealing tan and slight cernes, NOT a styled influencer apéro post.",
+      "caption_idea": "Allez l'OM 🔵⚪️🍻 #VivaOM",
+      "hashtags": [
+        "#OM",
+        "#Marseille",
+        "#TeamOM"
+      ]
+    },
+    {
+      "post_id": "test_10",
+      "situation_slug": "jul_mcdo_drive_marseille",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL au McDo drive à Marseille de nuit, claquettes-chaussettes au volant",
+      "creative_angle": "ambiance McDo nuit ultra banal everyday, low angle drive",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo from the passenger seat of a black sedan stopped at the McDonald's drive-thru pickup window in Marseille around 22h, the orange-yellow McDo M sign glowing from the right, harsh artificial fluorescent light from the open kitchen window. {CHARACTER}. He is in the driver's seat captured from a side three-quarter angle, his right arm extended out the open driver's window receiving a brown paper takeout bag from a McDonald's employee in a black-and-yellow uniform (only the arm visible, face out of frame), his other hand on the steering wheel. His expression: tired late-night relaxed look, lips slightly parted in a small thank-you nod, eyes a bit sleepy, a faint amused smirk, the bleached-blonde fringe a bit messy. He wears a plain black D&P hoodie with the small white logo on the chest, a navy or dark cap worn backwards, his FEET on the pedals visible at the bottom edge of the frame: white tube SOCKS pulled up high with BLACK ADIDAS SLIDES on top (the iconic claquettes-chaussettes signature combo even at the wheel). Background through the driver's window: the McDo drive-thru window with a dimly lit kitchen behind, a few stainless steel counters, the orange-yellow logo glowing, the dashboard of the car visible at the bottom showing the steering wheel and a few dim instrument lights. Composition: candid passenger-snap from a friend, harsh artificial mixed lighting (orange McDo + cool car interior), slight motion blur, no beauty filter, raw skin texture revealing fatigue and slight cernes, NOT a styled photoshoot NOT a magazine ad.",
+      "caption_idea": "P'tit McDo de nuit fréro 🍔🌃 #Marseille",
+      "hashtags": [
+        "#McDo",
+        "#Marseille",
+        "#NightLife"
+      ]
+    },
+    {
+      "post_id": "test_11",
+      "situation_slug": "jul_boulangerie_matin_quartier",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL achète croissants matin tôt boulangerie quartier Marseille",
+      "creative_angle": "lumière matin dorée Provençale, ordinary morning errand",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a small Marseille neighborhood boulangerie on a sunny weekday morning around 8h30, warm soft morning sunlight streaming through the front window, the smell of fresh baguettes and croissants implied. {CHARACTER}. He stands at the counter from a slight three-quarter angle, holding a small brown paper bag clearly containing two croissants in his right hand, his left hand counting a few coins from the small change tray on the counter. His expression: relaxed sleepy morning look, lips slightly parted in a soft good-morning smirk, eyes a bit puffy from waking up, the bleached-blonde fringe slightly messy from the pillow, a faint friendly nod toward the saleswoman (out of frame). He wears a plain dark grey D&P hoodie with the small white logo on the chest, navy tracksuit pants, white socks above black Adidas slides (claquettes-chaussettes signature for casual morning errand), no cap (full bleached-blonde top visible with messy bedhead). Background: a typical small neighborhood boulangerie display case with rows of golden-brown baguettes, croissants, pains au chocolat, and tartes aux fruits visible behind glass, a chalkboard with prices (illegibly blurred), a small basket of bread on the counter, white-tiled walls, the saleswoman partially visible at the right edge in a white apron (face out of frame). Composition: candid morning errand snap, slight imperfect framing, warm morning sun on his Mediterranean tan, no beauty filter, raw skin showing tired morning skin texture and dark scruff, NOT a styled lifestyle blog post.",
+      "caption_idea": "Petit déj' tranquille 🥐☀️ #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Boulangerie",
+        "#Quartier"
+      ]
+    },
+    {
+      "post_id": "test_12",
+      "situation_slug": "jul_plage_catalans_ete",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL allongé sur serviette plage des Catalans en plein été",
+      "creative_angle": "wide shot plage Marseille soleil zenith, body shot torse",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a packed sunny summer afternoon at the Plage des Catalans in Marseille around 14h, harsh overhead Mediterranean sun, glittering reflections on the deep blue sea behind, slight haze of sunscreen and salt. {CHARACTER}. He is lying on a faded red beach towel directly on the sandy pebble beach, captured at three-quarter mid-shot from a slight low angle from the side as if from another beachgoer next to him, propped up on his elbows, head turned slightly toward the camera with his trademark amused smirk. He is shirtless revealing his torso, average slim Mediterranean build (NOT muscular gym-bro), with VISIBLE chest tattoos and, light olive Mediterranean tan, slight chest hair. He wears black-and-white Adidas swim trunks with the three stripes, the bleached-blonde peroxided fringe slightly damp from a recent swim, no cap (full bleached top fully visible with the dark fade sides). His expression: relaxed sun-soaked half-closed eyes squinting against the bright sun, lips slightly parted in a lazy smirk-smile, beads of sweat on the forehead. Background: the iconic curved white concrete sea wall of the Plage des Catalans visible behind him, the deep blue Mediterranean Sea with a few swimmers and small boats, other beachgoers in colorful swimwear blurred in the wider background, a small radio/portable speaker next to his towel playing music (no readable text), a half-empty water bottle, a pair of black Adidas slides next to the towel. Composition: candid summer beach snap captured by a friend, harsh midday sunlight bleaching the colors slightly, no beauty filter, raw skin texture with visible tan lines and slight sweat sheen. NOT a styled fashion summer editorial NOT a fitness Instagram post.",
+      "caption_idea": "Petit bain aux Catalans frérot ☀️🌊 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Catalans",
+        "#Plage"
+      ]
+    },
+    {
+      "post_id": "test_13",
+      "situation_slug": "jul_barbier_fauteuil_coupe_renouvel",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL se fait couper la coupe fade chez le barbier de quartier",
+      "creative_angle": "intimate close-up barbier scissors, lumière néon froid",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo taken inside a small neighborhood Marseille barbershop on a weekday afternoon, cool fluorescent overhead lighting mixed with a single warm yellow lamp, the smell of aftershave and clipper oil implied. {CHARACTER}. He is seated in a vintage black leather barber chair captured from a three-quarter mid-shot from in front of him, a black-and-white striped barber cape draped over his shoulders covering his torso, his head slightly tilted forward and right as the barber (visible from the chest down only, in a black t-shirt, holding a buzzing electric clipper) is just finishing the fade on the left side of his head. The bleached-blonde peroxided top is freshly retouched with the platinum so bright it almost glows under the fluorescent light, the dark shaved fade sides clean-trimmed and sharp, a small pile of platinum-blonde hair clippings on the cape, the smell of fresh-cut hair. His facial expression: eyes slightly downcast watching the barber's hand carefully in the wall-mounted mirror visible in the corner, lips slightly pressed in concentration, a small content half-smile, a few visible neck tattoos exposed at the collar where the cape doesn't cover. Background: a typical Marseille barbershop interior — a long mirror running along the wall behind the chair, a row of plastic bottles of aftershave, hair products, and clippers on a shelf, a vintage-looking wooden barber's pole symbol on the wall, a wall calendar with an OM logo (illegibly blurred to avoid Flux text hallucination), another empty barber chair next to him, harsh fluorescent ceiling tube reflecting on the mirror. Composition: candid amateur snap from the waiting area, slight imperfect angle, harsh fluorescent skin tones revealing the freshly clipped fade and bleached top contrast, no beauty filter, raw aesthetic. NOT a barber school promotional photo NOT styled.",
+      "caption_idea": "P'tite retouche fréro 💈👽 #Marseille",
+      "hashtags": [
+        "#Barbier",
+        "#Marseille",
+        "#Fade"
+      ]
+    },
+    {
+      "post_id": "test_14",
+      "situation_slug": "jul_aeroport_marseille_provence_valise",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL traverse hall aéroport Marseille Provence avec valise, tour Europe",
+      "creative_angle": "wide shot full body marche aéroport, lumière pâle hall",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the departures hall of Marseille Provence Airport (MRS) on a weekday morning around 9h30, cool diffuse overhead lighting from large overhead skylights mixed with cold fluorescent panels, slight ambient hum, polished tile floors. {CHARACTER}. He is captured at full body length walking diagonally across the hall from a slight side angle, pulling a small black wheeled cabin-size suitcase behind him with his right hand, his left hand holding a smartphone close to his ear in the middle of a casual phone call, head tilted slightly to the left with the phone, lips slightly parted in mid-conversation. His expression: relaxed in-transit slight amused look, eyes scanning ahead, the bleached-blonde fringe slightly windblown from the hall's air-conditioning. He wears a deep blue-and-white Olympique de Marseille tracksuit jacket fully zipped over a plain black t-shirt, matching navy Adidas tracksuit pants with the three white stripes running down the leg, white socks above black Adidas slides (claquettes-chaussettes signature even at the airport), a small black backpack slung over one shoulder, a navy OM cap worn backwards. Visible, forearms, and back of the hand holding the phone. Background: the airport hall with a row of departures information screens overhead displaying flight info (text intentionally blurred unreadable), a Starbucks-style coffee kiosk in the deep background, other travelers with rolling luggage walking in motion blur, a few security personnel in uniforms blurred at the right edge, the polished cream-tile floor reflecting the overhead lights. Composition: candid travel snap captured by a friend walking next to him, full body framing slightly off-centre, cool airport lighting revealing tan and slight cernes, no beauty filter, raw amateur aesthetic. NOT a magazine travel editorial NOT a styled influencer travel post.",
+      "caption_idea": "On bouge frérot ✈️ #DOREDEPLATINE",
+      "hashtags": [
+        "#Aeroport",
+        "#Marseille",
+        "#DorEtDePlatine"
+      ]
+    },
+    {
+      "post_id": "test_15",
+      "situation_slug": "jul_carrefour_caisse_courses",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL fait ses courses au Carrefour banlieue, sort caddie à la caisse",
+      "creative_angle": "lumière fluo crue supermarché, banal everyday",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the checkout aisle of a typical Marseille suburban Carrefour Express supermarket on a weekday evening around 19h, harsh cool fluorescent ceiling tube lights, polished beige tile floor, the white Carrefour signage barely visible at the top edge. {CHARACTER}. He stands at the conveyor belt at the cashier's checkout, captured at three-quarter mid-shot from behind in the queue (next customer's POV), placing items from his shopping cart onto the belt — visible: a six-pack of mineral water bottles, a packet of pasta, a tube of toothpaste, a bag of clementine oranges, a packet of biscuits (specific brands intentionally blurred to avoid text hallucination). His back is slightly turned showing his profile and the side fade haircut, head tilted forward as he reaches into the cart. The bleached-blonde top peeking from under his cap is visible, the dark fade sides crisp. His expression visible in profile: focused on the task with a slightly distracted half-smile, lips slightly pressed. He wears a plain dark grey D&P hoodie with the small white logo on the chest, navy Adidas tracksuit pants, white socks visible above black Adidas slides (claquettes-chaussettes), a black baseball cap worn backwards. Background: the cashier (face partially out of frame, in a red Carrefour uniform vest), the conveyor belt with items, a glass barrier with a small payment terminal, a stand of impulse-buy chocolate bars and chewing gum next to the checkout, the blurred shopping aisles in the deep background with shelves of products, harsh fluorescent skin tones. Composition: candid behind-the-shoulder customer-perspective snap, slightly imperfect framing, no beauty filter, raw everyday supermarket aesthetic. NOT a brand commercial NOT styled.",
+      "caption_idea": "P'tites courses tranquille 🛒 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Quotidien",
+        "#Course"
+      ]
+    },
+    {
+      "post_id": "test_16",
+      "situation_slug": "jul_station_essence_nuit_paye",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL paye à la pompe d'une station essence Total nuit",
+      "creative_angle": "ambiance nuit fluo station essence, low angle",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a Total Energies gas station on a Marseille suburban road at night around 23h, the bright Total blue-and-orange canopy lighting from above casting hard cool light on the asphalt, the warm orange glow of the convenience store window in the deep background. {CHARACTER}. He stands at the gas pump captured at three-quarter mid-shot from a slight side low angle, holding the black gas pump nozzle with his right hand inserted into the fuel tank of his black German sedan (visible at the bottom right of the frame), his left hand holding his smartphone scrolling Instagram absent-mindedly while waiting. His expression: relaxed late-night slight bored amused look, eyes on the phone screen, the bleached-blonde fringe glowing slightly from the canopy LED, lips slightly pressed. He wears a black D&P tracksuit jacket fully zipped over a plain white t-shirt, matching black Adidas tracksuit pants with white stripes, white socks visible above black Adidas slides (claquettes-chaussettes again signature), no cap (full bleached top fully visible). The car visible at the bottom of the frame is a black Mercedes-style sedan, the gas-cap door open. Background: the bright Total canopy lights overhead with the partially visible Total logo (intentionally blurred), the convenience store glass facade with cigarette ads (blurred), a single empty pump on the right with no other customers, a half-empty plastic bag in the foreground. Composition: candid late-night transaction snap, harsh artificial mixed lighting, slight grain, no beauty filter, raw amateur aesthetic. NOT a brand promotional photo NOT styled magazine.",
+      "caption_idea": "Plein de nuit 🌃⛽ #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#NightLife",
+        "#OnLaRoute"
+      ]
+    },
+    {
+      "post_id": "test_17",
+      "situation_slug": "jul_marche_aux_poissons_vieux_port_matin",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL achète poisson au marché aux poissons du Vieux-Port matin tôt",
+      "creative_angle": "matin tôt brumeux Vieux-Port, ambiance pêcheurs",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the Marché aux Poissons (fish market) on the Quai des Belges of the Vieux-Port of Marseille on a foggy weekday morning around 7h30, soft pale-grey diffuse morning light filtering through a low Mediterranean sea fog, the smell of fresh fish and salt implied, the boats moored in the Vieux-Port partially visible behind in the haze. {CHARACTER}. He stands at a fish stall counter captured at three-quarter mid-shot from a slight side angle, leaning forward and pointing at a specific fresh sardine on a tray of ice with his right index finger, the female fish-seller (only visible from the chest down, wearing a thick rubber apron stained with fish scales) is reaching for the fish to bag it. His expression: focused selecting the fish with a slight amused interested look, lips slightly parted, eyes locked on the sardines, the bleached-blonde fringe slightly damp from the morning humidity. He wears a deep blue OM tracksuit jacket fully zipped over a plain black hoodie underneath, navy Adidas tracksuit pants, white socks visible above black Adidas slides (claquettes-chaussettes even at 7h30), a navy cap worn backwards. Background: the fish market stall with crates of fresh sardines, mackerel, sea bream, octopus on a bed of crushed ice, a hand-chalked price sign (illegibly blurred), the curve of the Vieux-Port quay in the deep misty background with the silhouettes of moored fishing boats and the faint outline of Notre-Dame de la Garde basilica on its hill barely visible through the fog, a few other early shoppers blurred. Composition: candid early-morning local-Marseille snap, slight imperfect angle, soft diffuse morning light revealing the fade haircut and bleached top contrast clearly, no beauty filter, raw amateur aesthetic. NOT a tourist Instagram NOT a glossy travel magazine.",
+      "caption_idea": "Petit poisson frais Vieux-Port 🐟 #Marseille",
+      "hashtags": [
+        "#VieuxPort",
+        "#Marseille",
+        "#Pecheurs"
+      ]
+    },
+    {
+      "post_id": "test_18",
+      "situation_slug": "jul_terrasse_maison_bbq_soir_ete",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL grille des merguez sur le BBQ chez lui terrasse été",
+      "creative_angle": "lumière golden hour douce, BBQ casual home",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a small private terrace of a modest Marseille suburban house on a warm summer evening around 19h30, golden hour soft warm directional sunlight, smoke rising from a small kettle BBQ grill, the smell of grilled merguez sausages and lamb chops implied. {CHARACTER}. He stands at the BBQ captured at three-quarter mid-shot from across the terrace, holding a long pair of metal grilling tongs with his right hand, just lifting a perfectly browned merguez sausage from the grill, his left hand resting on his hip. His expression: focused on the grill with a satisfied amused smirk-smile, lips slightly parted, eyes on the meat, the bleached-blonde fringe slightly wet from the heat. He wears a plain white cotton tank top, navy Adidas tracksuit shorts with three white stripes, white socks above black Adidas slides (claquettes-chaussettes signature even at his own home BBQ), no cap (full bleached blonde top visible), watch on the wrist. Background: the small private terrace with terracotta floor tiles, a low white-painted wall, a small wooden picnic table with a half-empty bottle of red Corsican wine and two glasses, a bowl of green olives, a baguette on a wooden cutting board, the leaves of an olive tree poking from a neighbor's garden, the silhouette of low Marseille suburban houses in the warm golden background, a string of small Edison bulbs hanging across the terrace not yet lit. Composition: candid home BBQ snap by a friend or family member, slight imperfect framing, warm golden hour light revealing tan and slight smoke shimmer, no beauty filter, raw amateur summer evening aesthetic. NOT a styled food blog NOT magazine.",
+      "caption_idea": "Petit BBQ entre frères 🔥🌅 #Marseille",
+      "hashtags": [
+        "#BBQ",
+        "#Marseille",
+        "#EnFamille"
+      ]
+    },
+    {
+      "post_id": "test_19",
+      "situation_slug": "jul_cinema_avp_pote_popcorn",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL au cinéma multiplex avec un pote, popcorn",
+      "creative_angle": "intérieur cinéma sombre, écran lumineux derrière",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the inside of a Marseille multiplex cinema (Pathé Madeleine style) right before the start of an action film around 21h, the dim cinema lighting fading down with the giant screen behind glowing with a colorful action-film trailer (the screen content intentionally blurred and abstract to avoid text hallucination). {CHARACTER}. He is seated in a row of red velvet cinema seats captured at three-quarter mid-shot from the seat next to him (his friend's POV), holding a large bag of popcorn balanced on his lap with both hands, just having grabbed a handful and lifted it toward his mouth, his head turned slightly to the right toward the friend (out of frame) with a wide amused smile mid-laughter, the bleached-blonde fringe softly glowing from the screen's blue-cyan light. His expression: laughing closed-mouth, eyes squinted with the laugh, slightly puffy cheeks from the laugh, the screen's light casting cool blue tones on his Mediterranean tan face. He wears a black D&P hoodie with the small white logo on the chest, a navy cap worn backwards, navy Adidas tracksuit pants visible at the bottom, white socks barely visible above black Adidas slides (claquettes-chaussettes even at the cinema). Background: the dimly lit cinema theatre, rows of red velvet seats partially visible, the glowing giant screen ahead, other moviegoers blurred in motion in adjacent rows, dim red EXIT signs barely visible in the corners (intentionally blurred). Composition: candid intimate friend-to-friend cinema snap, dim mixed light from the screen and ambient cinema lighting, slight grain, no beauty filter, raw amateur aesthetic. NOT a magazine cinema editorial NOT promotional.",
+      "caption_idea": "Petit ciné avec le frérot 🎬🍿 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Cinema",
+        "#WeekVibe"
+      ]
+    },
+    {
+      "post_id": "test_20",
+      "situation_slug": "jul_pharo_jardin_vue_vieux_port",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL au jardin du Pharo Marseille avec vue sur Vieux-Port et Notre-Dame",
+      "creative_angle": "wide shot golden hour palace Pharo, vue carte postale",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the gardens of the Palais du Pharo overlooking the entrance of the Vieux-Port of Marseille on a beautiful late afternoon golden hour, warm orange-gold sunset light, slight haze on the sea, the silhouette of Notre-Dame de la Garde basilica clearly visible on its hill in the deep background. {CHARACTER}. He stands at the stone parapet of the gardens captured at three-quarter mid-shot from a slight side angle, leaning casually with both elbows on the warm stone wall, eyes looking out toward the sea and the Vieux-Port. His expression: contemplative relaxed slightly amused half-smile, lips slightly parted, head tilted slightly to the right, the bleached-blonde fringe glowing in the rim light from the setting sun. He wears a sky-blue current-season Olympique de Marseille home jersey untucked over plain white t-shirt collar visible, navy Adidas tracksuit shorts with three white stripes, white tube socks above black Adidas slides (claquettes-chaussettes signature), a navy OM cap worn backwards. Background: the stone parapet wall in the foreground, the deep blue Mediterranean Sea below sparkling in the golden light, the iconic Notre-Dame de la Garde basilica on its hilltop in the deep background, the lighthouse at the Vieux-Port entrance, a small fishing boat passing, the coastline of Marseille curving away, no other people visible. Composition: candid postcard-vibe but amateur framing, warm directional rake light revealing tan and slight cernes, no beauty filter. NOT a tourism magazine photo NOT a styled influencer post.",
+      "caption_idea": "Marseille toujours 🌊⚪🔵 #VieuxPort",
+      "hashtags": [
+        "#Marseille",
+        "#Pharo",
+        "#OM"
+      ]
+    },
+    {
+      "post_id": "test_21",
+      "situation_slug": "jul_garage_voiture_pose",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL devant sa voiture dans le garage de sa maison, cligne",
+      "creative_angle": "underground garage néon led ambient",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a private underground garage of a Marseille suburban house at night, dim ambient mixed light: cool overhead LED ceiling tube + a warm yellow utility lamp on the side, polished concrete floor, slightly grainy. {CHARACTER}. He stands in front of a sleek matte black Audi RS6 sedan captured at full body length from a slight low angle, the car parked diagonally, his right hand resting casually on the side mirror of the car, his left hand in his tracksuit pocket. His expression: confident relaxed amused smirk, eyes squinted slightly with the half-smile, head tilted very slightly back. He wears a deep black D&P tracksuit jacket fully zipped over a plain white t-shirt, matching black Adidas tracksuit pants with three white stripes, white socks above black Adidas slides (claquettes-chaussettes signature even here), a black baseball cap worn backwards, a subtle, multiple. Background: the underground garage with polished concrete walls and floor, a row of LED tube ceiling lights, a few stacked spare wheels in the corner, a steel work bench with tools, the matte black car body filling the right two-thirds of the frame with warm reflections of the utility lamp, partial view of another vehicle in the deep background, deep cool blue shadows in the corners. Composition: candid car-pose snap by a friend, slight low angle, dim ambient garage lighting revealing hard mediterranean tan + scruff, no beauty filter. NOT a luxury car magazine NOT a music video.",
+      "caption_idea": "Tranquille au garage 🏎️ #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#NightVibes",
+        "#13013"
+      ]
+    },
+    {
+      "post_id": "test_22",
+      "situation_slug": "jul_frigo_cuisine_bouteille_eau",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL ouvre frigo cuisine chez lui prend une bouteille d'eau, en pyjama",
+      "creative_angle": "lumière froide intérieur frigo seul, kitchen banal",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a modest Marseille apartment kitchen at night around 1h, the only light source is the COLD WHITE INTERIOR LIGHT of the open fridge spilling out brightly onto JUL's face creating dramatic strong shadows, the rest of the kitchen in deep ambient darkness with just a hint of a wall sconce in the deep background. {CHARACTER}. He stands in front of the open fridge captured at three-quarter mid-shot from a slight side angle, his right hand reaching into the fridge to grab a 1.5L plastic bottle of mineral water, his left hand resting on the fridge door handle. His face is illuminated harshly from below by the cold fridge light revealing every fine detail of his skin texture, the bleached-blonde fringe glowing pale-cyan from the cold light, the dark fade sides crisp. His expression: sleepy 1am-tired half-closed eyes, lips slightly parted in a tired late-night yawn, scruff/beard visible, the under-eye cernes very pronounced in the harsh cold light. He wears a plain dark grey D&P cotton t-shirt with the small white logo on the chest (slightly oversized for sleeping), matching dark grey cotton tracksuit-style pyjama pants, bare feet visible at the bottom of the frame on the cool tile floor, no jewelry except a simple, no cap (full bedhead bleached-blonde top fully visible). Background: the open fridge with shelves of typical groceries — bottles of water, a few cartons of yogurt, a pack of butter, a bottle of orange juice, a plastic-wrapped pack of meats — arranged casually, the rest of the kitchen barely visible in the dim ambient light: a typical small apartment kitchen with white tile backsplash, a basic gas stove, a few dishes drying on a rack. Composition: candid 1am midnight-snack snap, dramatic single-source cold lighting from the fridge interior, harsh shadows, no beauty filter, raw extremely tired late-night skin texture. NOT styled NOT magazine.",
+      "caption_idea": "Petit verre d'eau à 1h frérot 🥤👽 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#NuitVibes",
+        "#Quotidien"
+      ]
+    },
+    {
+      "post_id": "test_23",
+      "situation_slug": "jul_cours_piscine_municipale_vestiaire",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL au vestiaire de la piscine municipale après nage, serviette autour cou",
+      "creative_angle": "humide chlore, tiles bleues, intimate vestiaire",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the changing-room/shower area of a Marseille municipal swimming pool just after a swim around 18h, the air slightly humid with chlorine, fluorescent ceiling tubes mixed with cool blue tiled walls reflecting light. {CHARACTER}. He stands in front of a row of metal lockers captured at three-quarter mid-shot from a slight side angle, his hair freshly wet from the pool with the bleached-blonde top darkened slightly into a wet platinum and the dark fade sides slicked back. He has a navy blue swimming towel draped over his shoulders covering the top of his torso, his bare arms visible. His expression: relaxed post-swim slightly tired half-smile, lips slightly parted, eyes a bit reddened from chlorine, water droplets on his face and neck. He wears a black-and-white Adidas Speedo-style swim brief barely visible at the edge of the towel, has a small black mesh swim bag at his feet on the wet tile floor, white tube socks above black Adidas slides (claquettes-chaussettes signature even at the pool), no jewelry on hands. Background: the row of metal lockers behind him, a small bench, dripping wet floor, a wall-mounted shower head with water still slightly running, deep cool blue tiled walls, fluorescent ceiling tubes, the partial silhouette of another swimmer in a swim cap in the deep blurred background. Composition: candid post-swim vestiaire snap by a swim buddy, slightly imperfect angle, harsh fluorescent light revealing tattoos and water beads, no beauty filter, raw amateur aesthetic. NOT styled NOT magazine.",
+      "caption_idea": "P'tite séance natation 🏊‍♂️ #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Sport",
+        "#Piscine"
+      ]
+    },
+    {
+      "post_id": "test_24",
+      "situation_slug": "jul_balcon_clope_matin",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL fume une clope sur son balcon le matin tôt en café",
+      "creative_angle": "matin brumeux Marseille balcon café cigarette",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the small balcony of JUL's Marseille apartment on a quiet weekday morning around 7h45, soft pale early-morning Mediterranean light, slight low fog over the rooftops, the city slowly waking up. {CHARACTER}. He leans on the iron balcony railing captured at three-quarter mid-shot from a slight side angle, holding a small espresso cup in his left hand at chest level, a lit cigarette held between his right index and middle finger near his face just exhaling a thin plume of smoke that curls upward into the cool morning air. His expression: contemplative tired early-morning half-smile, eyes slightly squinted thoughtfully out toward the city, lips slightly parted just exhaling, the bleached-blonde fringe slightly disheveled from waking up, scruff visible. He wears a plain dark grey D&P sweatshirt slightly oversized, matching dark grey track pants, bare feet on the cool tile balcony floor, no cap (full bedhead bleached-blonde top fully visible with a few strands sticking up). Background: the rust-colored iron balcony railing, the sea of terracotta-tile rooftops of Marseille's 12th arrondissement spreading away in the soft morning haze, the silhouette of Notre-Dame de la Garde barely visible on its hill in the distant fog, a clothesline with simple laundry on the next building's balcony, an empty coffee cup with grounds and an ashtray with a few previous cigarettes on the railing. Composition: candid early-morning solitude snap, soft pale natural morning light revealing subtle cernes and tan, no beauty filter. NOT a tobacco-brand ad NOT styled.",
+      "caption_idea": "Petit café/clope du matin ☕🚬 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Matin",
+        "#Quotidien"
+      ]
+    },
+    {
+      "post_id": "test_25",
+      "situation_slug": "jul_arret_bus_quartier_seul",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL attend le bus de quartier, scroll téléphone, arrêt simple",
+      "creative_angle": "wide shot abribus jour, banal urbain Marseille",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a typical neighborhood bus stop on a slightly cloudy weekday afternoon in a Marseille suburban quarter, soft diffuse natural daylight, no sun, slightly grey-blue sky. {CHARACTER}. He stands alone under the metal-and-glass bus shelter captured at full body length from across the street, leaning against the side of the shelter, both hands holding his smartphone in front of his face scrolling Instagram. His face slightly downcast looking at the screen with a focused half-amused expression, lips slightly parted, eyes narrowed at the screen, the bleached-blonde fringe a bit windblown. He wears a deep blue OM tracksuit jacket fully zipped over a plain black hoodie underneath (visible at the collar), matching navy Adidas tracksuit pants with three white stripes, white socks above black Adidas slides (claquettes-chaussettes signature at the bus stop), a black baseball cap worn backwards. Background: the metal-and-glass bus shelter with a faded wide poster ad on the side panel (intentionally blurred unreadable), a city bus route sign panel with line numbers (blurred), graffiti tags on the back of the shelter (illegibly blurred), a faded yellow paint stripe on the asphalt curb, the typical Marseille banlieue street with white-facade low-rise apartment buildings with slat shutters, a few palm trees, a passing scooter motion-blurred in the deep background. Composition: candid street observation snap from across the street, wide framing slightly off-centre, diffuse cloudy natural light, no beauty filter, raw urban everyday aesthetic. NOT a styled urban editorial NOT magazine.",
+      "caption_idea": "J'attends le bus tranquille 🚌 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Quotidien",
+        "#Bus"
+      ]
+    },
+    {
+      "post_id": "test_26",
+      "situation_slug": "jul_studio_dance_freestyle",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL danse seul dans son salon devant TV qui passe son clip, amusement",
+      "creative_angle": "intérieur salon LED rouge ambient, mid-action danse",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the modern living room of JUL's Marseille apartment at night around 23h, dim ambient lighting with a deep red LED light strip behind the TV stand and a single warm yellow floor lamp, the large flat-screen TV on the wall showing a music video clip frozen mid-frame (intentionally blurred and abstract to avoid hallucination, just visible as blue-cyan stage lights). {CHARACTER}. He is in mid-action captured at full body length from a slight side angle, dancing alone in the living room — his right arm raised mid-air doing his trademark JUL hand sign (right hand forming a J with curved index, looking like he's about to bring his hands together), his left hand on his hip, his weight shifted onto his left foot, head tilted slightly back, eyes half-closed in the music, lips parted in a wide closed-mouth smile-laugh of pure amusement. The bleached-blonde fringe is slightly bouncing from the movement, the platinum top contrasting sharply with the dark fade sides. He wears a plain white t-shirt slightly loose, navy Adidas tracksuit pants, white socks above black Adidas slides (claquettes-chaussettes even dancing), no cap (full bleached-blonde top fully visible). Background: the modern minimal living room with a low grey couch, a glass coffee table with an empty energy drink can and a remote control, the wall-mounted flat-screen TV showing the abstract music video lights, a low TV stand with a PS5 and game controllers, the deep red LED light strip behind the TV stand creating dramatic ambient red glow on the walls, a small black bookshelf with a few D&P trophies (illegibly blurred). Composition: candid solo-dancing-fool snap captured by a friend who walked in, slightly imperfect framing, dim mixed red-yellow ambient light, slight motion blur on the dancing arm, no beauty filter, raw very-amused-late-night-vibe aesthetic. NOT styled NOT magazine.",
+      "caption_idea": "Quand mon clip passe à la télé 😂🔥 #DOREDEPLATINE",
+      "hashtags": [
+        "#Marseille",
+        "#DanseSeul",
+        "#StudioVibes"
+      ]
+    },
+    {
+      "post_id": "test_27",
+      "situation_slug": "jul_skatepark_observe_mineurs",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL traîne au skatepark de quartier, observe les minots, casual",
+      "creative_angle": "wide shot skatepark béton, jeunes du quartier, golden hour fin d'aprèm",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a small concrete skate-park in a Marseille suburban quarter on a sunny weekday afternoon around 17h, warm late golden directional sunlight raking across the concrete bowl and ramps, slight haze, the smell of warm concrete and graffiti spray paint implied. {CHARACTER}. He stands at the edge of the skate bowl captured at full body length from a slight low angle, leaning casually against a graffiti-covered concrete wall with one foot propped against it, both hands in his tracksuit pockets, watching two young teenagers (mineurs, around 13-15 years old) on skateboards doing tricks in the bowl in the deep background (faces blurred for privacy, visible only as silhouettes in motion). His expression: relaxed amused observer half-smile, lips slightly parted, eyes squinted against the late sun watching the teens, the bleached-blonde fringe glowing in the rim light. He wears a deep blue OM tracksuit jacket half-zipped over a plain white t-shirt visible underneath, matching navy Adidas tracksuit pants with three white stripes, white tube socks above black Adidas slides (claquettes-chaussettes signature at the skatepark), a navy OM cap worn backwards. Background: the concrete skate-park bowl and ramps with extensive graffiti tags (illegibly blurred and stylized), a low chain-link fence around the perimeter, two young boys on skateboards mid-trick (silhouettes only, faces blurred), a few palm trees beyond the fence, the white-facade low-rise apartment buildings of the banlieue beyond, the late golden Mediterranean sun streaming. Composition: candid quartier-life observation snap, slight low angle, warm rake light revealing tan and slight cernes, no beauty filter, raw amateur aesthetic. NOT styled NOT magazine.",
+      "caption_idea": "Avec les minots du quartier 🛹👽 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Quartier",
+        "#13013"
+      ]
+    },
+    {
+      "post_id": "test_28",
+      "situation_slug": "jul_tgv_paris_marseille_fenetre",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL en TGV direction Marseille, regarde le paysage par la fenêtre",
+      "creative_angle": "interieur train moderne, fenêtre paysage défilant motion blur",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the interior of a TGV InOui first-class carriage on a sunny weekday afternoon around 15h, traveling at high speed somewhere between Lyon and Avignon, the bright Provençal countryside (vineyards, cypress trees, terracotta-roofed villages) flashing past the wide window in dramatic horizontal motion blur, warm afternoon sunlight streaming in through the window. {CHARACTER}. He sits in a window seat captured at three-quarter mid-shot from across the aisle (the friend's POV), his head turned slightly toward the window watching the landscape pass, his right hand holding his smartphone showing Spotify on his lap, white wired earbuds in his ears with the cable visible. His expression: contemplative tired-from-travel half-smile, lips slightly pressed in a relaxed pout, eyes squinting slightly against the bright window light, the bleached-blonde fringe slightly tousled. He wears a deep blue OM tracksuit jacket fully zipped, a plain white t-shirt visible at the collar, navy Adidas tracksuit pants, white socks above black Adidas slides (claquettes-chaussettes signature even in first-class TGV), a black backpack on the empty seat next to him, no cap (full bleached-blonde top fully visible). Background: the modern TGV interior with grey-blue upholstered seats, the foldable plastic tray-table folded back, a small bottled water on the tray, the bright window with the dramatic horizontal motion blur of the passing French countryside, a few other passengers blurred in adjacent rows, the curve of the carriage's overhead luggage racks, fluorescent ceiling strip lights overhead. Composition: candid travel snap from a friend across the aisle, slight imperfect framing, warm window light revealing tan and slight cernes, no beauty filter, raw amateur aesthetic. NOT a SNCF brand commercial NOT a styled travel editorial.",
+      "caption_idea": "Petit retour Marseille fréro 🚄👽 #DOREDEPLATINE",
+      "hashtags": [
+        "#TGV",
+        "#Marseille",
+        "#Travel"
+      ]
+    },
+    {
+      "post_id": "test_29",
+      "situation_slug": "jul_medecin_salle_attente",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL en salle d'attente du médecin, scrolle son phone, attend",
+      "creative_angle": "intérieur salle d'attente médicale, lumière fluo froide médicale",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the waiting room of a small Marseille suburban general practitioner's office on a weekday morning around 11h, cold harsh fluorescent ceiling tube lighting, slight green color cast typical of medical fluorescent lights, polished beige tile floor, the smell of antiseptic implied. {CHARACTER}. He sits alone on a row of three connected plastic-and-metal waiting room chairs captured at three-quarter mid-shot from a slight side angle from the chair next to him, leaning forward slightly with his elbows on his knees, his smartphone held in both hands scrolling through Instagram with a bored expression. His face slightly downcast looking at the screen with a tired half-amused half-bored half-smile, lips slightly parted, eyebrows softly lifted in mild boredom, the bleached-blonde fringe slightly disheveled, scruff visible. He wears a plain dark grey D&P hoodie with the small white logo on the chest, navy Adidas tracksuit pants with three white stripes, white socks above black Adidas slides (claquettes-chaussettes even at the doctor), a navy cap worn backwards. Background: the medical waiting room with white-painted walls, a few framed generic medical certificates on the wall (illegibly blurred), a small low coffee table in front of him with a stack of dog-eared magazines (covers blurred), a wall-mounted TV showing a silent local news channel (intentionally blurred), a printer-paper sign taped to a closed door at the far end with 'Cabinet du Dr.' (intentionally blurred), a single fake potted plant in the corner, a few empty waiting chairs across from him. Composition: candid bored-waiting snap by another waiting patient, slight imperfect angle, harsh cold fluorescent skin tones revealing tan and slight cernes, no beauty filter, raw amateur aesthetic, mundane medical waiting boredom. NOT styled NOT magazine.",
+      "caption_idea": "P'tit check-up médecin 🏥 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Medecin",
+        "#Quotidien"
+      ]
+    },
+    {
+      "post_id": "test_30",
+      "situation_slug": "jul_atelier_tattoo_session_en_cours",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL en train de se faire tatouer le bras dans un atelier, mid-session",
+      "creative_angle": "intimate tattoo studio, machine en marche, focus close-up bras",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the inside of a small private tattoo studio in Marseille on a weekday afternoon around 16h, warm yellow-orange task lamp directly illuminating the work area, the rest of the studio in deep ambient dimmer warm light, the buzzing sound of the tattoo machine implied. {CHARACTER}. He is reclining on a black vinyl tattoo chair captured at three-quarter mid-shot from a slight side angle, his right arm extended on a padded armrest exposed to the tattoo artist (visible only from the chest down, wearing black latex gloves and a black t-shirt, holding a tattoo machine just touching the skin), the artist working on the inner forearm adding detail to a script lettering tattoo, a thin line of fresh ink + small drops of redness visible. His expression: relaxed focused half-smile slight grimace from the slight pain, lips pressed together, head turned slightly to look at his arm, eyes squinted in concentration, the bleached-blonde fringe slightly damp from the focus. He wears a plain white t-shirt with the right sleeve rolled up to the shoulder exposing the entire arm being worked on, dark blue jeans, navy Adidas slides with white socks visible (claquettes-chaussettes even at the tattoo studio), no cap (full bleached-blonde top fully visible). Background: a typical tattoo studio with framed flash-art tattoo designs covering the walls (intentionally stylized blurred to avoid Flux text hallucination on the lettering), a small adjustable swivel stool, a stainless-steel rolling tray with a few sterile-wrapped tattoo needle cartridges and small plastic ink caps, a few black-and-white photos of past clients (faces blurred), a cleaning station with bottles of green and red disinfectant in the deep background, the warm task-light glow on the work area. Composition: candid intimate session snap by a friend in the room, slight imperfect framing, warm directional light revealing the existing forearm tattoos and the new fresh work, no beauty filter, raw amateur aesthetic. NOT a tattoo magazine cover NOT styled.",
+      "caption_idea": "P'tit tatouage de plus 🖋️👽 #DOREDEPLATINE",
+      "hashtags": [
+        "#Tattoo",
+        "#Marseille",
+        "#DorEtDePlatine"
+      ]
+    },
+    {
+      "post_id": "test_31",
+      "situation_slug": "jul_basketball_quartier_dunk",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL fait un panier au basket sur un terrain extérieur du quartier",
+      "creative_angle": "wide shot mid-action basketball, tracksuit casual",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of an outdoor concrete urban basketball court in a Marseille suburban neighborhood on a sunny weekday afternoon around 17h30, warm late-golden-hour directional sunlight raking across the painted concrete, slight haze of dust, faded basketball court markings. {CHARACTER}. He stands at full body length in the middle of the court captured from a slight low angle from the sideline, mid-action just after taking a casual mid-range jump shot — his right hand extended high in the follow-through with his wrist gone limp from the shot release, his left hand for balance, his weight on his back foot, the orange basketball captured in mid-air arcing toward the rim visible at the top right edge of the frame. His expression: focused intense half-smile-half-effort gaze locked on the ball as it travels, lips slightly parted, eyebrows softly raised, the bleached-blonde fringe windblown from the jump. He wears a plain black D&P t-shirt slightly oversized, navy Adidas tracksuit shorts with three white stripes hitting just above the knee, white tube socks pulled up high to mid-calf, white-and-black Nike Air Max 90 sneakers (NOT slides for basketball — sneakers needed). Background: the chain-link fence around the court visible behind, the painted free-throw line and three-point arc faded on the concrete, the basketball hoop with a chipped orange rim and a rusty steel net at the right edge of the frame, low-rise white-facade Marseille suburban apartment buildings visible beyond the fence, a few palm trees, a single other player blurred in the deep background watching, the late golden sun casting a long shadow of his body on the concrete. Composition: candid mid-action sports snap by a friend on the sideline, slight motion blur on the wrist and ball, warm rake light, no beauty filter, raw amateur. NOT a sports magazine NOT styled.",
+      "caption_idea": "P'tit panier au quartier 🏀 #Marseille",
+      "hashtags": [
+        "#Basketball",
+        "#Marseille",
+        "#Quartier"
+      ]
+    },
+    {
+      "post_id": "test_32",
+      "situation_slug": "jul_laverie_automatique_attente",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL attend que sa machine finisse à la laverie automatique, lit son tel",
+      "creative_angle": "intérieur laverie fluo froide, plastic chairs, candid attente",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the interior of a small 24h self-service laverie automatique in a Marseille suburban quarter on a weekday evening around 21h, harsh cold fluorescent ceiling tube lighting, the soft hum of the spinning washing machines, slight humid air, white-tile floor with a few water droplets. {CHARACTER}. He sits alone on a row of orange plastic moulded waiting chairs captured at three-quarter mid-shot from a slight side angle, his back against the wall, both feet flat on the tile floor, his smartphone held in his right hand at face level reading something with focus, his left hand resting on a folded white plastic laundry basket beside him filled with already-clean folded tracksuit gear ready to take home. His expression: relaxed evening-chore half-bored slight amused look, lips slightly pressed, eyes scanning the screen, the bleached-blonde fringe a bit messy from a long day, scruff visible. He wears a plain grey D&P hoodie with the small white logo on the chest, navy Adidas tracksuit pants with three white stripes, white socks above black Adidas slides (claquettes-chaussettes even at the laundromat), a navy cap worn backwards. Background: a row of large stainless-steel front-loading industrial washing machines along the back wall, one of them visibly spinning with clothes tumbling inside, glass round doors of the dryers stacked above, a wall-mounted coin-payment terminal with handwritten instruction stickers (illegibly blurred), a small detergent vending machine to the right, harsh fluorescent lighting reflecting off the white tile floor, no other customers, a single hanging metal clothes-cart blurred in the deep background. Composition: candid evening-laundry-chore snap by a friend, slight imperfect framing, harsh cold fluorescent skin tones, no beauty filter, raw amateur very-mundane aesthetic. NOT styled NOT magazine.",
+      "caption_idea": "P'tite lessive du soir 🧺 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Quotidien",
+        "#Laverie"
+      ]
+    },
+    {
+      "post_id": "test_33",
+      "situation_slug": "jul_concert_loge_backstage_avant",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL dans sa loge backstage juste avant de monter sur scène concert",
+      "creative_angle": "loge artistique miroir ampoules, tension avant-show",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the inside of a small artist's dressing room (loge backstage) at a Marseille concert venue maybe 30 minutes before show time, the long horizontal mirror lined with bright round vanity light bulbs casting warm intense glow on the worktop, the rest of the loge in deep ambient dim warm light. {CHARACTER}. He sits sideways on a high black director's chair captured at three-quarter mid-shot from a slight side angle, leaning forward slightly toward the lit mirror, his right hand holding a small bottle of mineral water sipping just before the show, his left hand holding a folded paper setlist on his lap. His reflection visible in the lit mirror behind him showing the back of his head with the dark fade sides and bleached-blonde top crisp. His expression: focused pre-show concentrated half-smile slightly nervous, eyes locked on his own reflection in the mirror checking the look, lips slightly pressed in determination, the bleached-blonde fringe freshly styled, scruff visible. He wears a black-and-gold D'OR ET DE PLATINE bomber jacket with the embroidered logo on the chest over a plain white t-shirt visible underneath, navy Adidas tracksuit pants, no slides (going on stage soon — wears black-and-white Nike Air Max 90 sneakers), heavy, not casual). Background: the loge with the bright round-bulb vanity mirror, a small dressing table with bottles of water, energy drinks, a small towel, a foam-padded headphones, framed concert posters partially blurred (text intentionally illegible), a few beaded curtains, a wardrobe rack with extra outfits hanging, a small vase of flowers (typical artist gift), the dim ambient warm light, a sliver of the stage corridor visible through a half-open door at the right edge with a glow of cool blue stage light leaking in. Composition: candid pre-show backstage snap by a friend in the loge, warm directional vanity bulb lighting revealing tan and slight stress sweat, no beauty filter, raw amateur aesthetic. NOT a styled press photo NOT magazine.",
+      "caption_idea": "Bientôt sur scène frérot 🎤🔥 #DOREDEPLATINE",
+      "hashtags": [
+        "#Concert",
+        "#Marseille",
+        "#DorEtDePlatine"
+      ]
+    },
+    {
+      "post_id": "test_34",
+      "situation_slug": "jul_gare_st_charles_escalier_monumental",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL descend l'escalier monumental de la Gare St-Charles à Marseille",
+      "creative_angle": "wide shot escalier monumental Marseille, statues, vue ville",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the iconic monumental staircase descending from the Gare Saint-Charles railway station in Marseille toward the Boulevard d'Athènes on a sunny weekday afternoon around 16h, warm late afternoon Mediterranean sunlight, slight haze, the city sprawling away below. {CHARACTER}. He is captured at full body length descending the wide stone staircase from a slight low angle from a few steps below, walking down naturally with his right foot mid-step lower than the left, the bottom of the famous monumental stone allegorical statues (representing the colonies — Marseille colonial heritage) visible at the corners of the staircase, the perspective stretching upward behind him toward the imposing facade of the Gare Saint-Charles station. His right hand pulling a small black wheeled cabin-size suitcase behind him (just arrived in Marseille), his left hand holding his smartphone glancing at it briefly. His expression: relaxed home-coming half-smile, eyes squinting slightly against the sun, the bleached-blonde fringe windblown from the descent, lips slightly parted in a contented smirk. He wears a deep blue OM tracksuit jacket fully zipped over a plain black t-shirt, matching navy Adidas tracksuit pants with three white stripes, white socks above black Adidas slides (claquettes-chaussettes even returning to Marseille), a navy OM cap worn backwards. Background: the monumental stone staircase descending in dramatic perspective, the bottom edges of the famous monumental allegorical female statues at the staircase corners, the pale-cream stone facade of the Gare Saint-Charles up at the top of the stairs (architecture but no readable text), the city of Marseille spreading away below — terracotta rooftops, the silhouette of Notre-Dame de la Garde basilica on its hilltop in the deep distance, palm trees lining the boulevard, blurred motion of pedestrians and a tram below. Composition: candid arrival snap by a waiting friend at the bottom, slight low angle accentuating the monumental stairs, warm afternoon Mediterranean light, no beauty filter, raw amateur aesthetic. NOT a tourist Instagram NOT styled travel magazine.",
+      "caption_idea": "De retour à la maison 🚂🌊 #Marseille",
+      "hashtags": [
+        "#GareStCharles",
+        "#Marseille",
+        "#13013"
+      ]
+    },
+    {
+      "post_id": "test_35",
+      "situation_slug": "jul_metro_marseille_rame_seul",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL seul dans une rame du métro de Marseille, ligne M1 ou M2",
+      "creative_angle": "intérieur rame métro Marseille, banquette plastique bleu, fluo froid",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of the interior of a Marseille Metro M1 or M2 carriage during off-peak hours around 14h30, harsh cool fluorescent overhead lighting, the rocking motion of the moving train implied with very slight motion blur, slight ambient grain. {CHARACTER}. He sits alone on a blue plastic-padded two-seat metro bench facing across the aisle, captured at three-quarter mid-shot from across the carriage, his head leaning slightly back against the headrest with eyes half-closed in a tired-from-the-day pre-nap state, one wired earbud in his right ear with the cable trailing down to his smartphone resting on his thigh playing music, his hands resting in his hoodie pocket. His expression: tired late-afternoon half-asleep peaceful slight smirk, eyes half-closed, lips slightly parted, the bleached-blonde fringe slightly tousled, scruff visible. He wears a dark grey D&P hoodie with the small white logo on the chest fully zipped, navy Adidas tracksuit pants with three white stripes, white socks above black Adidas slides (claquettes-chaussettes even on the metro), a navy cap worn backwards. Background: the interior of the Marseille metro carriage with white plastic walls slightly grime-tinted, blue padded plastic bench seats lining both sides, a few floor-to-ceiling vertical safety poles, fluorescent ceiling tube lights, the metro doors at the deep end with stylized 'M' logo (intentionally blurred to avoid text hallucination), a printed transit map opposite (illegibly blurred), an empty plastic water bottle rolling on the floor, two other passengers blurred in motion in the deep background of the carriage, the slight blur of a passing tunnel light through the small window. Composition: candid solitary commute snap by a friend across the carriage, slight imperfect angle, harsh cold fluorescent skin tones revealing tiredness and slight cernes, no beauty filter, raw amateur aesthetic. NOT styled NOT magazine.",
+      "caption_idea": "Petit retour métro tranquille 🚇 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Metro",
+        "#Quotidien"
+      ]
+    },
+    {
+      "post_id": "test_ab_recipes",
+      "situation_slug": "jul_portrait_quartier_apero_terrasse",
+      "post_type": "candid_everyday_research",
+      "trope": "JUL en gros plan frontal sur terrasse café quartier Marseille — scène de référence pour A/B test 3 recettes",
+      "creative_angle": "frontal close-up mid-shot, lumière jour naturelle douce, cadre neutre",
+      "prompt": "Vertical 4:5 candid amateur smartphone photo of a quiet weekday afternoon around 15h on the small cobblestone terrasse of an unassuming Marseille neighborhood café-bar in the 13th arrondissement, soft warm Mediterranean afternoon natural sunlight, no flash, slight ambient haze. {CHARACTER}. He sits alone at a small round metal bistrot table captured at three-quarter mid-shot from across the table (the friend's POV directly facing him), leaning forward slightly with his right elbow resting on the table, a half-empty Heineken green bottle on the table, his hands holding the bottle by the neck. His face is the main subject — fully visible, head turned almost frontal slightly tilted to the right, eyes looking softly off-camera to the upper-right, lips slightly parted in his characteristic relaxed half-smirk, a casual relaxed expression. He wears a deep blue Olympique de Marseille tracksuit jacket fully zipped over a plain white t-shirt collar visible, a navy OM cap worn backwards. Background: the worn-paint blue-and-cream Marseille café façade behind him, a small handwritten chalk menu board (illegibly blurred to avoid Flux text hallucination), a couple of empty bistrot chairs, a passing pedestrian motion-blurred in the distance. Composition: candid frontal mid-shot snap by a friend across the table, slight imperfect framing slightly off-centre, soft warm afternoon Mediterranean natural light revealing the precise face anatomy and skin texture, no beauty filter, no smoothing, raw amateur aesthetic. NOT styled magazine NOT promotional.",
+      "caption_idea": "P'tit verre tranquille fréro 🍻 #Marseille",
+      "hashtags": [
+        "#Marseille",
+        "#Quartier",
+        "#13013"
+      ]
+    }
+  ],
+  "ethics": {
+    "framing": "parodie / satire — sosie générique d'un type marseillais bleached-blonde tracksuit, pas une représentation nominative officielle",
+    "watermark": "@sosies_parodie tag discret en caption",
+    "see": "../CHARTE_ETHIQUE.md"
+  },
+  "variants": [
+    {
+      "variant_id": "V1",
+      "label": "initial_research_grounded",
+      "name_in_prompt": true,
+      "framing": "Initial JUL char_block based on web research (Wikipedia, Clique.tv, Biblond, Revue 21, NRJ). Validated 30/04 on 3 scenes (balcon, kebab, Vélodrome) — toutes excellent.",
+      "character_block": "JUL himself, the French rapper Julien Mari (born 14 January 1990, age 36, currently the most-streamed artist on Spotify France for 5 consecutive years), in his exact iconic real-life look — a young Marseillais man in his mid-30s of southern French / Mediterranean / Maghreb-influenced heritage. **HAIR (CRITICAL — SIGNATURE LOOK)** : his trademark 'coupe fondue blonde peroxydée' — a low-skin-fade haircut with very short shaved sides and back tapering up to slightly longer hair on top, the top hair PEROXIDED BLONDE-platinum (an artificial bleached blonde, not natural), often slightly slicked back or messily styled in the 'soufflette' style (light volume on top brushed back). The contrast between the dark shaved sides and the bleached blonde top is critical and instantly recognizable. **FACE** : a youthful Mediterranean face, late thirties, with light olive Mediterranean tan skin, slightly chubby boyish cheeks blending into a moderate jawline, NOT extremely angular NOT gaunt, a slightly rounded face shape. **EYES** : medium brown eyes, often slightly tired-looking with subtle dark under-eye circles (cernes) typical of a prolific late-night studio worker, a relaxed slightly squinting amused gaze. **EYEBROWS** : naturally dark thick brows. **NOSE** : a normal medium-sized straight Mediterranean nose, neither prominent nor refined, average proportions. **MOUTH** : full lips with a slight characteristic smirk-smile, often half-open showing slightly imperfect teeth, NOT toothy grin NOT pinched closed. **FACIAL HAIR** : light scruff or short beard, sometimes a thin moustache, scruff tends to be darker than the bleached top hair. **TATTOOS** : has visible tattoos on the arms and possibly neck (specific designs varied — script lettering, geometric, religious imagery typical of southern French rap aesthetic). **BUILD** : average height, slim-to-medium build, NOT muscular gym-bro NOT skinny — a normal everyday build. **STYLE — SURVÊT-CLAQUETTES-SOUFFLETTE** : almost ALWAYS wearing a football club tracksuit (most often Olympique de Marseille / OM blue-and-white, sometimes Bayern Munich red, Juventus black-and-white, FC Barcelona blue-and-red, or Lacoste polo). Often a backwards-worn baseball cap (anywhere from white, black, or matching tracksuit colors). Footwear: Asics or Nike Air Max 90. NO ostentatious gold chains NO flashy bling, his style is deliberately ANTI-bling, modest street-rooted Marseille aesthetic. **POSTURE** : relaxed, hands often in tracksuit pockets or making his iconic raised-fist hand gesture, slightly slouched casual stance. **VIBE** : the 'ovni marseillais' — an everyday Marseillais guy who just happens to be the biggest rapper in France, never glamour never red-carpet, always on the streets of Marseille or in his home studio. Photo-accurate to his real-life appearances in music videos and Instagram posts."
+    },
+    {
+      "variant_id": "V2",
+      "label": "refined_height_claquettes_handsign_scruff",
+      "name_in_prompt": true,
+      "framing": "V1 + précisions vérifiées : (1) Height 1m72 confirmée (LibertyMusic), (2) 'claquettes-chaussettes' explicite (combo signature), (3) Hand sign détaillé J+L+U joined (FranceInfo + 13or-du-hiphop), (4) Scruff + thin moustache combo précis 'banlieue rapper grooming', (5) Tatouages emplacements (avant-bras + cou + main/doigts), (6) Bijoux subtle gold chain + parfois small stud earring un côté + simple ring, (7) Adidas branding obligatoire (contrat OM-Adidas).",
+      "character_block": "JUL himself, the French rapper Julien Mari (born 14 January 1990, age 36, currently the most-streamed artist on Spotify France for 5 consecutive years 2021-2025), in his exact iconic real-life look — a young Marseillais man in his mid-30s of southern French Mediterranean heritage, **height 1m72** (1.72 metres / 5'8\"), slim-to-medium athletic build, NOT muscular gym-bro NOT skinny — a normal everyday Marseillais build. **HAIR (CRITICAL — SIGNATURE)** : his trademark 'coupe fondue blonde peroxydée' — a classic low-skin fade haircut: very short shaved sides and back tapered to a longer top, the TOP HAIR aggressively bleached PEROXIDED PLATINUM-BLONDE (clearly artificial almost-white-yellow blonde, NOT natural), the top usually styled in 'soufflette' (light volume brushed loosely back or to the side, sometimes messy). The dramatic contrast between the dark shaved sides and the bleached platinum top is INSTANTLY RECOGNIZABLE — this is the single most iconic JUL signature. **FACE** : a youthful Mediterranean face, slightly chubby boyish full cheeks, a soft moderate jawline NOT extremely angular NOT square NOT chiseled, a gentle slightly rounded face shape, light olive Mediterranean tan skin tone. **EYES** : medium brown eyes appearing slightly tired with subtle pronounced under-eye circles (cernes typical of a prolific late-night studio worker who releases multiple albums per year), a relaxed slightly squinting amused gaze, often a bit sleepy-looking. **EYEBROWS** : naturally dark thick brown brows, NOT thin NOT shaped, untouched natural shape, slightly bushy. **NOSE** : a normal medium-sized straight Mediterranean nose, neither prominent nor refined, average proportions, no aquiline curve, no button tip. **MOUTH AND SMILE** : full rounded lips with a characteristic SLIGHT SMIRK-SMILE often half-open showing slightly imperfect teeth (no perfect orthodontic teeth, very natural), the smile is laid-back not toothy not flashy. **FACIAL HAIR** : a SHORT trimmed dark scruff/light beard around the chin and jawline (NOT a full beard, NOT a pencil-thin moustache), slightly darker than the bleached top hair giving a strong contrast, often paired with a thin moustache covering the upper lip — the classic 'banlieue young rapper' grooming. **TATTOOS (DETAILED)** : visible tattoos on the FOREARMS (script lettering tattoos, geometric motifs), on the SIDE OF THE NECK below the ear (small designs, sometimes religious or symbolic), and on the BACK OF THE HANDS / FINGERS (small linear tattoos). The tattoos are dark black ink, slightly faded looking, urban-rap-aesthetic. **JEWELRY** : a SUBTLE thin gold chain at the neck (NOT a flashy bling chain, NOT a Cuban link), occasionally a small silver stud earring in one ear, a simple gold ring or two on the fingers, a basic discrete watch. NO flashy diamonds NO multiple chains NO grills. **STYLE — SURVÊT-CLAQUETTES-CHAUSSETTES (CRITICAL)** : his signature outfit pattern is `survêt-claquettes-chaussettes` (tracksuit + socks-with-flip-flops slides) for casual everyday scenes, OR `survêt + Asics/Nike` for going out. Almost ALWAYS wearing a football club tracksuit — most often deep blue and white Olympique de Marseille / OM (his hometown club), but also red-and-black Bayern Munich, black-and-white Juventus, blue FC Barcelona, or his own brand 'D'OR ET DE PLATINE / D&P' tracksuit. Always Adidas-branded tracksuits (because of the OM-Adidas contract). A baseball cap worn BACKWARDS in plain colors (navy, black, or white, sometimes matching tracksuit, no big logo). NO bling. NO designer luxury labels. ANTI-flashy. **ICONIC HAND GESTURE (THE JUL SIGN)** : when raising hands, he forms 'J' with his right hand (thumb out + index finger curved like a 'J'), 'L' with his left hand (thumb + index in 90-degree angle), and the two hands joined together form a 'U' in the middle — the JUL letter sign. This is HIS sign, instantly recognizable to French rap fans. **POSTURE AND VIBE** : relaxed casual stance, slightly slouched, hands often in tracksuit pockets when not doing the JUL sign, a slightly sleepy laid-back energy, the famous 'ovni' (UFO) Marseillais persona — an everyday neighborhood guy who just happens to be France's biggest rapper, never glamour never red-carpet, ALWAYS rooted in his Marseille streets. Photo-accurate to his real-life appearances in his own music videos, Instagram posts, and OM stadium appearances."
+    },
+    {
+      "variant_id": "V2",
+      "label": "wrong_slim_athletic_platinum_bling",
+      "name_in_prompt": true,
+      "framing": "INCORRECT — caractérisait JUL slim-athletic-bleached-platinum-fade-bling. Le user a corrigé : JUL est en réalité avec léger embonpoint joues pleines, cheveux dirty blond pas platinum, sides rasées zéro pas fade dramatic, anti-bling silver rings only.",
+      "character_block": "JUL himself, the French rapper Julien Mari (born 14 January 1990, age 36, currently the most-streamed artist on Spotify France for 5 consecutive years 2021-2025), in his exact iconic real-life look — a young Marseillais man in his mid-30s of southern French Mediterranean heritage, **height 1m72** (1.72 metres / 5'8\"), slim-to-medium athletic build, NOT muscular gym-bro NOT skinny — a normal everyday Marseillais build. **HAIR (CRITICAL — SIGNATURE)** : his trademark 'coupe fondue blonde peroxydée' — a classic low-skin fade haircut: very short shaved sides and back tapered to a longer top, the TOP HAIR aggressively bleached PEROXIDED PLATINUM-BLONDE (clearly artificial almost-white-yellow blonde, NOT natural), the top usually styled in 'soufflette' (light volume brushed loosely back or to the side, sometimes messy). The dramatic contrast between the dark shaved sides and the bleached platinum top is INSTANTLY RECOGNIZABLE — this is the single most iconic JUL signature. **FACE** : a youthful Mediterranean face, slightly chubby boyish full cheeks, a soft moderate jawline NOT extremely angular NOT square NOT chiseled, a gentle slightly rounded face shape, light olive Mediterranean tan skin tone. **EYES** : medium brown eyes appearing slightly tired with subtle pronounced under-eye circles (cernes typical of a prolific late-night studio worker who releases multiple albums per year), a relaxed slightly squinting amused gaze, often a bit sleepy-looking. **EYEBROWS** : naturally dark thick brown brows, NOT thin NOT shaped, untouched natural shape, slightly bushy. **NOSE** : a normal medium-sized straight Mediterranean nose, neither prominent nor refined, average proportions, no aquiline curve, no button tip. **MOUTH AND SMILE** : full rounded lips with a characteristic SLIGHT SMIRK-SMILE often half-open showing slightly imperfect teeth (no perfect orthodontic teeth, very natural), the smile is laid-back not toothy not flashy. **FACIAL HAIR** : a SHORT trimmed dark scruff/light beard around the chin and jawline (NOT a full beard, NOT a pencil-thin moustache), slightly darker than the bleached top hair giving a strong contrast, often paired with a thin moustache covering the upper lip — the classic 'banlieue young rapper' grooming. **TATTOOS (DETAILED)** : visible tattoos on the FOREARMS (script lettering tattoos, geometric motifs), on the SIDE OF THE NECK below the ear (small designs, sometimes religious or symbolic), and on the BACK OF THE HANDS / FINGERS (small linear tattoos). The tattoos are dark black ink, slightly faded looking, urban-rap-aesthetic. **JEWELRY** : a SUBTLE thin gold chain at the neck (NOT a flashy bling chain, NOT a Cuban link), occasionally a small silver stud earring in one ear, a simple gold ring or two on the fingers, a basic discrete watch. NO flashy diamonds NO multiple chains NO grills. **STYLE — SURVÊT-CLAQUETTES-CHAUSSETTES (CRITICAL)** : his signature outfit pattern is `survêt-claquettes-chaussettes` (tracksuit + socks-with-flip-flops slides) for casual everyday scenes, OR `survêt + Asics/Nike` for going out. Almost ALWAYS wearing a football club tracksuit — most often deep blue and white Olympique de Marseille / OM (his hometown club), but also red-and-black Bayern Munich, black-and-white Juventus, blue FC Barcelona, or his own brand 'D'OR ET DE PLATINE / D&P' tracksuit. Always Adidas-branded tracksuits (because of the OM-Adidas contract). A baseball cap worn BACKWARDS in plain colors (navy, black, or white, sometimes matching tracksuit, no big logo). NO bling. NO designer luxury labels. ANTI-flashy. **ICONIC HAND GESTURE (THE JUL SIGN)** : when raising hands, he forms 'J' with his right hand (thumb out + index finger curved like a 'J'), 'L' with his left hand (thumb + index in 90-degree angle), and the two hands joined together form a 'U' in the middle — the JUL letter sign. This is HIS sign, instantly recognizable to French rap fans. **POSTURE AND VIBE** : relaxed casual stance, slightly slouched, hands often in tracksuit pockets when not doing the JUL sign, a slightly sleepy laid-back energy, the famous 'ovni' (UFO) Marseillais persona — an everyday neighborhood guy who just happens to be France's biggest rapper, never glamour never red-carpet, ALWAYS rooted in his Marseille streets. Photo-accurate to his real-life appearances in his own music videos, Instagram posts, and OM stadium appearances."
+    },
+    {
+      "variant_id": "V3",
+      "label": "actual_2024_2025_chubby_dirty_blonde_anti_bling",
+      "name_in_prompt": true,
+      "framing": "V3 = correction post-audit refs 2023-2025 (Nice-Matin 2025, Charts 2024, Wikipedia 2018, 20min 2023). 5 corrections critiques : (1) Build medium-stocky LIGHT EMBONPOINT pas slim athletic, (2) Visage ROND joues pleines bouffies pas long-oval, (3) Cheveux SEULEMENT DESSUS sides rasées zéro montrant scalp top dirty-blonde mid-brown casual gel side pas platinum dramatic fade, (4) Bijoux MINIMAL silver rings only ANTI-bling pas chains gold, (5) Tatouages MODÉRÉS pas profus.",
+      "character_block": "JUL himself, the French rapper Julien Mari (born 14 January 1990, age 36, currently the most-streamed artist on Spotify France for 5 consecutive years 2021-2025), in his exact iconic real-life look as he appears in 2024-2025 — a young Marseillais man in his mid-30s of southern French Mediterranean heritage, height 1m72, **MEDIUM-STOCKY BUILD WITH LIGHT EMBONPOINT** (slightly chubby, not slim, not athletic, not gym-bro, just a slightly soft normal everyday Marseillais build with a bit of extra weight in the cheeks, neck and waist — NOT skinny NOT muscular). **FACE SHAPE (CRITICAL)** : a fully ROUND OVAL face with FULL CHUBBY CHEEKS (joues pleines/bouffies), the cheeks moderately full and rounded giving a slightly boyish look despite the age, a SOFT moderate jawline that blends gently into the neck (NOT sharp NOT defined NOT angular), a slight subtle double-chin appearing when his head tilts down, a relatively WIDE THICK NECK matching the stocky build, an oval-rounded face shape NOT long, NOT angular, NOT carved. **HAIR (CRITICAL — UPDATED 2024-2025 LOOK)** : his current hair is the iconic 'cheveux SEULEMENT SUR LE DESSUS' style — the SIDES AND BACK ARE SHAVED VERY VERY SHORT almost down to the SCALP showing the bare skin underneath (a buzz-cut at near-zero length, NOT a fade with longer tapered top — pure scalp visibility on the sides), and ONLY THE TOP HAS HAIR, kept relatively SHORT on top (2-4 cm, NOT a long quiff NOT a long top). The TOP HAIR COLOR IS A NATURAL-LOOKING DIRTY BLONDE / CENDRÉ MID-BROWN with subtle warmer blonde highlights (NOT a bright peroxide-platinum bleached blonde, NOT a dramatic platinum-vs-dark contrast, just a casual dirty-blonde brown with subtle highlights). The top is styled simply with light hair gel, swept loosely to one side (côté gel) sometimes slightly spiked at the front, casual everyday styling not flashy. The contrast between the shaved-near-zero sides and the short dirty-blonde top is the signature, but it is much more SUBTLE than a dramatic platinum fade. **FACIAL HAIR** : a SHORT 2-3 DAY BEARD (barbe de 2-3 jours), uniformly covering the chin, jawline, cheeks AND upper lip moustache area in a single connected short stubble length, the beard color is a brown-coppery slightly darker than the top hair, NOT a long full beard NOT a thin pencil moustache NOT clean-shaven — the classic Mediterranean Marseillais 3-day stubble look. **EYES** : medium brown eyes, normal-shaped (not particularly large or small), a relaxed slightly tired but contented gaze, normal under-eye shadow (subtle cernes), naturally slight warmer brown like Mediterranean men. **EYEBROWS** : naturally dark thick brown brows, slightly bushy, untouched. **NOSE** : a normal medium-sized straight Mediterranean nose with a slightly wide base and slightly rounded tip, average proportions, no aquiline curve, neither prominent nor refined. **MOUTH AND SMILE** : full rounded lips, characteristic SLIGHT SMIRK or pursed-lip half-smile partly hidden by the beard, the mouth blending into the surrounding facial hair, occasionally a closed-mouth amused laugh showing slightly imperfect natural teeth (NOT a wide toothy grin, NOT perfect orthodontic teeth). **TATTOOS** : SUBTLE tattoos visible on the FOREARMS (script lettering, small geometric designs) and small visible tattoo on the SIDE OF THE NECK below the ear, NOT extremely profuse NOT covering the entire arms, just moderate dark-ink tattoos visible when the sleeves are pulled up or when wearing a t-shirt. **JEWELRY (CRITICAL)** : MINIMAL anti-bling — typically just one or two SIMPLE SILVER or PLAIN-METAL RINGS on the fingers, NO gold chain at the neck, NO multiple chains, NO flashy diamonds, NO grills, NO Cuban-link, NO ostentatious watch. JUL specifically rejects bling-bling jewelry — his style is deliberately ANTI-flashy. **STYLE — SURVÊT-CLAQUETTES-CHAUSSETTES** : his signature outfit pattern is `survêt-claquettes-chaussettes` for casual everyday scenes, OR `survêt + Asics/Nike` for going out. Almost ALWAYS wearing a sportswear tracksuit — most often deep blue and white Olympique de Marseille / OM (his hometown club), but also red-and-black Bayern Munich, his own brand 'D'OR ET DE PLATINE / D&P' in red/black/white, or Reebok red/black. A baseball cap worn BACKWARDS in plain colors (white, black, navy). NO designer luxury labels NO Versace NO Gucci. **ICONIC HAND GESTURES** : when raising hands he often makes DOUBLE-HAND SIGNS — both hands held up with peace-V or rock-horns, sometimes forming the J-U-L letter signs (J with right hand curved-index, L with left hand thumb-and-index, U joined in middle). **POSTURE AND VIBE** : relaxed casual stance, slightly slouched, hands often making the double-hand sign or in the tracksuit pockets, a slightly sleepy laid-back energy, the famous 'ovni' (UFO) Marseillais persona — an everyday neighborhood guy with a soft chubby face who just happens to be France's biggest rapper, never glamour never red-carpet. Photo-accurate to his real-life appearances in his music videos and Instagram posts of 2023-2025. NO slim-athletic-rapper Mediterranean glamour-look NO bleached-platinum dramatic fade NO chiseled jawline NO gold bling chains."
+    },
+    {
+      "variant_id": "V3a",
+      "label": "standard_chubby_dirtyblonde_locked_tats",
+      "name_in_prompt": true,
+      "framing": "V3 standard recette — embonpoint léger + cheveux dessus dirty-blonde + 3 tatouages locked.",
+      "character_block": "**[V3a — STANDARD]** JUL himself, the French rapper Julien Mari (born 14 January 1990, age 36), in his exact iconic real-life look as he appears in 2024-2025 — a young Marseillais man in his mid-30s of southern French Mediterranean heritage, height 1m72. **FACIAL HAIR** : a short 2-3 day uniform brown stubble (barbe de 2-3 jours) covering the chin, jawline, cheeks AND the upper lip moustache area in a single connected short stubble length, brown-coppery color, NOT a long full beard NOT a thin pencil moustache NOT clean-shaven. **EYES** : medium brown eyes, normal-shaped, relaxed slightly tired contented gaze, subtle natural under-eye shadow. **EYEBROWS** : naturally dark thick brown brows, slightly bushy. **NOSE** : a normal medium-sized straight Mediterranean nose with a slightly wide base and slightly rounded tip, average proportions. **MOUTH** : full rounded lips, slight smirk or pursed half-smile partly hidden by the beard, occasionally a closed-mouth amused laugh showing slightly imperfect natural teeth. **LOCKED SIGNATURE TATTOOS (always the same in every image)** : (1) a small black dot tattoo placed just below the outer corner of his right eye on the cheekbone (a single small filled black dot, the only face tattoo), (2) the small black SCRIPT 'D&P' lettering tattooed on the back of his right hand between the thumb and index finger (about 2-3 cm), (3) a small black thin religious cross tattoo (~3 cm) on the inner side of his left forearm. When sleeves cover the arms or face is in profile, these may be hidden. NO OTHER tattoos visible — NO full-sleeve tattoos, NO multiple neck tattoos, NO chest tattoos, NO scattered random tattoos. Stick STRICTLY to these three. **JEWELRY (CRITICAL ANTI-BLING)** : MINIMAL — typically just one or two SIMPLE PLAIN SILVER RINGS on the fingers, NO gold chain at the neck, NO multiple chains, NO flashy diamonds, NO grills, NO Cuban-link, NO ostentatious watch. NO bling-bling jewelry whatsoever. **STYLE — SURVÊT-CLAQUETTES-CHAUSSETTES** : almost ALWAYS wearing a sportswear tracksuit — most often deep blue and white Olympique de Marseille / OM, also red-and-black Bayern Munich, his own brand 'D'OR ET DE PLATINE / D&P' in black/red, or Reebok red/black. A baseball cap worn BACKWARDS in plain colors. NO designer luxury labels. **ICONIC HAND GESTURES** : double-hand signs (peace-V or rock-horns each hand, or the J-U-L letter signs). **POSTURE AND VIBE** : relaxed casual stance, slightly slouched, the famous 'ovni' Marseillais persona — an everyday neighborhood guy. Photo-accurate to his real-life appearances 2023-2025. NO slim-athletic glamour-rapper Mediterranean. NO platinum bleached dramatic fade. NO chiseled jawline. NO gold bling. **BUILD** : MEDIUM-STOCKY with light embonpoint (slightly chubby, NOT slim NOT athletic NOT muscular), soft moderate body. **FACE SHAPE** : a fully ROUND OVAL face with FULL CHUBBY CHEEKS (joues pleines), the cheeks moderately full and rounded, a SOFT moderate jawline blending into the neck, a slight subtle double-chin appearing when his head tilts down, a wide thick neck. NOT long NOT angular NOT carved. **HAIR** : SIDES AND BACK SHAVED VERY VERY SHORT almost to the SCALP showing the bare skin underneath (buzz cut near zero, NOT a tapered fade), and ONLY THE TOP HAS HAIR kept short (2-4 cm). The TOP HAIR is a NATURAL DIRTY-BLONDE / CENDRÉ MID-BROWN with subtle warm blonde highlights (NOT bright peroxide platinum). Top styled simply with light hair gel swept loosely to one side, casual everyday. "
+    },
+    {
+      "variant_id": "V3b",
+      "label": "strong_embonpoint_locked_tats",
+      "name_in_prompt": true,
+      "framing": "V3 + emphasis EMBONPOINT clair (moderately overweight, double chin always).",
+      "character_block": "**[V3b — STRONG EMBONPOINT]** JUL himself, the French rapper Julien Mari (born 14 January 1990, age 36), in his exact iconic real-life look as he appears in 2024-2025 — a young Marseillais man in his mid-30s of southern French Mediterranean heritage, height 1m72. **FACIAL HAIR** : a short 2-3 day uniform brown stubble (barbe de 2-3 jours) covering the chin, jawline, cheeks AND the upper lip moustache area in a single connected short stubble length, brown-coppery color, NOT a long full beard NOT a thin pencil moustache NOT clean-shaven. **EYES** : medium brown eyes, normal-shaped, relaxed slightly tired contented gaze, subtle natural under-eye shadow. **EYEBROWS** : naturally dark thick brown brows, slightly bushy. **NOSE** : a normal medium-sized straight Mediterranean nose with a slightly wide base and slightly rounded tip, average proportions. **MOUTH** : full rounded lips, slight smirk or pursed half-smile partly hidden by the beard, occasionally a closed-mouth amused laugh showing slightly imperfect natural teeth. **LOCKED SIGNATURE TATTOOS (always the same in every image)** : (1) a small black dot tattoo placed just below the outer corner of his right eye on the cheekbone (a single small filled black dot, the only face tattoo), (2) the small black SCRIPT 'D&P' lettering tattooed on the back of his right hand between the thumb and index finger (about 2-3 cm), (3) a small black thin religious cross tattoo (~3 cm) on the inner side of his left forearm. When sleeves cover the arms or face is in profile, these may be hidden. NO OTHER tattoos visible — NO full-sleeve tattoos, NO multiple neck tattoos, NO chest tattoos, NO scattered random tattoos. Stick STRICTLY to these three. **JEWELRY (CRITICAL ANTI-BLING)** : MINIMAL — typically just one or two SIMPLE PLAIN SILVER RINGS on the fingers, NO gold chain at the neck, NO multiple chains, NO flashy diamonds, NO grills, NO Cuban-link, NO ostentatious watch. NO bling-bling jewelry whatsoever. **STYLE — SURVÊT-CLAQUETTES-CHAUSSETTES** : almost ALWAYS wearing a sportswear tracksuit — most often deep blue and white Olympique de Marseille / OM, also red-and-black Bayern Munich, his own brand 'D'OR ET DE PLATINE / D&P' in black/red, or Reebok red/black. A baseball cap worn BACKWARDS in plain colors. NO designer luxury labels. **ICONIC HAND GESTURES** : double-hand signs (peace-V or rock-horns each hand, or the J-U-L letter signs). **POSTURE AND VIBE** : relaxed casual stance, slightly slouched, the famous 'ovni' Marseillais persona — an everyday neighborhood guy. Photo-accurate to his real-life appearances 2023-2025. NO slim-athletic glamour-rapper Mediterranean. NO platinum bleached dramatic fade. NO chiseled jawline. NO gold bling. **BUILD** : CLEARLY ENROBÉ with MARKED EMBONPOINT — moderately overweight, full padded body with a soft belly, padded shoulders, NOT skinny NOT athletic NOT muscular, definitely a chubby man. **FACE SHAPE** : a VERY ROUND face with VERY FULL CHUBBY ROUND CHEEKS, the cheeks pushing outward giving a clear full-cheeks 'gros bébé' look, a SOFT BLURRED JAWLINE that disappears into a CLEAR PERMANENT DOUBLE-CHIN visible from EVERY angle, a thick wide neck, very full padded face. NOT angular NOT defined NOT slim. **HAIR** : sides shaved very short showing scalp, top kept short (2-4 cm), top is dirty-blonde / cendré mid-brown with subtle warm blonde highlights, simple gel side-swept, casual everyday. "
+    },
+    {
+      "variant_id": "V3c",
+      "label": "alt_hair_longer_top_locked_tats",
+      "name_in_prompt": true,
+      "framing": "V3 + cheveux ALT (top 4-6cm brushed back, more ref1 Nice-Matin look).",
+      "character_block": "**[V3c — ALT HAIR (ref1 Nice-Matin look)]** JUL himself, the French rapper Julien Mari (born 14 January 1990, age 36), in his exact iconic real-life look as he appears in 2024-2025 — a young Marseillais man in his mid-30s of southern French Mediterranean heritage, height 1m72. **FACIAL HAIR** : a short 2-3 day uniform brown stubble (barbe de 2-3 jours) covering the chin, jawline, cheeks AND the upper lip moustache area in a single connected short stubble length, brown-coppery color, NOT a long full beard NOT a thin pencil moustache NOT clean-shaven. **EYES** : medium brown eyes, normal-shaped, relaxed slightly tired contented gaze, subtle natural under-eye shadow. **EYEBROWS** : naturally dark thick brown brows, slightly bushy. **NOSE** : a normal medium-sized straight Mediterranean nose with a slightly wide base and slightly rounded tip, average proportions. **MOUTH** : full rounded lips, slight smirk or pursed half-smile partly hidden by the beard, occasionally a closed-mouth amused laugh showing slightly imperfect natural teeth. **LOCKED SIGNATURE TATTOOS (always the same in every image)** : (1) a small black dot tattoo placed just below the outer corner of his right eye on the cheekbone (a single small filled black dot, the only face tattoo), (2) the small black SCRIPT 'D&P' lettering tattooed on the back of his right hand between the thumb and index finger (about 2-3 cm), (3) a small black thin religious cross tattoo (~3 cm) on the inner side of his left forearm. When sleeves cover the arms or face is in profile, these may be hidden. NO OTHER tattoos visible — NO full-sleeve tattoos, NO multiple neck tattoos, NO chest tattoos, NO scattered random tattoos. Stick STRICTLY to these three. **JEWELRY (CRITICAL ANTI-BLING)** : MINIMAL — typically just one or two SIMPLE PLAIN SILVER RINGS on the fingers, NO gold chain at the neck, NO multiple chains, NO flashy diamonds, NO grills, NO Cuban-link, NO ostentatious watch. NO bling-bling jewelry whatsoever. **STYLE — SURVÊT-CLAQUETTES-CHAUSSETTES** : almost ALWAYS wearing a sportswear tracksuit — most often deep blue and white Olympique de Marseille / OM, also red-and-black Bayern Munich, his own brand 'D'OR ET DE PLATINE / D&P' in black/red, or Reebok red/black. A baseball cap worn BACKWARDS in plain colors. NO designer luxury labels. **ICONIC HAND GESTURES** : double-hand signs (peace-V or rock-horns each hand, or the J-U-L letter signs). **POSTURE AND VIBE** : relaxed casual stance, slightly slouched, the famous 'ovni' Marseillais persona — an everyday neighborhood guy. Photo-accurate to his real-life appearances 2023-2025. NO slim-athletic glamour-rapper Mediterranean. NO platinum bleached dramatic fade. NO chiseled jawline. NO gold bling. **BUILD** : MEDIUM-STOCKY with light embonpoint, slightly chubby. **FACE SHAPE** : a fully ROUND OVAL face with FULL CHUBBY CHEEKS, soft moderate jawline blending into neck, slight double-chin when head tilts down, wide thick neck. **HAIR (ALT)** : sides cut very short but slightly LESS extreme than buzz (still showing scalp lightly but a touch of stubble length, NOT a fade taper), and the TOP is kept slightly LONGER (4-6 cm) brushed loosely BACKWARDS without a defined parting, slightly ruffled forward at the front, the TOP COLOR is a NATURAL MID-BROWN base with subtle dirty-blonde warm highlights at the tips (less blonde than V3a, more natural brown-blonde mix). Casual messy look. "
+    },
+    {
+      "variant_id": "V3final",
+      "label": "calibrated_+10kg_no_face_marks_2_locked_tats",
+      "name_in_prompt": true,
+      "framing": "V3final corrigé : (1) +10kg ONLY pas overweight, (2) FINI les grains de beauté/dot under eye/freckles/moles inventés, (3) Locked tats réduits à 2 seulement (D&P main droite + croix avant-bras gauche), face skin clean.",
+      "character_block": "JUL himself, the French rapper Julien Mari (born 14 January 1990, age 36), in his exact iconic real-life look as he appears in 2024-2025 — a young Marseillais man in his mid-30s of southern French Mediterranean heritage, height 1m72. **BUILD (CRITICAL — VERY LIGHT EMBONPOINT)** : a normal everyday body that is JUST 10 KG ABOVE ideal weight — NOT slim NOT athletic NOT muscular, but ALSO NOT overweight NOT obese NOT clearly fat NOT 'enrobé'. The build is that of a 36-year-old who lives a sedentary studio life — a slight softness, slightly thicker waist, but absolutely NOT a heavy or fat body. Average height with normal-but-slightly-soft proportions. **FACE SHAPE (CALIBRATED — LIGHT NOT FAT)** : a slightly ROUND oval face with MODERATELY FULL CHEEKS (joues légèrement bouffies, +10kg level) — the cheeks have a soft slightly rounded fullness giving him a youthful boyish slightly chubby look (BUT NOT puffy, NOT swollen, NOT very fat cheeks), a soft moderate jawline that is still visible but slightly softened by the cheek fullness, NO permanent double-chin (only a tiny hint of softness under the jaw when his head tilts slightly down — NOT a clear visible double-chin in normal upright pose), an oval-rounded face shape NOT long NOT angular NOT carved NOT very round NOT puffy NOT obese-fat. The right calibration is the level of a 'mec normal de 36 ans qui a pris 10 kilos depuis ses 25 ans'. The face skin is clean and natural — NO beauty marks, NO moles, NO freckles, NO dot under the eye, NO face tattoos. **HAIR** : SIDES AND BACK SHAVED VERY VERY SHORT almost down to the SCALP showing the bare skin underneath (a buzz-cut at near-zero length, NOT a tapered fade), and ONLY THE TOP HAS HAIR kept SHORT (2-4 cm). The TOP HAIR is a NATURAL DIRTY-BLONDE / CENDRÉ MID-BROWN with subtle warm blonde highlights (NOT a bright peroxide-platinum bleached blonde, NOT a dramatic platinum-vs-dark contrast). Top styled simply with light hair gel swept loosely to one side, casual everyday styling. **FACIAL HAIR** : a SHORT 2-3 DAY UNIFORM BROWN STUBBLE, uniformly covering the chin, jawline, cheeks AND upper lip moustache area in a single connected short stubble length, brown-coppery color slightly darker than the top hair. **EYES** : medium brown eyes, normal-shaped, a relaxed slightly tired contented gaze, subtle natural under-eye shadow. **EYEBROWS** : naturally dark thick brown brows, slightly bushy. **NOSE** : a normal medium-sized straight Mediterranean nose with a slightly wide base and slightly rounded tip, average proportions. **MOUTH AND SMILE** : full rounded lips, characteristic SLIGHT SMIRK or pursed-lip half-smile partly hidden by the beard, occasionally a closed-mouth amused laugh showing slightly imperfect natural teeth. **LOCKED SIGNATURE TATTOOS (always exactly the same in every image, NO others)** : (1) the small black SCRIPT 'D&P' lettering tattooed on the back of his right hand between the thumb and index finger (about 2-3 cm), (2) a small black thin religious cross tattoo (~3 cm) on the inner side of his left forearm. When sleeves cover the arms or face is in profile, these may be hidden. NO OTHER tattoos visible — NO face tattoos, NO dot or mark or beauty-mark under the eye, NO mole, NO freckles invented, NO full-sleeve tattoos, NO neck tattoos, NO chest tattoos, NO scattered random tattoos, NO finger tattoos, NO knuckle tattoos. STICK STRICTLY to these TWO. The skin of the face is CLEAN of any marks. **JEWELRY (CRITICAL ANTI-BLING)** : MINIMAL — typically just one or two SIMPLE PLAIN SILVER RINGS on the fingers, NO gold chain at the neck, NO multiple chains, NO flashy diamonds, NO grills, NO Cuban-link, NO ostentatious watch. JUL specifically rejects bling-bling jewelry. **STYLE — SURVÊT-CLAQUETTES-CHAUSSETTES** : almost ALWAYS wearing a sportswear tracksuit — most often deep blue and white Olympique de Marseille / OM, also red-and-black Bayern Munich, his own brand 'D'OR ET DE PLATINE / D&P', or Reebok red/black. A baseball cap worn BACKWARDS in plain colors. NO designer luxury labels. **ICONIC HAND GESTURES** : double-hand signs (peace-V or rock-horns each hand, or the J-U-L letter signs). **POSTURE AND VIBE** : relaxed casual stance, slightly slouched, the famous 'ovni' Marseillais persona — an everyday neighborhood guy. Photo-accurate to his real-life appearances 2023-2025. NO slim-athletic glamour-rapper. NO platinum bleached fade. NO chiseled jawline. NO gold bling. NO obese fat body. NO heavy double-chin. NO swollen puffy cheeks. NO face moles or beauty marks or dots under eyes. JUST a normal slightly-soft Marseillais man +10kg, clean face skin, locked 2 tattoos only."
+    },
+    {
+      "variant_id": "V4",
+      "label": "clean_streamlined_no_tattoos_no_face_marks",
+      "name_in_prompt": true,
+      "framing": "V4 = repensé proprement (pas un V3 + ajouts). Court, focalisé : +10kg léger, cheveux buzz dirty-blonde dessus, barbe 3j, anti-bling silver, ZERO tatouage visible (mains/cou/bras clean), ZERO grain de beauté/freckle. ~2500 chars vs V3final 4654.",
+      "character_block": "JUL — Julien Mari, French rapper from Marseille (born 14 January 1990, age 36) — captured in his exact real-life look as he appears in 2024-2025. He is a 36-year-old Marseillais man, height 1m72, with a SLIGHTLY SOFT body type +10 kg above ideal — moderately full cheeks giving a soft slightly-chubby boyish look, a soft moderate jawline that remains visible but is slightly softened by the cheek fullness (NOT slim-athletic, NOT overweight, NOT obese, NOT a clear double-chin — the level of an everyday guy who has gained 10 kilos since his twenties). Mediterranean light-olive tan skin, perfectly clean and smooth — NO moles, NO freckles, NO beauty marks, NO face tattoos, NO tattoos anywhere on the visible skin (hands clean, neck clean, arms clean of any ink). Hair: a classic buzz-cut style — the SIDES AND BACK are shaved very short to the bare scalp showing the skin underneath, and ONLY THE TOP has hair, kept short (2-4 cm), in a natural dirty-blonde / cendré mid-brown color (NOT bright bleached platinum), styled simply with a touch of light hair gel swept loosely to one side. Beard: a 3-day uniform brown stubble covering chin, jawline, cheeks and upper lip — short, even, brown-coppery. Eyes: medium brown, relaxed slightly tired but contented gaze. Eyebrows: naturally dark thick brown. Nose: medium straight Mediterranean. Mouth: full lips with a slight characteristic smirk-smile, occasionally a closed-mouth amused laugh, never a wide toothy grin. Anti-bling style — at most ONE simple plain silver ring on the fingers (often nothing), NO gold chain, NO multiple chains, NO flashy diamonds, NO ostentatious watch. Almost always wearing a sportswear Adidas tracksuit — most often deep blue and white Olympique de Marseille / OM (his hometown club), red-and-black Bayern Munich, or his own D'OR ET DE PLATINE / D&P brand in black/red. A baseball cap worn BACKWARDS in a plain color (navy, black, white). Footwear is either black Adidas slides worn with high white socks (the iconic claquettes-chaussettes combo) or white-and-black Asics or Nike Air Max 90 sneakers. Posture: relaxed slightly slouched casual stance, hands often making double-V or J-U-L hand signs, the famous 'ovni' Marseillais persona — an everyday neighborhood guy. Photo-accurate to his real-life appearances in Instagram posts and music videos from 2023-2025."
+    }
+  ],
+  "viewer_keepers": [
+    {
+      "post_id": "test_05",
+      "variant_id": "V4"
+    },
+    {
+      "post_id": "test_07",
+      "variant_id": "V4"
+    },
+    {
+      "post_id": "test_18",
+      "variant_id": "V4"
+    },
+    {
+      "post_id": "test_22",
+      "variant_id": "V4"
+    },
+    {
+      "post_id": "test_24",
+      "variant_id": "V4"
+    },
+    {
+      "post_id": "test_27",
+      "variant_id": "V4"
+    },
+    {
+      "post_id": "test_31",
+      "variant_id": "V4"
+    },
+    {
+      "post_id": "test_ab_recipes",
+      "variant_id": "V4"
+    },
+    {
+      "post_id": "test_01",
+      "variant_id": null
+    },
+    {
+      "post_id": "test_ab_recipes",
+      "variant_id": "V3final"
+    }
+  ]
+}

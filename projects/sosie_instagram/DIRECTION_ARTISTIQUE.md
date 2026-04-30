@@ -1,9 +1,47 @@
 # Direction Artistique — Sosie Instagram
 
 > ⚠ Document mis à jour **2026-04-30** après pivot stratégique majeur.
-> **V7 = canon production** (research-grounded, prompt-only, anti-glossy).
+> **V7 = canon production Brigitte / V4 = canon production JUL** — tous deux research-grounded, prompt-only, anti-glossy.
 > Tous les algos PuLID / RefLatent / face-swap **abandonnés** — ils dégradent.
 > Voir section "STATUS PRODUCTION 2026-04-30" et historique en bas.
+
+## Règles transverses (cross-personas, à respecter pour tous les sosies futurs)
+
+### Anatomie & feedback discipline (post user-feedback 2026-04-30 JUL)
+- **Ne pas inventer de marques sur le visage** (grain de beauté, dot under eye, freckles, moles) — risque hallucination Flux 2 amplifié si char_block les mentionne. Préférer "clean smooth skin, no marks of any kind".
+- **Tatouages locked OU aucun** — soit on définit explicitement N tatouages spécifiques toujours-les-mêmes (et on les répète à l'identique), soit on dit "NO tattoos visible" partout. JAMAIS de descripteurs génériques type "subtle forearm tattoos" qui font halluciner Flux à chaque gen.
+- **Calibration corpulence précise** — utiliser unités explicites ("+10 kg above ideal"), pas adjectifs vagues ("chubby", "embonpoint"). Plus une formule "NOT slim NOT athletic NOT overweight NOT obese" que des adjectifs positifs seuls.
+- **Char_block court > char_block bloated** — viser 2000-3000 chars max, pas 5000+. Empiler les négations à chaque feedback user fait gonfler le prompt sans améliorer le résultat. **Re-écrire from scratch** plutôt qu'ajouter des `NO X NO Y` à la fin.
+
+### ⚠ CRITIQUE — Purger les prompts SCÈNES des descripteurs anatomiques (2026-04-30 JUL V4)
+**Problème observé** : char_block V4 disait `NO tattoos NO gold chain`, MAIS les prompts de scène (écrits sous V2 quand on avait des tats explicit) contenaient encore "dark forearm tattoos visible", "thin gold chain at neck", "stud earring". Flux 2 lit l'union `char_block + scene_prompt` et obéit aux mentions de scène — donc tats/chains revenaient.
+
+**Règle** : tous les **traits anatomiques** (build, tatouages, bijoux, marques visage, coiffure) DOIVENT être pilotés UNIQUEMENT par le `character_block` au top du prompt. Les prompts SCÈNES ne décrivent QUE :
+- Le décor / lieu / éclairage
+- L'action (geste, posture, expression)
+- Les vêtements/accessoires spécifiques à cette scène (cap, sneakers, drink in hand, etc.)
+- La composition cadrage
+
+**Jamais** dans les prompts scène : "dark forearm tattoos visible", "thin gold chain", "stud earring", "scruff visible", "tan visible". Ces traits sont GÉRÉS par le char_block et répéter les renforce les hallucinations.
+
+**Helper script** : `projects/sosie_instagram/scripts/purge_scene_anatomy.py` (à écrire) — find/replace patterns sur tous les `posts[].prompt` d'un personality.json. Pattern utilisé pour JUL 30/04 :
+```
+patterns = [
+  r",?\s*dark\s+forearm\s+tattoos[^,.]*",
+  r",?\s*(?:a\s+)?thin\s+gold\s+chain[^,.]*",
+  r",?\s*(?:small\s+)?(?:silver\s+)?stud\s+earring[^,.]*",
+  ...
+]
+```
+
+Validé sur JUL test_18 BBQ + test_31 basketball + test_05 pizzeria post-purge V4 v2 — **0 tats 0 chains 0 marks délivrés correctement**.
+
+### Viewer (cross-personas)
+- **Sort posts par mtime desc** (newest first) — implémenté dans `generate_sosie_page_html()`.
+- **Section archive collapsible en bas** — les variantes/itérations rejected vont dans `<details>` fermé par défaut. Convention :
+  - Champ `viewer_keepers` à la racine du `personality.json` : liste de `{post_id, variant_id}` (variant_id null = default).
+  - Tout ce qui N'EST PAS dans keepers → archive section. Si pas de `viewer_keepers` → tout en main (back-compat).
+  - Implémenté `storyboard_viewer.py` 2026-04-30.
 
 ## Concept
 

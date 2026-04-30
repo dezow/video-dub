@@ -2461,6 +2461,18 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
         return "/" + str(rel.relative_to(ROOT)).replace("\\", "/")
 
     posts_html = ""
+    archive_html = ""  # collapsible archive at bottom for non-keepers
+    # User-marked keepers: list of {post_id, variant_id} (variant_id None=default)
+    keeper_keys = {(k.get("post_id"), k.get("variant_id"))
+                   for k in pers.get("viewer_keepers", [])}
+
+    # Sort posts by most-recent image mtime descending so newest post-blocks
+    # appear at the top of the page (user requested 2026-04-30 for sosie).
+    def _post_mtime(p):
+        post_id, slug = p["post_id"], p["situation_slug"]
+        mts = [img.stat().st_mtime for img in seg_dir.glob(f"{post_id}_{slug}_*F.png")]
+        return max(mts) if mts else 0
+    posts = sorted(posts, key=_post_mtime, reverse=True)
     for post in posts:
         post_id = post["post_id"]
         slug = post["situation_slug"]
@@ -2468,37 +2480,38 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
         comedy = post.get("comedy_layer", "")
         caption = post.get("caption_idea", "")
 
-        tiles_html = ""
-        # Glob ALL outputs matching post_id_slug_*_F.png (default + every variant
-        # + PuLID/RefLatent/swap suffix combinations). Sort so default appears
-        # first, then variants in stable order. Each filename's "tag" between
-        # slug and "_F.png" is the unique identifier shown on the tile.
+        # Split tiles into keepers (main grid) + archive (collapsible)
+        keeper_tiles = ""
+        archive_tiles = ""
+
+        def _emit_tile(img_path, manifest_path, label, vid, hypothesis):
+            tile = _sosie_tile(img_path=img_path, manifest_path=manifest_path,
+                              variant_label=label, variant_id=vid, hypothesis=hypothesis)
+            return tile
+
         rendered_paths = set()
-        # 1) default first (no variant tag at all)
+        # 1) Default first (no variant tag at all)
         default_img = seg_dir / f"{post_id}_{slug}_F.png"
         if default_img.exists():
-            tiles_html += _sosie_tile(
-                img_path=default_img,
-                manifest_path=seg_dir / f"{post_id}_{slug}_manifest.json",
-                variant_label="default",
-                variant_id="default",
-                hypothesis="Top-level character_block (no variant tag)",
-            )
+            tile_html = _emit_tile(
+                default_img, seg_dir / f"{post_id}_{slug}_manifest.json",
+                "default", "default", "Top-level character_block (no variant tag)")
+            if (post_id, None) in keeper_keys:
+                keeper_tiles += tile_html
+            else:
+                archive_tiles += tile_html
             rendered_paths.add(default_img)
-        # 2) Every other matching PNG, sorted by mtime desc so newest variants
-        # appear left-most in the grid
+
+        # 2) Every other matching PNG, sorted by mtime desc
         all_pngs = sorted(
             (p for p in seg_dir.glob(f"{post_id}_{slug}_*_F.png") if p not in rendered_paths),
             key=lambda p: p.stat().st_mtime, reverse=True,
         )
-        # Build a quick lookup of variant metadata by id
         variant_by_id = {v["variant_id"]: v for v in variants}
         for img_path in all_pngs:
-            stem = img_path.stem  # e.g. "post_01_macarons_..._MIN_PuLID_R2_s05_F"
-            # Tag = everything between f"{post_id}_{slug}_" and "_F"
+            stem = img_path.stem
             prefix = f"{post_id}_{slug}_"
             tag = stem[len(prefix):-2] if stem.startswith(prefix) and stem.endswith("_F") else stem
-            # Try to detect a known variant id at the START of the tag
             vid = next((v for v in sorted(variant_by_id, key=len, reverse=True)
                         if tag == v or tag.startswith(v + "_")), None)
             label_parts = []
@@ -2507,27 +2520,22 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
                 meta = variant_by_id[vid]
                 label_parts.append(meta.get("label", vid))
                 hypo = meta.get("hypothesis", "")
-                # remainder after the variant id (e.g. "PuLID_R2_s05" or "swap")
                 remainder = tag[len(vid):].lstrip("_")
             else:
                 remainder = tag
             if remainder:
                 label_parts.append(remainder)
             label = " · ".join(label_parts) or tag
-            # Manifest path: try same prefix + _manifest.json
-            manifest_path = seg_dir / f"{stem[:-2]}_manifest.json"  # drop "_F"
-            tiles_html += _sosie_tile(
-                img_path=img_path,
-                manifest_path=manifest_path,
-                variant_label=label,
-                variant_id=vid or tag,
-                hypothesis=hypo,
-            )
+            manifest_path = seg_dir / f"{stem[:-2]}_manifest.json"
+            tile_html = _emit_tile(img_path, manifest_path, label, vid or tag, hypo)
+            if (post_id, vid) in keeper_keys:
+                keeper_tiles += tile_html
+            else:
+                archive_tiles += tile_html
 
-        if not tiles_html:
-            tiles_html = '<div class="empty-tile">Aucune image générée pour ce post</div>'
-
-        posts_html += f"""
+        # Build the post block (only renders if it has at least one keeper or archive tile)
+        if keeper_tiles:
+            posts_html += f"""
         <section class="post-block">
           <header>
             <h3><span class="post-id">{post_id}</span> — {slug}</h3>
@@ -2535,8 +2543,32 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
             <div class="post-meta"><b>Comedy</b> {comedy}</div>
             <div class="post-caption">{caption}</div>
           </header>
-          <div class="tiles">{tiles_html}</div>
+          <div class="tiles">{keeper_tiles}</div>
         </section>
+        """
+        if archive_tiles:
+            archive_html += f"""
+        <section class="post-block archive-block">
+          <header>
+            <h3><span class="post-id">{post_id}</span> — {slug}</h3>
+            <div class="post-meta"><b>Trope</b> {trope}</div>
+          </header>
+          <div class="tiles">{archive_tiles}</div>
+        </section>
+        """
+
+    # If no keepers explicitly marked, treat all as keepers (back-compat)
+    if not keeper_keys:
+        posts_html += archive_html
+        archive_html = ""
+
+    # Wrap archive in a collapsible <details> at the bottom
+    if archive_html:
+        archive_html = f"""
+      <details class="archive-section">
+        <summary>📦 Archive — variantes / itérations / rejected (cliquer pour ouvrir)</summary>
+        {archive_html}
+      </details>
         """
 
     diff = pers.get("differentiation_strategy", {})
@@ -2577,6 +2609,14 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
   .tile .hypo {{ color:#64748b; font-size:0.68em; line-height:1.3; }}
   .tile .manifest-link {{ display:block; margin-top:6px; font-size:0.68em; color:#6366f1; }}
   .empty-tile {{ padding:20px; color:#475569; font-style:italic; font-size:0.84em; }}
+  details.archive-section {{ margin-top:32px; background:#1a1a2e; border:1px solid #334155; border-radius:10px; padding:0; overflow:hidden; }}
+  details.archive-section summary {{ padding:14px 18px; cursor:pointer; font-size:0.92em; color:#94a3b8; background:#0f172a; user-select:none; list-style:none; }}
+  details.archive-section summary::-webkit-details-marker {{ display:none; }}
+  details.archive-section summary::before {{ content:"▶ "; display:inline-block; transition:transform 0.15s; margin-right:6px; }}
+  details.archive-section[open] summary::before {{ transform:rotate(90deg); }}
+  details.archive-section summary:hover {{ background:#16213e; color:#cbd5e1; }}
+  details.archive-section .post-block {{ margin:14px; opacity:0.75; }}
+  details.archive-section .post-block:hover {{ opacity:1; }}
 
   .view-toggle {{ display:inline-flex; align-items:center; gap:8px; background:#16213e; border:1px solid #334155; border-radius:999px; padding:4px; margin-bottom:18px; user-select:none; }}
   .view-toggle button {{ background:transparent; border:none; color:#94a3b8; padding:6px 16px; border-radius:999px; font-size:0.82em; cursor:pointer; transition:all 0.15s; font-weight:600; }}
@@ -2630,6 +2670,7 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
 <div id="all-posts" class="all-posts view-detailed">
 {posts_html}
 </div>
+{archive_html}
 
 <div class="lightbox" id="lb"><button class="close-btn" onclick="document.getElementById('lb').classList.remove('open')">✕</button>
   <div class="lightbox-content">
