@@ -42,11 +42,18 @@ class ComfyUIClient:
             return False
 
     def queue(self, prompt: dict, timeout: int = 900) -> dict:
-        """Submit prompt and wait for completion. Returns full history entry."""
+        """Submit prompt and wait for completion. Returns full history entry.
+
+        Raises:
+            ComfyUIExecutionError: workflow failed (model crash, OOM, invalid input)
+            ComfyUITimeoutError: prompt didn't complete within `timeout` seconds
+        """
+        from shared.exceptions import ComfyUIExecutionError, ComfyUITimeoutError
+
         resp = requests.post(f"{self.api}/prompt", json={"prompt": prompt}, timeout=10)
         data = resp.json()
         if "prompt_id" not in data:
-            raise RuntimeError(f"ComfyUI rejected prompt: {json.dumps(data)[:500]}")
+            raise ComfyUIExecutionError(f"ComfyUI rejected prompt: {json.dumps(data)[:500]}")
 
         pid = data["prompt_id"]
         deadline = time.time() + timeout
@@ -55,7 +62,7 @@ class ComfyUIClient:
             time.sleep(3)
             try:
                 hist = requests.get(f"{self.api}/history/{pid}", timeout=10).json()
-            except Exception:
+            except requests.exceptions.RequestException:
                 continue
 
             if pid in hist:
@@ -68,13 +75,13 @@ class ComfyUIClient:
                 if status.get("status_str") == "error":
                     for m in status.get("messages", []):
                         if m[0] == "execution_error":
-                            raise RuntimeError(
+                            raise ComfyUIExecutionError(
                                 f"ComfyUI execution error: "
                                 f"{m[1].get('exception_message', '')[:300]}"
                             )
-                    raise RuntimeError("ComfyUI execution failed (unknown error)")
+                    raise ComfyUIExecutionError("ComfyUI execution failed (unknown error)")
 
-        raise TimeoutError(f"ComfyUI prompt {pid} timed out after {timeout}s")
+        raise ComfyUITimeoutError(prompt_id=pid, timeout_s=float(timeout))
 
     def queue_remaining(self) -> int:
         """Get number of prompts remaining in queue."""

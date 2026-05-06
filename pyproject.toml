@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-dub"
+version = "0.2.0"
+description = "Multi-project video production pipeline (microlearning, LinkedIn talking-selfie, sosie Instagram)"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "Proprietary"}
+authors = [{name = "Adam"}]
+# Runtime deps — kept minimal because ML deps differ per venv
+# (.venv_qwen_tts, .venv_comfyui, .venv_avatar each pin their own torch/transformers)
+dependencies = [
+    "soundfile>=0.12",
+    "numpy>=1.24",
+    "Pillow>=10",
+    "requests>=2.31",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+# Main venv extras (orchestrator, viewer, generators)
+main = [
+    "faster-whisper>=1.0",          # Whisper segmentation
+    "pysubs2>=1.6",                 # subtitles
+    "ffmpeg-python>=0.2",           # ffmpeg helpers
+]
+dev = [
+    "pytest>=7",
+    "pytest-cov>=4",
+    "ruff>=0.4",
+    "black>=24",
+]
+
+[tool.setuptools.packages.find]
+include = ["shared*", "scripts*"]
+exclude = ["scripts.batch._archive*", "scripts.batch._deprecated*", "tests*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.yaml", "*.txt"]
+
+# ── Linter / formatter ──────────────────────────────────────────────
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "C4", "SIM"]
+# E501: long strings (LTX prompts, klein_prompt)
+# E402: sys.path.insert before imports (legacy pattern, kept defensively)
+ignore = ["E501", "E402"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F401", "F811"]   # fixture re-imports + redefines OK in tests
+"shared/__init__.py" = ["F401"]  # explicit re-exports
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+# ── Tests ───────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: tests that take >5s (skip with -m 'not slow')",
+    "gpu: tests that require GPU (skip in CI)",
+    "integration: tests touching external services (ComfyUI, Whisper)",
+]
