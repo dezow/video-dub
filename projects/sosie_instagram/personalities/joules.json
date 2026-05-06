@@ -1,0 +1,72 @@
+{
+  "persona_id": "joules",
+  "approach": "user_provided_photos",
+  "schema_version": "2.0",
+  "created_at": "2026-05-06",
+
+  "lookalike_target": {
+    "celeb_name": "JUL",
+    "celeb_real_name": "Julien Mari",
+    "celeb_origin": "Marseille, 13013 (Saint-Jean du Désert)",
+    "celeb_universe": "Rap marseillais, D'Or et de Platine, OM, planète Mars, OVNI marseillais, claquettes-chaussettes, survêt fluo",
+    "tone_keywords": [
+      "wesh", "frérot", "ouais ouais", "alors", "eh ouais",
+      "Marseille à mort", "13", "13013", "Vieux-Port", "Bonneveine",
+      "OM", "Vélodrome", "olympique",
+      "OVNI", "planète mars", "platine", "ouais ouais ouais",
+      "claquettes-chaussettes", "survêt", "lacoste", "TN"
+    ],
+    "hashtag_markers": [
+      "#DOREDEPLATINE",
+      "#OM",
+      "#Marseille",
+      "#13",
+      "#13013",
+      "#TeamJUL",
+      "#PlanèteMars"
+    ]
+  },
+
+  "account": {
+    "display_name": "Joules",
+    "handle": "@joules.13",
+    "bio": "Wesh frérot 👽 Sosie de JUL depuis qu'on me l'a dit en boîte y'a 3 ans\nMarseille à mort 🌊 #13013\nFan #DOREDEPLATINE depuis le 1er album\n📩 DM ouverts (sérieux uniquement, je suis pas JUL j'précise)",
+    "contact_email": "joules.officiel.13@gmail.com",
+    "principle": "Compte parodique sosie-amateur de JUL. Mec normal de Marseille qui se prend pas la tête, assume sa ressemblance et poste son quotidien. PAS un faux compte JUL — la bio précise que c'est un sosie. Inspiration : comptes type @clemsosie, @marwapeoplelyon, @sosie_lyonnais, fans français qui jouent la ressemblance avec humour.",
+    "first_pinned_caption_idea": "Le jour où j'ai compris que tout le monde m'appelait JUL au quartier 👽 wesh j'assume #DOREDEPLATINE",
+    "color_emoji_palette": ["🌊", "✌️", "👽", "🌅", "☀️", "🍕", "⚽", "🏟️", "🚗", "🔥"],
+    "avoid": [
+      "Prétendre ÊTRE JUL (= légalement risqué, pas le but)",
+      "Imitations vocales/textuelles trop poussées (paroles JUL recopiées)",
+      "Mentions des proches réels de JUL (Léa, etc.)",
+      "Hashtags polémiques (politique, OL, PSG dans un contexte de rivalité)"
+    ]
+  },
+
+  "tone_guidelines": {
+    "vocab_keywords": [
+      "wesh", "frérot", "alors", "eh ouais", "ouais ouais",
+      "tranquille", "à la maison", "comme d'hab", "rien de fou"
+    ],
+    "hashtag_pool": [
+      "#DOREDEPLATINE", "#OM", "#Marseille", "#13", "#13013",
+      "#PlanèteMars", "#JUL", "#TeamJUL",
+      "#VieuxPort", "#Calanques", "#Vélodrome",
+      "#Sosie", "#Lookalike"
+    ],
+    "geo_tags": [
+      "13013", "Saint-Jean du Désert", "Vieux-Port", "Bonneveine",
+      "Calanques", "Estaque", "Le Panier", "Notre-Dame de la Garde"
+    ],
+    "emoji_caps": "1-3 par caption, max 5 sur posts vibes (ex. coucher soleil)",
+    "caption_length_chars": [25, 180],
+    "posts_pattern_distribution": {
+      "vie_quotidienne": "60% — petit déj, balcon, weekend, frérots",
+      "OM_marseille_pride": "20% — Vélodrome, victoire OM, ville",
+      "fan_jul_explicit": "15% — concert, écoute album, claquettes",
+      "humour_meta_sosie": "5% max — un post de temps en temps qui assume légèrement la ressemblance"
+    }
+  },
+
+  "photos": []
+}

@@ -1,9 +1,75 @@
 # Direction Artistique — Sosie Instagram
 
-> ⚠ Document mis à jour **2026-04-30** après pivot stratégique majeur.
-> **V7 = canon production Brigitte / V4 = canon production JUL** — tous deux research-grounded, prompt-only, anti-glossy.
-> Tous les algos PuLID / RefLatent / face-swap **abandonnés** — ils dégradent.
-> Voir section "STATUS PRODUCTION 2026-04-30" et historique en bas.
+> ⚠ **PIVOT MAJEUR 2026-05-06** — on n'utilise PLUS Flux pour générer des images de sosie.
+> L'utilisateur fournit ses **vraies photos** (lui ou un sosie amateur consentant), Claude génère
+> uniquement la couche **meta** (bio, nom, handle, email, captions). Plus de char_block, plus de
+> Flux, plus de prompts scène. Voir section "APPROCHE 2026-05-06" ci-dessous.
+>
+> Les anciens travaux (V7 Brigitte / V4 JUL Flux research-grounded) sont **archivés** dans
+> `personalities/_archive_ai_generated_2026-05/` pour traçabilité historique.
+
+## APPROCHE 2026-05-06 — User-provided photos + AI-generated meta
+
+### Principe
+
+L'utilisateur fait **l'identité visuelle** (vraies photos d'une vraie personne, lui ou un sosie
+amateur consentant). Claude fait **l'identité narrative** (compte qui ressemble à un vrai compte
+Insta de fan-sosie français : bio crédible, captions first-person Insta-style, hashtags
+marqueurs, ton vernaculaire de la région du célèbre ciblé).
+
+### Workflow
+
+1. **User crée le persona** : "fais-moi une persona sosie de [CELEB], pseudo style [Joules/Jules/...]"
+   → Claude écrit `personalities/<persona_id>.json` avec `lookalike_target`, `account` (display_name,
+   handle, bio, contact_email, principle), `tone_guidelines` (vocab, hashtags, géo, emoji caps).
+
+2. **User dépose photos** dans `segments/<persona_id>/photos/` (noms libres).
+
+3. **User demande caption** : "ajoute la photo X, c'est moi qui [contexte]" → Claude lit l'image
+   (Read tool), interprète la composition/expression/lieu, écrit caption first-person + hashtags.
+   CLI helper : `scripts/generators/sosie_persona_add_photo.py`.
+
+4. **User valide** chaque entrée. Marquer `"validated": true` une fois OK pour publication.
+
+### Schema
+
+Voir `personalities/_TEMPLATE.json` + `personalities/_TEMPLATE.md`.
+
+### Tone par target (à enrichir au fil des personas)
+
+| Target | Vocab | Hashtags |
+|---|---|---|
+| **JUL** | wesh, frérot, ouais ouais, 13013, OM, planète mars, claquettes-chaussettes, OVNI | #DOREDEPLATINE #OM #Marseille #13 |
+| **Booba** | OKLM, sale, Boulbi, le DUC, on a mis K.O. | #Booba #OKLM #Boulbi #92 |
+| **Aya Nakamura** | djadja, pookie, gangsta, chéri, paris-bamako | #Aya #Djadja #Pookie |
+| **Brigitte M.** (cas senior) | absolument, à la française, Tuileries | #SosieParodie (pas de polit.) |
+
+### Caption guidelines (first-person classic Insta FR)
+
+- Ton ultra casual, comme si on postait sur SON propre compte
+- Longueur : 25-200 chars (médiane 70-120)
+- 1-3 emojis (max 5 sur posts vibes)
+- 3-8 hashtags à la fin, dont 2-3 marqueurs persona (ex: `#DOREDEPLATINE` toujours sur JUL-fan)
+- Première personne ("moi", "j'ai", "on a")
+- **Pas de méta-réflexion sosie** dans la caption — la bio le dit déjà, on reste in-persona
+- Géo-tag implicite quand pertinent ("13013", "Vélodrome", "Calanques")
+- Varier longueur/ton/structure entre captions consécutives → pas de uniformité robot
+- ❌ Captions ChatGPT-style ("Magnifique journée pleine de soleil et de bonheur")
+- ❌ Hashtags >8 = tag-spam visible
+- ❌ Mentionner que c'est un compte sosie/parodie dans la caption
+
+### Premier persona créé : `joules` (sosie JUL)
+
+`personalities/joules.json`. Photos à déposer dans `segments/joules/photos/`. Bio + handle +
+email + principle déjà rédigés. `photos: []` vide, à remplir au fur et à mesure.
+
+---
+
+## ARCHIVE — APPROCHE 2026-04-30 (Flux research-grounded, abandonnée 06/05)
+
+> Document précédent : V7 = canon Brigitte / V4 = canon JUL — tous deux research-grounded,
+> prompt-only, anti-glossy. Algos PuLID / RefLatent / face-swap abandonnés (dégradent).
+> Personalities archivées dans `personalities/_archive_ai_generated_2026-05/`.
 
 ## Règles transverses (cross-personas, à respecter pour tous les sosies futurs)
 

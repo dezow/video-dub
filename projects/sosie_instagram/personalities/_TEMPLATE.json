@@ -1,0 +1,43 @@
+{
+  "_doc": "Schema for user-photo persona (2026-05-06 pivot). Replace placeholders before saving as <persona_id>.json.",
+  "persona_id": "REPLACE_ME",
+  "approach": "user_provided_photos",
+  "schema_version": "2.0",
+
+  "lookalike_target": {
+    "celeb_name": "REPLACE — JUL / Booba / Brigitte Macron / Aya Nakamura / etc.",
+    "celeb_origin": "REPLACE — Marseille / Boulogne / Paris / etc.",
+    "tone_keywords": ["wesh", "frérot", "..."],
+    "hashtag_markers": ["#JUL", "#DOREDEPLATINE", "#OM"]
+  },
+
+  "account": {
+    "display_name": "REPLACE — Joules / Jules / etc.",
+    "handle": "@REPLACE",
+    "bio": "REPLACE — 3-5 lignes max, ton casual sosie-amateur.\n🎭 Sosie [CELEB] | [LOCATION] | DM only",
+    "contact_email": "REPLACE@gmail.com",
+    "principle": "REPLACE — phrase courte qui explique le compte. Ex: 'Compte d'un mec normal qui ressemble à JUL et qui assume. Posts du quotidien depuis Marseille.'"
+  },
+
+  "tone_guidelines": {
+    "vocab_keywords": ["..."],
+    "hashtag_pool": ["#...", "#..."],
+    "geo_tags": ["13013", "Vieux-Port"],
+    "emoji_caps": "1-3 par caption, max 5",
+    "caption_length_chars": [30, 200]
+  },
+
+  "photos": [
+    {
+      "_template_entry": "Copy this entry per photo, fill in fields.",
+      "file": "01_filename.jpg",
+      "added_at": "YYYY-MM-DD",
+      "user_description": "Ce que l'utilisateur dit de la photo (ce qu'on y voit, contexte, intention)",
+      "claude_observation": "Ce que Claude voit en lisant l'image (compose, expression, lieu, etc.)",
+      "caption": "La caption Insta-style first-person",
+      "hashtags": ["#tag1", "#tag2"],
+      "validated": false,
+      "notes": ""
+    }
+  ]
+}
