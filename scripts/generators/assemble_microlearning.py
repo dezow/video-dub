@@ -36,36 +36,36 @@ def _run(cmd: list, desc: str = "") -> subprocess.CompletedProcess:
     return r
 
 
-def _resolve_shot_image(seg_dir: Path, sid: int, line_data: dict):
+def _resolve_shot_image(disco, sid: int, line_data: dict):
     """Resolve which image file to use for a shot, honoring the verdict cascade.
 
-    Priority — derived from `tracking.json` verdicts at assembly time, NOT from
-    stale `selected_image_file` paths (which can desync after script shifts or
-    verdict changes):
+    Uses AssetDiscovery.get_images(sid) for image discovery (= no glob hardcoded
+    here, no path-construction duplication). Verdict cascade:
 
       1. `selected_image` X if `verdict_X_image == "approved"` AND the version
          declared in `verdict_X_image_file` (e.g. `_v2.png`) exists on disk.
       2. Otherwise scan F → E → D → C → B → A; pick the first channel whose
-         verdict is "approved" and whose canonical file exists.
-      3. Last resort (unreviewed shot): canonical `shot_NN_flux_X.png` for any
+         verdict is "approved" and whose canonical/versioned file exists.
+      3. Last resort (unreviewed shot): canonical/latest variant for any
          channel that exists, F first.
 
-    File naming: 2-digit `shot_NN_` for sid<100, 3-digit `shot_NNN_` otherwise.
     Returns (Path, channel_letter) or (None, None) if nothing on disk.
     """
-
-    def _canonical(channel: str) -> Path:
-        n = f"{sid:02d}" if sid < 100 else f"{sid:03d}"
-        return seg_dir / f"shot_{n}_flux_{channel}.png"
+    images = disco.get_images(sid)  # {channel_letter: [ImageAsset, ...]}
 
     def _approved_file_for(channel: str) -> Path | None:
+        # Honor the verdict's exact file pin (e.g. `_v2.png`) if specified
         rel = line_data.get(f"verdict_{channel}_image_file") or ""
         if rel:
             p = ROOT / rel
             if p.exists():
                 return p
-        p = _canonical(channel)
-        return p if p.exists() else None
+        # Else use AssetDiscovery's first asset for this channel (latest version)
+        assets = images.get(channel, [])
+        if assets:
+            p = Path(assets[0].abs_path) if hasattr(assets[0], "abs_path") else Path(assets[0].path)
+            return p if p.exists() else None
+        return None
 
     sel = line_data.get("selected_image")
     if sel and line_data.get(f"verdict_{sel}_image") == "approved":
@@ -80,9 +80,9 @@ def _resolve_shot_image(seg_dir: Path, sid: int, line_data: dict):
                 return f, ch
 
     for ch in "FEDCBA":
-        p = _canonical(ch)
-        if p.exists():
-            return p, ch
+        f = _approved_file_for(ch)
+        if f:
+            return f, ch
     return None, None
 
 
@@ -114,8 +114,11 @@ def assemble(
     Returns:
         Path to the generated MP4 file.
     """
+    from shared.asset_discovery import AssetDiscovery
+
     w, h = [int(x) for x in resolution.split("x")]
-    seg_dir = ROOT / f"projects/{project}/segments/{episode}"
+    disco = AssetDiscovery(project, episode)
+    seg_dir = disco.assets_dir
     tmp_dir = seg_dir / "_assembly_tmp"
 
     # ── 1. Load timings ──
@@ -157,7 +160,7 @@ def assemble(
         line_idx = str(sid - 1)
         line_data = ep_lines.get(line_idx, {})
 
-        img_path, selected_variant = _resolve_shot_image(seg_dir, sid, line_data)
+        img_path, selected_variant = _resolve_shot_image(disco, sid, line_data)
         if img_path is None:
             print(f"  Shot {sid}: NO IMAGE FOUND, skipping")
             continue
