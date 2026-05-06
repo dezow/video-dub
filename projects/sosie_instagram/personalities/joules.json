@@ -17,30 +17,24 @@
       "claquettes-chaussettes", "survêt", "lacoste", "TN"
     ],
     "hashtag_markers": [
-      "#DOREDEPLATINE",
-      "#OM",
-      "#Marseille",
-      "#13",
-      "#13013",
-      "#TeamJUL",
-      "#PlanèteMars"
+      "#DOREDEPLATINE", "#OM", "#Marseille", "#13", "#13013",
+      "#TeamJUL", "#PlanèteMars"
     ]
   },
 
   "account": {
     "display_name": "Joules",
     "handle": "@joules.13",
+    "profile_pic": "profile_pic.png",
     "bio": "Wesh frérot 👽 Sosie de JUL depuis qu'on me l'a dit en boîte y'a 3 ans\nMarseille à mort 🌊 #13013\nFan #DOREDEPLATINE depuis le 1er album\n📩 DM ouverts (sérieux uniquement, je suis pas JUL j'précise)",
     "contact_email": "joules.officiel.13@gmail.com",
     "principle": "Compte parodique sosie-amateur de JUL. Mec normal de Marseille qui se prend pas la tête, assume sa ressemblance et poste son quotidien. PAS un faux compte JUL — la bio précise que c'est un sosie. Inspiration : comptes type @clemsosie, @marwapeoplelyon, @sosie_lyonnais, fans français qui jouent la ressemblance avec humour.",
-    "first_pinned_caption_idea": "Le jour où j'ai compris que tout le monde m'appelait JUL au quartier 👽 wesh j'assume #DOREDEPLATINE",
-    "color_emoji_palette": ["🌊", "✌️", "👽", "🌅", "☀️", "🍕", "⚽", "🏟️", "🚗", "🔥"],
-    "avoid": [
-      "Prétendre ÊTRE JUL (= légalement risqué, pas le but)",
-      "Imitations vocales/textuelles trop poussées (paroles JUL recopiées)",
-      "Mentions des proches réels de JUL (Léa, etc.)",
-      "Hashtags polémiques (politique, OL, PSG dans un contexte de rivalité)"
-    ]
+    "stats_displayed": {
+      "posts": 4,
+      "followers": "12,4k",
+      "following": "287"
+    },
+    "color_emoji_palette": ["🌊", "✌️", "👽", "🌅", "☀️", "🍕", "⚽", "🏟️", "🚗", "🔥"]
   },
 
   "tone_guidelines": {
@@ -59,7 +53,7 @@
       "Calanques", "Estaque", "Le Panier", "Notre-Dame de la Garde"
     ],
     "emoji_caps": "1-3 par caption, max 5 sur posts vibes (ex. coucher soleil)",
-    "caption_length_chars": [25, 180],
+    "caption_length_chars": [25, 200],
     "posts_pattern_distribution": {
       "vie_quotidienne": "60% — petit déj, balcon, weekend, frérots",
       "OM_marseille_pride": "20% — Vélodrome, victoire OM, ville",
@@ -68,5 +62,46 @@
     }
   },
 
-  "photos": []
+  "photos": [
+    {
+      "file": "01_jul_stade_de_france.png",
+      "added_at": "2026-05-06",
+      "user_description": "Moi devant le Stade de France au concert de JUL en 2020, panneau géant derrière",
+      "claude_observation": "Selfie nocturne devant le Stade de France, panneau géant lumineux 'JuL — STADE DE FRANCE — VENDREDI 8 MAI 2020 / SAMEDI 9 MAI 2020 COMPLET' avec photo de JUL casquette bleue. Lui en veste Lacoste bleu marine avec bandes blanches, peace sign, chevalière, bracelet. Foule de fans en arrière-plan. Concert affiché 'COMPLET'. Vibe: fan accompli, soirée historique.",
+      "caption": "8 mai 2020. Stade de France COMPLET. Le frérot a tout mis K.O. wesh j'étais là 👽🔥",
+      "hashtags": ["#DOREDEPLATINE", "#JUL", "#StadeDeFrance", "#PlanèteMars", "#OVNI", "#TeamJUL"],
+      "validated": false,
+      "notes": "Post-pilier persona. À épingler ?"
+    },
+    {
+      "file": "02_mariage.png",
+      "added_at": "2026-05-06",
+      "user_description": "Mon mariage",
+      "claude_observation": "Photo de mariage très chic, lui en costume noir nœud papillon avec boutonnière fleur blanche, elle en robe blanche bouquet de roses blanches voile long. Décor luxueux : arche florale blanche suspendue, pampilles cristal, allée nuptiale tapis blanc, lustres dorés. Lumière chaude soirée, ambiance haut-de-gamme. Posture classique mariés (lui main dans la sienne).",
+      "caption": "C'est officiel 💍 Ma reine. À la vie à la mort frérot 🤍",
+      "hashtags": ["#Mariage", "#MaReine", "#ALaVieALaMort", "#Marseille", "#13"],
+      "validated": false,
+      "notes": "Caption assume que c'est SON mariage (cohérent avec composition). Si invité/témoin: à recadrer."
+    },
+    {
+      "file": "03_naissance_fils.png",
+      "added_at": "2026-05-06",
+      "user_description": "Naissance de mon fils, 25 mai 2024",
+      "claude_observation": "Lui en maillot OM blanc/azur (CMA CGM, l'OM 2023-24), tient son nouveau-né endormi dans les bras. Bébé en bonnet OM bleu et blanc, langé blanc. Arrière-plan : panneau dessiné main 'BIENVENUE MON FILS ❤️ 25/05/2024' avec écusson OM, ballons OM dorés et bleus. Maternité (lit médical, draps bleus visible). Lumière intérieure chaude, regard fier vers cam.",
+      "caption": "Mon fils. 25/05/2024. Déjà supporter ⚪🔵 Que Dieu te protège mon prince 🤍",
+      "hashtags": ["#MonFils", "#Papa", "#TeamOM", "#DroitAuBut", "#25052024", "#Marseille"],
+      "validated": false,
+      "notes": "Le panneau '25/05/2024' rend la date publique — assume avec."
+    },
+    {
+      "file": "04_bbq_freros.png",
+      "added_at": "2026-05-06",
+      "user_description": "BBQ entre frérots",
+      "claude_observation": "Selfie en groupe autour d'un barbecue chargé : merguez, saucisses, côtes de bœuf en train de griller, fumée. 5 mecs au total : lui devant en t-shirt Lacoste noir/blanc, peace sign + chevalière noire imposante + montre + bracelet ; 4 frérots derrière (casquettes plates, bières en main, t-shirts colombe/Lacoste/maillot bleu). Décor extérieur : haie verte, maison provençale ocre en arrière-plan, montagnes, terrasse couverte. Vibe: fin de journée, soleil bas, été.",
+      "caption": "BBQ chez les frérots 🔥 saucisses-merguez-côte de bœuf y'a tout ce qu'il faut wesh",
+      "hashtags": ["#BBQ", "#Frérots", "#Weekend", "#Provence", "#13", "#TeamMars"],
+      "validated": false,
+      "notes": "Décor montagne+maison ocre = Corse ou arrière-pays. Caption volontairement neutre côté géo (pas de '13013' explicite ici)."
+    }
+  ]
 }

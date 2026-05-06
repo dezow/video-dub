@@ -3109,7 +3109,24 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             project = params.get("project", [""])[0]
             personality = params.get("personality", [""])[0]
             if project and personality:
-                html = generate_sosie_page_html(project, personality)
+                # Route by schema_version: 2.0 = user_provided_photos
+                # (Instagram-UI mock), legacy = AI-generated test grid.
+                pers_path = (
+                    Path(__file__).resolve().parent
+                    / "projects" / project / "personalities" / f"{personality}.json"
+                )
+                use_ig_mock = False
+                if pers_path.exists():
+                    try:
+                        pers = json.loads(pers_path.read_text(encoding="utf-8"))
+                        use_ig_mock = pers.get("approach") == "user_provided_photos"
+                    except Exception:
+                        pass
+                if use_ig_mock:
+                    from viewer.pages.sosie_instagram import generate_instagram_profile_page
+                    html = generate_instagram_profile_page(project, personality)
+                else:
+                    html = generate_sosie_page_html(project, personality)
                 self._send_html(html)
             else:
                 self._send_html("<h1>Missing project or personality parameter</h1>")
