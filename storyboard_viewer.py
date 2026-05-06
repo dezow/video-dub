@@ -71,11 +71,34 @@ body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMac
 .vref-dur { font-size: 0.7em; color: #6e7681; }
 
 /* ── Voice selector (microlearning) ────────────────────── */
-.vsel-bar { padding: 6px 16px; background: #0d1117; border-bottom: 1px solid #21262d; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; position: sticky; top: 0; z-index: 10; }
-.vsel-label { font-size: 0.75em; font-weight: 700; color: #6e7681; }
-.vsel-opt { font-size: 0.72em; color: #c9d1d9; cursor: pointer; padding: 2px 8px; border-radius: 5px; background: #21262d; }
+.vsel-bar { padding: 8px 16px; background: #0d1117; border-bottom: 1px solid #21262d; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; position: sticky; top: 0; z-index: 10; }
+.vsel-group { display: flex; align-items: center; gap: 8px; }
+.vsel-group.actions { gap: 6px; }
+.vsel-divider { width: 1px; align-self: stretch; background: #30363d; margin: 2px 4px; }
+.vsel-label { font-size: 0.7em; font-weight: 700; color: #6e7681; text-transform: uppercase; letter-spacing: 0.05em; }
+.vsel-opt { font-size: 0.72em; color: #c9d1d9; cursor: pointer; padding: 3px 9px; border-radius: 5px; background: #21262d; }
 .vsel-opt:has(input:checked) { background: #1f6feb; color: #fff; }
 .vsel-opt input { display: none; }
+.vsel-btn { background: #21262d; color: #ddd; border: 1px solid #444; border-radius: 4px; padding: 4px 12px; cursor: pointer; font-size: 0.78em; font-weight: 600; transition: background 0.15s, border-color 0.15s; }
+.vsel-btn:hover:not(:disabled) { background: #30363d; }
+.vsel-btn.play { color: #ddd; }
+.vsel-btn.preview { background: #16213e; color: #4ecdc4; border-color: #4ecdc4; }
+.vsel-btn.preview:hover:not(:disabled) { background: #1f3a5f; }
+.vsel-btn.final { background: #1a3a1a; color: #4ade80; border-color: #4ade80; }
+.vsel-btn.final:hover:not(:disabled) { background: #2a5a2a; }
+.vsel-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.vsel-player { flex: 1; min-width: 220px; max-width: 420px; display: flex; align-items: center; gap: 8px; }
+.vsel-player audio { height: 28px; flex: 1; min-width: 200px; }
+
+/* ── Final video overlay ───────────────────────────────── */
+#finalVideoOverlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 300; flex-direction: column; align-items: center; justify-content: center; }
+#finalVideoOverlay.active { display: flex; }
+#finalVideoOverlay .fv-header { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: linear-gradient(rgba(0,0,0,0.85),transparent); z-index: 2; }
+#finalVideoOverlay .fv-title { color: #ddd; font-size: 0.9em; }
+#finalVideoOverlay .fv-title b { color: #4ade80; }
+#finalVideoOverlay .fv-close { background: #333; color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.2em; cursor: pointer; }
+#finalVideoOverlay .fv-close:hover { background: #ef4444; }
+#finalVideoOverlay video { max-width: 95vw; max-height: 92vh; background: #000; }
 
 /* ── Mode toggle (episode projects) ────────────────────── */
 .mode-toggle { display: flex; justify-content: center; gap: 0; margin-bottom: 15px; }
@@ -535,6 +558,37 @@ function playFullAudio() {{
   }}
 }}
 
+// ── Final video (assembled MP4) ────────────────────────
+function playFinalVideo() {{
+  const btn=document.getElementById('finalVideoBtn');
+  if(!btn) return;
+  const urls=JSON.parse(btn.dataset.finalUrls.replace(/&quot;/g,'"'));
+  const sel=document.querySelector('input[name=voice]:checked');
+  const voiceName=sel?sel.dataset.voicename:'';
+  const url=urls[voiceName];
+  if(!url) {{
+    const avail=Object.keys(urls);
+    alert('Aucun MP4 final pour '+voiceName+'.\\nVoix disponibles : '+(avail.length?avail.join(', '):'(aucune)'));
+    return;
+  }}
+  // Pause audio player to avoid double playback
+  const vp=document.getElementById('voicePlayer');
+  if(vp) {{ vp.pause(); }}
+  const ov=document.getElementById('finalVideoOverlay');
+  const vid=document.getElementById('finalVideoEl');
+  const lbl=document.getElementById('fvLabel');
+  if(lbl) lbl.innerHTML='Final video · <b>'+voiceName+'</b>';
+  if(vid) {{ vid.src=url; vid.play().catch(()=>{{}}); }}
+  if(ov) ov.classList.add('active');
+}}
+
+function closeFinalVideo() {{
+  const ov=document.getElementById('finalVideoOverlay');
+  const vid=document.getElementById('finalVideoEl');
+  if(vid) {{ vid.pause(); vid.removeAttribute('src'); vid.load(); }}
+  if(ov) ov.classList.remove('active');
+}}
+
 // ── Preview mode (synchronized audio + images) ──────────
 let pvData=null, pvIdx=0, pvActive=false;
 
@@ -696,8 +750,12 @@ document.addEventListener('click',e=>{{
   if(vp) vp.currentTime=pct*(pvData.total_duration||vp.duration||1);
 }});
 
-// Keyboard: Escape to close, left/right to skip shots
+// Keyboard: Escape closes overlays, left/right to skip shots in preview
 document.addEventListener('keydown',e=>{{
+  if(e.key==='Escape') {{
+    const fv=document.getElementById('finalVideoOverlay');
+    if(fv && fv.classList.contains('active')) {{ closeFinalVideo(); return; }}
+  }}
   if(!pvActive) return;
   if(e.key==='Escape') closePreview();
   else if(e.key==='ArrowRight'&&pvIdx<pvData.shots.length-1) {{
@@ -1045,13 +1103,41 @@ def generate_page_html(project_id: str, script_name: str) -> str:
             if "deep600" in v.name:
                 default_idx = i
                 break
-        # Build full audio URLs for each voice
+        # Build full audio URLs + final-video URLs for each voice.
+        # A MP4 is exposed only if mtime(mp4) >= max(mtime(audio), tracking, script).
+        # Older MP4 = stale (audio regen / verdict change / script edit since assembly).
         full_audio_urls = {}
+        final_video_urls = {}
+        stale_voices = []
+        output_dir = ROOT / f"projects/{project_id}/output"
+        script_path = ROOT / f"projects/{project_id}/scripts/script_{script_name}.json"
+        tracking_path = ROOT / f"projects/{project_id}/tracking.json"
+        shared_thresholds = []
+        for p in (script_path, tracking_path):
+            if p.exists():
+                shared_thresholds.append(p.stat().st_mtime)
         for v in active_voices:
             fa = disco.assets_dir / f"full_voice_{v.name}.wav"
             if fa.exists():
                 full_audio_urls[v.name] = "/" + os.path.relpath(fa, ROOT)
+            mp4 = output_dir / f"{script_name}_{v.name}.mp4"
+            if not mp4.exists():
+                continue
+            mp4_mtime = mp4.stat().st_mtime
+            thresholds = list(shared_thresholds)
+            if fa.exists():
+                thresholds.append(fa.stat().st_mtime)
+            timings = disco.assets_dir / f"voice_timings_{v.name}.json"
+            if timings.exists():
+                thresholds.append(timings.stat().st_mtime)
+            # 1s tolerance for filesystem-rounded mtimes
+            if all(mp4_mtime + 1 >= t for t in thresholds):
+                final_video_urls[v.name] = "/" + os.path.relpath(mp4, ROOT)
+            else:
+                stale_voices.append(v.name)
         full_audio_json = json.dumps(full_audio_urls).replace('"', "&quot;")
+        final_video_json = json.dumps(final_video_urls).replace('"', "&quot;")
+        has_any_final = bool(final_video_urls)
 
         for i, v in enumerate(active_voices):
             checked = "checked" if i == default_idx else ""
@@ -1063,18 +1149,46 @@ def generate_page_html(project_id: str, script_name: str) -> str:
                 f'</label>'
             )
 
+        if has_any_final:
+            final_btn = (
+                f'<button id="finalVideoBtn" class="vsel-btn final" '
+                f'onclick="playFinalVideo()" data-final-urls="{final_video_json}" '
+                f'title="Lit le MP4 assemblé output/{script_name}_{{voice}}.mp4">'
+                f'Final video</button>'
+            )
+        elif stale_voices:
+            final_btn = (
+                f'<button class="vsel-btn final" disabled '
+                f'title="MP4 stale ({", ".join(stale_voices)}) — antérieur à audio/tracking/script. '
+                f'Relance assemble_microlearning.py.">Final video (stale)</button>'
+            )
+        else:
+            final_btn = (
+                f'<button class="vsel-btn final" disabled '
+                f'title="Aucun MP4 assemblé dans output/">Final video</button>'
+            )
+
         voice_sel = (
             f'<div class="vsel-bar">'
-            f'<span class="vsel-label">Voix :</span>{opts}'
-            f'<button id="playFullBtn" onclick="playFullAudio()" '
-            f'data-full-urls="{full_audio_json}" '
-            f'style="background:#222;color:#ddd;border:1px solid #444;border-radius:4px;padding:4px 10px;cursor:pointer;font-size:0.8em;">Play</button>'
-            f'<button onclick="startPreview()" '
-            f'style="background:#16213e;color:#4ecdc4;border:1px solid #4ecdc4;border-radius:4px;padding:4px 10px;cursor:pointer;font-size:0.8em;">Preview</button>'
-            f'<audio id="voicePlayer" preload="none" controls '
-            f'style="height:28px; flex:1; min-width:200px; max-width:400px;" '
-            f'data-full-urls="{full_audio_json}"></audio>'
-            f'<span id="nowPlaying" style="font-size:0.65em;color:#6e7681;"></span>'
+            f'  <div class="vsel-group">'
+            f'    <span class="vsel-label">Voix</span>{opts}'
+            f'  </div>'
+            f'  <div class="vsel-divider"></div>'
+            f'  <div class="vsel-group actions">'
+            f'    <button id="playFullBtn" class="vsel-btn play" onclick="playFullAudio()" '
+            f'      data-full-urls="{full_audio_json}" '
+            f'      title="Lit l\'audio complet de la voix sélectionnée">Play</button>'
+            f'    <button class="vsel-btn preview" onclick="startPreview()" '
+            f'      title="Reconstitue la vidéo (images + audio synchro) — utile avant assemblage">'
+            f'      Preview</button>'
+            f'    {final_btn}'
+            f'  </div>'
+            f'  <div class="vsel-divider"></div>'
+            f'  <div class="vsel-group vsel-player">'
+            f'    <audio id="voicePlayer" preload="none" controls '
+            f'      data-full-urls="{full_audio_json}"></audio>'
+            f'    <span id="nowPlaying" style="font-size:0.65em;color:#6e7681;"></span>'
+            f'  </div>'
             f'</div>'
         )
 
@@ -1177,6 +1291,13 @@ def generate_page_html(project_id: str, script_name: str) -> str:
 <div class="lightbox" id="lightbox">
   <img id="lightboxImg">
   <div class="lightbox-close">X</div>
+</div>
+<div id="finalVideoOverlay">
+  <div class="fv-header">
+    <span id="fvLabel" class="fv-title">Final video</span>
+    <button class="fv-close" onclick="closeFinalVideo()">X</button>
+  </div>
+  <video id="finalVideoEl" controls preload="none"></video>
 </div>
 <div id="previewOverlay">
   <div class="pv-header">

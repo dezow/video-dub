@@ -27,12 +27,83 @@ def _run_ffmpeg(cmd: list) -> subprocess.CompletedProcess:
 
 
 def extract_last_frame(video_path: Path, output_path: Path) -> Path:
-    """Extract the last frame of a video as a PNG image."""
+    """Extract the last frame of a video as a PNG image.
+
+    WARNING: this captures during the LTX dark-fade tail when fed audio with
+    silence end-pad. Prefer `extract_frame_at(t = duration - pad_end - 0.05)`
+    for relay-frame extraction in cut-mode pipelines. See
+    feedback_ltx_dark_tail_smooth_close.md.
+    """
     _run_ffmpeg([
         "ffmpeg", "-y", "-sseof", "-0.1", "-i", str(video_path),
         "-frames:v", "1", "-q:v", "2", str(output_path),
     ])
     return output_path
+
+
+def extract_frame_at(video_path: Path, output_path: Path, t: float) -> Path:
+    """Extract a single frame at timestamp `t` (seconds) from a video as PNG.
+
+    Used for clean lastframe extraction (BEFORE LTX dark-fade) in cut-mode
+    pipelines, and for anchor-frame extraction in B3 anchor-frame strategy.
+    """
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-ss", f"{t:.3f}", "-i", str(video_path),
+        "-frames:v", "1", "-q:v", "2", str(output_path),
+    ])
+    return output_path
+
+
+def find_anchor_audio_time(audio_path: Path, pad_end: float = 0.3,
+                            min_silence_dur: float = 0.2,
+                            silence_thresh_db: float = -40.0) -> float:
+    """Find the midpoint of the last inter-phrase silence before the fade zone.
+
+    Used for B3 anchor-frame strategy (LinkedIn cut-mode multi-segment LTX):
+    a single steady-state frame from seg 0 is reused as init for ALL subsequent
+    segments, eliminating cumulative relay-chain drift AND providing a
+    "graceful wraparound" target at the end of each segment (mouth closed,
+    pose neutral).
+
+    Returns audio time (seconds) in clean TTS frame, before any LTX padding.
+    Caller must add pad_start to get the corresponding LTX video timestamp.
+    Returns -1.0 if no acceptable silence found (caller should fall back).
+    """
+    import soundfile as sf
+    import numpy as np
+
+    data, sr = sf.read(str(audio_path))
+    if data.ndim > 1:
+        data = data.mean(axis=1)
+    duration = len(data) / sr
+
+    win_size = int(0.05 * sr)
+    n_wins = len(data) // win_size
+    rms = np.array([np.sqrt(np.mean(data[i*win_size:(i+1)*win_size]**2) + 1e-12)
+                    for i in range(n_wins)])
+    rms_db = 20 * np.log10(rms / (np.max(rms) + 1e-12))
+
+    silent = rms_db < silence_thresh_db
+    regions = []
+    in_silence = False
+    start_w = 0
+    for i, s in enumerate(silent):
+        if s and not in_silence:
+            start_w = i
+            in_silence = True
+        elif not s and in_silence:
+            regions.append((start_w * 0.05, i * 0.05))
+            in_silence = False
+    if in_silence:
+        regions.append((start_w * 0.05, n_wins * 0.05))
+
+    cutoff = duration - pad_end - 0.1
+    candidates = [(s, e) for s, e in regions
+                  if (e - s) >= min_silence_dur and e < cutoff and s > 0.5]
+    if not candidates:
+        return -1.0
+    s, e = candidates[-1]
+    return (s + e) / 2
 
 
 def pad_audio_start(audio_path: Path, output_path: Path,
@@ -139,22 +210,32 @@ def replace_audio(video_path: Path, audio_path: Path, output_path: Path) -> Path
 
 def replace_audio_per_segment(ltx_segments: list, audio_segments: list,
                               output_path: Path,
-                              audio_end_pad: float = 0.0) -> Path:
+                              audio_end_pad=0.0) -> Path:
     """Replace audio in each LTX segment BEFORE concatenating.
     This prevents audio desync that occurs when replacing audio post-concat.
 
     ltx_segments: list of LTX video Paths
     audio_segments: list of corresponding WAV Paths (same order, same count)
     output_path: final concatenated video
-    audio_end_pad: silence seconds to append to each clean audio before
-                   replace. Standard v2 = 0.3 to match depadded video end
-                   (LTX smooth-close) and avoid brutal-cut audio.
+    audio_end_pad: silence seconds to append to each clean audio.
+                   Accepts either a scalar (uniform — legacy behavior) or
+                   a list of floats one per segment (per-segment v3, used by
+                   adaptive trim cut-mode where internal segs need 0 end-pad
+                   and only the last seg keeps a smooth-close pad).
     """
+    n = len(ltx_segments)
+    if isinstance(audio_end_pad, (int, float)):
+        pads = [float(audio_end_pad)] * n
+    else:
+        pads = list(audio_end_pad)
+        if len(pads) != n:
+            raise ValueError(f"audio_end_pad list length {len(pads)} != n_segments {n}")
+
     clean_segments = []
-    for vid, aud in zip(ltx_segments, audio_segments):
-        if audio_end_pad > 0:
-            padded_aud = vid.parent / (aud.stem + f"_endpad_{int(audio_end_pad*1000)}ms.wav")
-            pad_audio_end(aud, padded_aud, pad_end=audio_end_pad)
+    for vid, aud, pad in zip(ltx_segments, audio_segments, pads):
+        if pad > 0:
+            padded_aud = vid.parent / (aud.stem + f"_endpad_{int(pad*1000)}ms.wav")
+            pad_audio_end(aud, padded_aud, pad_end=pad)
             src_aud = padded_aud
         else:
             src_aud = aud

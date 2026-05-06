@@ -54,15 +54,18 @@
     },
     "mounir_laggoune_cut.mp4": {
       "speaker": "mounir_laggoune",
-      "variant": "cut v6 (pad 0.5/0.3, acronym normalizer, 3 segs) — current canonical",
-      "generated_at": "2026-04-17T17:06:00",
+      "variant": "cut canonical (= v13: B3 anchor-frame strategy + adaptive trim per seg)",
+      "generated_at": "2026-05-06T17:14:34",
       "selected": true,
       "pad_start": 0.5,
-      "pad_end": 0.3,
-      "duration_s": 59.1,
+      "adaptive_end_trim": "0.094s/0.307s/0.05s per seg (issues 1+3+4)",
+      "init_strategy": "anchor-frame: clean inter-phrase frame from seg 0 (t=12.65s in ltx_000) used as init for seg 1 AND seg 2 — kills cumulative relay-chain drift (issue 2)",
+      "duration_s": 58.758,
       "resolution": "768x1024",
       "n_segments": 3,
-      "notes": "File `mounir_laggoune_cut.mp4` was overwritten v1→v4→v5_fix→v6 by the cut pipeline's default output path. Earlier v1 (2026-04-02) is no longer on disk; its historical run is referenced here for lineage only."
+      "underlying_file": "mounir_laggoune_cut_v13.mp4 (md5 e2a37789d0e683a7d367cbb0839cbc7c)",
+      "previous_canonical_archived": "mounir_laggoune_cut_v6.mp4 (md5 of pre-swap)",
+      "notes": "2026-05-06: v13 validated by user A/B vs v11. v11 had a 0.2s parasite pose at seg1→seg2 cut (LTX recovery from arbitrary lastframe of seg 1). v13 anchor-frame strategy uses a single steady-state frame for both seg 1 + seg 2 init → no recovery, no parasite."
     },
     "mounir_laggoune_cut_v2.mp4": {
       "speaker": "mounir_laggoune",
@@ -177,6 +180,72 @@
         "relation": "bit-for-bit copy made 1h33 after v2 — historical naming convention, not a separate version"
       },
       "notes": "Ne pas confondre : cut.mp4 et cut_v2.mp4 sont le MÊME fichier (même MD5, taille 23690900, durée 75.2s, 2256 frames). User 18/04 pense les deux = identiques, c'est confirmé. Selected=false pour éviter double-selection, mais c'est le même binaire que cut_v2."
+    },
+    "mounir_laggoune_cut_v7.mp4": {
+      "speaker": "mounir_laggoune",
+      "variant": "cut v7 (seg 2 L1 — virgule TTS, plus fluide entre \"produits\" et \"coucou\")",
+      "generated_at": "2026-05-01T13:39:41",
+      "selected": false,
+      "pad_start": 0.5,
+      "pad_end": 0.3,
+      "duration_s": 59.158,
+      "resolution": "768x1024",
+      "n_segments": 3,
+      "segment_overrides": {
+        "seg2": "L1"
+      },
+      "notes": "Assembled 2026-05-01 to close pending v7 work from 17/04 17:33. seg0+seg1 reused from canonical, seg2 uses ltx_002_L1.mp4 + tts_002_L1.wav. Pending user A/B vs v6 in viewer before swap."
+    },
+    "mounir_laggoune_cut_v8.mp4": {
+      "speaker": "mounir_laggoune",
+      "variant": "cut v8 (seg2_L1 + dark-tail trim seg1: depadded_001 trimmed by 0.3s, internal cut now hits speech-end exactly, no LTX smooth-close darkening)",
+      "generated_at": "2026-05-01T13:54:49",
+      "selected": false,
+      "pad_start": 0.5,
+      "pad_end_internal": 0.0,
+      "pad_end_final_seg": 0.3,
+      "duration_s": 58.985,
+      "resolution": "768x1024",
+      "n_segments": 3,
+      "addresses": "issue 1 (dark flicker end seg 1)",
+      "remaining_issues": "seg 2 still relays from dark lastframe → mild reset perceived at start"
+    },
+    "mounir_laggoune_cut_v9.mp4": {
+      "speaker": "mounir_laggoune",
+      "generated_at": "2026-05-01T14:26:14",
+      "selected": false,
+      "variant": "cut v9 (B1: clean lastframe at duration-0.4s + regen seg 2 L1 with non-dark init + per-segment depad/end-pad)",
+      "duration_s": 58.624,
+      "resolution": "768x1024",
+      "n_segments": 3,
+      "addresses": "issues 1+2: dark tail removed seg 0+1, seg 2 starts from non-dark frame"
+    },
+    "mounir_laggoune_cut_v11.mp4": {
+      "speaker": "mounir_laggoune",
+      "generated_at": "2026-05-06T15:57:14",
+      "selected": false,
+      "variant": "cut v11 (adaptive trim per seg + LAST keep_close=0.15s + cut wraparound 0.05s)",
+      "duration_s": 58.758,
+      "resolution": "768x1024",
+      "n_segments": 3,
+      "addresses": "issues 1+2+3+4: dark fade, brutal cut, speech truncation, wraparound glitch"
+    },
+    "mounir_laggoune_cut_v13.mp4": {
+      "speaker": "mounir_laggoune",
+      "generated_at": "2026-05-06T15:57:14",
+      "selected": false,
+      "variant": "cut v13 (adaptive trim per seg + LAST keep_close=0.15s + cut wraparound 0.05s)",
+      "duration_s": 58.758,
+      "resolution": "768x1024",
+      "n_segments": 3,
+      "addresses": "issues 1+2+3+4: dark fade, brutal cut, speech truncation, wraparound glitch"
+    },
+    "mounir_laggoune_cut_v6.mp4": {
+      "speaker": "mounir_laggoune",
+      "variant": "cut v6 (former canonical, archived 2026-05-06 before v13 swap)",
+      "generated_at": "2026-04-17T17:06:00",
+      "selected": false,
+      "notes": "Archived from mounir_laggoune_cut.mp4 before swapping to v13. Issues 1-4 unfixed."
     }
   }
 }

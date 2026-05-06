@@ -88,20 +88,73 @@ def _normalize_text(text: str) -> list[str]:
     return [w for w in text.split() if w]
 
 
-def _match_shots_to_words(shots: list[dict], words: list[dict]) -> list[ShotTiming]:
-    """Match shots to Whisper words via global sequence alignment.
+_TERMINAL_PUNCT = ('.', '?', '!', '…', ':', ';')
 
-    Uses difflib.SequenceMatcher to align script words ↔ Whisper words in one
-    global pass (longest common subsequence). Each script word lands on the
-    Whisper word it corresponds to; shot boundaries inherit Whisper-precise
-    start/end timestamps. Insertions/deletions don't cascade because alignment
-    is global, not greedy.
 
-    This replaces the proportional matcher (commit c0de56b) which spread error
-    uniformly across shots, causing slight drift. Restores the precision of the
-    pre-13/04 greedy matcher with robust sequence alignment instead of fuzzy
-    look-ahead.
+def _match_shots_by_punctuation(
+    shots: list[dict], words: list[dict]
+) -> Optional[list[ShotTiming]]:
+    """Map shots to Whisper words by ordinal terminal-punctuation boundaries.
+
+    Microlearning shots end with a pause-inducing punctuation (. ? ! … : ;).
+    TTS produces a natural silence at each such boundary, and Whisper preserves
+    the punctuation attached to the final token (`réveilles.`, `dis :`). The
+    N-th terminal-punctuation token in the chunk transcript marks the end of
+    the N-th shot.
+
+    This is the primary matcher because it's deterministic: it doesn't depend
+    on token-level fuzzy matching, so it survives:
+      - Repeated bigrams ("pas envie" × 4) that confuse LCS
+      - Digits transcribed as words ("1" → "un")
+      - Apostrophe asymmetry between script ("T'as" → tas) and Whisper
+        (emits "T", "'as" as separate tokens)
+      - Voice-pace differences (deep800 6% faster than deep600)
+
+    Returns None when count of terminal-punctuation tokens != len(shots),
+    so the caller can fall back to LCS.
     """
+    period_idx = []
+    for i, w in enumerate(words):
+        token = w["word"].strip().rstrip('"\'')
+        if token and any(token.endswith(p) for p in _TERMINAL_PUNCT):
+            period_idx.append(i)
+
+    if len(period_idx) != len(shots):
+        return None
+
+    timings = []
+    cursor = round(words[0]["start"], 3) if words else 0.0
+    for shot, p_i in zip(shots, period_idx):
+        end_time = round(words[p_i]["end"], 3)
+        timings.append(ShotTiming(
+            id=shot["id"],
+            start=cursor,
+            end=end_time,
+            text=shot["text"],
+            n_words_matched=len(shot["text"].split()),  # all matched ordinally
+        ))
+        cursor = end_time
+    return timings
+
+
+def _match_shots_to_words(shots: list[dict], words: list[dict]) -> list[ShotTiming]:
+    """Match shots to Whisper words.
+
+    Two-tier strategy:
+      1. Ordinal punctuation matcher (`_match_shots_by_punctuation`) — primary.
+         Robust to repeated tokens, digits, voice-pace variations.
+      2. SequenceMatcher LCS — fallback when Whisper drops a sentence boundary
+         (rare, fast speech or merged punctuation).
+
+    The LCS fallback uses global sequence alignment so insertions/deletions
+    don't cascade. Replaced the proportional matcher (commit c0de56b) which
+    spread error uniformly. Replaced the pre-13/04 greedy matcher which drifted
+    on long inputs.
+    """
+    primary = _match_shots_by_punctuation(shots, words)
+    if primary is not None:
+        return primary
+    # Fallback to LCS when punctuation count mismatches
     from difflib import SequenceMatcher
     import re as _re
 
@@ -483,13 +536,37 @@ def segment_narration_chunked(
         if all_timings[i].end > all_timings[i + 1].start:
             all_timings[i].end = all_timings[i + 1].start
 
+    # Anchor first shot at t=0. After trim, the audio starts with shot 1's
+    # first phoneme — any positive offset is Whisper's word-onset detection,
+    # not silence we want to skip.
+    if all_timings and all_timings[0].start > 0:
+        all_timings[0].start = 0.0
+
+    # Safety net for the LCS fallback path: any shot < MIN_SHOT_DUR steals
+    # from the next shot. The primary punctuation matcher does not produce
+    # short shots, so this is essentially a no-op when periods aligned.
+    MIN_SHOT_DUR = 0.4
+    n = len(all_timings)
+    for i in range(n):
+        dur = all_timings[i].end - all_timings[i].start
+        if dur >= MIN_SHOT_DUR:
+            continue
+        if i + 1 < n:
+            next_dur = all_timings[i + 1].end - all_timings[i + 1].start
+            available = next_dur - MIN_SHOT_DUR
+            if available > 0:
+                steal = min(MIN_SHOT_DUR - dur, available)
+                new_boundary = round(all_timings[i].end + steal, 3)
+                all_timings[i].end = new_boundary
+                all_timings[i + 1].start = new_boundary
+
     # Save timings JSON
     timings_path = chunk_dir / f"voice_timings_{voice_name}.json"
     timings_data = {
         "source": f"full_voice_{voice_name}.wav",
         "voice_name": voice_name,
         "language": language,
-        "method": "chunked_whisper_seqmatch",
+        "method": "chunked_whisper_punctuation_v2",
         "n_chunks": n_chunks,
         "total_duration": round(cumulative_offset, 3),
         "shots": [asdict(t) for t in all_timings],

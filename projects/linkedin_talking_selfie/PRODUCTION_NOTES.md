@@ -25,11 +25,11 @@ Input: selfie.jpg + texte LinkedIn
 ## Règles pour le prompt LTX
 
 - **TOUJOURS** : "Static camera, very slow subtle zoom in. No lateral movement."
-- **TOUJOURS** : "Person speaks directly to camera with natural facial expressions"
-- **JAMAIS** : de mouvement de caméra latéral, de description de mouvement du corps
-- **Le prompt LTX doit être SIMPLE** — c'est l'image qui porte tout le contexte visuel
-- **Prompt par défaut** : "Person speaks directly to camera with natural facial expressions and subtle head movement. Professional setting. Static camera, very slow subtle zoom in. No lateral movement. Natural lighting."
-- **Prompt enrichi** (si analyse vision) : ajouter le décor détecté, ex: "Person in a modern office with glass walls speaks to camera..."
+- **TOUJOURS** : insister sur le lip-sync — "He SPEAKS CONTINUOUSLY — every syllable, jaw visibly moving, lips clearly articulating each word"
+- **JAMAIS** : "preserve / stay unchanged / keep stable" sur les objets en scène — bouffe l'énergie du modèle, lip-sync mort, détails textuels gibberish (validé sur Anis v2 → v3, 17/04)
+- **Initial action ~0-1s** : ancre la scène ("close the laptop", "turn head from profile to camera"). Sans ça, LTX peut dériver dès la 1ère seconde.
+- **Détails textuels (écrans, livres, dashboards)** : TOUJOURS hallucinés en gibberish. Stratégie = motion qui les fait disparaître (close, lower, change angle), pas tentative de préservation.
+- **Cut-mode dark-fade (rev 01/05/2026)** : LTX fade-out le 0.3s silence d'end-pad. Sur segments INTERNES, depad cette queue + n'extraire la lastframe qu'AVANT le fade (`t = duration - pad_end - 0.05`). Sinon : flicker noir + relay-frame contaminée.
 
 ## Règles pour le TTS
 

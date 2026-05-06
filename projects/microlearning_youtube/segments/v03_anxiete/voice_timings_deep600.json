@@ -2,9 +2,9 @@
   "source": "full_voice_deep600.wav",
   "voice_name": "deep600",
   "language": "fr",
-  "method": "chunked_whisper_seqmatch",
-  "n_chunks": 9,
-  "total_duration": 360.32,
+  "method": "chunked_whisper_punctuation_v2",
+  "n_shots": 146,
+  "total_duration": 359.86,
   "shots": [
     {
       "id": 1,
@@ -385,137 +385,137 @@
     {
       "id": 48,
       "start": 111.94,
-      "end": 112.62,
+      "end": 112.8,
       "text": "2 odeurs.",
       "n_words_matched": 2,
       "output_file": ""
     },
     {
       "id": 49,
-      "start": 112.62,
-      "end": 112.8,
+      "start": 112.8,
+      "end": 116.72,
       "text": "1 goût.",
-      "n_words_matched": 0,
+      "n_words_matched": 2,
       "output_file": ""
     },
     {
       "id": 50,
-      "start": 112.8,
-      "end": 116.84,
+      "start": 116.72,
+      "end": 117.78,
       "text": "En 30 secondes, t'as forcé ton cerveau à revenir dans le présent.",
-      "n_words_matched": 13,
+      "n_words_matched": 12,
       "output_file": ""
     },
     {
       "id": 51,
-      "start": 116.84,
-      "end": 117.78,
+      "start": 117.78,
+      "end": 120.32,
       "text": "Pourquoi ça marche ?",
-      "n_words_matched": 3,
+      "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 52,
-      "start": 117.78,
-      "end": 120.52,
+      "start": 120.32,
+      "end": 121.54,
       "text": "Parce que ton cerveau ne peut pas ruminer et observer en même temps.",
       "n_words_matched": 13,
       "output_file": ""
     },
     {
       "id": 53,
-      "start": 120.52,
-      "end": 123.76,
+      "start": 121.54,
+      "end": 123.5,
       "text": "C'est neurologique. Les deux circuits utilisent les mêmes ressources.",
-      "n_words_matched": 10,
+      "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 54,
-      "start": 123.76,
-      "end": 126.62,
+      "start": 123.5,
+      "end": 126.52,
       "text": "Quand tu forces l'observation sensorielle, la rumination s'éteint.",
-      "n_words_matched": 10,
+      "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 55,
-      "start": 126.62,
-      "end": 128.16,
+      "start": 126.52,
+      "end": 127.74,
       "text": "C'est comme changer de chaîne.",
-      "n_words_matched": 6,
+      "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 56,
-      "start": 128.16,
-      "end": 133.52,
+      "start": 127.74,
+      "end": 133.24,
       "text": "Une étude de 2023 montre que cette technique réduit l'anxiété de 62% en moins de 2 minutes.",
       "n_words_matched": 17,
       "output_file": ""
     },
     {
       "id": 57,
-      "start": 133.52,
-      "end": 135.56,
+      "start": 133.24,
+      "end": 134.84,
       "text": "Pas en semaines. En minutes.",
-      "n_words_matched": 3,
-      "output_file": ""
-    },
-    {
-      "id": 58,
-      "start": 135.56,
-      "end": 138.36,
-      "text": "Utilise-la la prochaine fois que tu sens la spirale commencer.",
-      "n_words_matched": 11,
-      "output_file": ""
-    },
-    {
-      "id": 59,
-      "start": 138.36,
-      "end": 140.38,
-      "text": "Technique numéro deux : le brain dump.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
+      "id": 58,
+      "start": 134.84,
+      "end": 137.56,
+      "text": "Utilise-la la prochaine fois que tu sens la spirale commencer.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 59,
+      "start": 137.56,
+      "end": 140.06,
+      "text": "Technique numéro deux : le brain dump.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
       "id": 60,
-      "start": 140.38,
-      "end": 143.18,
+      "start": 140.06,
+      "end": 142.76,
       "text": "Tu prends une feuille. Tu mets un timer de 5 minutes.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 61,
-      "start": 143.18,
-      "end": 144.96,
+      "start": 142.76,
+      "end": 144.8,
       "text": "Et tu écris tout ce qui te passe par la tête.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 62,
-      "start": 144.96,
-      "end": 147.34,
+      "start": 144.8,
+      "end": 147.3,
       "text": "Sans filtre. Sans structure. Sans réfléchir.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 63,
-      "start": 147.34,
-      "end": 149.9,
+      "start": 147.3,
+      "end": 149.36,
       "text": "Tout ce qui te stresse. Tout ce que tu rumines.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 64,
-      "start": 149.9,
+      "start": 149.36,
       "end": 151.84,
       "text": "Quand le timer sonne, tu t'arrêtes.",
-      "n_words_matched": 7,
+      "n_words_matched": 6,
       "output_file": ""
     },
     {
@@ -905,129 +905,129 @@
     {
       "id": 113,
       "start": 264.0,
-      "end": 266.5,
+      "end": 266.02,
       "text": "Comme un invité à qui tu n'offres pas de café.",
-      "n_words_matched": 11,
+      "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 114,
-      "start": 266.5,
-      "end": 268.22,
+      "start": 266.02,
+      "end": 268.02,
       "text": "Il finit par s'en aller tout seul.",
-      "n_words_matched": 8,
-      "output_file": ""
-    },
-    {
-      "id": 115,
-      "start": 268.22,
-      "end": 272.02,
-      "text": "Et technique numéro cinq : la respiration physiologique.",
-      "n_words_matched": 6,
-      "output_file": ""
-    },
-    {
-      "id": 116,
-      "start": 272.02,
-      "end": 273.56,
-      "text": "C'est la technique la plus rapide.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
+      "id": 115,
+      "start": 268.02,
+      "end": 271.3,
+      "text": "Et technique numéro cinq : la respiration physiologique.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 116,
+      "start": 271.3,
+      "end": 275.9,
+      "text": "C'est la technique la plus rapide.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
       "id": 117,
-      "start": 273.56,
-      "end": 276.84,
+      "start": 275.9,
+      "end": 281.18,
       "text": "Découverte par des chercheurs de Stanford en 2023.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 118,
-      "start": 276.84,
-      "end": 281.56,
+      "start": 281.18,
+      "end": 283.9,
       "text": "Le protocole : une double inspiration par le nez, puis une longue expiration par la bouche.",
-      "n_words_matched": 15,
+      "n_words_matched": 16,
       "output_file": ""
     },
     {
       "id": 119,
-      "start": 281.56,
-      "end": 284.24,
+      "start": 283.9,
+      "end": 285.42,
       "text": "Inspire. Inspire encore. Expire lentement.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 120,
-      "start": 284.24,
-      "end": 285.5,
+      "start": 285.42,
+      "end": 287.72,
       "text": "Juste ça. En boucle.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 121,
-      "start": 285.5,
-      "end": 288.18,
+      "start": 287.72,
+      "end": 289.4,
       "text": "En 30 secondes, ton rythme cardiaque baisse.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 122,
-      "start": 288.18,
-      "end": 289.72,
+      "start": 289.4,
+      "end": 291.26,
       "text": "Ton cortisol chute.",
       "n_words_matched": 3,
       "output_file": ""
     },
     {
       "id": 123,
-      "start": 289.72,
+      "start": 291.26,
       "end": 292.54,
       "text": "Et ton cerveau reçoit le signal : on est en sécurité.",
-      "n_words_matched": 10,
+      "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 124,
       "start": 292.54,
-      "end": 296.26,
+      "end": 295.96,
       "text": "C'est la seule technique qui agit sur le système nerveux autonome.",
-      "n_words_matched": 12,
+      "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 125,
-      "start": 296.26,
-      "end": 298.86,
+      "start": 295.96,
+      "end": 298.5,
       "text": "Tu ne peux pas contrôler ton anxiété par la pensée.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 126,
-      "start": 298.86,
-      "end": 300.92,
+      "start": 298.5,
+      "end": 300.46,
       "text": "Mais tu peux la contrôler par le corps.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 127,
-      "start": 300.92,
-      "end": 304.22,
+      "start": 300.46,
+      "end": 303.6,
       "text": "Ton corps calme ton esprit même quand ton esprit refuse.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 128,
-      "start": 304.22,
+      "start": 303.6,
       "end": 307.12,
       "text": "Teste-la maintenant. Pendant que tu regardes cette vidéo.",
-      "n_words_matched": 9,
+      "n_words_matched": 8,
       "output_file": ""
     },
     {

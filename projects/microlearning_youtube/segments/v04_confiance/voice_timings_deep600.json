@@ -2,9 +2,9 @@
   "source": "full_voice_deep600.wav",
   "voice_name": "deep600",
   "language": "fr",
-  "method": "chunked_whisper_seqmatch",
-  "n_chunks": 7,
-  "total_duration": 272.8,
+  "method": "chunked_whisper_punctuation_v2",
+  "n_shots": 115,
+  "total_duration": 272.52,
   "shots": [
     {
       "id": 1,
@@ -633,14 +633,14 @@
     {
       "id": 79,
       "start": 187.1,
-      "end": 187.46,
+      "end": 187.5,
       "text": "Sûrement.",
       "n_words_matched": 1,
       "output_file": ""
     },
     {
       "id": 80,
-      "start": 187.46,
+      "start": 187.5,
       "end": 188.64,
       "text": "Dans dix mois ?",
       "n_words_matched": 2,

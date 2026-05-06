@@ -2,9 +2,9 @@
   "source": "full_voice_youtube500.wav",
   "voice_name": "youtube500",
   "language": "fr",
-  "method": "chunked_whisper_seqmatch",
-  "n_chunks": 9,
-  "total_duration": 370.56,
+  "method": "chunked_whisper_punctuation_v2",
+  "n_shots": 146,
+  "total_duration": 370.28,
   "shots": [
     {
       "id": 1,
@@ -521,126 +521,126 @@
     {
       "id": 65,
       "start": 167.12,
-      "end": 169.74,
+      "end": 169.0,
       "text": "Et là, un truc bizarre se passe.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 66,
-      "start": 169.74,
-      "end": 171.24,
+      "start": 169.0,
+      "end": 171.0,
       "text": "Tu te sens plus léger.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 67,
-      "start": 171.24,
-      "end": 172.5,
+      "start": 171.0,
+      "end": 171.96,
       "text": "Pourquoi ?",
-      "n_words_matched": 1,
+      "n_words_matched": 2,
       "output_file": ""
     },
     {
       "id": 68,
-      "start": 172.5,
-      "end": 175.08,
+      "start": 171.96,
+      "end": 174.98,
       "text": "Tant que les pensées restent dans ta tête, elles tournent en rond.",
       "n_words_matched": 12,
       "output_file": ""
     },
     {
       "id": 69,
-      "start": 175.08,
-      "end": 177.58,
+      "start": 174.98,
+      "end": 177.22,
       "text": "Ton cerveau les garde en mémoire de travail.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 70,
-      "start": 177.58,
-      "end": 179.92,
+      "start": 177.22,
+      "end": 179.58,
       "text": "Comme des onglets ouverts dans un navigateur.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 71,
-      "start": 179.92,
-      "end": 183.52,
+      "start": 179.58,
+      "end": 183.22,
       "text": "Quand tu les poses sur papier, ton cerveau les considère comme traitées.",
-      "n_words_matched": 11,
+      "n_words_matched": 12,
       "output_file": ""
     },
     {
       "id": 72,
-      "start": 183.52,
-      "end": 184.62,
+      "start": 183.22,
+      "end": 184.48,
       "text": "Il ferme l'onglet.",
-      "n_words_matched": 4,
+      "n_words_matched": 3,
       "output_file": ""
     },
     {
       "id": 73,
-      "start": 184.62,
-      "end": 186.36,
+      "start": 184.48,
+      "end": 186.1,
       "text": "Et il peut enfin se reposer.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 74,
-      "start": 186.36,
-      "end": 189.36,
+      "start": 186.1,
+      "end": 188.96,
       "text": "Les psychologues appellent ça l'externalisation cognitive.",
-      "n_words_matched": 7,
-      "output_file": ""
-    },
-    {
-      "id": 75,
-      "start": 189.36,
-      "end": 192.62,
-      "text": "C'est simple, c'est gratuit, et ça marche en 5 minutes.",
-      "n_words_matched": 12,
-      "output_file": ""
-    },
-    {
-      "id": 76,
-      "start": 192.62,
-      "end": 194.66,
-      "text": "Fais-le ce soir avant de dormir.",
-      "n_words_matched": 7,
-      "output_file": ""
-    },
-    {
-      "id": 77,
-      "start": 194.66,
-      "end": 197.46,
-      "text": "Technique numéro trois : la dissociation cognitive.",
-      "n_words_matched": 5,
-      "output_file": ""
-    },
-    {
-      "id": 78,
-      "start": 197.46,
-      "end": 199.04,
-      "text": "Celle-ci va te paraître bizarre.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
+      "id": 75,
+      "start": 188.96,
+      "end": 192.08,
+      "text": "C'est simple, c'est gratuit, et ça marche en 5 minutes.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 76,
+      "start": 192.08,
+      "end": 193.96,
+      "text": "Fais-le ce soir avant de dormir.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 77,
+      "start": 193.96,
+      "end": 196.98,
+      "text": "Technique numéro trois : la dissociation cognitive.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 78,
+      "start": 196.98,
+      "end": 198.72,
+      "text": "Celle-ci va te paraître bizarre.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
       "id": 79,
-      "start": 199.04,
-      "end": 201.8,
+      "start": 198.72,
+      "end": 201.76,
       "text": "Au lieu de lutter contre tes pensées, tu les observes.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 80,
-      "start": 201.8,
+      "start": 201.76,
       "end": 203.84,
       "text": "Comme des nuages qui passent dans le ciel.",
       "n_words_matched": 8,

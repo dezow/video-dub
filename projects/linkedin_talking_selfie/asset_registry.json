@@ -9738,7 +9738,169 @@
       "file_size": 2373164,
       "status": "generated",
       "notes": ""
+    },
+    {
+      "id": "output/mounir_laggoune_cut_v7.mp4@20260501_133941",
+      "file_path": "output/mounir_laggoune_cut_v7.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 59.158,
+        "num_segments": 3,
+        "pad_start": 0.5,
+        "pad_end": 0.3,
+        "image_mode": "relay",
+        "variant": "cut v7 (seg2_L1 — virgule au lieu de point avant \"coucou\")",
+        "segment_overrides": {
+          "seg2": "L1"
+        }
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/depadded_000.mp4",
+        "segments/mounir_laggoune/cut_segments/depadded_001.mp4",
+        "segments/mounir_laggoune/cut_segments/depadded_002_L1.mp4",
+        "segments/mounir_laggoune/cut_segments/tts_000.wav",
+        "segments/mounir_laggoune/cut_segments/tts_001.wav",
+        "segments/mounir_laggoune/cut_segments/tts_002_L1.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-05-01T13:39:41.235327",
+      "file_hash": "d913a983",
+      "file_size": 16003006,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/mounir_laggoune_cut_v8.mp4@20260506_170548",
+      "file_path": "output/mounir_laggoune_cut_v8.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 58.891,
+        "num_segments": 3,
+        "pad_start": 0.5,
+        "pad_end_internal": 0.0,
+        "pad_end_final_seg": 0.3,
+        "variant": "cut v8 (seg2_L1 + dark-tail trim seg1: depadded_001 by 0.3s fixed)",
+        "addresses": "issue 1 partial (dark flicker end seg 1, fixed trim)"
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/depadded_000.mp4",
+        "segments/mounir_laggoune/cut_segments/depadded_001_notail.mp4",
+        "segments/mounir_laggoune/cut_segments/depadded_002_L1.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-05-06T17:05:48.607037",
+      "file_hash": "75625701",
+      "file_size": 15964702,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/mounir_laggoune_cut_v9.mp4@20260506_170548",
+      "file_path": "output/mounir_laggoune_cut_v9.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 58.624,
+        "num_segments": 3,
+        "pad_start": 0.5,
+        "pad_end_internal": 0.0,
+        "pad_end_final_seg": 0.3,
+        "variant": "cut v9 (B1: clean lastframe seg 2 + fixed 0.3 trim)",
+        "addresses": "issues 1+2 (with fixed trim — caused issue 3 speech truncation)"
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/depadded_000_notail.mp4",
+        "segments/mounir_laggoune/cut_segments/depadded_001_notail.mp4",
+        "segments/mounir_laggoune/cut_segments/_b1_b2/depadded_002_L1_b1.mp4"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-05-06T17:05:48.659490",
+      "file_hash": "9bd2ecce",
+      "file_size": 14182409,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/mounir_laggoune_cut_v11.mp4@20260506_170548",
+      "file_path": "output/mounir_laggoune_cut_v11.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 58.758,
+        "num_segments": 3,
+        "pad_start": 0.5,
+        "adaptive_end_trim": "0.094s/0.307s/0.05s per seg",
+        "variant": "cut v11 (adaptive trim per seg + B1 clean-lastframe regen seg 2)",
+        "addresses": "issues 1+2+3+4: dark fade, brutal cut, speech truncation, wraparound glitch"
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/ltx_000.mp4",
+        "segments/mounir_laggoune/cut_segments/ltx_001.mp4",
+        "segments/mounir_laggoune/cut_segments/_b1_b2/ltx_002_L1_b1.mp4",
+        "segments/mounir_laggoune/cut_segments/tts_000.wav",
+        "segments/mounir_laggoune/cut_segments/tts_001.wav",
+        "segments/mounir_laggoune/cut_segments/tts_002_L1.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-05-06T17:05:48.703816",
+      "file_hash": "d668d543",
+      "file_size": 14197816,
+      "status": "generated",
+      "notes": ""
+    },
+    {
+      "id": "output/mounir_laggoune_cut_v13.mp4@20260506_170548",
+      "file_path": "output/mounir_laggoune_cut_v13.mp4",
+      "asset_type": "final_video",
+      "model": "ffmpeg",
+      "prompt": "",
+      "seed": -1,
+      "params": {
+        "duration": 58.758,
+        "num_segments": 3,
+        "pad_start": 0.5,
+        "adaptive_end_trim": "0.094s/0.307s/0.05s per seg",
+        "anchor_frame_t": 12.65,
+        "anchor_luma": 119.4,
+        "variant": "cut v13 (B3 anchor-frame: seg 1+seg 2 from inter-phrase silence frame of seg 0, kills cumulative drift)",
+        "addresses": "issues 1+2+3+4 + cumulative drift removed (no relay chain)"
+      },
+      "sources": [
+        "segments/mounir_laggoune/cut_segments/ltx_000.mp4",
+        "segments/mounir_laggoune/cut_segments/_b1_b2/ltx_001_b3.mp4",
+        "segments/mounir_laggoune/cut_segments/_b1_b2/ltx_002_L1_b3.mp4",
+        "segments/mounir_laggoune/cut_segments/_b1_b2/_anchor_seg0.png",
+        "segments/mounir_laggoune/cut_segments/tts_000.wav",
+        "segments/mounir_laggoune/cut_segments/tts_001.wav",
+        "segments/mounir_laggoune/cut_segments/tts_002_L1.wav"
+      ],
+      "episode": "",
+      "line": -1,
+      "variant": "",
+      "timestamp": "2026-05-06T17:05:48.751728",
+      "file_hash": "786e5d0f",
+      "file_size": 15313026,
+      "status": "generated",
+      "notes": ""
     }
   ],
-  "last_updated": "2026-04-21T02:19:54.048250"
+  "last_updated": "2026-05-06T17:05:48.751733"
 }

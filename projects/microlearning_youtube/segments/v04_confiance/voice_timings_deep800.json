@@ -2,9 +2,9 @@
   "source": "full_voice_deep800.wav",
   "voice_name": "deep800",
   "language": "fr",
-  "method": "chunked_whisper_seqmatch",
-  "n_chunks": 7,
-  "total_duration": 259.36,
+  "method": "chunked_whisper_punctuation_v2",
+  "n_shots": 115,
+  "total_duration": 259.06,
   "shots": [
     {
       "id": 1,

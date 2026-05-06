@@ -2,13 +2,13 @@
   "source": "full_voice_deep800.wav",
   "voice_name": "deep800",
   "language": "fr",
-  "method": "chunked_whisper_seqmatch",
-  "n_chunks": 9,
-  "total_duration": 343.76,
+  "method": "chunked_whisper_punctuation_v2",
+  "n_shots": 146,
+  "total_duration": 343.42,
   "shots": [
     {
       "id": 1,
-      "start": 0.26,
+      "start": 0.0,
       "end": 1.04,
       "text": "Il est 3 heures du matin.",
       "n_words_matched": 2,
@@ -905,129 +905,129 @@
     {
       "id": 113,
       "start": 254.4,
-      "end": 255.82,
+      "end": 255.68,
       "text": "Comme un invité à qui tu n'offres pas de café.",
-      "n_words_matched": 9,
+      "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 114,
-      "start": 255.82,
-      "end": 257.44,
+      "start": 255.68,
+      "end": 257.2,
       "text": "Il finit par s'en aller tout seul.",
-      "n_words_matched": 8,
-      "output_file": ""
-    },
-    {
-      "id": 115,
-      "start": 257.44,
-      "end": 260.38,
-      "text": "Et technique numéro cinq : la respiration physiologique.",
-      "n_words_matched": 6,
-      "output_file": ""
-    },
-    {
-      "id": 116,
-      "start": 260.38,
-      "end": 262.32,
-      "text": "C'est la technique la plus rapide.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
+      "id": 115,
+      "start": 257.2,
+      "end": 260.22,
+      "text": "Et technique numéro cinq : la respiration physiologique.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 116,
+      "start": 260.22,
+      "end": 261.72,
+      "text": "C'est la technique la plus rapide.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
       "id": 117,
-      "start": 262.32,
-      "end": 264.66,
+      "start": 261.72,
+      "end": 264.2,
       "text": "Découverte par des chercheurs de Stanford en 2023.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 118,
-      "start": 264.66,
-      "end": 271.04,
+      "start": 264.2,
+      "end": 270.34,
       "text": "Le protocole : une double inspiration par le nez, puis une longue expiration par la bouche.",
-      "n_words_matched": 15,
+      "n_words_matched": 16,
       "output_file": ""
     },
     {
       "id": 119,
-      "start": 271.04,
-      "end": 273.96,
+      "start": 270.34,
+      "end": 273.7,
       "text": "Inspire. Inspire encore. Expire lentement.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 120,
-      "start": 273.96,
-      "end": 275.42,
+      "start": 273.7,
+      "end": 275.22,
       "text": "Juste ça. En boucle.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 121,
-      "start": 275.42,
-      "end": 277.8,
+      "start": 275.22,
+      "end": 280.4,
       "text": "En 30 secondes, ton rythme cardiaque baisse.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 122,
-      "start": 277.8,
-      "end": 279.06,
+      "start": 280.4,
+      "end": 281.48,
       "text": "Ton cortisol chute.",
       "n_words_matched": 3,
       "output_file": ""
     },
     {
       "id": 123,
-      "start": 279.06,
-      "end": 281.7,
+      "start": 281.48,
+      "end": 284.34,
       "text": "Et ton cerveau reçoit le signal : on est en sécurité.",
-      "n_words_matched": 10,
+      "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 124,
-      "start": 281.7,
-      "end": 284.78,
+      "start": 284.34,
+      "end": 286.92,
       "text": "C'est la seule technique qui agit sur le système nerveux autonome.",
-      "n_words_matched": 12,
+      "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 125,
-      "start": 284.78,
-      "end": 287.24,
+      "start": 286.92,
+      "end": 288.62,
       "text": "Tu ne peux pas contrôler ton anxiété par la pensée.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 126,
-      "start": 287.24,
-      "end": 289.24,
+      "start": 288.62,
+      "end": 291.52,
       "text": "Mais tu peux la contrôler par le corps.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 127,
-      "start": 289.24,
-      "end": 292.36,
+      "start": 291.52,
+      "end": 293.02,
       "text": "Ton corps calme ton esprit même quand ton esprit refuse.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 128,
-      "start": 292.36,
+      "start": 293.02,
       "end": 295.36,
       "text": "Teste-la maintenant. Pendant que tu regardes cette vidéo.",
-      "n_words_matched": 9,
+      "n_words_matched": 8,
       "output_file": ""
     },
     {

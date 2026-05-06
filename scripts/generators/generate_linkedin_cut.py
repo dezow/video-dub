@@ -33,7 +33,8 @@ sys.path.insert(0, str(ROOT))
 from shared.asset_registry import AssetRegistry
 from shared.comfyui_client import ComfyUIClient, stop_comfyui, ensure_comfyui
 from shared.ffmpeg_utils import (
-    extract_last_frame, concat_segments, pad_audio,
+    extract_last_frame, extract_frame_at, find_anchor_audio_time,
+    concat_segments, pad_audio,
     depad_video, replace_audio, replace_audio_per_segment,
 )
 from shared.text_splitter import split_text_for_cut
@@ -283,11 +284,21 @@ def main():
             )
 
     # ── Step 4: LTX video per segment ────────────────────────────────
+    # Strategy v3 (2026-05-06): B3 anchor-frame.
+    #   seg 0 starts from selfie (no choice).
+    #   Anchor = single steady-state frame from seg 0 at an inter-phrase
+    #   silence (mouth closed, neutral pose), used as init for ALL seg N≥1.
+    #   Eliminates cumulative relay-chain drift (issue 2 in
+    #   feedback_ltx_dark_tail_smooth_close.md) AND provides a graceful
+    #   wraparound target at end of each segment (issue 4).
+    #   Validated on Mounir v13 (canonical 06/05).
+    # Override via --no-relay = always use selfie (legacy fallback).
     if not args.skip_ltx:
         ensure_comfyui()
         client = ComfyUIClient()
         print(f"\n[STEP 4] LTX — {len(segments)} segments ({w}x{h}, 30fps)")
 
+        anchor_frame = None  # populated after seg 0 if --no-relay not set
         current_frame = selfie
         for i in range(len(segments)):
             padded_path = cut_dir / f"tts_{i:03d}_padded.wav"
@@ -298,12 +309,23 @@ def main():
             ltx_path = cut_dir / f"ltx_{i:03d}.mp4"
             if ltx_path.exists() and ltx_path.stat().st_size > 1000:
                 print(f"  [{i+1}] cached")
-                frame = cut_dir / f"ltx_{i:03d}_lastframe.png"
-                if frame.exists() and not args.no_relay:
-                    current_frame = frame
+                # If anchor not yet computed and seg 0 cached, recompute it
+                if i == 0 and not args.no_relay and anchor_frame is None:
+                    anchor_frame = cut_dir / "_anchor_seg0.png"
+                    if not anchor_frame.exists():
+                        clean_tts = cut_dir / f"tts_000.wav"
+                        if clean_tts.exists():
+                            audio_t = find_anchor_audio_time(clean_tts, pad_end=args.pad_end)
+                            if audio_t > 0:
+                                extract_frame_at(ltx_path, anchor_frame,
+                                                 t=audio_t + args.pad_start)
+                                print(f"    anchor extracted at ltx_t={audio_t + args.pad_start:.2f}s "
+                                      f"(silence midpoint t={audio_t:.2f}s in tts_000)")
+                if anchor_frame and anchor_frame.exists():
+                    current_frame = anchor_frame
                 continue
 
-            print(f"  [{i+1}] LTX ({audio_info.duration:.1f}s)...")
+            print(f"  [{i+1}] LTX ({audio_info.duration:.1f}s) init={current_frame.name}...")
             client.free_memory()
             img_name = client.copy_to_input(current_frame, f"cut_{i:03d}_img.png")
             aud_name = client.copy_to_input(padded_path, f"cut_{i:03d}_aud.wav")
@@ -313,7 +335,7 @@ def main():
                 .set_dimensions(w, h).set_duration(audio_info.duration)
                 .set_prompt(ltx_prompt).set_fps(30).build())
 
-            result = client.queue(prompt, timeout=1800)
+            result = client.queue(prompt, timeout=2400)
             client.extract_latest_video(ltx_path)
             print(f"    -> {ltx_path.name} ({ltx_path.stat().st_size / 1e6:.1f} MB)")
             registry.register_asset(
@@ -325,6 +347,7 @@ def main():
                     "width": w, "height": h, "fps": 30,
                     "duration": audio_info.duration,
                     "segment_index": i,
+                    "init_image": str(current_frame.name),
                     "file_size_mb": round(ltx_path.stat().st_size / 1e6, 1),
                 },
                 sources=[
@@ -333,33 +356,91 @@ def main():
                 ],
             )
 
-            # Relay frame for next segment (or reset to selfie if --no-relay)
-            frame = cut_dir / f"ltx_{i:03d}_lastframe.png"
-            extract_last_frame(ltx_path, frame)
+            # After seg 0: extract anchor for all subsequent segs (B3 strategy).
+            # --no-relay: keep selfie for every seg (legacy).
             if args.no_relay:
                 current_frame = selfie
             else:
-                current_frame = frame
+                if i == 0:
+                    anchor_frame = cut_dir / "_anchor_seg0.png"
+                    clean_tts = cut_dir / f"tts_000.wav"
+                    audio_t = find_anchor_audio_time(clean_tts, pad_end=args.pad_end)
+                    if audio_t > 0:
+                        ltx_t = audio_t + args.pad_start
+                        extract_frame_at(ltx_path, anchor_frame, t=ltx_t)
+                        print(f"    anchor extracted at ltx_t={ltx_t:.2f}s "
+                              f"(silence midpoint t={audio_t:.2f}s in tts_000)")
+                        current_frame = anchor_frame
+                    else:
+                        # Fallback: clean lastframe of seg 0 (FIX A — before fade)
+                        clean_lf = cut_dir / "ltx_000_lastframe_clean.png"
+                        ltx_dur = float(subprocess.run(
+                            ["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(ltx_path)],
+                            capture_output=True, text=True).stdout.strip())
+                        clean_t = ltx_dur - args.pad_end - 0.05
+                        extract_frame_at(ltx_path, clean_lf, t=clean_t)
+                        print(f"    [no anchor silence found] fallback clean lastframe at t={clean_t:.2f}s")
+                        current_frame = clean_lf
+                # else: keep current_frame = anchor (used for all i ≥ 1)
     else:
         print(f"\n[STEP 4] LTX: skipped")
 
-    # ── Step 5: Depad + replace audio + concat ───────────────────────
-    print(f"\n[STEP 5] Depad + concat")
+    # ── Step 5: Adaptive depad + per-segment audio_end_pad + concat ───
+    # Strategy v3 (2026-05-06): adaptive end_trim accounting for LTX truncation.
+    # LTX 2.3 audio-conditioned exhibits 3 end-of-segment phenomena:
+    #   1. Truncation: rendered video shorter than padded audio (0.05-0.2s).
+    #   2. Pre-fade: LTX darkens 0.2-0.4s BEFORE silence pad (anticipating end).
+    #   3. Wraparound: last 0.05-0.1s falls back toward init image.
+    # See feedback_ltx_dark_tail_smooth_close.md.
+    #
+    # Adaptive logic:
+    #   speech_end_t  = pad_start + clean_speech_dur     (where speech ends in LTX time)
+    #   is_last       = (i == N-1)
+    #   cut_t         = speech_end_t                     (internals: kill all post-speech fade)
+    #                 | min(ltx_dur - 0.05,
+    #                       speech_end_t + 0.15)         (last: keep 0.15s smooth-close, cut wraparound)
+    #   end_trim      = ltx_dur - cut_t
+    #   audio_end_pad = depadded_dur - clean_speech_dur  (exact match — no truncation, no brutal cut)
+    LAST_KEEP_CLOSE = 0.15
+    LAST_CUT_TAIL = 0.05
+
+    print(f"\n[STEP 5] Adaptive depad + per-seg audio_end_pad + concat")
     depadded = []
     clean_audios = []
-    for i in range(len(segments)):
+    audio_end_pads = []
+    n_segs = len(segments)
+    for i in range(n_segs):
         ltx_path = cut_dir / f"ltx_{i:03d}.mp4"
         tts_path = cut_dir / f"tts_{i:03d}.wav"
         if not ltx_path.exists() or not tts_path.exists():
             continue
 
-        # Depad video: trim pad_start from beginning only. ALWAYS keep the end
-        # intact — LTX generated the 0.3s smooth-close; replace_audio_per_segment
-        # will pad the clean audio by args.pad_end so the final audio matches the
-        # depadded video length exactly (no brutal cut, no truncation).
+        ltx_dur = float(subprocess.run(
+            ["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(ltx_path)],
+            capture_output=True, text=True).stdout.strip())
+        clean_dur = float(subprocess.run(
+            ["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(tts_path)],
+            capture_output=True, text=True).stdout.strip())
+        speech_end_t = args.pad_start + clean_dur
+        is_last = (i == n_segs - 1)
+        if is_last:
+            cut_t = min(ltx_dur - LAST_CUT_TAIL, speech_end_t + LAST_KEEP_CLOSE)
+        else:
+            cut_t = speech_end_t
+        cut_t = min(cut_t, ltx_dur)
+        end_trim = ltx_dur - cut_t
+
         depadded_path = cut_dir / f"depadded_{i:03d}.mp4"
         depad_video(ltx_path, depadded_path,
-                    pad_start=args.pad_start, pad_end=0.0)
+                    pad_start=args.pad_start, pad_end=end_trim)
+        depadded_dur = float(subprocess.run(
+            ["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(depadded_path)],
+            capture_output=True, text=True).stdout.strip())
+        audio_pad = max(0.0, depadded_dur - clean_dur)
+
+        print(f"  seg {i}{' (last)' if is_last else ''}: ltx={ltx_dur:.3f}s speech={clean_dur:.3f}s "
+              f"end_trim={end_trim:.3f}s depadded={depadded_dur:.3f}s audio_pad={audio_pad:.3f}s")
+
         if depadded_path.exists():
             registry.register_asset(
                 file_path=str(depadded_path.relative_to(PROJECTS_DIR)),
@@ -367,20 +448,23 @@ def main():
                 model="ffmpeg",
                 params={
                     "pad_start": args.pad_start,
-                    "pad_end_trim": 0.0,
-                    "audio_end_pad": args.pad_end,
+                    "pad_end_trim": round(end_trim, 3),
+                    "audio_end_pad": round(audio_pad, 3),
                     "segment_index": i,
+                    "is_last": is_last,
+                    "ltx_truncation": round((args.pad_start + clean_dur + args.pad_end) - ltx_dur, 3),
                 },
                 sources=[str(ltx_path.relative_to(PROJECTS_DIR))],
             )
         depadded.append(depadded_path)
         clean_audios.append(tts_path)
+        audio_end_pads.append(audio_pad)
 
     if depadded:
-        # Replace audio per segment (clean TTS + pad_end silence tail) then concat.
-        # audio_end_pad matches the 0.3s LTX smooth-close kept by depad_video → no brutal cut.
+        # Replace audio per segment with per-segment exact-fit pad (no truncation).
         final = output_dir / f"{args.project}_cut.mp4"
-        replace_audio_per_segment(depadded, clean_audios, final, audio_end_pad=args.pad_end)
+        replace_audio_per_segment(depadded, clean_audios, final,
+                                  audio_end_pad=audio_end_pads)
 
         probe = subprocess.run(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration",

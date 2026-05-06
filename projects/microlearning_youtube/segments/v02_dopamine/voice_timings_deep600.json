@@ -2,9 +2,9 @@
   "source": "full_voice_deep600.wav",
   "voice_name": "deep600",
   "language": "fr",
-  "method": "chunked_whisper_seqmatch",
-  "n_chunks": 7,
-  "total_duration": 264.72,
+  "method": "chunked_whisper_punctuation_v2",
+  "n_shots": 109,
+  "total_duration": 264.22,
   "shots": [
     {
       "id": 1,
@@ -129,121 +129,121 @@
     {
       "id": 16,
       "start": 21.28,
-      "end": 23.42,
+      "end": 22.94,
       "text": "Et cette vidéo va t'expliquer comment la relancer.",
-      "n_words_matched": 9,
+      "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 17,
-      "start": 23.42,
-      "end": 26.24,
+      "start": 22.94,
+      "end": 25.82,
       "text": "4 techniques. Validées par les neurosciences.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 18,
-      "start": 26.24,
-      "end": 28.04,
+      "start": 25.82,
+      "end": 27.62,
       "text": "La dopamine, c'est pas ce que tu crois.",
-      "n_words_matched": 9,
+      "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 19,
-      "start": 28.04,
-      "end": 30.12,
+      "start": 27.62,
+      "end": 29.72,
       "text": "Tout le monde dit que c'est l'hormone du plaisir.",
-      "n_words_matched": 11,
+      "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 20,
-      "start": 30.12,
-      "end": 31.12,
+      "start": 29.72,
+      "end": 30.68,
       "text": "C'est faux.",
-      "n_words_matched": 3,
+      "n_words_matched": 2,
       "output_file": ""
     },
     {
       "id": 21,
-      "start": 31.12,
-      "end": 33.24,
+      "start": 30.68,
+      "end": 33.14,
       "text": "La dopamine, c'est l'hormone de l'anticipation.",
-      "n_words_matched": 9,
+      "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 22,
-      "start": 33.24,
-      "end": 35.18,
+      "start": 33.14,
+      "end": 34.74,
       "text": "C'est elle qui te fait vouloir les choses.",
-      "n_words_matched": 9,
+      "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 23,
-      "start": 35.18,
-      "end": 37.18,
+      "start": 34.74,
+      "end": 36.82,
       "text": "C'est elle qui te fait te lever le matin.",
-      "n_words_matched": 10,
+      "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 24,
-      "start": 37.18,
-      "end": 38.82,
+      "start": 36.82,
+      "end": 38.46,
       "text": "Qui te fait commencer un projet.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 25,
-      "start": 38.82,
-      "end": 40.88,
+      "start": 38.46,
+      "end": 40.08,
       "text": "Qui te fait courir un marathon.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 26,
-      "start": 40.88,
-      "end": 43.64,
+      "start": 40.08,
+      "end": 43.02,
       "text": "Sans dopamine, tu peux encore ressentir du plaisir.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 27,
-      "start": 43.64,
-      "end": 45.3,
+      "start": 43.02,
+      "end": 44.8,
       "text": "Mais tu n'as plus envie de rien.",
-      "n_words_matched": 8,
+      "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 28,
-      "start": 45.3,
-      "end": 47.8,
+      "start": 44.8,
+      "end": 47.22,
       "text": "C'est exactement ce qui se passe quand tu scrolles.",
-      "n_words_matched": 10,
+      "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 29,
-      "start": 47.8,
-      "end": 52.22,
+      "start": 47.22,
+      "end": 51.96,
       "text": "Chaque vidéo, chaque like, chaque notification donne un micro-shot de dopamine.",
-      "n_words_matched": 12,
+      "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 30,
-      "start": 52.22,
+      "start": 51.96,
       "end": 54.08,
       "text": "Ton cerveau s'y habitue.",
-      "n_words_matched": 5,
+      "n_words_matched": 4,
       "output_file": ""
     },
     {
