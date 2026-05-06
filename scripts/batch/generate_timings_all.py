@@ -10,6 +10,7 @@ Usage:
   python scripts/batch/generate_timings_all.py --episode v03_anxiete --voice deep800
   python scripts/batch/generate_timings_all.py --dry-run
 """
+
 import argparse
 import json
 import sys
@@ -19,7 +20,6 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from shared.audio_segmenter import segment_narration_chunked
-from shared.script_schema import normalize_script
 
 PROJECTS = ROOT / "projects" / "microlearning_youtube"
 
@@ -67,9 +67,9 @@ def main():
         print("\nNothing to do — all timings up to date.")
         return
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print(f"  Voice Timings Generation: {len(work)} jobs")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
     for ep, _, _, voice, n_chunks in work:
         print(f"  {ep} / {voice} ({n_chunks} chunks)")
 
@@ -78,13 +78,15 @@ def main():
         return
 
     for i, (ep_name, script_path, seg_dir, voice, n_chunks) in enumerate(work):
-        print(f"\n{'─'*60}")
-        print(f"  [{i+1}/{len(work)}] {ep_name} / {voice}")
-        print(f"{'─'*60}")
+        print(f"\n{'─' * 60}")
+        print(f"  [{i + 1}/{len(work)}] {ep_name} / {voice}")
+        print(f"{'─' * 60}")
 
         script = json.loads(script_path.read_text(encoding="utf-8"))
-        shots = [{"id": s.get("id", j+1), "text": s.get("text", "")}
-                 for j, s in enumerate(script.get("shots", []))]
+        shots = [
+            {"id": s.get("id", j + 1), "text": s.get("text", "")}
+            for j, s in enumerate(script.get("shots", []))
+        ]
 
         segment_narration_chunked(
             chunk_dir=str(seg_dir),
@@ -94,9 +96,9 @@ def main():
             language="fr",
         )
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print(f"  ALL DONE: {len(work)} timings generated")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
 
 
 if __name__ == "__main__":

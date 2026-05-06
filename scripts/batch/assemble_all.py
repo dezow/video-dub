@@ -10,6 +10,7 @@ Usage:
   python scripts/batch/assemble_all.py
   python scripts/batch/assemble_all.py --episode v03_anxiete
 """
+
 import argparse
 import subprocess
 import sys
@@ -22,8 +23,12 @@ OUTPUT_DIR = PROJECTS / "output"
 ASSEMBLE_SCRIPT = ROOT / "scripts" / "generators" / "assemble_microlearning.py"
 
 EPISODES = [
-    "v02_dopamine", "v03_anxiete", "v04_confiance",
-    "v05_procrastination", "v06_sommeil", "v07_memoire",
+    "v02_dopamine",
+    "v03_anxiete",
+    "v04_confiance",
+    "v05_procrastination",
+    "v06_sommeil",
+    "v07_memoire",
 ]
 VOICES = ["deep600", "deep800", "youtube500"]
 
@@ -58,9 +63,9 @@ def main():
         print("\nNothing to assemble — all videos up to date.")
         return
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print(f"  Video Assembly: {len(work)} videos")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
     for ep, voice, out in work:
         print(f"  {ep} / {voice} → {out.name}")
 
@@ -70,26 +75,31 @@ def main():
 
     ok, fail = 0, 0
     for i, (ep, voice, output) in enumerate(work):
-        print(f"\n[{i+1}/{len(work)}] {ep} / {voice}")
+        print(f"\n[{i + 1}/{len(work)}] {ep} / {voice}")
         cmd = [
-            sys.executable, str(ASSEMBLE_SCRIPT),
-            "--project", "microlearning_youtube",
-            "--episode", ep,
-            "--voice", voice,
-            "--output", str(output),
+            sys.executable,
+            str(ASSEMBLE_SCRIPT),
+            "--project",
+            "microlearning_youtube",
+            "--episode",
+            ep,
+            "--voice",
+            voice,
+            "--output",
+            str(output),
         ]
         result = subprocess.run(cmd, cwd=str(ROOT))
         if result.returncode != 0:
-            print(f"  ERROR: assembly failed")
+            print("  ERROR: assembly failed")
             fail += 1
         else:
             size_mb = output.stat().st_size / 1e6 if output.exists() else 0
             print(f"  → {output.name} ({size_mb:.1f} MB)")
             ok += 1
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print(f"  DONE: {ok} assembled, {fail} failed")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
 
 
 if __name__ == "__main__":

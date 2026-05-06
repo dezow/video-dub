@@ -13,6 +13,7 @@ Usage:
 
 Requires: ComfyUI running on port 8188
 """
+
 import json
 import sys
 import time
@@ -23,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from shared.comfyui_client import ComfyUIClient
-from shared.workflow_builder import Klein4BPromptBuilder, Flux2PromptBuilder
+from shared.workflow_builder import Flux2PromptBuilder, Klein4BPromptBuilder
 
 PROJECTS = ROOT / "projects/microlearning_youtube"
 
@@ -94,14 +95,13 @@ def save_manifest(seg_dir, episode, channel, n_shots, conf):
 
 def main():
     import argparse
+
     parser = argparse.ArgumentParser(description="Generate F/E images via ComfyUI")
     parser.add_argument("--episode", help="Single episode (e.g. v02_dopamine)")
-    parser.add_argument("--channel", required=True, choices=["F", "E"],
-                        help="Channel to generate")
+    parser.add_argument("--channel", required=True, choices=["F", "E"], help="Channel to generate")
     parser.add_argument("--shots", help="Comma-separated shot IDs (e.g. 20,25,28)")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--force", action="store_true",
-                        help="Regenerate even if image exists")
+    parser.add_argument("--force", action="store_true", help="Regenerate even if image exists")
     args = parser.parse_args()
 
     conf = CHANNEL_CONFIG[args.channel]
@@ -136,9 +136,9 @@ def main():
         seg_dir = PROJECTS / "segments" / ep_name
         seg_dir.mkdir(parents=True, exist_ok=True)
 
-        log(f"\n{'='*60}")
+        log(f"\n{'=' * 60}")
         log(f"  {ep_name}: {len(shots)} shots, channel {args.channel}")
-        log(f"{'='*60}")
+        log(f"{'=' * 60}")
 
         ep_gen = 0
         for shot in shots:
@@ -195,9 +195,9 @@ def main():
             actual_count = len(list(seg_dir.glob(f"shot_*_flux_{args.channel}*.png")))
             save_manifest(seg_dir, ep_name, args.channel, actual_count, conf)
 
-    log(f"\n{'='*60}")
+    log(f"\n{'=' * 60}")
     log(f"  DONE: {total_gen} generated, {total_skip} skipped, {total_err} errors")
-    log(f"{'='*60}")
+    log(f"{'=' * 60}")
 
 
 if __name__ == "__main__":

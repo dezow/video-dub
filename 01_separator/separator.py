@@ -17,6 +17,7 @@ Dépendances :
   pip install -r requirements.txt
   + ffmpeg installé système (apt install ffmpeg)
 """
+
 import argparse
 import os
 import shutil
@@ -28,15 +29,16 @@ from pathlib import Path
 # ── Cache → SSD (must be set before importing torch / demucs) ─────────────────
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-from shared.config import TORCH_HOME_DIR, HF_HOME_DIR
+from shared.config import HF_HOME_DIR, TORCH_HOME_DIR
+
 os.environ.setdefault("TORCH_HOME", str(TORCH_HOME_DIR))
-os.environ.setdefault("HF_HOME",    str(HF_HOME_DIR))
+os.environ.setdefault("HF_HOME", str(HF_HOME_DIR))
 
 import soundfile as sf
 import torch
 
 # ── Constantes ────────────────────────────────────────────────────────────────
-DEVICE    = "cuda" if torch.cuda.is_available() else "cpu"
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 from shared.models import SeparateResult
 
@@ -69,11 +71,16 @@ def separate(video_path: str, job_id: str, model: str = "htdemucs_ft") -> Separa
 
     print(f"[separator] Extraction audio : {video_path.name} → {raw_audio_path.name}")
     cmd = [
-        "ffmpeg", "-y",
-        "-i", str(video_path),
-        "-ac", "1",           # mono
-        "-ar", "24000",       # 24 kHz (suffisant pour Demucs)
-        "-sample_fmt", "s16",
+        "ffmpeg",
+        "-y",
+        "-i",
+        str(video_path),
+        "-ac",
+        "1",  # mono
+        "-ar",
+        "24000",  # 24 kHz (suffisant pour Demucs)
+        "-sample_fmt",
+        "s16",
         str(raw_audio_path),
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)
@@ -82,7 +89,7 @@ def separate(video_path: str, job_id: str, model: str = "htdemucs_ft") -> Separa
     if not raw_audio_path.exists():
         raise RuntimeError("FFmpeg s'est terminé sans créer raw_audio.wav")
 
-    info     = sf.info(str(raw_audio_path))
+    info = sf.info(str(raw_audio_path))
     duration = info.duration
     print(f"[separator] Durée audio : {duration:.1f}s")
 
@@ -92,11 +99,16 @@ def separate(video_path: str, job_id: str, model: str = "htdemucs_ft") -> Separa
 
     print(f"[separator] Demucs {model} sur {DEVICE}…")
     cmd = [
-        sys.executable, "-m", "demucs",
+        sys.executable,
+        "-m",
+        "demucs",
         "--two-stems=vocals",
-        "-n", model,
-        "--device", DEVICE,
-        "--out", str(demucs_out),
+        "-n",
+        model,
+        "--device",
+        DEVICE,
+        "--out",
+        str(demucs_out),
         str(raw_audio_path),
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)
@@ -104,23 +116,20 @@ def separate(video_path: str, job_id: str, model: str = "htdemucs_ft") -> Separa
         raise RuntimeError(f"Demucs failed:\n{res.stderr[-2000:]}")
 
     # Demucs crée : demucs_out/<model>/raw_audio/{vocals,no_vocals}.wav
-    stem_dir  = demucs_out / model / "raw_audio"
+    stem_dir = demucs_out / model / "raw_audio"
     vocals_src = stem_dir / "vocals.wav"
-    bgm_src    = stem_dir / "no_vocals.wav"
+    bgm_src = stem_dir / "no_vocals.wav"
 
     for p in [vocals_src, bgm_src]:
         if not p.exists():
             available = list(stem_dir.parent.rglob("*.wav")) if stem_dir.parent.exists() else []
-            raise RuntimeError(
-                f"Sortie Demucs manquante : {p}\n"
-                f"Fichiers trouvés : {available}"
-            )
+            raise RuntimeError(f"Sortie Demucs manquante : {p}\nFichiers trouvés : {available}")
 
     # Copie dans le dossier job (pas de symlink pour portabilité)
-    vocals_path     = job_dir / "vocals.wav"
+    vocals_path = job_dir / "vocals.wav"
     background_path = job_dir / "background.wav"
     shutil.copy(vocals_src, vocals_path)
-    shutil.copy(bgm_src,    background_path)
+    shutil.copy(bgm_src, background_path)
 
     print(f"[separator] ✅  vocals     → {vocals_path}")
     print(f"[separator] ✅  background → {background_path}")
@@ -135,10 +144,11 @@ def separate(video_path: str, job_id: str, model: str = "htdemucs_ft") -> Separa
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
+
 def main():
     parser = argparse.ArgumentParser(description="Brique 1 — Séparation audio (Demucs)")
-    parser.add_argument("--video",   required=True, help="Chemin vers la vidéo source")
-    parser.add_argument("--job-id",  default=None,  help="ID de job (auto si absent)")
+    parser.add_argument("--video", required=True, help="Chemin vers la vidéo source")
+    parser.add_argument("--job-id", default=None, help="ID de job (auto si absent)")
     args = parser.parse_args()
 
     job_id = args.job_id or str(uuid.uuid4())[:8]

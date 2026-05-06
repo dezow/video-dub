@@ -7,13 +7,14 @@ Usage :
   from shared.vision_describer import describe_frame, describe_frames_batch
   desc = describe_frame("frame.png", model="gemma3:12b")
 """
+
 import base64
 import json
+import os as _os
 from pathlib import Path
 
 import requests
 
-import os as _os
 OLLAMA_HOST = _os.getenv("OLLAMA_HOST", "http://localhost:11434")
 
 DESCRIPTION_PROMPT = """Describe this frame from an animated video in extreme detail for an AI image generator to recreate it. Structure your response as follows:
@@ -113,10 +114,10 @@ def describe_frames_batch(
         # Skip if already described
         if skip_existing and path in existing:
             results.append({**frame, **existing[path]})
-            print(f"  [{i+1}/{total}] cached: {Path(path).name}")
+            print(f"  [{i + 1}/{total}] cached: {Path(path).name}")
             continue
 
-        print(f"  [{i+1}/{total}] describing {Path(path).name}...", end=" ", flush=True)
+        print(f"  [{i + 1}/{total}] describing {Path(path).name}...", end=" ", flush=True)
         try:
             desc = describe_frame(path, model=model, host=host)
             results.append({**frame, **desc})

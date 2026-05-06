@@ -17,6 +17,7 @@ Usage:
     # Mix music under a video (voice ducks music during speech)
     mix_music(video, music_track, output, music_volume=0.10, duck_volume=0.03)
 """
+
 import random
 import subprocess
 from pathlib import Path
@@ -78,9 +79,18 @@ def mix_music(
     """
     # Get video duration
     probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "csv=p=0", str(video_path)],
-        capture_output=True, text=True,
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "csv=p=0",
+            str(video_path),
+        ],
+        capture_output=True,
+        text=True,
     )
     duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
 
@@ -98,12 +108,22 @@ def mix_music(
     )
 
     cmd = [
-        "ffmpeg", "-y",
-        "-i", str(video_path),
-        "-i", str(music_path),
-        "-filter_complex", filter_complex,
-        "-map", "0:v", "-map", "[aout]",
-        "-c:v", "copy", "-c:a", "aac",
+        "ffmpeg",
+        "-y",
+        "-i",
+        str(video_path),
+        "-i",
+        str(music_path),
+        "-filter_complex",
+        filter_complex,
+        "-map",
+        "0:v",
+        "-map",
+        "[aout]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
         "-shortest",
         str(output_path),
     ]
@@ -131,13 +151,28 @@ def mix_music_with_ducking(
     If None, uses simple mixing without ducking.
     """
     if not speech_segments:
-        return mix_music(video_path, music_path, output_path,
-                        music_volume=music_volume, fade_in=fade_in, fade_out=fade_out)
+        return mix_music(
+            video_path,
+            music_path,
+            output_path,
+            music_volume=music_volume,
+            fade_in=fade_in,
+            fade_out=fade_out,
+        )
 
     probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "csv=p=0", str(video_path)],
-        capture_output=True, text=True,
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "csv=p=0",
+            str(video_path),
+        ],
+        capture_output=True,
+        text=True,
     )
     duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
 
@@ -159,12 +194,22 @@ def mix_music_with_ducking(
     )
 
     cmd = [
-        "ffmpeg", "-y",
-        "-i", str(video_path),
-        "-i", str(music_path),
-        "-filter_complex", filter_complex,
-        "-map", "0:v", "-map", "[aout]",
-        "-c:v", "copy", "-c:a", "aac",
+        "ffmpeg",
+        "-y",
+        "-i",
+        str(video_path),
+        "-i",
+        str(music_path),
+        "-filter_complex",
+        filter_complex,
+        "-map",
+        "0:v",
+        "-map",
+        "[aout]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
         "-shortest",
         str(output_path),
     ]

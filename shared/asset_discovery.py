@@ -13,12 +13,12 @@ Usage:
     images = disco.get_images(shot_id=1)
     voice_refs = disco.get_voice_refs()
 """
+
 import json
 import os
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 from shared.script_schema import Shot, normalize_script
 
@@ -27,6 +27,7 @@ PROJECTS_DIR = ROOT / "projects"
 
 
 # ── Asset dataclasses ────────────────────────────────────────────────
+
 
 @dataclass
 class ImageAsset:
@@ -67,14 +68,15 @@ class VoiceRef:
 class Voice:
     name: str
     display: str
-    global_sample: Optional[str] = None  # rel path to global sample
+    global_sample: str | None = None  # rel path to global sample
     has_per_shot: bool = False
 
 
 # ── Version sorting ──────────────────────────────────────────────────
 
+
 def _version_sort_key(version_str: str) -> tuple:
-    """Sort versions: v9c > v9 > v8c > v8 > ... > v1 > hdc > hd > '' """
+    """Sort versions: v9c > v9 > v8c > v8 > ... > v1 > hdc > hd > ''"""
     m = re.match(r"v(\d+)(c?)", version_str)
     if m:
         return (int(m.group(1)), 1 if m.group(2) == "c" else 0)
@@ -87,6 +89,7 @@ def _version_sort_key(version_str: str) -> tuple:
 
 # ── Main discovery class ────────────────────────────────────────────
 
+
 class AssetDiscovery:
     """Unified asset discovery for any project type."""
 
@@ -98,7 +101,9 @@ class AssetDiscovery:
 
         # Load config
         config_path = self.pdir / "config.json"
-        self.config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
+        self.config = (
+            json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
+        )
         self.project_type = self.config.get("project_type", "episode")
         self.speakers = self.config.get("speakers", {})
 
@@ -123,15 +128,17 @@ class AssetDiscovery:
             if path.exists():
                 return json.loads(path.read_text(encoding="utf-8"))
         if self._strict:
-            checked = ", ".join(str(p) for p in [
-                self.pdir / "scripts" / f"{self.script_name}.json",
-                self.pdir / "scripts" / f"script_{self.script_name}.json",
-                self.pdir / f"script_{self.script_name}.json",
-                self.pdir / f"{self.script_name}.json",
-            ])
+            checked = ", ".join(
+                str(p)
+                for p in [
+                    self.pdir / "scripts" / f"{self.script_name}.json",
+                    self.pdir / "scripts" / f"script_{self.script_name}.json",
+                    self.pdir / f"script_{self.script_name}.json",
+                    self.pdir / f"{self.script_name}.json",
+                ]
+            )
             raise FileNotFoundError(
-                f"No script found for {self.project_id}/{self.script_name}. "
-                f"Checked: {checked}"
+                f"No script found for {self.project_id}/{self.script_name}. Checked: {checked}"
             )
         return {}
 
@@ -157,6 +164,7 @@ class AssetDiscovery:
         """Normalize script into Shot list. Cached."""
         if self._shots is None:
             from shared.script_schema import detect_format
+
             self._shots = normalize_script(self.script)
             self.format = detect_format(self.script)
         return self._shots
@@ -202,14 +210,21 @@ class AssetDiscovery:
         import re
 
         # Fixed channel names for Flux variants
-        _FIXED_CHANNELS = {"flux_A": "A", "flux_B": "B", "flux_C": "C", "flux_D": "D", "flux_E": "E", "flux_F": "F"}
+        _FIXED_CHANNELS = {
+            "flux_A": "A",
+            "flux_B": "B",
+            "flux_C": "C",
+            "flux_D": "D",
+            "flux_E": "E",
+            "flux_F": "F",
+        }
 
         pattern = f"shot_{shot_id:02d}_*.png"
         # First pass: collect all files and extract channel + version
         file_info = []  # (img, channel, style, seed, version)
         for img in sorted(self.assets_dir.glob(pattern)):
             name = img.stem
-            rest = name[len(f"shot_{shot_id:02d}_"):]
+            rest = name[len(f"shot_{shot_id:02d}_") :]
 
             # Extract version suffix (_v1, _v2, etc.)
             version = ""
@@ -275,11 +290,16 @@ class AssetDiscovery:
                     cnt = unversioned_counter.get(channel, 0)
                     version = f"v{base + cnt + 1}"
                     unversioned_counter[channel] = cnt + 1
-            result[channel].append(ImageAsset(
-                path=img, rel=os.path.relpath(img, ROOT),
-                variant=channel, seed=seed, style=style,
-                version=version,
-            ))
+            result[channel].append(
+                ImageAsset(
+                    path=img,
+                    rel=os.path.relpath(img, ROOT),
+                    variant=channel,
+                    seed=seed,
+                    style=style,
+                    version=version,
+                )
+            )
 
         # Sort by version descending (newest first)
         for letter in result:
@@ -307,16 +327,20 @@ class AssetDiscovery:
             line_files = list(base_dir.glob(f"{line_prefix}_[A-F]*.png"))
             if line_files:
                 for img in sorted(line_files):
-                    rest = img.stem[len(line_prefix) + 1:]  # "A", "B_v2", etc.
+                    rest = img.stem[len(line_prefix) + 1 :]  # "A", "B_v2", etc.
                     channel = rest[0]
                     ver_match = re.search(r"_v(\d+)$", rest)
                     ver = f"v{ver_match.group(1)}" if ver_match else "v1"
                     if channel not in result:
                         result[channel] = []
-                    result[channel].append(ImageAsset(
-                        path=img, rel=os.path.relpath(img, ROOT),
-                        variant=channel, version=ver,
-                    ))
+                    result[channel].append(
+                        ImageAsset(
+                            path=img,
+                            rel=os.path.relpath(img, ROOT),
+                            variant=channel,
+                            version=ver,
+                        )
+                    )
                 return result
 
         # Priority 2+3: Scene-based (existing logic)
@@ -326,39 +350,53 @@ class AssetDiscovery:
         if abc_files:
             # New triple-proposal naming: scene_01_A.png, scene_01_B.png, scene_01_C.png
             for img in sorted(base_dir.glob(f"{prefix}_[A-F]*.png")):
-                rest = img.stem[len(prefix) + 1:]  # "A", "B_v2", etc.
+                rest = img.stem[len(prefix) + 1 :]  # "A", "B_v2", etc.
                 channel = rest[0]  # First char is the channel letter
                 ver_match = re.search(r"_v(\d+)$", rest)
                 ver = f"v{ver_match.group(1)}" if ver_match else "v1"
                 if channel not in result:
                     result[channel] = []
-                result[channel].append(ImageAsset(
-                    path=img, rel=os.path.relpath(img, ROOT),
-                    variant=channel, version=ver,
-                ))
+                result[channel].append(
+                    ImageAsset(
+                        path=img,
+                        rel=os.path.relpath(img, ROOT),
+                        variant=channel,
+                        version=ver,
+                    )
+                )
             # Also include legacy scene_01.png as a fallback in channel A
             legacy = base_dir / f"{prefix}.png"
             if legacy.exists():
                 if "A" not in result:
                     result["A"] = []
-                result["A"].insert(0, ImageAsset(
-                    path=legacy, rel=os.path.relpath(legacy, ROOT),
-                    variant="A", version="v0",
-                ))
+                result["A"].insert(
+                    0,
+                    ImageAsset(
+                        path=legacy,
+                        rel=os.path.relpath(legacy, ROOT),
+                        variant="A",
+                        version="v0",
+                    ),
+                )
         else:
             # Legacy naming: scene_01.png, scene_01_v2.png (all channel A)
             versions = []
             for img in sorted(base_dir.glob(f"{prefix}*.png")):
-                rest = img.stem[len(prefix):]
+                rest = img.stem[len(prefix) :]
                 ver_match = re.search(r"_v(\d+)$", rest)
                 ver = f"v{ver_match.group(1)}" if ver_match else "v1"
                 versions.append((ver, img))
             versions.sort(key=lambda x: _version_sort_key(x[0]), reverse=True)
             if versions:
-                result["A"] = [ImageAsset(
-                    path=img, rel=os.path.relpath(img, ROOT),
-                    variant="A", version=ver,
-                ) for ver, img in versions]
+                result["A"] = [
+                    ImageAsset(
+                        path=img,
+                        rel=os.path.relpath(img, ROOT),
+                        variant="A",
+                        version=ver,
+                    )
+                    for ver, img in versions
+                ]
 
             # Legacy B/C: optionB_seeds and optionC_poses dirs
             ep_match = re.match(r"(s\d+e\d+)", self.script_name)
@@ -369,32 +407,40 @@ class AssetDiscovery:
                     for img in sorted(var_dir.glob(f"scene_{idx + 1:02d}*.png")):
                         if var_letter not in result:
                             result[var_letter] = []
-                        result[var_letter].append(ImageAsset(
-                            path=img, rel=os.path.relpath(img, ROOT),
-                            variant=var_letter,
-                        ))
+                        result[var_letter].append(
+                            ImageAsset(
+                                path=img,
+                                rel=os.path.relpath(img, ROOT),
+                                variant=var_letter,
+                            )
+                        )
 
         # Canal F: check tracking for assigned free images
         try:
             import json as _json
+
             tracking_path = self.pdir / "tracking.json"
             if tracking_path.exists():
                 _trk = _json.loads(tracking_path.read_text(encoding="utf-8"))
                 _ep_match = re.match(r"(s\d+e\d+)", self.script_name)
                 _ep_key = _ep_match.group(1) if _ep_match else self.script_name
-                _line_data = _trk.get("episodes", {}).get(_ep_key, {}).get("lines", {}).get(str(idx), {})
+                _line_data = (
+                    _trk.get("episodes", {}).get(_ep_key, {}).get("lines", {}).get(str(idx), {})
+                )
                 assigned = _line_data.get("assigned_free_image", "")
                 if assigned:
                     assigned_path = ROOT / assigned
                     if assigned_path.exists():
                         if "F" not in result:
                             result["F"] = []
-                        result["F"].append(ImageAsset(
-                            path=assigned_path,
-                            rel=assigned,
-                            variant="F",
-                            version="free",
-                        ))
+                        result["F"].append(
+                            ImageAsset(
+                                path=assigned_path,
+                                rel=assigned,
+                                variant="F",
+                                version="free",
+                            )
+                        )
         except Exception:
             pass
 
@@ -403,18 +449,24 @@ class AssetDiscovery:
     def _discover_linkedin_images(self, idx: int) -> dict[str, list[ImageAsset]]:
         """Discover selfie images for LinkedIn."""
         result = {}
-        selfies = sorted(self.assets_dir.glob("selfie*.jpeg")) + \
-                  sorted(self.assets_dir.glob("selfie*.jpg")) + \
-                  sorted(self.assets_dir.glob("selfie*.png"))
+        selfies = (
+            sorted(self.assets_dir.glob("selfie*.jpeg"))
+            + sorted(self.assets_dir.glob("selfie*.jpg"))
+            + sorted(self.assets_dir.glob("selfie*.png"))
+        )
         selfies = [f for f in selfies if "_ltx" not in f.name]
         for i, sf in enumerate(selfies):
             letter = chr(ord("A") + i)
             # Prefer LTX version if exists
             ltx = self.assets_dir / f"{sf.stem}_ltx.png"
             img = ltx if ltx.exists() else sf
-            result[letter] = [ImageAsset(
-                path=img, rel=os.path.relpath(img, ROOT), variant=letter,
-            )]
+            result[letter] = [
+                ImageAsset(
+                    path=img,
+                    rel=os.path.relpath(img, ROOT),
+                    variant=letter,
+                )
+            ]
         return result
 
     # ── Videos ───────────────────────────────────────────────────────
@@ -443,10 +495,15 @@ class AssetDiscovery:
             is_clean = "_clean" in vid.stem
             if "A" not in result:
                 result["A"] = []
-            result["A"].append(VideoAsset(
-                path=vid, rel=os.path.relpath(vid, ROOT),
-                variant="A", version=ver, is_clean=is_clean,
-            ))
+            result["A"].append(
+                VideoAsset(
+                    path=vid,
+                    rel=os.path.relpath(vid, ROOT),
+                    variant="A",
+                    version=ver,
+                    is_clean=is_clean,
+                )
+            )
 
         # Deduplicate: prefer _clean over non-clean for same version
         for letter in result:
@@ -455,8 +512,9 @@ class AssetDiscovery:
                 key = v.version
                 if key not in by_ver or v.is_clean:
                     by_ver[key] = v
-            result[letter] = sorted(by_ver.values(),
-                                    key=lambda v: _version_sort_key(v.version), reverse=True)
+            result[letter] = sorted(
+                by_ver.values(), key=lambda v: _version_sort_key(v.version), reverse=True
+            )
 
         return result
 
@@ -471,6 +529,7 @@ class AssetDiscovery:
         if hasattr(self, "_audio_cache"):
             return self._audio_cache
         import re
+
         cache = {}
         for f in sorted(self.assets_dir.glob("shot_*_voice_*.wav")):
             m = re.match(r"shot_(\d+)_voice_(.+?)(_v\d+)?\.wav$", f.name)
@@ -481,7 +540,7 @@ class AssetDiscovery:
         self._audio_cache = cache
         return cache
 
-    def get_audio(self, shot_id: int, voice_name: str = None) -> Optional[AudioAsset]:
+    def get_audio(self, shot_id: int, voice_name: str = None) -> AudioAsset | None:
         """Find audio for a shot. Per-shot if available, else per-line."""
         shots = self.get_shots()
         if shot_id < 1 or shot_id > len(shots):
@@ -502,7 +561,7 @@ class AssetDiscovery:
         sid = shot.speaker
         for candidate in (
             self.assets_dir / f"line_{idx + 1:03d}_{sid}.wav",  # V-C 1-based
-            self.assets_dir / f"{idx:03d}_{sid}.wav",           # V-B legacy 0-based
+            self.assets_dir / f"{idx:03d}_{sid}.wav",  # V-B legacy 0-based
         ):
             if candidate.exists():
                 # Fast duration via file size (24kHz mono 16-bit = 48000 B/s; fallback soundfile)
@@ -513,8 +572,10 @@ class AssetDiscovery:
                 except Exception:
                     dur = 0
                 return AudioAsset(
-                    path=candidate, rel=os.path.relpath(candidate, ROOT),
-                    name=sid, duration=round(dur, 2),
+                    path=candidate,
+                    rel=os.path.relpath(candidate, ROOT),
+                    name=sid,
+                    duration=round(dur, 2),
                 )
 
         return None
@@ -531,11 +592,14 @@ class AssetDiscovery:
 
         for f in sorted(self.assets_dir.glob("voice_ref_*.wav")):
             char = f.stem.replace("voice_ref_", "")
-            refs.append(VoiceRef(
-                path=f, rel=os.path.relpath(f, ROOT),
-                character=char,
-                color=speaker_colors.get(char, "#888"),
-            ))
+            refs.append(
+                VoiceRef(
+                    path=f,
+                    rel=os.path.relpath(f, ROOT),
+                    character=char,
+                    color=speaker_colors.get(char, "#888"),
+                )
+            )
         return refs
 
     # ── Voices (global samples + per-shot detection) ─────────────────
@@ -563,7 +627,7 @@ class AssetDiscovery:
             voicename = re.sub(r"^v\d+_design_", "", voicename)
             for prefix in ["voice_"]:
                 if voicename.startswith(prefix):
-                    voicename = voicename[len(prefix):]
+                    voicename = voicename[len(prefix) :]
             voicename = voicename.replace("_s", "").replace("_", "")
 
             # Check if per-shot audio exists for this voice
@@ -572,18 +636,22 @@ class AssetDiscovery:
             if not has_per_shot:
                 # Try matching by scanning
                 for candidate in self.assets_dir.glob("shot_01_voice_*.wav"):
-                    cname = candidate.stem.split("_voice_")[1] if "_voice_" in candidate.stem else ""
+                    cname = (
+                        candidate.stem.split("_voice_")[1] if "_voice_" in candidate.stem else ""
+                    )
                     if cname and cname in vname_raw:
                         voicename = cname
                         has_per_shot = True
                         break
 
-            voices.append(Voice(
-                name=voicename,
-                display=voicename.replace("_", " ").title(),
-                global_sample=os.path.relpath(f, ROOT),
-                has_per_shot=has_per_shot,
-            ))
+            voices.append(
+                Voice(
+                    name=voicename,
+                    display=voicename.replace("_", " ").title(),
+                    global_sample=os.path.relpath(f, ROOT),
+                    has_per_shot=has_per_shot,
+                )
+            )
         return voices
 
     def get_per_shot_audio_map(self, voice_name: str) -> dict[int, str]:
@@ -624,16 +692,19 @@ class AssetDiscovery:
                 dep = cut_dir / f"depadded_{i:03d}.mp4"
             ltx = cut_dir / f"ltx_{i:03d}.mp4"
 
-            result.append({
-                "index": i,
-                "text": seg.get("text", ""),
-                "est_duration": seg.get("est_duration", 0),
-                "tts": os.path.relpath(tts, ROOT) if tts.exists() else None,
-                "video": os.path.relpath(dep, ROOT) if dep.exists() else (
-                    os.path.relpath(ltx, ROOT) if ltx.exists() else None),
-                "tts_exists": tts.exists(),
-                "video_exists": dep.exists() or ltx.exists(),
-            })
+            result.append(
+                {
+                    "index": i,
+                    "text": seg.get("text", ""),
+                    "est_duration": seg.get("est_duration", 0),
+                    "tts": os.path.relpath(tts, ROOT) if tts.exists() else None,
+                    "video": os.path.relpath(dep, ROOT)
+                    if dep.exists()
+                    else (os.path.relpath(ltx, ROOT) if ltx.exists() else None),
+                    "tts_exists": tts.exists(),
+                    "video_exists": dep.exists() or ltx.exists(),
+                }
+            )
         return result
 
     # ── Script listing (for sidebar navigation) ──────────────────────
@@ -661,10 +732,12 @@ class AssetDiscovery:
                 status = data.get("status", "")
             except Exception:
                 title, status = name, ""
-            scripts.append({
-                "name": name,
-                "title": title,
-                "status": status,
-                "active": name == self.script_name,
-            })
+            scripts.append(
+                {
+                    "name": name,
+                    "title": title,
+                    "status": status,
+                    "active": name == self.script_name,
+                }
+            )
         return scripts

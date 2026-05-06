@@ -36,6 +36,7 @@ Usage CLI :
 
 Dépendances : bash 04_tts/install_chatterbox.sh
 """
+
 import argparse
 import gc
 import importlib.util
@@ -45,17 +46,17 @@ import re
 import sys
 import uuid
 from pathlib import Path
-from typing import List
 
 # ── Cache → SSD (must be set before importing torch / chatterbox) ─────────────
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-from shared.config import TTS_BACKEND, TTS_MAX_CHARS_PER_CHUNK, TTS_MAX_PROMPT_SECONDS, HF_HOME_DIR
+from shared.config import HF_HOME_DIR, TTS_BACKEND, TTS_MAX_CHARS_PER_CHUNK, TTS_MAX_PROMPT_SECONDS
+
 os.environ.setdefault("HF_HOME", str(HF_HOME_DIR))
 
+import soundfile as sf
 import torch
 import torchaudio
-import soundfile as sf
 
 from shared.models import SynthesizeResult
 
@@ -68,10 +69,12 @@ _model = None
 # Chargement du modèle (singleton)
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def get_model():
     global _model
     if _model is None:
         from chatterbox.tts import ChatterboxTTS
+
         print(f"[tts] Chargement Chatterbox sur {DEVICE}…")
         _model = ChatterboxTTS.from_pretrained(device=DEVICE)
         print("[tts] Modèle Chatterbox chargé.")
@@ -82,6 +85,7 @@ def get_model():
 # Troncature du prompt audio de référence (fix hallucination)
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def _trim_reference(wav_path: str, max_seconds: float = TTS_MAX_PROMPT_SECONDS) -> str:
     """
     Si le WAV de référence dépasse max_seconds, écrit une copie tronquée dans /tmp
@@ -89,11 +93,12 @@ def _trim_reference(wav_path: str, max_seconds: float = TTS_MAX_PROMPT_SECONDS) 
     """
     import atexit
     import tempfile
+
     info = sf.info(wav_path)
     if info.duration <= max_seconds:
         return wav_path
     data, sr_rate = sf.read(wav_path)
-    trimmed = data[:int(sr_rate * max_seconds)]
+    trimmed = data[: int(sr_rate * max_seconds)]
     tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
     sf.write(tmp.name, trimmed, sr_rate)
     atexit.register(lambda p=tmp.name: os.unlink(p) if os.path.exists(p) else None)
@@ -105,7 +110,8 @@ def _trim_reference(wav_path: str, max_seconds: float = TTS_MAX_PROMPT_SECONDS) 
 # Découpage de texte long (fix B)
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _split_text(text: str, max_chars: int = TTS_MAX_CHARS_PER_CHUNK) -> List[str]:
+
+def _split_text(text: str, max_chars: int = TTS_MAX_CHARS_PER_CHUNK) -> list[str]:
     """
     Découpe `text` en morceaux de <= max_chars caractères.
     Coupe prioritairement aux fins de phrases (. ! ? ;),
@@ -116,7 +122,7 @@ def _split_text(text: str, max_chars: int = TTS_MAX_CHARS_PER_CHUNK) -> List[str
     if len(text) <= max_chars:
         return [text] if text else []
 
-    chunks: List[str] = []
+    chunks: list[str] = []
     # Délimiteurs par ordre de préférence
     for pattern in [r"(?<=[.!?;])\s+", r"(?<=,)\s+", r"\s+"]:
         parts = re.split(pattern, text)
@@ -146,6 +152,7 @@ def _split_text(text: str, max_chars: int = TTS_MAX_CHARS_PER_CHUNK) -> List[str
 # Étirement temporel via ffmpeg atempo (préserve la hauteur tonale)
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def _time_stretch(audio: torch.Tensor, sr: int, ratio: float) -> torch.Tensor:
     """
     Étire/compresse `audio` via ffmpeg atempo.
@@ -168,13 +175,14 @@ def _time_stretch(audio: torch.Tensor, sr: int, ratio: float) -> torch.Tensor:
         r *= 2.0
     filters.append(f"atempo={r:.6f}")
 
-    tmp_in  = tempfile.mktemp(suffix=".wav")
+    tmp_in = tempfile.mktemp(suffix=".wav")
     tmp_out = tempfile.mktemp(suffix=".wav")
     try:
         torchaudio.save(tmp_in, audio, sr)
         subprocess.run(
             ["ffmpeg", "-y", "-i", tmp_in, "-filter:a", ",".join(filters), tmp_out],
-            check=True, capture_output=True,
+            check=True,
+            capture_output=True,
         )
         data, _ = sf.read(tmp_out)
         if data.ndim == 1:
@@ -198,8 +206,9 @@ def _time_stretch(audio: torch.Tensor, sr: int, ratio: float) -> torch.Tensor:
 # Synthèse Chatterbox — deux phases : synthèse puis placement aux timestamps
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def synthesize_chatterbox(
-    segments: List[dict],
+    segments: list[dict],
     reference_wav: str,
     output_path: Path,
     exaggeration: float = 0.5,
@@ -220,13 +229,13 @@ def synthesize_chatterbox(
     cfg_weight    : guidance scale (0.4-0.7 recommandé, défaut 0.5)
     """
     model = get_model()
-    sr    = model.sr
-    ref   = _trim_reference(str(Path(reference_wav).resolve()))
+    sr = model.sr
+    ref = _trim_reference(str(Path(reference_wav).resolve()))
 
     # ── Phase 1 : synthèse ────────────────────────────────────────────────────
-    seg_results: List[tuple] = []   # (src_start, src_end, audio [1, T])
+    seg_results: list[tuple] = []  # (src_start, src_end, audio [1, T])
     total = len([s for s in segments if s.get("text", "").strip()])
-    done  = 0
+    done = 0
 
     for seg in segments:
         text = seg.get("text", "").strip()
@@ -234,13 +243,15 @@ def synthesize_chatterbox(
             continue
 
         src_start = float(seg.get("start", 0.0))
-        src_end   = float(seg.get("end",   src_start + 1.0))
+        src_end = float(seg.get("end", src_start + 1.0))
         sub_texts = _split_text(text, TTS_MAX_CHARS_PER_CHUNK)
         done += 1
-        print(f"[tts] Segment {done}/{total} ({len(sub_texts)} chunk(s)) : "
-              f"'{text[:70]}{'…' if len(text) > 70 else ''}'")
+        print(
+            f"[tts] Segment {done}/{total} ({len(sub_texts)} chunk(s)) : "
+            f"'{text[:70]}{'…' if len(text) > 70 else ''}'"
+        )
 
-        seg_parts: List[torch.Tensor] = []
+        seg_parts: list[torch.Tensor] = []
         for sub in sub_texts:
             try:
                 wav = model.generate(
@@ -252,7 +263,7 @@ def synthesize_chatterbox(
                 if wav.dim() == 1:
                     wav = wav.unsqueeze(0)
                 wav = wav.cpu()
-                if wav.shape[1] >= int(sr * 0.05):   # ignorer artefacts < 50 ms
+                if wav.shape[1] >= int(sr * 0.05):  # ignorer artefacts < 50 ms
                     seg_parts.append(wav)
             except Exception as e:
                 print(f"[tts]   ⚠️  chunk '{sub[:40]}…' échoué : {e}")
@@ -260,14 +271,14 @@ def synthesize_chatterbox(
         if seg_parts:
             seg_results.append((src_start, src_end, torch.cat(seg_parts, dim=1)))
         else:
-            print(f"[tts]   ⚠️  Segment entièrement ignoré (aucun audio produit)")
+            print("[tts]   ⚠️  Segment entièrement ignoré (aucun audio produit)")
 
     if not seg_results:
         raise RuntimeError("[tts] Chatterbox : aucun audio généré pour l'ensemble des segments.")
 
     # ── Phase 2 : placement aux timestamps sources + étirement temporel ───────
     max_src_end = max(e for _, e, _ in seg_results)
-    output      = torch.zeros(1, int((max_src_end + 0.5) * sr))
+    output = torch.zeros(1, int((max_src_end + 0.5) * sr))
 
     for i, (src_start, src_end, seg_audio) in enumerate(seg_results):
         src_dur = src_end - src_start
@@ -276,8 +287,7 @@ def synthesize_chatterbox(
         # Étirer/compresser si écart > 5% (et segment assez long pour être utile)
         if src_dur > 0.2 and abs(tts_dur / src_dur - 1.0) > 0.05:
             ratio = tts_dur / src_dur
-            print(f"[tts]   ↔  seg {i+1} : {tts_dur:.2f}s → {src_dur:.2f}s "
-                  f"(atempo ×{ratio:.2f})")
+            print(f"[tts]   ↔  seg {i + 1} : {tts_dur:.2f}s → {src_dur:.2f}s (atempo ×{ratio:.2f})")
             seg_audio = _time_stretch(seg_audio, sr, ratio)
 
         start_s = max(0, int(src_start * sr))
@@ -288,7 +298,7 @@ def synthesize_chatterbox(
             max_n = output.shape[1] - start_s
         n = min(seg_audio.shape[1], max(0, max_n))
         if n > 0:
-            output[0, start_s:start_s + n] = seg_audio[0, :n]
+            output[0, start_s : start_s + n] = seg_audio[0, :n]
 
     torchaudio.save(str(output_path), output, sr)
     duration = output.shape[1] / sr
@@ -298,6 +308,7 @@ def synthesize_chatterbox(
 # ─────────────────────────────────────────────────────────────────────────────
 # Point d'entrée public (utilisé par orchestrator.py)
 # ─────────────────────────────────────────────────────────────────────────────
+
 
 def synthesize(
     translated_path: str,
@@ -336,14 +347,14 @@ def synthesize(
     """
     backend = backend or TTS_BACKEND
 
-    translated_path      = Path(translated_path).resolve()
+    translated_path = Path(translated_path).resolve()
     reference_voice_path = Path(reference_voice_path).resolve()
 
     for p in [translated_path, reference_voice_path]:
         if not p.exists():
             raise FileNotFoundError(f"Fichier introuvable : {p}")
 
-    with open(translated_path, "r", encoding="utf-8") as f:
+    with open(translated_path, encoding="utf-8") as f:
         segments = json.load(f)
 
     job_dir = REPO_ROOT / "workspace" / "intermediate" / job_id
@@ -366,7 +377,7 @@ def synthesize(
         # importlib.util loading prevents relative imports; use absolute path
         _f5_path = Path(__file__).resolve().parent / "tts_f5.py"
         _f5_spec = importlib.util.spec_from_file_location("tts_f5", _f5_path)
-        _f5_mod  = importlib.util.module_from_spec(_f5_spec)
+        _f5_mod = importlib.util.module_from_spec(_f5_spec)
         _f5_spec.loader.exec_module(_f5_mod)
         synthesize_f5 = _f5_mod.synthesize_f5
         print(f"[tts] Params     : model={f5_model}, steps={f5_steps}, speed={f5_speed}")
@@ -380,8 +391,9 @@ def synthesize(
             ref_text=f5_ref_text,
         )
     else:
-        raise ValueError(f"[tts] Backend inconnu : {backend!r}. "
-                         f"Backends disponibles : chatterbox, f5")
+        raise ValueError(
+            f"[tts] Backend inconnu : {backend!r}. Backends disponibles : chatterbox, f5"
+        )
 
     info = sf.info(str(output_path))
     gc.collect()
@@ -396,25 +408,27 @@ def synthesize(
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
+
 def main():
     parser = argparse.ArgumentParser(
         description="Brique 4 — TTS + voice cloning (multi-backend)",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    parser.add_argument("--translated",     required=True,  help="JSON traduit")
-    parser.add_argument("--reference",      required=True,  help="WAV de référence (5-30s)")
-    parser.add_argument("--tgt-lang",       default="en",   help="Langue cible ISO 639-1")
-    parser.add_argument("--job-id",         default=None)
-    parser.add_argument("--backend",        default=None,
-                        help="Backend TTS : chatterbox | f5 (défaut: config)")
-    parser.add_argument("--exaggeration",   type=float, default=0.5,
-                        help="Expressivité Chatterbox [0.3-0.7]")
-    parser.add_argument("--cfg-weight",     type=float, default=0.5,
-                        help="Guidance scale Chatterbox [0.4-0.7]")
-    parser.add_argument("--f5-steps",       type=int, default=32,
-                        help="F5-TTS diffusion steps [16-64]")
-    parser.add_argument("--f5-speed",       type=float, default=1.0,
-                        help="F5-TTS speed multiplier")
+    parser.add_argument("--translated", required=True, help="JSON traduit")
+    parser.add_argument("--reference", required=True, help="WAV de référence (5-30s)")
+    parser.add_argument("--tgt-lang", default="en", help="Langue cible ISO 639-1")
+    parser.add_argument("--job-id", default=None)
+    parser.add_argument(
+        "--backend", default=None, help="Backend TTS : chatterbox | f5 (défaut: config)"
+    )
+    parser.add_argument(
+        "--exaggeration", type=float, default=0.5, help="Expressivité Chatterbox [0.3-0.7]"
+    )
+    parser.add_argument(
+        "--cfg-weight", type=float, default=0.5, help="Guidance scale Chatterbox [0.4-0.7]"
+    )
+    parser.add_argument("--f5-steps", type=int, default=32, help="F5-TTS diffusion steps [16-64]")
+    parser.add_argument("--f5-speed", type=float, default=1.0, help="F5-TTS speed multiplier")
     args = parser.parse_args()
 
     job_id = args.job_id or str(uuid.uuid4())[:8]
@@ -442,4 +456,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

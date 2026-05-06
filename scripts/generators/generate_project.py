@@ -10,9 +10,9 @@ Usage :
   python generate_project.py --project fraise_vs_avocat --episode s01e01
   python generate_project.py --project bebe_animaux --episode s01e01 --skip-image
 """
+
 import argparse
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -24,13 +24,14 @@ sys.path.insert(0, str(ROOT))
 
 from shared.asset_registry import AssetRegistry
 from shared.comfyui_client import ComfyUIClient
-from shared.ffmpeg_utils import extract_last_frame, concat_segments, pad_audio, depad_video
+from shared.ffmpeg_utils import concat_segments, depad_video, extract_last_frame, pad_audio
 from shared.guidelines import (
-    LTX_AUDIO_PAD_START_S, LTX_AUDIO_PAD_END_S,
-    validate_segment, validate_image_prompt, warn_segment,
+    LTX_AUDIO_PAD_END_S,
+    LTX_AUDIO_PAD_START_S,
+    warn_segment,
 )
 from shared.script_schema import normalize_script
-from shared.workflow_builder import LTXWorkflowBuilder, Flux2PromptBuilder
+from shared.workflow_builder import Flux2PromptBuilder, LTXWorkflowBuilder
 
 PROJECTS_DIR = ROOT / "projects"
 VENV_QWEN = str(ROOT / ".venv_qwen_tts" / "bin" / "python")
@@ -44,14 +45,22 @@ def generate_tts(text: str, speaker_config: dict, output_path: Path) -> Path:
 
     tts_cfg = speaker_config.get("tts", speaker_config)
     cmd = [
-        VENV_QWEN, TTS_QWEN_RAW,
-        "--text", text,
-        "--instruct", tts_cfg.get("instruct", speaker_config.get("instruct", "")),
-        "--language", tts_cfg.get("language", speaker_config.get("language", "French")),
-        "--output", str(output_path),
-        "--temperature", str(tts_cfg.get("temperature", speaker_config.get("temperature", 1.0))),
-        "--repetition-penalty", str(tts_cfg.get("repetition_penalty", speaker_config.get("repetition_penalty", 1.05))),
-        "--seed", str(tts_cfg.get("seed", speaker_config.get("seed", -1))),
+        VENV_QWEN,
+        TTS_QWEN_RAW,
+        "--text",
+        text,
+        "--instruct",
+        tts_cfg.get("instruct", speaker_config.get("instruct", "")),
+        "--language",
+        tts_cfg.get("language", speaker_config.get("language", "French")),
+        "--output",
+        str(output_path),
+        "--temperature",
+        str(tts_cfg.get("temperature", speaker_config.get("temperature", 1.0))),
+        "--repetition-penalty",
+        str(tts_cfg.get("repetition_penalty", speaker_config.get("repetition_penalty", 1.05))),
+        "--seed",
+        str(tts_cfg.get("seed", speaker_config.get("seed", -1))),
     ]
     result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT))
     if result.returncode != 0:
@@ -59,12 +68,12 @@ def generate_tts(text: str, speaker_config: dict, output_path: Path) -> Path:
     return output_path
 
 
-def crop_half(image_path: Path, zone: str, width: int, half_height: int,
-              output_path: Path) -> Path:
+def crop_half(image_path: Path, zone: str, width: int, half_height: int, output_path: Path) -> Path:
     """Crop top or bottom half of an image using PIL."""
     if output_path.exists():
         return output_path
     from PIL import Image
+
     img = Image.open(image_path)
     if zone == "top":
         box = (0, 0, width, half_height)
@@ -74,12 +83,12 @@ def crop_half(image_path: Path, zone: str, width: int, half_height: int,
     return output_path
 
 
-def composite_split_image(top_path: Path, bottom_path: Path,
-                          output_path: Path) -> Path:
+def composite_split_image(top_path: Path, bottom_path: Path, output_path: Path) -> Path:
     """Stack two half-images into one full frame using PIL."""
     if output_path.exists():
         return output_path
     from PIL import Image
+
     top = Image.open(top_path)
     bottom = Image.open(bottom_path)
     full = Image.new("RGB", (top.width, top.height + bottom.height))
@@ -89,34 +98,80 @@ def composite_split_image(top_path: Path, bottom_path: Path,
     return output_path
 
 
-def composite_split_video(animated_video: Path, static_image: Path,
-                          output_path: Path, animated_zone: str) -> Path:
+def composite_split_video(
+    animated_video: Path, static_image: Path, output_path: Path, animated_zone: str
+) -> Path:
     """Combine animated half-video + static half-image into full frame with audio."""
     probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "csv=p=0", str(animated_video)],
-        capture_output=True, text=True,
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "csv=p=0",
+            str(animated_video),
+        ],
+        capture_output=True,
+        text=True,
     )
     duration = probe.stdout.strip()
 
     if animated_zone == "top":
         cmd = [
-            "ffmpeg", "-y", "-i", str(animated_video),
-            "-loop", "1", "-i", str(static_image),
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(animated_video),
+            "-loop",
+            "1",
+            "-i",
+            str(static_image),
             "-filter_complex",
             "[1:v]setpts=PTS-STARTPTS,fps=25[static];[0:v][static]vstack=inputs=2[v]",
-            "-map", "[v]", "-map", "0:a", "-t", duration,
-            "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-c:a", "aac",
+            "-map",
+            "[v]",
+            "-map",
+            "0:a",
+            "-t",
+            duration,
+            "-c:v",
+            "libx264",
+            "-crf",
+            "18",
+            "-preset",
+            "fast",
+            "-c:a",
+            "aac",
             str(output_path),
         ]
     else:
         cmd = [
-            "ffmpeg", "-y", "-loop", "1", "-i", str(static_image),
-            "-i", str(animated_video),
+            "ffmpeg",
+            "-y",
+            "-loop",
+            "1",
+            "-i",
+            str(static_image),
+            "-i",
+            str(animated_video),
             "-filter_complex",
             "[0:v]setpts=PTS-STARTPTS,fps=25[static];[static][1:v]vstack=inputs=2[v]",
-            "-map", "[v]", "-map", "1:a", "-t", duration,
-            "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-c:a", "aac",
+            "-map",
+            "[v]",
+            "-map",
+            "1:a",
+            "-t",
+            duration,
+            "-c:v",
+            "libx264",
+            "-crf",
+            "18",
+            "-preset",
+            "fast",
+            "-c:a",
+            "aac",
             str(output_path),
         ]
 
@@ -145,8 +200,15 @@ def main():
 
     # Normalize script: supports both scenes[].lines[] and flat lines[] formats
     shots = normalize_script(script)
-    lines = [{"speaker": s.speaker, "text": s.text, "image_prompt": s.image_prompt,
-              "scene_id": s.scene_id} for s in shots]
+    lines = [
+        {
+            "speaker": s.speaker,
+            "text": s.text,
+            "image_prompt": s.image_prompt,
+            "scene_id": s.scene_id,
+        }
+        for s in shots
+    ]
     speakers = config["speakers"]
     fmt = config.get("format", {})
     w = fmt.get("width", config.get("ltx_width", config.get("image_width", 720)))
@@ -180,7 +242,9 @@ def main():
         top_sids = [s for s, z in split_zones.items() if z == "top"]
         bot_sids = [s for s, z in split_zones.items() if z == "bottom"]
         if not top_sids or not bot_sids:
-            raise ValueError("split_config.speaker_zones must have at least one 'top' and one 'bottom'")
+            raise ValueError(
+                "split_config.speaker_zones must have at least one 'top' and one 'bottom'"
+            )
         print(f"  Mode : SPLIT-SCREEN ({w}×{half_h} per speaker)")
         print(f"  Zones : {split_zones}")
 
@@ -197,7 +261,10 @@ def main():
             elif img_prompt:
                 print(f"[IMAGE] {sp['name']}: generating ({w}×{img_h})...")
                 prompt = Flux2PromptBuilder.image(
-                    text=img_prompt, width=w, height=img_h, seed=img_seed,
+                    text=img_prompt,
+                    width=w,
+                    height=img_h,
+                    seed=img_seed,
                     filename_prefix=f"proj_{args.project}_{sid}",
                 )
                 result = client.queue(prompt)
@@ -217,7 +284,8 @@ def main():
         # Build split-screen master composite
         if is_split:
             composite_split_image(
-                speaker_images[top_sids[0]], speaker_images[bot_sids[0]], split_master)
+                speaker_images[top_sids[0]], speaker_images[bot_sids[0]], split_master
+            )
             registry.register_asset(
                 file_path=str(split_master.relative_to(project_dir)),
                 asset_type="image",
@@ -240,7 +308,8 @@ def main():
         # Rebuild split master from cached images if needed
         if is_split and not split_master.exists():
             composite_split_image(
-                speaker_images[top_sids[0]], speaker_images[bot_sids[0]], split_master)
+                speaker_images[top_sids[0]], speaker_images[bot_sids[0]], split_master
+            )
             registry.register_asset(
                 file_path=str(split_master.relative_to(project_dir)),
                 asset_type="image",
@@ -284,19 +353,23 @@ def main():
         speaker = speakers[speaker_id]
         text = line["text"]
 
-        print(f"\n[{i+1}/{len(lines)}] {speaker['name']}: \"{text}\"")
+        print(f'\n[{i + 1}/{len(lines)}] {speaker["name"]}: "{text}"')
 
         # TTS
         audio_path = segments_dir / f"{i:03d}_{speaker_id}.wav"
-        print(f"    TTS...", end=" ", flush=True)
+        print("    TTS...", end=" ", flush=True)
         generate_tts(text, speaker, audio_path)
         raw_info = sf.info(str(audio_path))
 
         # Pad audio for LTX warm-up
         padded_path = segments_dir / f"{i:03d}_{speaker_id}_padded.wav"
         if not padded_path.exists() or padded_path.stat().st_size < 100:
-            pad_audio(audio_path, padded_path,
-                      pad_start=LTX_AUDIO_PAD_START_S, pad_end=LTX_AUDIO_PAD_END_S)
+            pad_audio(
+                audio_path,
+                padded_path,
+                pad_start=LTX_AUDIO_PAD_START_S,
+                pad_end=LTX_AUDIO_PAD_END_S,
+            )
         audio_info = sf.info(str(padded_path))
         tts_cfg = speaker.get("tts", speaker)
         registry.register_asset(
@@ -309,7 +382,9 @@ def main():
                 "instruct": tts_cfg.get("instruct", speaker.get("instruct", "")),
                 "language": tts_cfg.get("language", speaker.get("language", "French")),
                 "temperature": tts_cfg.get("temperature", speaker.get("temperature", 1.0)),
-                "repetition_penalty": tts_cfg.get("repetition_penalty", speaker.get("repetition_penalty", 1.05)),
+                "repetition_penalty": tts_cfg.get(
+                    "repetition_penalty", speaker.get("repetition_penalty", 1.05)
+                ),
                 "duration_s": round(raw_info.duration, 2),
             },
             episode=args.episode,
@@ -352,7 +427,7 @@ def main():
                     print(f"    Image: {current_frame.name} (portrait)")
                     found_image = True
             if not found_image and current_frame is None:
-                print(f"    ⚠ NO IMAGE FOUND for shot {i+1}")
+                print(f"    ⚠ NO IMAGE FOUND for shot {i + 1}")
 
         # Build LTX prompt — use scene-specific ltx_prompt from script if available
         scene_id = line.get("scene_id", 0)
@@ -411,21 +486,23 @@ def main():
             aud_name = client.copy_to_input(padded_path, f"seg_{i:03d}_aud.wav")
 
             builder = LTXWorkflowBuilder()
-            prompt = (builder
-                .set_image(img_name)
+            prompt = (
+                builder.set_image(img_name)
                 .set_audio(aud_name)
                 .set_dimensions(w, half_h)
                 .set_duration(audio_info.duration)
                 .set_prompt(ltx_prompt)
-                .build())
+                .build()
+            )
 
             result = client.queue(prompt)
             raw_half = segments_dir / f"{i:03d}_{speaker_id}_half_raw.mp4"
             client.extract_latest_video(raw_half)
 
             # Depad half video
-            depad_video(raw_half, half_video,
-                        pad_start=LTX_AUDIO_PAD_START_S, pad_end=LTX_AUDIO_PAD_END_S)
+            depad_video(
+                raw_half, half_video, pad_start=LTX_AUDIO_PAD_START_S, pad_end=LTX_AUDIO_PAD_END_S
+            )
 
             registry.register_asset(
                 file_path=str(half_video.relative_to(project_dir)),
@@ -466,21 +543,23 @@ def main():
             aud_name = client.copy_to_input(padded_path, f"seg_{i:03d}_aud.wav")
 
             builder = LTXWorkflowBuilder()
-            prompt = (builder
-                .set_image(img_name)
+            prompt = (
+                builder.set_image(img_name)
                 .set_audio(aud_name)
                 .set_dimensions(w, h)
                 .set_duration(audio_info.duration)
                 .set_prompt(ltx_prompt)
-                .build())
+                .build()
+            )
 
             result = client.queue(prompt)
             raw_video = segments_dir / f"{i:03d}_{speaker_id}_raw.mp4"
             client.extract_latest_video(raw_video)
 
             # Depad video (remove LTX warm-up silence)
-            depad_video(raw_video, seg_path,
-                        pad_start=LTX_AUDIO_PAD_START_S, pad_end=LTX_AUDIO_PAD_END_S)
+            depad_video(
+                raw_video, seg_path, pad_start=LTX_AUDIO_PAD_START_S, pad_end=LTX_AUDIO_PAD_END_S
+            )
 
             registry.register_asset(
                 file_path=str(seg_path.relative_to(project_dir)),
@@ -513,13 +592,18 @@ def main():
         prev_speaker = speaker_id
 
         # Save metadata
-        metadata["segments"].append({
-            "index": i, "speaker": speaker_id, "text": text,
-            "duration_s": round(audio_info.duration, 1),
-            "ltx_prompt": ltx_prompt,
-        })
+        metadata["segments"].append(
+            {
+                "index": i,
+                "speaker": speaker_id,
+                "text": text,
+                "duration_s": round(audio_info.duration, 1),
+                "ltx_prompt": ltx_prompt,
+            }
+        )
         (segments_dir / "metadata.json").write_text(
-            json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8")
+            json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
 
         print(f"    ✓ segment {i:03d} done")
 
@@ -538,14 +622,23 @@ def main():
         )
 
         probe = subprocess.run(
-            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-             "-of", "csv=p=0", str(final_path)],
-            capture_output=True, text=True,
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "csv=p=0",
+                str(final_path),
+            ],
+            capture_output=True,
+            text=True,
         )
         duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
 
         print(f"\n{'=' * 70}")
-        print(f"  ✅ ÉPISODE TERMINÉ")
+        print("  ✅ ÉPISODE TERMINÉ")
         print(f"  Fichier : {final_path}")
         print(f"  Durée : {duration:.1f}s")
         print(f"{'=' * 70}")

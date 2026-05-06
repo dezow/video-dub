@@ -16,8 +16,8 @@ Requires:
   - .venv_qwen_tts/ for Qwen3 Clone (subprocess)
   - ~8 GB VRAM (ComfyUI must be stopped)
 """
+
 import json
-import shutil
 import subprocess
 import sys
 import time
@@ -69,17 +69,30 @@ def transcribe_ref(ref_path: Path) -> str:
 def clone_icl(text: str, ref_audio: Path, ref_text: str, output: Path):
     """Run Qwen3 Clone ICL via subprocess (max_tokens=2048)."""
     result = subprocess.run(
-        [VENV_QWEN, CLONE_SCRIPT,
-         "--text", text,
-         "--ref-audio", str(ref_audio),
-         "--ref-text", ref_text,
-         "--language", "French",
-         "--max-tokens", str(MAX_TOKENS),
-         "--temperature", "0.9",
-         "--repetition-penalty", "1.05",
-         "--output", str(output)],
-        capture_output=True, text=True,
-        cwd=str(ROOT), timeout=600,
+        [
+            VENV_QWEN,
+            CLONE_SCRIPT,
+            "--text",
+            text,
+            "--ref-audio",
+            str(ref_audio),
+            "--ref-text",
+            ref_text,
+            "--language",
+            "French",
+            "--max-tokens",
+            str(MAX_TOKENS),
+            "--temperature",
+            "0.9",
+            "--repetition-penalty",
+            "1.05",
+            "--output",
+            str(output),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=str(ROOT),
+        timeout=600,
     )
     if result.returncode != 0:
         raise RuntimeError(f"Clone ICL failed: {result.stderr[-500:]}")
@@ -91,9 +104,22 @@ def concat_wavs(parts: list[Path], output: Path):
     list_file = output.parent / "_concat_list.txt"
     list_file.write_text("\n".join(f"file '{p.resolve()}'" for p in parts))
     subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0",
-         "-i", str(list_file), "-c", "copy", str(output)],
-        capture_output=True, text=True, check=True,
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(list_file),
+            "-c",
+            "copy",
+            str(output),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
     )
     list_file.unlink()
 
@@ -107,7 +133,7 @@ def main():
     chunks = split_into_chunks(shots, N_CHUNKS)
     log(f"Script: {len(shots)} shots, {len(full_text)} chars")
     for i, c in enumerate(chunks):
-        log(f"  Chunk {i+1}: shots {c['shots_from']}-{c['shots_to']}, {len(c['text'])} chars")
+        log(f"  Chunk {i + 1}: shots {c['shots_from']}-{c['shots_to']}, {len(c['text'])} chars")
 
     # Check ComfyUI
     try:
@@ -135,7 +161,7 @@ def main():
             ref_text = txt_path.read_text().strip()
             log(f"  Ref text (cached): {len(ref_text)} chars")
         else:
-            log(f"  Transcribing ref...")
+            log("  Transcribing ref...")
             t0 = time.time()
             ref_text = transcribe_ref(ref_path)
             txt_path.write_text(ref_text)
@@ -151,8 +177,10 @@ def main():
         chunk_paths = []
         total_t0 = time.time()
         for i, chunk in enumerate(chunks):
-            chunk_path = TESTS_DIR / f"_chunk_{voice_name}_{i+1}.wav"
-            log(f"  Chunk {i+1}/{N_CHUNKS}: {len(chunk['text'])} chars (shots {chunk['shots_from']}-{chunk['shots_to']})...")
+            chunk_path = TESTS_DIR / f"_chunk_{voice_name}_{i + 1}.wav"
+            log(
+                f"  Chunk {i + 1}/{N_CHUNKS}: {len(chunk['text'])} chars (shots {chunk['shots_from']}-{chunk['shots_to']})..."
+            )
             t0 = time.time()
             clone_icl(chunk["text"], ref_path, ref_text, chunk_path)
             info = sf.info(str(chunk_path))
@@ -163,7 +191,9 @@ def main():
         log(f"  Concatenating {N_CHUNKS} chunks...")
         concat_wavs(chunk_paths, output_path)
         info = sf.info(str(output_path))
-        log(f"  Full: {info.duration:.1f}s ({output_path.stat().st_size // 1024}K) in {time.time() - total_t0:.0f}s")
+        log(
+            f"  Full: {info.duration:.1f}s ({output_path.stat().st_size // 1024}K) in {time.time() - total_t0:.0f}s"
+        )
 
         # Cleanup temp chunks
         for p in chunk_paths:

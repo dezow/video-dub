@@ -14,6 +14,7 @@ Provides:
   - apply_zoom_crop: center crop + scale to apply viewer zoom level
   - get_assembly_image: get final image for assembly (with zoom if locked)
 """
+
 import subprocess
 from pathlib import Path
 
@@ -34,10 +35,21 @@ def extract_last_frame(video_path: Path, output_path: Path) -> Path:
     for relay-frame extraction in cut-mode pipelines. See
     feedback_ltx_dark_tail_smooth_close.md.
     """
-    _run_ffmpeg([
-        "ffmpeg", "-y", "-sseof", "-0.1", "-i", str(video_path),
-        "-frames:v", "1", "-q:v", "2", str(output_path),
-    ])
+    _run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-sseof",
+            "-0.1",
+            "-i",
+            str(video_path),
+            "-frames:v",
+            "1",
+            "-q:v",
+            "2",
+            str(output_path),
+        ]
+    )
     return output_path
 
 
@@ -47,16 +59,30 @@ def extract_frame_at(video_path: Path, output_path: Path, t: float) -> Path:
     Used for clean lastframe extraction (BEFORE LTX dark-fade) in cut-mode
     pipelines, and for anchor-frame extraction in B3 anchor-frame strategy.
     """
-    _run_ffmpeg([
-        "ffmpeg", "-y", "-ss", f"{t:.3f}", "-i", str(video_path),
-        "-frames:v", "1", "-q:v", "2", str(output_path),
-    ])
+    _run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-ss",
+            f"{t:.3f}",
+            "-i",
+            str(video_path),
+            "-frames:v",
+            "1",
+            "-q:v",
+            "2",
+            str(output_path),
+        ]
+    )
     return output_path
 
 
-def find_anchor_audio_time(audio_path: Path, pad_end: float = 0.3,
-                            min_silence_dur: float = 0.2,
-                            silence_thresh_db: float = -40.0) -> float:
+def find_anchor_audio_time(
+    audio_path: Path,
+    pad_end: float = 0.3,
+    min_silence_dur: float = 0.2,
+    silence_thresh_db: float = -40.0,
+) -> float:
     """Find the midpoint of the last inter-phrase silence before the fade zone.
 
     Used for B3 anchor-frame strategy (LinkedIn cut-mode multi-segment LTX):
@@ -69,8 +95,8 @@ def find_anchor_audio_time(audio_path: Path, pad_end: float = 0.3,
     Caller must add pad_start to get the corresponding LTX video timestamp.
     Returns -1.0 if no acceptable silence found (caller should fall back).
     """
-    import soundfile as sf
     import numpy as np
+    import soundfile as sf
 
     data, sr = sf.read(str(audio_path))
     if data.ndim > 1:
@@ -79,8 +105,12 @@ def find_anchor_audio_time(audio_path: Path, pad_end: float = 0.3,
 
     win_size = int(0.05 * sr)
     n_wins = len(data) // win_size
-    rms = np.array([np.sqrt(np.mean(data[i*win_size:(i+1)*win_size]**2) + 1e-12)
-                    for i in range(n_wins)])
+    rms = np.array(
+        [
+            np.sqrt(np.mean(data[i * win_size : (i + 1) * win_size] ** 2) + 1e-12)
+            for i in range(n_wins)
+        ]
+    )
     rms_db = 20 * np.log10(rms / (np.max(rms) + 1e-12))
 
     silent = rms_db < silence_thresh_db
@@ -98,35 +128,42 @@ def find_anchor_audio_time(audio_path: Path, pad_end: float = 0.3,
         regions.append((start_w * 0.05, n_wins * 0.05))
 
     cutoff = duration - pad_end - 0.1
-    candidates = [(s, e) for s, e in regions
-                  if (e - s) >= min_silence_dur and e < cutoff and s > 0.5]
+    candidates = [
+        (s, e) for s, e in regions if (e - s) >= min_silence_dur and e < cutoff and s > 0.5
+    ]
     if not candidates:
         return -1.0
     s, e = candidates[-1]
     return (s + e) / 2
 
 
-def pad_audio_start(audio_path: Path, output_path: Path,
-                    pad_seconds: float = 1.0) -> Path:
+def pad_audio_start(audio_path: Path, output_path: Path, pad_seconds: float = 1.0) -> Path:
     """Prepend silence to an audio file. LTX needs ~1s to warm up the image."""
     if output_path.exists() and output_path.stat().st_size > 100:
         return output_path
-    _run_ffmpeg([
-        "ffmpeg", "-y",
-        "-i", str(audio_path),
-        "-af", f"adelay={int(pad_seconds * 1000)}|{int(pad_seconds * 1000)}",
-        str(output_path),
-    ])
+    _run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(audio_path),
+            "-af",
+            f"adelay={int(pad_seconds * 1000)}|{int(pad_seconds * 1000)}",
+            str(output_path),
+        ]
+    )
     return output_path
 
 
-def pad_audio(audio_path: Path, output_path: Path,
-              pad_start: float = 0.5, pad_end: float = 0.5) -> Path:
+def pad_audio(
+    audio_path: Path, output_path: Path, pad_start: float = 0.5, pad_end: float = 0.5
+) -> Path:
     """Add silence at start AND end of audio. Used for mode cut (LTX warm-up + breathing room)."""
     if output_path.exists() and output_path.stat().st_size > 100:
         return output_path
-    import soundfile as sf
     import numpy as np
+    import soundfile as sf
+
     data, sr = sf.read(str(audio_path))
     silence_start = np.zeros(int(sr * pad_start), dtype=data.dtype)
     silence_end = np.zeros(int(sr * pad_end), dtype=data.dtype)
@@ -135,8 +172,7 @@ def pad_audio(audio_path: Path, output_path: Path,
     return output_path
 
 
-def pad_audio_end(audio_path: Path, output_path: Path,
-                  pad_end: float = 0.3) -> Path:
+def pad_audio_end(audio_path: Path, output_path: Path, pad_end: float = 0.3) -> Path:
     """Append silence at END of audio only (used to match depadded video end).
 
     Standard v2 (17/04/2026): pad_end=0.3s keeps LTX smooth-close without
@@ -145,8 +181,9 @@ def pad_audio_end(audio_path: Path, output_path: Path,
     end exactly (no truncation, no brutal cut)."""
     if output_path.exists() and output_path.stat().st_size > 100:
         return output_path
-    import soundfile as sf
     import numpy as np
+    import soundfile as sf
+
     data, sr = sf.read(str(audio_path))
     silence_end = np.zeros(int(sr * pad_end), dtype=data.dtype)
     padded = np.concatenate([data, silence_end])
@@ -154,8 +191,9 @@ def pad_audio_end(audio_path: Path, output_path: Path,
     return output_path
 
 
-def depad_video(video_path: Path, output_path: Path,
-                pad_start: float = 0.5, pad_end: float = 0.0) -> Path:
+def depad_video(
+    video_path: Path, output_path: Path, pad_start: float = 0.5, pad_end: float = 0.0
+) -> Path:
     """Remove padding from a video (mode cut dé-padding).
 
     New default (17/04/2026): pad_end=0. We only trim the beginning (LTX warm-up silence).
@@ -168,29 +206,50 @@ def depad_video(video_path: Path, output_path: Path,
     TTS audio (exact duration) will trim naturally without truncating speech content.
     """
     probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "csv=p=0", str(video_path)],
-        capture_output=True, text=True,
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "csv=p=0",
+            str(video_path),
+        ],
+        capture_output=True,
+        text=True,
     )
     duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
     if duration <= pad_start + max(pad_end, 0):
         import shutil
+
         shutil.copy2(str(video_path), str(output_path))
         return output_path
 
     ffmpeg_cmd = [
-        "ffmpeg", "-y",
-        "-ss", str(pad_start),
-        "-i", str(video_path),
+        "ffmpeg",
+        "-y",
+        "-ss",
+        str(pad_start),
+        "-i",
+        str(video_path),
     ]
     if pad_end > 0:
         target_duration = duration - pad_start - pad_end
         ffmpeg_cmd.extend(["-t", str(target_duration)])
-    ffmpeg_cmd.extend([
-        "-c:v", "libx264", "-crf", "18", "-preset", "fast",
-        "-c:a", "aac",
-        str(output_path),
-    ])
+    ffmpeg_cmd.extend(
+        [
+            "-c:v",
+            "libx264",
+            "-crf",
+            "18",
+            "-preset",
+            "fast",
+            "-c:a",
+            "aac",
+            str(output_path),
+        ]
+    )
     _run_ffmpeg(ffmpeg_cmd)
     return output_path
 
@@ -198,19 +257,30 @@ def depad_video(video_path: Path, output_path: Path,
 def replace_audio(video_path: Path, audio_path: Path, output_path: Path) -> Path:
     """Replace audio track of a video with a WAV file. Keeps video codec intact.
     Uses -shortest to match the shorter of the two — prevents desync."""
-    _run_ffmpeg([
-        "ffmpeg", "-y",
-        "-i", str(video_path), "-i", str(audio_path),
-        "-c:v", "copy", "-map", "0:v", "-map", "1:a",
-        "-shortest",
-        str(output_path),
-    ])
+    _run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(video_path),
+            "-i",
+            str(audio_path),
+            "-c:v",
+            "copy",
+            "-map",
+            "0:v",
+            "-map",
+            "1:a",
+            "-shortest",
+            str(output_path),
+        ]
+    )
     return output_path
 
 
-def replace_audio_per_segment(ltx_segments: list, audio_segments: list,
-                              output_path: Path,
-                              audio_end_pad=0.0) -> Path:
+def replace_audio_per_segment(
+    ltx_segments: list, audio_segments: list, output_path: Path, audio_end_pad=0.0
+) -> Path:
     """Replace audio in each LTX segment BEFORE concatenating.
     This prevents audio desync that occurs when replacing audio post-concat.
 
@@ -234,7 +304,7 @@ def replace_audio_per_segment(ltx_segments: list, audio_segments: list,
     clean_segments = []
     for vid, aud, pad in zip(ltx_segments, audio_segments, pads):
         if pad > 0:
-            padded_aud = vid.parent / (aud.stem + f"_endpad_{int(pad*1000)}ms.wav")
+            padded_aud = vid.parent / (aud.stem + f"_endpad_{int(pad * 1000)}ms.wav")
             pad_audio_end(aud, padded_aud, pad_end=pad)
             src_aud = padded_aud
         else:
@@ -259,15 +329,26 @@ def apply_zoom_crop(image_path: Path, output_path: Path, zoom_level: float) -> P
     """
     if zoom_level <= 1.0:
         import shutil
+
         shutil.copy2(str(image_path), str(output_path))
         return output_path
 
     # Probe original dimensions
     probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-select_streams", "v:0",
-         "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x",
-         str(image_path)],
-        capture_output=True, text=True,
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-show_entries",
+            "stream=width,height",
+            "-of",
+            "csv=p=0:s=x",
+            str(image_path),
+        ],
+        capture_output=True,
+        text=True,
     )
     if probe.returncode != 0:
         raise RuntimeError(f"ffprobe failed on {image_path}: {probe.stderr}")
@@ -281,16 +362,23 @@ def apply_zoom_crop(image_path: Path, output_path: Path, zoom_level: float) -> P
     offset_x = (orig_w - crop_w) // 2
     offset_y = (orig_h - crop_h) // 2
 
-    _run_ffmpeg([
-        "ffmpeg", "-y", "-i", str(image_path),
-        "-vf", f"crop={crop_w}:{crop_h}:{offset_x}:{offset_y},scale={orig_w}:{orig_h}",
-        "-q:v", "2", str(output_path),
-    ])
+    _run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(image_path),
+            "-vf",
+            f"crop={crop_w}:{crop_h}:{offset_x}:{offset_y},scale={orig_w}:{orig_h}",
+            "-q:v",
+            "2",
+            str(output_path),
+        ]
+    )
     return output_path
 
 
-def get_assembly_image(image_path: Path, zoom_level: float,
-                       cache_dir: Path = None) -> Path:
+def get_assembly_image(image_path: Path, zoom_level: float, cache_dir: Path = None) -> Path:
     """Get the final image for assembly, applying zoom crop if needed.
 
     Returns the original image if zoom_level <= 1.0, otherwise returns
@@ -320,7 +408,6 @@ def concat_segments(segment_paths: list, output_path: Path) -> Path:
     mismatches between segments (clean vs raw LTX output).
     """
     import shutil
-    import subprocess
 
     tmp_dir = output_path.parent / "_tmp_concat"
     tmp_dir.mkdir(exist_ok=True)
@@ -328,22 +415,52 @@ def concat_segments(segment_paths: list, output_path: Path) -> Path:
     try:
         for i, seg in enumerate(segment_paths):
             dst = tmp_dir / f"{i:03d}.mp4"
-            _run_ffmpeg([
-                "ffmpeg", "-y", "-i", str(Path(seg).resolve()),
-                "-c:v", "libx264", "-preset", "fast", "-crf", "18",
-                "-c:a", "aac", "-ar", "44100", "-ac", "1", "-b:a", "128k",
-                "-shortest",
-                str(dst),
-            ])
+            _run_ffmpeg(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-i",
+                    str(Path(seg).resolve()),
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "fast",
+                    "-crf",
+                    "18",
+                    "-c:a",
+                    "aac",
+                    "-ar",
+                    "44100",
+                    "-ac",
+                    "1",
+                    "-b:a",
+                    "128k",
+                    "-shortest",
+                    str(dst),
+                ]
+            )
 
         list_file = tmp_dir / "list.txt"
         list_file.write_text(
-            "\n".join(f"file '{(tmp_dir / f'{i:03d}.mp4').resolve()}'" for i in range(len(segment_paths)))
+            "\n".join(
+                f"file '{(tmp_dir / f'{i:03d}.mp4').resolve()}'" for i in range(len(segment_paths))
+            )
         )
-        _run_ffmpeg([
-            "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-            "-i", str(list_file), "-c", "copy", str(output_path),
-        ])
+        _run_ffmpeg(
+            [
+                "ffmpeg",
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(list_file),
+                "-c",
+                "copy",
+                str(output_path),
+            ]
+        )
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 

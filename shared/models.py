@@ -2,9 +2,10 @@
 shared/models.py — Dataclasses légères (sans FastAPI/Pydantic requis).
 Utilisées pour typer les échanges entre briques en mode local.
 """
+
 from __future__ import annotations
+
 from dataclasses import dataclass, field
-from typing import List
 
 
 @dataclass
@@ -19,7 +20,7 @@ class Segment:
     text: str
     start: float
     end: float
-    words: List[WordTS] = field(default_factory=list)
+    words: list[WordTS] = field(default_factory=list)
 
 
 @dataclass
@@ -33,7 +34,7 @@ class SeparateResult:
 @dataclass
 class TranscribeResult:
     transcript_path: str
-    segments: List[Segment]
+    segments: list[Segment]
     detected_language: str
 
 
@@ -73,5 +74,7 @@ class VideoWizardResult:
 @dataclass
 class AvatarResult:
     output_path: str
-    avatar_video_path: str = ""   # intermediate MuseTalk output (reusable for overlaying other videos)
+    avatar_video_path: str = (
+        ""  # intermediate MuseTalk output (reusable for overlaying other videos)
+    )
     duration_seconds: float = 0.0

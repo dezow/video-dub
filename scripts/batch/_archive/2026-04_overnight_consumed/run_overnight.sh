@@ -74,7 +74,7 @@ render_episode() {
     local EPISODE=$2
     local SCRIPT=$3
     local LABEL=$4
-    
+
     echo "  Rendering $LABEL..."
     python -c "
 import sys, json
@@ -107,16 +107,16 @@ for i, ln in enumerate(lines):
     sc = ln['_scene']
     sid = ln['speaker']
     scene_id = sc['scene_id']
-    
+
     audio_path = seg_dir / f'{i:03d}_{sid}.wav'
     if not audio_path.exists():
         print(f'  SKIP {i}: no audio')
         continue
-    
+
     padded = seg_dir / f'{i:03d}_{sid}_padded.wav'
     pad_audio_start(audio_path, padded, pad_seconds=0.5)
     info = sf.info(str(padded))
-    
+
     scene_img = seg_dir / f'scene_{scene_id:02d}.png'
     if current_frame is None or scene_id != lines[max(0,i-1)]['_scene']['scene_id']:
         if scene_img.exists():
@@ -124,30 +124,30 @@ for i, ln in enumerate(lines):
         else:
             print(f'  SKIP {i}: no scene image')
             continue
-    
+
     seg_path = seg_dir / f'{i:03d}_{sid}_ltx.mp4'
     if seg_path.exists():
         segment_videos.append(seg_path)
         frame = seg_dir / f'{i:03d}_lastframe.png'
         if frame.exists(): current_frame = frame
         continue
-    
+
     ltx_prompt = sc.get('ltx_prompt', 'Character speaks with visible mouth movements. Static camera.')
-    
+
     print(f'  [{i+1}/{len(lines)}] LTX {info.duration:.1f}s: {ln[\"text\"][:30]}...')
     client.free_memory()
     img_name = client.copy_to_input(current_frame, f'ov_{i:03d}_img.png')
     aud_name = client.copy_to_input(padded, f'ov_{i:03d}_aud.wav')
-    
+
     builder = LTXWorkflowBuilder()
     prompt = (builder.set_image(img_name).set_audio(aud_name)
         .set_dimensions(w, h).set_duration(info.duration)
         .set_prompt(ltx_prompt).set_fps(30).build())
-    
+
     result = client.queue(prompt, timeout=600)
     client.extract_latest_video(seg_path)
     segment_videos.append(seg_path)
-    
+
     frame = seg_dir / f'{i:03d}_lastframe.png'
     extract_last_frame(seg_path, frame)
     current_frame = frame
@@ -155,12 +155,12 @@ for i, ln in enumerate(lines):
 if segment_videos:
     final = out_dir / '${LABEL}_final.mp4'
     print(f'  CONCAT {len(segment_videos)} -> {final.name}')
-    
+
     list_file = final.parent / 'concat_list.txt'
     list_file.write_text(chr(10).join(f\"file '{s.resolve()}'\" for s in segment_videos))
     subprocess.run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', str(list_file), '-c', 'copy', str(final)], capture_output=True)
     list_file.unlink()
-    
+
     # Replace audio with clean concat of original TTS
     clean_parts = []
     import numpy as np
@@ -177,7 +177,7 @@ if segment_videos:
         final_clean = out_dir / '${LABEL}_final_clean.mp4'
         subprocess.run(['ffmpeg', '-y', '-i', str(final), '-i', str(clean_wav), '-c:v', 'copy', '-map', '0:v', '-map', '1:a', '-shortest', str(final_clean)], capture_output=True)
         print(f'  DONE: {final_clean.name}')
-    
+
 print('  Render complete')
 "
 }

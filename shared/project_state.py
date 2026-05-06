@@ -12,6 +12,7 @@ Usage:
     state = get_global_state()
     print_global_state()
 """
+
 import json
 from pathlib import Path
 
@@ -64,8 +65,13 @@ def _count_segments(project_dir: Path, episode: str) -> dict:
         return {"images": 0, "audio": 0, "video": 0}
 
     images = len(list(seg_dir.glob("scene_*.png"))) + len(list(seg_dir.glob("speaker_*.png")))
-    audio = len([f for f in seg_dir.glob("[0-9][0-9][0-9]_*.wav")
-                 if "padded" not in f.name and "voice_ref" not in f.name])
+    audio = len(
+        [
+            f
+            for f in seg_dir.glob("[0-9][0-9][0-9]_*.wav")
+            if "padded" not in f.name and "voice_ref" not in f.name
+        ]
+    )
     video = len(list(seg_dir.glob("*_ltx*.mp4")))
     return {"images": images, "audio": audio, "video": video}
 
@@ -97,20 +103,21 @@ def _get_pending_fixes(tracking: dict, episode: str = "") -> list:
                     base = key.replace("_fix_status", "")
                     parts = base.split("_")
                     if len(parts) >= 3:
-                        fixes.append({
-                            "episode": ep_id,
-                            "line": int(line_key),
-                            "variant": parts[1],
-                            "asset_type": "_".join(parts[2:]),
-                            "notes": line_data.get(f"{base}_notes", ""),
-                            "fix_action": line_data.get(f"{base}_fix_action", ""),
-                        })
+                        fixes.append(
+                            {
+                                "episode": ep_id,
+                                "line": int(line_key),
+                                "variant": parts[1],
+                                "asset_type": "_".join(parts[2:]),
+                                "notes": line_data.get(f"{base}_notes", ""),
+                                "fix_action": line_data.get(f"{base}_fix_action", ""),
+                            }
+                        )
     return sorted(fixes, key=lambda f: (f["episode"], f["line"]))
 
 
 def _count_locked_voices(tracking: dict) -> int:
-    return sum(1 for v in tracking.get("voices", {}).values()
-               if v.get("status") == "locked")
+    return sum(1 for v in tracking.get("voices", {}).values() if v.get("status") == "locked")
 
 
 def _scan_output(project_dir: Path) -> list:
@@ -118,10 +125,13 @@ def _scan_output(project_dir: Path) -> list:
     output_dir = project_dir / "output"
     if not output_dir.exists():
         return []
-    return sorted([
-        {"name": f.name, "size_mb": round(f.stat().st_size / 1e6, 1)}
-        for f in output_dir.glob("*.mp4")
-    ], key=lambda x: x["name"])
+    return sorted(
+        [
+            {"name": f.name, "size_mb": round(f.stat().st_size / 1e6, 1)}
+            for f in output_dir.glob("*.mp4")
+        ],
+        key=lambda x: x["name"],
+    )
 
 
 def get_global_state() -> dict:
@@ -194,29 +204,41 @@ def print_global_state():
     for pid, pdata in state.items():
         print(f"\n{'=' * 60}")
         print(f"  {pdata['title']} ({pid})")
-        print(f"  Assets: {pdata['asset_stats']['total_assets']} "
-              f"({pdata['asset_stats']['total_size_mb']} MB) "
-              f"| Voices locked: {pdata['voices_locked']}")
+        print(
+            f"  Assets: {pdata['asset_stats']['total_assets']} "
+            f"({pdata['asset_stats']['total_size_mb']} MB) "
+            f"| Voices locked: {pdata['voices_locked']}"
+        )
         total_assets += pdata["asset_stats"]["total_assets"]
         total_size += pdata["asset_stats"]["total_size_mb"]
 
         for eid, edata in sorted(pdata["episodes"].items()):
             c = edata["completion"]
             seg = edata["segments"]
-            status_icon = {"in_progress": "~", "completed": "+", "untracked": "?",
-                           "unknown": "?"}.get(edata["status"], "?")
+            status_icon = {
+                "in_progress": "~",
+                "completed": "+",
+                "untracked": "?",
+                "unknown": "?",
+            }.get(edata["status"], "?")
             fixes = f" | {edata['pending_fixes']} fixes" if edata["pending_fixes"] else ""
-            print(f"  [{status_icon}] {eid}: {c['pct']}% "
-                  f"({c['approved']}/{c['total_lines']} approved) "
-                  f"| img:{seg['images']} aud:{seg['audio']} vid:{seg['video']}"
-                  f"{fixes}")
+            print(
+                f"  [{status_icon}] {eid}: {c['pct']}% "
+                f"({c['approved']}/{c['total_lines']} approved) "
+                f"| img:{seg['images']} aud:{seg['audio']} vid:{seg['video']}"
+                f"{fixes}"
+            )
             for fix in edata.get("fixes", []):
-                print(f"      -> L{fix['line']} {fix['variant']}/{fix['asset_type']}: "
-                      f"{fix['notes'][:55]}")
+                print(
+                    f"      -> L{fix['line']} {fix['variant']}/{fix['asset_type']}: "
+                    f"{fix['notes'][:55]}"
+                )
 
         if pdata["outputs"]:
-            print(f"  Outputs: {len(pdata['outputs'])} files "
-                  f"({sum(o['size_mb'] for o in pdata['outputs']):.0f} MB)")
+            print(
+                f"  Outputs: {len(pdata['outputs'])} files "
+                f"({sum(o['size_mb'] for o in pdata['outputs']):.0f} MB)"
+            )
 
     print(f"\n{'=' * 60}")
     print(f"  TOTAL: {total_assets} assets, {total_size:.0f} MB")

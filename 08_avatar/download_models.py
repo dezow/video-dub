@@ -9,15 +9,16 @@ Usage (depuis la racine du projet) :
 Les modèles sont placés dans 08_avatar/MuseTalk/models/
 (chemin relatif attendu par les scripts d'inférence MuseTalk).
 """
+
 import os
-import sys
 import subprocess
+import sys
 import urllib.request
 from pathlib import Path
 
-ROOT       = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 AVATAR_DIR = Path(__file__).resolve().parent
-MT_DIR     = AVATAR_DIR / "MuseTalk"
+MT_DIR = AVATAR_DIR / "MuseTalk"
 MODELS_DIR = MT_DIR / "models"
 
 # Rediriger le cache HF vers workspace/.cache/
@@ -42,6 +43,7 @@ def _hf_download(repo_id: str, local_dir: Path, include: list[str] | None = None
     """
     local_dir.mkdir(parents=True, exist_ok=True)
     from huggingface_hub import snapshot_download
+
     kwargs: dict = {"local_dir": str(local_dir)}
     if include:
         kwargs["allow_patterns"] = include
@@ -59,7 +61,7 @@ def _wget(url: str, dst: Path):
         urllib.request.urlretrieve(url, str(dst))
         print(f"✓  ({dst.stat().st_size // 1024 // 1024} Mo)")
     except Exception:
-        print(f"⚠ urllib échoué, fallback curl…")
+        print("⚠ urllib échoué, fallback curl…")
         subprocess.run(["curl", "-L", url, "-o", str(dst)], check=True)
 
 
@@ -75,10 +77,10 @@ def _gdown(file_id: str, dst: Path):
 
 if __name__ == "__main__":
     if not MT_DIR.exists():
-        print(f"❌  MuseTalk non cloné. Exécutez : bash 08_avatar/install_musetalk.sh")
+        print("❌  MuseTalk non cloné. Exécutez : bash 08_avatar/install_musetalk.sh")
         sys.exit(1)
 
-    print(f"\n📦  Téléchargement des modèles MuseTalk v1.5")
+    print("\n📦  Téléchargement des modèles MuseTalk v1.5")
     print(f"   Destination : {MODELS_DIR}\n")
 
     # Créer les sous-dossiers
@@ -92,7 +94,7 @@ if __name__ == "__main__":
     print("1/6  MuseTalk v1.0 (musetalk.json + pytorch_model.bin)…")
     _hf_download(
         "TMElyralab/MuseTalk",
-        MODELS_DIR,   # NE PAS passer un sous-dossier ici
+        MODELS_DIR,  # NE PAS passer un sous-dossier ici
         include=["musetalk/musetalk.json", "musetalk/pytorch_model.bin"],
     )
 
@@ -100,7 +102,7 @@ if __name__ == "__main__":
     print("2/6  MuseTalk v1.5 (unet.pth + musetalk.json)…")
     _hf_download(
         "TMElyralab/MuseTalk",
-        MODELS_DIR,   # idem
+        MODELS_DIR,  # idem
         include=["musetalkV15/musetalk.json", "musetalkV15/unet.pth"],
     )
 
@@ -144,14 +146,14 @@ if __name__ == "__main__":
     # Vérifie les fichiers attendus
     required = [
         MODELS_DIR / "musetalkV15" / "unet.pth",
-        MODELS_DIR / "dwpose"      / "dw-ll_ucoco_384.pth",
-        MODELS_DIR / "whisper"     / "pytorch_model.bin",
-        MODELS_DIR / "sd-vae"      / "config.json",
+        MODELS_DIR / "dwpose" / "dw-ll_ucoco_384.pth",
+        MODELS_DIR / "whisper" / "pytorch_model.bin",
+        MODELS_DIR / "sd-vae" / "config.json",
         MODELS_DIR / "face-parse-bisent" / "79999_iter.pth",
     ]
     missing = [p for p in required if not p.exists()]
     if missing:
-        print(f"\n⚠  Fichiers manquants :")
+        print("\n⚠  Fichiers manquants :")
         for p in missing:
             print(f"   {p}")
         sys.exit(1)

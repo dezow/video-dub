@@ -16,11 +16,11 @@ Usage :
   python generate_storyboard.py --project fraise_vs_avocat --episode s01e01
   python storyboard_viewer.py --project fraise_vs_avocat --episode s01e01
 """
+
 import argparse
 import json
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 import soundfile as sf
@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from shared.asset_registry import AssetRegistry
-from shared.comfyui_client import ComfyUIClient, stop_comfyui, ensure_comfyui
+from shared.comfyui_client import ComfyUIClient, ensure_comfyui, stop_comfyui
 from shared.workflow_builder import Flux2PromptBuilder
 
 PROJECTS_DIR = ROOT / "projects"
@@ -45,38 +45,65 @@ def generate_voice_ref(text: str, speaker_config: dict, output_path: Path) -> Pa
 
     tts_cfg = speaker_config.get("tts", speaker_config)
     cmd = [
-        VENV_QWEN, TTS_QWEN_RAW,
-        "--text", text,
-        "--instruct", tts_cfg.get("instruct", speaker_config.get("instruct", "")),
-        "--language", tts_cfg.get("language", speaker_config.get("language", "French")),
-        "--output", str(output_path),
-        "--temperature", str(tts_cfg.get("temperature", speaker_config.get("temperature", 1.0))),
-        "--repetition-penalty", str(tts_cfg.get("repetition_penalty", speaker_config.get("repetition_penalty", 1.05))),
-        "--seed", str(tts_cfg.get("seed", speaker_config.get("seed", -1))),
+        VENV_QWEN,
+        TTS_QWEN_RAW,
+        "--text",
+        text,
+        "--instruct",
+        tts_cfg.get("instruct", speaker_config.get("instruct", "")),
+        "--language",
+        tts_cfg.get("language", speaker_config.get("language", "French")),
+        "--output",
+        str(output_path),
+        "--temperature",
+        str(tts_cfg.get("temperature", speaker_config.get("temperature", 1.0))),
+        "--repetition-penalty",
+        str(tts_cfg.get("repetition_penalty", speaker_config.get("repetition_penalty", 1.05))),
+        "--seed",
+        str(tts_cfg.get("seed", speaker_config.get("seed", -1))),
     ]
     result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT))
     if result.returncode != 0:
-        raise RuntimeError(f"Qwen3 TTS failed: {result.stderr[-500:] if result.stderr else 'unknown'}")
+        raise RuntimeError(
+            f"Qwen3 TTS failed: {result.stderr[-500:] if result.stderr else 'unknown'}"
+        )
     return output_path
 
 
-def generate_tts_qwen3_clone(text: str, reference_voice: str,
-                             output_path: Path, language: str = "French",
-                             temperature: float = 0.9, seed: int = 42) -> Path:
+def generate_tts_qwen3_clone(
+    text: str,
+    reference_voice: str,
+    output_path: Path,
+    language: str = "French",
+    temperature: float = 0.9,
+    seed: int = 42,
+) -> Path:
     """Clone a voice reference via Qwen3 Base (subprocess, x-vector mode)."""
     if output_path.exists() and output_path.stat().st_size > 100:
         return output_path
     cmd = [
-        VENV_QWEN, TTS_QWEN_CLONE,
-        "--text", text, "--ref-audio", reference_voice,
-        "--language", language, "--output", str(output_path),
-        "--temperature", str(temperature),
-        "--repetition-penalty", "1.05",
-        "--seed", str(seed),
+        VENV_QWEN,
+        TTS_QWEN_CLONE,
+        "--text",
+        text,
+        "--ref-audio",
+        reference_voice,
+        "--language",
+        language,
+        "--output",
+        str(output_path),
+        "--temperature",
+        str(temperature),
+        "--repetition-penalty",
+        "1.05",
+        "--seed",
+        str(seed),
     ]
     result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT), timeout=600)
     if result.returncode != 0:
-        raise RuntimeError(f"Qwen3 Clone failed: {result.stderr[-500:] if result.stderr else 'unknown'}")
+        raise RuntimeError(
+            f"Qwen3 Clone failed: {result.stderr[-500:] if result.stderr else 'unknown'}"
+        )
     return output_path
 
 
@@ -84,10 +111,14 @@ def main():
     parser = argparse.ArgumentParser(description="Generate storyboard preview (voices + images)")
     parser.add_argument("--project", required=True)
     parser.add_argument("--episode", default="s01e01")
-    parser.add_argument("--skip-voice-ref", action="store_true", help="Skip Qwen3 voice ref generation")
+    parser.add_argument(
+        "--skip-voice-ref", action="store_true", help="Skip Qwen3 voice ref generation"
+    )
     parser.add_argument("--skip-tts", action="store_true", help="Skip TTS cloning")
     parser.add_argument("--skip-image", action="store_true", help="Skip Flux 2 image generation")
-    parser.add_argument("--low-res", action="store_true", help="Generate images at half resolution (fast preview)")
+    parser.add_argument(
+        "--low-res", action="store_true", help="Generate images at half resolution (fast preview)"
+    )
     args = parser.parse_args()
 
     project_dir = PROJECTS_DIR / args.project
@@ -139,7 +170,7 @@ def main():
         # Qwen3 needs full VRAM — stop ComfyUI if running
         if client.is_running():
             stop_comfyui()
-        print(f"\n[PHASE 1] Voice references (Qwen3, ~11-14s each)")
+        print("\n[PHASE 1] Voice references (Qwen3, ~11-14s each)")
         for sid, sp in speakers.items():
             ref_path = segments_dir / f"voice_ref_{sid}.wav"
             if ref_path.exists() and ref_path.stat().st_size > 100:
@@ -149,13 +180,15 @@ def main():
                     voice_refs[sid] = ref_path
                     continue
                 else:
-                    print(f"  {sp['name']}: cached but too short ({info.duration:.1f}s), regenerating...")
+                    print(
+                        f"  {sp['name']}: cached but too short ({info.duration:.1f}s), regenerating..."
+                    )
                     ref_path.unlink()
 
             # Build a coherent ~11-14s reference text.
             # Use a neutral intro sentence + speaker's lines for natural variety.
             speaker_lines = [ln["text"] for ln in all_lines if ln["speaker"] == sid]
-            intro = f"Bonjour à tous, bienvenue dans cette émission. Aujourd'hui, je vais vous raconter ce qui s'est passé."
+            intro = "Bonjour à tous, bienvenue dans cette émission. Aujourd'hui, je vais vous raconter ce qui s'est passé."
             ref_text = intro + " " + " ".join(speaker_lines)
             # Target ~180-240 chars for 11-14s
             if len(ref_text) > 260:
@@ -163,7 +196,7 @@ def main():
                 if cut < 0:
                     cut = ref_text[:260].rfind("!")
                 if cut > 150:
-                    ref_text = ref_text[:cut + 1]
+                    ref_text = ref_text[: cut + 1]
                 else:
                     ref_text = ref_text[:250]
             elif len(ref_text) < 170:
@@ -184,7 +217,9 @@ def main():
                     "instruct": tts_cfg.get("instruct", sp.get("instruct", "")),
                     "language": tts_cfg.get("language", sp.get("language", "French")),
                     "temperature": tts_cfg.get("temperature", sp.get("temperature", 1.0)),
-                    "repetition_penalty": tts_cfg.get("repetition_penalty", sp.get("repetition_penalty", 1.05)),
+                    "repetition_penalty": tts_cfg.get(
+                        "repetition_penalty", sp.get("repetition_penalty", 1.05)
+                    ),
                     "duration": info.duration,
                 },
                 episode=args.episode,
@@ -207,14 +242,15 @@ def main():
             audio_path = segments_dir / f"{i:03d}_{sid}.wav"
             if audio_path.exists() and audio_path.stat().st_size > 100:
                 info = sf.info(str(audio_path))
-                print(f"  [{i+1}/{len(all_lines)}] cached ({info.duration:.1f}s): {ln['text'][:40]}...")
+                print(
+                    f"  [{i + 1}/{len(all_lines)}] cached ({info.duration:.1f}s): {ln['text'][:40]}..."
+                )
             else:
                 if sid not in voice_refs:
-                    print(f"  [{i+1}/{len(all_lines)}] SKIP (no voice ref for {sid})")
+                    print(f"  [{i + 1}/{len(all_lines)}] SKIP (no voice ref for {sid})")
                     continue
-                print(f"  [{i+1}/{len(all_lines)}] cloning: {ln['text'][:40]}...")
-                generate_tts_qwen3_clone(
-                    ln["text"], str(voice_refs[sid]), audio_path)
+                print(f"  [{i + 1}/{len(all_lines)}] cloning: {ln['text'][:40]}...")
+                generate_tts_qwen3_clone(ln["text"], str(voice_refs[sid]), audio_path)
                 info = sf.info(str(audio_path))
                 print(f"    -> {info.duration:.1f}s")
                 registry.register_asset(
@@ -258,7 +294,10 @@ def main():
 
             print(f"  Scene {sid}: generating ({img_w}x{img_h})...")
             prompt = Flux2PromptBuilder.image(
-                text=img_prompt, width=img_w, height=img_h, seed=img_seed,
+                text=img_prompt,
+                width=img_w,
+                height=img_h,
+                seed=img_seed,
                 filename_prefix=f"storyboard_scene_{sid:02d}",
             )
             result = client.queue(prompt)
@@ -277,20 +316,26 @@ def main():
 
     # ── Summary ─────────────────────────────────────────────────────
     print(f"\n{'=' * 70}")
-    print(f"  STORYBOARD PRÊT")
+    print("  STORYBOARD PRÊT")
     print(f"  Dossier: {segments_dir}")
 
     # Count what's ready
     n_voice = sum(1 for sid in speakers if (segments_dir / f"voice_ref_{sid}.wav").exists())
-    n_audio = sum(1 for i in range(len(all_lines))
-                  if (segments_dir / f"{i:03d}_{all_lines[i]['speaker']}.wav").exists())
-    n_images = sum(1 for sc in scenes
-                   if (segments_dir / f"scene_{sc['scene_id']:02d}.png").exists())
+    n_audio = sum(
+        1
+        for i in range(len(all_lines))
+        if (segments_dir / f"{i:03d}_{all_lines[i]['speaker']}.wav").exists()
+    )
+    n_images = sum(
+        1 for sc in scenes if (segments_dir / f"scene_{sc['scene_id']:02d}.png").exists()
+    )
 
     print(f"  Voice refs: {n_voice}/{len(speakers)}")
     print(f"  TTS audio: {n_audio}/{len(all_lines)}")
     print(f"  Scene images: {n_images}/{len(scenes)}")
-    print(f"\n  Viewer: python storyboard_viewer.py --project {args.project} --episode {args.episode}")
+    print(
+        f"\n  Viewer: python storyboard_viewer.py --project {args.project} --episode {args.episode}"
+    )
     print(f"{'=' * 70}")
 
 

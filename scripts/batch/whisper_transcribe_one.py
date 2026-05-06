@@ -8,6 +8,7 @@ Outputs next to the input:
   - <input>.txt   — plain transcript (one line per segment)
   - <input>.json  — full segments with timestamps + lineage
 """
+
 import argparse
 import json
 import sys
@@ -22,23 +23,29 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 MODEL_CACHE = REPO_ROOT / "workspace" / ".cache" / "whisper"
 
 
-def transcribe(input_path: Path, model_size: str = "large-v3",
-               device: str = "cuda", compute_type: str = "int8_float16",
-               language: str | None = None) -> None:
+def transcribe(
+    input_path: Path,
+    model_size: str = "large-v3",
+    device: str = "cuda",
+    compute_type: str = "int8_float16",
+    language: str | None = None,
+) -> None:
     print(f"[whisper] input: {input_path}")
     print(f"[whisper] model={model_size} device={device} compute={compute_type}")
     print(f"[whisper] cache: {MODEL_CACHE} (ssd1to)")
     t0 = time.time()
     try:
-        model = WhisperModel(model_size, device=device, compute_type=compute_type,
-                             download_root=str(MODEL_CACHE))
+        model = WhisperModel(
+            model_size, device=device, compute_type=compute_type, download_root=str(MODEL_CACHE)
+        )
     except Exception as e:
         if device == "cuda":
             print(f"[whisper] CUDA load failed ({e}), falling back to CPU")
             device = "cpu"
             compute_type = "int8"
-            model = WhisperModel(model_size, device=device, compute_type=compute_type,
-                                 download_root=str(MODEL_CACHE))
+            model = WhisperModel(
+                model_size, device=device, compute_type=compute_type, download_root=str(MODEL_CACHE)
+            )
         else:
             raise
     load_s = time.time() - t0
@@ -54,11 +61,13 @@ def transcribe(input_path: Path, model_size: str = "large-v3",
     )
     seg_list = []
     for seg in segments:
-        seg_list.append({
-            "start": round(seg.start, 2),
-            "end": round(seg.end, 2),
-            "text": seg.text.strip(),
-        })
+        seg_list.append(
+            {
+                "start": round(seg.start, 2),
+                "end": round(seg.end, 2),
+                "text": seg.text.strip(),
+            }
+        )
         print(f"  [{seg.start:7.2f} → {seg.end:7.2f}] {seg.text.strip()}")
     elapsed = time.time() - t0
     print(f"[whisper] transcribed in {elapsed:.1f}s")
@@ -68,19 +77,26 @@ def transcribe(input_path: Path, model_size: str = "large-v3",
     json_path = input_path.with_suffix(input_path.suffix + ".json")
     txt_path.write_text("\n".join(s["text"] for s in seg_list) + "\n", encoding="utf-8")
     full_text = " ".join(s["text"] for s in seg_list)
-    json_path.write_text(json.dumps({
-        "input_file": str(input_path),
-        "model": model_size,
-        "device": device,
-        "compute_type": compute_type,
-        "language": info.language,
-        "language_probability": round(info.language_probability, 3),
-        "duration_s": round(info.duration, 2),
-        "transcription_elapsed_s": round(elapsed, 2),
-        "full_text": full_text,
-        "segments": seg_list,
-        "transcribed_at": datetime.now().isoformat(timespec="seconds"),
-    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    json_path.write_text(
+        json.dumps(
+            {
+                "input_file": str(input_path),
+                "model": model_size,
+                "device": device,
+                "compute_type": compute_type,
+                "language": info.language,
+                "language_probability": round(info.language_probability, 3),
+                "duration_s": round(info.duration, 2),
+                "transcription_elapsed_s": round(elapsed, 2),
+                "full_text": full_text,
+                "segments": seg_list,
+                "transcribed_at": datetime.now().isoformat(timespec="seconds"),
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
     print(f"[whisper] ✓ {txt_path.name}  ({len(full_text)} chars, {len(seg_list)} segments)")
     print(f"[whisper] ✓ {json_path.name}")
 
@@ -90,8 +106,11 @@ def main():
     p.add_argument("input", help="path to audio file (m4a/wav/mp3/...)")
     p.add_argument("--model", default="large-v3")
     p.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
-    p.add_argument("--compute-type", default="int8_float16",
-                   help="cuda: int8_float16 (low VRAM) / float16 / float32 ; cpu: int8 / float32")
+    p.add_argument(
+        "--compute-type",
+        default="int8_float16",
+        help="cuda: int8_float16 (low VRAM) / float16 / float32 ; cpu: int8 / float32",
+    )
     p.add_argument("--language", default=None, help="auto-detect if omitted (e.g. fr, en)")
     args = p.parse_args()
 
@@ -99,8 +118,13 @@ def main():
     if not input_path.exists():
         sys.exit(f"❌ input not found: {input_path}")
 
-    transcribe(input_path, model_size=args.model, device=args.device,
-               compute_type=args.compute_type, language=args.language)
+    transcribe(
+        input_path,
+        model_size=args.model,
+        device=args.device,
+        compute_type=args.compute_type,
+        language=args.language,
+    )
 
 
 if __name__ == "__main__":

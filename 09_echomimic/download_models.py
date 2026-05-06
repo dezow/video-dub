@@ -15,21 +15,22 @@ Structure finale attendue dans 09_echomimic/EchoMimicV2/pretrained_weights/ :
 Note: audio_mapper, wav2vec2, AutoFlow sont dans infer_acc.yaml mais NON chargés
 par infer_acc.py (mode accéléré uniquement). Pas besoin de les télécharger.
 """
+
 from __future__ import annotations
 
-import sys
 import os
+import sys
 from pathlib import Path
 
-ROOT      = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from shared.config import HF_HOME_DIR
 
 os.environ.setdefault("HF_HOME", str(HF_HOME_DIR))
 
-from huggingface_hub import snapshot_download, hf_hub_download
+from huggingface_hub import hf_hub_download, snapshot_download
 
-EMI_DIR    = Path(__file__).resolve().parent / "EchoMimicV2"
+EMI_DIR = Path(__file__).resolve().parent / "EchoMimicV2"
 MODELS_DIR = EMI_DIR / "pretrained_weights"
 MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -101,6 +102,7 @@ def download_whisper_tiny():
         return
     print("   Téléchargement Whisper tiny.pt…")
     import urllib.request
+
     url = (
         "https://openaipublic.azureedge.net/main/whisper/models/"
         "65147644a518d12f04e32d6f3b26facc3f8dd46e5390956a9424a650c0ce22b9/tiny.pt"
@@ -114,8 +116,8 @@ def download_dwpose_onnx():
     dwpose_dir = MODELS_DIR / "DWPose"
     dwpose_dir.mkdir(exist_ok=True)
     files_needed = [
-        ("yzd-v/DWPose", "yolox_l.onnx",          dwpose_dir / "yolox_l.onnx"),
-        ("yzd-v/DWPose", "dw-ll_ucoco_384.onnx",   dwpose_dir / "dw-ll_ucoco_384.onnx"),
+        ("yzd-v/DWPose", "yolox_l.onnx", dwpose_dir / "yolox_l.onnx"),
+        ("yzd-v/DWPose", "dw-ll_ucoco_384.onnx", dwpose_dir / "dw-ll_ucoco_384.onnx"),
     ]
     all_present = all(p.exists() for _, _, p in files_needed)
     if all_present:

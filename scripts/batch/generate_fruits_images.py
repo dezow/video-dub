@@ -11,6 +11,7 @@ Usage:
   python scripts/batch/generate_fruits_images.py --episode s01e01
   python scripts/batch/generate_fruits_images.py --episode s01e02 --seeds 1  # only seed A
 """
+
 import argparse
 import json
 import sys
@@ -39,15 +40,22 @@ def log(msg):
 def main():
     parser = argparse.ArgumentParser(description="Generate triple-proposal images for Fruits")
     parser.add_argument("--episode", help="Single episode (e.g. s01e01)")
-    parser.add_argument("--seeds", type=int, default=3, choices=[1, 2, 3],
-                        help="Number of seed variants (1=A only, 3=A+B+C)")
+    parser.add_argument(
+        "--seeds",
+        type=int,
+        default=3,
+        choices=[1, 2, 3],
+        help="Number of seed variants (1=A only, 3=A+B+C)",
+    )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true", help="Regenerate even if image exists")
-    parser.add_argument("--version", default="A", help="Version prefix for output dirs (A=default, B=version B)")
+    parser.add_argument(
+        "--version", default="A", help="Version prefix for output dirs (A=default, B=version B)"
+    )
     args = parser.parse_args()
 
     episodes = [args.episode] if args.episode else EPISODES
-    seed_keys = list(SEED_OFFSETS.keys())[:args.seeds]
+    seed_keys = list(SEED_OFFSETS.keys())[: args.seeds]
 
     # Build work list
     work = []
@@ -60,7 +68,9 @@ def main():
         script = json.loads(script_path.read_text(encoding="utf-8"))
         config = json.loads((PROJECTS_DIR / "config.json").read_text(encoding="utf-8"))
         speakers = config.get("speakers", {})
-        seg_dir = PROJECTS_DIR / "segments" / (ep if args.version == "A" else f"{ep}_v{args.version}")
+        seg_dir = (
+            PROJECTS_DIR / "segments" / (ep if args.version == "A" else f"{ep}_v{args.version}")
+        )
         seg_dir.mkdir(parents=True, exist_ok=True)
 
         # Build scene lookup for décor context
@@ -68,6 +78,7 @@ def main():
 
         # Normalize script to get per-line shots with correct speakers
         from shared.script_schema import normalize_script
+
         shots = normalize_script(script)
 
         for i, shot in enumerate(shots):
@@ -88,9 +99,27 @@ def main():
             if scene_prompt:
                 # Take décor hints: everything after the character description
                 parts = scene_prompt.split(". ")
-                context_parts = [p for p in parts if any(w in p.lower() for w in
-                    ["lighting", "energy", "confessional", "salon", "terrace", "pool",
-                     "kitchen", "corridor", "villa", "neon", "spotlight", "candlelight"])]
+                context_parts = [
+                    p
+                    for p in parts
+                    if any(
+                        w in p.lower()
+                        for w in [
+                            "lighting",
+                            "energy",
+                            "confessional",
+                            "salon",
+                            "terrace",
+                            "pool",
+                            "kitchen",
+                            "corridor",
+                            "villa",
+                            "neon",
+                            "spotlight",
+                            "candlelight",
+                        ]
+                    )
+                ]
                 if context_parts:
                     scene_context = ". ".join(context_parts[-2:])
 
@@ -109,31 +138,35 @@ def main():
                 if out_path.exists() and not args.force:
                     continue
 
-                work.append({
-                    "episode": ep,
-                    "line_idx": i,
-                    "speaker": speaker,
-                    "seed_key": key,
-                    "seed": seed,
-                    "prompt": prompt,
-                    "output": out_path,
-                    "seg_dir": seg_dir,
-                })
+                work.append(
+                    {
+                        "episode": ep,
+                        "line_idx": i,
+                        "speaker": speaker,
+                        "seed_key": key,
+                        "seed": seed,
+                        "prompt": prompt,
+                        "output": out_path,
+                        "seg_dir": seg_dir,
+                    }
+                )
 
     if not work:
         log("Nothing to generate — all images exist.")
         return
 
-    log(f"\n{'='*60}")
+    log(f"\n{'=' * 60}")
     log(f"  Fruits Image Generation: {len(work)} images")
     log(f"  Episodes: {episodes}")
     log(f"  Seeds: {seed_keys}")
-    log(f"  Resolution: 720x1280 (9:16)")
-    log(f"{'='*60}")
+    log("  Resolution: 720x1280 (9:16)")
+    log(f"{'=' * 60}")
 
     if args.dry_run:
         for w in work:
-            log(f"  [DRY] {w['episode']} line {w['line_idx']} [{w['speaker']}] seed {w['seed_key']} ({w['seed']})")
+            log(
+                f"  [DRY] {w['episode']} line {w['line_idx']} [{w['speaker']}] seed {w['seed_key']} ({w['seed']})"
+            )
         log(f"\n[DRY RUN] {len(work)} images would be generated.")
         return
 
@@ -146,7 +179,9 @@ def main():
     t_start = time.time()
 
     for i, w in enumerate(work):
-        log(f"\n[{i+1}/{len(work)}] {w['episode']} line {w['line_idx']} [{w['speaker']}] seed {w['seed_key']} ({w['seed']})")
+        log(
+            f"\n[{i + 1}/{len(work)}] {w['episode']} line {w['line_idx']} [{w['speaker']}] seed {w['seed_key']} ({w['seed']})"
+        )
 
         try:
             t0 = time.time()
@@ -173,15 +208,13 @@ def main():
             time.sleep(3)
 
         # Save manifest after each episode completes
-        if i + 1 < len(work) and work[i + 1]["episode"] != w["episode"]:
-            _save_manifest(w["seg_dir"], w["episode"], seed_keys, total_gen)
-        elif i + 1 == len(work):
+        if i + 1 < len(work) and work[i + 1]["episode"] != w["episode"] or i + 1 == len(work):
             _save_manifest(w["seg_dir"], w["episode"], seed_keys, total_gen)
 
     elapsed_total = time.time() - t_start
-    log(f"\n{'='*60}")
-    log(f"  DONE: {total_gen} generated, {total_err} errors ({elapsed_total/60:.1f} min)")
-    log(f"{'='*60}")
+    log(f"\n{'=' * 60}")
+    log(f"  DONE: {total_gen} generated, {total_err} errors ({elapsed_total / 60:.1f} min)")
+    log(f"{'=' * 60}")
 
 
 def _save_manifest(seg_dir, episode, seed_keys, count):

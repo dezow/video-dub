@@ -22,6 +22,7 @@ Pré-requis :
   - Ollama running avec un modèle vision (ollama serve + ollama pull gemma3:12b)
   - .venv_comfyui activé (pour Whisper ASR)
 """
+
 import argparse
 import json
 import os
@@ -32,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from shared.frame_extractor import extract_frames_timed, extract_frames_dialogue, get_video_duration
+from shared.frame_extractor import extract_frames_dialogue, extract_frames_timed, get_video_duration
 
 
 def step_1_download(url: str, output_dir: Path) -> Path:
@@ -45,10 +46,18 @@ def step_1_download(url: str, output_dir: Path) -> Path:
     print(f"[1/5] Downloading: {url}")
     output_dir.mkdir(parents=True, exist_ok=True)
     result = subprocess.run(
-        ["yt-dlp", "-f", "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
-         "--merge-output-format", "mp4",
-         "-o", str(video_path), url],
-        capture_output=True, text=True,
+        [
+            "yt-dlp",
+            "-f",
+            "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
+            "--merge-output-format",
+            "mp4",
+            "-o",
+            str(video_path),
+            url,
+        ],
+        capture_output=True,
+        text=True,
     )
     if result.returncode != 0:
         raise RuntimeError(f"yt-dlp failed: {result.stderr[-500:]}")
@@ -56,10 +65,13 @@ def step_1_download(url: str, output_dir: Path) -> Path:
     return video_path
 
 
-def step_2_extract_frames(video_path: Path, output_dir: Path,
-                          interval_s: float = 15.0,
-                          frame_mode: str = "time",
-                          transcript: list = None) -> list:
+def step_2_extract_frames(
+    video_path: Path,
+    output_dir: Path,
+    interval_s: float = 15.0,
+    frame_mode: str = "time",
+    transcript: list = None,
+) -> list:
     """Extract frames. mode=time (every Ns) or mode=dialogue (1 per ASR segment)."""
     frames_dir = output_dir / "frames"
     frames_cache = output_dir / "frames_index.json"
@@ -95,8 +107,20 @@ def step_3_asr(video_path: Path, output_dir: Path, language: str = "fr") -> list
     audio_path = output_dir / "audio.wav"
     if not audio_path.exists():
         subprocess.run(
-            ["ffmpeg", "-y", "-i", str(video_path), "-vn", "-ac", "1",
-             "-ar", "24000", "-sample_fmt", "s16", str(audio_path)],
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(video_path),
+                "-vn",
+                "-ac",
+                "1",
+                "-ar",
+                "24000",
+                "-sample_fmt",
+                "s16",
+                str(audio_path),
+            ],
             capture_output=True,
         )
 
@@ -105,6 +129,7 @@ def step_3_asr(video_path: Path, output_dir: Path, language: str = "fr") -> list
     os.environ.setdefault("HF_HOME", str(ROOT / "workspace" / ".cache" / "huggingface"))
 
     from asr import transcribe
+
     result = transcribe(
         audio_path=str(audio_path),
         job_id="analysis",
@@ -119,9 +144,12 @@ def step_3_asr(video_path: Path, output_dir: Path, language: str = "fr") -> list
 
     # Free Whisper VRAM
     import gc
+
     import torch
+
     try:
         import asr as _asr
+
         if _asr._model is not None:
             if hasattr(_asr._model, "model") and hasattr(_asr._model.model, "unload_model"):
                 _asr._model.model.unload_model()
@@ -136,8 +164,9 @@ def step_3_asr(video_path: Path, output_dir: Path, language: str = "fr") -> list
     return segments
 
 
-def step_4_describe_frames(frames: list, output_dir: Path,
-                           vision_model: str = "gemma3:12b") -> list:
+def step_4_describe_frames(
+    frames: list, output_dir: Path, vision_model: str = "gemma3:12b"
+) -> list:
     """Describe each frame using Ollama vision model."""
     descriptions_path = output_dir / "descriptions.json"
 
@@ -152,9 +181,13 @@ def step_4_describe_frames(frames: list, output_dir: Path,
     return results
 
 
-def step_5_merge_storyboard(frames_described: list, transcript: list,
-                            output_dir: Path, source_url: str = "",
-                            video_duration: float = 0) -> dict:
+def step_5_merge_storyboard(
+    frames_described: list,
+    transcript: list,
+    output_dir: Path,
+    source_url: str = "",
+    video_duration: float = 0,
+) -> dict:
     """Merge frame descriptions with ASR transcript into storyboard."""
     print("[5/5] Building storyboard...")
 
@@ -188,13 +221,17 @@ def step_5_merge_storyboard(frames_described: list, transcript: list,
             "frame_path": closest_frame["path"] if closest_frame else "",
             "frame_timestamp": closest_frame["timestamp"] if closest_frame else 0,
             "scene_description": closest_frame.get("description", "") if closest_frame else "",
-            "reconstruction_prompt": closest_frame.get("reconstruction_prompt", "") if closest_frame else "",
+            "reconstruction_prompt": closest_frame.get("reconstruction_prompt", "")
+            if closest_frame
+            else "",
         }
         storyboard["segments"].append(segment)
 
     # Save
     storyboard_path = output_dir / "storyboard.json"
-    storyboard_path.write_text(json.dumps(storyboard, indent=2, ensure_ascii=False), encoding="utf-8")
+    storyboard_path.write_text(
+        json.dumps(storyboard, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     print(f"    → {storyboard_path} ({len(storyboard['segments'])} segments)")
 
     return storyboard
@@ -205,15 +242,25 @@ def main():
     parser.add_argument("--url", default="", help="YouTube URL")
     parser.add_argument("--video", default="", help="Local video path (alternative to --url)")
     parser.add_argument("--output", required=True, help="Output directory")
-    parser.add_argument("--frame-interval", type=float, default=15.0, help="Seconds between frames (time mode)")
-    parser.add_argument("--frame-mode", default="time", choices=["time", "dialogue"],
-                        help="time=every Ns, dialogue=1 frame per ASR segment")
+    parser.add_argument(
+        "--frame-interval", type=float, default=15.0, help="Seconds between frames (time mode)"
+    )
+    parser.add_argument(
+        "--frame-mode",
+        default="time",
+        choices=["time", "dialogue"],
+        help="time=every Ns, dialogue=1 frame per ASR segment",
+    )
     parser.add_argument("--language", default="fr", help="Audio language for ASR")
     parser.add_argument("--vision-model", default="gemma3:12b", help="Ollama vision model")
     parser.add_argument("--skip-asr", action="store_true", help="Skip ASR step")
     parser.add_argument("--skip-vision", action="store_true", help="Skip frame description")
-    parser.add_argument("--max-duration", type=float, default=0,
-                        help="Limit analysis to first N seconds (0=full video)")
+    parser.add_argument(
+        "--max-duration",
+        type=float,
+        default=0,
+        help="Limit analysis to first N seconds (0=full video)",
+    )
     args = parser.parse_args()
 
     output_dir = Path(args.output)
@@ -256,11 +303,14 @@ def main():
         full_count = len(transcript)
         transcript = [s for s in transcript if s.get("start", 0) < args.max_duration]
         duration = min(duration, args.max_duration)
-        print(f"    Filtered to first {args.max_duration:.0f}s: {len(transcript)}/{full_count} segments")
+        print(
+            f"    Filtered to first {args.max_duration:.0f}s: {len(transcript)}/{full_count} segments"
+        )
 
     # Step 2: Extract frames (after ASR if dialogue mode)
     frames = step_2_extract_frames(
-        video_path, output_dir,
+        video_path,
+        output_dir,
         interval_s=args.frame_interval,
         frame_mode=args.frame_mode,
         transcript=transcript if args.frame_mode == "dialogue" else None,
@@ -268,23 +318,30 @@ def main():
 
     # Step 4: Describe frames
     if not args.skip_vision:
-        frames_described = step_4_describe_frames(frames, output_dir, vision_model=args.vision_model)
+        frames_described = step_4_describe_frames(
+            frames, output_dir, vision_model=args.vision_model
+        )
     else:
         frames_described = frames
-        print(f"[4/5] Vision: skipped")
+        print("[4/5] Vision: skipped")
 
     # Step 5: Merge storyboard
     storyboard = step_5_merge_storyboard(
-        frames_described, transcript, output_dir,
-        source_url=args.url, video_duration=duration,
+        frames_described,
+        transcript,
+        output_dir,
+        source_url=args.url,
+        video_duration=duration,
     )
 
     print(f"\n{'=' * 60}")
-    print(f"  ANALYSE TERMINÉE")
+    print("  ANALYSE TERMINÉE")
     print(f"  Storyboard: {output_dir / 'storyboard.json'}")
     print(f"  Segments: {len(storyboard['segments'])}")
     print(f"  Frames: {len(frames)}")
-    print(f"  Visualiser: python storyboard_viewer.py --storyboard {output_dir / 'storyboard.json'}")
+    print(
+        f"  Visualiser: python storyboard_viewer.py --storyboard {output_dir / 'storyboard.json'}"
+    )
     print(f"{'=' * 60}")
 
 

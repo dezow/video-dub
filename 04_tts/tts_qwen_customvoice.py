@@ -32,6 +32,7 @@ Usage :
 Sortie stdout :
   SAMPLE_RATE=<sr>
 """
+
 import argparse
 import os
 import sys
@@ -47,39 +48,58 @@ os.environ.setdefault(
     str(REPO_ROOT / "workspace" / ".cache" / "huggingface"),
 )
 
-import torch
 import soundfile as sf
+import torch
 
 VALID_SPEAKERS = [
-    "aiden", "dylan", "eric", "ono_anna", "ryan",
-    "serena", "sohee", "uncle_fu", "vivian",
+    "aiden",
+    "dylan",
+    "eric",
+    "ono_anna",
+    "ryan",
+    "serena",
+    "sohee",
+    "uncle_fu",
+    "vivian",
 ]
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Qwen3 TTS CustomVoice — 9 speakers prédéfinis + instruct (subprocess)")
-    parser.add_argument("--text",       required=True, help="Texte à synthétiser")
-    parser.add_argument("--speaker",    required=True, choices=VALID_SPEAKERS,
-                        help="Speaker prédéfini (voir --help pour la liste)")
-    parser.add_argument("--instruct",   default="",
-                        help="Instruction de style (émotion, ton, rythme). Optionnel.")
-    parser.add_argument("--language",   default="French",
-                        help="Langue du texte (French, English, Chinese, Auto, etc.)")
-    parser.add_argument("--output",     required=True, help="Chemin WAV de sortie")
-    parser.add_argument("--temperature",        type=float, default=0.9)
-    parser.add_argument("--top-p",              type=float, default=1.0)
+        description="Qwen3 TTS CustomVoice — 9 speakers prédéfinis + instruct (subprocess)"
+    )
+    parser.add_argument("--text", required=True, help="Texte à synthétiser")
+    parser.add_argument(
+        "--speaker",
+        required=True,
+        choices=VALID_SPEAKERS,
+        help="Speaker prédéfini (voir --help pour la liste)",
+    )
+    parser.add_argument(
+        "--instruct", default="", help="Instruction de style (émotion, ton, rythme). Optionnel."
+    )
+    parser.add_argument(
+        "--language",
+        default="French",
+        help="Langue du texte (French, English, Chinese, Auto, etc.)",
+    )
+    parser.add_argument("--output", required=True, help="Chemin WAV de sortie")
+    parser.add_argument("--temperature", type=float, default=0.9)
+    parser.add_argument("--top-p", type=float, default=1.0)
     parser.add_argument("--repetition-penalty", type=float, default=1.05)
-    parser.add_argument("--max-tokens",         type=int,   default=2048)
-    parser.add_argument("--seed",               type=int,   default=-1)
+    parser.add_argument("--max-tokens", type=int, default=2048)
+    parser.add_argument("--seed", type=int, default=-1)
     args = parser.parse_args()
 
     if not args.text.strip():
         print("[tts-qwen-custom] ERREUR : texte vide.", file=sys.stderr)
         sys.exit(1)
 
-    print(f"[tts-qwen-custom] speaker={args.speaker}, lang={args.language}, "
-          f"text={len(args.text)} chars", flush=True)
+    print(
+        f"[tts-qwen-custom] speaker={args.speaker}, lang={args.language}, "
+        f"text={len(args.text)} chars",
+        flush=True,
+    )
     if args.instruct:
         print(f"[tts-qwen-custom] instruct: {args.instruct[:80]}", flush=True)
 
@@ -120,6 +140,7 @@ def main():
     print(f"SAMPLE_RATE={sr}", flush=True)
 
     import gc
+
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()

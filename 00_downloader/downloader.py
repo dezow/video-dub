@@ -17,6 +17,7 @@ Usage:
     # Search registry by keyword
     python 00_downloader/downloader.py --search "railroad"
 """
+
 from __future__ import annotations
 
 import argparse
@@ -24,11 +25,9 @@ import csv
 import json
 import os
 import subprocess
-import sys
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Optional
 
 ROOT = Path(__file__).resolve().parent.parent
 DOWNLOAD_DIR = ROOT / "workspace" / "input" / "downloads"
@@ -46,21 +45,22 @@ class VideoEntry:
     url: str
     view_count: int
     like_count: int
-    upload_date: str       # YYYYMMDD
-    duration: float        # seconds
-    filename: str          # relative to DOWNLOAD_DIR
-    platform: str          # tiktok | youtube
+    upload_date: str  # YYYYMMDD
+    duration: float  # seconds
+    filename: str  # relative to DOWNLOAD_DIR
+    platform: str  # tiktok | youtube
     channel: str
-    downloaded_at: str     # ISO timestamp
+    downloaded_at: str  # ISO timestamp
 
 
 # ── Registry I/O ────────────────────────────────────────────────────────────
+
 
 def _load_registry() -> dict[str, VideoEntry]:
     """Load registry from JSON. Returns {video_id: VideoEntry}."""
     if not REGISTRY_JSON.exists():
         return {}
-    with open(REGISTRY_JSON, "r", encoding="utf-8") as f:
+    with open(REGISTRY_JSON, encoding="utf-8") as f:
         data = json.load(f)
     return {vid: VideoEntry(**entry) for vid, entry in data.items()}
 
@@ -71,8 +71,7 @@ def _save_registry(registry: dict[str, VideoEntry]):
 
     # JSON
     with open(REGISTRY_JSON, "w", encoding="utf-8") as f:
-        json.dump({vid: asdict(e) for vid, e in registry.items()}, f,
-                  indent=2, ensure_ascii=False)
+        json.dump({vid: asdict(e) for vid, e in registry.items()}, f, indent=2, ensure_ascii=False)
 
     # CSV
     if not registry:
@@ -87,6 +86,7 @@ def _save_registry(registry: dict[str, VideoEntry]):
 
 # ── Metadata fetching ──────────────────────────────────────────────────────
 
+
 def _detect_platform(url: str) -> str:
     if "tiktok.com" in url:
         return "tiktok"
@@ -100,7 +100,8 @@ def _fetch_playlist_metadata(profile_url: str) -> list[dict]:
     cmd = [
         YTDLP,
         "--flat-playlist",
-        "--print", "%(id)s\t%(title)s\t%(view_count)s\t%(like_count)s\t%(upload_date)s\t%(duration)s\t%(url)s\t%(channel)s",
+        "--print",
+        "%(id)s\t%(title)s\t%(view_count)s\t%(like_count)s\t%(upload_date)s\t%(duration)s\t%(url)s\t%(channel)s",
         profile_url,
     ]
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
@@ -111,16 +112,18 @@ def _fetch_playlist_metadata(profile_url: str) -> list[dict]:
         parts = line.split("\t")
         if len(parts) < 8:
             continue
-        entries.append({
-            "video_id": parts[0],
-            "title": parts[1],
-            "view_count": _safe_int(parts[2]),
-            "like_count": _safe_int(parts[3]),
-            "upload_date": parts[4] if parts[4] != "NA" else "",
-            "duration": _safe_float(parts[5]),
-            "url": parts[6],
-            "channel": parts[7],
-        })
+        entries.append(
+            {
+                "video_id": parts[0],
+                "title": parts[1],
+                "view_count": _safe_int(parts[2]),
+                "like_count": _safe_int(parts[3]),
+                "upload_date": parts[4] if parts[4] != "NA" else "",
+                "duration": _safe_float(parts[5]),
+                "url": parts[6],
+                "channel": parts[7],
+            }
+        )
     return entries
 
 
@@ -140,7 +143,8 @@ def _safe_float(s: str) -> float:
 
 # ── Download ────────────────────────────────────────────────────────────────
 
-def download_single(url: str, platform: str = "") -> Optional[VideoEntry]:
+
+def download_single(url: str, platform: str = "") -> VideoEntry | None:
     """Download a single video and add to registry."""
     if not platform:
         platform = _detect_platform(url)
@@ -153,10 +157,15 @@ def download_single(url: str, platform: str = "") -> Optional[VideoEntry]:
 
     cmd = [
         YTDLP,
-        "-f", "bestvideo+bestaudio/best",
-        "--merge-output-format", "mp4",
-        "-o", outtmpl,
-        "--print-to-file", "after_move:filepath", str(DOWNLOAD_DIR / ".last_download"),
+        "-f",
+        "bestvideo+bestaudio/best",
+        "--merge-output-format",
+        "mp4",
+        "-o",
+        outtmpl,
+        "--print-to-file",
+        "after_move:filepath",
+        str(DOWNLOAD_DIR / ".last_download"),
         "--write-info-json",
         "--no-overwrites",
         url,
@@ -171,7 +180,7 @@ def download_single(url: str, platform: str = "") -> Optional[VideoEntry]:
     info_json = Path(last_file).with_suffix(".info.json")
 
     if info_json.exists():
-        with open(info_json, "r", encoding="utf-8") as f:
+        with open(info_json, encoding="utf-8") as f:
             info = json.load(f)
         entry = VideoEntry(
             video_id=info.get("id", ""),
@@ -191,7 +200,10 @@ def download_single(url: str, platform: str = "") -> Optional[VideoEntry]:
             video_id=Path(last_file).stem.split(" - ")[0],
             title=Path(last_file).stem,
             url=url,
-            view_count=0, like_count=0, upload_date="", duration=0,
+            view_count=0,
+            like_count=0,
+            upload_date="",
+            duration=0,
             filename=str(Path(last_file).relative_to(DOWNLOAD_DIR)),
             platform=platform,
             channel="",
@@ -234,14 +246,19 @@ def download_profile(profile_url: str, max_videos: int = 0, skip_existing: bool 
             # Reconstruct TikTok URL from ID
             video_url = f"https://www.tiktok.com/@{meta['channel']}/video/{meta['video_id']}"
 
-        print(f"\n[downloader] [{i+1}/{len(to_download)}] {meta['title'][:60]}...")
+        print(f"\n[downloader] [{i + 1}/{len(to_download)}] {meta['title'][:60]}...")
 
         cmd = [
             YTDLP,
-            "-f", "bestvideo+bestaudio/best",
-            "--merge-output-format", "mp4",
-            "-o", outtmpl,
-            "--print-to-file", "after_move:filepath", str(DOWNLOAD_DIR / ".last_download"),
+            "-f",
+            "bestvideo+bestaudio/best",
+            "--merge-output-format",
+            "mp4",
+            "-o",
+            outtmpl,
+            "--print-to-file",
+            "after_move:filepath",
+            str(DOWNLOAD_DIR / ".last_download"),
             "--no-overwrites",
             video_url,
         ]
@@ -275,6 +292,7 @@ def download_profile(profile_url: str, max_videos: int = 0, skip_existing: bool 
 
 # ── Registry queries ────────────────────────────────────────────────────────
 
+
 def list_registry(sort_by: str = "views", limit: int = 0) -> list[VideoEntry]:
     """List videos from registry, sorted by given field."""
     registry = _load_registry()
@@ -303,15 +321,18 @@ def search_registry(query: str) -> list[VideoEntry]:
 
 # ── CLI ────────────────────────────────────────────────────────────────────
 
+
 def main():
     parser = argparse.ArgumentParser(description="Step 0: Download source videos")
-    parser.add_argument("--profile",   help="Download all videos from profile URL")
-    parser.add_argument("--url",       help="Download a single video URL")
-    parser.add_argument("--max",       type=int, default=0, help="Max videos to download (0=all)")
-    parser.add_argument("--list",      action="store_true", help="List registry")
-    parser.add_argument("--search",    help="Search registry by keyword")
-    parser.add_argument("--sort-by",   default="views", choices=["views", "date", "duration", "title"])
-    parser.add_argument("--limit",     type=int, default=20, help="Max entries to display")
+    parser.add_argument("--profile", help="Download all videos from profile URL")
+    parser.add_argument("--url", help="Download a single video URL")
+    parser.add_argument("--max", type=int, default=0, help="Max videos to download (0=all)")
+    parser.add_argument("--list", action="store_true", help="List registry")
+    parser.add_argument("--search", help="Search registry by keyword")
+    parser.add_argument(
+        "--sort-by", default="views", choices=["views", "date", "duration", "title"]
+    )
+    parser.add_argument("--limit", type=int, default=20, help="Max entries to display")
     args = parser.parse_args()
 
     if args.profile:

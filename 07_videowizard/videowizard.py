@@ -18,6 +18,7 @@ Usage CLI :
     --template     hormozi \\
     --language     de
 """
+
 import argparse
 import json
 import os
@@ -36,21 +37,25 @@ from shared.models import VideoWizardResult
 
 # ── Singletons module-level ───────────────────────────────────────────────────
 
-_remotion_proc:   subprocess.Popen | None = None
-_http_server:     HTTPServer | None       = None
-_http_dir:        Path | None             = None
-_http_port_used:  int | None              = None
+_remotion_proc: subprocess.Popen | None = None
+_http_server: HTTPServer | None = None
+_http_dir: Path | None = None
+_http_port_used: int | None = None
 
 
 # ── Serveur HTTP (sert la vidéo propre à Remotion) ────────────────────────────
 
+
 class _SilentHandler(SimpleHTTPRequestHandler):
     """Handler HTTP silencieux avec répertoire fixe (sans os.chdir)."""
+
     _serve_dir: Path = Path(".")
 
     def translate_path(self, path):
         # Surcharge pour servir depuis _serve_dir sans changer le cwd
-        import posixpath, urllib.parse
+        import posixpath
+        import urllib.parse
+
         path = posixpath.normpath(urllib.parse.unquote(path))
         parts = path.split("/")
         parts = [p for p in parts if p and p != ".."]
@@ -62,8 +67,10 @@ class _SilentHandler(SimpleHTTPRequestHandler):
 
 def _make_handler(directory: Path):
     """Crée un handler HTTP lié à un répertoire spécifique."""
+
     class Handler(_SilentHandler):
         _serve_dir = directory
+
     return Handler
 
 
@@ -76,8 +83,8 @@ def _ensure_http_server(directory: Path, port: int):
         _http_server.shutdown()
         _http_server = None
     handler = _make_handler(directory)
-    _http_server   = HTTPServer(("0.0.0.0", port), handler)
-    _http_dir      = directory
+    _http_server = HTTPServer(("0.0.0.0", port), handler)
+    _http_dir = directory
     _http_port_used = port
     t = threading.Thread(target=_http_server.serve_forever, daemon=True)
     t.start()
@@ -85,6 +92,7 @@ def _ensure_http_server(directory: Path, port: int):
 
 
 # ── Serveur Remotion ──────────────────────────────────────────────────────────
+
 
 def _ensure_remotion_server(server_dir: str, port: int, startup_timeout: int):
     """Démarre le serveur Remotion si nécessaire (singleton)."""
@@ -101,7 +109,7 @@ def _ensure_remotion_server(server_dir: str, port: int, startup_timeout: int):
     env = {**os.environ, "PORT": str(port), "NODE_ENV": "development"}
     cmd = ["npx", "tsx", "server/index.ts"]
     print(f"[videowizard] Démarrage du serveur Remotion (port {port})…")
-    print(f"[videowizard] ⏳  Bundling webpack (~30-60s)…")
+    print("[videowizard] ⏳  Bundling webpack (~30-60s)…")
     _remotion_proc = subprocess.Popen(
         cmd,
         cwd=str(server_path),
@@ -146,6 +154,7 @@ def _wait_remotion_ready(proc: subprocess.Popen, port: int, timeout: int) -> boo
 
 # ── Appels API Remotion ───────────────────────────────────────────────────────
 
+
 def _submit_render(
     port: int,
     video_url: str,
@@ -156,18 +165,20 @@ def _submit_render(
     aspect_ratio: str,
 ) -> str:
     """Soumet un job de rendu et retourne le jobId Remotion."""
-    payload = json.dumps({
-        "compositionId": "VideoWithSubtitles",
-        "inputProps": {
-            "videoUrl":         video_url,
-            "subtitles":        subtitles,
-            "template":         template,
-            "backgroundColor":  "#000000",
-            "aspectRatio":      aspect_ratio,
-            "language":         language,
-            "durationInFrames": duration_frames,
-        },
-    }).encode()
+    payload = json.dumps(
+        {
+            "compositionId": "VideoWithSubtitles",
+            "inputProps": {
+                "videoUrl": video_url,
+                "subtitles": subtitles,
+                "template": template,
+                "backgroundColor": "#000000",
+                "aspectRatio": aspect_ratio,
+                "language": language,
+                "durationInFrames": duration_frames,
+            },
+        }
+    ).encode()
     req = urllib.request.Request(
         f"http://localhost:{port}/renders",
         data=payload,
@@ -181,10 +192,10 @@ def _submit_render(
 
 def _poll_render(port: int, remotion_job_id: str, template: str, timeout: int = 600) -> dict:
     """Attend la fin du rendu et retourne le job terminé."""
-    url          = f"http://localhost:{port}/renders/{remotion_job_id}"
-    start        = time.time()
+    url = f"http://localhost:{port}/renders/{remotion_job_id}"
+    start = time.time()
     consecutive_errors = 0
-    max_errors   = 10  # tolère jusqu'à 10 erreurs réseau consécutives (~30s)
+    max_errors = 10  # tolère jusqu'à 10 erreurs réseau consécutives (~30s)
     while time.time() - start < timeout:
         try:
             with urllib.request.urlopen(url, timeout=10) as resp:
@@ -193,9 +204,7 @@ def _poll_render(port: int, remotion_job_id: str, template: str, timeout: int = 
         except Exception as e:
             consecutive_errors += 1
             if consecutive_errors >= max_errors:
-                raise RuntimeError(
-                    f"Remotion poll failed {consecutive_errors} times in a row: {e}"
-                )
+                raise RuntimeError(f"Remotion poll failed {consecutive_errors} times in a row: {e}")
             time.sleep(3)
             continue
         status = job.get("status")
@@ -220,6 +229,7 @@ def _download_render(port: int, job: dict, output_path: Path):
 
 
 # ── API publique ──────────────────────────────────────────────────────────────
+
 
 def render(
     clean_video_path: str,
@@ -255,7 +265,7 @@ def render(
     -------
     VideoWizardResult avec chemin MP4 final
     """
-    clean_video_path   = Path(clean_video_path).resolve()
+    clean_video_path = Path(clean_video_path).resolve()
     segments_json_path = Path(segments_json_path).resolve()
 
     for p in [clean_video_path, segments_json_path]:
@@ -287,9 +297,18 @@ def render(
     # Durée réelle de la vidéo (le dernier sous-titre peut finir bien avant la fin
     # si le TTS a ajouté des silences ou si les segments ne couvrent pas tout l'audio)
     probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "csv=p=0", str(clean_video_path)],
-        capture_output=True, text=True,
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "csv=p=0",
+            str(clean_video_path),
+        ],
+        capture_output=True,
+        text=True,
     )
     try:
         video_duration = float(probe.stdout.strip())
@@ -299,13 +318,20 @@ def render(
     fps = 30
     duration_frames = int(max(last_end, video_duration) * fps) + fps  # +1s de marge
 
-    print(f"[videowizard] {len(subtitles)} segments, "
-          f"subs={last_end:.1f}s, vidéo={video_duration:.1f}s → {duration_frames} frames")
+    print(
+        f"[videowizard] {len(subtitles)} segments, "
+        f"subs={last_end:.1f}s, vidéo={video_duration:.1f}s → {duration_frames} frames"
+    )
 
     # 4. Soumettre le job
     remotion_job_id = _submit_render(
-        server_port, video_url, subtitles, template,
-        duration_frames, language, aspect_ratio,
+        server_port,
+        video_url,
+        subtitles,
+        template,
+        duration_frames,
+        language,
+        aspect_ratio,
     )
     print(f"[videowizard] Job Remotion : {remotion_job_id}")
 
@@ -338,22 +364,36 @@ def stop_servers():
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
+
 def main():
     parser = argparse.ArgumentParser(description="Brique 7 — Rendu Remotion video-wizard")
-    parser.add_argument("--clean-video",  required=True, help="Vidéo propre sans sous-titres")
-    parser.add_argument("--segments",     required=True, help="JSON videowizard_segments.json")
-    parser.add_argument("--job-id",       required=True)
-    parser.add_argument("--template",     default="hormozi",
-                        choices=["hormozi", "hormoziemoji", "hyperdynamic",
-                                 "viral", "mrbeastemoji", "minimal", "modern",
-                                 "default", "highlight", "colorshift", "mrbeast"])
-    parser.add_argument("--language",     default="en")
-    parser.add_argument("--server-dir",   default=None)
-    parser.add_argument("--server-port",  type=int, default=3001)
-    parser.add_argument("--http-port",    type=int, default=8766)
+    parser.add_argument("--clean-video", required=True, help="Vidéo propre sans sous-titres")
+    parser.add_argument("--segments", required=True, help="JSON videowizard_segments.json")
+    parser.add_argument("--job-id", required=True)
+    parser.add_argument(
+        "--template",
+        default="hormozi",
+        choices=[
+            "hormozi",
+            "hormoziemoji",
+            "hyperdynamic",
+            "viral",
+            "mrbeastemoji",
+            "minimal",
+            "modern",
+            "default",
+            "highlight",
+            "colorshift",
+            "mrbeast",
+        ],
+    )
+    parser.add_argument("--language", default="en")
+    parser.add_argument("--server-dir", default=None)
+    parser.add_argument("--server-port", type=int, default=3001)
+    parser.add_argument("--http-port", type=int, default=8766)
     parser.add_argument("--aspect-ratio", default="9:16")
-    parser.add_argument("--timeout",      type=int, default=300)
-    parser.add_argument("--output-name",  default=None)
+    parser.add_argument("--timeout", type=int, default=300)
+    parser.add_argument("--output-name", default=None)
     args = parser.parse_args()
 
     try:
@@ -370,10 +410,10 @@ def main():
             startup_timeout=args.timeout,
             output_name=args.output_name,
         )
-        print(f"\n─── Résultat ───────────────────────────────────")
+        print("\n─── Résultat ───────────────────────────────────")
         print(f"  sortie   : {result.output_path}")
         print(f"  template : {result.template}")
-        print(f"────────────────────────────────────────────────")
+        print("────────────────────────────────────────────────")
     finally:
         stop_servers()
 

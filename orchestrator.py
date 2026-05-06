@@ -24,6 +24,7 @@ Options CLI (contrôle d'exécution uniquement) :
   --no-pause      ne pas attendre après la traduction
   --demo-seconds N  tronquer à N secondes (itération rapide)
 """
+
 import argparse
 import json
 import os
@@ -35,17 +36,17 @@ from pathlib import Path
 import soundfile as sf
 import yaml
 
-ROOT       = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent
 OUTPUT_DIR = ROOT / "workspace" / "output"
 sys.path.insert(0, str(ROOT))
 
 import importlib.util
 
-
 # ── Chargement de la configuration YAML ───────────────────────────────────────
 
+
 def load_config(config_path: Path) -> dict:
-    with open(config_path, "r", encoding="utf-8") as f:
+    with open(config_path, encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
@@ -61,27 +62,38 @@ def _g(cfg: dict, *keys, default=None):
 
 # ── Chargement dynamique des briques ──────────────────────────────────────────
 
+
 def _load_module(rel_path: str, name: str):
     spec = importlib.util.spec_from_file_location(name, ROOT / rel_path)
-    mod  = importlib.util.module_from_spec(spec)
+    mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
-def _load_modules(start: int, end: int, has_vw: bool = False, has_avatar: bool = False, has_echomimic: bool = False, has_hallo3: bool = False, has_xnemo: bool = False, has_longcat: bool = False, has_hunyuan: bool = False):
+def _load_modules(
+    start: int,
+    end: int,
+    has_vw: bool = False,
+    has_avatar: bool = False,
+    has_echomimic: bool = False,
+    has_hallo3: bool = False,
+    has_xnemo: bool = False,
+    has_longcat: bool = False,
+    has_hunyuan: bool = False,
+):
     mods = {}
     if start <= 1 <= end:
         mods["sep"] = _load_module("01_separator/separator.py", "separator")
     if start <= 2 <= end:
-        mods["asr"] = _load_module("02_asr/asr.py",              "asr")
+        mods["asr"] = _load_module("02_asr/asr.py", "asr")
     if start <= 3 <= end:
         mods["trl"] = _load_module("03_translator/translator.py", "translator")
     if start <= 4 <= end:
-        mods["tts"] = _load_module("04_tts/tts.py",              "tts")
+        mods["tts"] = _load_module("04_tts/tts.py", "tts")
     if start <= 5 <= end:
-        mods["aln"] = _load_module("05_aligner/aligner.py",      "aligner")
+        mods["aln"] = _load_module("05_aligner/aligner.py", "aligner")
     if start <= 6 <= end:
-        mods["rnd"] = _load_module("06_renderer/renderer.py",    "renderer")
+        mods["rnd"] = _load_module("06_renderer/renderer.py", "renderer")
     if has_vw and start <= 7 <= end:
         mods["vw"] = _load_module("07_videowizard/videowizard.py", "videowizard")
     if has_avatar and start <= 8 <= end:
@@ -101,6 +113,7 @@ def _load_modules(start: int, end: int, has_vw: bool = False, has_avatar: bool =
 
 # ── Persistence de l'état ─────────────────────────────────────────────────────
 
+
 def save_state(job_id: str, state: dict):
     state_path = ROOT / "workspace" / "intermediate" / job_id / "state.json"
     state_path.parent.mkdir(parents=True, exist_ok=True)
@@ -117,6 +130,7 @@ def load_state(job_id: str) -> dict:
 
 
 # ── Validation sous-titres ────────────────────────────────────────────────────
+
 
 def _validate_subtitles(ass_path: str, translated_path: str, vw_segments_path: str):
     """
@@ -155,9 +169,11 @@ def _validate_subtitles(ass_path: str, translated_path: str, vw_segments_path: s
     for seg in vw_segs:
         joined = " ".join(w["word"] for w in seg.get("words", []))
         if seg["text"].strip() != joined.strip():
-            print(f"   ⚠  VW seg {seg['id']}: text≠words\n"
-                  f"        text : {seg['text'][:80]}\n"
-                  f"        words: {joined[:80]}")
+            print(
+                f"   ⚠  VW seg {seg['id']}: text≠words\n"
+                f"        text : {seg['text'][:80]}\n"
+                f"        words: {joined[:80]}"
+            )
             vw_ok = False
 
     # --- Mots ASS inconnus (probables artefacts Whisper) ---
@@ -167,113 +183,125 @@ def _validate_subtitles(ass_path: str, translated_path: str, vw_segments_path: s
     if unknown:
         print(f"   ⚠  ASS contient des mots absents de la traduction : {sorted(unknown)}")
     elif vw_ok:
-        print(f"   ✅  Validation sous-titres : ASS + VW segments cohérents, aucun artefact détecté")
+        print("   ✅  Validation sous-titres : ASS + VW segments cohérents, aucun artefact détecté")
     else:
-        print(f"   ⚠  Validation : ASS ok mais incohérences dans VW segments (voir ci-dessus)")
+        print("   ⚠  Validation : ASS ok mais incohérences dans VW segments (voir ci-dessus)")
 
 
 # ── Pipeline (une vidéo) ───────────────────────────────────────────────────────
+
 
 def run_pipeline(video_path: str, cfg: dict, args):
     job_id = args.job_id or str(uuid.uuid4())[:8]
 
     # ── Variables issues du config ────────────────────────────────────────────
-    src_lang     = _g(cfg, "input", "src_lang",     default="fr")
-    tgt_lang     = _g(cfg, "input", "tgt_lang",     default="en")
-    voice_ref    = _g(cfg, "input", "voice_reference")
-    sep_model    = _g(cfg, "models", "separator_model",   default="htdemucs_ft")
-    asr_model    = _g(cfg, "models", "asr_model",         default="large-v3")
-    asr_compute  = _g(cfg, "models", "asr_compute_type",  default="float16")
-    tr_backend   = _g(cfg, "models", "translator_backend",default="nllb")
-    nllb_model   = _g(cfg, "models", "nllb_model",        default="facebook/nllb-200-3.3B")
-    ollama_model = _g(cfg, "models", "ollama_model",      default="llama3.1:8b")
-    ollama_host  = _g(cfg, "models", "ollama_host",       default="http://localhost:11434")
+    src_lang = _g(cfg, "input", "src_lang", default="fr")
+    tgt_lang = _g(cfg, "input", "tgt_lang", default="en")
+    voice_ref = _g(cfg, "input", "voice_reference")
+    sep_model = _g(cfg, "models", "separator_model", default="htdemucs_ft")
+    asr_model = _g(cfg, "models", "asr_model", default="large-v3")
+    asr_compute = _g(cfg, "models", "asr_compute_type", default="float16")
+    tr_backend = _g(cfg, "models", "translator_backend", default="nllb")
+    nllb_model = _g(cfg, "models", "nllb_model", default="facebook/nllb-200-3.3B")
+    ollama_model = _g(cfg, "models", "ollama_model", default="llama3.1:8b")
+    ollama_host = _g(cfg, "models", "ollama_host", default="http://localhost:11434")
 
-    tts_backend  = _g(cfg, "tts", "backend",               default="chatterbox")
-    tts_exag     = _g(cfg, "tts", "exaggeration",         default=0.5)
-    tts_cfg      = _g(cfg, "tts", "cfg_weight",           default=0.5)
-    tts_chars    = _g(cfg, "tts", "max_chars_per_chunk",  default=120)
-    tts_prompt_s = _g(cfg, "tts", "max_prompt_seconds",   default=15)
-    tts_f5_model = _g(cfg, "tts", "f5_model",             default="F5TTS_v1_Base")
-    tts_f5_steps = _g(cfg, "tts", "f5_steps",             default=32)
-    tts_f5_speed = _g(cfg, "tts", "f5_speed",             default=1.0)
-    tts_f5_ref   = _g(cfg, "tts", "f5_ref_text",          default="")
+    tts_backend = _g(cfg, "tts", "backend", default="chatterbox")
+    tts_exag = _g(cfg, "tts", "exaggeration", default=0.5)
+    tts_cfg = _g(cfg, "tts", "cfg_weight", default=0.5)
+    tts_chars = _g(cfg, "tts", "max_chars_per_chunk", default=120)
+    tts_prompt_s = _g(cfg, "tts", "max_prompt_seconds", default=15)
+    tts_f5_model = _g(cfg, "tts", "f5_model", default="F5TTS_v1_Base")
+    tts_f5_steps = _g(cfg, "tts", "f5_steps", default=32)
+    tts_f5_speed = _g(cfg, "tts", "f5_speed", default=1.0)
+    tts_f5_ref = _g(cfg, "tts", "f5_ref_text", default="")
 
-    sub_style    = _g(cfg, "subtitles", "style",                 default="hormozi")
-    sub_font     = _g(cfg, "subtitles", "font",                  default="Arial Black")
-    sub_size     = _g(cfg, "subtitles", "font_size",             default=36)
-    sub_margin_v = _g(cfg, "subtitles", "margin_v",              default=300)
-    sub_margin_lr= _g(cfg, "subtitles", "margin_lr",             default=30)
-    sub_outline  = _g(cfg, "subtitles", "outline_thickness",     default=4)
-    sub_box      = _g(cfg, "subtitles", "box_outline_thickness", default=22)
-    sub_wpc      = _g(cfg, "subtitles", "words_per_chunk",       default=3)
-    sub_pop      = _g(cfg, "subtitles", "pop_scale_pct",         default=112)
-    sub_fade     = _g(cfg, "subtitles", "fade_in_ms",            default=80)
-    sub_colors   = _g(cfg, "subtitles", "colors",
-                      default=["&H0000FFFF&","&H00FFFF00&","&H0000FF00&","&H00FF00FF&"])
+    sub_style = _g(cfg, "subtitles", "style", default="hormozi")
+    sub_font = _g(cfg, "subtitles", "font", default="Arial Black")
+    sub_size = _g(cfg, "subtitles", "font_size", default=36)
+    sub_margin_v = _g(cfg, "subtitles", "margin_v", default=300)
+    sub_margin_lr = _g(cfg, "subtitles", "margin_lr", default=30)
+    sub_outline = _g(cfg, "subtitles", "outline_thickness", default=4)
+    sub_box = _g(cfg, "subtitles", "box_outline_thickness", default=22)
+    sub_wpc = _g(cfg, "subtitles", "words_per_chunk", default=3)
+    sub_pop = _g(cfg, "subtitles", "pop_scale_pct", default=112)
+    sub_fade = _g(cfg, "subtitles", "fade_in_ms", default=80)
+    sub_colors = _g(
+        cfg,
+        "subtitles",
+        "colors",
+        default=["&H0000FFFF&", "&H00FFFF00&", "&H0000FF00&", "&H00FF00FF&"],
+    )
 
-    emj_enabled  = _g(cfg, "emojis", "enabled",          default=True)
-    emj_size     = _g(cfg, "emojis", "size",              default=180)
-    emj_y        = _g(cfg, "emojis", "y_position",        default=1700)
-    emj_max      = _g(cfg, "emojis", "max_count",         default=8)
-    emj_min_gap  = _g(cfg, "emojis", "min_gap_seconds",   default=5.0)
+    emj_enabled = _g(cfg, "emojis", "enabled", default=True)
+    emj_size = _g(cfg, "emojis", "size", default=180)
+    emj_y = _g(cfg, "emojis", "y_position", default=1700)
+    emj_max = _g(cfg, "emojis", "max_count", default=8)
+    emj_min_gap = _g(cfg, "emojis", "min_gap_seconds", default=5.0)
 
-    vl_width     = _g(cfg, "video_layout", "width",            default=1080)
-    vl_height    = _g(cfg, "video_layout", "height",           default=1920)
-    vl_blur_h    = _g(cfg, "video_layout", "blur_zone_height", default=656)
-    vl_blur_s    = _g(cfg, "video_layout", "blur_sigma",       default=30)
+    vl_width = _g(cfg, "video_layout", "width", default=1080)
+    vl_height = _g(cfg, "video_layout", "height", default=1920)
+    vl_blur_h = _g(cfg, "video_layout", "blur_zone_height", default=656)
+    vl_blur_s = _g(cfg, "video_layout", "blur_sigma", default=30)
 
-    bgm_vol      = _g(cfg, "audio", "bgm_volume",   default=0.07)
-    voice_vol    = _g(cfg, "audio", "voice_volume",  default=1.15)
+    bgm_vol = _g(cfg, "audio", "bgm_volume", default=0.07)
+    voice_vol = _g(cfg, "audio", "voice_volume", default=1.15)
 
-    out_codec    = _g(cfg, "output", "video_codec",   default="libx264")
-    out_crf      = _g(cfg, "output", "crf",           default=18)
-    out_preset   = _g(cfg, "output", "preset",        default="fast")
-    out_acodec   = _g(cfg, "output", "audio_codec",   default="aac")
+    out_codec = _g(cfg, "output", "video_codec", default="libx264")
+    out_crf = _g(cfg, "output", "crf", default=18)
+    out_preset = _g(cfg, "output", "preset", default="fast")
+    out_acodec = _g(cfg, "output", "audio_codec", default="aac")
     out_abitrate = _g(cfg, "output", "audio_bitrate", default="192k")
 
     # ── Config avatar ─────────────────────────────────────────────────────────
-    avatar_enabled      = _g(cfg, "avatar", "enabled",             default=False)
-    avatar_ref_image    = _g(cfg, "avatar", "reference_image",     default="workspace/input/avatar/reference.jpg")
-    avatar_x            = _g(cfg, "avatar", "x_position",          default=380)
-    avatar_y            = _g(cfg, "avatar", "y_position",          default=1380)
-    avatar_w            = _g(cfg, "avatar", "width",                default=320)
-    avatar_h            = _g(cfg, "avatar", "height",               default=320)
-    avatar_bg           = _g(cfg, "avatar", "background",           default=True)
-    avatar_bg_color     = _g(cfg, "avatar", "bg_color",             default="#1a1a2e")
-    avatar_bg_opacity   = _g(cfg, "avatar", "bg_opacity",           default=0.80)
-    avatar_bbox         = _g(cfg, "avatar", "bbox_shift",           default=0)
-    avatar_fps          = _g(cfg, "avatar", "fps",                  default=25)
-    avatar_batch        = _g(cfg, "avatar", "batch_size",           default=16)
-    avatar_parsing_mode = _g(cfg, "avatar", "parsing_mode",         default="jaw")
-    avatar_extra_margin = _g(cfg, "avatar", "extra_margin",         default=15)
-    avatar_pad_left     = _g(cfg, "avatar", "audio_padding_left",   default=2)
-    avatar_pad_right    = _g(cfg, "avatar", "audio_padding_right",  default=2)
-    avatar_cheek_l      = _g(cfg, "avatar", "left_cheek_width",     default=90)
-    avatar_cheek_r      = _g(cfg, "avatar", "right_cheek_width",    default=90)
+    avatar_enabled = _g(cfg, "avatar", "enabled", default=False)
+    avatar_ref_image = _g(
+        cfg, "avatar", "reference_image", default="workspace/input/avatar/reference.jpg"
+    )
+    avatar_x = _g(cfg, "avatar", "x_position", default=380)
+    avatar_y = _g(cfg, "avatar", "y_position", default=1380)
+    avatar_w = _g(cfg, "avatar", "width", default=320)
+    avatar_h = _g(cfg, "avatar", "height", default=320)
+    avatar_bg = _g(cfg, "avatar", "background", default=True)
+    avatar_bg_color = _g(cfg, "avatar", "bg_color", default="#1a1a2e")
+    avatar_bg_opacity = _g(cfg, "avatar", "bg_opacity", default=0.80)
+    avatar_bbox = _g(cfg, "avatar", "bbox_shift", default=0)
+    avatar_fps = _g(cfg, "avatar", "fps", default=25)
+    avatar_batch = _g(cfg, "avatar", "batch_size", default=16)
+    avatar_parsing_mode = _g(cfg, "avatar", "parsing_mode", default="jaw")
+    avatar_extra_margin = _g(cfg, "avatar", "extra_margin", default=15)
+    avatar_pad_left = _g(cfg, "avatar", "audio_padding_left", default=2)
+    avatar_pad_right = _g(cfg, "avatar", "audio_padding_right", default=2)
+    avatar_cheek_l = _g(cfg, "avatar", "left_cheek_width", default=90)
+    avatar_cheek_r = _g(cfg, "avatar", "right_cheek_width", default=90)
 
     # Résoudre le chemin relatif de l'image de référence avatar
     if avatar_ref_image and not Path(avatar_ref_image).is_absolute():
         avatar_ref_image = str(ROOT / avatar_ref_image)
 
     # ── Config EchoMimic V2 ───────────────────────────────────────────────────
-    emi_enabled     = _g(cfg, "echomimic", "enabled",              default=False)
-    emi_ref_image   = _g(cfg, "echomimic", "reference_image",      default="workspace/input/avatar/reference_echomimic.jpg")
-    emi_pose_source = _g(cfg, "echomimic", "pose_source",          default="demo")
-    emi_pose_video  = _g(cfg, "echomimic", "pose_reference_video", default="")
-    emi_x           = _g(cfg, "echomimic", "x_position",           default=676)
-    emi_y           = _g(cfg, "echomimic", "y_position",           default=1516)
-    emi_scale_pct   = _g(cfg, "echomimic", "scale_pct",            default=0.5)
-    emi_bg          = _g(cfg, "echomimic", "background",           default=True)
-    emi_bg_color    = _g(cfg, "echomimic", "bg_color",             default="#1a1a2e")
-    emi_bg_opacity  = _g(cfg, "echomimic", "bg_opacity",           default=0.80)
-    emi_cfg         = _g(cfg, "echomimic", "cfg_scale",            default=2.5)
-    emi_fps         = _g(cfg, "echomimic", "fps",                  default=25)
-    emi_steps       = _g(cfg, "echomimic", "infer_steps",          default=20)
-    emi_max_secs    = _g(cfg, "echomimic", "max_seconds",          default=0)
-    emi_accelerated = _g(cfg, "echomimic", "accelerated",          default=True)
-    emi_model_w     = _g(cfg, "echomimic", "model_width",          default=768)
-    emi_model_h     = _g(cfg, "echomimic", "model_height",         default=768)
+    emi_enabled = _g(cfg, "echomimic", "enabled", default=False)
+    emi_ref_image = _g(
+        cfg,
+        "echomimic",
+        "reference_image",
+        default="workspace/input/avatar/reference_echomimic.jpg",
+    )
+    emi_pose_source = _g(cfg, "echomimic", "pose_source", default="demo")
+    emi_pose_video = _g(cfg, "echomimic", "pose_reference_video", default="")
+    emi_x = _g(cfg, "echomimic", "x_position", default=676)
+    emi_y = _g(cfg, "echomimic", "y_position", default=1516)
+    emi_scale_pct = _g(cfg, "echomimic", "scale_pct", default=0.5)
+    emi_bg = _g(cfg, "echomimic", "background", default=True)
+    emi_bg_color = _g(cfg, "echomimic", "bg_color", default="#1a1a2e")
+    emi_bg_opacity = _g(cfg, "echomimic", "bg_opacity", default=0.80)
+    emi_cfg = _g(cfg, "echomimic", "cfg_scale", default=2.5)
+    emi_fps = _g(cfg, "echomimic", "fps", default=25)
+    emi_steps = _g(cfg, "echomimic", "infer_steps", default=20)
+    emi_max_secs = _g(cfg, "echomimic", "max_seconds", default=0)
+    emi_accelerated = _g(cfg, "echomimic", "accelerated", default=True)
+    emi_model_w = _g(cfg, "echomimic", "model_width", default=768)
+    emi_model_h = _g(cfg, "echomimic", "model_height", default=768)
 
     if emi_ref_image and not Path(emi_ref_image).is_absolute():
         emi_ref_image = str(ROOT / emi_ref_image)
@@ -281,117 +309,132 @@ def run_pipeline(video_path: str, cfg: dict, args):
     if emi_ref_image and not Path(emi_ref_image).exists():
         _stem = Path(emi_ref_image).stem
         _img_exts = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
-        _candidates = [c for c in Path(emi_ref_image).parent.glob(f"{_stem}.*")
-                       if c.suffix.lower() in _img_exts]
+        _candidates = [
+            c
+            for c in Path(emi_ref_image).parent.glob(f"{_stem}.*")
+            if c.suffix.lower() in _img_exts
+        ]
         if _candidates:
             emi_ref_image = str(_candidates[0])
 
     # ── Config Hallo3 ────────────────────────────────────────────────────────
-    h3_enabled      = _g(cfg, "hallo3", "enabled",          default=False)
-    h3_ref_image    = _g(cfg, "hallo3", "reference_image",  default="workspace/input/avatar/reference_hallo3.png")
-    h3_prompt       = _g(cfg, "hallo3", "prompt",           default="A person talking")
-    h3_x            = _g(cfg, "hallo3", "x_position",       default=676)
-    h3_y            = _g(cfg, "hallo3", "y_position",       default=1100)
-    h3_display_w    = _g(cfg, "hallo3", "display_w",        default=384)
-    h3_display_h    = _g(cfg, "hallo3", "display_h",        default=576)
-    h3_bg           = _g(cfg, "hallo3", "background",       default=True)
-    h3_bg_color     = _g(cfg, "hallo3", "bg_color",         default="#1a1a2e")
-    h3_bg_opacity   = _g(cfg, "hallo3", "bg_opacity",       default=0.80)
-    h3_transparent  = _g(cfg, "hallo3", "transparent",      default=False)
-    h3_fps          = _g(cfg, "hallo3", "fps",              default=25)
-    h3_seed         = _g(cfg, "hallo3", "seed",             default=0)
-    h3_max_secs     = _g(cfg, "hallo3", "max_seconds",      default=0)
+    h3_enabled = _g(cfg, "hallo3", "enabled", default=False)
+    h3_ref_image = _g(
+        cfg, "hallo3", "reference_image", default="workspace/input/avatar/reference_hallo3.png"
+    )
+    h3_prompt = _g(cfg, "hallo3", "prompt", default="A person talking")
+    h3_x = _g(cfg, "hallo3", "x_position", default=676)
+    h3_y = _g(cfg, "hallo3", "y_position", default=1100)
+    h3_display_w = _g(cfg, "hallo3", "display_w", default=384)
+    h3_display_h = _g(cfg, "hallo3", "display_h", default=576)
+    h3_bg = _g(cfg, "hallo3", "background", default=True)
+    h3_bg_color = _g(cfg, "hallo3", "bg_color", default="#1a1a2e")
+    h3_bg_opacity = _g(cfg, "hallo3", "bg_opacity", default=0.80)
+    h3_transparent = _g(cfg, "hallo3", "transparent", default=False)
+    h3_fps = _g(cfg, "hallo3", "fps", default=25)
+    h3_seed = _g(cfg, "hallo3", "seed", default=0)
+    h3_max_secs = _g(cfg, "hallo3", "max_seconds", default=0)
 
     if h3_ref_image and not Path(h3_ref_image).is_absolute():
         h3_ref_image = str(ROOT / h3_ref_image)
     if h3_ref_image and not Path(h3_ref_image).exists():
         _stem = Path(h3_ref_image).stem
         _img_exts = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
-        _candidates = [c for c in Path(h3_ref_image).parent.glob(f"{_stem}.*")
-                       if c.suffix.lower() in _img_exts]
+        _candidates = [
+            c for c in Path(h3_ref_image).parent.glob(f"{_stem}.*") if c.suffix.lower() in _img_exts
+        ]
         if _candidates:
             h3_ref_image = str(_candidates[0])
 
     # ── Config X-NeMo ────────────────────────────────────────────────────────
-    xn_enabled      = _g(cfg, "xnemo", "enabled",          default=False)
-    xn_ref_image    = _g(cfg, "xnemo", "reference_image",  default="workspace/input/avatar/reference_xnemo.png")
-    xn_x            = _g(cfg, "xnemo", "x_position",       default=676)
-    xn_y            = _g(cfg, "xnemo", "y_position",       default=1100)
-    xn_display_size = _g(cfg, "xnemo", "display_size",     default=384)
-    xn_bg           = _g(cfg, "xnemo", "background",       default=True)
-    xn_bg_color     = _g(cfg, "xnemo", "bg_color",         default="#1a1a2e")
-    xn_bg_opacity   = _g(cfg, "xnemo", "bg_opacity",       default=0.80)
-    xn_transparent  = _g(cfg, "xnemo", "transparent",      default=False)
-    xn_resolution   = _g(cfg, "xnemo", "resolution",       default=512)
-    xn_seed         = _g(cfg, "xnemo", "seed",             default=42)
-    xn_max_secs     = _g(cfg, "xnemo", "max_seconds",      default=0)
+    xn_enabled = _g(cfg, "xnemo", "enabled", default=False)
+    xn_ref_image = _g(
+        cfg, "xnemo", "reference_image", default="workspace/input/avatar/reference_xnemo.png"
+    )
+    xn_x = _g(cfg, "xnemo", "x_position", default=676)
+    xn_y = _g(cfg, "xnemo", "y_position", default=1100)
+    xn_display_size = _g(cfg, "xnemo", "display_size", default=384)
+    xn_bg = _g(cfg, "xnemo", "background", default=True)
+    xn_bg_color = _g(cfg, "xnemo", "bg_color", default="#1a1a2e")
+    xn_bg_opacity = _g(cfg, "xnemo", "bg_opacity", default=0.80)
+    xn_transparent = _g(cfg, "xnemo", "transparent", default=False)
+    xn_resolution = _g(cfg, "xnemo", "resolution", default=512)
+    xn_seed = _g(cfg, "xnemo", "seed", default=42)
+    xn_max_secs = _g(cfg, "xnemo", "max_seconds", default=0)
 
     if xn_ref_image and not Path(xn_ref_image).is_absolute():
         xn_ref_image = str(ROOT / xn_ref_image)
     if xn_ref_image and not Path(xn_ref_image).exists():
         _stem = Path(xn_ref_image).stem
         _img_exts = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
-        _candidates = [c for c in Path(xn_ref_image).parent.glob(f"{_stem}.*")
-                       if c.suffix.lower() in _img_exts]
+        _candidates = [
+            c for c in Path(xn_ref_image).parent.glob(f"{_stem}.*") if c.suffix.lower() in _img_exts
+        ]
         if _candidates:
             xn_ref_image = str(_candidates[0])
 
     # ── Config LongCat ────────────────────────────────────────────────────────
-    lc_enabled      = _g(cfg, "longcat", "enabled",          default=False)
-    lc_ref_image    = _g(cfg, "longcat", "reference_image",  default="workspace/input/avatar/reference_echomimic.png")
-    lc_prompt       = _g(cfg, "longcat", "prompt",           default="A person talking, speaking clearly")
-    lc_mode         = _g(cfg, "longcat", "mode",             default="ai2v")
-    lc_x            = _g(cfg, "longcat", "x_position",       default=676)
-    lc_y            = _g(cfg, "longcat", "y_position",       default=1100)
-    lc_display_w    = _g(cfg, "longcat", "display_w",        default=384)
-    lc_display_h    = _g(cfg, "longcat", "display_h",        default=576)
-    lc_bg           = _g(cfg, "longcat", "background",       default=True)
-    lc_bg_color     = _g(cfg, "longcat", "bg_color",         default="#1a1a2e")
-    lc_bg_opacity   = _g(cfg, "longcat", "bg_opacity",       default=0.80)
-    lc_transparent  = _g(cfg, "longcat", "transparent",      default=False)
-    lc_resolution   = _g(cfg, "longcat", "resolution",       default=720)
-    lc_audio_cfg    = _g(cfg, "longcat", "audio_cfg",        default=4.0)
-    lc_num_segments = _g(cfg, "longcat", "num_segments",     default=0)
-    lc_num_gpus     = _g(cfg, "longcat", "num_gpus",         default=1)
-    lc_max_secs     = _g(cfg, "longcat", "max_seconds",      default=0)
+    lc_enabled = _g(cfg, "longcat", "enabled", default=False)
+    lc_ref_image = _g(
+        cfg, "longcat", "reference_image", default="workspace/input/avatar/reference_echomimic.png"
+    )
+    lc_prompt = _g(cfg, "longcat", "prompt", default="A person talking, speaking clearly")
+    lc_mode = _g(cfg, "longcat", "mode", default="ai2v")
+    lc_x = _g(cfg, "longcat", "x_position", default=676)
+    lc_y = _g(cfg, "longcat", "y_position", default=1100)
+    lc_display_w = _g(cfg, "longcat", "display_w", default=384)
+    lc_display_h = _g(cfg, "longcat", "display_h", default=576)
+    lc_bg = _g(cfg, "longcat", "background", default=True)
+    lc_bg_color = _g(cfg, "longcat", "bg_color", default="#1a1a2e")
+    lc_bg_opacity = _g(cfg, "longcat", "bg_opacity", default=0.80)
+    lc_transparent = _g(cfg, "longcat", "transparent", default=False)
+    lc_resolution = _g(cfg, "longcat", "resolution", default=720)
+    lc_audio_cfg = _g(cfg, "longcat", "audio_cfg", default=4.0)
+    lc_num_segments = _g(cfg, "longcat", "num_segments", default=0)
+    lc_num_gpus = _g(cfg, "longcat", "num_gpus", default=1)
+    lc_max_secs = _g(cfg, "longcat", "max_seconds", default=0)
 
     if lc_ref_image and not Path(lc_ref_image).is_absolute():
         lc_ref_image = str(ROOT / lc_ref_image)
     if lc_ref_image and not Path(lc_ref_image).exists():
         _stem = Path(lc_ref_image).stem
         _img_exts = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
-        _candidates = [c for c in Path(lc_ref_image).parent.glob(f"{_stem}.*")
-                       if c.suffix.lower() in _img_exts]
+        _candidates = [
+            c for c in Path(lc_ref_image).parent.glob(f"{_stem}.*") if c.suffix.lower() in _img_exts
+        ]
         if _candidates:
             lc_ref_image = str(_candidates[0])
 
     # ── Config HunyuanVideo-Avatar ──────────────────────────────────────────────
-    hy_enabled      = _g(cfg, "hunyuan", "enabled",          default=False)
-    hy_ref_image    = _g(cfg, "hunyuan", "reference_image",  default="workspace/input/avatar/reference_echomimic.png")
-    hy_prompt       = _g(cfg, "hunyuan", "prompt",           default="A person talking naturally")
-    hy_x            = _g(cfg, "hunyuan", "x_position",       default=676)
-    hy_y            = _g(cfg, "hunyuan", "y_position",       default=1100)
-    hy_display_w    = _g(cfg, "hunyuan", "display_w",        default=384)
-    hy_display_h    = _g(cfg, "hunyuan", "display_h",        default=576)
-    hy_bg           = _g(cfg, "hunyuan", "background",       default=True)
-    hy_bg_color     = _g(cfg, "hunyuan", "bg_color",         default="#1a1a2e")
-    hy_bg_opacity   = _g(cfg, "hunyuan", "bg_opacity",       default=0.80)
-    hy_transparent  = _g(cfg, "hunyuan", "transparent",      default=False)
-    hy_use_fp8      = _g(cfg, "hunyuan", "use_fp8",          default=True)
-    hy_cpu_offload  = _g(cfg, "hunyuan", "cpu_offload",      default=False)
-    hy_num_frames   = _g(cfg, "hunyuan", "num_frames",       default=129)
-    hy_infer_steps  = _g(cfg, "hunyuan", "infer_steps",      default=50)
-    hy_cfg_scale    = _g(cfg, "hunyuan", "cfg_scale",        default=7.5)
-    hy_seed         = _g(cfg, "hunyuan", "seed",             default=42)
-    hy_max_secs     = _g(cfg, "hunyuan", "max_seconds",      default=0)
+    hy_enabled = _g(cfg, "hunyuan", "enabled", default=False)
+    hy_ref_image = _g(
+        cfg, "hunyuan", "reference_image", default="workspace/input/avatar/reference_echomimic.png"
+    )
+    hy_prompt = _g(cfg, "hunyuan", "prompt", default="A person talking naturally")
+    hy_x = _g(cfg, "hunyuan", "x_position", default=676)
+    hy_y = _g(cfg, "hunyuan", "y_position", default=1100)
+    hy_display_w = _g(cfg, "hunyuan", "display_w", default=384)
+    hy_display_h = _g(cfg, "hunyuan", "display_h", default=576)
+    hy_bg = _g(cfg, "hunyuan", "background", default=True)
+    hy_bg_color = _g(cfg, "hunyuan", "bg_color", default="#1a1a2e")
+    hy_bg_opacity = _g(cfg, "hunyuan", "bg_opacity", default=0.80)
+    hy_transparent = _g(cfg, "hunyuan", "transparent", default=False)
+    hy_use_fp8 = _g(cfg, "hunyuan", "use_fp8", default=True)
+    hy_cpu_offload = _g(cfg, "hunyuan", "cpu_offload", default=False)
+    hy_num_frames = _g(cfg, "hunyuan", "num_frames", default=129)
+    hy_infer_steps = _g(cfg, "hunyuan", "infer_steps", default=50)
+    hy_cfg_scale = _g(cfg, "hunyuan", "cfg_scale", default=7.5)
+    hy_seed = _g(cfg, "hunyuan", "seed", default=42)
+    hy_max_secs = _g(cfg, "hunyuan", "max_seconds", default=0)
 
     if hy_ref_image and not Path(hy_ref_image).is_absolute():
         hy_ref_image = str(ROOT / hy_ref_image)
     if hy_ref_image and not Path(hy_ref_image).exists():
         _stem = Path(hy_ref_image).stem
         _img_exts = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
-        _candidates = [c for c in Path(hy_ref_image).parent.glob(f"{_stem}.*")
-                       if c.suffix.lower() in _img_exts]
+        _candidates = [
+            c for c in Path(hy_ref_image).parent.glob(f"{_stem}.*") if c.suffix.lower() in _img_exts
+        ]
         if _candidates:
             hy_ref_image = str(_candidates[0])
 
@@ -399,34 +442,39 @@ def run_pipeline(video_path: str, cfg: dict, args):
     engines = _g(cfg, "subtitles", "engines", default=["native"])
     if isinstance(engines, str):
         engines = [engines]
-    vw_templates  = [e for e in engines if e != "native"]
-    has_native    = "native" in engines
-    multi_engine  = len(engines) > 1
+    vw_templates = [e for e in engines if e != "native"]
+    has_native = "native" in engines
+    multi_engine = len(engines) > 1
 
     # ── Config video-wizard ────────────────────────────────────────────────────
-    vw_server_dir = _g(cfg, "videowizard", "server_dir",
-                       default="video_wizard_test/video-wizard/apps/remotion-server")
-    vw_port       = _g(cfg, "videowizard", "server_port",     default=3001)
-    vw_http_port  = _g(cfg, "videowizard", "http_port",       default=8766)
-    vw_ratio      = _g(cfg, "videowizard", "aspect_ratio",    default="9:16")
-    vw_timeout    = _g(cfg, "videowizard", "startup_timeout", default=300)
+    vw_server_dir = _g(
+        cfg,
+        "videowizard",
+        "server_dir",
+        default="video_wizard_test/video-wizard/apps/remotion-server",
+    )
+    vw_port = _g(cfg, "videowizard", "server_port", default=3001)
+    vw_http_port = _g(cfg, "videowizard", "http_port", default=8766)
+    vw_ratio = _g(cfg, "videowizard", "aspect_ratio", default="9:16")
+    vw_timeout = _g(cfg, "videowizard", "startup_timeout", default=300)
     # Résoudre le chemin relatif par rapport à la racine du projet
     if not Path(vw_server_dir).is_absolute():
         vw_server_dir = str(ROOT / vw_server_dir)
 
     # ── Propagation des modèles via env vars (lus par shared/config.py au chargement) ──
-    os.environ["ASR_MODEL"]            = asr_model
-    os.environ["COMPUTE_TYPE"]         = asr_compute
-    os.environ["TRANSLATOR_BACKEND"]   = tr_backend
-    os.environ["NLLB_MODEL"]           = nllb_model
-    os.environ["OLLAMA_MODEL"]         = ollama_model
-    os.environ["OLLAMA_HOST"]          = ollama_host
-    os.environ["TTS_BACKEND"]             = tts_backend
+    os.environ["ASR_MODEL"] = asr_model
+    os.environ["COMPUTE_TYPE"] = asr_compute
+    os.environ["TRANSLATOR_BACKEND"] = tr_backend
+    os.environ["NLLB_MODEL"] = nllb_model
+    os.environ["OLLAMA_MODEL"] = ollama_model
+    os.environ["OLLAMA_HOST"] = ollama_host
+    os.environ["TTS_BACKEND"] = tts_backend
     os.environ["TTS_MAX_CHARS_PER_CHUNK"] = str(tts_chars)
-    os.environ["TTS_MAX_PROMPT_SECONDS"]  = str(tts_prompt_s)
+    os.environ["TTS_MAX_PROMPT_SECONDS"] = str(tts_prompt_s)
 
     mods = _load_modules(
-        args.start_from, args.end_at,
+        args.start_from,
+        args.end_at,
         has_vw=bool(vw_templates),
         has_avatar=avatar_enabled,
         has_echomimic=emi_enabled,
@@ -436,9 +484,9 @@ def run_pipeline(video_path: str, cfg: dict, args):
         has_hunyuan=hy_enabled,
     )
 
-    print(f"\n{'='*62}")
+    print(f"\n{'=' * 62}")
     print(f"  🎬  VIDEO DUB PIPELINE  —  Job: {job_id}")
-    print(f"{'='*62}")
+    print(f"{'=' * 62}")
     auto_voice = voice_ref in ("auto", "", None)
     print(f"  Input     : {video_path}")
     print(f"  Voice ref : {'auto (vocals.wav)' if auto_voice else voice_ref}")
@@ -465,7 +513,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
     print(f"  Depuis    : étape {args.start_from}")
     if args.demo_seconds:
         print(f"  Demo      : {args.demo_seconds}s (troncature rapide)")
-    print(f"{'='*62}\n")
+    print(f"{'=' * 62}\n")
 
     state = load_state(job_id)
     t_start = time.time()
@@ -480,8 +528,8 @@ def run_pipeline(video_path: str, cfg: dict, args):
         print("\n📦  Étape 1/6 — Séparation audio (Demucs)")
         r = mods["sep"].separate(video_path, job_id, model=sep_model)
         state["sep"] = {
-            "vocals_path":      r.vocals_path,
-            "background_path":  r.background_path,
+            "vocals_path": r.vocals_path,
+            "background_path": r.background_path,
             "duration_seconds": r.duration_seconds,
         }
         save_state(job_id, state)
@@ -511,9 +559,9 @@ def run_pipeline(video_path: str, cfg: dict, args):
         print(f"\n🎙️   Étape 2/6 — Transcription ASR (Whisper {asr_model})")
         r = mods["asr"].transcribe(state["sep"]["vocals_path"], job_id, src_lang)
         state["asr"] = {
-            "transcript_path":   r.transcript_path,
+            "transcript_path": r.transcript_path,
             "detected_language": r.detected_language,
-            "segment_count":     len(r.segments),
+            "segment_count": len(r.segments),
         }
         save_state(job_id, state)
         print(f"   ✅  {len(r.segments)} segments | langue={r.detected_language}")
@@ -522,7 +570,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
     if args.demo_seconds and args.start_from <= 2 <= args.end_at:
         n = args.demo_seconds
         transcript_path = state["asr"]["transcript_path"]
-        with open(transcript_path, "r", encoding="utf-8") as f:
+        with open(transcript_path, encoding="utf-8") as f:
             segs = json.load(f)
         segs = [s for s in segs if float(s.get("start", 0)) < n]
         with open(transcript_path, "w", encoding="utf-8") as f:
@@ -545,7 +593,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
         print(f"   ✅  {r.segment_count} segments traduits")
 
         if not args.no_pause:
-            print(f"\n   ⏸️   PAUSE — Éditez la traduction si besoin :")
+            print("\n   ⏸️   PAUSE — Éditez la traduction si besoin :")
             print(f"        {r.translated_path}")
             input("   ENTRÉE pour continuer (Ctrl+C pour annuler)…")
 
@@ -566,9 +614,9 @@ def run_pipeline(video_path: str, cfg: dict, args):
             f5_ref_text=tts_f5_ref,
         )
         state["tts"] = {
-            "audio_path":       r.audio_path,
+            "audio_path": r.audio_path,
             "duration_seconds": r.duration_seconds,
-            "backend_used":     r.backend_used,
+            "backend_used": r.backend_used,
         }
         save_state(job_id, state)
         print(f"   ✅  {r.duration_seconds:.1f}s | backend={r.backend_used}")
@@ -598,9 +646,9 @@ def run_pipeline(video_path: str, cfg: dict, args):
             emoji_min_gap=emj_min_gap,
         )
         state["aln"] = {
-            "ass_path":        r.ass_path,
-            "srt_path":        r.srt_path,
-            "emojis_path":     r.emojis_json_path,
+            "ass_path": r.ass_path,
+            "srt_path": r.srt_path,
+            "emojis_path": r.emojis_json_path,
             "vw_segments_path": r.videowizard_segments_path,
         }
         save_state(job_id, state)
@@ -617,7 +665,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
     if args.start_from <= 6 <= args.end_at:
         # 6a — Rendu propre (sans sous-titres) pour les templates video-wizard
         if vw_templates:
-            print(f"\n🎬  Étape 6a — Rendu propre (sans sous-titres, pour video-wizard)")
+            print("\n🎬  Étape 6a — Rendu propre (sans sous-titres, pour video-wizard)")
             r_clean = mods["rnd"].render(
                 video_path,
                 state["tts"]["audio_path"],
@@ -644,7 +692,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
 
         # 6b — Rendu natif FFmpeg/ASS
         if has_native:
-            suffix   = "_native" if multi_engine else ""
+            suffix = "_native" if multi_engine else ""
             out_name = f"{job_id}{suffix}_dubbed"
             print(f"\n🎬  Étape 6{'b' if vw_templates else ''} — Rendu natif FFmpeg/ASS")
             r = mods["rnd"].render(
@@ -677,7 +725,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
     # ── Étape 7 — Rendu video-wizard (templates Remotion) ─────────────────────
     if vw_templates and args.start_from <= 7 <= args.end_at:
         clean_path = clean_path or state.get("rnd_clean", {}).get("output_path")
-        vw_segs    = state["aln"].get("vw_segments_path", "")
+        vw_segs = state["aln"].get("vw_segments_path", "")
         state["vw"] = []  # réinitialise à chaque re-run du step 7
 
         print(f"\n🎨  Étape 7 — Rendu video-wizard ({len(vw_templates)} template(s))")
@@ -705,7 +753,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
     # ── Étape 8 — Avatar IA parlant (MuseTalk v1.5) ───────────────────────────
     if avatar_enabled and args.start_from <= 8 <= args.end_at:
         # Collect all rendered videos (native + video-wizard) to overlay avatar onto
-        rendered_videos: list[tuple[str, str]] = []   # [(label, path), ...]
+        rendered_videos: list[tuple[str, str]] = []  # [(label, path), ...]
         if "rnd" in state:
             rendered_videos.append(("native", state["rnd"]["output_path"]))
         for vw_r in state.get("vw", []):
@@ -717,7 +765,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
         elif not Path(avatar_ref_image).exists():
             print(f"   ⚠  Étape 8 ignorée : image de référence introuvable : {avatar_ref_image}")
         else:
-            print(f"\n🧑  Étape 8 — Avatar IA parlant (MuseTalk v1.5)")
+            print("\n🧑  Étape 8 — Avatar IA parlant (MuseTalk v1.5)")
             # Use the first rendered video as base for MuseTalk inference (inference runs once)
             first_label, first_video = rendered_videos[0]
             r = mods["avt"].compose(
@@ -755,18 +803,21 @@ def run_pipeline(video_path: str, cfg: dict, args):
                     base_video=base_video,
                     avatar_video=r.avatar_video_path,
                     output_path=out,
-                    x=avatar_x, y=avatar_y,
-                    width=avatar_w, height=avatar_h,
+                    x=avatar_x,
+                    y=avatar_y,
+                    width=avatar_w,
+                    height=avatar_h,
                     background=avatar_bg,
                     bg_color=avatar_bg_color,
                     bg_opacity=avatar_bg_opacity,
-                    crf=out_crf, preset=out_preset,
+                    crf=out_crf,
+                    preset=out_preset,
                 )
                 avt_results.append({"label": label, "output_path": out})
                 print(f"   ✅  [{label}] {out}")
 
             state["avt"] = {
-                "results":          avt_results,
+                "results": avt_results,
                 "avatar_video_path": r.avatar_video_path,
                 "duration_seconds": r.duration_seconds,
             }
@@ -785,7 +836,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
         elif not Path(emi_ref_image).exists():
             print(f"   ⚠  Étape 9 ignorée : image de référence introuvable : {emi_ref_image}")
         else:
-            print(f"\n🤖  Étape 9 — EchoMimic V2 (semi-body avatar)")
+            print("\n🤖  Étape 9 — EchoMimic V2 (semi-body avatar)")
             first_label, first_video = rendered_videos_emi[0]
             r = mods["emi"].compose(
                 video_path=first_video,
@@ -821,21 +872,23 @@ def run_pipeline(video_path: str, cfg: dict, args):
                     base_video=base_video,
                     avatar_video=r.avatar_video_path,
                     output_path=out,
-                    x=emi_x, y=emi_y,
+                    x=emi_x,
+                    y=emi_y,
                     scale_pct=emi_scale_pct,
                     model_size=emi_model_w,
                     background=emi_bg,
                     bg_color=emi_bg_color,
                     bg_opacity=emi_bg_opacity,
-                    crf=out_crf, preset=out_preset,
+                    crf=out_crf,
+                    preset=out_preset,
                 )
                 emi_results.append({"label": label, "output_path": out})
                 print(f"   ✅  [{label}] {out}")
 
             state["emi"] = {
-                "results":             emi_results,
+                "results": emi_results,
                 "echomimic_video_path": r.avatar_video_path,
-                "duration_seconds":     r.duration_seconds,
+                "duration_seconds": r.duration_seconds,
             }
             save_state(job_id, state)
 
@@ -852,7 +905,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
         elif not Path(h3_ref_image).exists():
             print(f"   ⚠  Étape 10 ignorée : image de référence introuvable : {h3_ref_image}")
         else:
-            print(f"\n🎭  Étape 10 — Hallo3 (portrait avatar)")
+            print("\n🎭  Étape 10 — Hallo3 (portrait avatar)")
             first_label, first_video = rendered_videos_h3[0]
             r = mods["h3"].compose(
                 video_path=first_video,
@@ -884,22 +937,24 @@ def run_pipeline(video_path: str, cfg: dict, args):
                     base_video=base_video,
                     avatar_video=r.avatar_video_path,
                     output_path=out,
-                    x=h3_x, y=h3_y,
+                    x=h3_x,
+                    y=h3_y,
                     display_w=h3_display_w,
                     display_h=h3_display_h,
                     background=h3_bg,
                     bg_color=h3_bg_color,
                     bg_opacity=h3_bg_opacity,
                     transparent=h3_transparent,
-                    crf=out_crf, preset=out_preset,
+                    crf=out_crf,
+                    preset=out_preset,
                 )
                 h3_results.append({"label": label, "output_path": out})
                 print(f"   ✅  [{label}] {out}")
 
             state["h3"] = {
-                "results":          h3_results,
+                "results": h3_results,
                 "hallo3_video_path": r.avatar_video_path,
-                "duration_seconds":  r.duration_seconds,
+                "duration_seconds": r.duration_seconds,
             }
             save_state(job_id, state)
 
@@ -916,7 +971,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
         elif not Path(xn_ref_image).exists():
             print(f"   ⚠  Étape 11 ignorée : image de référence introuvable : {xn_ref_image}")
         else:
-            print(f"\n🎭  Étape 11 — X-NeMo (motion reenactment)")
+            print("\n🎭  Étape 11 — X-NeMo (motion reenactment)")
             first_label, first_video = rendered_videos_xn[0]
             r = mods["xn"].compose(
                 video_path=first_video,
@@ -947,21 +1002,23 @@ def run_pipeline(video_path: str, cfg: dict, args):
                     base_video=base_video,
                     avatar_video=r.avatar_video_path,
                     output_path=out,
-                    x=xn_x, y=xn_y,
+                    x=xn_x,
+                    y=xn_y,
                     display_size=xn_display_size,
                     background=xn_bg,
                     bg_color=xn_bg_color,
                     bg_opacity=xn_bg_opacity,
                     transparent=xn_transparent,
-                    crf=out_crf, preset=out_preset,
+                    crf=out_crf,
+                    preset=out_preset,
                 )
                 xn_results.append({"label": label, "output_path": out})
                 print(f"   ✅  [{label}] {out}")
 
             state["xn"] = {
-                "results":          xn_results,
+                "results": xn_results,
                 "xnemo_video_path": r.avatar_video_path,
-                "duration_seconds":  r.duration_seconds,
+                "duration_seconds": r.duration_seconds,
             }
             save_state(job_id, state)
 
@@ -978,7 +1035,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
         elif not Path(lc_ref_image).exists():
             print(f"   ⚠  Étape 12 ignorée : image de référence introuvable : {lc_ref_image}")
         else:
-            print(f"\n🐱  Étape 12 — LongCat-Video-Avatar")
+            print("\n🐱  Étape 12 — LongCat-Video-Avatar")
             first_label, first_video = rendered_videos_lc[0]
             r = mods["lc"].compose(
                 video_path=first_video,
@@ -1013,22 +1070,24 @@ def run_pipeline(video_path: str, cfg: dict, args):
                     base_video=base_video,
                     avatar_video=r.avatar_video_path,
                     output_path=out,
-                    x=lc_x, y=lc_y,
+                    x=lc_x,
+                    y=lc_y,
                     display_w=lc_display_w,
                     display_h=lc_display_h,
                     background=lc_bg,
                     bg_color=lc_bg_color,
                     bg_opacity=lc_bg_opacity,
                     transparent=lc_transparent,
-                    crf=out_crf, preset=out_preset,
+                    crf=out_crf,
+                    preset=out_preset,
                 )
                 lc_results.append({"label": label, "output_path": out})
                 print(f"   ✅  [{label}] {out}")
 
             state["lc"] = {
-                "results":            lc_results,
+                "results": lc_results,
                 "longcat_video_path": r.avatar_video_path,
-                "duration_seconds":   r.duration_seconds,
+                "duration_seconds": r.duration_seconds,
             }
             save_state(job_id, state)
 
@@ -1045,7 +1104,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
         elif not Path(hy_ref_image).exists():
             print(f"   ⚠  Étape 13 ignorée : image de référence introuvable : {hy_ref_image}")
         else:
-            print(f"\n🎥  Étape 13 — HunyuanVideo-Avatar")
+            print("\n🎥  Étape 13 — HunyuanVideo-Avatar")
             first_label, first_video = rendered_videos_hy[0]
             r = mods["hy"].compose(
                 video_path=first_video,
@@ -1081,29 +1140,31 @@ def run_pipeline(video_path: str, cfg: dict, args):
                     base_video=base_video,
                     avatar_video=r.avatar_video_path,
                     output_path=out,
-                    x=hy_x, y=hy_y,
+                    x=hy_x,
+                    y=hy_y,
                     display_w=hy_display_w,
                     display_h=hy_display_h,
                     background=hy_bg,
                     bg_color=hy_bg_color,
                     bg_opacity=hy_bg_opacity,
                     transparent=hy_transparent,
-                    crf=out_crf, preset=out_preset,
+                    crf=out_crf,
+                    preset=out_preset,
                 )
                 hy_results.append({"label": label, "output_path": out})
                 print(f"   ✅  [{label}] {out}")
 
             state["hy"] = {
-                "results":             hy_results,
-                "hunyuan_video_path":  r.avatar_video_path,
-                "duration_seconds":    r.duration_seconds,
+                "results": hy_results,
+                "hunyuan_video_path": r.avatar_video_path,
+                "duration_seconds": r.duration_seconds,
             }
             save_state(job_id, state)
 
-    elapsed   = time.time() - t_start
+    elapsed = time.time() - t_start
     last_step = min(args.end_at, 13)
 
-    print(f"\n{'='*62}")
+    print(f"\n{'=' * 62}")
     print(f"  ✅  PIPELINE TERMINÉ (étapes {args.start_from}-{last_step}) en {elapsed:.1f}s")
     if "rnd" in state:
         print(f"  📁  Native : {state['rnd']['output_path']}")
@@ -1129,7 +1190,7 @@ def run_pipeline(video_path: str, cfg: dict, args):
         elif "asr" in state:
             print(f"  🎙️   Transcription : {state['asr']['transcript_path']}")
     print(f"  🔑  Job ID : {job_id}   (--start-from pour reprendre)")
-    print(f"{'='*62}\n")
+    print(f"{'=' * 62}\n")
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
@@ -1139,35 +1200,36 @@ if __name__ == "__main__":
         description="Pipeline de doublage vidéo — tous les paramètres dans config.yaml"
     )
     parser.add_argument(
-        "--config", default="config.yaml",
-        help="Chemin vers le fichier de configuration YAML (défaut: config.yaml)"
+        "--config",
+        default="config.yaml",
+        help="Chemin vers le fichier de configuration YAML (défaut: config.yaml)",
     )
     parser.add_argument(
-        "--start-from", type=int, default=1,
-        help="Reprendre depuis l'étape N (1-12, défaut: 1)"
+        "--start-from", type=int, default=1, help="Reprendre depuis l'étape N (1-12, défaut: 1)"
     )
     parser.add_argument(
-        "--end-at", type=int, default=13,
-        help="Arrêter après l'étape N (1-13, défaut: 13)"
+        "--end-at", type=int, default=13, help="Arrêter après l'étape N (1-13, défaut: 13)"
     )
     parser.add_argument(
-        "--job-id", default=None,
-        help="Réutiliser un job_id existant (pour --start-from)"
+        "--job-id", default=None, help="Réutiliser un job_id existant (pour --start-from)"
     )
     parser.add_argument(
-        "--no-pause", action="store_true",
-        help="Ne pas attendre après la traduction (vérification manuelle)"
+        "--no-pause",
+        action="store_true",
+        help="Ne pas attendre après la traduction (vérification manuelle)",
     )
     parser.add_argument(
-        "--demo-seconds", type=int, default=None,
-        help="Tronquer à N secondes après séparation (itération rapide)"
+        "--demo-seconds",
+        type=int,
+        default=None,
+        help="Tronquer à N secondes après séparation (itération rapide)",
     )
     args = parser.parse_args()
 
     config_path = ROOT / args.config
     if not config_path.exists():
         print(f"❌  Fichier de configuration introuvable : {config_path}")
-        print(f"   Créez config.yaml à la racine du projet ou utilisez --config <chemin>")
+        print("   Créez config.yaml à la racine du projet ou utilisez --config <chemin>")
         sys.exit(1)
 
     cfg = load_config(config_path)
@@ -1187,14 +1249,14 @@ if __name__ == "__main__":
         for v in videos:
             print(f"     • {v.name}")
         for video in videos:
-            print(f"\n{'#'*62}")
+            print(f"\n{'#' * 62}")
             print(f"  Traitement : {video.name}")
-            print(f"{'#'*62}")
+            print(f"{'#' * 62}")
             # Nouveau job_id par vidéo sauf si --job-id spécifié (cas reprise)
             job_id_override = args.job_id if len(videos) == 1 else None
-            run_pipeline(str(video), cfg, argparse.Namespace(
-                **{**vars(args), "job_id": job_id_override}
-            ))
+            run_pipeline(
+                str(video), cfg, argparse.Namespace(**{**vars(args), "job_id": job_id_override})
+            )
     elif input_path.is_file():
         run_pipeline(str(input_path), cfg, args)
     else:

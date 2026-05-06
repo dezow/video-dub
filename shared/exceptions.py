@@ -26,6 +26,7 @@ class VideoDubError(Exception):
 
 # ── Lineage / state ──────────────────────────────────────────────────────────
 
+
 class LineageError(VideoDubError):
     """Lineage drift: manifest doesn't match disk, asset missing, mtime stale, etc."""
 
@@ -43,11 +44,13 @@ class AssetNotFoundError(VideoDubError):
 
 # ── Script ───────────────────────────────────────────────────────────────────
 
+
 class ScriptValidationError(VideoDubError):
     """Script JSON is malformed (missing keys, wrong type, invalid char count)."""
 
 
 # ── ComfyUI ──────────────────────────────────────────────────────────────────
+
 
 class ComfyUIError(VideoDubError):
     """Base for ComfyUI client/server issues."""
@@ -67,6 +70,7 @@ class ComfyUIExecutionError(ComfyUIError):
 
 
 # ── LTX ──────────────────────────────────────────────────────────────────────
+
 
 class LTXError(VideoDubError):
     """Base for LTX 2.3 audio-conditioned issues."""
@@ -92,6 +96,7 @@ class LTXTruncationError(LTXError):
 
 # ── TTS ──────────────────────────────────────────────────────────────────────
 
+
 class TTSError(VideoDubError):
     """Base for TTS (Qwen3, XTTS2, F5, etc.) issues."""
 
@@ -114,6 +119,7 @@ class TTSTruncationError(TTSError):
 
 
 # ── GPU ──────────────────────────────────────────────────────────────────────
+
 
 class GPUOccupiedError(VideoDubError):
     """Cannot start GPU job — another GPU process (ComfyUI, TTS, etc.) is running.

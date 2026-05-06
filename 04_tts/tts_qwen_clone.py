@@ -16,6 +16,7 @@ Usage :
 Sortie stdout :
   SAMPLE_RATE=<sr>
 """
+
 import argparse
 import os
 import sys
@@ -31,8 +32,8 @@ os.environ.setdefault(
     str(REPO_ROOT / "workspace" / ".cache" / "huggingface"),
 )
 
-import torch
 import soundfile as sf
+import torch
 
 
 def main():
@@ -48,18 +49,28 @@ def main():
     IMPORTANT: max_tokens must be >= audio_duration_seconds * 12 (codec rate).
     Default 4096 tokens ≈ 341s max audio. Insufficient tokens cause hallucination.
     """
-    parser = argparse.ArgumentParser(description="Qwen3 TTS CustomVoice — voice cloning (subprocess)")
-    parser.add_argument("--text",       required=True, help="Texte à synthétiser")
-    parser.add_argument("--ref-audio",  required=True, help="Chemin WAV de la voix de référence")
-    parser.add_argument("--ref-text",   default="",    help="Transcription du WAV de référence (optionnel, améliore la qualité)")
-    parser.add_argument("--language",   default="French", help="Langue du texte (French, English, …)")
-    parser.add_argument("--output",     required=True, help="Chemin WAV de sortie")
-    parser.add_argument("--temperature",        type=float, default=0.9)
-    parser.add_argument("--top-p",              type=float, default=1.0)
+    parser = argparse.ArgumentParser(
+        description="Qwen3 TTS CustomVoice — voice cloning (subprocess)"
+    )
+    parser.add_argument("--text", required=True, help="Texte à synthétiser")
+    parser.add_argument("--ref-audio", required=True, help="Chemin WAV de la voix de référence")
+    parser.add_argument(
+        "--ref-text",
+        default="",
+        help="Transcription du WAV de référence (optionnel, améliore la qualité)",
+    )
+    parser.add_argument("--language", default="French", help="Langue du texte (French, English, …)")
+    parser.add_argument("--output", required=True, help="Chemin WAV de sortie")
+    parser.add_argument("--temperature", type=float, default=0.9)
+    parser.add_argument("--top-p", type=float, default=1.0)
     parser.add_argument("--repetition-penalty", type=float, default=1.05)
-    parser.add_argument("--max-tokens",         type=int,   default=4096,
-                        help="Tokens max (12Hz: 4096 ≈ 341s audio. 2048 trop bas pour textes >2min)")
-    parser.add_argument("--seed",               type=int,   default=-1)
+    parser.add_argument(
+        "--max-tokens",
+        type=int,
+        default=4096,
+        help="Tokens max (12Hz: 4096 ≈ 341s audio. 2048 trop bas pour textes >2min)",
+    )
+    parser.add_argument("--seed", type=int, default=-1)
     args = parser.parse_args()
 
     if not args.text.strip():
@@ -102,9 +113,9 @@ def main():
     )
     if use_icl:
         kwargs["ref_text"] = args.ref_text
-        print(f"[tts-qwen-clone] ICL mode (ref_text provided)", flush=True)
+        print("[tts-qwen-clone] ICL mode (ref_text provided)", flush=True)
     else:
-        print(f"[tts-qwen-clone] X-vector mode (no ref_text)", flush=True)
+        print("[tts-qwen-clone] X-vector mode (no ref_text)", flush=True)
 
     wavs, sr = model.generate_voice_clone(**kwargs)
 
@@ -118,6 +129,7 @@ def main():
     print(f"SAMPLE_RATE={sr}", flush=True)
 
     import gc
+
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()

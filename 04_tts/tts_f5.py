@@ -10,10 +10,10 @@ autorégressifs comme Chatterbox.
 Repo : https://github.com/SWivid/F5-TTS  (14k+ ⭐)
 Install : pip install f5-tts
 """
+
 import os
 import sys
 from pathlib import Path
-from typing import List
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
@@ -21,9 +21,9 @@ from shared.config import HF_HOME_DIR, TTS_MAX_PROMPT_SECONDS
 
 os.environ.setdefault("HF_HOME", str(HF_HOME_DIR))
 
+import soundfile as sf
 import torch
 import torchaudio
-import soundfile as sf
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -34,6 +34,7 @@ def _get_model(model_name: str = "F5TTS_v1_Base"):
     global _model
     if _model is None:
         from f5_tts.api import F5TTS
+
         print(f"[tts-f5] Chargement F5-TTS ({model_name}) sur {DEVICE}…")
         _model = F5TTS(
             model=model_name,
@@ -47,11 +48,12 @@ def _get_model(model_name: str = "F5TTS_v1_Base"):
 def _trim_reference(wav_path: str, max_seconds: float = TTS_MAX_PROMPT_SECONDS) -> str:
     """Tronque le WAV de référence si > max_seconds."""
     import tempfile
+
     info = sf.info(wav_path)
     if info.duration <= max_seconds:
         return wav_path
     data, sr_rate = sf.read(wav_path)
-    trimmed = data[:int(sr_rate * max_seconds)]
+    trimmed = data[: int(sr_rate * max_seconds)]
     tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
     sf.write(tmp.name, trimmed, sr_rate)
     print(f"[tts-f5] Référence tronquée : {info.duration:.1f}s → {max_seconds}s")
@@ -73,13 +75,14 @@ def _time_stretch(audio: torch.Tensor, sr: int, ratio: float) -> torch.Tensor:
         r *= 2.0
     filters.append(f"atempo={r:.6f}")
 
-    tmp_in  = tempfile.mktemp(suffix=".wav")
+    tmp_in = tempfile.mktemp(suffix=".wav")
     tmp_out = tempfile.mktemp(suffix=".wav")
     try:
         torchaudio.save(tmp_in, audio, sr)
         subprocess.run(
             ["ffmpeg", "-y", "-i", tmp_in, "-filter:a", ",".join(filters), tmp_out],
-            check=True, capture_output=True,
+            check=True,
+            capture_output=True,
         )
         data, _ = sf.read(tmp_out)
         if data.ndim == 1:
@@ -94,7 +97,7 @@ def _time_stretch(audio: torch.Tensor, sr: int, ratio: float) -> torch.Tensor:
 
 
 def synthesize_f5(
-    segments: List[dict],
+    segments: list[dict],
     reference_wav: str,
     output_path: Path,
     model_name: str = "F5TTS_v1_Base",
@@ -116,14 +119,14 @@ def synthesize_f5(
     ref_text      : transcription de la référence (vide = ASR automatique)
     """
     model = _get_model(model_name)
-    ref   = _trim_reference(str(Path(reference_wav).resolve()))
+    ref = _trim_reference(str(Path(reference_wav).resolve()))
 
     # F5-TTS output sample rate = 24000
     sr = 24000
 
-    seg_results: List[tuple] = []   # (src_start, src_end, audio [1, T])
+    seg_results: list[tuple] = []  # (src_start, src_end, audio [1, T])
     total = len([s for s in segments if s.get("text", "").strip()])
-    done  = 0
+    done = 0
 
     for seg in segments:
         text = seg.get("text", "").strip()
@@ -131,10 +134,9 @@ def synthesize_f5(
             continue
 
         src_start = float(seg.get("start", 0.0))
-        src_end   = float(seg.get("end",   src_start + 1.0))
+        src_end = float(seg.get("end", src_start + 1.0))
         done += 1
-        print(f"[tts-f5] Segment {done}/{total} : "
-              f"'{text[:70]}{'…' if len(text) > 70 else ''}'")
+        print(f"[tts-f5] Segment {done}/{total} : '{text[:70]}{'…' if len(text) > 70 else ''}'")
 
         try:
             wav, out_sr, _ = model.infer(
@@ -143,7 +145,7 @@ def synthesize_f5(
                 gen_text=text,
                 nfe_step=nfe_step,
                 speed=speed,
-                show_info=lambda x: None,   # suppress verbose info
+                show_info=lambda x: None,  # suppress verbose info
             )
             sr = out_sr  # use actual output sample rate
 
@@ -154,10 +156,10 @@ def synthesize_f5(
                 wav = wav.unsqueeze(0)
             wav = wav.cpu()
 
-            if wav.shape[1] >= int(sr * 0.05):   # ignore artifacts < 50 ms
+            if wav.shape[1] >= int(sr * 0.05):  # ignore artifacts < 50 ms
                 seg_results.append((src_start, src_end, wav))
             else:
-                print(f"[tts-f5]   ⚠️  Audio trop court (< 50ms), segment ignoré")
+                print("[tts-f5]   ⚠️  Audio trop court (< 50ms), segment ignoré")
         except Exception as e:
             print(f"[tts-f5]   ⚠️  Segment échoué : {e}")
 
@@ -166,7 +168,7 @@ def synthesize_f5(
 
     # ── Phase 2 : placement aux timestamps sources + étirement temporel ───────
     max_src_end = max(e for _, e, _ in seg_results)
-    output      = torch.zeros(1, int((max_src_end + 0.5) * sr))
+    output = torch.zeros(1, int((max_src_end + 0.5) * sr))
 
     for i, (src_start, src_end, seg_audio) in enumerate(seg_results):
         src_dur = src_end - src_start
@@ -174,8 +176,9 @@ def synthesize_f5(
 
         if src_dur > 0.2 and abs(tts_dur / src_dur - 1.0) > 0.05:
             ratio = tts_dur / src_dur
-            print(f"[tts-f5]   ↔  seg {i+1} : {tts_dur:.2f}s → {src_dur:.2f}s "
-                  f"(atempo ×{ratio:.2f})")
+            print(
+                f"[tts-f5]   ↔  seg {i + 1} : {tts_dur:.2f}s → {src_dur:.2f}s (atempo ×{ratio:.2f})"
+            )
             seg_audio = _time_stretch(seg_audio, sr, ratio)
 
         start_s = max(0, int(src_start * sr))
@@ -185,7 +188,7 @@ def synthesize_f5(
             max_n = output.shape[1] - start_s
         n = min(seg_audio.shape[1], max(0, max_n))
         if n > 0:
-            output[0, start_s:start_s + n] = seg_audio[0, :n]
+            output[0, start_s : start_s + n] = seg_audio[0, :n]
 
     torchaudio.save(str(output_path), output, sr)
     duration = output.shape[1] / sr

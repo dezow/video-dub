@@ -6,6 +6,7 @@ Usage :
   source .venv_comfyui/bin/activate
   python generate_voice_samples.py --preset reporter_sharp --seeds 42-51
 """
+
 import argparse
 import json
 import sys
@@ -35,6 +36,7 @@ def _rel(path: Path) -> str:
     except ValueError:
         return str(path.relative_to(ROOT))
 
+
 DEFAULT_TEXT = (
     "Bonjour et bienvenue dans notre édition spéciale. "
     "Les dernières avancées en intelligence artificielle "
@@ -42,10 +44,26 @@ DEFAULT_TEXT = (
 )
 
 _PRESETS = {
-    "reporter_sobre": ("A confident, professional French TV news anchor in his mid-30s. Authoritative but engaging, clear diction, measured urgency.", 0.95, 1.05),
-    "reporter_bfm": ("French male news journalist, BFM TV style. Fast-paced, punchy delivery. Every word counts. Sharp consonants, dynamic rhythm.", 1.0, 1.05),
-    "reporter_dynamique": ("A dynamic French journalist in his 30s. Voice projects confidence and passion for journalism. Slightly accelerated pace, varied intonation.", 1.0, 1.10),
-    "reporter_sharp": ("French journalist, sharp and confident. Voice has natural urgency. Speaks like someone who has all the facts and knows exactly how to present them for maximum impact.", 1.05, 1.10),
+    "reporter_sobre": (
+        "A confident, professional French TV news anchor in his mid-30s. Authoritative but engaging, clear diction, measured urgency.",
+        0.95,
+        1.05,
+    ),
+    "reporter_bfm": (
+        "French male news journalist, BFM TV style. Fast-paced, punchy delivery. Every word counts. Sharp consonants, dynamic rhythm.",
+        1.0,
+        1.05,
+    ),
+    "reporter_dynamique": (
+        "A dynamic French journalist in his 30s. Voice projects confidence and passion for journalism. Slightly accelerated pace, varied intonation.",
+        1.0,
+        1.10,
+    ),
+    "reporter_sharp": (
+        "French journalist, sharp and confident. Voice has natural urgency. Speaks like someone who has all the facts and knows exactly how to present them for maximum impact.",
+        1.05,
+        1.10,
+    ),
 }
 
 
@@ -57,20 +75,32 @@ def _load_registry() -> list:
 
 def _save_registry(entries: list):
     VOICES_DIR.mkdir(parents=True, exist_ok=True)
-    REGISTRY_PATH.write_text(
-        json.dumps(entries, indent=2, ensure_ascii=False), encoding="utf-8")
+    REGISTRY_PATH.write_text(json.dumps(entries, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def register_voice(seed: int, preset: str, instruct: str, temperature: float,
-                    repetition_penalty: float, language: str,
-                    sample_path: str, duration: float) -> dict:
+def register_voice(
+    seed: int,
+    preset: str,
+    instruct: str,
+    temperature: float,
+    repetition_penalty: float,
+    language: str,
+    sample_path: str,
+    duration: float,
+) -> dict:
     entries = _load_registry()
     voice_id = f"{preset}_s{seed}"
     entry = {
-        "id": voice_id, "seed": seed, "preset": preset, "instruct": instruct,
-        "temperature": temperature, "repetition_penalty": repetition_penalty,
-        "language": language, "created": datetime.now().isoformat(timespec="seconds"),
-        "sample_path": sample_path, "duration": round(duration, 1),
+        "id": voice_id,
+        "seed": seed,
+        "preset": preset,
+        "instruct": instruct,
+        "temperature": temperature,
+        "repetition_penalty": repetition_penalty,
+        "language": language,
+        "created": datetime.now().isoformat(timespec="seconds"),
+        "sample_path": sample_path,
+        "duration": round(duration, 1),
     }
     existing = next((i for i, e in enumerate(entries) if e["id"] == voice_id), None)
     if existing is not None:
@@ -81,18 +111,29 @@ def register_voice(seed: int, preset: str, instruct: str, temperature: float,
     return entry
 
 
-def generate_sample(client: ComfyUIClient, text: str, preset: str,
-                    seed: int, language: str = "French") -> Path:
+def generate_sample(
+    client: ComfyUIClient, text: str, preset: str, seed: int, language: str = "French"
+) -> Path:
     SAMPLES_DIR.mkdir(parents=True, exist_ok=True)
     voice_id = f"{preset}_s{seed}"
 
     prompt = {
-        "1": {"class_type": "PipelineTTSQwen3", "inputs": {
-            "text": text, "voice_preset": preset, "language": language, "seed": seed,
-        }},
-        "2": {"class_type": "SaveAudio", "inputs": {
-            "audio": ["1", 0], "filename_prefix": f"voice_{voice_id}",
-        }},
+        "1": {
+            "class_type": "PipelineTTSQwen3",
+            "inputs": {
+                "text": text,
+                "voice_preset": preset,
+                "language": language,
+                "seed": seed,
+            },
+        },
+        "2": {
+            "class_type": "SaveAudio",
+            "inputs": {
+                "audio": ["1", 0],
+                "filename_prefix": f"voice_{voice_id}",
+            },
+        },
     }
     result = client.queue(prompt, timeout=120)
 
@@ -102,8 +143,10 @@ def generate_sample(client: ComfyUIClient, text: str, preset: str,
     except FileNotFoundError:
         # Cached result — find latest matching file
         from shared.comfyui_client import COMFYUI_OUTPUT
-        candidates = sorted(COMFYUI_OUTPUT.glob(f"voice_{voice_id}*"),
-                           key=lambda p: p.stat().st_mtime, reverse=True)
+
+        candidates = sorted(
+            COMFYUI_OUTPUT.glob(f"voice_{voice_id}*"), key=lambda p: p.stat().st_mtime, reverse=True
+        )
         if candidates:
             data, sr = sf.read(str(candidates[0]), dtype="float32")
             sf.write(str(wav_path), data, sr)
@@ -127,8 +170,9 @@ def parse_seeds(seeds_str: str) -> list[int]:
 
 def main():
     parser = argparse.ArgumentParser(description="Génération batch de voix Qwen3")
-    parser.add_argument("--preset", default="reporter_sharp",
-                        choices=list(_PRESETS.keys()) + ["custom"])
+    parser.add_argument(
+        "--preset", default="reporter_sharp", choices=list(_PRESETS.keys()) + ["custom"]
+    )
     parser.add_argument("--seeds", default="42-51")
     parser.add_argument("--text", default=DEFAULT_TEXT)
     parser.add_argument("--instruct", default="")
@@ -140,7 +184,9 @@ def main():
     global asset_registry
 
     seeds = parse_seeds(args.seeds)
-    instruct, temp, rep = _PRESETS.get(args.preset, (args.instruct, args.temperature, args.repetition_penalty))
+    instruct, temp, rep = _PRESETS.get(
+        args.preset, (args.instruct, args.temperature, args.repetition_penalty)
+    )
 
     print(f"Preset: {args.preset}, Seeds: {seeds}")
     print(f"{'=' * 60}")
@@ -156,8 +202,9 @@ def main():
         try:
             wav_path = generate_sample(client, args.text, args.preset, seed, args.language)
             info = sf.info(str(wav_path))
-            entry = register_voice(seed, args.preset, instruct, temp, rep,
-                                   args.language, str(wav_path), info.duration)
+            entry = register_voice(
+                seed, args.preset, instruct, temp, rep, args.language, str(wav_path), info.duration
+            )
             asset_registry.register_asset(
                 file_path=_rel(wav_path),
                 asset_type="voice_ref",

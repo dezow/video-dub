@@ -7,20 +7,20 @@ Usage (appelé en subprocess depuis echomimic.py) :
 Produit un fichier .npy par frame dans <pose_dir/>.
 Requires: .venv_echomimic (onnxruntime-gpu, decord, opencv)
 """
+
 from __future__ import annotations
 
 import argparse
-import os
 import sys
-import numpy as np
 from pathlib import Path
+
+import numpy as np
 
 # Ajouter EchoMimicV2 au path pour ses imports internes
 EMI_DIR = Path(__file__).resolve().parent / "EchoMimicV2"
 sys.path.insert(0, str(EMI_DIR))
 
 from src.models.dwpose.dwpose_detector import DWposeDetector
-from src.utils.img_utils import pils_from_video
 
 
 def extract_poses(
@@ -41,7 +41,7 @@ def extract_poses(
         print(f"[extract_poses] {len(existing)} poses déjà extraites, skip.")
         return
 
-    print(f"[extract_poses] Chargement DWPose…")
+    print("[extract_poses] Chargement DWPose…")
     detector = DWposeDetector(
         model_det=dwpose_det,
         model_pose=dwpose_pose,
@@ -50,6 +50,7 @@ def extract_poses(
 
     print(f"[extract_poses] Lecture vidéo : {video_path}")
     import decord
+
     vr = decord.VideoReader(video_path, ctx=decord.cpu(0))
     avg_fps = vr.get_avg_fps()
     stride = sample_stride * max(1, int(avg_fps / 24))
@@ -88,13 +89,15 @@ def extract_poses(
 
 def main():
     parser = argparse.ArgumentParser(description="Extraction de poses DWPose depuis une vidéo")
-    parser.add_argument("--video",       required=True, help="Vidéo source")
-    parser.add_argument("--output",      required=True, help="Dossier de sortie des .npy")
-    parser.add_argument("--dwpose-det",  required=True, help="Chemin yolox_l.onnx")
+    parser.add_argument("--video", required=True, help="Vidéo source")
+    parser.add_argument("--output", required=True, help="Dossier de sortie des .npy")
+    parser.add_argument("--dwpose-det", required=True, help="Chemin yolox_l.onnx")
     parser.add_argument("--dwpose-pose", required=True, help="Chemin dw-ll_ucoco_384.onnx")
-    parser.add_argument("--max-frames",  type=int, default=0, help="Limite frames (0=tout)")
-    parser.add_argument("--stride",      type=int, default=1)
-    parser.add_argument("--target-size", type=int, default=768, help="Model target resolution (default 768)")
+    parser.add_argument("--max-frames", type=int, default=0, help="Limite frames (0=tout)")
+    parser.add_argument("--stride", type=int, default=1)
+    parser.add_argument(
+        "--target-size", type=int, default=768, help="Model target resolution (default 768)"
+    )
     args = parser.parse_args()
 
     extract_poses(

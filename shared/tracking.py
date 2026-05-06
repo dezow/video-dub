@@ -28,6 +28,7 @@ Usage:
 
     save_tracking("fraise_vs_avocat", tracking)
 """
+
 import json
 from datetime import datetime
 from pathlib import Path
@@ -112,7 +113,11 @@ def update_verdict(
     # Clear other approvals/passables for this line+asset_type if selecting (only 1 selected per type)
     if verdict in ("approved", "passable"):
         for key in list(line_data.keys()):
-            if key.endswith(f"_{asset_type}") and key.startswith("verdict_") and line_data[key] in ("approved", "passable"):
+            if (
+                key.endswith(f"_{asset_type}")
+                and key.startswith("verdict_")
+                and line_data[key] in ("approved", "passable")
+            ):
                 line_data[key] = None
 
     if verdict:
@@ -129,16 +134,16 @@ def update_verdict(
     return tracking
 
 
-def get_verdict(tracking: dict, episode: str, line: int, variant: str,
-                asset_type: str = "image") -> str:
+def get_verdict(
+    tracking: dict, episode: str, line: int, variant: str, asset_type: str = "image"
+) -> str:
     """Get verdict for a specific line+variant+asset_type. Returns "approved", "rejected", or ""."""
     ep = tracking.get("episodes", {}).get(episode, {})
     line_data = ep.get("lines", {}).get(str(line), {})
     return line_data.get(f"verdict_{variant}_{asset_type}", "") or ""
 
 
-def get_selected_variant(tracking: dict, episode: str, line: int,
-                         asset_type: str = "image") -> str:
+def get_selected_variant(tracking: dict, episode: str, line: int, asset_type: str = "image") -> str:
     """Get selected variant for a line. Returns "A", "B", "C", or ""."""
     ep = tracking.get("episodes", {}).get(episode, {})
     line_data = ep.get("lines", {}).get(str(line), {})
@@ -162,8 +167,7 @@ def get_completion(tracking: dict, episode: str) -> dict:
             v == "approved" for k, v in line_data.items() if k.startswith("verdict_")
         )
         all_rejected = all(
-            v == "rejected" for k, v in line_data.items()
-            if k.startswith("verdict_") and v
+            v == "rejected" for k, v in line_data.items() if k.startswith("verdict_") and v
         ) and any(k.startswith("verdict_") for k in line_data)
 
         if has_approved:
@@ -230,14 +234,16 @@ def get_pending_fixes(tracking: dict, episode: str = "") -> list:
                     if len(parts) >= 3:
                         variant = parts[1]
                         asset_type = "_".join(parts[2:])
-                        fixes.append({
-                            "episode": ep_id,
-                            "line": int(line_key),
-                            "variant": variant,
-                            "asset_type": asset_type,
-                            "notes": line_data.get(f"{base}_notes", ""),
-                            "fix_action": line_data.get(f"{base}_fix_action", ""),
-                        })
+                        fixes.append(
+                            {
+                                "episode": ep_id,
+                                "line": int(line_key),
+                                "variant": variant,
+                                "asset_type": asset_type,
+                                "notes": line_data.get(f"{base}_notes", ""),
+                                "fix_action": line_data.get(f"{base}_fix_action", ""),
+                            }
+                        )
 
     return sorted(fixes, key=lambda f: (f["episode"], f["line"]))
 

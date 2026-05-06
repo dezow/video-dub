@@ -10,9 +10,9 @@ Usage CLI :
   python shared/blur_detect.py workspace/input/downloads/VIDEO.mp4
   python shared/blur_detect.py VIDEO.mp4 --margin 10 --samples 7 --debug
 """
+
 import argparse
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -54,9 +54,18 @@ def detect_blur_zones(
 
     # Extraire N frames via ffmpeg
     probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", video_path],
-        capture_output=True, text=True,
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            video_path,
+        ],
+        capture_output=True,
+        text=True,
     )
     duration = float(probe.stdout.strip()) if probe.returncode == 0 else 10.0
 
@@ -69,8 +78,19 @@ def detect_blur_zones(
         tmp = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
         tmp.close()
         subprocess.run(
-            ["ffmpeg", "-y", "-ss", f"{ts:.2f}", "-i", video_path,
-             "-frames:v", "1", "-q:v", "2", tmp.name],
+            [
+                "ffmpeg",
+                "-y",
+                "-ss",
+                f"{ts:.2f}",
+                "-i",
+                video_path,
+                "-frames:v",
+                "1",
+                "-q:v",
+                "2",
+                tmp.name,
+            ],
             capture_output=True,
         )
         img = cv2.imread(tmp.name, cv2.IMREAD_GRAYSCALE)
@@ -95,7 +115,7 @@ def detect_blur_zones(
         sharpness = np.zeros(n_bands)
         for i in range(n_bands):
             y_start = i * band_height
-            band = frame[y_start:y_start + band_height, :]
+            band = frame[y_start : y_start + band_height, :]
             laplacian = cv2.Laplacian(band, cv2.CV_64F)
             sharpness[i] = laplacian.var()
 
@@ -147,14 +167,19 @@ def main():
     parser.add_argument("--threshold", type=float, default=100.0)
     args = parser.parse_args()
 
-    result = detect_blur_zones(args.video, n_samples=args.samples,
-                               margin=args.margin, blur_threshold=args.threshold)
+    result = detect_blur_zones(
+        args.video, n_samples=args.samples, margin=args.margin, blur_threshold=args.threshold
+    )
 
     print(f"Vidéo : {args.video}")
     print(f"Dimensions : {result['width']}×{result['height']}")
     print(f"Zone flou haute  : y=0 → y={result['top_y']} ({result['blur_top_h']}px)")
-    print(f"Zone nette centre : y={result['top_y']} → y={result['bottom_y']} ({result['center_h']}px)")
-    print(f"Zone flou basse  : y={result['bottom_y']} → y={result['height']} ({result['blur_bottom_h']}px)")
+    print(
+        f"Zone nette centre : y={result['top_y']} → y={result['bottom_y']} ({result['center_h']}px)"
+    )
+    print(
+        f"Zone flou basse  : y={result['bottom_y']} → y={result['height']} ({result['blur_bottom_h']}px)"
+    )
 
 
 if __name__ == "__main__":

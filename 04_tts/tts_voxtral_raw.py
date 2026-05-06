@@ -20,6 +20,7 @@ Voix prédéfinies (20) :
   casual_male, casual_female, professional_male, professional_female, ...
   (voir https://huggingface.co/mistralai/Voxtral-4B-TTS-2603 pour la liste complète)
 """
+
 import argparse
 import io
 import os
@@ -41,8 +42,11 @@ MODEL_ID = "mistralai/Voxtral-4B-TTS-2603"
 def main():
     parser = argparse.ArgumentParser(description="Voxtral TTS 4B (subprocess)")
     parser.add_argument("--text", required=True, help="Texte à synthétiser")
-    parser.add_argument("--voice", default="casual_male",
-                        help="Voix prédéfinie (casual_male, etc.) ou chemin WAV de référence")
+    parser.add_argument(
+        "--voice",
+        default="casual_male",
+        help="Voix prédéfinie (casual_male, etc.) ou chemin WAV de référence",
+    )
     parser.add_argument("--language", default="fr", help="Code langue (fr, en, de, es...)")
     parser.add_argument("--output", required=True, help="Chemin WAV de sortie")
     parser.add_argument("--ref-audio", default="", help="Audio de référence pour adaptation vocale")
@@ -52,10 +56,13 @@ def main():
         print("[tts-voxtral] ERREUR : texte vide.", file=sys.stderr)
         sys.exit(1)
 
-    print(f"[tts-voxtral] voice={args.voice}, lang={args.language}, text={len(args.text)} chars", flush=True)
+    print(
+        f"[tts-voxtral] voice={args.voice}, lang={args.language}, text={len(args.text)} chars",
+        flush=True,
+    )
 
-    import soundfile as sf
     import numpy as np
+    import soundfile as sf
 
     try:
         from vllm import LLM, SamplingParams
@@ -133,6 +140,7 @@ def main():
             sys.exit(1)
 
     import gc
+
     gc.collect()
 
 

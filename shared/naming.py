@@ -13,10 +13,11 @@ RULES:
   - Speaker IDs are lowercase slugs: luna, kiwi, mango, pepper
   - ComfyUI inputs use seg_ prefix to avoid collisions
 """
+
 from pathlib import Path
 
-
 # ── Segment assets ──────────────────────────────────────────────────────
+
 
 def tts_audio(line: int, speaker: str) -> str:
     """TTS output audio: 000_luna.wav"""
@@ -60,6 +61,7 @@ def voice_ref(speaker: str) -> str:
 
 # ── ComfyUI input naming (avoids collisions between concurrent jobs) ──
 
+
 def comfyui_input_image(line: int) -> str:
     """Image copied to comfyui/input/: seg_000_img.png"""
     return f"seg_{line:03d}_img.png"
@@ -76,8 +78,7 @@ def comfyui_input_audio(line: int) -> str:
 LTX_VIDEO_SUFFIXES = ["_ltx_v4.mp4", "_ltx_v3.mp4", "_ltx_v2.mp4", "_ltx_hd.mp4", "_ltx.mp4"]
 
 
-def find_latest_version(directory: Path, line: int, speaker: str,
-                        suffix: str = "_ltx") -> tuple:
+def find_latest_version(directory: Path, line: int, speaker: str, suffix: str = "_ltx") -> tuple:
     """Find the highest-versioned file for a line.
 
     Returns (path, version_number) or (None, 0) if no versioned file exists.
@@ -103,8 +104,7 @@ def find_latest_version(directory: Path, line: int, speaker: str,
     return (best_path, best_version)
 
 
-def next_version(directory: Path, line: int, speaker: str,
-                 suffix: str = "_ltx") -> int:
+def next_version(directory: Path, line: int, speaker: str, suffix: str = "_ltx") -> int:
     """Return the next available version number for a line."""
     _, current = find_latest_version(directory, line, speaker, suffix)
     return max(current + 1, 1)

@@ -31,6 +31,7 @@ Usage :
 Sortie stdout :
   SAMPLE_RATE=24000
 """
+
 import argparse
 import os
 import sys
@@ -47,15 +48,15 @@ import soundfile as sf
 
 # Mapping préfixe voix → lang_code KPipeline
 _LANG_CODE = {
-    "a": "a",   # American English
-    "b": "b",   # British English
-    "f": "f",   # French
-    "e": "e",   # Spanish
-    "i": "i",   # Italian
-    "h": "h",   # Hindi
-    "j": "j",   # Japanese
-    "z": "z",   # Mandarin
-    "p": "p",   # Portuguese
+    "a": "a",  # American English
+    "b": "b",  # British English
+    "f": "f",  # French
+    "e": "e",  # Spanish
+    "i": "i",  # Italian
+    "h": "h",  # Hindi
+    "j": "j",  # Japanese
+    "z": "z",  # Mandarin
+    "p": "p",  # Portuguese
 }
 
 
@@ -66,9 +67,11 @@ def voice_to_lang_code(voice_id: str) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description="Kokoro TTS (subprocess)")
-    parser.add_argument("--text",   required=True, help="Texte à synthétiser")
-    parser.add_argument("--voice",  default="af_heart", help="ID voix Kokoro (ex: am_liam, ff_siwis)")
-    parser.add_argument("--speed",  type=float, default=1.0, help="Vitesse de parole (0.5–2.0)")
+    parser.add_argument("--text", required=True, help="Texte à synthétiser")
+    parser.add_argument(
+        "--voice", default="af_heart", help="ID voix Kokoro (ex: am_liam, ff_siwis)"
+    )
+    parser.add_argument("--speed", type=float, default=1.0, help="Vitesse de parole (0.5–2.0)")
     parser.add_argument("--output", required=True, help="Chemin WAV de sortie")
     args = parser.parse_args()
 
@@ -77,7 +80,10 @@ def main():
         sys.exit(1)
 
     lang_code = voice_to_lang_code(args.voice)
-    print(f"[tts-kokoro] voice={args.voice}, lang={lang_code}, speed={args.speed}, text={len(args.text)} chars", flush=True)
+    print(
+        f"[tts-kokoro] voice={args.voice}, lang={lang_code}, speed={args.speed}, text={len(args.text)} chars",
+        flush=True,
+    )
 
     from kokoro import KPipeline
 

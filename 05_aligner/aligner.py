@@ -27,22 +27,24 @@ Styles de sous-titres disponibles : tiktok | youtube | minimal | hormozi
 Dépendances :
   pip install -r requirements.txt
 """
+
 import argparse
 import gc
 import json
 import sys
 import uuid
 from pathlib import Path
-from typing import List
 
 import torch
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from shared.config import ASR_MODEL, COMPUTE_TYPE, HF_HOME_DIR, TORCH_HOME_DIR
 import os
-os.environ.setdefault("HF_HOME",    str(HF_HOME_DIR))
+
+from shared.config import ASR_MODEL, COMPUTE_TYPE, HF_HOME_DIR, TORCH_HOME_DIR
+
+os.environ.setdefault("HF_HOME", str(HF_HOME_DIR))
 os.environ.setdefault("TORCH_HOME", str(TORCH_HOME_DIR))
 
 from shared.models import AlignResult
@@ -65,141 +67,434 @@ HORMOZI_COLORS = ["&H0000FFFF&", "&H00FFFF00&", "&H0000FF00&", "&H00FF00FF&"]
 # Dictionnaire multidomaine ~300 entrées (anglais)
 _EMOJI_MAP = {
     # ── Mort / funéraires ──────────────────────────────────────────────────────
-    "funeral": "⚰️", "burial": "⚰️", "buried": "⚰️", "coffin": "⚰️",
-    "dead": "💀", "death": "💀", "die": "💀", "died": "💀", "dying": "💀",
-    "corpse": "💀", "cemetery": "🪦", "grave": "🪦", "tomb": "🪦",
-    "skull": "💀", "bones": "🦴", "ghost": "👻", "spirit": "👻",
-    "mourn": "😢", "mourning": "😢", "grief": "😢",
-
+    "funeral": "⚰️",
+    "burial": "⚰️",
+    "buried": "⚰️",
+    "coffin": "⚰️",
+    "dead": "💀",
+    "death": "💀",
+    "die": "💀",
+    "died": "💀",
+    "dying": "💀",
+    "corpse": "💀",
+    "cemetery": "🪦",
+    "grave": "🪦",
+    "tomb": "🪦",
+    "skull": "💀",
+    "bones": "🦴",
+    "ghost": "👻",
+    "spirit": "👻",
+    "mourn": "😢",
+    "mourning": "😢",
+    "grief": "😢",
     # ── Émotions positives ────────────────────────────────────────────────────
-    "happy": "😊", "happiness": "😊", "joy": "😊", "joyful": "😊",
-    "love": "❤️", "heart": "❤️", "loved": "❤️", "loving": "❤️",
-    "smile": "😄", "smiling": "😄", "laugh": "😂", "laughing": "😂",
-    "funny": "😂", "fun": "😄", "excited": "🤩", "excitement": "🤩",
-    "amazing": "🤩", "incredible": "😱", "awesome": "🔥", "fantastic": "🌟",
-    "wonderful": "✨", "beautiful": "😍", "gorgeous": "😍",
-    "celebrate": "🎉", "celebration": "🎉", "party": "🎉",
-    "congratulations": "🎊", "birthday": "🎂",
-
+    "happy": "😊",
+    "happiness": "😊",
+    "joy": "😊",
+    "joyful": "😊",
+    "love": "❤️",
+    "heart": "❤️",
+    "loved": "❤️",
+    "loving": "❤️",
+    "smile": "😄",
+    "smiling": "😄",
+    "laugh": "😂",
+    "laughing": "😂",
+    "funny": "😂",
+    "fun": "😄",
+    "excited": "🤩",
+    "excitement": "🤩",
+    "amazing": "🤩",
+    "incredible": "😱",
+    "awesome": "🔥",
+    "fantastic": "🌟",
+    "wonderful": "✨",
+    "beautiful": "😍",
+    "gorgeous": "😍",
+    "celebrate": "🎉",
+    "celebration": "🎉",
+    "party": "🎉",
+    "congratulations": "🎊",
+    "birthday": "🎂",
     # ── Émotions négatives ────────────────────────────────────────────────────
-    "sad": "😢", "cry": "😢", "crying": "😢", "tear": "😢", "tears": "😢",
-    "angry": "😡", "anger": "😡", "rage": "😡", "furious": "😡",
-    "fear": "😨", "scared": "😨", "terrified": "😨", "horror": "😱",
-    "shocked": "😱", "shocking": "😱", "unbelievable": "😱",
-    "disappointed": "😞", "disappointment": "😞",
-    "pain": "😣", "painful": "😣", "suffer": "😣", "suffering": "😣",
-    "stress": "😰", "stressed": "😰", "anxiety": "😰", "worried": "😰",
-
+    "sad": "😢",
+    "cry": "😢",
+    "crying": "😢",
+    "tear": "😢",
+    "tears": "😢",
+    "angry": "😡",
+    "anger": "😡",
+    "rage": "😡",
+    "furious": "😡",
+    "fear": "😨",
+    "scared": "😨",
+    "terrified": "😨",
+    "horror": "😱",
+    "shocked": "😱",
+    "shocking": "😱",
+    "unbelievable": "😱",
+    "disappointed": "😞",
+    "disappointment": "😞",
+    "pain": "😣",
+    "painful": "😣",
+    "suffer": "😣",
+    "suffering": "😣",
+    "stress": "😰",
+    "stressed": "😰",
+    "anxiety": "😰",
+    "worried": "😰",
     # ── Corps / santé ─────────────────────────────────────────────────────────
-    "heart": "❤️", "brain": "🧠", "blood": "🩸", "muscle": "💪",
-    "eye": "👁️", "eyes": "👀", "ear": "👂", "nose": "👃", "mouth": "👄",
-    "hand": "✋", "hands": "🙌", "bone": "🦴", "tooth": "🦷",
-    "sick": "🤒", "illness": "🤒", "disease": "🤒", "fever": "🌡️",
-    "hospital": "🏥", "doctor": "👨‍⚕️", "medicine": "💊", "drug": "💊",
-    "vaccine": "💉", "injection": "💉", "surgery": "🔪", "heal": "🩹",
-    "healthy": "💪", "health": "💪", "strong": "💪", "strength": "💪",
-    "weak": "😓", "tired": "😴", "sleep": "😴", "rest": "😴",
-
+    "heart": "❤️",
+    "brain": "🧠",
+    "blood": "🩸",
+    "muscle": "💪",
+    "eye": "👁️",
+    "eyes": "👀",
+    "ear": "👂",
+    "nose": "👃",
+    "mouth": "👄",
+    "hand": "✋",
+    "hands": "🙌",
+    "bone": "🦴",
+    "tooth": "🦷",
+    "sick": "🤒",
+    "illness": "🤒",
+    "disease": "🤒",
+    "fever": "🌡️",
+    "hospital": "🏥",
+    "doctor": "👨‍⚕️",
+    "medicine": "💊",
+    "drug": "💊",
+    "vaccine": "💉",
+    "injection": "💉",
+    "surgery": "🔪",
+    "heal": "🩹",
+    "healthy": "💪",
+    "health": "💪",
+    "strong": "💪",
+    "strength": "💪",
+    "weak": "😓",
+    "tired": "😴",
+    "sleep": "😴",
+    "rest": "😴",
     # ── Nature / environnement ────────────────────────────────────────────────
-    "fire": "🔥", "burn": "🔥", "burning": "🔥", "flame": "🔥", "hot": "🔥",
-    "water": "💧", "rain": "🌧️", "flood": "🌊", "wave": "🌊",
-    "sea": "🌊", "ocean": "🌊", "river": "🏞️", "lake": "🏞️",
-    "earth": "🌍", "world": "🌍", "planet": "🌍", "globe": "🌍",
-    "mountain": "⛰️", "forest": "🌲", "tree": "🌳", "flower": "🌸",
-    "sun": "☀️", "moon": "🌙", "star": "⭐", "sky": "🌤️",
-    "wind": "💨", "storm": "⛈️", "snow": "❄️", "ice": "🧊",
-    "cold": "🥶", "freeze": "🥶", "dark": "🌑", "darkness": "🌑",
-    "light": "💡", "bright": "☀️", "earthquake": "💥", "volcano": "🌋",
-
+    "fire": "🔥",
+    "burn": "🔥",
+    "burning": "🔥",
+    "flame": "🔥",
+    "hot": "🔥",
+    "water": "💧",
+    "rain": "🌧️",
+    "flood": "🌊",
+    "wave": "🌊",
+    "sea": "🌊",
+    "ocean": "🌊",
+    "river": "🏞️",
+    "lake": "🏞️",
+    "earth": "🌍",
+    "world": "🌍",
+    "planet": "🌍",
+    "globe": "🌍",
+    "mountain": "⛰️",
+    "forest": "🌲",
+    "tree": "🌳",
+    "flower": "🌸",
+    "sun": "☀️",
+    "moon": "🌙",
+    "star": "⭐",
+    "sky": "🌤️",
+    "wind": "💨",
+    "storm": "⛈️",
+    "snow": "❄️",
+    "ice": "🧊",
+    "cold": "🥶",
+    "freeze": "🥶",
+    "dark": "🌑",
+    "darkness": "🌑",
+    "light": "💡",
+    "bright": "☀️",
+    "earthquake": "💥",
+    "volcano": "🌋",
     # ── Animaux ───────────────────────────────────────────────────────────────
-    "animal": "🐾", "dog": "🐶", "cat": "🐱", "lion": "🦁", "tiger": "🐯",
-    "bear": "🐻", "wolf": "🐺", "horse": "🐴", "cow": "🐮", "pig": "🐷",
-    "bird": "🐦", "eagle": "🦅", "snake": "🐍", "fish": "🐟", "shark": "🦈",
-    "whale": "🐋", "elephant": "🐘", "monkey": "🐒", "spider": "🕷️",
-    "bee": "🐝", "butterfly": "🦋", "dragon": "🐉",
-
+    "animal": "🐾",
+    "dog": "🐶",
+    "cat": "🐱",
+    "lion": "🦁",
+    "tiger": "🐯",
+    "bear": "🐻",
+    "wolf": "🐺",
+    "horse": "🐴",
+    "cow": "🐮",
+    "pig": "🐷",
+    "bird": "🐦",
+    "eagle": "🦅",
+    "snake": "🐍",
+    "fish": "🐟",
+    "shark": "🦈",
+    "whale": "🐋",
+    "elephant": "🐘",
+    "monkey": "🐒",
+    "spider": "🕷️",
+    "bee": "🐝",
+    "butterfly": "🦋",
+    "dragon": "🐉",
     # ── Argent / économie ─────────────────────────────────────────────────────
-    "money": "💰", "cash": "💵", "rich": "💰", "wealthy": "💰",
-    "poor": "😔", "poverty": "😔", "billion": "💰", "million": "💰",
-    "gold": "🥇", "silver": "🥈", "treasure": "💎", "diamond": "💎",
-    "invest": "📈", "investment": "📈", "profit": "📈", "loss": "📉",
-    "bank": "🏦", "tax": "💸", "price": "🏷️", "expensive": "💸",
-    "cheap": "🎯", "sell": "🛒", "buy": "🛍️", "market": "📊",
-    "economy": "📊", "business": "💼", "company": "🏢", "job": "💼",
-
+    "money": "💰",
+    "cash": "💵",
+    "rich": "💰",
+    "wealthy": "💰",
+    "poor": "😔",
+    "poverty": "😔",
+    "billion": "💰",
+    "million": "💰",
+    "gold": "🥇",
+    "silver": "🥈",
+    "treasure": "💎",
+    "diamond": "💎",
+    "invest": "📈",
+    "investment": "📈",
+    "profit": "📈",
+    "loss": "📉",
+    "bank": "🏦",
+    "tax": "💸",
+    "price": "🏷️",
+    "expensive": "💸",
+    "cheap": "🎯",
+    "sell": "🛒",
+    "buy": "🛍️",
+    "market": "📊",
+    "economy": "📊",
+    "business": "💼",
+    "company": "🏢",
+    "job": "💼",
     # ── Technologie / machines ────────────────────────────────────────────────
-    "machine": "⚙️", "engine": "⚙️", "robot": "🤖", "computer": "💻",
-    "phone": "📱", "internet": "🌐", "data": "💾", "code": "💻",
-    "technology": "⚙️", "tech": "⚙️", "factory": "🏭", "oil": "🛢️",
-    "gas": "💨", "fuel": "⛽", "energy": "⚡", "electric": "⚡",
-    "nuclear": "☢️", "chemical": "⚗️", "reactor": "⚗️", "laboratory": "🔬",
-    "science": "🔬", "experiment": "🔬", "discover": "🔍", "invention": "💡",
-    "rocket": "🚀", "satellite": "🛰️", "drone": "🚁", "car": "🚗",
-    "train": "🚂", "plane": "✈️", "ship": "🚢", "submarine": "🤿",
-    "explosion": "💥", "bomb": "💣", "weapon": "⚔️",
-
+    "machine": "⚙️",
+    "engine": "⚙️",
+    "robot": "🤖",
+    "computer": "💻",
+    "phone": "📱",
+    "internet": "🌐",
+    "data": "💾",
+    "code": "💻",
+    "technology": "⚙️",
+    "tech": "⚙️",
+    "factory": "🏭",
+    "oil": "🛢️",
+    "gas": "💨",
+    "fuel": "⛽",
+    "energy": "⚡",
+    "electric": "⚡",
+    "nuclear": "☢️",
+    "chemical": "⚗️",
+    "reactor": "⚗️",
+    "laboratory": "🔬",
+    "science": "🔬",
+    "experiment": "🔬",
+    "discover": "🔍",
+    "invention": "💡",
+    "rocket": "🚀",
+    "satellite": "🛰️",
+    "drone": "🚁",
+    "car": "🚗",
+    "train": "🚂",
+    "plane": "✈️",
+    "ship": "🚢",
+    "submarine": "🤿",
+    "explosion": "💥",
+    "bomb": "💣",
+    "weapon": "⚔️",
     # ── Nourriture / boisson ──────────────────────────────────────────────────
-    "food": "🍽️", "eat": "🍽️", "eating": "🍽️", "meal": "🍽️",
-    "hungry": "😋", "hunger": "😋", "cook": "👨‍🍳", "recipe": "👨‍🍳",
-    "pizza": "🍕", "burger": "🍔", "bread": "🍞", "rice": "🍚",
-    "fruit": "🍎", "vegetable": "🥦", "meat": "🥩", "fish": "🐟",
-    "drink": "🥤", "water": "💧", "wine": "🍷", "beer": "🍺",
-    "coffee": "☕", "tea": "🍵", "sugar": "🍭", "chocolate": "🍫",
-    "cake": "🎂", "sweet": "🍭", "poison": "☠️",
-
+    "food": "🍽️",
+    "eat": "🍽️",
+    "eating": "🍽️",
+    "meal": "🍽️",
+    "hungry": "😋",
+    "hunger": "😋",
+    "cook": "👨‍🍳",
+    "recipe": "👨‍🍳",
+    "pizza": "🍕",
+    "burger": "🍔",
+    "bread": "🍞",
+    "rice": "🍚",
+    "fruit": "🍎",
+    "vegetable": "🥦",
+    "meat": "🥩",
+    "fish": "🐟",
+    "drink": "🥤",
+    "water": "💧",
+    "wine": "🍷",
+    "beer": "🍺",
+    "coffee": "☕",
+    "tea": "🍵",
+    "sugar": "🍭",
+    "chocolate": "🍫",
+    "cake": "🎂",
+    "sweet": "🍭",
+    "poison": "☠️",
     # ── Famille / relations ───────────────────────────────────────────────────
-    "family": "👨‍👩‍👧‍👦", "mother": "👩", "father": "👨", "child": "👶",
-    "baby": "👶", "son": "👦", "daughter": "👧", "brother": "👦",
-    "sister": "👧", "friend": "🤝", "enemy": "⚔️", "marriage": "💍",
-    "wedding": "💒", "divorce": "💔", "kiss": "💋", "hug": "🤗",
-    "alone": "😔", "lonely": "😔", "community": "👥", "society": "👥",
-
+    "family": "👨‍👩‍👧‍👦",
+    "mother": "👩",
+    "father": "👨",
+    "child": "👶",
+    "baby": "👶",
+    "son": "👦",
+    "daughter": "👧",
+    "brother": "👦",
+    "sister": "👧",
+    "friend": "🤝",
+    "enemy": "⚔️",
+    "marriage": "💍",
+    "wedding": "💒",
+    "divorce": "💔",
+    "kiss": "💋",
+    "hug": "🤗",
+    "alone": "😔",
+    "lonely": "😔",
+    "community": "👥",
+    "society": "👥",
     # ── Sport / compétition ───────────────────────────────────────────────────
-    "win": "🏆", "winner": "🏆", "champion": "🏆", "victory": "🏆",
-    "lose": "😞", "failure": "😞", "defeat": "😞",
-    "sport": "⚽", "game": "🎮", "play": "🎮", "race": "🏎️",
-    "run": "🏃", "running": "🏃", "jump": "🦘", "fight": "🥊",
-    "ball": "⚽", "goal": "🥅", "record": "🏅", "medal": "🏅",
-
+    "win": "🏆",
+    "winner": "🏆",
+    "champion": "🏆",
+    "victory": "🏆",
+    "lose": "😞",
+    "failure": "😞",
+    "defeat": "😞",
+    "sport": "⚽",
+    "game": "🎮",
+    "play": "🎮",
+    "race": "🏎️",
+    "run": "🏃",
+    "running": "🏃",
+    "jump": "🦘",
+    "fight": "🥊",
+    "ball": "⚽",
+    "goal": "🥅",
+    "record": "🏅",
+    "medal": "🏅",
     # ── Guerre / conflits ─────────────────────────────────────────────────────
-    "war": "⚔️", "battle": "⚔️", "attack": "💥", "destroy": "💥",
-    "kill": "💀", "murder": "💀", "crime": "🚨", "prison": "🔒",
-    "arrest": "🚨", "police": "👮", "army": "🪖", "soldier": "🪖",
-    "gun": "🔫", "blood": "🩸", "violence": "💥",
-
+    "war": "⚔️",
+    "battle": "⚔️",
+    "attack": "💥",
+    "destroy": "💥",
+    "kill": "💀",
+    "murder": "💀",
+    "crime": "🚨",
+    "prison": "🔒",
+    "arrest": "🚨",
+    "police": "👮",
+    "army": "🪖",
+    "soldier": "🪖",
+    "gun": "🔫",
+    "blood": "🩸",
+    "violence": "💥",
     # ── Culture / art ─────────────────────────────────────────────────────────
-    "music": "🎵", "song": "🎵", "sing": "🎤", "dance": "💃",
-    "movie": "🎬", "film": "🎬", "book": "📚", "read": "📖",
-    "art": "🎨", "paint": "🎨", "photo": "📷", "camera": "📷",
-    "theater": "🎭", "tradition": "🏛️", "traditional": "🏛️",
-    "history": "📜", "ancient": "🏛️", "religion": "🙏", "god": "🙏",
-    "pray": "🙏", "church": "⛪", "temple": "🛕", "mosque": "🕌",
-
+    "music": "🎵",
+    "song": "🎵",
+    "sing": "🎤",
+    "dance": "💃",
+    "movie": "🎬",
+    "film": "🎬",
+    "book": "📚",
+    "read": "📖",
+    "art": "🎨",
+    "paint": "🎨",
+    "photo": "📷",
+    "camera": "📷",
+    "theater": "🎭",
+    "tradition": "🏛️",
+    "traditional": "🏛️",
+    "history": "📜",
+    "ancient": "🏛️",
+    "religion": "🙏",
+    "god": "🙏",
+    "pray": "🙏",
+    "church": "⛪",
+    "temple": "🛕",
+    "mosque": "🕌",
     # ── Temps / chiffres ──────────────────────────────────────────────────────
-    "first": "1️⃣", "second": "2️⃣", "third": "3️⃣", "fourth": "4️⃣",
-    "five": "5️⃣", "hundred": "💯", "thousand": "🔢", "million": "💰",
-    "old": "👴", "ancient": "🏛️", "new": "✨", "young": "🧒",
-    "fast": "⚡", "quick": "⚡", "slow": "🐌", "time": "⏰",
-    "years": "📅", "century": "📜", "future": "🚀", "past": "⏳",
-
+    "first": "1️⃣",
+    "second": "2️⃣",
+    "third": "3️⃣",
+    "fourth": "4️⃣",
+    "five": "5️⃣",
+    "hundred": "💯",
+    "thousand": "🔢",
+    "million": "💰",
+    "old": "👴",
+    "ancient": "🏛️",
+    "new": "✨",
+    "young": "🧒",
+    "fast": "⚡",
+    "quick": "⚡",
+    "slow": "🐌",
+    "time": "⏰",
+    "years": "📅",
+    "century": "📜",
+    "future": "🚀",
+    "past": "⏳",
     # ── Actions marquantes ────────────────────────────────────────────────────
-    "build": "🏗️", "create": "✨", "destroy": "💥", "break": "💥",
-    "discover": "🔍", "find": "🔍", "lost": "😕", "search": "🔍",
-    "travel": "✈️", "journey": "🗺️", "escape": "🏃", "trap": "🪤",
-    "rescue": "🦸", "protect": "🛡️", "save": "🦸", "help": "🤝",
-    "steal": "🤏", "hide": "🙈", "secret": "🤫", "lie": "🤥",
-    "truth": "✅", "justice": "⚖️", "freedom": "🕊️", "power": "⚡",
-    "control": "🎛️", "change": "🔄", "revolution": "🌀", "grow": "📈",
-    "fall": "📉", "rise": "📈", "collapse": "💥", "survive": "🙌",
-
+    "build": "🏗️",
+    "create": "✨",
+    "destroy": "💥",
+    "break": "💥",
+    "discover": "🔍",
+    "find": "🔍",
+    "lost": "😕",
+    "search": "🔍",
+    "travel": "✈️",
+    "journey": "🗺️",
+    "escape": "🏃",
+    "trap": "🪤",
+    "rescue": "🦸",
+    "protect": "🛡️",
+    "save": "🦸",
+    "help": "🤝",
+    "steal": "🤏",
+    "hide": "🙈",
+    "secret": "🤫",
+    "lie": "🤥",
+    "truth": "✅",
+    "justice": "⚖️",
+    "freedom": "🕊️",
+    "power": "⚡",
+    "control": "🎛️",
+    "change": "🔄",
+    "revolution": "🌀",
+    "grow": "📈",
+    "fall": "📉",
+    "rise": "📈",
+    "collapse": "💥",
+    "survive": "🙌",
     # ── Divers ────────────────────────────────────────────────────────────────
-    "good": "👍", "great": "👍", "bad": "👎", "best": "🏆",
-    "worst": "👎", "important": "❗", "dangerous": "⚠️", "safe": "✅",
-    "mystery": "🔮", "magic": "✨", "impossible": "🤯", "challenge": "💪",
-    "difficult": "💪", "easy": "👌", "perfect": "💯", "success": "🎯",
-    "accept": "✅", "refuse": "❌", "true": "✅", "false": "❌",
-    "number": "🔢", "problem": "🚨", "solution": "💡", "question": "❓",
-    "answer": "✅", "idea": "💡", "plan": "📋", "dream": "💭",
+    "good": "👍",
+    "great": "👍",
+    "bad": "👎",
+    "best": "🏆",
+    "worst": "👎",
+    "important": "❗",
+    "dangerous": "⚠️",
+    "safe": "✅",
+    "mystery": "🔮",
+    "magic": "✨",
+    "impossible": "🤯",
+    "challenge": "💪",
+    "difficult": "💪",
+    "easy": "👌",
+    "perfect": "💯",
+    "success": "🎯",
+    "accept": "✅",
+    "refuse": "❌",
+    "true": "✅",
+    "false": "❌",
+    "number": "🔢",
+    "problem": "🚨",
+    "solution": "💡",
+    "question": "❓",
+    "answer": "✅",
+    "idea": "💡",
+    "plan": "📋",
+    "dream": "💭",
 }
 
 
@@ -230,9 +525,8 @@ def _collect_emoji_events(
     une présence régulière quand le dictionnaire est large.
     """
     events = []
-    last_t  = -min_gap_seconds   # force l'acceptation du 1er emoji éligible
-    chunks  = [all_words[i : i + words_per_chunk]
-               for i in range(0, len(all_words), words_per_chunk)]
+    last_t = -min_gap_seconds  # force l'acceptation du 1er emoji éligible
+    chunks = [all_words[i : i + words_per_chunk] for i in range(0, len(all_words), words_per_chunk)]
 
     for chunk in chunks:
         if len(events) >= max_count:
@@ -242,13 +536,16 @@ def _collect_emoji_events(
             continue
         t_start = chunk[0].start
         if t_start - last_t >= min_gap_seconds:
-            events.append({
-                "emoji": emoji,
-                "start": round(t_start,       3),
-                "end":   round(chunk[-1].end, 3),
-            })
+            events.append(
+                {
+                    "emoji": emoji,
+                    "start": round(t_start, 3),
+                    "end": round(chunk[-1].end, 3),
+                }
+            )
             last_t = t_start
     return events
+
 
 ASS_STYLES = {
     "tiktok": (
@@ -273,6 +570,7 @@ def get_model(model_name: str = ASR_MODEL):
     global _model
     if _model is None:
         from faster_whisper import WhisperModel
+
         cache = str(REPO_ROOT / "workspace" / ".cache" / "whisper")
         print(f"[aligner] Chargement faster-whisper {model_name} sur {DEVICE}…")
         _model = WhisperModel(
@@ -287,19 +585,19 @@ def get_model(model_name: str = ASR_MODEL):
 
 def _ts_to_ass(seconds: float) -> str:
     """Convertit un nombre de secondes en timestamp ASS H:MM:SS.cc"""
-    h  = int(seconds // 3600)
-    m  = int((seconds % 3600) // 60)
-    s  = int(seconds % 60)
+    h = int(seconds // 3600)
+    m = int((seconds % 3600) // 60)
+    s = int(seconds % 60)
     cs = int((seconds % 1) * 100)
     return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
 
 
 def _ts_to_srt(seconds: float) -> str:
     """Convertit un nombre de secondes en timestamp SRT HH:MM:SS,mmm"""
-    h   = int(seconds // 3600)
-    m   = int((seconds % 3600) // 60)
-    s   = int(seconds % 60)
-    ms  = int((seconds % 1) * 1000)
+    h = int(seconds // 3600)
+    m = int((seconds % 3600) // 60)
+    s = int(seconds % 60)
+    ms = int((seconds % 1) * 1000)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
@@ -325,8 +623,8 @@ def _segments_to_ass(segments: list, style: str = "tiktok") -> str:
     ]
     for seg in segments:
         start = _ts_to_ass(seg["start"])
-        end   = _ts_to_ass(seg["end"])
-        text  = seg["text"].replace("\n", "\\N")
+        end = _ts_to_ass(seg["end"])
+        text = seg["text"].replace("\n", "\\N")
         lines.append(f"Dialogue: 0,{start},{end},Default,,0,0,0,,{text}")
     return "\n".join(lines)
 
@@ -336,7 +634,7 @@ def _segments_to_srt(segments: list) -> str:
     blocks = []
     for i, seg in enumerate(segments, 1):
         start = _ts_to_srt(seg["start"])
-        end   = _ts_to_srt(seg["end"])
+        end = _ts_to_srt(seg["end"])
         blocks.append(f"{i}\n{start} --> {end}\n{seg['text']}\n")
     return "\n".join(blocks)
 
@@ -393,13 +691,12 @@ def _words_to_hormozi_ass(
     ]
     events = []
 
-    chunks = [all_words[i : i + words_per_chunk]
-              for i in range(0, len(all_words), words_per_chunk)]
+    chunks = [all_words[i : i + words_per_chunk] for i in range(0, len(all_words), words_per_chunk)]
 
     for chunk_idx, chunk in enumerate(chunks):
-        color    = colors[chunk_idx % len(colors)]
+        color = colors[chunk_idx % len(colors)]
         # Every 3rd chunk uses "box" style: black text + thick colored outline
-        use_box  = (chunk_idx % 3 == 2)
+        use_box = chunk_idx % 3 == 2
 
         for word_pos, word in enumerate(chunk):
             t_start = word.start
@@ -444,8 +741,7 @@ def _words_to_hormozi_ass(
             # (emoji rendus séparément via emojis.json + overlay FFmpeg/Twemoji SVG)
 
             events.append(
-                f"Dialogue: 0,{_ts_to_ass(t_start)},{_ts_to_ass(t_end)},"
-                f"Default,,0,0,0,,{line}"
+                f"Dialogue: 0,{_ts_to_ass(t_start)},{_ts_to_ass(t_end)},Default,,0,0,0,,{line}"
             )
 
     return "\n".join(header + events)
@@ -501,13 +797,13 @@ def align(
     AlignResult avec chemins ASS, SRT et emojis.json
     """
     audio_path = Path(audio_path).resolve()
-    text_path  = Path(text_path).resolve()
+    text_path = Path(text_path).resolve()
 
     for p in [audio_path, text_path]:
         if not p.exists():
             raise FileNotFoundError(f"Fichier introuvable : {p}")
 
-    with open(text_path, "r", encoding="utf-8") as f:
+    with open(text_path, encoding="utf-8") as f:
         source_segments = json.load(f)
 
     # Texte complet pour l'alignement forcé
@@ -529,11 +825,13 @@ def align(
     aligned_segments = []
     all_words = []
     for seg in segments_iter:
-        aligned_segments.append({
-            "text":  seg.text.strip(),
-            "start": seg.start,
-            "end":   seg.end,
-        })
+        aligned_segments.append(
+            {
+                "text": seg.text.strip(),
+                "start": seg.start,
+                "end": seg.end,
+            }
+        )
         if seg.words:
             all_words.extend(seg.words)
 
@@ -545,15 +843,17 @@ def align(
     # les mots exacts de source_segments, en distribuant proportionnellement
     # les N mots traduits sur les M timings Whisper (N ≠ M après TTS).
     from types import SimpleNamespace as _W  # struct léger avec .word/.start/.end
-    corrected_words = []   # liste plate → ASS + emojis (même interface que all_words)
-    vw_seg_words    = []   # liste de listes → videowizard_segments.json
+
+    corrected_words = []  # liste plate → ASS + emojis (même interface que all_words)
+    vw_seg_words = []  # liste de listes → videowizard_segments.json
 
     n_segs = min(len(source_segments), len(aligned_segments))
     for i in range(n_segs):
         src = source_segments[i]
         aln = aligned_segments[i]
-        ws_words    = [w for w in all_words
-                       if w.start >= aln["start"] - 0.05 and w.end <= aln["end"] + 0.05]
+        ws_words = [
+            w for w in all_words if w.start >= aln["start"] - 0.05 and w.end <= aln["end"] + 0.05
+        ]
         trans_words = src["text"].split()
 
         if not trans_words:
@@ -564,16 +864,14 @@ def align(
         if ws_words:
             m = len(ws_words)
             for j, tw in enumerate(trans_words):
-                w0 = max(0, min(int(j       / len(trans_words) * m),     m - 1))
+                w0 = max(0, min(int(j / len(trans_words) * m), m - 1))
                 w1 = max(w0, min(int((j + 1) / len(trans_words) * m) - 1, m - 1))
                 seg_corr.append(_W(word=tw, start=ws_words[w0].start, end=ws_words[w1].end))
         else:
             dur = aln["end"] - aln["start"]
-            n   = len(trans_words)
+            n = len(trans_words)
             seg_corr = [
-                _W(word=tw,
-                   start=aln["start"] + j / n * dur,
-                   end=aln["start"] + (j + 1) / n * dur)
+                _W(word=tw, start=aln["start"] + j / n * dur, end=aln["start"] + (j + 1) / n * dur)
                 for j, tw in enumerate(trans_words)
             ]
 
@@ -607,11 +905,13 @@ def align(
     # Limité à n_segs pour ignorer les segments Whisper sans correspondance traduite
     srt_segments = []
     for i in range(n_segs):
-        srt_segments.append({
-            "text":  source_segments[i]["text"],
-            "start": aligned_segments[i]["start"],
-            "end":   aligned_segments[i]["end"],
-        })
+        srt_segments.append(
+            {
+                "text": source_segments[i]["text"],
+                "start": aligned_segments[i]["start"],
+                "end": aligned_segments[i]["end"],
+            }
+        )
     with open(srt_path, "w", encoding="utf-8") as f:
         f.write(_segments_to_srt(srt_segments))
 
@@ -619,7 +919,8 @@ def align(
     emojis_path = job_dir / "emojis.json"
     emoji_events = (
         _collect_emoji_events(
-            corrected_words, words_per_chunk,
+            corrected_words,
+            words_per_chunk,
             max_count=emoji_max_count,
             min_gap_seconds=emoji_min_gap,
         )
@@ -638,13 +939,15 @@ def align(
             {"word": w.word, "start": round(w.start, 3), "end": round(w.end, 3)}
             for w in vw_seg_words[i]
         ]
-        vw_segments.append({
-            "id":    i + 1,
-            "start": round(aln["start"], 3),
-            "end":   round(aln["end"],   3),
-            "text":  src["text"],
-            "words": seg_words,
-        })
+        vw_segments.append(
+            {
+                "id": i + 1,
+                "start": round(aln["start"], 3),
+                "end": round(aln["end"], 3),
+                "text": src["text"],
+                "words": seg_words,
+            }
+        )
 
     vw_path = job_dir / "videowizard_segments.json"
     with open(vw_path, "w", encoding="utf-8") as f:
@@ -668,13 +971,16 @@ def align(
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
+
 def main():
     parser = argparse.ArgumentParser(description="Brique 5 — Alignement + sous-titres")
-    parser.add_argument("--audio",  required=True)
-    parser.add_argument("--text",   required=True, help="JSON traduction")
-    parser.add_argument("--lang",   default="en",  help="Langue cible ISO 639-1")
-    parser.add_argument("--style",  default="hormozi", choices=["tiktok", "youtube", "minimal", "hormozi"])
-    parser.add_argument("--model",  default=ASR_MODEL)
+    parser.add_argument("--audio", required=True)
+    parser.add_argument("--text", required=True, help="JSON traduction")
+    parser.add_argument("--lang", default="en", help="Langue cible ISO 639-1")
+    parser.add_argument(
+        "--style", default="hormozi", choices=["tiktok", "youtube", "minimal", "hormozi"]
+    )
+    parser.add_argument("--model", default=ASR_MODEL)
     parser.add_argument("--job-id", default=None)
     args = parser.parse_args()
 

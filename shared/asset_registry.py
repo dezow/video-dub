@@ -57,8 +57,9 @@ Usage:
     # Get the history of a file (all versions)
     history = registry.get_file_history("segments/s01e01/scene_01.png")
 """
-import json
+
 import hashlib
+import json
 from datetime import datetime
 from pathlib import Path
 
@@ -154,8 +155,7 @@ class AssetRegistry:
     def get_assets_for_line(self, episode: str, line: int) -> list:
         """Get all assets associated with a specific line."""
         return [
-            a for a in self.data["assets"]
-            if a.get("episode") == episode and a.get("line") == line
+            a for a in self.data["assets"] if a.get("episode") == episode and a.get("line") == line
         ]
 
     def get_assets_by_type(self, asset_type: str, episode: str = "") -> list:
@@ -167,10 +167,7 @@ class AssetRegistry:
 
     def get_file_history(self, file_path: str) -> list:
         """Get all registry entries for a specific file path (all versions)."""
-        return [
-            a for a in self.data["assets"]
-            if a.get("file_path") == file_path
-        ]
+        return [a for a in self.data["assets"] if a.get("file_path") == file_path]
 
     def get_latest(self, file_path: str) -> dict:
         """Get the most recent registry entry for a file."""

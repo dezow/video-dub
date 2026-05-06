@@ -1,4 +1,5 @@
 """Tests for shared.exceptions — hierarchy + selective catching."""
+
 import pytest
 
 from shared.exceptions import (
@@ -20,10 +21,16 @@ from shared.exceptions import (
 def test_all_inherit_from_video_dub_error():
     """Catching VideoDubError must catch every project-specific error."""
     for cls in [
-        LineageError, AssetNotFoundError, ScriptValidationError,
-        ComfyUIError, ComfyUITimeoutError, ComfyUIExecutionError,
-        LTXError, LTXTruncationError,
-        TTSError, TTSTruncationError,
+        LineageError,
+        AssetNotFoundError,
+        ScriptValidationError,
+        ComfyUIError,
+        ComfyUITimeoutError,
+        ComfyUIExecutionError,
+        LTXError,
+        LTXTruncationError,
+        TTSError,
+        TTSTruncationError,
         GPUOccupiedError,
     ]:
         assert issubclass(cls, VideoDubError), f"{cls.__name__} doesn't inherit VideoDubError"
@@ -66,6 +73,7 @@ def test_gpu_occupied():
 
 def test_selective_catching_pattern():
     """Demonstrate the catching pattern callers should use."""
+
     def risky():
         raise LTXTruncationError(expected_dur=10.0, actual_dur=8.0, threshold=0.5)
 

@@ -13,12 +13,14 @@ Usage:
     from shared.script_schema import Shot, normalize_script
     shots = normalize_script(script_dict)
 """
+
 from dataclasses import dataclass
 
 
 @dataclass
 class Shot:
     """A single narration unit — the atomic element of any video."""
+
     id: int
     text: str
     speaker: str = ""
@@ -59,16 +61,18 @@ def normalize_script(script: dict) -> list[Shot]:
         for sc in script["scenes"]:
             for ln in sc.get("lines", []):
                 idx += 1
-                shots.append(Shot(
-                    id=idx,
-                    text=ln.get("text", ""),
-                    speaker=ln.get("speaker", ""),
-                    section=f"scene_{sc.get('scene_id', 0)}",
-                    image_prompt=sc.get("image_prompt", ""),
-                    duration_est=ln.get("duration_est", 0),
-                    scene_id=sc.get("scene_id", 0),
-                    scene_desc=sc.get("description", ""),
-                ))
+                shots.append(
+                    Shot(
+                        id=idx,
+                        text=ln.get("text", ""),
+                        speaker=ln.get("speaker", ""),
+                        section=f"scene_{sc.get('scene_id', 0)}",
+                        image_prompt=sc.get("image_prompt", ""),
+                        duration_est=ln.get("duration_est", 0),
+                        scene_id=sc.get("scene_id", 0),
+                        scene_desc=sc.get("description", ""),
+                    )
+                )
         return shots
 
     if script.get("segments"):

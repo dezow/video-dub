@@ -19,6 +19,7 @@ Usage :
 Sortie stdout :
   SAMPLE_RATE=<sr>   (lu par le processus parent pour construire le dict AUDIO)
 """
+
 import argparse
 import os
 import sys
@@ -29,6 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from shared.config import HF_HOME_DIR, TORCH_HOME_DIR
+
 os.environ.setdefault("HF_HOME", str(HF_HOME_DIR))
 os.environ.setdefault("TORCH_HOME", str(TORCH_HOME_DIR))
 
@@ -36,9 +38,15 @@ import torch
 import torchaudio
 
 
-def synthesize_f5(text: str, reference: str, output: str,
-                  nfe_step: int, speed: float, ref_text: str,
-                  f5_model: str = "F5TTS_v1_Base") -> int:
+def synthesize_f5(
+    text: str,
+    reference: str,
+    output: str,
+    nfe_step: int,
+    speed: float,
+    ref_text: str,
+    f5_model: str = "F5TTS_v1_Base",
+) -> int:
     from tts_f5 import _get_model, _trim_reference
 
     model = _get_model(f5_model)
@@ -63,12 +71,17 @@ def synthesize_f5(text: str, reference: str, output: str,
     return sr
 
 
-def synthesize_chatterbox(text: str, reference: str, output: str,
-                           exaggeration: float, cfg_weight: float,
-                           max_chars: int = None) -> int:
+def synthesize_chatterbox(
+    text: str,
+    reference: str,
+    output: str,
+    exaggeration: float,
+    cfg_weight: float,
+    max_chars: int = None,
+) -> int:
     # Import from sibling module in same directory
     sys.path.insert(0, str(Path(__file__).parent))
-    from tts import get_model, _split_text, _trim_reference, TTS_MAX_CHARS_PER_CHUNK
+    from tts import TTS_MAX_CHARS_PER_CHUNK, _split_text, _trim_reference, get_model
 
     model = get_model()
     ref = _trim_reference(str(Path(reference).resolve()))
@@ -77,7 +90,11 @@ def synthesize_chatterbox(text: str, reference: str, output: str,
     chunks = _split_text(text, chunk_size)
     parts = []
     for i, chunk in enumerate(chunks):
-        print(f"[tts-raw] Chatterbox chunk {i+1}/{len(chunks)}: '{chunk[:60]}…'" if len(chunk) > 60 else f"[tts-raw] Chatterbox chunk {i+1}/{len(chunks)}: '{chunk}'")
+        print(
+            f"[tts-raw] Chatterbox chunk {i + 1}/{len(chunks)}: '{chunk[:60]}…'"
+            if len(chunk) > 60
+            else f"[tts-raw] Chatterbox chunk {i + 1}/{len(chunks)}: '{chunk}'"
+        )
         wav = model.generate(
             text=chunk,
             audio_prompt_path=ref,
@@ -103,25 +120,34 @@ def synthesize_chatterbox(text: str, reference: str, output: str,
 
 def main():
     parser = argparse.ArgumentParser(description="TTS brut (sans alignement temporel)")
-    parser.add_argument("--text",        required=True,  help="Texte à synthétiser")
-    parser.add_argument("--reference",   required=True,  help="Chemin WAV de référence")
-    parser.add_argument("--output",      required=True,  help="Chemin WAV de sortie")
-    parser.add_argument("--backend",     default="f5",   choices=["f5", "chatterbox"])
+    parser.add_argument("--text", required=True, help="Texte à synthétiser")
+    parser.add_argument("--reference", required=True, help="Chemin WAV de référence")
+    parser.add_argument("--output", required=True, help="Chemin WAV de sortie")
+    parser.add_argument("--backend", default="f5", choices=["f5", "chatterbox"])
     parser.add_argument("--exaggeration", type=float, default=0.5)
-    parser.add_argument("--cfg-weight",   type=float, default=0.5)
-    parser.add_argument("--f5-steps",     type=int,   default=32)
-    parser.add_argument("--f5-speed",     type=float, default=1.0)
-    parser.add_argument("--f5-ref-text",  type=str,   default="")
-    parser.add_argument("--language",     type=str,   default="en",
-                        help="Code ISO 639-1 de la langue (informatif)")
-    parser.add_argument("--f5-model",     type=str,   default="F5TTS_v1_Base",
-                        help="Variante du modèle F5-TTS")
-    parser.add_argument("--max-chars",    type=int,   default=None,
-                        help="Longueur max par chunk (anti-hallucination). Défaut = config TTS_MAX_CHARS_PER_CHUNK")
+    parser.add_argument("--cfg-weight", type=float, default=0.5)
+    parser.add_argument("--f5-steps", type=int, default=32)
+    parser.add_argument("--f5-speed", type=float, default=1.0)
+    parser.add_argument("--f5-ref-text", type=str, default="")
+    parser.add_argument(
+        "--language", type=str, default="en", help="Code ISO 639-1 de la langue (informatif)"
+    )
+    parser.add_argument(
+        "--f5-model", type=str, default="F5TTS_v1_Base", help="Variante du modèle F5-TTS"
+    )
+    parser.add_argument(
+        "--max-chars",
+        type=int,
+        default=None,
+        help="Longueur max par chunk (anti-hallucination). Défaut = config TTS_MAX_CHARS_PER_CHUNK",
+    )
     args = parser.parse_args()
 
     if not Path(args.reference).exists():
-        print(f"[tts-raw] ERREUR : fichier de référence introuvable : {args.reference}", file=sys.stderr)
+        print(
+            f"[tts-raw] ERREUR : fichier de référence introuvable : {args.reference}",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
     print(f"[tts-raw] Backend={args.backend}, lang={args.language}, texte={len(args.text)} chars")
@@ -150,6 +176,7 @@ def main():
     print(f"SAMPLE_RATE={sr}")
 
     import gc
+
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()

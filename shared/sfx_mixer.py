@@ -16,6 +16,7 @@ Usage:
     # Mix SFX into a video
     mix_sfx(video, moments, output)
 """
+
 import random
 import subprocess
 from pathlib import Path
@@ -67,11 +68,13 @@ def detect_sfx_moments(
 
         # Scene change → transition SFX
         if sc_idx > 0:
-            moments.append({
-                "time": cumulative_time,
-                "type": "scene_change",
-                "category": "transition",
-            })
+            moments.append(
+                {
+                    "time": cumulative_time,
+                    "type": "scene_change",
+                    "category": "transition",
+                }
+            )
 
         for ln_idx, ln in enumerate(lines):
             text = ln.get("text", "")
@@ -79,19 +82,23 @@ def detect_sfx_moments(
 
             # Exclamation → reaction SFX
             if "!" in text and "?" not in text:
-                moments.append({
-                    "time": cumulative_time + est_duration * 0.8,  # near end of line
-                    "type": "exclamation",
-                    "category": "reaction",
-                })
+                moments.append(
+                    {
+                        "time": cumulative_time + est_duration * 0.8,  # near end of line
+                        "type": "exclamation",
+                        "category": "reaction",
+                    }
+                )
 
             # Question mark → subtle ding
             if "?" in text:
-                moments.append({
-                    "time": cumulative_time + est_duration * 0.9,
-                    "type": "question",
-                    "category": "reaction",
-                })
+                moments.append(
+                    {
+                        "time": cumulative_time + est_duration * 0.9,
+                        "type": "question",
+                        "category": "reaction",
+                    }
+                )
 
             cumulative_time += est_duration
 
@@ -128,6 +135,7 @@ def mix_sfx(
     """
     if not moments:
         import shutil
+
         shutil.copy2(str(video_path), str(output_path))
         return output_path
 
@@ -140,6 +148,7 @@ def mix_sfx(
 
     if not sfx_inputs:
         import shutil
+
         shutil.copy2(str(video_path), str(output_path))
         return output_path
 
@@ -155,9 +164,7 @@ def mix_sfx(
     for i, (time_s, _) in enumerate(sfx_inputs):
         delay_ms = int(time_s * 1000)
         label = f"[sfx{i}]"
-        filter_parts.append(
-            f"[{i+1}:a]volume={sfx_volume},adelay={delay_ms}|{delay_ms}{label}"
-        )
+        filter_parts.append(f"[{i + 1}:a]volume={sfx_volume},adelay={delay_ms}|{delay_ms}{label}")
         mix_inputs.append(label)
 
     # Mix all audio streams
@@ -168,12 +175,21 @@ def mix_sfx(
 
     filter_complex = ";".join(filter_parts)
 
-    cmd.extend([
-        "-filter_complex", filter_complex,
-        "-map", "0:v", "-map", "[aout]",
-        "-c:v", "copy", "-c:a", "aac",
-        str(output_path),
-    ])
+    cmd.extend(
+        [
+            "-filter_complex",
+            filter_complex,
+            "-map",
+            "0:v",
+            "-map",
+            "[aout]",
+            "-c:v",
+            "copy",
+            "-c:a",
+            "aac",
+            str(output_path),
+        ]
+    )
 
     result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode != 0:

@@ -9,6 +9,7 @@ Usage:
   python tests/tts_param_comparison/compare_qwen3_params.py --dry-run
   python tests/tts_param_comparison/compare_qwen3_params.py
 """
+
 import argparse
 import json
 import subprocess
@@ -20,14 +21,21 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 VENV_QWEN = ROOT / ".venv_qwen_tts" / "bin" / "python"
 TTS_SCRIPT = ROOT / "04_tts" / "tts_qwen_clone.py"
 SCRIPT_PATH = ROOT / "projects" / "microlearning_youtube" / "scripts" / "script_v03_anxiete.json"
-VOICE_REF = ROOT / "projects" / "microlearning_youtube" / "segments" / "voice_samples" / "ref_deep600_14s.wav"
+VOICE_REF = (
+    ROOT
+    / "projects"
+    / "microlearning_youtube"
+    / "segments"
+    / "voice_samples"
+    / "ref_deep600_14s.wav"
+)
 OUTPUT_DIR = Path(__file__).resolve().parent
 
 VARIANTS = [
     {"name": "A", "label": "production_baseline", "temperature": 0.9, "top_p": 1.0},
-    {"name": "B", "label": "recommended",         "temperature": 0.6, "top_p": 0.90},
-    {"name": "C", "label": "isolate_temperature",  "temperature": 0.6, "top_p": 1.0},
-    {"name": "D", "label": "isolate_top_p",        "temperature": 0.9, "top_p": 0.90},
+    {"name": "B", "label": "recommended", "temperature": 0.6, "top_p": 0.90},
+    {"name": "C", "label": "isolate_temperature", "temperature": 0.6, "top_p": 1.0},
+    {"name": "D", "label": "isolate_top_p", "temperature": 0.9, "top_p": 0.90},
 ]
 
 FIXED_PARAMS = {"seed": 42, "repetition_penalty": 1.05, "max_tokens": 2048}
@@ -48,24 +56,39 @@ def generate_variant(text, variant, dry_run=False):
     out_path = OUTPUT_DIR / f"sample_{variant['name']}_{suffix}.wav"
 
     cmd = [
-        str(VENV_QWEN), str(TTS_SCRIPT),
-        "--text", text,
-        "--ref-audio", str(VOICE_REF),
-        "--language", "French",
-        "--output", str(out_path),
-        "--temperature", str(t),
-        "--top-p", str(tp),
-        "--repetition-penalty", str(FIXED_PARAMS["repetition_penalty"]),
-        "--max-tokens", str(FIXED_PARAMS["max_tokens"]),
-        "--seed", str(FIXED_PARAMS["seed"]),
+        str(VENV_QWEN),
+        str(TTS_SCRIPT),
+        "--text",
+        text,
+        "--ref-audio",
+        str(VOICE_REF),
+        "--language",
+        "French",
+        "--output",
+        str(out_path),
+        "--temperature",
+        str(t),
+        "--top-p",
+        str(tp),
+        "--repetition-penalty",
+        str(FIXED_PARAMS["repetition_penalty"]),
+        "--max-tokens",
+        str(FIXED_PARAMS["max_tokens"]),
+        "--seed",
+        str(FIXED_PARAMS["seed"]),
     ]
 
     if dry_run:
         print(f"  [DRY RUN] Would generate: {out_path.name}")
         print(f"            temp={t}, top_p={tp}")
-        return {"name": variant["name"], "label": variant["label"],
-                "file": out_path.name, "status": "dry_run",
-                "temperature": t, "top_p": tp}
+        return {
+            "name": variant["name"],
+            "label": variant["label"],
+            "file": out_path.name,
+            "status": "dry_run",
+            "temperature": t,
+            "top_p": tp,
+        }
 
     print(f"  Generating variant {variant['name']} ({variant['label']})...")
     print(f"    temp={t}, top_p={tp}")
@@ -78,26 +101,42 @@ def generate_variant(text, variant, dry_run=False):
         if result.returncode != 0:
             err = result.stderr[-300:] if result.stderr else "unknown"
             print(f"    FAILED ({elapsed:.0f}s): {err}")
-            return {"name": variant["name"], "label": variant["label"],
-                    "file": out_path.name, "status": "failed", "error": err}
+            return {
+                "name": variant["name"],
+                "label": variant["label"],
+                "file": out_path.name,
+                "status": "failed",
+                "error": err,
+            }
 
         import soundfile as sf
+
         info = sf.info(str(out_path))
         size_kb = out_path.stat().st_size // 1024
         print(f"    -> {out_path.name} ({info.duration:.1f}s, {size_kb}K, {elapsed:.0f}s)")
 
-        return {"name": variant["name"], "label": variant["label"],
-                "file": out_path.name, "status": "ok",
-                "duration_s": round(info.duration, 2),
-                "size_kb": size_kb,
-                "generation_time_s": round(elapsed, 1),
-                "temperature": t, "top_p": tp,
-                **FIXED_PARAMS}
+        return {
+            "name": variant["name"],
+            "label": variant["label"],
+            "file": out_path.name,
+            "status": "ok",
+            "duration_s": round(info.duration, 2),
+            "size_kb": size_kb,
+            "generation_time_s": round(elapsed, 1),
+            "temperature": t,
+            "top_p": tp,
+            **FIXED_PARAMS,
+        }
 
     except Exception as e:
         print(f"    ERROR: {e}")
-        return {"name": variant["name"], "label": variant["label"],
-                "file": out_path.name, "status": "error", "error": str(e)}
+        return {
+            "name": variant["name"],
+            "label": variant["label"],
+            "file": out_path.name,
+            "status": "error",
+            "error": str(e),
+        }
 
 
 def main():

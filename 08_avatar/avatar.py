@@ -15,15 +15,13 @@ Sortie :
 MuseTalk v1.5 tourne dans son propre venv (.venv_avatar) pour éviter
 les conflits de dépendances (tensorflow, mmcv, etc.).
 """
+
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
-import os
-import json
-import tempfile
-import shutil
 from pathlib import Path
 
 import yaml
@@ -33,15 +31,16 @@ sys.path.insert(0, str(ROOT))
 
 from shared.config import HF_HOME_DIR, TORCH_HOME_DIR
 
-MUSETALK_DIR  = Path(__file__).resolve().parent / "MuseTalk"
-AVATAR_VENV   = ROOT / ".venv_avatar"
-MODELS_DIR    = MUSETALK_DIR / "models"
+MUSETALK_DIR = Path(__file__).resolve().parent / "MuseTalk"
+AVATAR_VENV = ROOT / ".venv_avatar"
+MODELS_DIR = MUSETALK_DIR / "models"
 
-OUTPUT_DIR    = ROOT / "workspace" / "output"
-INTER_DIR     = ROOT / "workspace" / "intermediate"
+OUTPUT_DIR = ROOT / "workspace" / "output"
+INTER_DIR = ROOT / "workspace" / "intermediate"
 
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
+
 
 def _avatar_python() -> str:
     """Retourne le Python du venv avatar (ou système si absent)."""
@@ -61,8 +60,8 @@ def _check_musetalk_installed() -> bool:
         return False
     required = [
         MODELS_DIR / "musetalkV15" / "unet.pth",
-        MODELS_DIR / "dwpose"      / "dw-ll_ucoco_384.pth",
-        MODELS_DIR / "whisper"     / "pytorch_model.bin",  # format transformers (pas tiny.pt)
+        MODELS_DIR / "dwpose" / "dw-ll_ucoco_384.pth",
+        MODELS_DIR / "whisper" / "pytorch_model.bin",  # format transformers (pas tiny.pt)
     ]
     return all(p.exists() for p in required)
 
@@ -71,9 +70,19 @@ def _get_video_duration(path: str) -> float:
     """Durée d'une vidéo via ffprobe."""
     try:
         result = subprocess.run(
-            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-             "-of", "default=noprint_wrappers=1:nokey=1", path],
-            capture_output=True, text=True, check=True,
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "default=noprint_wrappers=1:nokey=1",
+                path,
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
         )
         return float(result.stdout.strip())
     except Exception:
@@ -111,34 +120,42 @@ def _composite_avatar(
         filter_complex = (
             f"[0:v]drawbox="
             f"x={x - pad}:y={y - pad}:"
-            f"w={width + 2*pad}:h={height + 2*pad}:"
+            f"w={width + 2 * pad}:h={height + 2 * pad}:"
             f"color={drawbox_color}:t=fill[bg];"
             f"[1:v]scale={width}:{height}[av];"
             f"[bg][av]overlay={x}:{y}[out]"
         )
     else:
-        filter_complex = (
-            f"[1:v]scale={width}:{height}[av];"
-            f"[0:v][av]overlay={x}:{y}[out]"
-        )
+        filter_complex = f"[1:v]scale={width}:{height}[av];[0:v][av]overlay={x}:{y}[out]"
 
     cmd = [
-        "ffmpeg", "-y",
-        "-i", clean_video,
-        "-i", avatar_video,
-        "-filter_complex", filter_complex,
-        "-map", "[out]",
-        "-map", "0:a",
-        "-c:v", "libx264",
-        "-crf", str(crf),
-        "-preset", preset,
-        "-c:a", "copy",
+        "ffmpeg",
+        "-y",
+        "-i",
+        clean_video,
+        "-i",
+        avatar_video,
+        "-filter_complex",
+        filter_complex,
+        "-map",
+        "[out]",
+        "-map",
+        "0:a",
+        "-c:v",
+        "libx264",
+        "-crf",
+        str(crf),
+        "-preset",
+        preset,
+        "-c:a",
+        "copy",
         output_path,
     ]
     subprocess.run(cmd, check=True, capture_output=True)
 
 
 # ── Entrée principale ─────────────────────────────────────────────────────────
+
 
 def compose(
     video_path: str,
@@ -165,7 +182,7 @@ def compose(
     crf: int = 18,
     preset: str = "fast",
     output_name: str = "",
-) -> "AvatarResult":
+) -> AvatarResult:
     """
     Génère l'avatar parlant et l'incrustre dans la vidéo nette.
 
@@ -222,27 +239,45 @@ def compose(
     python_bin = _avatar_python()
 
     env = os.environ.copy()
-    env["HF_HOME"]    = str(HF_HOME_DIR)
+    env["HF_HOME"] = str(HF_HOME_DIR)
     env["TORCH_HOME"] = str(TORCH_HOME_DIR)
 
     cmd = [
-        python_bin, "-m", "scripts.inference",
-        "--inference_config",       str(cfg_path),
-        "--result_dir",             str(mt_result_dir),
-        "--unet_config",            str(MODELS_DIR / "musetalk" / "musetalk.json"),
-        "--unet_model_path",        str(MODELS_DIR / "musetalkV15" / "unet.pth"),
-        "--whisper_dir",            str(MODELS_DIR / "whisper"),
-        "--vae_type",               "sd-vae",
-        "--version",                "v15",
-        "--fps",                    str(fps),
-        "--batch_size",             str(batch_size),
-        "--parsing_mode",           parsing_mode,
-        "--extra_margin",           str(extra_margin),
-        "--audio_padding_length_left",  str(audio_padding_left),
-        "--audio_padding_length_right", str(audio_padding_right),
-        "--left_cheek_width",       str(left_cheek_width),
-        "--right_cheek_width",      str(right_cheek_width),
-        "--bbox_shift",             str(bbox_shift),
+        python_bin,
+        "-m",
+        "scripts.inference",
+        "--inference_config",
+        str(cfg_path),
+        "--result_dir",
+        str(mt_result_dir),
+        "--unet_config",
+        str(MODELS_DIR / "musetalk" / "musetalk.json"),
+        "--unet_model_path",
+        str(MODELS_DIR / "musetalkV15" / "unet.pth"),
+        "--whisper_dir",
+        str(MODELS_DIR / "whisper"),
+        "--vae_type",
+        "sd-vae",
+        "--version",
+        "v15",
+        "--fps",
+        str(fps),
+        "--batch_size",
+        str(batch_size),
+        "--parsing_mode",
+        parsing_mode,
+        "--extra_margin",
+        str(extra_margin),
+        "--audio_padding_length_left",
+        str(audio_padding_left),
+        "--audio_padding_length_right",
+        str(audio_padding_right),
+        "--left_cheek_width",
+        str(left_cheek_width),
+        "--right_cheek_width",
+        str(right_cheek_width),
+        "--bbox_shift",
+        str(bbox_shift),
         "--use_float16",
     ]
 
@@ -251,16 +286,16 @@ def compose(
         cmd,
         cwd=str(MUSETALK_DIR),
         env=env,
-        capture_output=False,   # affiche la sortie en temps réel
+        capture_output=False,  # affiche la sortie en temps réel
     )
     if result.returncode != 0:
         raise RuntimeError(f"MuseTalk inference failed (code {result.returncode})")
 
     # ── 4. Trouver la vidéo générée ──────────────────────────────────────────
     # Sortie MuseTalk : {result_dir}/v15/{video_stem}_{audio_stem}.mp4
-    ref_stem   = Path(reference_image).stem
+    ref_stem = Path(reference_image).stem
     audio_stem = Path(audio_path).stem
-    expected   = mt_result_dir / "v15" / f"{ref_stem}_{audio_stem}.mp4"
+    expected = mt_result_dir / "v15" / f"{ref_stem}_{audio_stem}.mp4"
 
     if not expected.exists():
         # Chercher le premier .mp4 produit si le nom ne correspond pas exactement
@@ -322,7 +357,10 @@ def apply_overlay(
         clean_video=base_video,
         avatar_video=avatar_video,
         output_path=output_path,
-        x=x, y=y, width=width, height=height,
+        x=x,
+        y=y,
+        width=width,
+        height=height,
         background=background,
         bg_color=bg_color,
         bg_opacity=bg_opacity,
@@ -334,30 +372,29 @@ def apply_overlay(
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
+
 def main():
-    parser = argparse.ArgumentParser(
-        description="Brique 08 — Avatar IA parlant (MuseTalk v1.5)"
-    )
-    parser.add_argument("--video",           required=True, help="Vidéo nette (clean_dubbed.mp4)")
-    parser.add_argument("--audio",           required=True, help="Audio doublé (dubbed_audio.wav)")
+    parser = argparse.ArgumentParser(description="Brique 08 — Avatar IA parlant (MuseTalk v1.5)")
+    parser.add_argument("--video", required=True, help="Vidéo nette (clean_dubbed.mp4)")
+    parser.add_argument("--audio", required=True, help="Audio doublé (dubbed_audio.wav)")
     parser.add_argument("--reference-image", required=True, help="Photo portrait JPG/PNG")
-    parser.add_argument("--job-id",          required=True)
-    parser.add_argument("--x-position",      type=int,   default=740)
-    parser.add_argument("--y-position",      type=int,   default=1380)
-    parser.add_argument("--width",           type=int,   default=320)
-    parser.add_argument("--height",          type=int,   default=480)
-    parser.add_argument("--no-background",        action="store_true")
-    parser.add_argument("--bg-color",             default="#1a1a2e")
-    parser.add_argument("--bg-opacity",           type=float, default=0.80)
-    parser.add_argument("--bbox-shift",           type=int,   default=0)
-    parser.add_argument("--fps",                  type=int,   default=25)
-    parser.add_argument("--batch-size",           type=int,   default=16)
-    parser.add_argument("--parsing-mode",         default="jaw", choices=["jaw", "raw", "neck"])
-    parser.add_argument("--extra-margin",         type=int,   default=15)
-    parser.add_argument("--audio-padding-left",   type=int,   default=2)
-    parser.add_argument("--audio-padding-right",  type=int,   default=2)
-    parser.add_argument("--left-cheek-width",     type=int,   default=90)
-    parser.add_argument("--right-cheek-width",    type=int,   default=90)
+    parser.add_argument("--job-id", required=True)
+    parser.add_argument("--x-position", type=int, default=740)
+    parser.add_argument("--y-position", type=int, default=1380)
+    parser.add_argument("--width", type=int, default=320)
+    parser.add_argument("--height", type=int, default=480)
+    parser.add_argument("--no-background", action="store_true")
+    parser.add_argument("--bg-color", default="#1a1a2e")
+    parser.add_argument("--bg-opacity", type=float, default=0.80)
+    parser.add_argument("--bbox-shift", type=int, default=0)
+    parser.add_argument("--fps", type=int, default=25)
+    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--parsing-mode", default="jaw", choices=["jaw", "raw", "neck"])
+    parser.add_argument("--extra-margin", type=int, default=15)
+    parser.add_argument("--audio-padding-left", type=int, default=2)
+    parser.add_argument("--audio-padding-right", type=int, default=2)
+    parser.add_argument("--left-cheek-width", type=int, default=90)
+    parser.add_argument("--right-cheek-width", type=int, default=90)
     args = parser.parse_args()
 
     r = compose(

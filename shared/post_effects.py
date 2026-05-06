@@ -18,6 +18,7 @@ Usage:
     # Color grading with LUT
     apply_lut(video, output, lut_path="workspace/luts/warm_cinematic.cube")
 """
+
 import subprocess
 from pathlib import Path
 
@@ -31,9 +32,18 @@ def _run_ffmpeg(cmd: list) -> subprocess.CompletedProcess:
 
 def _get_duration(video_path: Path) -> float:
     probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "csv=p=0", str(video_path)],
-        capture_output=True, text=True,
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "csv=p=0",
+            str(video_path),
+        ],
+        capture_output=True,
+        text=True,
     )
     return float(probe.stdout.strip()) if probe.returncode == 0 else 0
 
@@ -53,6 +63,7 @@ def concat_with_transitions(
         # Single segment — just copy
         if segment_paths:
             import shutil
+
             shutil.copy2(str(segment_paths[0]), str(output_path))
         return output_path
 
@@ -80,19 +91,31 @@ def concat_with_transitions(
 
     # Audio: concat all audio tracks
     audio_inputs = "".join(f"[{i}:a]" for i in range(len(segment_paths)))
-    filter_parts.append(
-        f"{audio_inputs}concat=n={len(segment_paths)}:v=0:a=1[aout]"
-    )
+    filter_parts.append(f"{audio_inputs}concat=n={len(segment_paths)}:v=0:a=1[aout]")
 
     filter_complex = ";".join(filter_parts)
 
-    cmd = ["ffmpeg", "-y"] + inputs + [
-        "-filter_complex", filter_complex,
-        "-map", "[vout]", "-map", "[aout]",
-        "-c:v", "libx264", "-crf", "18", "-preset", "fast",
-        "-c:a", "aac",
-        str(output_path),
-    ]
+    cmd = (
+        ["ffmpeg", "-y"]
+        + inputs
+        + [
+            "-filter_complex",
+            filter_complex,
+            "-map",
+            "[vout]",
+            "-map",
+            "[aout]",
+            "-c:v",
+            "libx264",
+            "-crf",
+            "18",
+            "-preset",
+            "fast",
+            "-c:a",
+            "aac",
+            str(output_path),
+        ]
+    )
 
     _run_ffmpeg(cmd)
     return output_path
@@ -120,13 +143,25 @@ def apply_zoom(
     else:
         zoom_expr = f"max(zoom-{(zoom_factor - 1) / (dur * 30):.8f},1.0)"
 
-    _run_ffmpeg([
-        "ffmpeg", "-y", "-i", str(video_path),
-        "-vf", f"zoompan=z='{zoom_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=iw+0x0+ih:fps=30",
-        "-c:v", "libx264", "-crf", "18", "-preset", "fast",
-        "-c:a", "copy",
-        str(output_path),
-    ])
+    _run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(video_path),
+            "-vf",
+            f"zoompan=z='{zoom_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=iw+0x0+ih:fps=30",
+            "-c:v",
+            "libx264",
+            "-crf",
+            "18",
+            "-preset",
+            "fast",
+            "-c:a",
+            "copy",
+            str(output_path),
+        ]
+    )
     return output_path
 
 
@@ -139,13 +174,25 @@ def apply_lut(
     if not lut_path or not Path(lut_path).exists():
         raise FileNotFoundError(f"LUT file not found: {lut_path}")
 
-    _run_ffmpeg([
-        "ffmpeg", "-y", "-i", str(video_path),
-        "-vf", f"lut3d={lut_path}",
-        "-c:v", "libx264", "-crf", "18", "-preset", "fast",
-        "-c:a", "copy",
-        str(output_path),
-    ])
+    _run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(video_path),
+            "-vf",
+            f"lut3d={lut_path}",
+            "-c:v",
+            "libx264",
+            "-crf",
+            "18",
+            "-preset",
+            "fast",
+            "-c:a",
+            "copy",
+            str(output_path),
+        ]
+    )
     return output_path
 
 
@@ -155,11 +202,23 @@ def burn_subtitles(
     output_path: Path,
 ) -> Path:
     """Burn ASS/SRT subtitles into a video."""
-    _run_ffmpeg([
-        "ffmpeg", "-y", "-i", str(video_path),
-        "-vf", f"subtitles={subtitles_path}",
-        "-c:v", "libx264", "-crf", "18", "-preset", "fast",
-        "-c:a", "copy",
-        str(output_path),
-    ])
+    _run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(video_path),
+            "-vf",
+            f"subtitles={subtitles_path}",
+            "-c:v",
+            "libx264",
+            "-crf",
+            "18",
+            "-preset",
+            "fast",
+            "-c:a",
+            "copy",
+            str(output_path),
+        ]
+    )
     return output_path

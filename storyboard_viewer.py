@@ -10,6 +10,7 @@ Usage:
   python storyboard_viewer.py --port 8765
   # -> http://localhost:8765 — index of all projects
 """
+
 import json
 import os
 import re
@@ -30,6 +31,7 @@ def _sf():
     global _soundfile
     if _soundfile is None:
         import soundfile
+
         _soundfile = soundfile
     return _soundfile
 
@@ -37,6 +39,7 @@ def _sf():
 # ═══════════════════════════════════════════════════════════════════════
 #  CSS — single definition of every class
 # ═══════════════════════════════════════════════════════════════════════
+
 
 def _css() -> str:
     return """
@@ -309,6 +312,7 @@ audio { height: 32px; max-width: 300px; }
 # ═══════════════════════════════════════════════════════════════════════
 #  JS — verdict handler, audio player, reject-all, lightbox, versions
 # ═══════════════════════════════════════════════════════════════════════
+
 
 def _js(project_id: str, script_name: str) -> str:
     """All JS for the unified viewer page."""
@@ -876,6 +880,7 @@ document.querySelectorAll('audio, video').forEach(el=>{{
 #  HTML fragment helpers
 # ═══════════════════════════════════════════════════════════════════════
 
+
 def _html_verdict_buttons() -> str:
     """Verdict buttons: approve, passable, reject."""
     return (
@@ -883,7 +888,7 @@ def _html_verdict_buttons() -> str:
         '<button class="variant-btn variant-btn-approve" title="Approuver">&#10003;</button>'
         '<button class="variant-btn variant-btn-passable" title="Passable">~</button>'
         '<button class="variant-btn variant-btn-reject" title="Rejeter">&#10007;</button>'
-        '</div>'
+        "</div>"
     )
 
 
@@ -938,23 +943,29 @@ def _html_variant_card(
             if is_video:
                 btns.append(f'<button class="ver-btn{active}" data-src="{vrel}">{lbl}</button>')
             else:
-                btns.append(f'<button class="ver-btn img-ver-btn{active}" data-img-src="{vrel}">{lbl}</button>')
-        ver_html = '<div class="version-selector">' + "".join(btns) + '</div>'
+                btns.append(
+                    f'<button class="ver-btn img-ver-btn{active}" data-img-src="{vrel}">{lbl}</button>'
+                )
+        ver_html = '<div class="version-selector">' + "".join(btns) + "</div>"
     else:
-        ver_html = '<div></div>'
+        ver_html = "<div></div>"
 
-    new_badge = '<span class="new-badge" title="Regenerated after last verdict">NEW</span>' if is_new else ''
+    new_badge = (
+        '<span class="new-badge" title="Regenerated after last verdict">NEW</span>'
+        if is_new
+        else ""
+    )
     new_css = " variant-new" if is_new else ""
     card_css = f"variant-card {extra_css}{zoom_css}{new_css}".strip()
 
     return (
         f'<div class="{card_css}" data-variant="{variant_letter}"{verdict_attr}{video_attr}{zoom_attr}>'
         f'<div class="variant-label">{variant_letter}</div>'
-        f'{new_badge}'
+        f"{new_badge}"
         f'<span class="zoom-badge">{zoom_badge_text}</span>'
-        f'{asset_tag}'
+        f"{asset_tag}"
         f'<div class="variant-toolbar">{ver_html}{_html_verdict_buttons()}</div>'
-        f'</div>'
+        f"</div>"
     )
 
 
@@ -968,6 +979,7 @@ def _audio_dur(path) -> str:
 def _file_date(path) -> str:
     try:
         from datetime import datetime
+
         return datetime.fromtimestamp(path.stat().st_mtime).strftime("%d/%m %H:%M")
     except Exception:
         return ""
@@ -975,7 +987,7 @@ def _file_date(path) -> str:
 
 def _channel_checkboxes():
     """Generate channel filter checkboxes HTML."""
-    channels = ['A', 'B', 'C', 'D', 'E', 'F']
+    channels = ["A", "B", "C", "D", "E", "F"]
     parts = []
     for ch in channels:
         sq = "'"
@@ -991,11 +1003,12 @@ def _channel_checkboxes():
 #  generate_page_html — SINGLE entry point for all project types
 # ═══════════════════════════════════════════════════════════════════════
 
+
 def generate_page_html(project_id: str, script_name: str) -> str:
     """Render a unified viewer page for any project/script combo."""
     sys.path.insert(0, str(ROOT))
     from shared.asset_discovery import AssetDiscovery
-    from shared.tracking import load_tracking, get_verdict, get_line_data
+    from shared.tracking import load_tracking
 
     disco = AssetDiscovery(project_id, script_name, strict=False)
     shots = disco.get_shots()
@@ -1037,6 +1050,7 @@ def generate_page_html(project_id: str, script_name: str) -> str:
     nav_html = ""
     # Group scripts by episode prefix (v02_, v03_, etc.)
     import re as _re
+
     ep_groups = {}
     for ns in nav_scripts:
         m = _re.match(r"(v\d+)_", ns["name"])
@@ -1058,7 +1072,11 @@ def generate_page_html(project_id: str, script_name: str) -> str:
             # Show shot count if available
             shots_info = ""
             try:
-                _s = json.loads((PROJECTS_DIR / project_id / "scripts" / f"script_{ns['name']}.json").read_text())
+                _s = json.loads(
+                    (
+                        PROJECTS_DIR / project_id / "scripts" / f"script_{ns['name']}.json"
+                    ).read_text()
+                )
                 shots_info = f" ({len(_s['shots'])})"
             except Exception:
                 pass
@@ -1080,9 +1098,11 @@ def generate_page_html(project_id: str, script_name: str) -> str:
                 f'<span class="vref-name" style="color:{vr.color}">{char_display}</span>'
                 f'<audio controls preload="none" src="/{vr.rel}"></audio>'
                 f'<span class="vref-dur">{dur}</span>'
-                f'</div>'
+                f"</div>"
             )
-        vref_bar = f'<div class="vref-bar"><div class="vref-title">Voice References</div>{items}</div>'
+        vref_bar = (
+            f'<div class="vref-bar"><div class="vref-title">Voice References</div>{items}</div>'
+        )
 
     # ── Voice selector (microlearning) ───────────────────────────────
     voice_sel = ""
@@ -1146,7 +1166,7 @@ def generate_page_html(project_id: str, script_name: str) -> str:
                 f'<label class="vsel-opt">'
                 f'<input type="radio" name="voice" value="{full_url}" '
                 f'data-voicename="{v.name}" {checked}>{v.display}'
-                f'</label>'
+                f"</label>"
             )
 
         if has_any_final:
@@ -1154,7 +1174,7 @@ def generate_page_html(project_id: str, script_name: str) -> str:
                 f'<button id="finalVideoBtn" class="vsel-btn final" '
                 f'onclick="playFinalVideo()" data-final-urls="{final_video_json}" '
                 f'title="Lit le MP4 assemblé output/{script_name}_{{voice}}.mp4">'
-                f'Final video</button>'
+                f"Final video</button>"
             )
         elif stale_voices:
             final_btn = (
@@ -1164,15 +1184,15 @@ def generate_page_html(project_id: str, script_name: str) -> str:
             )
         else:
             final_btn = (
-                f'<button class="vsel-btn final" disabled '
-                f'title="Aucun MP4 assemblé dans output/">Final video</button>'
+                '<button class="vsel-btn final" disabled '
+                'title="Aucun MP4 assemblé dans output/">Final video</button>'
             )
 
         voice_sel = (
             f'<div class="vsel-bar">'
             f'  <div class="vsel-group">'
             f'    <span class="vsel-label">Voix</span>{opts}'
-            f'  </div>'
+            f"  </div>"
             f'  <div class="vsel-divider"></div>'
             f'  <div class="vsel-group actions">'
             f'    <button id="playFullBtn" class="vsel-btn play" onclick="playFullAudio()" '
@@ -1180,16 +1200,16 @@ def generate_page_html(project_id: str, script_name: str) -> str:
             f'      title="Lit l\'audio complet de la voix sélectionnée">Play</button>'
             f'    <button class="vsel-btn preview" onclick="startPreview()" '
             f'      title="Reconstitue la vidéo (images + audio synchro) — utile avant assemblage">'
-            f'      Preview</button>'
-            f'    {final_btn}'
-            f'  </div>'
+            f"      Preview</button>"
+            f"    {final_btn}"
+            f"  </div>"
             f'  <div class="vsel-divider"></div>'
             f'  <div class="vsel-group vsel-player">'
             f'    <audio id="voicePlayer" preload="none" controls '
             f'      data-full-urls="{full_audio_json}"></audio>'
             f'    <span id="nowPlaying" style="font-size:0.65em;color:#6e7681;"></span>'
-            f'  </div>'
-            f'</div>'
+            f"  </div>"
+            f"</div>"
         )
 
     # ── LinkedIn-specific: selfies + segments text + cut segments ────
@@ -1205,15 +1225,20 @@ def generate_page_html(project_id: str, script_name: str) -> str:
             '<button class="mode-btn active" onclick="setMode(\'skeleton\')">Prompts</button>'
             '<button class="mode-btn" onclick="setMode(\'preview_images\')">Images</button>'
             '<button class="mode-btn" onclick="setMode(\'preview_videos\')">Videos</button>'
-            '</div>'
+            "</div>"
         )
 
     # ── Build shot panels ────────────────────────────────────────────
     panels_html = ""
     if not is_linkedin:
         panels_html = _build_shot_panels(
-            disco, shots, tracking, tracking_episode, has_any_video,
-            project_id, script_name,
+            disco,
+            shots,
+            tracking,
+            tracking_episode,
+            has_any_video,
+            project_id,
+            script_name,
         )
 
     # ── Assemble page ────────────────────────────────────────────────
@@ -1221,7 +1246,7 @@ def generate_page_html(project_id: str, script_name: str) -> str:
 <html lang="fr"><head><meta charset="UTF-8">
 <title>{title} — {script_title}</title>
 <style>{_css()}</style>
-</head><body class="{'microlearning' if is_microlearning else 'episode'}">
+</head><body class="{"microlearning" if is_microlearning else "episode"}">
 <div class="top-bar">
   <a href="/">Index</a>
   <a href="/status">Status</a>
@@ -1237,7 +1262,7 @@ def generate_page_html(project_id: str, script_name: str) -> str:
     <h3>Scripts</h3>
     {nav_html}
   </div>
-  <button class="sidebar-toggle" id="sidebarToggle" onclick="const s=document.getElementById('sidebar');s.classList.toggle('collapsed');this.textContent=s.classList.contains('collapsed')?'\u25B6':'\u25C0';this.style.left=s.classList.contains('collapsed')?'0':'220px';">\u25C0</button>
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="const s=document.getElementById('sidebar');s.classList.toggle('collapsed');this.textContent=s.classList.contains('collapsed')?'\u25b6':'\u25c0';this.style.left=s.classList.contains('collapsed')?'0':'220px';">\u25c0</button>
   <div class="main">
     {linkedin_html}
     <div id="channelFilter" style="padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -1331,10 +1356,12 @@ def generate_page_html(project_id: str, script_name: str) -> str:
 #  Panel builders (called by generate_page_html)
 # ═══════════════════════════════════════════════════════════════════════
 
-def _build_shot_panels(disco, shots, tracking, tracking_episode,
-                       has_any_video, project_id, script_name) -> str:
+
+def _build_shot_panels(
+    disco, shots, tracking, tracking_episode, has_any_video, project_id, script_name
+) -> str:
     """Build the HTML for all shot panels."""
-    from shared.tracking import get_verdict, get_line_data
+    from shared.tracking import get_line_data, get_verdict
 
     speakers = disco.speakers
     colors_list = ["#ff6b6b", "#4ecdc4", "#ffe66d", "#a78bfa", "#f97316", "#06b6d4"]
@@ -1369,13 +1396,17 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     for shot in shots:
         sid = shot.speaker
         color = speaker_colors.get(sid, "#888")
-        sp_name = speakers.get(sid, {}).get("name", sid) if isinstance(speakers.get(sid), dict) else sid
+        sp_name = (
+            speakers.get(sid, {}).get("name", sid) if isinstance(speakers.get(sid), dict) else sid
+        )
 
         # Section divider
         if shot.section and shot.section != prev_section:
             label = shot.section.upper().replace("_", " ")
             # Only append scene_desc if it's different from section name
-            if shot.scene_desc and shot.scene_desc.lower().replace("_", " ") != shot.section.lower().replace("_", " "):
+            if shot.scene_desc and shot.scene_desc.lower().replace(
+                "_", " "
+            ) != shot.section.lower().replace("_", " "):
                 label += f" — {shot.scene_desc}"
             html += f'<div class="section-divider"><span>{label}</span></div>'
             prev_section = shot.section
@@ -1395,7 +1426,9 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
             a = disco.get_audio(shot.id, v.name)
             if a:
                 shot_audio_map[v.name] = "/" + a.rel
-        shot_audio_json = json.dumps(shot_audio_map).replace('"', "&quot;") if shot_audio_map else ""
+        shot_audio_json = (
+            json.dumps(shot_audio_map).replace('"', "&quot;") if shot_audio_map else ""
+        )
 
         # Build verdict map for JS version switching
         verdict_map = {}
@@ -1426,7 +1459,11 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
             versions = [(a.version or a.style or a.seed or "v1", a.rel) for a in assets]
             # Active version: prefer verdict version for this channel, then selected, then newest
             verdict_ver = line_trk.get(f"verdict_{letter}_image_version", "")
-            saved_ver = line_trk.get("selected_image_version", "") if line_trk.get("selected_image") == letter else ""
+            saved_ver = (
+                line_trk.get("selected_image_version", "")
+                if line_trk.get("selected_image") == letter
+                else ""
+            )
             target_ver = verdict_ver or saved_ver
             active_idx = 0
             if target_ver:
@@ -1445,6 +1482,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 if verdict_ts_str:
                     try:
                         from datetime import datetime as _dt_cmp
+
                         v_ts = _dt_cmp.fromisoformat(verdict_ts_str).timestamp()
                         img_mtime = os.path.getmtime(ROOT / versions[active_idx][1])
                         if img_mtime > v_ts + 1.0:  # 1s margin to avoid races
@@ -1483,11 +1521,17 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
             displayed_ver = versions[active_idx][0] if versions else ""
             v = get_verdict(tracking, tracking_episode, line_idx, letter, "video")
             verdict_ver = line_trk.get(f"verdict_{letter}_video_version", "")
+
             # Show verdict if: no version tracking (old entries), or version matches displayed
             # Normalize: v5c == v5_clean == v5 (same base version)
             def _ver_base(ver):
                 return re.sub(r"_?clean$|c$", "", ver) if ver else ""
-            ver_match = (not verdict_ver) or (not displayed_ver) or (_ver_base(verdict_ver) == _ver_base(displayed_ver))
+
+            ver_match = (
+                (not verdict_ver)
+                or (not displayed_ver)
+                or (_ver_base(verdict_ver) == _ver_base(displayed_ver))
+            )
             initial_verdict = v if (v and ver_match) else ""
 
             vid_cards += _html_variant_card(
@@ -1511,7 +1555,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 f'<span class="audio-badge">🎙️ LTX input</span> '
                 f'<span class="audio-dur">{audio.duration:.2f}s</span> '
                 f'<span class="audio-file">{audio_fname}</span>'
-                f'</div></div>'
+                f"</div></div>"
             )
         else:
             shot_audio_inline_html = (
@@ -1519,7 +1563,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 f'<div class="audio-meta">'
                 f'<span class="audio-badge">⚠️ audio missing</span> '
                 f'<span class="audio-file">expected: line_{shot.id:03d}_{shot.speaker}.wav</span>'
-                f'</div></div>'
+                f"</div></div>"
             )
 
         # ── Build shot panel ─────────────────────────────────────────
@@ -1532,7 +1576,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 f'<div data-mode="skeleton">'
                 f'<div class="prompt-section"><div class="prompt-value dialogue">&laquo; {shot.text} &raquo;</div></div>'
                 f'<div class="prompt-section"><div class="prompt-label">Image</div><div class="prompt-value prompt-text">{img_prompt[:200]}</div></div>'
-                f'</div>'
+                f"</div>"
             )
             images_mode = f'<div data-mode="preview_images" style="display:none"><div class="variants-row">{img_cards}</div><div class="shot-text">&laquo; {shot.text} &raquo;</div></div>'
             videos_mode = f'<div data-mode="preview_videos" style="display:none"><div class="variants-row">{vid_cards}</div><div class="shot-text">&laquo; {shot.text} &raquo;</div></div>'
@@ -1560,19 +1604,19 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                  data-verdict-map="{verdict_json}">
               <div class="shot-header">
                 <span class="shot-num">#{shot.id}</span>
-                {'<span class="shot-dur">' + str(shot.duration_est) + 's</span>' if shot.duration_est else ''}
-                {f'<span class="shot-speaker" style="color:{color}">{sp_name}</span>' if sp_name else ''}
+                {'<span class="shot-dur">' + str(shot.duration_est) + "s</span>" if shot.duration_est else ""}
+                {f'<span class="shot-speaker" style="color:{color}">{sp_name}</span>' if sp_name else ""}
                 {badges}
                 <button class="reject-all-btn" data-shot="{shot.id}" title="Rejeter tout">&#10007; tout</button>
               </div>
               {shot_audio_inline_html}
               <div class="shot-text">{shot.text}</div>
-              {'<div class="shot-prompt"><span class="prompt-prefix">' + img_prefix + '</span>' + shot.image_prompt + '<span class="prompt-suffix">' + img_suffix + '</span></div>' if shot.image_prompt else ''}
-              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX A:</span> ' + flux_prompts.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts.get(shot.id) else ''}
-              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX B:</span> ' + flux_prompts_B.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts_B.get(shot.id) else ''}
-              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX C:</span> ' + flux_prompts_C.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts_C.get(shot.id) else ''}
-              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux" style="color:#22c55e;">E (Flux):</span> ' + flux_prompts_E.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if flux_prompts_E.get(shot.id) else ''}
-              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux" style="color:#f59e0b;">F (Klein):</span> ' + klein_prompts_F.get(shot.id, '').replace(chr(34), "&quot;").replace("<","&lt;") + '</div>' if klein_prompts_F.get(shot.id) else ''}
+              {'<div class="shot-prompt"><span class="prompt-prefix">' + img_prefix + "</span>" + shot.image_prompt + '<span class="prompt-suffix">' + img_suffix + "</span></div>" if shot.image_prompt else ""}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX A:</span> ' + flux_prompts.get(shot.id, "").replace(chr(34), "&quot;").replace("<", "&lt;") + "</div>" if flux_prompts.get(shot.id) else ""}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX B:</span> ' + flux_prompts_B.get(shot.id, "").replace(chr(34), "&quot;").replace("<", "&lt;") + "</div>" if flux_prompts_B.get(shot.id) else ""}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX C:</span> ' + flux_prompts_C.get(shot.id, "").replace(chr(34), "&quot;").replace("<", "&lt;") + "</div>" if flux_prompts_C.get(shot.id) else ""}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux" style="color:#22c55e;">E (Flux):</span> ' + flux_prompts_E.get(shot.id, "").replace(chr(34), "&quot;").replace("<", "&lt;") + "</div>" if flux_prompts_E.get(shot.id) else ""}
+              {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux" style="color:#f59e0b;">F (Klein):</span> ' + klein_prompts_F.get(shot.id, "").replace(chr(34), "&quot;").replace("<", "&lt;") + "</div>" if klein_prompts_F.get(shot.id) else ""}
               <div class="variants-row">{img_cards}</div>
             </div>"""
 
@@ -1601,7 +1645,9 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
     for d in _ep_trk.get("deprecated_images", []):
         deprecated_files.add(Path(d).name)
 
-    free_files = [f for f in archive_files if f.name not in used_files and f.name not in deprecated_files]
+    free_files = [
+        f for f in archive_files if f.name not in used_files and f.name not in deprecated_files
+    ]
     # Deprecated files: match by name in archive_files, OR resolve full paths from tracking
     dep_files = [f for f in archive_files if f.name in deprecated_files]
     # Also add deprecated files referenced in tracking that aren't in archive_files
@@ -1624,6 +1670,7 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
             if detected == "Autres" and "scene_" in fname:
                 # Detect character from image_prompt content (character card keywords)
                 import re as _re
+
                 m = _re.search(r"scene_(\d+)", fname)
                 if m:
                     scene_num = int(m.group(1))
@@ -1692,9 +1739,14 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                     m = re.search(r"scene_(\d+)", fname)
                     if m:
                         scene_num = int(m.group(1))
-                        _char_markers = {"Grenadine": "pomegranate", "Fraise": "strawberry",
-                                         "Avocat": "avocado", "Mangue": "mango",
-                                         "Citron": "lemon", "Cerise": "cherry"}
+                        _char_markers = {
+                            "Grenadine": "pomegranate",
+                            "Fraise": "strawberry",
+                            "Avocat": "avocado",
+                            "Mangue": "mango",
+                            "Citron": "lemon",
+                            "Cerise": "cherry",
+                        }
                         for sc in _osc.get("scenes", []):
                             if sc["scene_id"] == scene_num:
                                 _prompt = sc.get("image_prompt", "").lower()
@@ -1710,9 +1762,20 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
             other_ep_images[detected_char].append(img_file)
 
     has_sidebar_content = bool(free_files) or any(other_ep_images.values()) or bool(dep_files)
-    sidebar_html = '<div id="free-sidebar"><h3>&#128230; Free / Archives</h3><div id="free-sidebar-inner">' if has_sidebar_content else ''
-    char_colors = {"Grenadine": "#8b0000", "Fraise": "#ff6b6b", "Avocat": "#4ecdc4",
-                   "Mangue": "#f59e0b", "Citron": "#ffe66d", "Cerise": "#a78bfa", "Autres": "#6e7681"}
+    sidebar_html = (
+        '<div id="free-sidebar"><h3>&#128230; Free / Archives</h3><div id="free-sidebar-inner">'
+        if has_sidebar_content
+        else ""
+    )
+    char_colors = {
+        "Grenadine": "#8b0000",
+        "Fraise": "#ff6b6b",
+        "Avocat": "#4ecdc4",
+        "Mangue": "#f59e0b",
+        "Citron": "#ffe66d",
+        "Cerise": "#a78bfa",
+        "Autres": "#6e7681",
+    }
 
     def _img_tag(f, extra_class=""):
         rel = os.path.relpath(f, ROOT)
@@ -1720,8 +1783,10 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
             _mt = int(os.path.getmtime(f))
         except OSError:
             _mt = 0
-        return (f'<img class="free-img {extra_class}" src="/{rel}?t={_mt}" draggable="true" '
-                f'data-rel="{rel}" data-name="{f.name}" loading="lazy" title="{f.name}">')
+        return (
+            f'<img class="free-img {extra_class}" src="/{rel}?t={_mt}" draggable="true" '
+            f'data-rel="{rel}" data-name="{f.name}" loading="lazy" title="{f.name}">'
+        )
 
     for char_name in ["Grenadine", "Fraise", "Avocat", "Mangue", "Citron", "Cerise", "Autres"]:
         current_files = char_groups.get(char_name, [])
@@ -1738,25 +1803,27 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
             sidebar_html += f'<div class="char-col-label">Cet épisode ({len(current_files)})</div>'
             for f in current_files:
                 sidebar_html += _img_tag(f)
-            sidebar_html += '</div>'
+            sidebar_html += "</div>"
         # Other episodes column
         if other_files:
             sidebar_html += '<div class="char-col char-col-other">'
-            sidebar_html += f'<div class="char-col-label">Autres épisodes ({len(other_files)})</div>'
+            sidebar_html += (
+                f'<div class="char-col-label">Autres épisodes ({len(other_files)})</div>'
+            )
             for f in other_files:
                 sidebar_html += _img_tag(f)
-            sidebar_html += '</div>'
-        sidebar_html += '</div></div>'
+            sidebar_html += "</div>"
+        sidebar_html += "</div></div>"
 
     if has_sidebar_content:
-        sidebar_html += '</div>'  # close inner
+        sidebar_html += "</div>"  # close inner
 
         # Trash zone (fixed at bottom)
         sidebar_html += '<div id="free-trash">&#128465; Glisser ici pour déprécier'
         for f in dep_files:
             sidebar_html += _img_tag(f)
-        sidebar_html += '</div>'
-        sidebar_html += '</div>'  # close sidebar
+        sidebar_html += "</div>"
+        sidebar_html += "</div>"  # close sidebar
         html += sidebar_html
         html += '<script>document.body.classList.add("has-free-sidebar");</script>'
 
@@ -1921,16 +1988,15 @@ def _build_shot_panels(disco, shots, tracking, tracking_episode,
                 f'<div class="variant-card" style="max-width:180px;">'
                 f'<img src="/{rel}?t={_mtime}" loading="lazy" style="max-width:100%">'
                 f'<div style="font-size:0.6em;color:#8b949e;text-align:center;">{f.name}</div>'
-                f'</div>'
+                f"</div>"
             )
-        html += '</div></div>'
+        html += "</div></div>"
 
     return html
 
 
 def _build_linkedin_section(disco, tracking, script_name) -> str:
     """Build LinkedIn-specific header, segments, and cut segments."""
-    from shared.tracking import get_verdict
 
     script = disco.script
     author = script.get("author", script_name.replace("_", " ").title())
@@ -1950,7 +2016,7 @@ def _build_linkedin_section(disco, tracking, script_name) -> str:
     for si, seg in enumerate(segments):
         emotion = seg.get("emotion", "")
         em_badge = f' <span class="li-emotion">{emotion}</span>' if emotion else ""
-        text_html += f'<div class="li-segment"><span class="li-seg-num">S{si+1}</span> {seg["text"]}{em_badge}</div>'
+        text_html += f'<div class="li-segment"><span class="li-seg-num">S{si + 1}</span> {seg["text"]}{em_badge}</div>'
 
     # Voice refs
     voiceref_html = ""
@@ -1961,7 +2027,7 @@ def _build_linkedin_section(disco, tracking, script_name) -> str:
             f'<audio controls preload="none" src="/{vr.rel}"></audio>'
             f'<span class="li-dur">{_audio_dur(vr.path)}</span>'
             f'<span class="li-date">{_file_date(vr.path)}</span>'
-            f'</div>'
+            f"</div>"
         )
 
     # Cut segments (lineage-based runs from asset_registry)
@@ -1972,21 +2038,31 @@ def _build_linkedin_section(disco, tracking, script_name) -> str:
     final_html = ""
     output_dir = disco.pdir / "output"
     if output_dir.exists():
-        current = sorted(output_dir.glob(f"{script_name}*.*"), key=lambda p: p.stat().st_mtime, reverse=True)
-        current = [f for f in current if f.suffix in (".mp4", ".wav") and not f.name.startswith("_")]
+        current = sorted(
+            output_dir.glob(f"{script_name}*.*"), key=lambda p: p.stat().st_mtime, reverse=True
+        )
+        current = [
+            f for f in current if f.suffix in (".mp4", ".wav") and not f.name.startswith("_")
+        ]
         archive_subdir = output_dir / "_archive"
         archived = []
         if archive_subdir.is_dir():
-            archived = sorted(archive_subdir.glob(f"{script_name}*.mp4"), key=lambda p: p.stat().st_mtime, reverse=True)
-        for ff, badge in [(f, "") for f in current] + [(f, ' <span style="color:#d29922;font-size:0.7em;">(archived)</span>') for f in archived]:
+            archived = sorted(
+                archive_subdir.glob(f"{script_name}*.mp4"),
+                key=lambda p: p.stat().st_mtime,
+                reverse=True,
+            )
+        for ff, badge in [(f, "") for f in current] + [
+            (f, ' <span style="color:#d29922;font-size:0.7em;">(archived)</span>') for f in archived
+        ]:
             sz = ff.stat().st_size / (1024 * 1024)
-            mtime = _file_date(ff) if '_file_date' in dir() else ""
+            mtime = _file_date(ff) if "_file_date" in dir() else ""
             if ff.suffix == ".mp4":
                 final_html += (
                     f'<div class="li-asset-row li-video-row">'
                     f'<span class="li-asset-name">{ff.name} ({sz:.1f} MB){badge}</span>'
                     f'<video controls preload="none" src="/{os.path.relpath(ff, ROOT)}" class="li-video-inline"></video>'
-                    f'</div>'
+                    f"</div>"
                 )
 
     # Archived versions (global snapshots) — scan cut_segments/_archive/*/
@@ -1998,14 +2074,14 @@ def _build_linkedin_section(disco, tracking, script_name) -> str:
       <div class="li-selfies">{selfie_html}</div>
       <div class="li-info">
         <div class="li-author">{author}</div>
-        {'<a class="li-source" href="' + source_url + '" target="_blank">' + source_url[:80] + '...</a>' if source_url else ''}
+        {'<a class="li-source" href="' + source_url + '" target="_blank">' + source_url[:80] + "...</a>" if source_url else ""}
         <div style="margin-top:10px">{text_html}</div>
         <div class="li-prompt">LTX: {ltx_prompt[:200]}</div>
       </div>
     </div>
-    {'<div class="li-section"><div class="li-section-title">Voice Reference</div>' + voiceref_html + '</div>' if voiceref_html else ''}
-    {'<div class="li-section"><div class="li-section-title">Cut Segments (' + str(len(cut_data)) + ')</div>' + cut_html + '</div>' if cut_html else ''}
-    {'<div class="li-section"><div class="li-section-title">Final Output</div>' + final_html + '</div>' if final_html else ''}
+    {'<div class="li-section"><div class="li-section-title">Voice Reference</div>' + voiceref_html + "</div>" if voiceref_html else ""}
+    {'<div class="li-section"><div class="li-section-title">Cut Segments (' + str(len(cut_data)) + ")</div>" + cut_html + "</div>" if cut_html else ""}
+    {'<div class="li-section"><div class="li-section-title">Final Output</div>' + final_html + "</div>" if final_html else ""}
     {archive_html}
     """
     return result
@@ -2035,7 +2111,11 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
     # Filter assets for this speaker
     speaker_assets = [a for a in all_assets if script_name in a.get("file_path", "")]
     if not speaker_assets:
-        return '<div class="li-section"><div class="li-section-title">Lineage</div><div style="padding:16px;color:#6e7681;">Aucun asset registré pour ' + script_name + '</div></div>'
+        return (
+            '<div class="li-section"><div class="li-section-title">Lineage</div><div style="padding:16px;color:#6e7681;">Aucun asset registré pour '
+            + script_name
+            + "</div></div>"
+        )
 
     # Group by hour bucket (YYYY-MM-DDTHH) = one "run"
     runs = defaultdict(list)
@@ -2049,7 +2129,9 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
     path_to_asset = {}
     for a in speaker_assets:
         p = a.get("file_path", "")
-        if p and (p not in path_to_asset or a.get("timestamp", "") > path_to_asset[p].get("timestamp", "")):
+        if p and (
+            p not in path_to_asset or a.get("timestamp", "") > path_to_asset[p].get("timestamp", "")
+        ):
             path_to_asset[p] = a
 
     TYPE_LABELS = {
@@ -2062,7 +2144,14 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
         "concat": "🔗 Concat",
         "source_image": "🖼️ Input image (LTX)",
     }
-    TYPE_ORDER = ["tts_audio", "padded_audio", "ltx_video", "depadded_video", "final_video", "concat"]
+    TYPE_ORDER = [
+        "tts_audio",
+        "padded_audio",
+        "ltx_video",
+        "depadded_video",
+        "final_video",
+        "concat",
+    ]
 
     def _resolve(rel_path: str) -> tuple[str, bool]:
         """Try several bases for a registry-stored path. Returns (ROOT-relative, is_archived).
@@ -2076,10 +2165,12 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
         if not rel_path:
             return "", False
         candidates = [
-            disco.pdir / rel_path,                          # project-relative (asset_registry convention)
-            ROOT / rel_path,                                # ROOT-relative (legacy)
-            disco.assets_dir / rel_path,                    # speaker-relative (selfie_ltx.png)
-            disco.assets_dir / "cut_segments" / rel_path,   # cut_segments-relative (ltx_NNN_lastframe.png)
+            disco.pdir / rel_path,  # project-relative (asset_registry convention)
+            ROOT / rel_path,  # ROOT-relative (legacy)
+            disco.assets_dir / rel_path,  # speaker-relative (selfie_ltx.png)
+            disco.assets_dir
+            / "cut_segments"
+            / rel_path,  # cut_segments-relative (ltx_NNN_lastframe.png)
         ]
         for c in candidates:
             if c.exists():
@@ -2106,12 +2197,12 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
         abs_p = ROOT / resolved
         if not abs_p.exists():
             return f'<div class="li-seg-asset-missing">❌ {rel_path} (missing)</div>'
-        badge = '<span class="li-seg-asset-archived-badge">archived</span>' if archived else ''
-        if resolved.endswith(('.wav', '.mp3')):
+        badge = '<span class="li-seg-asset-archived-badge">archived</span>' if archived else ""
+        if resolved.endswith((".wav", ".mp3")):
             return f'<audio controls preload="none" src="/{resolved}"></audio>{badge}'
-        if resolved.endswith('.mp4'):
+        if resolved.endswith(".mp4"):
             return f'<video controls preload="none" src="/{resolved}"></video>{badge}'
-        if resolved.endswith(('.png', '.jpg', '.jpeg')):
+        if resolved.endswith((".png", ".jpg", ".jpeg")):
             return f'<img src="/{resolved}" loading="lazy">{badge}'
         return f'<a href="/{resolved}" target="_blank" style="color:#58a6ff;">{os.path.basename(resolved)}</a>{badge}'
 
@@ -2121,9 +2212,9 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
         return (
             f'<div class="li-seg-asset">'
             f'<div class="li-seg-asset-label">{label}</div>'
-            f'{_media_html(rel_path, asset_type)}'
+            f"{_media_html(rel_path, asset_type)}"
             f'<div class="li-seg-asset-name">{name}</div>'
-            f'</div>'
+            f"</div>"
         )
 
     html_parts: list[str] = []
@@ -2146,12 +2237,14 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
                 finals_tag += (
                     f'<div class="li-asset-row li-video-row" style="background:#161b22;border-radius:6px;padding:8px;margin:6px 0;">'
                     f'<span class="li-asset-name" style="color:#7ee787;font-weight:600;">🏁 {os.path.basename(fp)} ({sz_mb:.1f} MB, {dur:.1f}s)</span>'
-                    f'{_media_html(fp, "final_video")}'
-                    f'</div>'
+                    f"{_media_html(fp, 'final_video')}"
+                    f"</div>"
                 )
 
         # Count per-type
-        type_counts = " • ".join(f'{TYPE_LABELS.get(t, t)}: {len(by_type[t])}' for t in TYPE_ORDER if t in by_type)
+        type_counts = " • ".join(
+            f"{TYPE_LABELS.get(t, t)}: {len(by_type[t])}" for t in TYPE_ORDER if t in by_type
+        )
 
         # Per-segment rows
         # Group by segment_index
@@ -2177,7 +2270,9 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
 
         # Detect 1-pass run (any asset has params.mode == "1-pass")
         is_onepass = any(a.get("params", {}).get("mode") == "1-pass" for a in assets)
-        full_text_concat = " ".join(seg_texts[i] for i in sorted(seg_texts.keys())) if seg_texts else ""
+        full_text_concat = (
+            " ".join(seg_texts[i] for i in sorted(seg_texts.keys())) if seg_texts else ""
+        )
 
         seg_rows_html = ""
         for sidx in sorted(by_seg.keys()):
@@ -2191,7 +2286,7 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
                 seg_label = "1-pass (full)"
             else:
                 seg_text = seg_texts.get(sidx, "")
-                seg_label = f"Seg {sidx+1}"
+                seg_label = f"Seg {sidx + 1}"
 
             # Resolve the input (source) image for this segment's LTX.
             # Registry LTX sources[0] is `selfie_ltx.png` (seg 0) or `ltx_{N-1}_lastframe.png` (seg N>=1).
@@ -2204,7 +2299,7 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
                         break
             # Fallback: seg 0 → selfie_ltx.png, seg N → ltx_{N-1}_lastframe.png
             if not src_img_rel:
-                src_img_rel = "selfie_ltx.png" if sidx == 0 else f"ltx_{sidx-1:03d}_lastframe.png"
+                src_img_rel = "selfie_ltx.png" if sidx == 0 else f"ltx_{sidx - 1:03d}_lastframe.png"
 
             # Build the 5 asset cards: source image, TTS, padded, LTX, depadded
             cards = []
@@ -2244,12 +2339,12 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
                 f'<div class="li-seg-head">'
                 f'<div class="li-seg-head-num">{seg_label}</div>'
                 f'<div class="li-seg-head-text">{seg_text_preview or "(no text)"}</div>'
-                f'</div>'
+                f"</div>"
                 f'<div class="li-seg-assets">{"".join(cards)}</div>'
                 f'<details class="li-seg-meta"><summary>Paramètres &amp; timestamps</summary>'
                 f'<div class="li-seg-meta-body">{meta_body}</div>'
-                f'</details>'
-                f'</div>'
+                f"</details>"
+                f"</div>"
             )
 
         # Extract a representative LTX prompt (from any ltx_video in this run)
@@ -2269,21 +2364,21 @@ def _build_linkedin_lineage_runs(disco, script_name: str) -> str:
             f'<summary style="cursor:pointer;">'
             f'<strong style="color:#f0883e;font-size:1em;">📦 Run {run_ts}:00</strong>'
             f'<span style="color:#8b949e;font-size:0.75em;margin-left:8px;">{len(assets)} assets</span>'
-            f'</summary>'
+            f"</summary>"
             f'<div style="margin-top:10px;">'
-            f'{finals_tag}'
-            f'{counts_block}'
-            f'{prompt_block}'
+            f"{finals_tag}"
+            f"{counts_block}"
+            f"{prompt_block}"
             f'<div style="margin-top:10px;"><strong style="color:#d2a8ff;font-size:0.85em;">Segments &amp; Lineage chains:</strong>{seg_rows_html}</div>'
-            f'</div>'
-            f'</details>'
+            f"</div>"
+            f"</details>"
         )
 
     return (
         f'<div class="li-section">'
         f'<div class="li-section-title">🔗 Runs &amp; Lineage ({len(runs)} runs, {len(speaker_assets)} assets)</div>'
-        + "".join(html_parts) +
-        '</div>'
+        + "".join(html_parts)
+        + "</div>"
     )
 
 
@@ -2311,7 +2406,11 @@ def _build_linkedin_archives_section(disco) -> str:
     for vdir in subdirs:
         label = vdir.name
         files = sorted(vdir.iterdir())
-        n_tts = sum(1 for f in files if f.name.startswith("tts_") and f.suffix == ".wav" and "padded" not in f.name)
+        n_tts = sum(
+            1
+            for f in files
+            if f.name.startswith("tts_") and f.suffix == ".wav" and "padded" not in f.name
+        )
         n_ltx = sum(1 for f in files if f.name.startswith("ltx_") and f.suffix == ".mp4")
         n_depad = sum(1 for f in files if f.name.startswith("depadded_") and f.suffix == ".mp4")
         segs_json = vdir / "segments.json"
@@ -2327,7 +2426,7 @@ def _build_linkedin_archives_section(disco) -> str:
                 f'<span class="li-asset-name">{mp.name}</span>'
                 f'<video controls preload="none" src="/{rel}" class="li-video-inline"></video>'
                 f'<span class="li-date">{_file_date(mp)}</span>'
-                f'</div>'
+                f"</div>"
             )
 
         segs_preview = ""
@@ -2360,7 +2459,7 @@ def _build_linkedin_archives_section(disco) -> str:
                 f'<a href="/{rel}" target="_blank">{f.name}</a> '
                 f'<span class="li-dur">{f.stat().st_size // 1024} KB</span> '
                 f'<span class="li-date">{_file_date(f)}</span>'
-                f'</div>'
+                f"</div>"
             )
         blocks.append(f"""
         <details class="li-archive-version" style="margin:8px 0;padding:10px;background:#0d1117;border:1px solid #30363d;border-radius:6px;">
@@ -2376,14 +2475,15 @@ def _build_linkedin_archives_section(disco) -> str:
     return (
         '<div class="li-section">'
         '<div class="li-section-title">Versions archivées (snapshots globaux)</div>'
-        + "".join(blocks) +
-        '</div>'
+        + "".join(blocks)
+        + "</div>"
     )
 
 
 # ═══════════════════════════════════════════════════════════════════════
 #  Index page (kept as-is, not refactored)
 # ═══════════════════════════════════════════════════════════════════════
+
 
 def _microlearning_completion(seg_dir, output_dir, ep_key: str, script_mtime: float) -> dict:
     """Lineage-driven completion state for a microlearning episode.
@@ -2432,6 +2532,7 @@ def _microlearning_completion(seg_dir, output_dir, ep_key: str, script_mtime: fl
         else:
             n_stale += 1
             from datetime import datetime as _dt
+
             stale_reasons.append(
                 f"{v}: MP4 {_dt.fromtimestamp(mt).strftime('%d/%m %H:%M')} < "
                 f"input {_dt.fromtimestamp(latest_input).strftime('%d/%m %H:%M')}"
@@ -2449,7 +2550,10 @@ def _microlearning_completion(seg_dir, output_dir, ep_key: str, script_mtime: fl
         state = "none"
 
     from datetime import datetime
-    last_str = datetime.fromtimestamp(last_mp4_mtime).strftime("%d/%m %H:%M") if last_mp4_mtime else ""
+
+    last_str = (
+        datetime.fromtimestamp(last_mp4_mtime).strftime("%d/%m %H:%M") if last_mp4_mtime else ""
+    )
 
     return {
         "state": state,
@@ -2485,20 +2589,22 @@ def _linkedin_completion(output_dir, speaker_key: str, script_mtime: float, seg_
         return {"state": "none"}
 
     outputs = manifest.get("outputs", {}) or {}
-    speaker_entries = {fn: meta for fn, meta in outputs.items()
-                       if meta.get("speaker") == speaker_key}
+    speaker_entries = {
+        fn: meta for fn, meta in outputs.items() if meta.get("speaker") == speaker_key
+    }
 
     if not speaker_entries:
         return {"state": "none", "n_outputs": 0}
 
-    selected_files = [fn for fn, meta in speaker_entries.items()
-                      if meta.get("selected") is True]
+    selected_files = [fn for fn, meta in speaker_entries.items() if meta.get("selected") is True]
 
     input_mtimes = [script_mtime] if script_mtime else []
     if seg_dir.exists():
         canonical_input_globs = [
             "voice_reference.wav",
-            "selfie.jpeg", "selfie.jpg", "selfie.png",
+            "selfie.jpeg",
+            "selfie.jpg",
+            "selfie.png",
             "tts_qwen3_full.wav",
         ]
         for pattern in canonical_input_globs:
@@ -2546,7 +2652,10 @@ def _linkedin_completion(output_dir, speaker_key: str, script_mtime: float, seg_
         state = "pending"
 
     from datetime import datetime
-    last_str = datetime.fromtimestamp(last_mp4_mtime).strftime("%d/%m %H:%M") if last_mp4_mtime else ""
+
+    last_str = (
+        datetime.fromtimestamp(last_mp4_mtime).strftime("%d/%m %H:%M") if last_mp4_mtime else ""
+    )
 
     return {
         "state": state,
@@ -2584,8 +2693,7 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
     posts_html = ""
     archive_html = ""  # collapsible archive at bottom for non-keepers
     # User-marked keepers: list of {post_id, variant_id} (variant_id None=default)
-    keeper_keys = {(k.get("post_id"), k.get("variant_id"))
-                   for k in pers.get("viewer_keepers", [])}
+    keeper_keys = {(k.get("post_id"), k.get("variant_id")) for k in pers.get("viewer_keepers", [])}
 
     # Sort posts by most-recent image mtime descending so newest post-blocks
     # appear at the top of the page (user requested 2026-04-30 for sosie).
@@ -2593,6 +2701,7 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
         post_id, slug = p["post_id"], p["situation_slug"]
         mts = [img.stat().st_mtime for img in seg_dir.glob(f"{post_id}_{slug}_*F.png")]
         return max(mts) if mts else 0
+
     posts = sorted(posts, key=_post_mtime, reverse=True)
     for post in posts:
         post_id = post["post_id"]
@@ -2606,8 +2715,13 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
         archive_tiles = ""
 
         def _emit_tile(img_path, manifest_path, label, vid, hypothesis):
-            tile = _sosie_tile(img_path=img_path, manifest_path=manifest_path,
-                              variant_label=label, variant_id=vid, hypothesis=hypothesis)
+            tile = _sosie_tile(
+                img_path=img_path,
+                manifest_path=manifest_path,
+                variant_label=label,
+                variant_id=vid,
+                hypothesis=hypothesis,
+            )
             return tile
 
         rendered_paths = set()
@@ -2615,8 +2729,12 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
         default_img = seg_dir / f"{post_id}_{slug}_F.png"
         if default_img.exists():
             tile_html = _emit_tile(
-                default_img, seg_dir / f"{post_id}_{slug}_manifest.json",
-                "default", "default", "Top-level character_block (no variant tag)")
+                default_img,
+                seg_dir / f"{post_id}_{slug}_manifest.json",
+                "default",
+                "default",
+                "Top-level character_block (no variant tag)",
+            )
             if (post_id, None) in keeper_keys:
                 keeper_tiles += tile_html
             else:
@@ -2626,22 +2744,31 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
         # 2) Every other matching PNG, sorted by mtime desc
         all_pngs = sorted(
             (p for p in seg_dir.glob(f"{post_id}_{slug}_*_F.png") if p not in rendered_paths),
-            key=lambda p: p.stat().st_mtime, reverse=True,
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
         )
         variant_by_id = {v["variant_id"]: v for v in variants}
         for img_path in all_pngs:
             stem = img_path.stem
             prefix = f"{post_id}_{slug}_"
-            tag = stem[len(prefix):-2] if stem.startswith(prefix) and stem.endswith("_F") else stem
-            vid = next((v for v in sorted(variant_by_id, key=len, reverse=True)
-                        if tag == v or tag.startswith(v + "_")), None)
+            tag = (
+                stem[len(prefix) : -2] if stem.startswith(prefix) and stem.endswith("_F") else stem
+            )
+            vid = next(
+                (
+                    v
+                    for v in sorted(variant_by_id, key=len, reverse=True)
+                    if tag == v or tag.startswith(v + "_")
+                ),
+                None,
+            )
             label_parts = []
             hypo = ""
             if vid:
                 meta = variant_by_id[vid]
                 label_parts.append(meta.get("label", vid))
                 hypo = meta.get("hypothesis", "")
-                remainder = tag[len(vid):].lstrip("_")
+                remainder = tag[len(vid) :].lstrip("_")
             else:
                 remainder = tag
             if remainder:
@@ -2700,7 +2827,7 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
     bio = pers.get("bio_suggestion", "")
 
     return f"""<!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><title>Sosie · {pers.get('display_name', personality_id)}</title>
+<html lang="fr"><head><meta charset="UTF-8"><title>Sosie · {pers.get("display_name", personality_id)}</title>
 <style>
   * {{ margin:0; padding:0; box-sizing:border-box; }}
   body {{ font-family:'Segoe UI',system-ui,sans-serif; background:#0f0f1e; color:#e0e0e0; padding:20px 32px; }}
@@ -2764,9 +2891,9 @@ def generate_sosie_page_html(project_id: str, personality_id: str) -> str:
   .close-btn {{ position:absolute; top:14px; right:18px; font-size:2em; color:#94a3b8; cursor:pointer; background:none; border:none; }}
 </style>
 </head><body>
-<div class="breadcrumb"><a href="/">← Index</a> / Sosies / {pers.get('display_name', personality_id)}</div>
+<div class="breadcrumb"><a href="/">← Index</a> / Sosies / {pers.get("display_name", personality_id)}</div>
 <header class="top">
-  <h1>{pers.get('display_name', personality_id)}</h1>
+  <h1>{pers.get("display_name", personality_id)}</h1>
   <div class="bio">{bio}</div>
   <h4 style="color:#4ade80; font-size:0.78em; text-transform:uppercase; letter-spacing:0.04em; margin-top:8px; margin-bottom:6px;">Character block (substitué dans tous les prompts)</h4>
   <div class="char-block">{char_block}</div>
@@ -2895,11 +3022,13 @@ def generate_sosie_compare_html(project_id: str, personality_id: str) -> str:
             return f'<div class="cmp-tile cmp-empty"><span>—</span><div class="cmp-label">{label}</div></div>'
         img_url = _url(img_path)
         manifest_url = _url(manifest_path) if manifest_path.exists() else ""
-        return (f'<div class="cmp-tile">'
-                f'<img src="{img_url}" loading="lazy" '
-                f'onclick="openCmp(\'{img_url}\', \'{manifest_url}\')">'
-                f'<div class="cmp-label">{label}</div>'
-                f'</div>')
+        return (
+            f'<div class="cmp-tile">'
+            f'<img src="{img_url}" loading="lazy" '
+            f"onclick=\"openCmp('{img_url}', '{manifest_url}')\">"
+            f'<div class="cmp-label">{label}</div>'
+            f"</div>"
+        )
 
     # Resolve scene metadata from posts[]
     posts_by_id = {p["post_id"]: p for p in pers.get("posts", [])}
@@ -2966,7 +3095,7 @@ def generate_sosie_compare_html(project_id: str, personality_id: str) -> str:
             refs_html += f'<div class="ref-thumb cmp-empty"><span>—</span><div class="ref-label">{r} (missing)</div></div>'
 
     return f"""<!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><title>Compare · {pers.get('display_name', personality_id)}</title>
+<html lang="fr"><head><meta charset="UTF-8"><title>Compare · {pers.get("display_name", personality_id)}</title>
 <style>
   * {{ margin:0; padding:0; box-sizing:border-box; }}
   body {{ font-family:'Segoe UI',system-ui,sans-serif; background:#0f0f1e; color:#e0e0e0; padding:20px 32px; }}
@@ -3014,7 +3143,7 @@ def generate_sosie_compare_html(project_id: str, personality_id: str) -> str:
   .close-btn {{ position:absolute; top:14px; right:18px; font-size:2em; color:#94a3b8; cursor:pointer; background:none; border:none; }}
 </style>
 </head><body>
-<div class="breadcrumb"><a href="/">← Index</a> / Sosies / <a href="/sosie?project={project_id}&personality={personality_id}">{pers.get('display_name', personality_id)}</a> / Compare</div>
+<div class="breadcrumb"><a href="/">← Index</a> / Sosies / <a href="/sosie?project={project_id}&personality={personality_id}">{pers.get("display_name", personality_id)}</a> / Compare</div>
 <h1>Identity-preservation comparison</h1>
 <div class="subtitle">3 algos × 3 references × 3 scenes = 27 cells. Standard = Flux 2 sans ref. PuLID = face embedding ArcFace injecté. RefLatent = Flux 2 natif multi-ref via VAE-encoded latent.</div>
 
@@ -3062,12 +3191,16 @@ document.addEventListener('keydown', e => {{
 </body></html>"""
 
 
-def _sosie_tile(img_path: Path, manifest_path: Path, variant_label: str,
-                variant_id: str, hypothesis: str) -> str:
+def _sosie_tile(
+    img_path: Path, manifest_path: Path, variant_label: str, variant_id: str, hypothesis: str
+) -> str:
     """One image tile in the sosie page grid."""
     img_url = "/" + str(img_path.relative_to(ROOT)).replace("\\", "/")
-    manifest_url = ("/" + str(manifest_path.relative_to(ROOT)).replace("\\", "/")
-                    if manifest_path.exists() else "")
+    manifest_url = (
+        "/" + str(manifest_path.relative_to(ROOT)).replace("\\", "/")
+        if manifest_path.exists()
+        else ""
+    )
     hypo_short = (hypothesis[:120] + "…") if len(hypothesis) > 120 else hypothesis
     return f"""
     <div class="tile">
@@ -3076,7 +3209,7 @@ def _sosie_tile(img_path: Path, manifest_path: Path, variant_label: str,
         <span class="vid">{variant_id}</span>
         <div class="label">{variant_label}</div>
         <div class="hypo">{hypo_short}</div>
-        {f'<a class="manifest-link" href="{manifest_url}" target="_blank">→ manifest</a>' if manifest_url else ''}
+        {f'<a class="manifest-link" href="{manifest_url}" target="_blank">→ manifest</a>' if manifest_url else ""}
       </div>
     </div>
     """
@@ -3100,6 +3233,7 @@ def list_projects() -> list:
         script_files += list(pdir.glob("script_*.json"))
 
         from datetime import datetime
+
         for sf_path in sorted(script_files):
             name = sf_path.stem.replace("script_", "")
             if name in seen:
@@ -3139,13 +3273,19 @@ def list_projects() -> list:
             mtime = sf_path.stat().st_mtime
             date_str = datetime.fromtimestamp(mtime).strftime("%d/%m %H:%M")
             is_s00 = name.startswith("s00")
-            scripts.append({
-                "name": name, "title": script_title,
-                "n_scenes": n_scenes, "n_lines": n_lines,
-                "format": fmt, "date": date_str, "is_s00": is_s00,
-                "mtime": mtime,
-                "sort_key": ("0" if is_s00 else "1") + name,
-            })
+            scripts.append(
+                {
+                    "name": name,
+                    "title": script_title,
+                    "n_scenes": n_scenes,
+                    "n_lines": n_lines,
+                    "format": fmt,
+                    "date": date_str,
+                    "is_s00": is_s00,
+                    "mtime": mtime,
+                    "sort_key": ("0" if is_s00 else "1") + name,
+                }
+            )
         scripts.sort(key=lambda s: s["sort_key"])
 
         # Build ep_key -> latest script mtime map for downstream completion checks
@@ -3185,19 +3325,21 @@ def list_projects() -> list:
                     n_variants = len(pers_data.get("variants", []))
                     mtime = pers_path.stat().st_mtime
                     date_str = datetime.fromtimestamp(mtime).strftime("%d/%m %H:%M")
-                    scripts.append({
-                        "name": pers_id,
-                        "title": pers_data.get("display_name", pers_id),
-                        "n_scenes": n_variants,
-                        "n_lines": n_posts,
-                        "format": "personality",
-                        "date": date_str,
-                        "is_s00": False,
-                        "mtime": mtime,
-                        "sort_key": "1" + pers_id,
-                        "_sosie_img_count": img_count,
-                        "_sosie_n_variants": n_variants,
-                    })
+                    scripts.append(
+                        {
+                            "name": pers_id,
+                            "title": pers_data.get("display_name", pers_id),
+                            "n_scenes": n_variants,
+                            "n_lines": n_posts,
+                            "format": "personality",
+                            "date": date_str,
+                            "is_s00": False,
+                            "mtime": mtime,
+                            "sort_key": "1" + pers_id,
+                            "_sosie_img_count": img_count,
+                            "_sosie_n_variants": n_variants,
+                        }
+                    )
 
         # Build per-episode asset details
         seg_dir = pdir / "segments"
@@ -3208,7 +3350,12 @@ def list_projects() -> list:
             for sdir in sorted(seg_dir.iterdir()):
                 if not sdir.is_dir() or sdir.name.startswith("_") or sdir.name == "voice_samples":
                     continue
-                if "_24shots" in sdir.name or "_hd" in sdir.name or "optionB" in sdir.name or "optionC" in sdir.name:
+                if (
+                    "_24shots" in sdir.name
+                    or "_hd" in sdir.name
+                    or "optionB" in sdir.name
+                    or "optionC" in sdir.name
+                ):
                     continue
 
                 ep_name = sdir.name
@@ -3224,8 +3371,11 @@ def list_projects() -> list:
                         n = len(list(sdir.glob(f"shot_*_flux_{ch}*.png")))
                         if n:
                             channels[ch] = n
-                            approved = sum(1 for v in ep_tracking.values()
-                                           if v.get(f"verdict_{ch}_image") == "approved")
+                            approved = sum(
+                                1
+                                for v in ep_tracking.values()
+                                if v.get(f"verdict_{ch}_image") == "approved"
+                            )
                             channels_approved[ch] = approved
                     info["channels"] = channels
                     info["channels_approved"] = channels_approved
@@ -3234,7 +3384,9 @@ def list_projects() -> list:
                     shots_covered = 0
                     for line_id in ep_tracking:
                         line_data = ep_tracking[line_id]
-                        if any(line_data.get(f"verdict_{ch}_image") == "approved" for ch in "ABCDEF"):
+                        if any(
+                            line_data.get(f"verdict_{ch}_image") == "approved" for ch in "ABCDEF"
+                        ):
                             shots_covered += 1
                     info["shots_covered"] = shots_covered
                     production_voices = {"deep600", "deep800", "youtube500"}
@@ -3262,19 +3414,31 @@ def list_projects() -> list:
                     img_channels = {}
                     img_channels_approved = {}
                     for ch in "ABC":
-                        total = sum(1 for v in ep_tracking.values() if v.get(f"verdict_{ch}_image") is not None)
-                        approved = sum(1 for v in ep_tracking.values() if v.get(f"verdict_{ch}_image") == "approved")
+                        total = sum(
+                            1
+                            for v in ep_tracking.values()
+                            if v.get(f"verdict_{ch}_image") is not None
+                        )
+                        approved = sum(
+                            1
+                            for v in ep_tracking.values()
+                            if v.get(f"verdict_{ch}_image") == "approved"
+                        )
                         if total:
                             img_channels[ch] = total
                             img_channels_approved[ch] = approved
                     info["img_channels"] = img_channels
                     info["img_channels_approved"] = img_channels_approved
                     # Video verdicts
-                    vid_total = sum(1 for v in ep_tracking.values() if v.get("verdict_A_video") is not None)
-                    vid_approved = sum(1 for v in ep_tracking.values()
-                                       if v.get("verdict_A_video") == "approved")
-                    vid_passable = sum(1 for v in ep_tracking.values()
-                                       if v.get("verdict_A_video") == "passable")
+                    vid_total = sum(
+                        1 for v in ep_tracking.values() if v.get("verdict_A_video") is not None
+                    )
+                    vid_approved = sum(
+                        1 for v in ep_tracking.values() if v.get("verdict_A_video") == "approved"
+                    )
+                    vid_passable = sum(
+                        1 for v in ep_tracking.values() if v.get("verdict_A_video") == "passable"
+                    )
                     info["vid_total"] = vid_total
                     info["vid_approved"] = vid_approved
                     info["vid_passable"] = vid_passable
@@ -3291,22 +3455,24 @@ def list_projects() -> list:
                 ep_key = m.group(1) if m else ep_name
                 episode_assets[ep_key] = info
 
-        projects.append({
-            "id": pdir.name,
-            "title": config.get("title", pdir.name),
-            "style": config.get("style", ""),
-            "scripts": scripts,
-            "episode_assets": episode_assets,
-            "is_microlearning": is_microlearning,
-            "is_sosie": is_sosie,
-        })
+        projects.append(
+            {
+                "id": pdir.name,
+                "title": config.get("title", pdir.name),
+                "style": config.get("style", ""),
+                "scripts": scripts,
+                "episode_assets": episode_assets,
+                "is_microlearning": is_microlearning,
+                "is_sosie": is_sosie,
+            }
+        )
     return projects
 
 
 def _progress_bar(current, total, width=50):
     """Generate a tiny inline progress bar with auto color (green=complete, yellow=partial, empty=0)."""
     if total == 0:
-        return '<span class="prog-wrap prog-empty" style="width:{w}px"><span class="prog-text">—</span></span>'.format(w=width)
+        return f'<span class="prog-wrap prog-empty" style="width:{width}px"><span class="prog-text">—</span></span>'
     pct = min(100, round(100 * current / total))
     if current >= total:
         color = "#4ade80"
@@ -3316,9 +3482,11 @@ def _progress_bar(current, total, width=50):
         border = "#78350f"
     else:
         return f'<span class="prog-wrap prog-zero" style="width:{width}px" title="0/{total}"><span class="prog-text">0/{total}</span></span>'
-    return (f'<span class="prog-wrap" style="width:{width}px;border-color:{border}" title="{current}/{total}">'
-            f'<span class="prog-fill" style="width:{pct}%;background:{color}"></span>'
-            f'<span class="prog-text">{current}/{total}</span></span>')
+    return (
+        f'<span class="prog-wrap" style="width:{width}px;border-color:{border}" title="{current}/{total}">'
+        f'<span class="prog-fill" style="width:{pct}%;background:{color}"></span>'
+        f'<span class="prog-text">{current}/{total}</span></span>'
+    )
 
 
 def _channel_pills(channels, channels_approved, total_shots):
@@ -3334,7 +3502,9 @@ def _channel_pills(channels, channels_approved, total_shots):
             cls += " ch-full"
         elif approved > 0:
             cls += " ch-partial"
-        pills.append(f'<span class="{cls}" title="Channel {ch}: {approved} approved / {n} generated"><b>{ch}</b> {approved}/{n}</span>')
+        pills.append(
+            f'<span class="{cls}" title="Channel {ch}: {approved} approved / {n} generated"><b>{ch}</b> {approved}/{n}</span>'
+        )
     return " ".join(pills) if pills else '<span class="ch-none">—</span>'
 
 
@@ -3392,7 +3562,8 @@ def generate_index_html(projects: list) -> str:
                 shots_cls = "col-shots shots-ok" if img_count > 0 else "col-shots"
                 detail_html = (
                     f'<span class="ch-pill ch-full"><b>V</b> {n_variants}</span>'
-                    if n_variants else '<span class="ch-none">—</span>'
+                    if n_variants
+                    else '<span class="ch-none">—</span>'
                 )
                 if img_count > 0:
                     final_html = f'<span class="final-pill final-complete" title="{img_count} image(s) générée(s)">{img_count} img</span>'
@@ -3400,7 +3571,7 @@ def generate_index_html(projects: list) -> str:
                     final_html = '<span class="ch-none" title="Aucune image générée">—</span>'
 
                 rows_html += (
-                    f'<tr>'
+                    f"<tr>"
                     f'<td class="col-ep"><a href="/sosie?project={p["id"]}&personality={main["name"]}" class="{link_class}">{ep_label}</a></td>'
                     f'<td class="col-title"><a href="/sosie?project={p["id"]}&personality={main["name"]}" class="title-link">{topic}</a></td>'
                     f'<td class="{shots_cls}">{n_content} <span class="unit">{unit}</span></td>'
@@ -3408,7 +3579,7 @@ def generate_index_html(projects: list) -> str:
                     f'<td class="col-progress"></td>'
                     f'<td class="col-progress col-final">{final_html}</td>'
                     f'<td class="col-date">{main["date"]}</td>'
-                    f'</tr>'
+                    f"</tr>"
                 )
             elif p.get("is_microlearning"):
                 unit = "shots"
@@ -3428,19 +3599,25 @@ def generate_index_html(projects: list) -> str:
                 last_date = comp.get("last_mp4_date", "")
                 if comp_state == "complete":
                     title = f"Vidéo complète — {n_ready}/{n_total} voix prêtes (dernier MP4 {last_date})"
-                    final_html = f'<span class="final-pill final-complete" title="{title}">✓ complète</span>'
+                    final_html = (
+                        f'<span class="final-pill final-complete" title="{title}">✓ complète</span>'
+                    )
                 elif comp_state == "partial":
                     title = f"{n_ready}/{n_total} voix prêtes, {n_total - n_ready} manquantes (dernier MP4 {last_date})"
                     final_html = f'<span class="final-pill final-partial" title="{title}">{n_ready}/{n_total}</span>'
                 elif comp_state == "stale":
-                    reasons = "; ".join(comp.get("stale_reasons", [])) or "input plus récent que MP4"
+                    reasons = (
+                        "; ".join(comp.get("stale_reasons", [])) or "input plus récent que MP4"
+                    )
                     title = f"À ré-assembler — {reasons}"
-                    final_html = f'<span class="final-pill final-stale" title="{title}">⟳ stale</span>'
+                    final_html = (
+                        f'<span class="final-pill final-stale" title="{title}">⟳ stale</span>'
+                    )
                 else:
                     final_html = '<span class="ch-none" title="Aucun MP4 final assemblé">—</span>'
 
                 rows_html += (
-                    f'<tr>'
+                    f"<tr>"
                     f'<td class="col-ep"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="{link_class}">{ep_label}</a></td>'
                     f'<td class="col-title"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="title-link">{topic}</a></td>'
                     f'<td class="{shots_cls}">{n_content}</td>'
@@ -3448,7 +3625,7 @@ def generate_index_html(projects: list) -> str:
                     f'<td class="col-progress">{voice_bar}</td>'
                     f'<td class="col-progress col-final">{final_html}</td>'
                     f'<td class="col-date">{main["date"]}</td>'
-                    f'</tr>'
+                    f"</tr>"
                 )
             else:
                 unit = "lines" if main["format"] in ("lines", "scenes") else "seg"
@@ -3466,10 +3643,16 @@ def generate_index_html(projects: list) -> str:
                         cls += " ch-full"
                     elif ok_ch > 0:
                         cls += " ch-partial"
-                    detail_parts.append(f'<span class="{cls}" title="Image {ch}: {ok_ch} approved / {n_ch} reviewed"><b>{ch}</b> {ok_ch}/{n_ch}</span>')
-                detail_html = " ".join(detail_parts) if detail_parts else '<span class="ch-none">—</span>'
+                    detail_parts.append(
+                        f'<span class="{cls}" title="Image {ch}: {ok_ch} approved / {n_ch} reviewed"><b>{ch}</b> {ok_ch}/{n_ch}</span>'
+                    )
+                detail_html = (
+                    " ".join(detail_parts) if detail_parts else '<span class="ch-none">—</span>'
+                )
 
-                content_cls = "col-shots shots-ok" if (vid_ok >= n_content and n_content > 0) else "col-shots"
+                content_cls = (
+                    "col-shots shots-ok" if (vid_ok >= n_content and n_content > 0) else "col-shots"
+                )
 
                 comp = assets.get("completion") or {}
                 if comp:
@@ -3480,11 +3663,15 @@ def generate_index_html(projects: list) -> str:
                         title = f"Vidéo complète — {sel} ({last_date})"
                         final_html = f'<span class="final-pill final-complete" title="{title}">✓ complète</span>'
                     elif cstate == "stale":
-                        title = f"Sélection obsolète — {comp.get('n_stale',0)} fichier(s) plus ancien(s) que les inputs"
-                        final_html = f'<span class="final-pill final-stale" title="{title}">⟳ stale</span>'
+                        title = f"Sélection obsolète — {comp.get('n_stale', 0)} fichier(s) plus ancien(s) que les inputs"
+                        final_html = (
+                            f'<span class="final-pill final-stale" title="{title}">⟳ stale</span>'
+                        )
                     elif cstate == "selected_missing":
                         title = "selected:true dans manifest mais fichier absent du disque"
-                        final_html = f'<span class="final-pill final-stale" title="{title}">⚠ missing</span>'
+                        final_html = (
+                            f'<span class="final-pill final-stale" title="{title}">⚠ missing</span>'
+                        )
                     elif cstate == "pending":
                         n_outs = comp.get("n_outputs", 0)
                         title = f"{n_outs} sortie(s) générée(s), aucune marquée selected:true dans output_manifest.json"
@@ -3497,15 +3684,15 @@ def generate_index_html(projects: list) -> str:
                     final_cell = f'<td class="col-progress">{vid_bar}</td>'
 
                 rows_html += (
-                    f'<tr>'
+                    f"<tr>"
                     f'<td class="col-ep"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="{link_class}">{ep_label}</a></td>'
                     f'<td class="col-title"><a href="/storyboard?project={p["id"]}&script={main["name"]}" class="title-link">{topic}</a></td>'
                     f'<td class="{content_cls}">{n_content} <span class="unit">{unit}</span></td>'
                     f'<td class="col-detail">{detail_html}</td>'
                     f'<td class="col-progress"></td>'
-                    f'{final_cell}'
+                    f"{final_cell}"
                     f'<td class="col-date">{main["date"]}</td>'
-                    f'</tr>'
+                    f"</tr>"
                 )
 
         # Header badges
@@ -3542,7 +3729,7 @@ def generate_index_html(projects: list) -> str:
         <div class="project-section">
           <div class="project-header">
             <div class="project-header-left">
-              <h2>{p['title']}</h2>
+              <h2>{p["title"]}</h2>
               <span class="project-type">{group_label}</span>
             </div>
             <div class="project-header-right">{" ".join(badges)}</div>
@@ -3636,6 +3823,7 @@ def generate_index_html(projects: list) -> str:
 #  Status dashboard (kept as-is)
 # ═══════════════════════════════════════════════════════════════════════
 
+
 def generate_status_html() -> str:
     """Generate global project status dashboard."""
     from shared.project_state import get_global_state
@@ -3650,26 +3838,29 @@ def generate_status_html() -> str:
         for eid, edata in sorted(pdata["episodes"].items()):
             c = edata["completion"]
             seg = edata["segments"]
-            status_cls = {"in_progress": "status-wip", "completed": "status-done",
-                          "untracked": "status-unknown"}.get(edata["status"], "status-unknown")
+            status_cls = {
+                "in_progress": "status-wip",
+                "completed": "status-done",
+                "untracked": "status-unknown",
+            }.get(edata["status"], "status-unknown")
             fixes_html = ""
             for fix in edata.get("fixes", []):
                 fixes_html += (
                     f'<div class="fix-item">L{fix["line"]} {fix["variant"]}/{fix["asset_type"]}: '
-                    f'{fix["notes"][:80]}</div>'
+                    f"{fix['notes'][:80]}</div>"
                 )
             episodes_html += f"""
             <div class="episode-row">
               <span class="ep-name {status_cls}">{eid}</span>
               <div class="ep-bar">
-                <div class="ep-fill" style="width:{c['pct']}%"></div>
-                <span class="ep-pct">{c['pct']}%</span>
+                <div class="ep-fill" style="width:{c["pct"]}%"></div>
+                <span class="ep-pct">{c["pct"]}%</span>
               </div>
-              <span class="ep-stats">{c['approved']}/{c['total_lines']}</span>
-              <span class="ep-assets">img:{seg['images']} aud:{seg['audio']} vid:{seg['video']}</span>
-              {f'<span class="ep-fixes">{edata["pending_fixes"]} fixes</span>' if edata["pending_fixes"] else ''}
+              <span class="ep-stats">{c["approved"]}/{c["total_lines"]}</span>
+              <span class="ep-assets">img:{seg["images"]} aud:{seg["audio"]} vid:{seg["video"]}</span>
+              {f'<span class="ep-fixes">{edata["pending_fixes"]} fixes</span>' if edata["pending_fixes"] else ""}
             </div>
-            {f'<div class="fixes-list">{fixes_html}</div>' if fixes_html else ''}"""
+            {f'<div class="fixes-list">{fixes_html}</div>' if fixes_html else ""}"""
 
         outputs_html = ""
         if pdata["outputs"]:
@@ -3679,11 +3870,11 @@ def generate_status_html() -> str:
         projects_html += f"""
         <div class="project-card">
           <div class="project-header">
-            <h2>{pdata['title']}</h2>
+            <h2>{pdata["title"]}</h2>
             <div class="project-meta">
-              {pdata['asset_stats']['total_assets']} assets
-              ({pdata['asset_stats']['total_size_mb']} MB)
-              | {pdata['voices_locked']} voices locked
+              {pdata["asset_stats"]["total_assets"]} assets
+              ({pdata["asset_stats"]["total_size_mb"]} MB)
+              | {pdata["voices_locked"]} voices locked
             </div>
           </div>
           <div class="episodes">{episodes_html}</div>
@@ -3730,6 +3921,7 @@ def generate_status_html() -> str:
 # ═══════════════════════════════════════════════════════════════════════
 #  HTTP Server
 # ═══════════════════════════════════════════════════════════════════════
+
 
 class ViewerHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
@@ -3887,26 +4079,32 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 img_channel = ""
                 if img_rel:
                     import re as _re
-                    ch_m = _re.search(r'_flux_([A-F])', img_rel)
+
+                    ch_m = _re.search(r"_flux_([A-F])", img_rel)
                     if ch_m:
                         img_channel = ch_m.group(1)
-                img_verdict = line_data.get(f"verdict_{img_channel}_image", "") if img_channel else ""
+                img_verdict = (
+                    line_data.get(f"verdict_{img_channel}_image", "") if img_channel else ""
+                )
 
-                result_shots.append({
-                    "id": sid,
-                    "start": shot["start"],
-                    "end": shot["end"],
-                    "image": f"/{img_rel}" if img_rel else "",
-                    "text": script_shots.get(sid, ""),
-                    "channel": img_channel,
-                    "verdict": img_verdict,
-                })
+                result_shots.append(
+                    {
+                        "id": sid,
+                        "start": shot["start"],
+                        "end": shot["end"],
+                        "image": f"/{img_rel}" if img_rel else "",
+                        "text": script_shots.get(sid, ""),
+                        "channel": img_channel,
+                        "verdict": img_verdict,
+                    }
+                )
 
             result = {
                 "voice": voice,
                 "episode": episode,
-                "total_duration": timings.get("total_duration",
-                    result_shots[-1]["end"] if result_shots else 0),
+                "total_duration": timings.get(
+                    "total_duration", result_shots[-1]["end"] if result_shots else 0
+                ),
                 "shots": result_shots,
             }
 
@@ -3969,15 +4167,20 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 fix_action = data.get("fix_action", "")
 
                 from shared.tracking import (
-                    load_tracking, save_tracking, update_verdict, reject_with_notes,
                     get_line_data,
+                    load_tracking,
+                    reject_with_notes,
+                    save_tracking,
+                    update_verdict,
                 )
+
                 asset_type = data.get("asset_type", "image")
                 tracking = load_tracking(project)
 
                 if verdict == "rejected" and (notes or fix_action):
-                    reject_with_notes(tracking, episode, line, variant,
-                                      asset_type, notes, fix_action)
+                    reject_with_notes(
+                        tracking, episode, line, variant, asset_type, notes, fix_action
+                    )
                 else:
                     update_verdict(tracking, episode, line, variant, verdict, asset_type)
 
@@ -4005,6 +4208,7 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 if verdict in ("approved", "passable") and asset_type == "video" and version_file:
                     try:
                         from shared.asset_registry import AssetRegistry
+
                         registry = AssetRegistry(project)
                         rel = version_file.replace(f"projects/{project}/", "")
                         asset_entry = registry.get_latest(rel)
@@ -4036,18 +4240,22 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 if image_rel.startswith("/"):
                     image_rel = image_rel[1:]
 
-                from shared.tracking import load_tracking, save_tracking, get_line_data
+                from shared.tracking import get_line_data, load_tracking, save_tracking
+
                 tracking = load_tracking(project)
                 line_data = get_line_data(tracking, episode, line)
 
                 # Store assignment with lineage
                 from datetime import datetime as _dt
+
                 line_data["assigned_free_image"] = image_rel
                 line_data["assigned_free_image_timestamp"] = _dt.now().isoformat()
                 line_data["assigned_free_image_source"] = (
-                    "archive" if "/_archive/" in image_rel else
-                    "cross-episode" if episode not in image_rel else
-                    "current-episode"
+                    "archive"
+                    if "/_archive/" in image_rel
+                    else "cross-episode"
+                    if episode not in image_rel
+                    else "current-episode"
                 )
                 line_data["selected_image"] = "F"
                 line_data["selected_image_file"] = image_rel
@@ -4069,7 +4277,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 episode = data["episode"]
                 line = data["line"]
 
-                from shared.tracking import load_tracking, save_tracking, get_line_data
+                from shared.tracking import get_line_data, load_tracking, save_tracking
+
                 tracking = load_tracking(project)
                 line_data = get_line_data(tracking, episode, line)
 
@@ -4098,7 +4307,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 episode = data["episode"]
                 image_rel = data["image_rel"]
 
-                from shared.tracking import load_tracking, save_tracking, ensure_episode
+                from shared.tracking import ensure_episode, load_tracking, save_tracking
+
                 tracking = load_tracking(project)
                 ep_data = ensure_episode(tracking, episode)
 
@@ -4124,7 +4334,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 project = data.get("project", "")
                 episode = data.get("episode", "")
 
-                from shared.tracking import load_tracking, get_pending_fixes
+                from shared.tracking import get_pending_fixes, load_tracking
+
                 tracking = load_tracking(project)
                 fixes = get_pending_fixes(tracking, episode)
 
@@ -4152,13 +4363,16 @@ class ViewerHandler(SimpleHTTPRequestHandler):
 
 def main():
     import argparse
+
     parser = argparse.ArgumentParser(description="Storyboard viewer — multi-project")
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
 
     server = HTTPServer(("127.0.0.1", args.port), ViewerHandler)
     print(f"Storyboard Viewer: http://localhost:{args.port}")
-    print(f"Projects: {', '.join(p.name for p in PROJECTS_DIR.iterdir() if p.is_dir() and (p / 'config.json').exists())}")
+    print(
+        f"Projects: {', '.join(p.name for p in PROJECTS_DIR.iterdir() if p.is_dir() and (p / 'config.json').exists())}"
+    )
 
     try:
         server.serve_forever()

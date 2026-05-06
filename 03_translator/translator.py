@@ -21,14 +21,13 @@ Usage CLI :
 Dépendances :
   pip install -r requirements.txt
 """
+
 import argparse
 import gc
 import json
-import os
 import sys
 import uuid
 from pathlib import Path
-from typing import List
 
 import torch
 
@@ -36,32 +35,39 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from shared.config import (
-    TRANSLATOR_BACKEND, NLLB_MODEL, OLLAMA_HOST, OLLAMA_MODEL, NLLB_LANG_MAP, LANG_NAMES
+    LANG_NAMES,
+    NLLB_LANG_MAP,
+    NLLB_MODEL,
+    OLLAMA_HOST,
+    OLLAMA_MODEL,
+    TRANSLATOR_BACKEND,
 )
 from shared.models import TranslateResult
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 _tokenizer = None
-_model     = None
+_model = None
 
 
 # ── NLLB ─────────────────────────────────────────────────────────────────────
+
 
 def get_nllb():
     global _tokenizer, _model
     if _model is None:
         from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
         cache_dir = str(REPO_ROOT / "workspace" / ".cache" / "huggingface")
         print(f"[translator] Chargement NLLB : {NLLB_MODEL}…")
         _tokenizer = AutoTokenizer.from_pretrained(NLLB_MODEL, cache_dir=cache_dir)
-        _model     = AutoModelForSeq2SeqLM.from_pretrained(
+        _model = AutoModelForSeq2SeqLM.from_pretrained(
             NLLB_MODEL,
             torch_dtype=torch.float16,
             device_map="auto",
             cache_dir=cache_dir,
         )
-        print(f"[translator] Modèle chargé.")
+        print("[translator] Modèle chargé.")
     return _tokenizer, _model
 
 
@@ -69,13 +75,12 @@ def _get_nllb_lang_token_id(tokenizer, lang_code: str) -> int:
     token_id = tokenizer.convert_tokens_to_ids(lang_code)
     if token_id == tokenizer.unk_token_id:
         raise ValueError(
-            f"Langue NLLB '{lang_code}' inconnue. "
-            f"Langues supportées : {list(NLLB_LANG_MAP.keys())}"
+            f"Langue NLLB '{lang_code}' inconnue. Langues supportées : {list(NLLB_LANG_MAP.keys())}"
         )
     return token_id
 
 
-def translate_nllb(texts: List[str], src_lang: str, tgt_lang: str) -> List[str]:
+def translate_nllb(texts: list[str], src_lang: str, tgt_lang: str) -> list[str]:
     src_code = NLLB_LANG_MAP.get(src_lang)
     tgt_code = NLLB_LANG_MAP.get(tgt_lang)
     if not src_code:
@@ -114,8 +119,10 @@ def translate_nllb(texts: List[str], src_lang: str, tgt_lang: str) -> List[str]:
 
 # ── Ollama ────────────────────────────────────────────────────────────────────
 
-def translate_ollama(texts: List[str], src_lang: str, tgt_lang: str) -> List[str]:
+
+def translate_ollama(texts: list[str], src_lang: str, tgt_lang: str) -> list[str]:
     import httpx
+
     src_name = LANG_NAMES.get(src_lang, src_lang)
     tgt_name = LANG_NAMES.get(tgt_lang, tgt_lang)
 
@@ -140,6 +147,7 @@ def translate_ollama(texts: List[str], src_lang: str, tgt_lang: str) -> List[str
 
 
 # ── Point d'entrée principal ──────────────────────────────────────────────────
+
 
 def translate(
     transcript_path: str,
@@ -168,7 +176,7 @@ def translate(
     if not transcript_path.exists():
         raise FileNotFoundError(f"Transcript introuvable : {transcript_path}")
 
-    with open(transcript_path, "r", encoding="utf-8") as f:
+    with open(transcript_path, encoding="utf-8") as f:
         segments = json.load(f)
 
     texts = [seg["text"] for seg in segments]
@@ -182,9 +190,9 @@ def translate(
     # Recombine texte traduit + timestamps d'origine
     out_segments = [
         {
-            "text":  tgt,
+            "text": tgt,
             "start": seg.get("start", 0.0),
-            "end":   seg.get("end",   0.0),
+            "end": seg.get("end", 0.0),
             "words": [],
         }
         for seg, tgt in zip(segments, translated_texts)
@@ -206,13 +214,14 @@ def translate(
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
+
 def main():
     parser = argparse.ArgumentParser(description="Brique 3 — Traduction (NLLB / Ollama)")
     parser.add_argument("--transcript", required=True)
-    parser.add_argument("--src-lang",   default="fr")
-    parser.add_argument("--tgt-lang",   default="en")
-    parser.add_argument("--backend",    default=None, choices=["nllb", "ollama"])
-    parser.add_argument("--job-id",     default=None)
+    parser.add_argument("--src-lang", default="fr")
+    parser.add_argument("--tgt-lang", default="en")
+    parser.add_argument("--backend", default=None, choices=["nllb", "ollama"])
+    parser.add_argument("--job-id", default=None)
     parser.add_argument(
         "--review",
         action="store_true",
@@ -226,7 +235,7 @@ def main():
     result = translate(args.transcript, job_id, args.src_lang, args.tgt_lang, args.backend)
 
     if args.review:
-        print(f"\n⏸  PAUSE — Éditez la traduction si besoin :")
+        print("\n⏸  PAUSE — Éditez la traduction si besoin :")
         print(f"   {result.translated_path}")
         input("   Appuyez sur ENTRÉE pour continuer…")
 

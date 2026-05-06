@@ -10,11 +10,9 @@ Deux modes :
 Usage :
   from shared.frame_extractor import extract_frames_timed, extract_frames_dialogue
 """
-import json
+
 import subprocess
 from pathlib import Path
-
-import cv2
 
 
 def extract_frames_timed(
@@ -29,9 +27,17 @@ def extract_frames_timed(
 
     # Use FFmpeg (handles AV1 and all codecs, unlike OpenCV)
     subprocess.run(
-        ["ffmpeg", "-y", "-i", video_path,
-         "-vf", f"fps=1/{interval_s}",
-         "-q:v", "2", str(output_dir / "frame_%04d.png")],
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            video_path,
+            "-vf",
+            f"fps=1/{interval_s}",
+            "-q:v",
+            "2",
+            str(output_dir / "frame_%04d.png"),
+        ],
         capture_output=True,
     )
 
@@ -40,11 +46,13 @@ def extract_frames_timed(
         idx = int(f.stem.split("_")[1]) - 1  # FFmpeg starts at 1
         if idx >= max_frames:
             break
-        frames.append({
-            "index": idx,
-            "timestamp": round(idx * interval_s, 2),
-            "path": str(f),
-        })
+        frames.append(
+            {
+                "index": idx,
+                "timestamp": round(idx * interval_s, 2),
+                "path": str(f),
+            }
+        )
 
     print(f"[frame-extractor] {len(frames)} frames (every {interval_s}s)")
     return frames
@@ -87,8 +95,19 @@ def extract_frames_at_timestamps(
             continue
 
         subprocess.run(
-            ["ffmpeg", "-y", "-ss", f"{ts:.2f}", "-i", video_path,
-             "-frames:v", "1", "-q:v", "2", str(output_path)],
+            [
+                "ffmpeg",
+                "-y",
+                "-ss",
+                f"{ts:.2f}",
+                "-i",
+                video_path,
+                "-frames:v",
+                "1",
+                "-q:v",
+                "2",
+                str(output_path),
+            ],
             capture_output=True,
         )
 
@@ -102,8 +121,17 @@ def extract_frames_at_timestamps(
 def get_video_duration(video_path: str) -> float:
     """Get video duration in seconds via ffprobe."""
     result = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", video_path],
-        capture_output=True, text=True,
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            video_path,
+        ],
+        capture_output=True,
+        text=True,
     )
     return float(result.stdout.strip()) if result.returncode == 0 else 0.0

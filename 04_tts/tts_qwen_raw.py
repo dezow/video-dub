@@ -17,6 +17,7 @@ Usage :
 Sortie stdout :
   SAMPLE_RATE=<sr>
 """
+
 import argparse
 import os
 import sys
@@ -32,8 +33,8 @@ os.environ.setdefault(
     str(REPO_ROOT / "workspace" / ".cache" / "huggingface"),
 )
 
-import torch
 import soundfile as sf
+import torch
 
 
 def main():
@@ -44,15 +45,28 @@ def main():
     Model runs in .venv_qwen_tts with bfloat16 on CUDA (4-6 GB VRAM).
     """
     parser = argparse.ArgumentParser(description="Qwen3 TTS VoiceDesign (subprocess)")
-    parser.add_argument("--text",               required=True,  help="Texte à synthétiser")
-    parser.add_argument("--instruct",           required=True,  help="Description de la voix en anglais")
-    parser.add_argument("--language",           default="French", help="Langue du texte (French, English, Spanish…)")
-    parser.add_argument("--output",             required=True,  help="Chemin WAV de sortie")
-    parser.add_argument("--temperature",        type=float, default=0.9,  help="Créativité / variation (0.1–2.0)")
-    parser.add_argument("--top-p",              type=float, default=1.0,  help="Nucleus sampling (0.1–1.0)")
-    parser.add_argument("--repetition-penalty", type=float, default=1.05, help="Pénalité répétition (0.9–1.5)")
-    parser.add_argument("--max-tokens",         type=int,   default=4096, help="Tokens max générés (12Hz: 4096 tokens ≈ 341s audio)")
-    parser.add_argument("--seed",               type=int,   default=-1,   help="Seed pour reproductibilité (-1=aléatoire)")
+    parser.add_argument("--text", required=True, help="Texte à synthétiser")
+    parser.add_argument("--instruct", required=True, help="Description de la voix en anglais")
+    parser.add_argument(
+        "--language", default="French", help="Langue du texte (French, English, Spanish…)"
+    )
+    parser.add_argument("--output", required=True, help="Chemin WAV de sortie")
+    parser.add_argument(
+        "--temperature", type=float, default=0.9, help="Créativité / variation (0.1–2.0)"
+    )
+    parser.add_argument("--top-p", type=float, default=1.0, help="Nucleus sampling (0.1–1.0)")
+    parser.add_argument(
+        "--repetition-penalty", type=float, default=1.05, help="Pénalité répétition (0.9–1.5)"
+    )
+    parser.add_argument(
+        "--max-tokens",
+        type=int,
+        default=4096,
+        help="Tokens max générés (12Hz: 4096 tokens ≈ 341s audio)",
+    )
+    parser.add_argument(
+        "--seed", type=int, default=-1, help="Seed pour reproductibilité (-1=aléatoire)"
+    )
     args = parser.parse_args()
 
     if not args.text.strip():
@@ -62,8 +76,14 @@ def main():
         print("[tts-qwen] ERREUR : instruct vide.", file=sys.stderr)
         sys.exit(1)
 
-    print(f"[tts-qwen] lang={args.language}, temp={args.temperature}, text={len(args.text)} chars", flush=True)
-    print(f"[tts-qwen] instruct: {args.instruct[:80]}{'…' if len(args.instruct)>80 else ''}", flush=True)
+    print(
+        f"[tts-qwen] lang={args.language}, temp={args.temperature}, text={len(args.text)} chars",
+        flush=True,
+    )
+    print(
+        f"[tts-qwen] instruct: {args.instruct[:80]}{'…' if len(args.instruct) > 80 else ''}",
+        flush=True,
+    )
 
     from qwen_tts import Qwen3TTSModel
 
@@ -99,6 +119,7 @@ def main():
     print(f"SAMPLE_RATE={sr}", flush=True)
 
     import gc
+
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()

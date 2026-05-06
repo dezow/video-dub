@@ -4,15 +4,16 @@ The Mounir Finary post (with its list of features) is the canonical failing case
 Before the fix, segments.json ended segment 1 with "...communauté Finary:" and
 started segment 2 with "Ajout de la vue...", breaking the narrative.
 """
+
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from shared.text_splitter import (
-    split_text_for_cut,
-    _split_rule_based,
     _fix_colon_endings,
+    _split_rule_based,
+    split_text_for_cut,
 )
 
 MOUNIR_TEXT = (
@@ -33,9 +34,7 @@ MOUNIR_TEXT = (
 def _assert_no_colon_ending(segments, label):
     for i, seg in enumerate(segments):
         text = seg["text"] if isinstance(seg, dict) else seg
-        assert not text.rstrip().endswith(":"), (
-            f"[{label}] segment {i} ends with ':' — {text!r}"
-        )
+        assert not text.rstrip().endswith(":"), f"[{label}] segment {i} ends with ':' — {text!r}"
 
 
 def test_rule_based_no_colon_ending():
@@ -56,7 +55,9 @@ def test_fix_colon_endings_merges():
 
 def test_full_pipeline_fallback_only():
     segments = split_text_for_cut(
-        MOUNIR_TEXT, min_seconds=6, max_seconds=20,
+        MOUNIR_TEXT,
+        min_seconds=6,
+        max_seconds=20,
         model="nonexistent-model-to-force-fallback",
         host="http://localhost:1",
     )

@@ -15,9 +15,9 @@ Usage:
 
 Requires: .venv_qwen_tts/ for Clone, .venv/ for faster-whisper. ~8GB VRAM.
 """
+
 import json
 import logging
-import shutil
 import subprocess
 import sys
 import time
@@ -73,6 +73,7 @@ def get_ref_text(ref_path: Path) -> str:
 
     logger.info(f"  Transcribing {ref_path.name}...")
     from shared.audio_segmenter import _transcribe_with_timestamps
+
     words = _transcribe_with_timestamps(str(ref_path), language="fr")
     ref_text = " ".join(w["word"] for w in words)
     txt_path.write_text(ref_text)
@@ -95,15 +96,24 @@ def split_into_chunks(shots, n_chunks=4):
 def clone_icl_chunk(text, ref_audio, ref_text, output, seed=-1):
     """Clone a single chunk via ICL."""
     cmd = [
-        VENV_QWEN, CLONE_SCRIPT,
-        "--text", text,
-        "--ref-audio", str(ref_audio),
-        "--ref-text", ref_text,
-        "--language", "French",
-        "--max-tokens", str(MAX_TOKENS),
-        "--temperature", "0.9",
-        "--repetition-penalty", "1.05",
-        "--output", str(output),
+        VENV_QWEN,
+        CLONE_SCRIPT,
+        "--text",
+        text,
+        "--ref-audio",
+        str(ref_audio),
+        "--ref-text",
+        ref_text,
+        "--language",
+        "French",
+        "--max-tokens",
+        str(MAX_TOKENS),
+        "--temperature",
+        "0.9",
+        "--repetition-penalty",
+        "1.05",
+        "--output",
+        str(output),
     ]
     if seed >= 0:
         cmd.extend(["--seed", str(seed)])
@@ -117,9 +127,22 @@ def concat_wavs(parts, output):
     list_file = output.parent / "_concat_list.txt"
     list_file.write_text("\n".join(f"file '{p.resolve()}'" for p in parts))
     subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0",
-         "-i", str(list_file), "-c", "copy", str(output)],
-        capture_output=True, text=True, check=True,
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(list_file),
+            "-c",
+            "copy",
+            str(output),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
     )
     list_file.unlink()
 
@@ -141,7 +164,7 @@ def process_episode(episode_name, script_path, force=False):
     logger.info(f"# Episode: {episode_name} ({len(shots)} shots, {len(full_text)} chars)")
     logger.info(f"{'#' * 60}")
     for i, c in enumerate(chunks):
-        logger.info(f"  Chunk {i+1}: shots {c['from']}-{c['to']}, {len(c['text'])} chars")
+        logger.info(f"  Chunk {i + 1}: shots {c['from']}-{c['to']}, {len(c['text'])} chars")
 
     for voice_name, voice_cfg in VOICES.items():
         ref_path = voice_cfg["ref"]
@@ -157,14 +180,19 @@ def process_episode(episode_name, script_path, force=False):
             info = sf.info(str(full_wav))
             logger.info(f"  Already exists: {full_wav.name} ({info.duration:.1f}s) — skipping")
             # Still check if clips exist
-            clip_count = sum(1 for s in shots
-                             if (seg_dir / f"shot_{s['id']:02d}_voice_{voice_name}.wav").exists())
+            clip_count = sum(
+                1
+                for s in shots
+                if (seg_dir / f"shot_{s['id']:02d}_voice_{voice_name}.wav").exists()
+            )
             if clip_count < len(shots):
                 logger.info(f"  But only {clip_count}/{len(shots)} clips — re-segmenting...")
             else:
                 continue
         if full_wav.exists() and force:
-            logger.info(f"  --force: regenerating {full_wav.name} (existing content preserved in backup)")
+            logger.info(
+                f"  --force: regenerating {full_wav.name} (existing content preserved in backup)"
+            )
 
         ref_text = get_ref_text(ref_path)
         logger.info(f"  Ref text: {len(ref_text)} chars")
@@ -174,12 +202,14 @@ def process_episode(episode_name, script_path, force=False):
         t_total = time.time()
         MAX_RETRIES = 3
         for i, chunk in enumerate(chunks):
-            chunk_path = seg_dir / f"_chunk_{voice_name}_{i+1}.wav"
+            chunk_path = seg_dir / f"_chunk_{voice_name}_{i + 1}.wav"
             chunk_text = chunk["text"]
             expected_dur = len(chunk_text) / 20  # ~20 chars/s FR speech
             max_dur = expected_dur * 2.5
 
-            logger.info(f"  Chunk {i+1}/{n_chunks}: {len(chunk_text)} chars (expect ~{expected_dur:.0f}s)...")
+            logger.info(
+                f"  Chunk {i + 1}/{n_chunks}: {len(chunk_text)} chars (expect ~{expected_dur:.0f}s)..."
+            )
             t0 = time.time()
 
             best_path = None
@@ -194,25 +224,32 @@ def process_episode(episode_name, script_path, force=False):
                     logger.info(f"    -> {actual_dur:.1f}s in {time.time() - t0:.0f}s")
                     break
                 else:
-                    logger.warning(f"    {actual_dur:.1f}s TOO LONG (max {max_dur:.0f}s), retry seed={seed+1}")
+                    logger.warning(
+                        f"    {actual_dur:.1f}s TOO LONG (max {max_dur:.0f}s), retry seed={seed + 1}"
+                    )
                     if actual_dur < best_dur:
                         best_dur = actual_dur
                         # Keep this one as backup in case all retries fail
                         import shutil as _sh
-                        backup = seg_dir / f"_chunk_{voice_name}_{i+1}_best.wav"
+
+                        backup = seg_dir / f"_chunk_{voice_name}_{i + 1}_best.wav"
                         _sh.copy2(str(chunk_path), str(backup))
                         best_path = backup
             else:
                 # All retries failed — use the shortest one
                 if best_path and best_path.exists():
                     import shutil as _sh
+
                     _sh.copy2(str(best_path), str(chunk_path))
-                    logger.warning(f"    All {MAX_RETRIES} retries too long, using best ({best_dur:.1f}s)")
+                    logger.warning(
+                        f"    All {MAX_RETRIES} retries too long, using best ({best_dur:.1f}s)"
+                    )
 
             chunk_paths.append(chunk_path)
 
         # Trim 0.4s from start of each chunk (TTS attack artifact)
         import numpy as np
+
         TRIM_S = 0.4
         trimmed_chunks = []
         for cp in chunk_paths:
@@ -255,19 +292,26 @@ def process_episode(episode_name, script_path, force=False):
             "generated_at": datetime.now().isoformat(),
         }
         (seg_dir / f"voice_manifest_{voice_name}.json").write_text(
-            json.dumps(manifest, indent=2, ensure_ascii=False))
+            json.dumps(manifest, indent=2, ensure_ascii=False)
+        )
 
-        ok = sum(1 for s in shots
-                 if (seg_dir / f"shot_{s['id']:02d}_voice_{voice_name}.wav").exists()
-                 and (seg_dir / f"shot_{s['id']:02d}_voice_{voice_name}.wav").stat().st_size > 1000)
+        ok = sum(
+            1
+            for s in shots
+            if (seg_dir / f"shot_{s['id']:02d}_voice_{voice_name}.wav").exists()
+            and (seg_dir / f"shot_{s['id']:02d}_voice_{voice_name}.wav").stat().st_size > 1000
+        )
         logger.info(f"  ✅ {ok}/{len(shots)} clips | {info.duration:.1f}s total")
 
 
 def main():
     import argparse
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--episode", help="Episode name (e.g. v03_anxiete)")
-    parser.add_argument("--force", action="store_true", help="Regenerate even if full_voice_*.wav exists")
+    parser.add_argument(
+        "--force", action="store_true", help="Regenerate even if full_voice_*.wav exists"
+    )
     args = parser.parse_args()
 
     # Check ComfyUI

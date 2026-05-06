@@ -17,15 +17,25 @@ Usage:
     # Score all A/B/C variants for a scene
     scores = score_all_takes(scene_dir, line_index=0, speaker="luna", expected_duration=8.5)
 """
+
 import subprocess
 from pathlib import Path
 
 
 def _get_duration(video_path: Path) -> float:
     probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "csv=p=0", str(video_path)],
-        capture_output=True, text=True,
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "csv=p=0",
+            str(video_path),
+        ],
+        capture_output=True,
+        text=True,
     )
     return float(probe.stdout.strip()) if probe.returncode == 0 else 0
 

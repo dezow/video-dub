@@ -3,6 +3,7 @@
 `find_anchor_audio_time` is the heart of the B3 anchor-frame strategy
 (LinkedIn cut-mode). A regression here regresses Mounir-quality output.
 """
+
 import pytest
 
 from shared.ffmpeg_utils import find_anchor_audio_time

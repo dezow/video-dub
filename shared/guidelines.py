@@ -65,6 +65,7 @@ LTX_LIPSYNC_SUFFIX = (
 
 # ── Validators ──────────────────────────────────────────────────────────
 
+
 def validate_segment(duration_s: float, text: str, n_characters: int = 1):
     """Validate a segment before generation. Raises ValueError on violation."""
     errors = []

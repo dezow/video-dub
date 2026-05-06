@@ -3,6 +3,7 @@
 Critical because a regression here causes shot 1 to collapse to 5ms (= the
 exact bug we resolved 2026-05-01 by replacing LCS with period-counting).
 """
+
 import pytest
 
 from shared.audio_segmenter import (
@@ -17,6 +18,7 @@ def _whisper_word(token: str, start: float, end: float) -> dict:
 
 
 # ── _match_shots_by_punctuation — primary matcher ─────────────────────────
+
 
 class TestPunctuationMatcher:
     def test_basic_three_shots_three_periods(self):
@@ -43,9 +45,9 @@ class TestPunctuationMatcher:
         timings = _match_shots_by_punctuation(shots, words)
         assert timings is not None
         assert len(timings) == 3
-        assert timings[0].end == 0.7   # "réveilles." end
-        assert timings[1].end == 1.6   # "envie." end
-        assert timings[2].end == 2.8   # "lever." end
+        assert timings[0].end == 0.7  # "réveilles." end
+        assert timings[1].end == 1.6  # "envie." end
+        assert timings[2].end == 2.8  # "lever." end
         assert timings[0].start == 0.0  # first word "Tu" start
         # No shot < 0.3s
         assert all(t.end - t.start >= 0.3 for t in timings)
@@ -144,6 +146,7 @@ class TestPunctuationMatcher:
 
 
 # ── Top-level _match_shots_to_words (cascade primary → fallback) ──────────
+
 
 class TestMatcherCascade:
     def test_uses_primary_when_periods_match(self):

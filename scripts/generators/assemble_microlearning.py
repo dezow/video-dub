@@ -14,6 +14,7 @@ Usage:
     [--resolution 1920x1080] \
     [--fps 30]
 """
+
 import argparse
 import json
 import shutil
@@ -52,6 +53,7 @@ def _resolve_shot_image(seg_dir: Path, sid: int, line_data: dict):
     File naming: 2-digit `shot_NN_` for sid<100, 3-digit `shot_NNN_` otherwise.
     Returns (Path, channel_letter) or (None, None) if nothing on disk.
     """
+
     def _canonical(channel: str) -> Path:
         n = f"{sid:02d}" if sid < 100 else f"{sid:03d}"
         return seg_dir / f"shot_{n}_flux_{channel}.png"
@@ -84,8 +86,14 @@ def _resolve_shot_image(seg_dir: Path, sid: int, line_data: dict):
     return None, None
 
 
-def assemble(project: str, episode: str, voice: str,
-             output: Path, resolution: str = "1920x1080", fps: int = 30) -> Path:
+def assemble(
+    project: str,
+    episode: str,
+    voice: str,
+    output: Path,
+    resolution: str = "1920x1080",
+    fps: int = 30,
+) -> Path:
     """Assemble a microlearning video from continuous audio + timed images.
 
     Pipeline:
@@ -160,18 +168,35 @@ def assemble(project: str, episode: str, voice: str,
 
         # Create video segment from static image
         seg_path = tmp_dir / f"seg_{i:03d}.mp4"
-        _run([
-            "ffmpeg", "-y",
-            "-loop", "1", "-i", str(final_img),
-            "-t", f"{duration:.3f}",
-            "-vf", f"scale={w}:{h}:force_original_aspect_ratio=decrease,"
-                   f"pad={w}:{h}:-1:-1:color=black,"
-                   f"setsar=1",
-            "-c:v", "libx264", "-crf", "18", "-preset", "fast",
-            "-pix_fmt", "yuv420p", "-r", str(fps),
-            "-an",
-            str(seg_path),
-        ], f"Shot {sid} segment")
+        _run(
+            [
+                "ffmpeg",
+                "-y",
+                "-loop",
+                "1",
+                "-i",
+                str(final_img),
+                "-t",
+                f"{duration:.3f}",
+                "-vf",
+                f"scale={w}:{h}:force_original_aspect_ratio=decrease,"
+                f"pad={w}:{h}:-1:-1:color=black,"
+                f"setsar=1",
+                "-c:v",
+                "libx264",
+                "-crf",
+                "18",
+                "-preset",
+                "fast",
+                "-pix_fmt",
+                "yuv420p",
+                "-r",
+                str(fps),
+                "-an",
+                str(seg_path),
+            ],
+            f"Shot {sid} segment",
+        )
 
         segment_paths.append(seg_path)
         zoom_tag = f" [z{zoom_level:.1f}]" if zoom_level > 1.0 else ""
@@ -180,37 +205,64 @@ def assemble(project: str, episode: str, voice: str,
     # ── 5. Concat all segments ──
     print(f"[assemble] Concatenating {len(segment_paths)} segments...")
     concat_list = tmp_dir / "concat.txt"
-    concat_list.write_text(
-        "\n".join(f"file '{p.resolve()}'" for p in segment_paths)
-    )
+    concat_list.write_text("\n".join(f"file '{p.resolve()}'" for p in segment_paths))
     video_only = tmp_dir / "video_only.mp4"
-    _run([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-        "-i", str(concat_list),
-        "-c", "copy",
-        str(video_only),
-    ], "Concat segments")
+    _run(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(concat_list),
+            "-c",
+            "copy",
+            str(video_only),
+        ],
+        "Concat segments",
+    )
 
     # ── 6. Mux with full audio ──
-    print(f"[assemble] Muxing audio...")
-    _run([
-        "ffmpeg", "-y",
-        "-i", str(video_only),
-        "-i", str(full_audio),
-        "-c:v", "copy",
-        "-c:a", "aac", "-b:a", "192k",
-        "-shortest",
-        str(output),
-    ], "Mux audio")
+    print("[assemble] Muxing audio...")
+    _run(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(video_only),
+            "-i",
+            str(full_audio),
+            "-c:v",
+            "copy",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-shortest",
+            str(output),
+        ],
+        "Mux audio",
+    )
 
     # ── 7. Cleanup ──
     shutil.rmtree(tmp_dir, ignore_errors=True)
 
     # ── 8. Report ──
     probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration,size",
-         "-of", "csv=p=0", str(output)],
-        capture_output=True, text=True,
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration,size",
+            "-of",
+            "csv=p=0",
+            str(output),
+        ],
+        capture_output=True,
+        text=True,
     )
     parts = probe.stdout.strip().split(",")
     dur = float(parts[0]) if parts else 0

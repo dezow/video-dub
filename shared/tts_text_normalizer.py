@@ -22,12 +22,19 @@ Usage:
     clean = normalize_acronyms_for_tts("Ajout d'indicateurs comme le TRI ou le CAGR.")
     # → "Ajout d'indicateurs comme le T.R.I. ou le C.A.G.R."
 """
+
 import re
 
 DEFAULT_NOT_ACRONYMS = {
-    "OK", "AM", "PM",
-    "I", "A",
-    "FRANCE", "PARIS", "USA", "UK",
+    "OK",
+    "AM",
+    "PM",
+    "I",
+    "A",
+    "FRANCE",
+    "PARIS",
+    "USA",
+    "UK",
 }
 
 DEFAULT_KEEP_AS_WORD = {

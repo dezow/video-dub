@@ -11,9 +11,9 @@ Usage:
   python run_all_variants.py --project fraise_vs_avocat --episode s01e01
   python run_all_variants.py --all
 """
+
 import argparse
 import json
-import os
 import sys
 import time
 from datetime import datetime
@@ -25,9 +25,9 @@ sys.path.insert(0, str(ROOT))
 import soundfile as sf
 
 from shared.comfyui_client import ComfyUIClient
-from shared.workflow_builder import LTXWorkflowBuilder
 from shared.ffmpeg_utils import pad_audio
 from shared.guidelines import LTX_LIPSYNC_SUFFIX
+from shared.workflow_builder import LTXWorkflowBuilder
 
 PROJECTS_DIR = ROOT / "projects"
 client = ComfyUIClient()
@@ -38,11 +38,14 @@ def load_lines(script_path: Path) -> list:
     lines = []
     for sc in data.get("scenes", []):
         for ln in sc["lines"]:
-            lines.append({
-                "speaker": ln["speaker"], "text": ln["text"],
-                "ltx_prompt": sc.get("ltx_prompt", ""),
-                "scene_id": sc["scene_id"],
-            })
+            lines.append(
+                {
+                    "speaker": ln["speaker"],
+                    "text": ln["text"],
+                    "ltx_prompt": sc.get("ltx_prompt", ""),
+                    "scene_id": sc["scene_id"],
+                }
+            )
     return lines
 
 
@@ -66,12 +69,15 @@ def render_ltx(image_path, audio_path, output_path, ltx_prompt):
         img = client.copy_to_input(image_path, "var_img.png")
         aud = client.copy_to_input(audio_path, "var_aud.wav")
         info = sf.info(str(audio_path))
-        prompt = (LTXWorkflowBuilder()
-            .set_image(img).set_audio(aud)
+        prompt = (
+            LTXWorkflowBuilder()
+            .set_image(img)
+            .set_audio(aud)
             .set_dimensions(720, 1280)
             .set_duration(info.duration)
             .set_prompt(ltx_prompt)
-            .build())
+            .build()
+        )
         result = client.queue(prompt, timeout=600)
         client.extract_video_from_result(result, output_path)
         print(f"  OK {output_path.name} ({output_path.stat().st_size // 1024}K)", flush=True)
@@ -97,16 +103,16 @@ def process_variants(project_id: str, episode: str):
             print(f"  No {variant_suffix} dir: {variant_dir.name}")
             continue
 
-        print(f"\n{'='*60}", flush=True)
+        print(f"\n{'=' * 60}", flush=True)
         print(f"  {project_id} / {episode} / Variant {variant_suffix}", flush=True)
-        print(f"{'='*60}", flush=True)
+        print(f"{'=' * 60}", flush=True)
 
         ok = 0
         for i, ln in enumerate(lines):
             sp = ln["speaker"]
 
             # Find variant image (1-indexed: line 0 -> scene_01.png)
-            img = variant_dir / f"scene_{i+1:02d}.png"
+            img = variant_dir / f"scene_{i + 1:02d}.png"
             if not img.exists():
                 continue
 
@@ -129,7 +135,9 @@ def process_variants(project_id: str, episode: str):
 
             output = variant_dir / f"{i:03d}_{sp}_ltx_v5.mp4"
 
-            ltx_prompt = ln["ltx_prompt"] if ln["ltx_prompt"] else f"Character speaks.{LTX_LIPSYNC_SUFFIX}"
+            ltx_prompt = (
+                ln["ltx_prompt"] if ln["ltx_prompt"] else f"Character speaks.{LTX_LIPSYNC_SUFFIX}"
+            )
 
             print(f"\n[{variant_suffix} L{i}] {sp} — {img.name}", flush=True)
             if render_ltx(img, padded, output, ltx_prompt):

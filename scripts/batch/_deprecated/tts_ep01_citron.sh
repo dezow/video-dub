@@ -40,7 +40,7 @@ print(normalize_acronyms_for_tts(d['scenes'][$scene_idx]['lines'][0]['text']))
   # Trim 0.4s attack artifact (DA rule Zizi Fruits)
   if [ -f "" ] && [ $(stat -c %s "") -gt 100 ]; then
     local tmp="${out%.wav}.tmp.wav"
-    ffmpeg -y -ss 0.4 -i "" -c:a pcm_s16le "" 2>/dev/null && mv "" ""
+    ffmpeg -y -ss 0.2 -i "" -c:a pcm_s16le "" 2>/dev/null && mv "" ""
     echo "  [TRIM] 0.4s removed"
   fi
 }

@@ -12,6 +12,7 @@ Usage :
     result = client.queue(prompt, timeout=900)
     client.queue_audio(prompt, "2", output_path, filename_prefix="orch_dubbed")
 """
+
 import json
 import os
 import shutil
@@ -93,21 +94,18 @@ class ComfyUIClient:
 
     def clear_queue(self):
         """Clear all queued prompts."""
-        requests.post(f"{self.api}/queue",
-                      json={"clear": True}, timeout=5)
+        requests.post(f"{self.api}/queue", json={"clear": True}, timeout=5)
 
     def free_memory(self):
         """Request ComfyUI to unload models and free VRAM."""
         try:
-            requests.post(f"{self.api}/free",
-                          json={"unload_models": True}, timeout=5)
+            requests.post(f"{self.api}/free", json={"unload_models": True}, timeout=5)
         except Exception:
             pass
 
     # ── Output extraction helpers ────────────────────────────────────────
 
-    def extract_image(self, result: dict, node_id: str,
-                      output_path: Path) -> Path:
+    def extract_image(self, result: dict, node_id: str, output_path: Path) -> Path:
         """Extract image output from ComfyUI result.
 
         Tries the specified node_id first, then searches all output nodes
@@ -136,9 +134,9 @@ class ComfyUIClient:
         shutil.copy2(str(src), str(output_path))
         return output_path
 
-    def extract_audio(self, result: dict, node_id: str,
-                      output_path: Path,
-                      filename_prefix: str = "") -> Path:
+    def extract_audio(
+        self, result: dict, node_id: str, output_path: Path, filename_prefix: str = ""
+    ) -> Path:
         """Extract audio output, convert FLAC→WAV if needed."""
         outputs = result.get("outputs", {}).get(node_id, {})
         audios = outputs.get("audio", [])
@@ -152,15 +150,14 @@ class ComfyUIClient:
         if (src is None or not src.exists()) and filename_prefix:
             candidates = sorted(
                 COMFYUI_OUTPUT.glob(f"{filename_prefix}*"),
-                key=lambda p: p.stat().st_mtime, reverse=True,
+                key=lambda p: p.stat().st_mtime,
+                reverse=True,
             )
             if candidates:
                 src = candidates[0]
 
         if src is None or not src.exists():
-            raise FileNotFoundError(
-                f"No audio from node {node_id} (prefix={filename_prefix})"
-            )
+            raise FileNotFoundError(f"No audio from node {node_id} (prefix={filename_prefix})")
 
         output_path.parent.mkdir(parents=True, exist_ok=True)
         if src.suffix != ".wav":
@@ -171,8 +168,7 @@ class ComfyUIClient:
 
         return output_path
 
-    def extract_video_from_result(self, result: dict,
-                                  output_path: Path) -> Path:
+    def extract_video_from_result(self, result: dict, output_path: Path) -> Path:
         """Extract video from ComfyUI result using prompt_id tracking (reliable).
 
         Preferred over extract_latest_video() — uses the actual result dict
@@ -192,13 +188,13 @@ class ComfyUIClient:
         # Fallback: glob-based (legacy behavior)
         return self.extract_latest_video(output_path)
 
-    def extract_latest_video(self, output_path: Path,
-                             pattern: str = "LTX_2.3_ia2v_*.mp4") -> Path:
+    def extract_latest_video(self, output_path: Path, pattern: str = "LTX_2.3_ia2v_*.mp4") -> Path:
         """Copy the most recently generated video (glob fallback)."""
         video_dir = COMFYUI_OUTPUT / "video"
         videos = sorted(
             video_dir.glob(pattern),
-            key=lambda p: p.stat().st_mtime, reverse=True,
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
         )
         if not videos:
             raise FileNotFoundError(f"No video matching {pattern}")
@@ -217,11 +213,11 @@ class ComfyUIClient:
 
 # ── Module-level helpers (shared across scripts) ─────────────────────────────
 
+
 def stop_comfyui(wait: float = 3.0):
     """Stop ComfyUI to free VRAM for other GPU tasks."""
     try:
-        result = subprocess.run(["pgrep", "-f", "comfyui/main.py"],
-                                capture_output=True, text=True)
+        result = subprocess.run(["pgrep", "-f", "comfyui/main.py"], capture_output=True, text=True)
         for pid in result.stdout.strip().split("\n"):
             if pid:
                 os.kill(int(pid), signal.SIGTERM)
@@ -248,9 +244,18 @@ def ensure_comfyui(timeout: int = 180):
     log_fh.write(f"\n=== ensure_comfyui() start {time.strftime('%H:%M:%S')} ===\n")
     log_fh.flush()
     subprocess.Popen(
-        [str(comfy_python), "comfyui/main.py", "--listen", "127.0.0.1", "--port", "8188",
-         "--extra-model-paths-config", "comfyui/extra_model_paths.yaml"],
-        stdout=log_fh, stderr=log_fh,
+        [
+            str(comfy_python),
+            "comfyui/main.py",
+            "--listen",
+            "127.0.0.1",
+            "--port",
+            "8188",
+            "--extra-model-paths-config",
+            "comfyui/extra_model_paths.yaml",
+        ],
+        stdout=log_fh,
+        stderr=log_fh,
         cwd=str(ROOT),
     )
     for _ in range(timeout // 2):

@@ -6,8 +6,8 @@ Usage:
   source .venv_comfyui/bin/activate
   python generate_concepts.py [--concept 1|2|both]
 """
+
 import argparse
-import json
 import subprocess
 import sys
 from pathlib import Path
@@ -19,8 +19,8 @@ sys.path.insert(0, str(ROOT))
 
 from shared.asset_registry import AssetRegistry
 from shared.comfyui_client import ComfyUIClient
-from shared.ffmpeg_utils import extract_last_frame, concat_segments
-from shared.workflow_builder import LTXWorkflowBuilder, Flux2PromptBuilder
+from shared.ffmpeg_utils import concat_segments, extract_last_frame
+from shared.workflow_builder import Flux2PromptBuilder, LTXWorkflowBuilder
 
 VENV_QWEN = str(ROOT / ".venv_qwen_tts" / "bin" / "python")
 TTS_QWEN_RAW = str(ROOT / "04_tts" / "tts_qwen_raw.py")
@@ -39,16 +39,24 @@ def _rel(path: Path) -> str:
         return str(path.relative_to(ROOT))
 
 
-def generate_image(client: ComfyUIClient, prompt_text: str,
-                   output_path: Path, width: int = 1024, height: int = 1024,
-                   seed: int = 42) -> Path:
+def generate_image(
+    client: ComfyUIClient,
+    prompt_text: str,
+    output_path: Path,
+    width: int = 1024,
+    height: int = 1024,
+    seed: int = 42,
+) -> Path:
     """Generate image with Flux 2 Dev."""
     if output_path.exists():
         print(f"    (cached) {output_path.name}")
         return output_path
     print(f"  [Flux 2] {output_path.stem}...")
     prompt = Flux2PromptBuilder.image(
-        text=prompt_text, width=width, height=height, seed=seed,
+        text=prompt_text,
+        width=width,
+        height=height,
+        seed=seed,
         filename_prefix=f"concepts/{output_path.stem}",
     )
     result = client.queue(prompt)
@@ -65,21 +73,38 @@ def generate_image(client: ComfyUIClient, prompt_text: str,
     return output_path
 
 
-def generate_tts(text: str, output_path: Path, instruct: str,
-                 seed: int = 46, temperature: float = 1.05,
-                 rep_penalty: float = 1.10) -> Path:
+def generate_tts(
+    text: str,
+    output_path: Path,
+    instruct: str,
+    seed: int = 46,
+    temperature: float = 1.05,
+    rep_penalty: float = 1.10,
+) -> Path:
     """Generate TTS with Qwen3 VoiceDesign."""
     if output_path.exists() and output_path.stat().st_size > 100:
         info = sf.info(str(output_path))
         print(f"  [TTS] (cached) {output_path.name} ({info.duration:.1f}s)")
         return output_path
     print(f"  [TTS] {output_path.stem}...")
-    cmd = [VENV_QWEN, TTS_QWEN_RAW,
-           "--text", text, "--instruct", instruct,
-           "--language", "French", "--output", str(output_path),
-           "--temperature", str(temperature),
-           "--repetition-penalty", str(rep_penalty),
-           "--seed", str(seed)]
+    cmd = [
+        VENV_QWEN,
+        TTS_QWEN_RAW,
+        "--text",
+        text,
+        "--instruct",
+        instruct,
+        "--language",
+        "French",
+        "--output",
+        str(output_path),
+        "--temperature",
+        str(temperature),
+        "--repetition-penalty",
+        str(rep_penalty),
+        "--seed",
+        str(seed),
+    ]
     result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT))
     if result.returncode != 0:
         raise RuntimeError(f"TTS failed: {result.stderr[-300:]}")
@@ -102,10 +127,15 @@ def generate_tts(text: str, output_path: Path, instruct: str,
     return output_path
 
 
-def generate_ltx_video(client: ComfyUIClient, image_path: Path,
-                       audio_path: Path, output_path: Path,
-                       ltx_prompt: str = "", width: int = 1280,
-                       height: int = 720) -> Path:
+def generate_ltx_video(
+    client: ComfyUIClient,
+    image_path: Path,
+    audio_path: Path,
+    output_path: Path,
+    ltx_prompt: str = "",
+    width: int = 1280,
+    height: int = 720,
+) -> Path:
     """Generate video with LTX-2.3."""
     print(f"  [LTX-2.3] {output_path.stem} ({width}×{height})...")
     audio_info = sf.info(str(audio_path))
@@ -114,13 +144,14 @@ def generate_ltx_video(client: ComfyUIClient, image_path: Path,
     aud_name = client.copy_to_input(audio_path, f"concept_{output_path.stem}_aud.wav")
 
     builder = LTXWorkflowBuilder()
-    prompt = (builder
-        .set_image(img_name)
+    prompt = (
+        builder.set_image(img_name)
         .set_audio(aud_name)
         .set_dimensions(width, height)
         .set_duration(audio_info.duration)
         .set_prompt(ltx_prompt)
-        .build())
+        .build()
+    )
 
     client.queue(prompt)
     client.extract_latest_video(output_path)
@@ -149,12 +180,14 @@ def concat_videos(video_a: Path, video_b: Path, output: Path) -> Path:
 # CONCEPT 1 : Agora d'Athènes
 # ═══════════════════════════════════════════════════════════════════════════
 
+
 def concept_1_agora(client: ComfyUIClient):
     print("\n" + "=" * 70)
     print("  CONCEPT 1 : Reconstitution historique — Agora d'Athènes")
     print("=" * 70)
 
-    image = generate_image(client,
+    image = generate_image(
+        client,
         prompt_text=(
             "Hyper-realistic photographic reconstruction of the ancient Athenian Agora, "
             "circa 430 BCE, at golden hour. First-person perspective. Two philosophers in "
@@ -163,7 +196,9 @@ def concept_1_agora(client: ComfyUIClient):
             "Warm golden light. Shot on ARRI Alexa 65, 25mm, shallow depth of field."
         ),
         output_path=OUTPUT_DIR / "agora_athens.png",
-        width=1280, height=720, seed=314,
+        width=1280,
+        height=720,
+        seed=314,
     )
 
     narration = generate_tts(
@@ -174,14 +209,20 @@ def concept_1_agora(client: ComfyUIClient):
         ),
         output_path=OUTPUT_DIR / "agora_narration.wav",
         instruct="A deep, calm male French documentary narrator. Gravelly baritone, contemplative.",
-        seed=100, temperature=0.95, rep_penalty=1.05,
+        seed=100,
+        temperature=0.95,
+        rep_penalty=1.05,
     )
 
     audio_info = sf.info(str(narration))
-    video = generate_ltx_video(client, image, narration,
+    video = generate_ltx_video(
+        client,
+        image,
+        narration,
         output_path=OUTPUT_DIR / "agora_video.mp4",
         ltx_prompt="Ancient Greek philosophers debating. Slow pan. Golden hour. Documentary.",
-        width=1280, height=720,
+        width=1280,
+        height=720,
     )
     print(f"\n  ✅ CONCEPT 1 TERMINÉ : {video}")
 
@@ -190,12 +231,14 @@ def concept_1_agora(client: ComfyUIClient):
 # CONCEPT 2 : Dialogue Fraise vs Avocat
 # ═══════════════════════════════════════════════════════════════════════════
 
+
 def concept_2_dialogue(client: ComfyUIClient):
     print("\n" + "=" * 70)
     print("  CONCEPT 2 : Dialogue — Fraise vs Avocat (télé-réalité)")
     print("=" * 70)
 
-    image = generate_image(client,
+    image = generate_image(
+        client,
         prompt_text=(
             "3D Pixar-quality render of a dramatic reality TV confrontation scene. "
             "Left: anthropomorphic strawberry, angry, pink dress, gold earrings. "
@@ -203,7 +246,9 @@ def concept_2_dialogue(client: ComfyUIClient):
             "Luxury TV set, pink/purple mood lighting. Hyper-detailed textures."
         ),
         output_path=OUTPUT_DIR / "fraise_avocat_scene.png",
-        width=1280, height=720, seed=555,
+        width=1280,
+        height=720,
+        seed=555,
     )
 
     # Fraise speaks
@@ -214,10 +259,14 @@ def concept_2_dialogue(client: ComfyUIClient):
         seed=200,
     )
 
-    video_a = generate_ltx_video(client, image, audio_a,
+    video_a = generate_ltx_video(
+        client,
+        image,
+        audio_a,
         output_path=OUTPUT_DIR / "fraise_parle.mp4",
         ltx_prompt="Angry strawberry speaks, avocado reacts. Static camera, slow zoom.",
-        width=1280, height=720,
+        width=1280,
+        height=720,
     )
 
     # Extract last frame
@@ -241,10 +290,14 @@ def concept_2_dialogue(client: ComfyUIClient):
         seed=300,
     )
 
-    video_b = generate_ltx_video(client, last_frame, audio_b,
+    video_b = generate_ltx_video(
+        client,
+        last_frame,
+        audio_b,
         output_path=OUTPUT_DIR / "avocat_repond.mp4",
         ltx_prompt="Avocado responds calmly. Strawberry listens skeptically. Static camera.",
-        width=1280, height=720,
+        width=1280,
+        height=720,
     )
 
     final = OUTPUT_DIR / "fraise_vs_avocat_dialogue.mp4"

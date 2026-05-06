@@ -5,6 +5,7 @@ tests/test_shared.py — Tests unitaires pour les modules shared/.
 Usage :
   python -m pytest tests/test_shared.py -v
 """
+
 import json
 import sys
 import tempfile
@@ -18,20 +19,27 @@ sys.path.insert(0, str(ROOT))
 
 # ── ffmpeg_utils ────────────────────────────────────────────────────────
 
+
 class TestFFmpegUtils:
     def test_imports(self):
-        from shared.ffmpeg_utils import extract_last_frame, concat_segments
+        from shared.ffmpeg_utils import concat_segments, extract_last_frame
+
         assert callable(extract_last_frame)
         assert callable(concat_segments)
 
 
 # ── workflow_builder ────────────────────────────────────────────────────
 
+
 class TestWorkflowBuilder:
     def test_flux2_prompt_builder(self):
         from shared.workflow_builder import Flux2PromptBuilder
+
         prompt = Flux2PromptBuilder.image(
-            text="A red cat", width=512, height=512, seed=42,
+            text="A red cat",
+            width=512,
+            height=512,
+            seed=42,
             filename_prefix="test",
         )
         assert isinstance(prompt, dict)
@@ -40,13 +48,15 @@ class TestWorkflowBuilder:
 
     def test_ltx_builder_chain(self):
         from shared.workflow_builder import LTXWorkflowBuilder
+
         builder = LTXWorkflowBuilder()
-        result = (builder
-            .set_image("test.png")
+        result = (
+            builder.set_image("test.png")
             .set_audio("test.wav")
             .set_dimensions(720, 1280)
             .set_duration(5.0)
-            .set_prompt("Test prompt"))
+            .set_prompt("Test prompt")
+        )
         # Fluent API returns self
         assert result is builder
         assert builder._width == 720
@@ -57,14 +67,17 @@ class TestWorkflowBuilder:
 
 # ── comfyui_client ──────────────────────────────────────────────────────
 
+
 class TestComfyUIClient:
     def test_imports(self):
         from shared.comfyui_client import ComfyUIClient
+
         client = ComfyUIClient("http://127.0.0.1:9999")
         assert not client.is_running()
 
     def test_copy_to_input(self):
-        from shared.comfyui_client import ComfyUIClient, COMFYUI_INPUT
+        from shared.comfyui_client import COMFYUI_INPUT, ComfyUIClient
+
         with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
             f.write(b"fake png data")
             src = Path(f.name)
@@ -79,28 +92,36 @@ class TestComfyUIClient:
 
 # ── frame_extractor ────────────────────────────────────────────────────
 
+
 class TestFrameExtractor:
     def test_imports(self):
         from shared.frame_extractor import (
-            extract_frames_timed, extract_frames_dialogue,
-            extract_frames_at_timestamps, get_video_duration,
+            extract_frames_at_timestamps,
+            extract_frames_dialogue,
+            extract_frames_timed,
+            get_video_duration,
         )
+
         assert callable(get_video_duration)
 
 
 # ── config ──────────────────────────────────────────────────────────────
 
+
 class TestConfig:
     def test_imports(self):
         from shared.config import HF_HOME_DIR, TORCH_HOME_DIR
+
         assert HF_HOME_DIR is not None
 
 
 # ── generate_project split helpers ──────────────────────────────────────
 
+
 class TestSplitHelpers:
     def test_crop_half(self):
         from PIL import Image
+
         # Create a test image 720x1280
         img = Image.new("RGB", (720, 1280), color=(255, 0, 0))
         # Bottom half = blue
@@ -125,6 +146,7 @@ class TestSplitHelpers:
 
     def test_composite_split_image(self):
         from PIL import Image
+
         with tempfile.TemporaryDirectory() as tmpdir:
             top = Image.new("RGB", (720, 640), color=(255, 0, 0))
             bot = Image.new("RGB", (720, 640), color=(0, 0, 255))
@@ -148,10 +170,10 @@ class TestSplitHelpers:
 
 # ── project configs ─────────────────────────────────────────────────────
 
+
 class TestProjectConfigs:
     def test_fraise_config_valid(self):
-        config = json.loads(
-            (ROOT / "projects" / "fraise_vs_avocat" / "config.json").read_text())
+        config = json.loads((ROOT / "projects" / "fraise_vs_avocat" / "config.json").read_text())
         assert config["dialogue_mode"] in ("close-up", "split")
         assert "speakers" in config
         assert "fraise" in config["speakers"]
@@ -159,7 +181,8 @@ class TestProjectConfigs:
 
     def test_linkedin_script_valid(self):
         script = json.loads(
-            (ROOT / "projects" / "linkedin_talking_selfie" / "script_julien_song.json").read_text())
+            (ROOT / "projects" / "linkedin_talking_selfie" / "script_julien_song.json").read_text()
+        )
         assert len(script["segments"]) >= 2
         for seg in script["segments"]:
             assert "text" in seg

@@ -15,6 +15,7 @@ Usage:
     # Wrap an episode with intro and outro
     wrap_episode(episode_video, intro_video, outro_video, output)
 """
+
 import subprocess
 from pathlib import Path
 
@@ -68,25 +69,36 @@ def create_intro(
         )
 
     # Fade in effect
-    vf_filters.append(f"fade=t=in:st=0:d=0.5")
+    vf_filters.append("fade=t=in:st=0:d=0.5")
 
     vf = ",".join(vf_filters) if vf_filters else "null"
 
     cmd = [
-        "ffmpeg", "-y",
-        "-loop", "1", "-i", str(title_image),
-        "-t", str(duration),
-        "-vf", f"fps={fps},{vf}",
-        "-c:v", "libx264", "-crf", "18", "-preset", "fast",
-        "-pix_fmt", "yuv420p",
+        "ffmpeg",
+        "-y",
+        "-loop",
+        "1",
+        "-i",
+        str(title_image),
+        "-t",
+        str(duration),
+        "-vf",
+        f"fps={fps},{vf}",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "18",
+        "-preset",
+        "fast",
+        "-pix_fmt",
+        "yuv420p",
     ]
 
     if jingle_audio and Path(jingle_audio).exists():
         cmd.extend(["-i", str(jingle_audio), "-c:a", "aac", "-shortest"])
     else:
         # Generate silent audio
-        cmd.extend(["-f", "lavfi", "-i", f"anullsrc=r=24000:cl=mono",
-                    "-c:a", "aac", "-shortest"])
+        cmd.extend(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-c:a", "aac", "-shortest"])
 
     cmd.append(str(output_path))
     _run_ffmpeg(cmd)
@@ -130,21 +142,40 @@ def create_outro(
     vf = ",".join(vf_filters) if vf_filters else "null"
 
     cmd = [
-        "ffmpeg", "-y",
-        "-loop", "1", "-i", str(background_image),
-        "-t", str(duration),
-        "-vf", f"fps={fps},{vf}",
-        "-c:v", "libx264", "-crf", "18", "-preset", "fast",
-        "-pix_fmt", "yuv420p",
+        "ffmpeg",
+        "-y",
+        "-loop",
+        "1",
+        "-i",
+        str(background_image),
+        "-t",
+        str(duration),
+        "-vf",
+        f"fps={fps},{vf}",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "18",
+        "-preset",
+        "fast",
+        "-pix_fmt",
+        "yuv420p",
     ]
 
     if music_audio and Path(music_audio).exists():
-        cmd.extend(["-i", str(music_audio),
-                    "-af", f"afade=t=out:st={max(0, duration - 1.5)}:d=1.5",
-                    "-c:a", "aac", "-shortest"])
+        cmd.extend(
+            [
+                "-i",
+                str(music_audio),
+                "-af",
+                f"afade=t=out:st={max(0, duration - 1.5)}:d=1.5",
+                "-c:a",
+                "aac",
+                "-shortest",
+            ]
+        )
     else:
-        cmd.extend(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
-                    "-c:a", "aac", "-shortest"])
+        cmd.extend(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-c:a", "aac", "-shortest"])
 
     cmd.append(str(output_path))
     _run_ffmpeg(cmd)
@@ -172,6 +203,7 @@ def wrap_episode(
 
     if len(parts) == 1:
         import shutil
+
         shutil.copy2(str(parts[0]), str(output_path))
         return output_path
 

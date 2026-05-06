@@ -1,0 +1,53 @@
+# Pre-commit hooks. Install with:
+#   .venv/bin/pre-commit install
+# Run manually:
+#   .venv/bin/pre-commit run --all-files
+#
+# Hooks are intentionally minimal — they catch obvious mistakes (trailing
+# whitespace, broken JSON, large unintended commits) without blocking
+# rapid iteration on production scripts.
+
+repos:
+  # ── Generic safety nets ──────────────────────────────────────────────
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^(.*\.md|projects/.*\.json)$  # md trailing-2-space = line break, json reformatting noisy
+      - id: end-of-file-fixer
+        exclude: ^projects/.*\.(json|wav|png|mp4)$
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+        # Skip ComfyUI workflow JSONs (huge, may have weird encodings)
+        exclude: ^(comfyui/.*\.json|projects/.*/asset_registry\.json)$
+      - id: check-added-large-files
+        args: ["--maxkb=2000"]
+        # MP4/WAV are gitignored already; this catches accidental binary commits
+      - id: detect-private-key
+
+  # ── Python lint + format (only on changed files) ──────────────────────
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.4
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+        exclude: ^(scripts/batch/_archive/|scripts/batch/_deprecated/|projects/.*svg_library/)
+      - id: ruff-format
+        exclude: ^(scripts/batch/_archive/|scripts/batch/_deprecated/|projects/.*svg_library/)
+
+  # ── Tests fast subset ─────────────────────────────────────────────────
+  # Skip slow/integration/gpu markers — full pytest in CI only.
+  - repo: local
+    hooks:
+      - id: pytest-fast
+        name: pytest (fast subset, no GPU/integration)
+        entry: .venv/bin/python -m pytest tests/
+          --ignore=tests/test_shared.py
+          --ignore=tests/test_all_models.py
+          -m "not slow and not gpu and not integration"
+          -q
+        language: system
+        pass_filenames: false
+        files: ^(shared/|tests/|scripts/generators/)

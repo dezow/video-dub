@@ -6,6 +6,7 @@ Usage:
   source .venv_comfyui/bin/activate
   python generate_flux2_tests.py
 """
+
 import sys
 from pathlib import Path
 
@@ -55,7 +56,8 @@ def main():
         print(f"\n[{scene['id']}] Generating...")
         try:
             prompt = Flux2PromptBuilder.image(
-                text=scene["prompt"], seed=42,
+                text=scene["prompt"],
+                seed=42,
                 filename_prefix=f"flux2_{scene['id']}",
             )
             result = client.queue(prompt)
@@ -66,7 +68,7 @@ def main():
                 print(f"  -> {images[0]['filename']}")
             else:
                 results[scene["id"]] = "OK (cached)"
-                print(f"  -> (cached)")
+                print("  -> (cached)")
         except Exception as e:
             results[scene["id"]] = f"FAIL: {e}"
             print(f"  -> FAILED: {e}")

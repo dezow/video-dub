@@ -16,8 +16,10 @@ Usage:
     segments = split_text_for_cut("Long text...", language="fr")
     # Returns: [{"text": "First part...", "est_duration": 8.5}, ...]
 """
+
 import json
 import re
+
 import requests
 
 OLLAMA_HOST = "http://localhost:11434"
@@ -25,8 +27,8 @@ OLLAMA_HOST = "http://localhost:11434"
 CHARS_PER_SECOND = 15
 MIN_SEGMENT_SECONDS = 6
 MAX_SEGMENT_SECONDS = 20
-MIN_CHARS = MIN_SEGMENT_SECONDS * CHARS_PER_SECOND   # ~90
-MAX_CHARS = MAX_SEGMENT_SECONDS * CHARS_PER_SECOND   # ~300
+MIN_CHARS = MIN_SEGMENT_SECONDS * CHARS_PER_SECOND  # ~90
+MAX_CHARS = MAX_SEGMENT_SECONDS * CHARS_PER_SECOND  # ~300
 
 
 def split_text_for_cut(
@@ -63,8 +65,7 @@ def split_text_for_cut(
     ]
 
 
-def _split_with_slm(text: str, min_chars: int, max_chars: int,
-                    model: str, host: str) -> list[str]:
+def _split_with_slm(text: str, min_chars: int, max_chars: int, model: str, host: str) -> list[str]:
     """Use Ollama SLM to split text at natural pause points."""
     prompt = f"""Split the following French text into segments for video narration.
 Each segment should be between {min_chars} and {max_chars} characters.
@@ -113,7 +114,7 @@ def _split_rule_based(text: str, min_chars: int, max_chars: int) -> list[str]:
 
     IMPORTANT: splits only on .!? — never on ':' to avoid breaking list introductions.
     """
-    sentences = re.split(r'(?<=[.!?]) +', text)
+    sentences = re.split(r"(?<=[.!?]) +", text)
 
     segments: list[str] = []
     current = ""

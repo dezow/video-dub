@@ -46,6 +46,7 @@ Usage :
     prompt = Flux2PromptBuilder.image(
         text="A strawberry...", width=720, height=1280, seed=555)
 """
+
 import json
 import sys
 from pathlib import Path
@@ -62,19 +63,17 @@ class LTXWorkflowBuilder:
 
     # Node IDs in the CC1_copy_and_present.json workflow
     # These are internal to the LTX component after expand_workflow()
-    _NODE_IMAGE = "269"      # LoadImage (original)
-    _NODE_AUDIO = "369"      # PipelineTTSQwen3 (original, replaced by LoadAudio)
+    _NODE_IMAGE = "269"  # LoadImage (original)
+    _NODE_AUDIO = "369"  # PipelineTTSQwen3 (original, replaced by LoadAudio)
     _NODE_PIPELINE = ["366", "368", "367", "369"]  # VideoLoad, Sep, ASR, TTS
-    _NODE_DURATION = "331"   # PrimitiveFloat (duration)
-    _NODE_WIDTH = "330"      # PrimitiveInt (width)
-    _NODE_HEIGHT = "324"     # PrimitiveInt (height)
-    _NODE_PROMPT = "319"     # PrimitiveStringMultiline (text prompt)
-    _NODE_FPS = "323"        # PrimitiveInt (frame rate)
+    _NODE_DURATION = "331"  # PrimitiveFloat (duration)
+    _NODE_WIDTH = "330"  # PrimitiveInt (width)
+    _NODE_HEIGHT = "324"  # PrimitiveInt (height)
+    _NODE_PROMPT = "319"  # PrimitiveStringMultiline (text prompt)
+    _NODE_FPS = "323"  # PrimitiveInt (frame rate)
 
     def __init__(self, workflow_name: str = "CC1_copy_and_present.json"):
-        self._workflow_path = (
-            ROOT / "comfyui" / "user" / "default" / "workflows" / workflow_name
-        )
+        self._workflow_path = ROOT / "comfyui" / "user" / "default" / "workflows" / workflow_name
         self._image_name = ""
         self._audio_name = ""
         self._width = 720
@@ -117,7 +116,7 @@ class LTXWorkflowBuilder:
 
     def build(self) -> dict:
         """Expand workflow and return API-ready prompt dict."""
-        from run_workflow import get_object_info, expand_workflow
+        from run_workflow import expand_workflow, get_object_info
 
         with open(self._workflow_path) as f:
             wf = json.load(f)
@@ -194,9 +193,16 @@ class Flux2PromptBuilder:
         return missing
 
     @classmethod
-    def image(cls, text: str, width: int = 1024, height: int = 1024,
-              seed: int = 42, steps: int = 28, cfg: float = 3.5,
-              filename_prefix: str = "flux2_output") -> dict:
+    def image(
+        cls,
+        text: str,
+        width: int = 1024,
+        height: int = 1024,
+        seed: int = 42,
+        steps: int = 28,
+        cfg: float = 3.5,
+        filename_prefix: str = "flux2_output",
+    ) -> dict:
         """Build a complete Flux 2 image generation prompt."""
         missing = cls.validate_models()
         if missing:
@@ -204,25 +210,37 @@ class Flux2PromptBuilder:
                 f"Missing Flux2 models in workspace/.cache/comfyui/: {', '.join(missing)}"
             )
         return {
-            "1": {"class_type": "UNETLoader", "inputs": {
-                "unet_name": cls._UNET, "weight_dtype": "fp8_e4m3fn"}},
-            "2": {"class_type": "CLIPLoader", "inputs": {
-                "clip_name": cls._CLIP, "type": "flux2"}},
-            "3": {"class_type": "VAELoader", "inputs": {
-                "vae_name": cls._VAE}},
-            "4": {"class_type": "CLIPTextEncode", "inputs": {
-                "text": text, "clip": ["2", 0]}},
-            "5": {"class_type": "EmptyFlux2LatentImage", "inputs": {
-                "width": width, "height": height, "batch_size": 1}},
-            "6": {"class_type": "KSampler", "inputs": {
-                "model": ["1", 0], "positive": ["4", 0], "negative": ["4", 0],
-                "latent_image": ["5", 0], "seed": seed, "steps": steps,
-                "cfg": cfg, "sampler_name": "euler", "scheduler": "simple",
-                "denoise": 1.0}},
-            "7": {"class_type": "VAEDecode", "inputs": {
-                "samples": ["6", 0], "vae": ["3", 0]}},
-            "8": {"class_type": "SaveImage", "inputs": {
-                "images": ["7", 0], "filename_prefix": filename_prefix}},
+            "1": {
+                "class_type": "UNETLoader",
+                "inputs": {"unet_name": cls._UNET, "weight_dtype": "fp8_e4m3fn"},
+            },
+            "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": cls._CLIP, "type": "flux2"}},
+            "3": {"class_type": "VAELoader", "inputs": {"vae_name": cls._VAE}},
+            "4": {"class_type": "CLIPTextEncode", "inputs": {"text": text, "clip": ["2", 0]}},
+            "5": {
+                "class_type": "EmptyFlux2LatentImage",
+                "inputs": {"width": width, "height": height, "batch_size": 1},
+            },
+            "6": {
+                "class_type": "KSampler",
+                "inputs": {
+                    "model": ["1", 0],
+                    "positive": ["4", 0],
+                    "negative": ["4", 0],
+                    "latent_image": ["5", 0],
+                    "seed": seed,
+                    "steps": steps,
+                    "cfg": cfg,
+                    "sampler_name": "euler",
+                    "scheduler": "simple",
+                    "denoise": 1.0,
+                },
+            },
+            "7": {"class_type": "VAEDecode", "inputs": {"samples": ["6", 0], "vae": ["3", 0]}},
+            "8": {
+                "class_type": "SaveImage",
+                "inputs": {"images": ["7", 0], "filename_prefix": filename_prefix},
+            },
         }
 
 
@@ -281,13 +299,21 @@ class Flux2PuLIDPromptBuilder:
         return missing
 
     @classmethod
-    def image(cls, text: str, ref_image_filename=None,
-              width: int = 1080, height: int = 1352,
-              seed: int = 42, steps: int = 28, cfg: float = 3.5,
-              pulid_strength: float = 1.0, face_index: int = 0,
-              insightface_provider: str = "CUDA",
-              filename_prefix: str = "flux2_pulid_output",
-              ref_image_filenames: list | None = None) -> dict:
+    def image(
+        cls,
+        text: str,
+        ref_image_filename=None,
+        width: int = 1080,
+        height: int = 1352,
+        seed: int = 42,
+        steps: int = 28,
+        cfg: float = 3.5,
+        pulid_strength: float = 1.0,
+        face_index: int = 0,
+        insightface_provider: str = "CUDA",
+        filename_prefix: str = "flux2_pulid_output",
+        ref_image_filenames: list | None = None,
+    ) -> dict:
         """Build a Flux 2 + PuLID identity-conditioned image generation workflow.
 
         Args:
@@ -318,8 +344,7 @@ class Flux2PuLIDPromptBuilder:
         missing = cls.validate_models()
         if missing:
             raise FileNotFoundError(
-                f"Missing Flux2-PuLID artifacts in workspace/.cache/comfyui/: "
-                f"{', '.join(missing)}"
+                f"Missing Flux2-PuLID artifacts in workspace/.cache/comfyui/: {', '.join(missing)}"
             )
         refs = ref_image_filenames if ref_image_filenames else [ref_image_filename]
         if not refs or any(r is None for r in refs):
@@ -328,22 +353,24 @@ class Flux2PuLIDPromptBuilder:
                 "ref_image_filenames (got nothing)."
             )
         graph = {
-            "1": {"class_type": "UNETLoader", "inputs": {
-                "unet_name": cls._UNET, "weight_dtype": "fp8_e4m3fn"}},
-            "2": {"class_type": "CLIPLoader", "inputs": {
-                "clip_name": cls._CLIP, "type": "flux2"}},
-            "3": {"class_type": "VAELoader", "inputs": {
-                "vae_name": cls._VAE}},
-            "4": {"class_type": "CLIPTextEncode", "inputs": {
-                "text": text, "clip": ["2", 0]}},
-            "5": {"class_type": "EmptyFlux2LatentImage", "inputs": {
-                "width": width, "height": height, "batch_size": 1}},
+            "1": {
+                "class_type": "UNETLoader",
+                "inputs": {"unet_name": cls._UNET, "weight_dtype": "fp8_e4m3fn"},
+            },
+            "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": cls._CLIP, "type": "flux2"}},
+            "3": {"class_type": "VAELoader", "inputs": {"vae_name": cls._VAE}},
+            "4": {"class_type": "CLIPTextEncode", "inputs": {"text": text, "clip": ["2", 0]}},
+            "5": {
+                "class_type": "EmptyFlux2LatentImage",
+                "inputs": {"width": width, "height": height, "batch_size": 1},
+            },
             # Shared PuLID branch (face analysis, eva-clip, pulid weights)
-            "10": {"class_type": "PuLIDInsightFaceLoader", "inputs": {
-                "provider": insightface_provider}},
+            "10": {
+                "class_type": "PuLIDInsightFaceLoader",
+                "inputs": {"provider": insightface_provider},
+            },
             "11": {"class_type": "PuLIDEVACLIPLoader", "inputs": {}},
-            "12": {"class_type": "PuLIDModelLoader", "inputs": {
-                "pulid_file": cls._PULID_WEIGHTS}},
+            "12": {"class_type": "PuLIDModelLoader", "inputs": {"pulid_file": cls._PULID_WEIGHTS}},
         }
         # Chain LoadImage + ApplyPuLIDFlux2 for each ref. Each ApplyPuLID node
         # consumes the previous one's MODEL output (or node "1"'s for the first).
@@ -353,28 +380,41 @@ class Flux2PuLIDPromptBuilder:
             load_id = str(100 + i)
             apply_id = str(200 + i)
             graph[load_id] = {"class_type": "LoadImage", "inputs": {"image": ref}}
-            graph[apply_id] = {"class_type": "ApplyPuLIDFlux2", "inputs": {
-                "model": [prev_model[0], prev_model[1]],
-                "pulid_model": ["12", 0],
-                "strength": pulid_strength,
-                "eva_clip": ["11", 0],
-                "face_analysis": ["10", 0],
-                "image": [load_id, 0],
-                "face_index": face_index,
-                "debug_mode": False,
-            }}
+            graph[apply_id] = {
+                "class_type": "ApplyPuLIDFlux2",
+                "inputs": {
+                    "model": [prev_model[0], prev_model[1]],
+                    "pulid_model": ["12", 0],
+                    "strength": pulid_strength,
+                    "eva_clip": ["11", 0],
+                    "face_analysis": ["10", 0],
+                    "image": [load_id, 0],
+                    "face_index": face_index,
+                    "debug_mode": False,
+                },
+            }
             prev_model = (apply_id, 0)
         # KSampler uses the final ApplyPuLIDFlux2 output (last in the chain)
-        graph["6"] = {"class_type": "KSampler", "inputs": {
-            "model": [prev_model[0], prev_model[1]],
-            "positive": ["4", 0], "negative": ["4", 0],
-            "latent_image": ["5", 0], "seed": seed, "steps": steps,
-            "cfg": cfg, "sampler_name": "euler", "scheduler": "simple",
-            "denoise": 1.0}}
-        graph["7"] = {"class_type": "VAEDecode", "inputs": {
-            "samples": ["6", 0], "vae": ["3", 0]}}
-        graph["8"] = {"class_type": "SaveImage", "inputs": {
-            "images": ["7", 0], "filename_prefix": filename_prefix}}
+        graph["6"] = {
+            "class_type": "KSampler",
+            "inputs": {
+                "model": [prev_model[0], prev_model[1]],
+                "positive": ["4", 0],
+                "negative": ["4", 0],
+                "latent_image": ["5", 0],
+                "seed": seed,
+                "steps": steps,
+                "cfg": cfg,
+                "sampler_name": "euler",
+                "scheduler": "simple",
+                "denoise": 1.0,
+            },
+        }
+        graph["7"] = {"class_type": "VAEDecode", "inputs": {"samples": ["6", 0], "vae": ["3", 0]}}
+        graph["8"] = {
+            "class_type": "SaveImage",
+            "inputs": {"images": ["7", 0], "filename_prefix": filename_prefix},
+        }
         return graph
 
 
@@ -418,11 +458,18 @@ class Flux2RefLatentPromptBuilder:
         ]
 
     @classmethod
-    def image(cls, text: str, ref_image_filename: str,
-              width: int = 1080, height: int = 1352,
-              seed: int = 42, steps: int = 28, cfg: float = 3.5,
-              ref_megapixels: float = 1.0,
-              filename_prefix: str = "flux2_reflatent_output") -> dict:
+    def image(
+        cls,
+        text: str,
+        ref_image_filename: str,
+        width: int = 1080,
+        height: int = 1352,
+        seed: int = 42,
+        steps: int = 28,
+        cfg: float = 3.5,
+        ref_megapixels: float = 1.0,
+        filename_prefix: str = "flux2_reflatent_output",
+    ) -> dict:
         """Build a Flux 2 + ReferenceLatent workflow.
 
         Workflow chain:
@@ -448,38 +495,56 @@ class Flux2RefLatentPromptBuilder:
                 f"Missing Flux2 models in workspace/.cache/comfyui/: {', '.join(missing)}"
             )
         return {
-            "1": {"class_type": "UNETLoader", "inputs": {
-                "unet_name": cls._UNET, "weight_dtype": "fp8_e4m3fn"}},
-            "2": {"class_type": "CLIPLoader", "inputs": {
-                "clip_name": cls._CLIP, "type": "flux2"}},
-            "3": {"class_type": "VAELoader", "inputs": {
-                "vae_name": cls._VAE}},
-            "4": {"class_type": "CLIPTextEncode", "inputs": {
-                "text": text, "clip": ["2", 0]}},
-            "5": {"class_type": "EmptyFlux2LatentImage", "inputs": {
-                "width": width, "height": height, "batch_size": 1}},
+            "1": {
+                "class_type": "UNETLoader",
+                "inputs": {"unet_name": cls._UNET, "weight_dtype": "fp8_e4m3fn"},
+            },
+            "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": cls._CLIP, "type": "flux2"}},
+            "3": {"class_type": "VAELoader", "inputs": {"vae_name": cls._VAE}},
+            "4": {"class_type": "CLIPTextEncode", "inputs": {"text": text, "clip": ["2", 0]}},
+            "5": {
+                "class_type": "EmptyFlux2LatentImage",
+                "inputs": {"width": width, "height": height, "batch_size": 1},
+            },
             # Reference latent branch
-            "10": {"class_type": "LoadImage", "inputs": {
-                "image": ref_image_filename}},
-            "11": {"class_type": "ImageScaleToTotalPixels", "inputs": {
-                "image": ["10", 0], "upscale_method": "lanczos",
-                "megapixels": ref_megapixels, "resolution_steps": 1}},
-            "12": {"class_type": "VAEEncode", "inputs": {
-                "pixels": ["11", 0], "vae": ["3", 0]}},
+            "10": {"class_type": "LoadImage", "inputs": {"image": ref_image_filename}},
+            "11": {
+                "class_type": "ImageScaleToTotalPixels",
+                "inputs": {
+                    "image": ["10", 0],
+                    "upscale_method": "lanczos",
+                    "megapixels": ref_megapixels,
+                    "resolution_steps": 1,
+                },
+            },
+            "12": {"class_type": "VAEEncode", "inputs": {"pixels": ["11", 0], "vae": ["3", 0]}},
             # ReferenceLatent wraps the text conditioning with the ref latent
-            "13": {"class_type": "ReferenceLatent", "inputs": {
-                "conditioning": ["4", 0], "latent": ["12", 0]}},
+            "13": {
+                "class_type": "ReferenceLatent",
+                "inputs": {"conditioning": ["4", 0], "latent": ["12", 0]},
+            },
             # KSampler uses the ref-augmented conditioning for BOTH positive
             # and negative (Flux 2 doesn't use a separate negative in practice).
-            "6": {"class_type": "KSampler", "inputs": {
-                "model": ["1", 0], "positive": ["13", 0], "negative": ["13", 0],
-                "latent_image": ["5", 0], "seed": seed, "steps": steps,
-                "cfg": cfg, "sampler_name": "euler", "scheduler": "simple",
-                "denoise": 1.0}},
-            "7": {"class_type": "VAEDecode", "inputs": {
-                "samples": ["6", 0], "vae": ["3", 0]}},
-            "8": {"class_type": "SaveImage", "inputs": {
-                "images": ["7", 0], "filename_prefix": filename_prefix}},
+            "6": {
+                "class_type": "KSampler",
+                "inputs": {
+                    "model": ["1", 0],
+                    "positive": ["13", 0],
+                    "negative": ["13", 0],
+                    "latent_image": ["5", 0],
+                    "seed": seed,
+                    "steps": steps,
+                    "cfg": cfg,
+                    "sampler_name": "euler",
+                    "scheduler": "simple",
+                    "denoise": 1.0,
+                },
+            },
+            "7": {"class_type": "VAEDecode", "inputs": {"samples": ["6", 0], "vae": ["3", 0]}},
+            "8": {
+                "class_type": "SaveImage",
+                "inputs": {"images": ["7", 0], "filename_prefix": filename_prefix},
+            },
         }
 
 
@@ -523,9 +588,16 @@ class Klein4BPromptBuilder:
         return missing
 
     @classmethod
-    def image(cls, text: str, width: int = 1024, height: int = 576,
-              seed: int = 900, steps: int = 4, cfg: float = 1.0,
-              filename_prefix: str = "klein4b_output") -> dict:
+    def image(
+        cls,
+        text: str,
+        width: int = 1024,
+        height: int = 576,
+        seed: int = 900,
+        steps: int = 4,
+        cfg: float = 1.0,
+        filename_prefix: str = "klein4b_output",
+    ) -> dict:
         """Build a complete Klein 4B image generation prompt.
 
         Default params match production manifest:
@@ -537,25 +609,37 @@ class Klein4BPromptBuilder:
                 f"Missing Klein 4B models in workspace/.cache/comfyui/: {', '.join(missing)}"
             )
         return {
-            "1": {"class_type": "UNETLoader", "inputs": {
-                "unet_name": cls._UNET, "weight_dtype": "default"}},
-            "2": {"class_type": "CLIPLoader", "inputs": {
-                "clip_name": cls._CLIP, "type": "flux2"}},
-            "3": {"class_type": "VAELoader", "inputs": {
-                "vae_name": cls._VAE}},
-            "4": {"class_type": "CLIPTextEncode", "inputs": {
-                "text": text, "clip": ["2", 0]}},
-            "5": {"class_type": "EmptyFlux2LatentImage", "inputs": {
-                "width": width, "height": height, "batch_size": 1}},
-            "6": {"class_type": "KSampler", "inputs": {
-                "model": ["1", 0], "positive": ["4", 0], "negative": ["4", 0],
-                "latent_image": ["5", 0], "seed": seed, "steps": steps,
-                "cfg": cfg, "sampler_name": "euler", "scheduler": "simple",
-                "denoise": 1.0}},
-            "7": {"class_type": "VAEDecode", "inputs": {
-                "samples": ["6", 0], "vae": ["3", 0]}},
-            "8": {"class_type": "SaveImage", "inputs": {
-                "images": ["7", 0], "filename_prefix": filename_prefix}},
+            "1": {
+                "class_type": "UNETLoader",
+                "inputs": {"unet_name": cls._UNET, "weight_dtype": "default"},
+            },
+            "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": cls._CLIP, "type": "flux2"}},
+            "3": {"class_type": "VAELoader", "inputs": {"vae_name": cls._VAE}},
+            "4": {"class_type": "CLIPTextEncode", "inputs": {"text": text, "clip": ["2", 0]}},
+            "5": {
+                "class_type": "EmptyFlux2LatentImage",
+                "inputs": {"width": width, "height": height, "batch_size": 1},
+            },
+            "6": {
+                "class_type": "KSampler",
+                "inputs": {
+                    "model": ["1", 0],
+                    "positive": ["4", 0],
+                    "negative": ["4", 0],
+                    "latent_image": ["5", 0],
+                    "seed": seed,
+                    "steps": steps,
+                    "cfg": cfg,
+                    "sampler_name": "euler",
+                    "scheduler": "simple",
+                    "denoise": 1.0,
+                },
+            },
+            "7": {"class_type": "VAEDecode", "inputs": {"samples": ["6", 0], "vae": ["3", 0]}},
+            "8": {
+                "class_type": "SaveImage",
+                "inputs": {"images": ["7", 0], "filename_prefix": filename_prefix},
+            },
         }
 
 
@@ -576,11 +660,15 @@ class SDXLTurboPromptBuilder:
         prompt = SDXLTurboPromptBuilder.image("stick figure on beige paper, doodle style")
         prompt = SDXLTurboPromptBuilder.image("...", lora="doodle", lora_strength=0.85)
     """
+
     _CHECKPOINT = "sd_xl_turbo_1.0_fp16.safetensors"
 
     _LORAS = {
         "doodle": ("DoodleRedmond-Doodle-DoodleRedm.safetensors", "doodle, doodleredm, "),
-        "sketch": ("sketch-style-xl.safetensors", "monochrome, greyscale, sketch, traditional media, "),
+        "sketch": (
+            "sketch-style-xl.safetensors",
+            "monochrome, greyscale, sketch, traditional media, ",
+        ),
         None: (None, ""),
     }
 
@@ -599,10 +687,17 @@ class SDXLTurboPromptBuilder:
         return missing
 
     @classmethod
-    def image(cls, text: str, width: int = 512, height: int = 512,
-              seed: int = 42, steps: int = 4,
-              lora: str = None, lora_strength: float = 0.85,
-              filename_prefix: str = "sdxl_turbo") -> dict:
+    def image(
+        cls,
+        text: str,
+        width: int = 512,
+        height: int = 512,
+        seed: int = 42,
+        steps: int = 4,
+        lora: str = None,
+        lora_strength: float = 0.85,
+        filename_prefix: str = "sdxl_turbo",
+    ) -> dict:
         """Build a complete SDXL Turbo image generation prompt.
 
         Args:
@@ -616,9 +711,7 @@ class SDXLTurboPromptBuilder:
         """
         missing = cls.validate_models(lora)
         if missing:
-            raise FileNotFoundError(
-                f"Missing SDXL Turbo models: {', '.join(missing)}"
-            )
+            raise FileNotFoundError(f"Missing SDXL Turbo models: {', '.join(missing)}")
 
         # Prepend LoRA trigger words
         lora_info = cls._LORAS.get(lora, cls._LORAS[None])
@@ -626,32 +719,50 @@ class SDXLTurboPromptBuilder:
 
         # Base nodes: checkpoint + CLIP encode + latent + sampler + decode + save
         prompt = {
-            "1": {"class_type": "CheckpointLoaderSimple", "inputs": {
-                "ckpt_name": cls._CHECKPOINT}},
-            "3": {"class_type": "CLIPTextEncode", "inputs": {
-                "text": full_prompt, "clip": ["1", 1]}},
-            "4": {"class_type": "CLIPTextEncode", "inputs": {
-                "text": "", "clip": ["1", 1]}},
-            "5": {"class_type": "EmptyLatentImage", "inputs": {
-                "width": width, "height": height, "batch_size": 1}},
-            "6": {"class_type": "KSampler", "inputs": {
-                "model": ["1", 0], "positive": ["3", 0], "negative": ["4", 0],
-                "latent_image": ["5", 0], "seed": seed, "steps": steps,
-                "cfg": 1.0, "sampler_name": "euler_ancestral",
-                "scheduler": "sgm_uniform", "denoise": 1.0}},
-            "7": {"class_type": "VAEDecode", "inputs": {
-                "samples": ["6", 0], "vae": ["1", 2]}},
-            "8": {"class_type": "SaveImage", "inputs": {
-                "images": ["7", 0], "filename_prefix": filename_prefix}},
+            "1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": cls._CHECKPOINT}},
+            "3": {
+                "class_type": "CLIPTextEncode",
+                "inputs": {"text": full_prompt, "clip": ["1", 1]},
+            },
+            "4": {"class_type": "CLIPTextEncode", "inputs": {"text": "", "clip": ["1", 1]}},
+            "5": {
+                "class_type": "EmptyLatentImage",
+                "inputs": {"width": width, "height": height, "batch_size": 1},
+            },
+            "6": {
+                "class_type": "KSampler",
+                "inputs": {
+                    "model": ["1", 0],
+                    "positive": ["3", 0],
+                    "negative": ["4", 0],
+                    "latent_image": ["5", 0],
+                    "seed": seed,
+                    "steps": steps,
+                    "cfg": 1.0,
+                    "sampler_name": "euler_ancestral",
+                    "scheduler": "sgm_uniform",
+                    "denoise": 1.0,
+                },
+            },
+            "7": {"class_type": "VAEDecode", "inputs": {"samples": ["6", 0], "vae": ["1", 2]}},
+            "8": {
+                "class_type": "SaveImage",
+                "inputs": {"images": ["7", 0], "filename_prefix": filename_prefix},
+            },
         }
 
         # Insert LoRA loader between checkpoint and sampler
         if lora and lora_info[0]:
-            prompt["2"] = {"class_type": "LoraLoader", "inputs": {
-                "model": ["1", 0], "clip": ["1", 1],
-                "lora_name": lora_info[0],
-                "strength_model": lora_strength,
-                "strength_clip": lora_strength}}
+            prompt["2"] = {
+                "class_type": "LoraLoader",
+                "inputs": {
+                    "model": ["1", 0],
+                    "clip": ["1", 1],
+                    "lora_name": lora_info[0],
+                    "strength_model": lora_strength,
+                    "strength_clip": lora_strength,
+                },
+            }
             # Rewire: CLIP encodes use LoRA clip, sampler uses LoRA model
             prompt["3"]["inputs"]["clip"] = ["2", 1]
             prompt["4"]["inputs"]["clip"] = ["2", 1]

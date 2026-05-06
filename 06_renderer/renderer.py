@@ -33,6 +33,7 @@ Options :
 Dépendances :
   ffmpeg installé système (apt install ffmpeg), compilé avec --enable-librsvg
 """
+
 import argparse
 import json
 import subprocess
@@ -41,8 +42,6 @@ import urllib.request
 import uuid
 from pathlib import Path
 
-import soundfile as sf
-
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
@@ -50,18 +49,18 @@ from shared.config import BGM_VOLUME, VOICE_VOLUME
 from shared.models import RenderResult
 
 # ── Layout 9:16 (1080×1920) ───────────────────────────────────────────────────
-_VW          = 1080   # largeur totale
-_VH          = 1920   # hauteur totale
-_BLUR_H      = 656    # hauteur de chaque zone de remplissage flou
-_CENTER_H    = 608    # hauteur de la zone centrale nette
-_CENTER_Y    = 656    # offset y du début de la zone centrale (= _BLUR_H)
-_EMOJI_SIZE  = 180    # taille de l'emoji carré (px) — 2× plus grand
-_EMOJI_X     = (_VW - _EMOJI_SIZE) // 2   # 450 — centré horizontalement
-_EMOJI_Y     = 1700   # EN DESSOUS des sous-titres (texte à y≈1570-1630, emoji y=1700-1880)
+_VW = 1080  # largeur totale
+_VH = 1920  # hauteur totale
+_BLUR_H = 656  # hauteur de chaque zone de remplissage flou
+_CENTER_H = 608  # hauteur de la zone centrale nette
+_CENTER_Y = 656  # offset y du début de la zone centrale (= _BLUR_H)
+_EMOJI_SIZE = 180  # taille de l'emoji carré (px) — 2× plus grand
+_EMOJI_X = (_VW - _EMOJI_SIZE) // 2  # 450 — centré horizontalement
+_EMOJI_Y = 1700  # EN DESSOUS des sous-titres (texte à y≈1570-1630, emoji y=1700-1880)
 
 # ── Cache Twemoji ─────────────────────────────────────────────────────────────
 _TWEMOJI_CACHE = REPO_ROOT / "workspace" / ".cache" / "twemoji"
-_TWEMOJI_BASE  = "https://raw.githubusercontent.com/twitter/twemoji/master/assets/svg"
+_TWEMOJI_BASE = "https://raw.githubusercontent.com/twitter/twemoji/master/assets/svg"
 
 
 def _get_twemoji_svg(emoji_char: str) -> Path:
@@ -95,8 +94,8 @@ def render(
     video_width: int = 1080,
     video_height: int = 1920,
     blur_zone_height: int = 656,
-    blur_top_y: int = -1,      # -1 → utilise blur_zone_height (symétrique)
-    blur_bottom_y: int = -1,   # -1 → utilise video_height - blur_zone_height
+    blur_top_y: int = -1,  # -1 → utilise blur_zone_height (symétrique)
+    blur_bottom_y: int = -1,  # -1 → utilise video_height - blur_zone_height
     blur_sigma: int = 30,
     # Emojis
     emoji_enabled: bool = True,
@@ -109,9 +108,9 @@ def render(
     audio_codec: str = "aac",
     audio_bitrate: str = "192k",
     # Rendu conditionnel
-    burn_subtitles: bool = True,   # False → rendu propre sans ASS ni emojis
-    output_name: str = None,       # None → nommage automatique
-    duration_mode: str = "full",   # full → durée vidéo source, presenter → durée présentateur
+    burn_subtitles: bool = True,  # False → rendu propre sans ASS ni emojis
+    output_name: str = None,  # None → nommage automatique
+    duration_mode: str = "full",  # full → durée vidéo source, presenter → durée présentateur
 ) -> RenderResult:
     """
     Rendu final FFmpeg : recomposition vidéo + voix doublée + BGM + sous-titres + emojis.
@@ -142,10 +141,10 @@ def render(
     -------
     RenderResult avec chemin MP4 final + taille
     """
-    video_path            = Path(video_path).resolve()
-    dubbed_audio_path     = Path(dubbed_audio_path).resolve()
+    video_path = Path(video_path).resolve()
+    dubbed_audio_path = Path(dubbed_audio_path).resolve()
     background_audio_path = Path(background_audio_path).resolve()
-    subtitles_ass_path    = Path(subtitles_ass_path).resolve()
+    subtitles_ass_path = Path(subtitles_ass_path).resolve()
 
     paths_to_check = [video_path, dubbed_audio_path, background_audio_path]
     if burn_subtitles:
@@ -176,27 +175,31 @@ def render(
     else:
         center_h = video_height - 2 * blur_zone_height
         center_y = blur_zone_height
-    emoji_x  = (video_width - emoji_size) // 2
+    emoji_x = (video_width - emoji_size) // 2
 
     # ── Chargement des événements emoji ──────────────────────────────────────
     emoji_events = []
     if emoji_enabled and emojis_json_path and Path(emojis_json_path).exists():
-        with open(emojis_json_path, "r", encoding="utf-8") as f:
+        with open(emojis_json_path, encoding="utf-8") as f:
             raw_events = json.load(f)
         for ev in raw_events:
             try:
                 svg_path = _get_twemoji_svg(ev["emoji"])
-                emoji_events.append({
-                    "emoji":    ev["emoji"],
-                    "start":    ev["start"],
-                    "end":      ev["end"],
-                    "svg_path": svg_path,
-                })
+                emoji_events.append(
+                    {
+                        "emoji": ev["emoji"],
+                        "start": ev["start"],
+                        "end": ev["end"],
+                        "svg_path": svg_path,
+                    }
+                )
             except Exception as e:
                 print(f"[renderer]   ⚠️  emoji '{ev['emoji']}' ignoré : {e}")
 
     # ── Échappement du chemin ASS pour FFmpeg ─────────────────────────────────
-    ass_escaped = str(subtitles_ass_path).replace("\\", "\\\\").replace("'", "\\'").replace(":", "\\:")
+    ass_escaped = (
+        str(subtitles_ass_path).replace("\\", "\\\\").replace("'", "\\'").replace(":", "\\:")
+    )
 
     # ── Construction du filter_complex ───────────────────────────────────────
     #
@@ -210,7 +213,7 @@ def render(
         # Reconstruire le frame : extraire le centre, créer le fond flouté
         # split nécessaire car [clean] est utilisé deux fois (scale + overlay)
         f"[0:v]crop={video_width}:{center_h}:0:{center_y}[clean_raw]",
-        f"[clean_raw]split[clean1][clean2]",
+        "[clean_raw]split[clean1][clean2]",
         f"[clean1]scale={video_width}:{video_height}:flags=lanczos,gblur=sigma={blur_sigma},setsar=1[bg]",
         f"[bg][clean2]overlay=0:{center_y}[composite]",
         # Audio
@@ -228,7 +231,7 @@ def render(
         # en conservant l'aspect ratio, puis centrer horizontalement
         filter_parts += [
             f"[{presenter_idx}:v]scale=-2:{blur_zone_height}[pres_scaled]",
-            f"[composite][pres_scaled]overlay=(W-w)/2:0:shortest=1[with_presenter]",
+            "[composite][pres_scaled]overlay=(W-w)/2:0:shortest=1[with_presenter]",
         ]
         composite_label = "with_presenter"
     else:
@@ -240,17 +243,19 @@ def render(
         # Chaîne d'overlays emoji (SVG via librsvg → scale → overlay temporisé)
         prev_label = "subtitled"
         for i, ev in enumerate(emoji_events):
-            is_last  = (i == len(emoji_events) - 1)
-            out_lbl  = "vout" if is_last else f"emo{i}"
-            svg_idx  = 3 + i   # index de l'entrée FFmpeg (0=video, 1=voice, 2=bgm, 3+=svg)
+            is_last = i == len(emoji_events) - 1
+            out_lbl = "vout" if is_last else f"emo{i}"
+            svg_idx = 3 + i  # index de l'entrée FFmpeg (0=video, 1=voice, 2=bgm, 3+=svg)
             filter_parts += [
                 f"[{svg_idx}:v]scale={emoji_size}:{emoji_size}[esi{i}]",
-                (f"[{prev_label}][esi{i}]overlay="
-                 f"x={emoji_x}:y={emoji_y}:"
-                 f"enable='between(t,{ev['start']},{ev['end']})'[{out_lbl}]"),
+                (
+                    f"[{prev_label}][esi{i}]overlay="
+                    f"x={emoji_x}:y={emoji_y}:"
+                    f"enable='between(t,{ev['start']},{ev['end']})'[{out_lbl}]"
+                ),
             ]
             prev_label = out_lbl
-        video_out = prev_label   # "vout" si des emoji, "subtitled" sinon
+        video_out = prev_label  # "vout" si des emoji, "subtitled" sinon
     else:
         video_out = composite_label
 
@@ -258,9 +263,12 @@ def render(
 
     # ── Inputs FFmpeg ─────────────────────────────────────────────────────────
     inputs = [
-        "-i", str(video_path),
-        "-i", str(dubbed_audio_path),
-        "-i", str(background_audio_path),
+        "-i",
+        str(video_path),
+        "-i",
+        str(dubbed_audio_path),
+        "-i",
+        str(background_audio_path),
     ]
     if burn_subtitles:
         for ev in emoji_events:
@@ -283,32 +291,60 @@ def render(
     target_duration = 0
     if duration_mode == "presenter" and has_presenter:
         probe = subprocess.run(
-            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-             "-of", "default=noprint_wrappers=1:nokey=1", str(Path(presenter_video_path).resolve())],
-            capture_output=True, text=True,
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "default=noprint_wrappers=1:nokey=1",
+                str(Path(presenter_video_path).resolve()),
+            ],
+            capture_output=True,
+            text=True,
         )
         target_duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
         if target_duration > 0:
             print(f"  durée : {target_duration:.1f}s (limité au présentateur)")
     if target_duration <= 0:
         probe = subprocess.run(
-            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-             "-of", "default=noprint_wrappers=1:nokey=1", str(video_path)],
-            capture_output=True, text=True,
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "default=noprint_wrappers=1:nokey=1",
+                str(video_path),
+            ],
+            capture_output=True,
+            text=True,
         )
         target_duration = float(probe.stdout.strip()) if probe.returncode == 0 else 0
 
     cmd = (
         ["ffmpeg", "-y"]
         + inputs
-        + ["-filter_complex", filter_complex,
-           "-map", f"[{video_out}]",
-           "-map", "[aout]",
-           "-c:v", video_codec,
-           "-preset", preset,
-           "-crf", str(crf),
-           "-c:a", audio_codec,
-           "-b:a", audio_bitrate]
+        + [
+            "-filter_complex",
+            filter_complex,
+            "-map",
+            f"[{video_out}]",
+            "-map",
+            "[aout]",
+            "-c:v",
+            video_codec,
+            "-preset",
+            preset,
+            "-crf",
+            str(crf),
+            "-c:a",
+            audio_codec,
+            "-b:a",
+            audio_bitrate,
+        ]
         + (["-t", f"{target_duration:.2f}"] if target_duration > 0 else ["-shortest"])
         + [str(output_path)]
     )
@@ -325,18 +361,23 @@ def render(
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
+
 def main():
     parser = argparse.ArgumentParser(description="Brique 6 — Rendu final FFmpeg")
-    parser.add_argument("--video",      required=True)
-    parser.add_argument("--dubbed",     required=True,     help="WAV voix doublée")
-    parser.add_argument("--background", required=True,     help="WAV fond musical")
-    parser.add_argument("--subs",       required=True,     help="Fichier ASS sous-titres")
-    parser.add_argument("--emojis",     default="",        help="JSON événements emoji")
-    parser.add_argument("--presenter",  default="",        help="Vidéo présentateur (overlay zone haute)")
-    parser.add_argument("--duration-mode", default="full", choices=["full", "presenter"],
-                        help="full=durée vidéo source, presenter=limité à la durée du présentateur")
-    parser.add_argument("--job-id",     default=None)
-    parser.add_argument("--bgm-volume",   type=float, default=BGM_VOLUME)
+    parser.add_argument("--video", required=True)
+    parser.add_argument("--dubbed", required=True, help="WAV voix doublée")
+    parser.add_argument("--background", required=True, help="WAV fond musical")
+    parser.add_argument("--subs", required=True, help="Fichier ASS sous-titres")
+    parser.add_argument("--emojis", default="", help="JSON événements emoji")
+    parser.add_argument("--presenter", default="", help="Vidéo présentateur (overlay zone haute)")
+    parser.add_argument(
+        "--duration-mode",
+        default="full",
+        choices=["full", "presenter"],
+        help="full=durée vidéo source, presenter=limité à la durée du présentateur",
+    )
+    parser.add_argument("--job-id", default=None)
+    parser.add_argument("--bgm-volume", type=float, default=BGM_VOLUME)
     parser.add_argument("--voice-volume", type=float, default=VOICE_VOLUME)
     args = parser.parse_args()
 
@@ -344,8 +385,13 @@ def main():
     print(f"[renderer] Job ID : {job_id}")
 
     result = render(
-        args.video, args.dubbed, args.background, args.subs,
-        job_id, args.bgm_volume, args.voice_volume,
+        args.video,
+        args.dubbed,
+        args.background,
+        args.subs,
+        job_id,
+        args.bgm_volume,
+        args.voice_volume,
         emojis_json_path=args.emojis,
         presenter_video_path=args.presenter,
         duration_mode=args.duration_mode,

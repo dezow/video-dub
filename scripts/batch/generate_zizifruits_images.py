@@ -9,6 +9,7 @@ Usage:
 Seeds: A=42, B=500, C=700 (added to scene image_seed)
 Output: projects/fraise_vs_avocat/segments/s01eXX_C/line_NNN_speaker_A.png
 """
+
 import argparse
 import json
 import sys
@@ -55,7 +56,7 @@ def generate_episode(client: ComfyUIClient, ep: str, resume: bool = True):
 
         for variant, seed_offset in SEED_OFFSETS.items():
             seed = scene.get("image_seed", 1000) + seed_offset
-            filename = f"line_{i+1:03d}_{speaker}_{variant}"
+            filename = f"line_{i + 1:03d}_{speaker}_{variant}"
             output_path = seg_dir / f"{filename}.png"
 
             if resume and output_path.exists():
@@ -75,15 +76,15 @@ def generate_episode(client: ComfyUIClient, ep: str, resume: bool = True):
                 result = client.queue(flux_prompt, timeout=600)
                 client.extract_image(result, "8", output_path)
                 generated += 1
-                print(f"    [{i+1}/{len(scenes)}] {filename} ✓ (seed={seed})")
+                print(f"    [{i + 1}/{len(scenes)}] {filename} ✓ (seed={seed})")
 
             except TimeoutError:
                 failed += 1
-                print(f"    [{i+1}/{len(scenes)}] {filename} ✗ TIMEOUT")
+                print(f"    [{i + 1}/{len(scenes)}] {filename} ✗ TIMEOUT")
             except Exception as e:
                 failed += 1
                 err = str(e)[:100]
-                print(f"    [{i+1}/{len(scenes)}] {filename} ✗ {err}")
+                print(f"    [{i + 1}/{len(scenes)}] {filename} ✗ {err}")
                 # If ComfyUI crashed, wait and retry once
                 if "Connection" in err or "refused" in err:
                     print("    → ComfyUI may have crashed. Waiting 30s...")
@@ -99,10 +100,12 @@ def generate_episode(client: ComfyUIClient, ep: str, resume: bool = True):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--episode", type=str, default=None,
-                        help="Generate only this episode (e.g. '01')")
-    parser.add_argument("--no-resume", action="store_true",
-                        help="Regenerate ALL images (don't skip existing)")
+    parser.add_argument(
+        "--episode", type=str, default=None, help="Generate only this episode (e.g. '01')"
+    )
+    parser.add_argument(
+        "--no-resume", action="store_true", help="Regenerate ALL images (don't skip existing)"
+    )
     args = parser.parse_args()
 
     client = ComfyUIClient()
@@ -110,11 +113,10 @@ def main():
         print("ERROR: ComfyUI not running!")
         sys.exit(1)
 
-    episodes = [args.episode] if args.episode else \
-        ["01", "02", "03", "04", "05", "06", "07", "08"]
+    episodes = [args.episode] if args.episode else ["01", "02", "03", "04", "05", "06", "07", "08"]
     resume = not args.no_resume
 
-    print(f"=== Zizi Fruits Mega Fruits — Image Batch Generation ===")
+    print("=== Zizi Fruits Mega Fruits — Image Batch Generation ===")
     print(f"Episodes: {', '.join(episodes)}")
     print(f"Resume mode: {resume}")
     print(f"Seeds: A={SEED_OFFSETS['A']}, B={SEED_OFFSETS['B']}, C={SEED_OFFSETS['C']}")
@@ -139,9 +141,9 @@ def main():
         print()
 
     elapsed = time.time() - start_time
-    print(f"=== BATCH COMPLETE ===")
+    print("=== BATCH COMPLETE ===")
     print(f"Total: {total_gen} generated, {total_skip} skipped")
-    print(f"Time: {elapsed/3600:.1f}h")
+    print(f"Time: {elapsed / 3600:.1f}h")
 
 
 if __name__ == "__main__":
