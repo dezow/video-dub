@@ -1,0 +1,28 @@
+{
+  "project": "microlearning_youtube",
+  "_doc": "Final MP4 selection per episode for the YouTube channel. Voice variants generated: deep600 (variant 1), deep800 (variant 2), youtube500 (variant 3). 'selected' = the file to publish.",
+  "last_updated": "2026-05-09",
+  "episodes": {
+    "v02_dopamine": {
+      "selected": "v02_dopamine_youtube500.mp4",
+      "selected_voice": "youtube500",
+      "decided_at": "2026-05-09",
+      "rejected": {
+        "v02_dopamine_deep800.mp4": {
+          "reason": "Truncated at the start — first words 'Tu te ré…' missing, audible as '…veilles, t'as pas envie'. Root cause: blind TRIM_S=0.4 in clone_icl_all.py swallows real content when Qwen3 happens to start speaking before 400 ms. RMS profile of _chunk_deep800_1.wav confirms speech onset at 0.15 s, while youtube500/deep600 chunk_1 onsets are at 0.65/0.70 s (so the 0.4 s trim only ate the click+silence on those, hence they sound fine). Duration delta (deep800 247 s vs youtube500 272 s) is NOT evidence per se — voice refs have different speaking rates.",
+          "do_not_delete": true
+        }
+      },
+      "candidates": [
+        "v02_dopamine_deep600.mp4",
+        "v02_dopamine_deep800.mp4",
+        "v02_dopamine_youtube500.mp4"
+      ]
+    },
+    "v03_anxiete":         {"selected": null, "candidates": ["v03_anxiete_deep600.mp4", "v03_anxiete_deep800.mp4", "v03_anxiete_youtube500.mp4"]},
+    "v04_confiance":       {"selected": null, "candidates": ["v04_confiance_deep600.mp4", "v04_confiance_deep800.mp4", "v04_confiance_youtube500.mp4"]},
+    "v05_procrastination": {"selected": null, "candidates": ["v05_procrastination_deep600.mp4", "v05_procrastination_deep800.mp4", "v05_procrastination_youtube500.mp4"]},
+    "v06_sommeil":         {"selected": null, "candidates": ["v06_sommeil_deep600.mp4", "v06_sommeil_deep800.mp4", "v06_sommeil_youtube500.mp4"]},
+    "v07_memoire":         {"selected": null, "candidates": ["v07_memoire_deep600.mp4", "v07_memoire_deep800.mp4", "v07_memoire_youtube500.mp4"]}
+  }
+}

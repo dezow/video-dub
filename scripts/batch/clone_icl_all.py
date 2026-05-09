@@ -262,19 +262,46 @@ def process_episode(episode_name, script_path, force=False):
 
             chunk_paths.append(chunk_path)
 
-        # Trim 0.4s from start of each chunk (TTS attack artifact)
+        # Adaptive silence-onset trim per chunk (replaces blind 0.4 s trim that
+        # ate the first words on v02 deep800 — see audio_utils.trim_to_speech_onset).
+        # Lead is slightly larger on chunk 1 to avoid an abrupt episode start.
         import numpy as np
 
-        TRIM_S = 0.4
+        from shared.audio_utils import trim_to_speech_onset
+
+        # Tuning rationale:
+        # - SILENCE_THRESH_DB = -40 → above this is "speech-like" energy.
+        # - MAX_TRIM_S = 1.5 → some Qwen3 chunks pause >1 s before speech;
+        #   the safety floor is high so the detector can still find onset
+        #   (and bail out if it can't, leaving the chunk unmodified).
+        # - LEAD_FIRST_CHUNK_S = 0.15 → episode starts with a small natural
+        #   breath, not abruptly.
+        # - LEAD_OTHER_CHUNK_S = 0.25 → preserve a sentence-pause feeling
+        #   between concatenated chunks (the listener would expect a breath
+        #   between two consecutive sentences).
+        SILENCE_THRESH_DB = -40.0
+        MAX_TRIM_S = 1.5
+        LEAD_FIRST_CHUNK_S = 0.15
+        LEAD_OTHER_CHUNK_S = 0.25
+
         trimmed_chunks = []
-        for cp in chunk_paths:
+        trim_log: list[float] = []
+        for i, cp in enumerate(chunk_paths):
             data, sr = sf.read(str(cp))
-            trim_samples = int(TRIM_S * sr)
-            trimmed = data[trim_samples:]
+            lead = LEAD_FIRST_CHUNK_S if i == 0 else LEAD_OTHER_CHUNK_S
+            trimmed, applied = trim_to_speech_onset(
+                data, sr,
+                target_lead_s=lead,
+                max_trim_s=MAX_TRIM_S,
+                silence_thresh_db=SILENCE_THRESH_DB,
+            )
+            trim_log.append(round(applied, 3))
+            logger.info(
+                f"    chunk {i + 1}: trim {applied:.3f}s (lead={lead:.2f}s)"
+            )
             trimmed_chunks.append(trimmed)
 
-        # Concatenate trimmed chunks
-        logger.info(f"  Concatenating (trimmed {TRIM_S}s per chunk)...")
+        logger.info(f"  Concatenating (adaptive trim per chunk)...")
         full_data = np.concatenate(trimmed_chunks)
         sf.write(str(full_wav), full_data, sr)
         info = sf.info(str(full_wav))
@@ -301,7 +328,14 @@ def process_episode(episode_name, script_path, force=False):
             "temperature": 0.9,
             "repetition_penalty": 1.05,
             "language": "French",
-            "trim_per_chunk_s": 0.4,
+            "trim_method": "adaptive_silence_onset",
+            "trim_params": {
+                "silence_thresh_db": SILENCE_THRESH_DB,
+                "max_trim_s": MAX_TRIM_S,
+                "lead_first_chunk_s": LEAD_FIRST_CHUNK_S,
+                "lead_other_chunk_s": LEAD_OTHER_CHUNK_S,
+            },
+            "trim_applied_per_chunk_s": trim_log,
             "total_duration": round(info.duration, 2),
             "sample_rate": info.samplerate,
             "generated_at": datetime.now().isoformat(),
