@@ -10,20 +10,24 @@ Usage:
   python scripts/batch/generate_images_fe.py --episode v04_confiance --channel E --shots 20,25,28
   python scripts/batch/generate_images_fe.py --channel F  # all episodes
   python scripts/batch/generate_images_fe.py --dry-run --channel F
+  python scripts/batch/generate_images_fe.py --channel F --workers 1  # force sequential
 
-Requires: ComfyUI running on port 8188
+Requires: ComfyUI running on 8188 (single-GPU) or 8188+8189 (dual-GPU dispatch).
+With 2+ GPUs detected, the script auto-discovers both instances and dispatches
+shots round-robin across them (~2× throughput on long batches).
 """
 
 import json
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
-from shared.comfyui_client import ComfyUIClient
+from shared.comfyui_pool import ComfyUIPool, default_urls
 from shared.workflow_builder import Flux2PromptBuilder, Klein4BPromptBuilder
 
 PROJECTS = ROOT / "projects/microlearning_youtube"
@@ -93,6 +97,26 @@ def save_manifest(seg_dir, episode, channel, n_shots, conf):
     log(f"  Manifest saved: {path.name}")
 
 
+def _generate_one(pool, conf, seg_dir, sid, prompt, out_name):
+    """Build workflow, queue on pool, extract resulting PNG. Returns (sid, out_path, elapsed_s)."""
+    t0 = time.time()
+    wf = conf["builder"].image(
+        text=prompt,
+        width=conf["width"],
+        height=conf["height"],
+        seed=conf["seed"],
+        steps=conf["steps"],
+        cfg=conf["cfg"],
+        filename_prefix=out_name,
+    )
+    result = pool.queue(wf)
+    out_path = seg_dir / f"{out_name}.png"
+    # extract_image only reads the result dict + ROOT/comfyui/output, so any
+    # client instance works — pick the first.
+    pool._clients[0].extract_image(result, "8", out_path)
+    return sid, out_path, time.time() - t0
+
+
 def main():
     import argparse
 
@@ -102,6 +126,11 @@ def main():
     parser.add_argument("--shots", help="Comma-separated shot IDs (e.g. 20,25,28)")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true", help="Regenerate even if image exists")
+    parser.add_argument(
+        "--workers", type=int, default=0,
+        help="Concurrent workers (0 = match pool size = number of GPUs). "
+             "Use --workers 1 for sequential debug.",
+    )
     args = parser.parse_args()
 
     conf = CHANNEL_CONFIG[args.channel]
@@ -109,23 +138,32 @@ def main():
 
     episodes = {args.episode: EPISODES[args.episode]} if args.episode else EPISODES
 
-    client = ComfyUIClient()
-    if not args.dry_run and not client.is_running():
-        log("ERROR: ComfyUI not running. Start with: bash launch_comfyui.sh")
-        sys.exit(1)
+    pool = ComfyUIPool(default_urls())
+    n_workers = args.workers if args.workers > 0 else pool.size
+    n_workers = min(n_workers, pool.size)
 
-    # Free VRAM from any previously loaded model before switching
     if not args.dry_run:
-        client.free_memory()
-        log("VRAM freed — loading fresh model")
+        running = pool.running_urls()
+        if len(running) < pool.size:
+            log(f"ERROR: ComfyUI not running on all instances. "
+                f"Expected {pool.size}, found {len(running)}: {running}")
+            log("       Start with: bash launch_comfyui_dual.sh (dual) "
+                "or bash launch_comfyui.sh (single)")
+            sys.exit(1)
 
-    # Validate models
-    if not args.dry_run:
+        # Free VRAM on every instance before switching models
+        pool.free_memory()
+        log(f"VRAM freed on {pool.size} instance(s) — loading fresh model")
+
         missing = conf["builder"].validate_models()
         if missing:
             log(f"ERROR: Missing models: {', '.join(missing)}")
             sys.exit(1)
 
+        log(f"Pool: {pool.size} instance(s) {pool.urls}, workers={n_workers}")
+
+    # Counters are mutated only in the main thread (during `as_completed`
+    # iteration), so no lock is needed.
     total_gen = 0
     total_skip = 0
     total_err = 0
@@ -141,54 +179,51 @@ def main():
         log(f"{'=' * 60}")
 
         ep_gen = 0
+        # First pass: filter shots and decide what to generate
+        jobs = []
         for shot in shots:
             sid = shot["id"]
-
             if shot_filter and sid not in shot_filter:
                 continue
-
             prompt = shot.get(conf["prompt_field"], "")
             if not prompt:
                 log(f"  Shot {sid:03d}: SKIP (no {conf['prompt_field']})")
                 total_skip += 1
                 continue
-
             if not args.force and image_exists(seg_dir, sid, args.channel):
                 total_skip += 1
                 continue
-
             out_name = f"shot_{sid:02d}_flux_{args.channel}"
-
             if args.dry_run:
                 log(f"  Shot {sid:03d}: [DRY] {args.channel} ({len(prompt)} chars)")
                 total_gen += 1
                 ep_gen += 1
                 continue
+            jobs.append((sid, prompt, out_name))
 
-            log(f"  Shot {sid:03d}: generating {args.channel}...")
-            t0 = time.time()
-            try:
-                wf = conf["builder"].image(
-                    text=prompt,
-                    width=conf["width"],
-                    height=conf["height"],
-                    seed=conf["seed"],
-                    steps=conf["steps"],
-                    cfg=conf["cfg"],
-                    filename_prefix=out_name,
-                )
-                result = client.queue(wf)
-                out_path = seg_dir / f"{out_name}.png"
-                client.extract_image(result, "8", out_path)
-                elapsed = time.time() - t0
-                size_kb = out_path.stat().st_size // 1024
-                log(f"         -> {out_path.name} ({size_kb}K, {elapsed:.1f}s)")
-                total_gen += 1
-                ep_gen += 1
-            except Exception as e:
-                log(f"         ERROR: {e}")
-                total_err += 1
-                time.sleep(3)
+        # Second pass: dispatch jobs concurrently across the pool
+        if jobs and not args.dry_run:
+            with ThreadPoolExecutor(
+                max_workers=n_workers, thread_name_prefix="cfui"
+            ) as ex:
+                futures = {
+                    ex.submit(_generate_one, pool, conf, seg_dir, sid, prompt, out_name):
+                    sid for sid, prompt, out_name in jobs
+                }
+                for sid, _, _ in jobs:
+                    log(f"  Shot {sid:03d}: queued {args.channel}")
+                for fut in as_completed(futures):
+                    sid = futures[fut]
+                    try:
+                        sid_done, out_path, elapsed = fut.result()
+                        size_kb = out_path.stat().st_size // 1024
+                        log(f"  Shot {sid_done:03d}: -> {out_path.name} "
+                            f"({size_kb}K, {elapsed:.1f}s)")
+                        total_gen += 1
+                        ep_gen += 1
+                    except Exception as e:
+                        log(f"  Shot {sid:03d}: ERROR: {e}")
+                        total_err += 1
 
         if ep_gen > 0 and not args.dry_run:
             # Count ALL channel images on disk, not just this batch

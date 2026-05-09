@@ -58,10 +58,24 @@ nvidia-smi --query-gpu=index,name,memory.total,power.limit,
 - GPU 1 : Flux Dev E (fallback) sur shots déjà rejetés EN PARALLÈLE
 - Pas besoin d'attendre la review F complète avant de pré-générer E sur les candidats à risque
 
-### D. Modèles plus gros (futur)
-- LTX 2.3 ou variants pourraient faire >24 GB → sharding multi-GPU via `ComfyUI-MultiGPU` custom node
-- Whisper large-v3 + Demucs en parallèle pour pipeline LinkedIn 2-pass
-- Pas de besoin actuel — note pour plus tard
+### D. Modèles plus gros (futur — clarification)
+**Important** : 48 GB cumulés ≠ 48 GB par modèle. En **data parallel** (notre choix
+phase 5), chaque modèle doit toujours tenir sur **une seule carte (24 GB max)**.
+
+- **Modèles qui tiennent déjà sur 1× 3090 (24 GB)** et qu'on pourrait substituer
+  sans changer d'architecture :
+    - **HunyuanVideo 13B fp8** (~15 GB) — alternative LTX 2.3 plus polyvalente
+      t2v/i2v, qualité supérieure sur benchs publics. Lent (~3-5 min / 5 s vidéo).
+    - **Wan 2.2 14B fp8** (~16-20 GB) — déjà dans notre cache (`workspace/.cache/comfyui/diffusion_models/`),
+      jamais utilisé en prod. À évaluer comme concurrent LTX.
+    - **CogVideoX 5B/13B** — moins bon que Hunyuan/LTX.
+- **Modèles >24 GB** (ex. LLM 32B+, Flux 2 Dev fp16, futur LTX 13B+) :
+  nécessitent **VRAM splitting via `ComfyUI-MultiGPU`** custom node (text encoder
+  sur GPU 1, transformer sur GPU 0). Pénalité PCIe ×4 → lent. À éviter sauf besoin.
+- **Pas de "Klein 12B"** : Klein **est** la version distillée 4B. Le 12B équivalent
+  est **Flux 2 Dev**, déjà déployé comme channel E (fallback). Pas de gain à
+  basculer E par défaut (×13 plus lent pour qualité marginale).
+- **Whisper large-v3 + Demucs en parallèle** = vrai gain pipeline LinkedIn (data parallel TTS-amont).
 
 ### E. Coexistence Qwen3 + ComfyUI (vraie nouveauté)
 - Avant : `pkill comfyui` obligatoire avant TTS (16 GB partagés contestés)
@@ -119,31 +133,42 @@ wait
 - Avant : check que ComfyUI ne tourne pas → exit
 - Après : lit `gpu_config.pick_gpu_for("tts")` → set `CUDA_VISIBLE_DEVICES` env pour subprocess Qwen3 → ne tue plus ComfyUI
 
-### Phase 4 — Batch parallelization (HIGH IMPACT)
+### Phase 4 — Batch parallelization (HIGH IMPACT) — **LIVRÉE**
 
 `shared/comfyui_pool.py` (nouveau) :
-- `ComfyUIPool([url_a, url_b])` : pool de 2+ ComfyUIClient
-- `submit(prompt) → future` : dispatche au pool least-loaded
-- `wait_all()` : attend toutes les futures soumises
+- `ComfyUIPool([url_a, url_b])` : pool de N ComfyUIClient avec lock par client
+- `pool.queue(prompt)` : block jusqu'à client free → run → release back to pool
+- `default_urls()` : auto-discovery basé sur `len(available_gpus())` (1 GPU →
+  port 8188 ; 2+ GPUs → 8188 + 8189). Override env `COMFYUI_POOL_URLS`.
+- 10 tests unitaires couvrant concurrence, sérialisation per-client, release on exception.
 
-Updates `scripts/batch/generate_images_fe.py` (microlearning), `scripts/batch/generate_zizifruits_images.py` (fruits), équivalent bébé animaux :
-- Détecter `len(available_gpus())`
-- Si 1 GPU : pipeline existant (séquentiel)
-- Si 2+ GPU : utiliser ComfyUIPool, dispatcher la liste de shots
+Update `scripts/batch/generate_images_fe.py` :
+- `--workers N` (défaut = `pool.size`) — `--workers 1` force séquentiel.
+- 1ère passe : filtre des shots (skip existants/no-prompt). 2ème passe :
+  dispatch via `ThreadPoolExecutor` + `as_completed`.
+- Compteurs mutés en main thread uniquement (pas de race).
 
-### Phase 5 — Thermal watchdog (SAFETY NET)
+À porter ensuite (même pattern, copier-coller) :
+- `scripts/batch/generate_zizifruits_images.py` (V-C 73 imgs/ep × 8 eps)
+- Équivalent bébé animaux quand le projet redémarre.
 
-`shared/gpu_thermal_watchdog.py` (nouveau) :
-- Background thread polling temps toutes les 30s
-- Si temp > seuil → set un flag global lu par les batch loops
-- Logs CSV pour audit post-mortem
+### Phase 5 — Thermal watchdog (SAFETY NET) — **LIVRÉE**
 
-### Phase 6 — Modèles plus gros (FUTUR)
+`shared/gpu_thermal_log.py` (nouveau) :
+- `ThermalLogger(csv_path, interval_s, abort_temp)` : context manager
+  background thread, sample nvidia-smi → CSV + raise `GPUSelectionError` si abort.
+- CLI standalone : `python -m shared.gpu_thermal_log -o file.csv -i 5 -d 1800`.
+- 5 tests + smoke CLI vérifié sur la machine (47/54 °C idle, 8/24 W).
+- Refuse d'écrire hors `/media/adam/ssd1to/` (project rule).
 
-Pas pour maintenant. À investiguer si besoin :
-- ComfyUI-MultiGPU custom node pour sharding LTX
-- Versions FP16 de Klein/Flux2 (plus de VRAM, meilleure qualité éventuelle)
-- Whisper large-v3 fp16 batch sur GPU 1 pendant que Klein tourne sur GPU 0
+### Phase 6 — Modèles alternatifs single-card (FUTUR, pas urgent)
+
+À évaluer si qualité production l'exige (pas besoin actuel) :
+- **HunyuanVideo 13B fp8** (~15 GB) en alternative LTX 2.3 — qualité publique meilleure mais 3-5× plus lent.
+- **Wan 2.2 14B fp8** déjà cached, jamais testé en prod — concurrent LTX direct.
+- **Flux 2 Dev fp16** (>24 GB) → nécessite VRAM split, pénalité PCIe ×4, gain qualité marginal.
+- **Whisper large-v3 batch sur GPU 1** pendant Klein tourne sur GPU 0 = data parallel pipeline LinkedIn.
+- **LLMs >24 GB** (Qwen 3 32B, Llama 3.3 70B Q4) : possibles via VRAM split mais use-case projet flou (NLLB et Whisper restent meilleurs sur leurs niches).
 
 ## 6. Bilan attendu par projet
 
