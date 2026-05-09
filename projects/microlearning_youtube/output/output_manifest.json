@@ -2,20 +2,28 @@
   "project": "microlearning_youtube",
   "_doc": "Final MP4 selection per episode for the YouTube channel. Voice variants generated: deep600 (variant 1), deep800 (variant 2), youtube500 (variant 3). 'selected' = the file to publish.",
   "last_updated": "2026-05-09",
+  "voice_status": {
+    "deep600":    "candidate",
+    "deep800":    "rejected_stylistic — user dislikes this voice timbre regardless of trim correctness",
+    "youtube500": "candidate"
+  },
   "episodes": {
     "v02_dopamine": {
       "selected": "v02_dopamine_youtube500.mp4",
       "selected_voice": "youtube500",
       "decided_at": "2026-05-09",
+      "notes": [
+        "Adaptive-trim retrim of deep800 was demonstrated on this episode 2026-05-09: full_voice_deep800_pretrim_v1.wav + voice_timings_deep800_pretrim_v1.json + v02_dopamine_deep800_pretrim_v1.mp4 archived as the buggy version; the current v02_dopamine_deep800.mp4 is the corrected adaptive-trim build (250.02 s, first energy at 0.150 s, 'Tu te réveilles' intact). User declined to propagate to v03-v07 because the deep800 voice timbre is rejected stylistically anyway."
+      ],
       "rejected": {
-        "v02_dopamine_deep800.mp4": {
-          "reason": "Truncated at the start — first words 'Tu te ré…' missing, audible as '…veilles, t'as pas envie'. Root cause: blind TRIM_S=0.4 in clone_icl_all.py swallows real content when Qwen3 happens to start speaking before 400 ms. RMS profile of _chunk_deep800_1.wav confirms speech onset at 0.15 s, while youtube500/deep600 chunk_1 onsets are at 0.65/0.70 s (so the 0.4 s trim only ate the click+silence on those, hence they sound fine). Duration delta (deep800 247 s vs youtube500 272 s) is NOT evidence per se — voice refs have different speaking rates.",
+        "deep800 (voice)": {
+          "reason_initial": "Truncated at the start — '…veilles, t'as pas envie' instead of 'Tu te réveilles, t'as pas envie'. Root cause: blind TRIM_S=0.4 in clone_icl_all.py swallowing real content when Qwen3 happens to start speaking before 400 ms (RMS profile of _chunk_deep800_1.wav: speech onset at 0.15 s vs 0.65-0.70 s for youtube500/deep600). Duration delta is NOT evidence per se — voice refs have different speaking rates.",
+          "reason_final": "Voice timbre rejected by user stylistically — won't be used regardless of the trim fix.",
           "do_not_delete": true
         }
       },
       "candidates": [
         "v02_dopamine_deep600.mp4",
-        "v02_dopamine_deep800.mp4",
         "v02_dopamine_youtube500.mp4"
       ]
     },

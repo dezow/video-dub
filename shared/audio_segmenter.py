@@ -458,6 +458,11 @@ def segment_narration_chunked(
     shots: list[dict],
     trim_s: float = 0.4,
     language: str = "fr",
+    trim_method: str = "blind",
+    adaptive_lead_first_s: float = 0.15,
+    adaptive_lead_other_s: float = 0.25,
+    adaptive_max_trim_s: float = 1.5,
+    adaptive_thresh_db: float = -40.0,
 ) -> list[ShotTiming]:
     """Segment narration using individual chunk files for accurate per-shot timing.
 
@@ -473,8 +478,17 @@ def segment_narration_chunked(
         chunk_dir: Directory containing _chunk_{voice}_{i}.wav files
         voice_name: Voice identifier (e.g. "deep600")
         shots: Full list of shot dicts from script
-        trim_s: Seconds trimmed from start of each chunk (TTS attack artifact)
+        trim_s: Seconds trimmed from start of each chunk (used when
+            ``trim_method=="blind"``). Must match the value baked into
+            ``full_voice_<voice>.wav``.
         language: Language code for Whisper
+        trim_method: ``"blind"`` for legacy uniform trim, ``"adaptive"`` to
+            apply silence-onset detection per chunk (must match the method
+            used to build ``full_voice_<voice>.wav`` — see clone_icl_all.py).
+        adaptive_lead_first_s, adaptive_lead_other_s, adaptive_max_trim_s,
+        adaptive_thresh_db: pass-through to ``trim_to_speech_onset`` when
+            ``trim_method=="adaptive"`` — keep these in sync with the values
+            in clone_icl_all.py so timings match the audio.
 
     Returns:
         List of ShotTiming with accurate global timestamps
@@ -506,8 +520,22 @@ def segment_narration_chunked(
         end = (i + 1) * chunk_size if i < n_chunks - 1 else len(shots)
         ranges.append((start, end))
 
+    if trim_method == "adaptive":
+        from shared.audio_utils import trim_to_speech_onset
+        trim_label = (
+            f"adaptive (thresh={adaptive_thresh_db}dB, "
+            f"max={adaptive_max_trim_s}s, "
+            f"lead1={adaptive_lead_first_s}s, leadN={adaptive_lead_other_s}s)"
+        )
+    elif trim_method == "blind":
+        trim_label = f"blind {trim_s}s"
+    else:
+        raise ValueError(f"trim_method must be 'blind' or 'adaptive', got {trim_method!r}")
+
     print(
-        f"  Chunked segmentation: {n_chunks} chunks, {len(shots)} shots, trim={trim_s}s", flush=True
+        f"  Chunked segmentation: {n_chunks} chunks, {len(shots)} shots, "
+        f"trim={trim_label}",
+        flush=True,
     )
 
     # Load Whisper model once for all chunks
@@ -529,8 +557,17 @@ def segment_narration_chunked(
 
         # Read chunk, trim, write temp for Whisper
         data, sr = sf.read(str(chunk_file))
-        trim_samples = int(trim_s * sr)
-        trimmed_data = data[trim_samples:]
+        if trim_method == "adaptive":
+            lead = adaptive_lead_first_s if chunk_idx == 0 else adaptive_lead_other_s
+            trimmed_data, _applied = trim_to_speech_onset(
+                data, sr,
+                target_lead_s=lead,
+                max_trim_s=adaptive_max_trim_s,
+                silence_thresh_db=adaptive_thresh_db,
+            )
+        else:
+            trim_samples = int(trim_s * sr)
+            trimmed_data = data[trim_samples:]
         trimmed_duration = len(trimmed_data) / sr
 
         tmp_path = chunk_dir / f"_tmp_trimmed_{voice_name}.wav"
@@ -613,6 +650,17 @@ def segment_narration_chunked(
         "voice_name": voice_name,
         "language": language,
         "method": "chunked_whisper_punctuation_v2",
+        "trim_method": trim_method,
+        "trim_params": (
+            {
+                "silence_thresh_db": adaptive_thresh_db,
+                "max_trim_s": adaptive_max_trim_s,
+                "lead_first_chunk_s": adaptive_lead_first_s,
+                "lead_other_chunk_s": adaptive_lead_other_s,
+            }
+            if trim_method == "adaptive"
+            else {"trim_s": trim_s}
+        ),
         "n_chunks": n_chunks,
         "total_duration": round(cumulative_offset, 3),
         "shots": [asdict(t) for t in all_timings],

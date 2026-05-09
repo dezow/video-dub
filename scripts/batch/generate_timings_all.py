@@ -41,6 +41,12 @@ def main():
     parser.add_argument("--voice", help="Single voice (e.g. deep800)")
     parser.add_argument("--dry-run", action="store_true", help="Show plan without generating")
     parser.add_argument("--force", action="store_true", help="Regenerate even if timings exist")
+    parser.add_argument(
+        "--trim-method", choices=["blind", "adaptive"], default="adaptive",
+        help="Trim method to apply per chunk before Whisper. Must match how "
+             "full_voice_<voice>.wav was concatenated. Default: adaptive "
+             "(matches clone_icl_all.py since 2026-05-09).",
+    )
     args = parser.parse_args()
 
     episodes = {args.episode: EPISODES[args.episode]} if args.episode else EPISODES
@@ -92,8 +98,9 @@ def main():
             chunk_dir=str(seg_dir),
             voice_name=voice,
             shots=shots,
-            trim_s=0.4,
+            trim_s=0.4,                  # only used if trim_method="blind"
             language="fr",
+            trim_method=args.trim_method,
         )
 
     print(f"\n{'=' * 60}")
