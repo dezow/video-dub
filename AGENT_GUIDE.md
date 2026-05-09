@@ -17,11 +17,18 @@
 
 | | |
 |---|---|
-| GPU | RTX 3090 24 GB VRAM (CUDA 12.4) |
+| GPU | **2× RTX 3090 24 GB** (dual-GPU default depuis 2026-05-07). GPU 0 = bottom (PCIe ×16, cooler), GPU 1 = top (PCIe ×4, +13 °C). Power-cap 260 W chacun. CUDA 12.4 |
 | RAM | 64 GB |
 | OS | Ubuntu 22.04 |
 | Storage | SSD `/media/adam/ssd1to/` — **toutes les sorties vont ici, jamais sur `/tmp` ni `/home`** |
 | Disk free | ≥ 200 GB pour la cache modèles + outputs |
+
+**GPU dispatch** : `shared/gpu_config.pick_gpu_for(job)` choisit le GPU (config-driven). Voir `BILAN_DUAL_GPU.md`.
+- ComfyUI image / LTX → GPU 0 par défaut
+- Qwen3 TTS → GPU 1 par défaut (coexistence avec ComfyUI sur GPU 0 = OK avec 2 GPUs)
+- Whisper → GPU 1 par défaut
+- Override par env : `GPU_PREFER_FOR_TTS=0`, etc.
+- Thermal floor : `GPU_TEMP_THROTTLE=80 °C`, `GPU_TEMP_ABORT=88 °C` (overridables)
 
 ### 1.2 Repo + venvs
 
@@ -459,20 +466,27 @@ Indexing CRITIQUE : `tracking.lines[N]` = shot N+1 sur disque (0-indexed vs 1-in
 
 ---
 
-## 6. GPU exclusivity — la règle qui vous éclatera
+## 6. GPU dispatch — règles dual-3090 (depuis 2026-05-07)
 
-UN SEUL job GPU à la fois sur RTX 3090 24 GB. Cohabitation = OOM ou corruption silencieuse.
+**2 GPUs disponibles** → coexistence Qwen3 + ComfyUI = OK (TTS auto-pinné GPU 1, ComfyUI GPU 0).
+**1 GPU seulement** → ancienne règle d'exclusivité (kill ComfyUI avant TTS).
+
+`scripts/batch/clone_icl_all.py` détecte automatiquement le nombre de GPUs et adapte. Voir `BILAN_DUAL_GPU.md` pour les seuils thermiques + stratégies de batch parallèle.
 
 ```bash
-# Pattern correct
-pkill -f "comfyui/main.py"; sleep 2  # avant TTS
+# Dual-GPU pattern (default depuis 2026-05-07)
+bash launch_comfyui_dual.sh &              # 2 instances ports 8188 + 8189
+source .venv_qwen_tts/bin/activate
+# Qwen3 auto-pin GPU 1 via shared.gpu_config.cuda_visible_devices_for("tts")
+python scripts/batch/clone_icl_all.py --episode v02_dopamine
+# ComfyUI sur GPU 0 reste actif pendant le TTS — pas besoin de kill
+
+# Single-GPU fallback (toujours dispo si 1 carte connectée)
+pkill -f "comfyui/main.py"; sleep 2
 source .venv_qwen_tts/bin/activate
 python scripts/batch/clone_icl_all.py --episode ...
 deactivate
-
-# Avant ComfyUI, vérifier que TTS est terminé
-nvidia-smi --query-gpu=memory.used --format=csv,noheader
-# Doit être < 1 GB
+nvidia-smi --query-gpu=memory.used --format=csv,noheader  # < 1 GB
 bash launch_comfyui.sh &
 ```
 

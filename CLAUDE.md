@@ -6,7 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Multi-project content production pipeline. Four project types: episode-based dialogue videos (bebe_animaux, fraise_vs_avocat), LinkedIn talking selfies, and YouTube micro-learning. Unified viewer for all project types.
 
-**Target hardware:** RTX 3090 24 GB, CUDA 12.4, Ubuntu 22.04, 64 GB RAM.
+**Target hardware (since 2026-05-07):** **2× RTX 3090 24 GB** (dual-GPU default). CUDA 12.4, Ubuntu 22.04, 64 GB RAM.
+
+- **GPU 0** (bottom card, PCIe 4.0 × 16, idle ~47 °C) = primary workhorse for ComfyUI / LTX / heavy image gen.
+- **GPU 1** (top card, PCIe 4.0 × 4, idle ~60 °C — sandwich position runs ~13 °C hotter) = secondary for Qwen3 TTS, Whisper, parallel batch halves.
+- Both power-capped at **260 W** (vs 350/370 W default) — keep this conservative until thermal is observed under sustained load.
+- **Use `shared/gpu_config.py` for dispatch** — `pick_gpu_for("comfyui"/"tts"/"whisper")` handles defaults + busy/hot fallback. Override via `GPU_PREFER_FOR_<JOB>` env.
+- **Dual launcher** : `bash launch_comfyui_dual.sh` spawns 2 instances (port 8188 GPU 0, port 8189 GPU 1). Single-GPU still available via `launch_comfyui.sh`.
+- **Coexistence Qwen3 + ComfyUI** : with 2 GPUs the "kill ComfyUI before TTS" rule is relaxed — Qwen3 auto-pins to GPU 1 via `cuda_visible_devices_for("tts")`. Single-GPU setups keep the old exclusion.
+- **Thermal floor** : `GPU_TEMP_THROTTLE=80 °C`, `GPU_TEMP_ABORT=88 °C` (configurable via env). The dispatcher avoids hot GPUs automatically.
+- See `BILAN_DUAL_GPU.md` for the full assessment + per-project gain estimates.
 
 ## Key Architecture Principles
 
@@ -154,7 +163,7 @@ ALL models in `workspace/.cache/`:
 - **Viewer must auto-discover** — no manual path patching. If a new file exists, the viewer finds it.
 - **No text in image prompts** — text/labels/words are ALWAYS hallucinated by Flux/Klein. Digits (1, 2, 3) are OK.
 - **No clocks in image prompts** — clock hands are always hallucinated. Use hourglasses or calendars instead.
-- **GPU exclusivity** — never launch GPU tasks (TTS, ComfyUI) in background without explicit permission. Kill ComfyUI before TTS, and vice versa.
+- **GPU dispatch (dual-3090 since 2026-05-07)** — never launch heavy GPU tasks in background without explicit permission. With 2 GPUs, Qwen3 TTS and ComfyUI can coexist (TTS auto-pinned to GPU 1, ComfyUI on GPU 0). With 1 GPU, the old exclusion still applies (kill ComfyUI before TTS, and vice versa). Always go through `shared/gpu_config.pick_gpu_for(job)`.
 - **NEVER generate assets outside the pipeline** — ALL image generation MUST go through `generate_images_fe.py`, ALL audio through `clone_icl_all.py`. NEVER call ComfyUI API or TTS subprocess directly without updating the corresponding manifest. The manifest `n_shots` MUST equal the actual file count on disk, not just the batch count.
 - **ALWAYS dry-run before GPU** — NEVER launch Flux or LTX without first running a dry-run that validates: (1) each shot uses the correct image, (2) each prompt matches the current script, (3) image character matches the speaker. A dry-run costs ZERO. A failed batch costs HOURS.
 

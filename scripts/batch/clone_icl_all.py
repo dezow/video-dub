@@ -117,7 +117,22 @@ def clone_icl_chunk(text, ref_audio, ref_text, output, seed=-1):
     ]
     if seed >= 0:
         cmd.extend(["--seed", str(seed)])
-    result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT), timeout=600)
+
+    # Dual-GPU pinning (since 2026-05-07): when 2+ GPUs are available, prefer
+    # the one designated for "tts" by shared.gpu_config (default GPU 1, the
+    # warmer top card — image gen on GPU 0 stays the workhorse). On single-GPU
+    # setups this falls back to GPU 0 transparently.
+    env = os.environ.copy()
+    try:
+        from shared.gpu_config import cuda_visible_devices_for
+
+        env["CUDA_VISIBLE_DEVICES"] = cuda_visible_devices_for("tts")
+    except Exception:  # noqa: BLE001 — gpu_config optional, non-blocking
+        pass
+
+    result = subprocess.run(
+        cmd, capture_output=True, text=True, cwd=str(ROOT), timeout=600, env=env
+    )
     if result.returncode != 0:
         raise RuntimeError(f"Clone failed: {result.stderr[-500:]}")
 
@@ -314,14 +329,26 @@ def main():
     )
     args = parser.parse_args()
 
-    # Check ComfyUI
+    # Check ComfyUI coexistence:
+    #   - 1 GPU available → ComfyUI must NOT be running (shared VRAM, no coexistence)
+    #   - 2+ GPUs available → coexistence OK (Qwen3 pinned to GPU "tts" via
+    #     CUDA_VISIBLE_DEVICES, ComfyUI typically on GPU 0). See BILAN_DUAL_GPU.md.
     try:
-        r = subprocess.run(["pgrep", "-f", "comfyui/main.py"], capture_output=True, text=True)
-        if r.stdout.strip():
-            logger.error("ComfyUI running — kill it first")
-            sys.exit(1)
-    except Exception:
-        pass
+        from shared.gpu_config import available_gpus
+
+        n_gpus = len(available_gpus())
+    except Exception:  # noqa: BLE001
+        n_gpus = 1
+    if n_gpus >= 2:
+        logger.info(f"[gpu_config] {n_gpus} GPUs detected — ComfyUI coexistence allowed")
+    else:
+        try:
+            r = subprocess.run(["pgrep", "-f", "comfyui/main.py"], capture_output=True, text=True)
+            if r.stdout.strip():
+                logger.error("ComfyUI running — kill it first (single-GPU setup)")
+                sys.exit(1)
+        except Exception:  # noqa: BLE001
+            pass
 
     if args.episode:
         if args.episode not in EPISODES:
