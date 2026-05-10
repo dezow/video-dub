@@ -36,6 +36,9 @@ workspace/
 
 # MP4: all ignored (regenerable from images + audio)
 *.mp4
+# Exception: list-card MP4s (small, ~50-200 KB each, animated section transitions)
+!**/list_cards/*.mp4
+!**/list_cards_smoke/*.mp4
 
 # PNG/JPG: track everywhere (images are core production assets)
 # They are small enough (~250KB each) to version

@@ -3140,6 +3140,25 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self._send_html(html)
             else:
                 self._send_html("<h1>Missing project parameter</h1>")
+        elif parsed.path == "/list_cards":
+            params = parse_qs(parsed.query)
+            project = params.get("project", [""])[0]
+            episode = params.get("episode", [""])[0] or None
+            if project:
+                from viewer.pages.list_cards import generate_list_cards_page
+                html = generate_list_cards_page(project, episode)
+                self._send_html(html)
+            else:
+                self._send_html("<h1>Missing project parameter</h1>")
+        elif parsed.path == "/thumbnails/compare":
+            params = parse_qs(parsed.query)
+            project = params.get("project", [""])[0]
+            if project:
+                from viewer.pages.thumbnails_compare import generate_thumbnails_compare_page
+                html = generate_thumbnails_compare_page(project)
+                self._send_html(html)
+            else:
+                self._send_html("<h1>Missing project parameter</h1>")
         elif parsed.path == "/sosie/compare":
             params = parse_qs(parsed.query)
             project = params.get("project", [""])[0]

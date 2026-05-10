@@ -1,0 +1,36 @@
+{
+  "name": "technique_2",
+  "spec": {
+    "text": "Technique numéro deux : les micro-victoires.",
+    "pattern": "grid",
+    "accent_color": "#FF6A00",
+    "bg_color": "#131312",
+    "line_color": "#262626",
+    "text_color": "#FFFFFF",
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "duration_s": 2.5,
+    "pattern_period_px": 80,
+    "pattern_speed_px_per_loop": 80,
+    "pattern_angle_deg": 0.0,
+    "text_font_path": null,
+    "text_max_width_pct": 0.78,
+    "text_max_height_pct": 0.45,
+    "text_padding_px": [
+      28,
+      14
+    ],
+    "text_band_radius_px": 12,
+    "text_letter_spacing_pct": 0.0,
+    "line_gap_pct": 0.18,
+    "seed": 0
+  },
+  "outputs": {
+    "poster": "technique_2_poster.png",
+    "video": "technique_2.mp4"
+  },
+  "renderer_version": 1
+}
