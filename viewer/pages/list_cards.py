@@ -79,11 +79,16 @@ _CSS = """
 :root {
   --bg: #0f0f0f; --surface: #1a1a1a; --border: #2a2a2a;
   --text: #f0f0f0; --text-2: #999; --accent: #FF6A00;
+  --thumb-w: 480px;
 }
+body[data-zoom="s"]  { --thumb-w: 320px; }
+body[data-zoom="m"]  { --thumb-w: 480px; }
+body[data-zoom="l"]  { --thumb-w: 640px; }
+body[data-zoom="xl"] { --thumb-w: 880px; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: 'Roboto','Inter',sans-serif;
-  background: var(--bg); color: var(--text); padding: 24px;
+  background: var(--bg); color: var(--text); padding: 16px 24px;
 }
 .lc-topbar { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
 .lc-topbar h1 { font-size: 20px; font-weight: 700; }
@@ -115,9 +120,17 @@ body {
 .lc-tab.active { background: var(--accent); color: #000; font-weight: 600; border-color: var(--accent); }
 .lc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--thumb-w), 1fr));
   gap: 20px;
 }
+.lc-zoom-label { font-size: 11px; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.05em; }
+.lc-zoom-btn {
+  font-family: inherit; font-size: 12px; font-weight: 600;
+  padding: 4px 10px; min-width: 36px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); cursor: pointer; border-radius: 6px;
+}
+.lc-zoom-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
 .lc-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
   overflow: hidden;
@@ -206,7 +219,7 @@ def generate_list_cards_page(project: str, episode: str | None = None) -> str:
 <title>List cards — {_esc(project)}</title>
 <style>{_CSS}</style>
 </head>
-<body>
+<body data-zoom="m">
   <nav class="lc-topnav">
     <span class="lc-topnav-brand">▶ Storyboard Viewer</span>
     <a href="/">📋 Index</a>
@@ -215,12 +228,36 @@ def generate_list_cards_page(project: str, episode: str | None = None) -> str:
     <a href="/list_cards?project={_esc(project)}" class="active">🃏 list cards</a>
     <a href="/scenes?project={_esc(project)}">🎬 scenes</a>
     <a href="/thumbnails/compare?project={_esc(project)}">🖼️ thumbs compare</a>
+    <span class="lc-topnav-sep">·</span>
+    <span class="lc-zoom-label">zoom :</span>
+    <button class="lc-zoom-btn" data-zoom="s">S</button>
+    <button class="lc-zoom-btn active" data-zoom="m">M</button>
+    <button class="lc-zoom-btn" data-zoom="l">L</button>
+    <button class="lc-zoom-btn" data-zoom="xl">XL</button>
   </nav>
   <header class="lc-topbar">
     <h1>List cards · {_esc(project)}</h1>
   </header>
   <nav class="lc-tabs">{tabs}</nav>
   {cards_html}
+  <script>
+    document.querySelectorAll('.lc-zoom-btn').forEach(btn => {{
+      btn.addEventListener('click', () => {{
+        document.body.dataset.zoom = btn.dataset.zoom;
+        document.querySelectorAll('.lc-zoom-btn').forEach(b =>
+          b.classList.toggle('active', b === btn));
+        try {{ localStorage.setItem('lc-zoom', btn.dataset.zoom); }} catch (e) {{}}
+      }});
+    }});
+    try {{
+      const saved = localStorage.getItem('lc-zoom');
+      if (saved) {{
+        document.body.dataset.zoom = saved;
+        document.querySelectorAll('.lc-zoom-btn').forEach(b =>
+          b.classList.toggle('active', b.dataset.zoom === saved));
+      }}
+    }} catch (e) {{}}
+  </script>
 </body>
 </html>
 """

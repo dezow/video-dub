@@ -129,7 +129,7 @@ def _extract_list_cards(script: dict) -> list[dict]:
 def _build_spec(text: str, *, pattern: str = "drift_dots",
                 accent: str = "#FF6A00",
                 bg: str = "#131312",
-                line: str = "#262626",
+                line: str = "#3a3a3a",            # lighter than before (#262626 → #3a3a3a)
                 text_color: str = "#FFFFFF",
                 size: tuple[int, int] = (1920, 1080),
                 duration_s: float = 8.0,           # slow + calm by default

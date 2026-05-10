@@ -53,6 +53,21 @@ DEFAULT_LAYOUT_CYCLE = [
     "text_below",
 ]
 
+# Transition rotation : alternate enter/exit pairs across consecutive shots
+# so the video doesn't feel mechanical (always the same fade-slide-up).
+# Each entry is (enter_transition, exit_transition).
+# Pattern : the dominant fade_slide_up is anchor, punctuated with variations.
+DEFAULT_TRANSITION_CYCLE = [
+    ("fade_slide_up",   "fade_slide_up"),    # SMM signature (50% of shots)
+    ("fade_slide_up",   "fade_slide_up"),
+    ("fade",            "fade"),             # pure fade for emphasis
+    ("fade_slide_up",   "fade_slide_up"),
+    ("scale",           "fade"),             # zoom-in entry, fade-out exit
+    ("fade_slide_up",   "fade_slide_up"),
+    ("slide_left",      "slide_right"),      # horizontal punctuation
+    ("fade_slide_down", "fade_slide_up"),    # rare reverse direction
+]
+
 
 def _pick_image(seg_dir: Path, shot_id: int) -> Path | None:
     """Find the best available image variant for this shot.
@@ -94,8 +109,10 @@ def main() -> int:
                    help="Render only the first N shots (0 = all)")
     p.add_argument("--layout", default=None,
                    help="Force one layout (default = cycle through preset)")
-    p.add_argument("--enter-transition", default="fade_slide_up")
-    p.add_argument("--exit-transition", default="fade_slide_up")
+    p.add_argument("--enter-transition", default=None,
+                   help="Force enter transition (default = cycle through preset)")
+    p.add_argument("--exit-transition", default=None,
+                   help="Force exit transition (default = cycle through preset)")
     p.add_argument("--bg", default="#FFFFFF")
     p.add_argument("--text-color", default="#0F0F0F")
     p.add_argument("--accent", default="#FF6A00")
@@ -141,16 +158,21 @@ def main() -> int:
             print(f"  ⚠ shot {sid}: no image found, skipping")
             continue
         layout = args.layout or DEFAULT_LAYOUT_CYCLE[i % len(DEFAULT_LAYOUT_CYCLE)]
+        if args.enter_transition or args.exit_transition:
+            enter_t = args.enter_transition or "fade_slide_up"
+            exit_t = args.exit_transition or "fade_slide_up"
+        else:
+            enter_t, exit_t = DEFAULT_TRANSITION_CYCLE[i % len(DEFAULT_TRANSITION_CYCLE)]
         duration = _shot_duration_s(timings_path, sid)
         spec = SceneSpec(
             text=text, image_path=str(img_path), layout=layout,
             duration_s=duration, fps=args.fps, size=(w, h),
             bg_color=args.bg, text_color=args.text_color,
             accent_color=args.accent,
-            enter_transition=args.enter_transition,
-            exit_transition=args.exit_transition,
+            enter_transition=enter_t,
+            exit_transition=exit_t,
         )
-        name = f"shot_{sid:03d}_{layout}"
+        name = f"shot_{sid:03d}_{layout}_{enter_t}"
         paths = render_scene(spec, out_dir, name=name)
         n_done += 1
         print(f"  ✓ shot {sid:>3}  {layout:<22}  {duration:.1f}s  "

@@ -112,7 +112,7 @@ class ListCardSpec:
 
 def _draw_grid(draw: ImageDraw.ImageDraw, size: tuple[int, int],
                period: int, line_color: tuple[int, int, int],
-               offset_x: float, offset_y: float, line_width: int = 2) -> None:
+               offset_x: float, offset_y: float, line_width: int = 4) -> None:
     W, H = size
     # Vertical lines
     x = -period + (offset_x % period)
@@ -128,7 +128,7 @@ def _draw_grid(draw: ImageDraw.ImageDraw, size: tuple[int, int],
 
 def _draw_dots(draw: ImageDraw.ImageDraw, size: tuple[int, int],
                period: int, line_color: tuple[int, int, int],
-               offset_x: float, offset_y: float, dot_radius: int = 3) -> None:
+               offset_x: float, offset_y: float, dot_radius: int = 8) -> None:
     W, H = size
     y = -period + (offset_y % period)
     while y < H + period:
@@ -145,7 +145,7 @@ def _draw_dots(draw: ImageDraw.ImageDraw, size: tuple[int, int],
 
 def _draw_diagonal(draw: ImageDraw.ImageDraw, size: tuple[int, int],
                    period: int, line_color: tuple[int, int, int],
-                   offset_x: float, offset_y: float, line_width: int = 2) -> None:
+                   offset_x: float, offset_y: float, line_width: int = 4) -> None:
     W, H = size
     # Diagonals go from top-left to bottom-right ; sliding shifts them sideways
     diag_period = period * math.sqrt(2)
@@ -163,7 +163,7 @@ def _draw_diagonal(draw: ImageDraw.ImageDraw, size: tuple[int, int],
 
 def _draw_hexagons(draw: ImageDraw.ImageDraw, size: tuple[int, int],
                    period: int, line_color: tuple[int, int, int],
-                   offset_x: float, offset_y: float, line_width: int = 2) -> None:
+                   offset_x: float, offset_y: float, line_width: int = 4) -> None:
     """Honeycomb pattern. period = side length × 2 roughly."""
     W, H = size
     side = period / 2
@@ -190,7 +190,7 @@ def _draw_hexagons(draw: ImageDraw.ImageDraw, size: tuple[int, int],
 
 def _draw_waves(draw: ImageDraw.ImageDraw, size: tuple[int, int],
                 period: int, line_color: tuple[int, int, int],
-                offset_x: float, offset_y: float, line_width: int = 2) -> None:
+                offset_x: float, offset_y: float, line_width: int = 4) -> None:
     W, H = size
     amplitude = period / 4
     wavelen = period * 2
@@ -207,8 +207,8 @@ def _draw_waves(draw: ImageDraw.ImageDraw, size: tuple[int, int],
 
 def _draw_crosses(draw: ImageDraw.ImageDraw, size: tuple[int, int],
                   period: int, line_color: tuple[int, int, int],
-                  offset_x: float, offset_y: float, arm_len: int = 8,
-                  line_width: int = 2) -> None:
+                  offset_x: float, offset_y: float, arm_len: int = 14,
+                  line_width: int = 4) -> None:
     W, H = size
     y = -period + (offset_y % period)
     while y < H + period:
@@ -228,7 +228,7 @@ def _draw_crosses(draw: ImageDraw.ImageDraw, size: tuple[int, int],
 
 def _draw_drift_dots(draw: ImageDraw.ImageDraw, size: tuple[int, int],
                      period: int, line_color: tuple[int, int, int],
-                     offset_x: float, offset_y: float, dot_radius: int = 4) -> None:
+                     offset_x: float, offset_y: float, dot_radius: int = 10) -> None:
     """Sparse large dots — gives a sky-like calm. Period = spacing between dots.
     Sliding the whole field along the configured angle creates a gentle drift.
     """
@@ -259,7 +259,7 @@ def _draw_drift_dots(draw: ImageDraw.ImageDraw, size: tuple[int, int],
 def _draw_concentric_rings(draw: ImageDraw.ImageDraw, size: tuple[int, int],
                            period: int, line_color: tuple[int, int, int],
                            offset_x: float, offset_y: float,
-                           line_width: int = 1) -> None:
+                           line_width: int = 4) -> None:
     """Concentric outline rings expanding outward from the centre. Animation =
     each ring grows linearly over the loop, then a new ring spawns at r=0.
     Seamless because at frame n_frames the outer ring exits & a new inner ring
@@ -282,7 +282,7 @@ def _draw_concentric_rings(draw: ImageDraw.ImageDraw, size: tuple[int, int],
 def _draw_constellation(draw: ImageDraw.ImageDraw, size: tuple[int, int],
                         period: int, line_color: tuple[int, int, int],
                         offset_x: float, offset_y: float,
-                        line_width: int = 1, dot_radius: int = 3) -> None:
+                        line_width: int = 3, dot_radius: int = 7) -> None:
     """Low-poly mesh : random points + edges between near-neighbours. Animation =
     very gentle Lissajous oscillation of every point (each one cycles within a
     small radius), creating a slow breathing effect. Seamless if the cycle is
@@ -337,7 +337,7 @@ def _draw_constellation(draw: ImageDraw.ImageDraw, size: tuple[int, int],
 def _draw_topo_contours(draw: ImageDraw.ImageDraw, size: tuple[int, int],
                         period: int, line_color: tuple[int, int, int],
                         offset_x: float, offset_y: float,
-                        line_width: int = 1) -> None:
+                        line_width: int = 4) -> None:
     """Topographic-style contour curves stacked vertically. Each curve is a
     sinusoid with the same wavelength but shifted phase — animation = phase
     sliding horizontally. Sober and elegant.
@@ -364,7 +364,7 @@ def _draw_topo_contours(draw: ImageDraw.ImageDraw, size: tuple[int, int],
 def _draw_soft_grid_dots(draw: ImageDraw.ImageDraw, size: tuple[int, int],
                          period: int, line_color: tuple[int, int, int],
                          offset_x: float, offset_y: float,
-                         dot_radius: int = 2) -> None:
+                         dot_radius: int = 6) -> None:
     """Sparse refined grid of small dots at intersections (no lines). Slides
     diagonally. The sober alternative to a full grid — much less visual weight.
     """

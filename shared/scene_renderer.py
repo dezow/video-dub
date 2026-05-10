@@ -61,6 +61,13 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from shared.scene_timing import (
+    LayerTiming,
+    LayerTimingRequest,
+    Phase,
+    SceneTimingPlan,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -239,43 +246,45 @@ def _apply_transition(transition: str, progress: float,
     return state
 
 
-def _layer_state_at(spec: SceneSpec, t: float, layer: str) -> _LayerState:
-    """Compute the (opacity, dx, dy, scale) of a layer at scene time t."""
-    if layer == "image":
-        enter_offset = spec.image_enter_offset_s
-    elif layer == "text":
-        enter_offset = spec.text_enter_offset_s
-    else:
-        enter_offset = 0.0
+def _build_timing_plan(spec: SceneSpec) -> SceneTimingPlan:
+    """Construct the SceneTimingPlan from the spec — single source of truth."""
+    return SceneTimingPlan.compute(
+        duration_s=spec.duration_s,
+        layers={
+            "image": LayerTimingRequest(
+                enter_offset_s=spec.image_enter_offset_s,
+                enter_duration_s=spec.enter_duration_s,
+                exit_duration_s=spec.exit_duration_s,
+            ),
+            "text": LayerTimingRequest(
+                enter_offset_s=spec.text_enter_offset_s,
+                enter_duration_s=spec.enter_duration_s,
+                exit_duration_s=spec.exit_duration_s,
+            ),
+        },
+    )
 
-    enter_start = enter_offset
-    enter_end = enter_start + spec.enter_duration_s
-    exit_start = spec.duration_s - spec.exit_duration_s
-    exit_end = spec.duration_s
+
+def _layer_state_at(spec: SceneSpec, plan: SceneTimingPlan,
+                    t: float, layer: str) -> _LayerState:
+    """Compute (opacity, dx, dy, scale) at time t — delegates to the plan."""
+    phase, progress = plan.state_at(layer, t)
+    if phase in (Phase.BEFORE, Phase.AFTER):
+        return _LayerState(opacity=0.0, visible=False)
+    if phase == Phase.HOLD:
+        return _LayerState()
 
     enter_easing_fn = _EASINGS.get(spec.enter_easing, _ease_out_cubic)
     exit_easing_fn = _EASINGS.get(spec.exit_easing, _ease_in_cubic)
 
-    if t < enter_start:
-        # Layer not yet visible
-        return _LayerState(opacity=0.0, visible=False)
-    if t < enter_end:
-        # Entering
-        raw = (t - enter_start) / max(0.001, spec.enter_duration_s)
-        eased = enter_easing_fn(raw)
+    if phase == Phase.ENTER:
+        eased = enter_easing_fn(progress)
         return _apply_transition(spec.enter_transition, eased,
                                  spec.slide_distance_px, exiting=False)
-    if t < exit_start:
-        # Hold
-        return _LayerState()
-    if t < exit_end:
-        # Exiting
-        raw = (t - exit_start) / max(0.001, spec.exit_duration_s)
-        eased = exit_easing_fn(raw)
-        return _apply_transition(spec.exit_transition, eased,
-                                 spec.slide_distance_px, exiting=True)
-    # After exit
-    return _LayerState(opacity=0.0, visible=False)
+    # phase == Phase.EXIT
+    eased = exit_easing_fn(progress)
+    return _apply_transition(spec.exit_transition, eased,
+                             spec.slide_distance_px, exiting=True)
 
 
 # ── Image layer rendering ────────────────────────────────────────────────────
@@ -407,50 +416,66 @@ def _render_text_layer(text: str, slot: tuple[int, int, int, int],
 
 
 def _render_frame(spec: SceneSpec, frame_idx: int,
+                  plan: SceneTimingPlan | None = None,
                   cached_image: Image.Image | None = None) -> Image.Image:
-    """Render one frame at frame_idx (0..n_frames-1)."""
+    """Render one frame at frame_idx (0..n_frames-1).
+
+    Each layer is rendered into a slot-sized RGBA buffer; the layer's
+    transform (dx/dy/scale) is applied **inside** that buffer so the
+    output is **clipped to the slot rect** by construction. There is no
+    way for the image to bleed into the text zone (or vice-versa) even
+    if slide_distance_px is larger than the gap between slots.
+    """
     t = frame_idx / spec.fps
     canvas = Image.new("RGB", spec.size, _hex(spec.bg_color))
     slots = _layout_slots(spec.layout, spec.size)
+    if plan is None:
+        plan = _build_timing_plan(spec)
 
-    # ── Image layer ──
+    # ── Image layer (clipped to image slot) ──
     if "image" in slots and spec.image_path:
-        img_state = _layer_state_at(spec, t, "image")
+        img_state = _layer_state_at(spec, plan, t, "image")
         if img_state.opacity > 0.001:
-            slot = slots["image"]
-            sx, sy, sw, sh = slot
+            sx, sy, sw, sh = slots["image"]
             base = cached_image
             if base is None and Path(spec.image_path).exists():
                 base = Image.open(spec.image_path).convert("RGB")
             if base is not None:
-                fitted = _fit_image_to_slot(base, slot)
-                fw, fh = fitted.size
-                # Center inside slot, then offset by (dx, dy)
-                ox = sx + (sw - fw) // 2 + img_state.dx
-                oy = sy + (sh - fh) // 2 + img_state.dy
+                # 1. Fit image to slot, optionally scale
+                fitted = _fit_image_to_slot(base, slots["image"])
                 if img_state.scale != 1.0:
+                    fw, fh = fitted.size
                     new_size = (max(1, int(fw * img_state.scale)),
                                 max(1, int(fh * img_state.scale)))
                     fitted = fitted.resize(new_size, Image.LANCZOS)
-                    ox += (fw - fitted.size[0]) // 2
-                    oy += (fh - fitted.size[1]) // 2
-                _paste_with_opacity(canvas, fitted, (ox, oy), img_state.opacity)
 
-    # ── Text layer ──
+                # 2. Build slot-sized buffer; centre image in it + apply offset
+                buf = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+                fw, fh = fitted.size
+                px = (sw - fw) // 2 + img_state.dx
+                py = (sh - fh) // 2 + img_state.dy
+                buf.paste(fitted.convert("RGBA"), (px, py),
+                          fitted.convert("RGBA"))
+                # 3. Composite onto canvas at slot origin, with opacity
+                _paste_with_opacity(canvas, buf, (sx, sy), img_state.opacity)
+
+    # ── Text layer (clipped to text slot) ──
     if "text" in slots and spec.text:
-        txt_state = _layer_state_at(spec, t, "text")
+        txt_state = _layer_state_at(spec, plan, t, "text")
         if txt_state.opacity > 0.001:
-            slot = slots["text"]
-            sx, sy, sw, sh = slot
+            sx, sy, sw, sh = slots["text"]
+            # _render_text_layer already returns a slot-sized RGBA buffer
             text_layer = _render_text_layer(
-                spec.text, slot, _resolve_font(spec),
+                spec.text, slots["text"], _resolve_font(spec),
                 _hex(spec.text_color), spec.text_align,
                 spec.text_padding_px, spec.text_max_lines,
                 transparent_bg=True,
             )
-            ox = sx + txt_state.dx
-            oy = sy + txt_state.dy
-            _paste_with_opacity(canvas, text_layer, (ox, oy), txt_state.opacity)
+            # Apply transform by drawing the text into a fresh slot-sized
+            # buffer at offset (dx, dy) — clips automatically
+            buf = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+            buf.paste(text_layer, (txt_state.dx, txt_state.dy), text_layer)
+            _paste_with_opacity(canvas, buf, (sx, sy), txt_state.opacity)
 
     return canvas
 
@@ -481,10 +506,13 @@ def render_video(spec: SceneSpec, output_path: Path,
     if spec.image_path and Path(spec.image_path).exists():
         cached_image = Image.open(spec.image_path).convert("RGB")
 
+    # Build the timing plan once (avoids redoing the validation per-frame)
+    plan = _build_timing_plan(spec)
+
     with tempfile.TemporaryDirectory(prefix="scene_") as tmp:
         tmp_path = Path(tmp)
         for i in range(spec.n_frames):
-            img = _render_frame(spec, i, cached_image=cached_image)
+            img = _render_frame(spec, i, plan=plan, cached_image=cached_image)
             img.save(tmp_path / f"f_{i:04d}.png")
         cmd = [
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
@@ -521,11 +549,13 @@ def render_scene(spec: SceneSpec, output_dir: Path, name: str,
     render_poster(spec, poster_path)
     render_video(spec, video_path, keep_frames=keep_frames)
 
+    plan = _build_timing_plan(spec)
     manifest = {
         "name": name,
         "spec": asdict(spec),
+        "timing_plan": plan.to_dict(),
         "outputs": {"poster": poster_path.name, "video": video_path.name},
-        "renderer_version": 1,
+        "renderer_version": 2,
     }
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
     return {"poster": poster_path, "video": video_path, "manifest": manifest_path}
