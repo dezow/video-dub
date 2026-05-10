@@ -116,18 +116,35 @@ body {
   align-items: stretch;
   min-width: max-content;
 }
+/* Header row : variant names. Sticky-top so they stay above thumbnails
+   when scrolling vertically. Background opaque so thumbnails stay hidden
+   when they pass under. */
 .tc-cell-header {
   font-size: 13px; font-weight: 600; padding: 8px 4px;
   border-bottom: 2px solid var(--text);
   position: sticky; top: 56px;
   background: var(--bg); z-index: 5;
   text-align: center;
+  /* Ensure the cell fully covers its column under it */
+  box-shadow: 0 0 0 1px var(--bg);
 }
+/* Row label : episode id. Sticky-left so it stays visible when
+   scrolling horizontally on a wide grid. */
 .tc-row-label {
   padding: 8px 8px; font-size: 12px;
   position: sticky; left: 0; z-index: 4;
   background: var(--bg); border-right: 1px solid var(--border);
   display: flex; flex-direction: column; justify-content: center;
+}
+/* Corner cell (row 0, col 0) : sticky in BOTH directions so it sits
+   above the row labels AND the variant headers when scrolling diagonally.
+   Without this the empty cell scrolls away and the label leaks under
+   the variant headers. */
+.tc-cell-corner {
+  position: sticky; top: 56px; left: 0; z-index: 6;
+  background: var(--bg);
+  border-bottom: 2px solid var(--text);
+  border-right: 1px solid var(--border);
 }
 .tc-row-label .ep-id { font-weight: 600; font-size: 13px; }
 .tc-row-label .ep-title {
@@ -188,8 +205,8 @@ def generate_thumbnails_compare_page(project: str) -> str:
         all_eps.update(d.keys())
     eps = sorted(all_eps)
 
-    # Header row
-    header = '<div></div>' + "".join(
+    # Header row : empty corner (sticky in both directions) + 1 cell per variant
+    header = '<div class="tc-cell-corner"></div>' + "".join(
         f'<div class="tc-cell-header">{_esc(v)}</div>'
         for v in variants
     )
