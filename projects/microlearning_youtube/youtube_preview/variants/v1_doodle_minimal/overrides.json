@@ -1,0 +1,35 @@
+{
+  "_doc": "Per-episode overrides for the 'v1_doodle_minimal' variant. Override only the fields you want to test without touching the source script JSON. Falls back to scripts/script_v0X_*.json fields when absent. Titles below = viral-pattern proposals option A (see _shared/viral_proposals_per_episode.md).",
+  "episodes": {
+    "v02_dopamine": {
+      "title": "Si t'as plus envie de rien, c'est PAS toi : c'est ta dopamine en panne",
+      "view_count_displayed": "47 k vues",
+      "uploaded_displayed": "il y a 5 jours"
+    },
+    "v03_anxiete": {
+      "title": "Si tu penses trop, c'est PAS un défaut : c'est ton cerveau qui te piège",
+      "view_count_displayed": "82 k vues",
+      "uploaded_displayed": "il y a 2 semaines"
+    },
+    "v04_confiance": {
+      "title": "T'es PAS nul : t'es plus malin que tu crois (les neurosciences le prouvent)",
+      "view_count_displayed": "61 k vues",
+      "uploaded_displayed": "il y a 3 semaines"
+    },
+    "v05_procrastination": {
+      "title": "99% des gens procrastinent pour cette VRAIE raison (et c'est pas la flemme)",
+      "view_count_displayed": "104 k vues",
+      "uploaded_displayed": "il y a 1 mois"
+    },
+    "v06_sommeil": {
+      "title": "Si tu dors 8h et tu es toujours fatigué, c'est PAS un problème de durée",
+      "view_count_displayed": "58 k vues",
+      "uploaded_displayed": "il y a 1 mois"
+    },
+    "v07_memoire": {
+      "title": "La technique des génies pour retenir n'importe quoi en 4 minutes",
+      "view_count_displayed": "129 k vues",
+      "uploaded_displayed": "il y a 2 mois"
+    }
+  }
+}

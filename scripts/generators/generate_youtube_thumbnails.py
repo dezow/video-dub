@@ -32,13 +32,15 @@ FONTS_DIR = PREVIEW / "_shared" / "fonts"
 W, H = 1280, 720
 
 # Per-episode brief : (scene_shot, [line1, LINE2_HIGHLIGHT, line3])
+# 3-liners selected from viral_proposals_per_episode.md (option A —
+# loss-aversion + counter-intuitive + identity flattery patterns).
 EPISODES = {
-    "v02_dopamine":         ("shot_101_flux_F.png", ["Pourquoi", "TA DOPAMINE", "crashe"]),
-    "v03_anxiete":          ("shot_105_flux_F.png", ["Comment ton", "CERVEAU ANXIEUX", "te piège"]),
-    "v04_confiance":        ("shot_09_flux_F.png",  ["Tu n'es pas", "NUL", "c'est ton cerveau"]),
-    "v05_procrastination":  ("shot_101_flux_F.png", ["Pourquoi", "TU PROCRASTINES", "vraiment"]),
-    "v06_sommeil":          ("shot_05_flux_F.png",  ["Tu dors", "MAL", "ça détruit tout"]),
-    "v07_memoire":          ("shot_104_flux_F.png", ["Retenir", "N'IMPORTE QUOI", "en 4 minutes"]),
+    "v02_dopamine":         ("shot_101_flux_F.png", ["Plus envie ?",       "DOPAMINE EN PANNE",   "c'est pas toi"]),
+    "v03_anxiete":          ("shot_105_flux_F.png", ["Tu penses trop",     "C'EST PAS TOI",       "ton cerveau te piège"]),
+    "v04_confiance":        ("shot_09_flux_F.png",  ["T'es pas nul",       "TU ES PLUS MALIN",    "que tu crois"]),
+    "v05_procrastination":  ("shot_101_flux_F.png", ["99% procrastinent",  "PAS POUR LA FLEMME",  "la vraie raison"]),
+    "v06_sommeil":          ("shot_05_flux_F.png",  ["Tu dors 8h",         "TOUJOURS NAZE ?",     "c'est pas la durée"]),
+    "v07_memoire":          ("shot_104_flux_F.png", ["Retiens",            "N'IMPORTE QUOI",      "en 4 minutes"]),
 }
 
 ORANGE = (255, 106, 0)
