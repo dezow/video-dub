@@ -7,7 +7,7 @@
   "identity": {
     "channel_name": "Petit Malin",
     "handle": "@petitmalin",
-    "tagline": "À REMPLIR — phrase courte qui résume la promesse de la chaîne"
+    "tagline": "Comprendre ton cerveau en 5 minutes."
   },
   "_doc_branding": "Identité visuelle. profile_pic 800x800 (rendu rond ~98 px header). banner 2560x1440, safe area centrée 1546x423 (zone visible sur tous écrans). primary_color = couleur dominante (texte/CTA), accent_color = couleur d'attention (boutons s'abonner, highlights). thumbnail_style = nom de preset utilisé par le générateur (à venir). thumbnail_text_template = template de texte (e.g. 'AVANT / APRÈS').",
   "branding": {
@@ -29,30 +29,35 @@
   },
   "_doc_about": "Page À propos. description_short = 1ère phrase visible sans cliquer 'Plus' (max ~125 chars dans la card hover). description_full = description complète (5000 chars max YouTube). Tu peux mettre des #hashtags et @mentions dans description_full, ils s'afficheront colorés. links = max 14 sur YouTube réel, on en affiche jusqu'à 5 dans le preview. business_email = email pro affiché dans la section 'Coordonnées'.",
   "about": {
-    "description_short": "À REMPLIR — 1 phrase qui accroche, max 125 chars.",
-    "description_full": "À REMPLIR — description longue de la chaîne. Peut inclure des #hashtags et @mentions colorés. Détaille la promesse, le ton, le rythme de publication, et termine par un CTA d'abonnement.",
+    "description_short": "Comprendre comment fonctionne ton cerveau, en 5 minutes par épisode. Sans bullshit, juste les neurosciences.",
+    "description_full": "🧠 Salut ! Ici Petit Malin — ta dose de neurosciences appliquées, en 5 minutes par épisode.\n\nIci, on décortique ce que ton cerveau fait dans ton dos : pourquoi tu procrastines, pourquoi tu rumines, pourquoi tu n'as plus envie de rien. Et surtout : ce que la science dit qu'on peut faire pour reprendre la main.\n\nAucun bullshit. Aucune méditation à 6h du matin. Juste des techniques qui ont été testées, mesurées, publiées dans des journaux scientifiques. Tu repars avec des trucs concrets que tu peux appliquer aujourd'hui.\n\n📅 Nouvelle vidéo tous les mardis.\n\n#neurosciences #psychologie #cerveau #productivite #motivation",
     "country": "France",
-    "business_email": "à@remplir.com",
+    "business_email": "contact@petitmalin.fr",
     "links": [
       {
         "label": "Instagram",
-        "url": "https://instagram.com/à_remplir"
+        "url": "https://instagram.com/petitmalin"
       },
       {
         "label": "TikTok",
-        "url": "https://tiktok.com/@à_remplir"
+        "url": "https://tiktok.com/@petitmalin"
+      },
+      {
+        "label": "Newsletter",
+        "url": "https://petitmalin.substack.com"
       }
     ],
     "topics": [
       "psychologie",
       "neurosciences",
-      "développement personnel"
+      "développement personnel",
+      "productivité"
     ]
   },
   "_doc_homepage_layout": "Layout de la page d'accueil chaîne. featured_video = ID épisode (e.g. 'v02_dopamine') affiché en grand en haut. featured_video_caption = phrase d'accroche sous le featured. sections = liste de blocs : type 'videos_recent' = grille des dernières vidéos (limit configurable), type 'playlist' = grille filtrée sur video_ids. L'ordre des sections détermine l'ordre vertical d'affichage.",
   "homepage_layout": {
     "featured_video": "v02_dopamine",
-    "featured_video_caption": "À REMPLIR — phrase d'accroche pour la vidéo featured",
+    "featured_video_caption": "Commence par celle-ci",
     "sections": [
       {
         "title": "Dernières publications",
