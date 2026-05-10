@@ -3140,20 +3140,6 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self._send_html(html)
             else:
                 self._send_html("<h1>Missing project parameter</h1>")
-        elif parsed.path == "/youtube/real":
-            # Saved-page substitution approach didn't work : YouTube is a
-            # Polymer SPA, so the static HTML is full of empty custom-element
-            # boxes that only render via their JS controllers. Stripping the
-            # scripts gives a blank page; keeping them = origin errors.
-            # Redirect to the hand-built /youtube which is fully static.
-            params = parse_qs(parsed.query)
-            project = params.get("project", [""])[0]
-            self.send_response(302)
-            self.send_header(
-                "Location",
-                f"/youtube?project={project}&_real_redirect=1",
-            )
-            self.end_headers()
         elif parsed.path == "/sosie/compare":
             params = parse_qs(parsed.query)
             project = params.get("project", [""])[0]
