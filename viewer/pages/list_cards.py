@@ -213,6 +213,7 @@ def generate_list_cards_page(project: str, episode: str | None = None) -> str:
     <span class="lc-topnav-sep">·</span>
     <a href="/youtube?project={_esc(project)}">📺 chaîne</a>
     <a href="/list_cards?project={_esc(project)}" class="active">🃏 list cards</a>
+    <a href="/scenes?project={_esc(project)}">🎬 scenes</a>
     <a href="/thumbnails/compare?project={_esc(project)}">🖼️ thumbs compare</a>
   </nav>
   <header class="lc-topbar">

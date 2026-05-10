@@ -39,6 +39,9 @@ workspace/
 # Exception: list-card MP4s (small, ~50-200 KB each, animated section transitions)
 !**/list_cards/*.mp4
 !**/list_cards_smoke/*.mp4
+# Exception: scene MP4s (small, ~80-200 KB each, composed shot+text+transitions)
+!**/scenes/*.mp4
+!**/scenes_smoke/*.mp4
 
 # PNG/JPG: track everywhere (images are core production assets)
 # They are small enough (~250KB each) to version

@@ -230,6 +230,7 @@ def generate_thumbnails_compare_page(project: str) -> str:
     <span class="tc-topnav-sep">·</span>
     <a href="/youtube?project={_esc(project)}">📺 chaîne</a>
     <a href="/list_cards?project={_esc(project)}">🃏 list cards</a>
+    <a href="/scenes?project={_esc(project)}">🎬 scenes</a>
     <a href="/thumbnails/compare?project={_esc(project)}" class="active">🖼️ thumbs compare</a>
     <span class="tc-topnav-sep">·</span>
     <span class="tc-zoom-label">zoom :</span>

@@ -2898,6 +2898,9 @@ def generate_index_html(projects: list) -> str:
                 f'<a class="proj-shortcut" href="/list_cards?project={p["id"]}" title="Preview list-cards (transitions section)">🃏 list cards</a>'
             )
             shortcuts.append(
+                f'<a class="proj-shortcut" href="/scenes?project={p["id"]}" title="Preview scenes (image+text+transitions calques)">🎬 scenes</a>'
+            )
+            shortcuts.append(
                 f'<a class="proj-shortcut" href="/thumbnails/compare?project={p["id"]}" title="Comparer thumbnails entre variants">🖼️ compare thumbs</a>'
             )
         shortcuts_html = (
@@ -3036,6 +3039,7 @@ def generate_index_html(projects: list) -> str:
   <span style="font-size:0.7em;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;">Petit Malin</span>
   <a href="/youtube?project=microlearning_youtube">📺 chaîne</a>
   <a href="/list_cards?project=microlearning_youtube">🃏 list cards</a>
+  <a href="/scenes?project=microlearning_youtube">🎬 scenes</a>
   <a href="/thumbnails/compare?project=microlearning_youtube">🖼️ thumbs compare</a>
 </nav>
 <h1>Storyboard Viewer</h1>
@@ -3211,6 +3215,16 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             if project:
                 from viewer.pages.list_cards import generate_list_cards_page
                 html = generate_list_cards_page(project, episode)
+                self._send_html(html)
+            else:
+                self._send_html("<h1>Missing project parameter</h1>")
+        elif parsed.path == "/scenes":
+            params = parse_qs(parsed.query)
+            project = params.get("project", [""])[0]
+            episode = params.get("episode", [""])[0] or None
+            if project:
+                from viewer.pages.scenes import generate_scenes_page
+                html = generate_scenes_page(project, episode)
                 self._send_html(html)
             else:
                 self._send_html("<h1>Missing project parameter</h1>")
