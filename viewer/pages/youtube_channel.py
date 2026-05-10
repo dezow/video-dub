@@ -92,6 +92,18 @@ def _resolve_active_variant(project: str, requested: str | None) -> str:
     return "v1_doodle_minimal"
 
 
+def _list_variants(project: str) -> list[str]:
+    """List all variants available under youtube_preview/variants/, excluding _archive."""
+    base = ROOT / "projects" / project / "youtube_preview" / "variants"
+    if not base.exists():
+        return []
+    return sorted(
+        d.name for d in base.iterdir()
+        if d.is_dir() and not d.name.startswith("_")
+        and (d / "channel.json").exists()
+    )
+
+
 def _list_episodes(project: str) -> list[dict]:
     """Return an ordered list of episodes with metadata from script + overrides + manifest.
 
@@ -273,6 +285,7 @@ def generate_youtube_channel_page(project: str, variant: str | None = None) -> s
     variant_name = _resolve_active_variant(project, variant)
     variant_dir = ROOT / "projects" / project / "youtube_preview" / "variants" / variant_name
     variant_url = f"/projects/{project}/youtube_preview/variants/{variant_name}"
+    all_variants = _list_variants(project)
 
     channel = _read_json(variant_dir / "channel.json")
     overrides = _read_json(variant_dir / "overrides.json")
@@ -353,6 +366,7 @@ def generate_youtube_channel_page(project: str, variant: str | None = None) -> s
     return _render_page_html(
         project=project,
         variant_name=variant_name,
+        all_variants=all_variants,
         accent=accent,
         primary=primary,
         channel_name=channel_name,
@@ -376,16 +390,33 @@ def _render_page_html(**ctx) -> str:
     """Bundle the final page HTML/CSS/JS. Faithful to YouTube light mode —
     the brand orange ONLY appears inside the user-supplied banner / PP /
     thumbnails, never in YouTube's own UI chrome (subscribe button stays
-    black, search bar stays grey, etc.)."""
+    black, search bar stays grey, etc.).
+
+    `color-scheme: light` is set explicitly so user agents that auto-flip
+    forms / scrollbars / form controls based on the OS preference don't
+    leak dark-mode chrome into our preview."""
     project = ctx["project"]
     variant_name = ctx["variant_name"]
+    all_variants = ctx.get("all_variants", [variant_name])
+    # Variant switcher (chip pills, top-right of the topbar)
+    variant_chips = "".join(
+        f'<a class="yt-variant-chip {"active" if v == variant_name else ""}" '
+        f'href="/youtube?project={_esc(project)}&variant={_esc(v)}">{_esc(v)}</a>'
+        for v in all_variants
+    )
     return f"""<!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>{_esc(ctx["channel_name"])} — chaîne YouTube (preview)</title>
 <style>
+  html {{ color-scheme: light only; }}
+  /* Force light mode regardless of OS prefers-color-scheme */
+  @media (prefers-color-scheme: dark) {{
+    html, body {{ color-scheme: light; background: #ffffff; color: #0f0f0f; }}
+  }}
   /* ── YouTube light-mode palette (matches youtube.com 2025) ────────── */
   :root {{
     --yt-bg:           #ffffff;
@@ -480,8 +511,11 @@ def _render_page_html(**ctx) -> str:
     display: flex; gap: 32px; align-items: flex-start;
   }}
   .yt-avatar {{
-    width: 160px; height: 160px; border-radius: 50%;
+    width: 128px; height: 128px; border-radius: 50%;
     overflow: hidden; flex-shrink: 0;
+  }}
+  @media (min-width: 1280px) {{
+    .yt-avatar {{ width: 160px; height: 160px; }}
   }}
   .yt-avatar-img {{ width: 100%; height: 100%; object-fit: cover; }}
   .yt-avatar-placeholder {{
@@ -528,6 +562,18 @@ def _render_page_html(**ctx) -> str:
     background: var(--yt-chip); color: var(--yt-text);
   }}
   .yt-btn-secondary:hover {{ background: var(--yt-chip-hover); }}
+  .yt-btn-outline {{
+    background: transparent; color: var(--yt-text);
+    border: 1px solid var(--yt-border);
+    padding: 0 14px; height: 36px;
+  }}
+  .yt-btn-outline:hover {{ background: var(--yt-chip); }}
+  .yt-more-link {{
+    color: var(--yt-text); font-weight: 600;
+    margin-left: 4px; cursor: pointer;
+  }}
+  .yt-more-link:hover {{ text-decoration: underline; }}
+  .yt-verified {{ color: var(--yt-text-2); font-size: 16px; margin-left: 4px; }}
 
   /* ── Tabs ─────────────────────────────────────────────────────────── */
   .yt-tabs-wrap {{
@@ -697,15 +743,39 @@ def _render_page_html(**ctx) -> str:
     padding-bottom: 1px;
   }}
 
-  /* Review-only footer */
+  /* Variant switcher (chip pills in topbar — review-only) */
+  .yt-variant-switcher {{
+    display: flex; gap: 6px; align-items: center;
+    margin-left: auto; padding-left: 16px;
+    border-left: 1px solid var(--yt-border);
+  }}
+  .yt-variant-switcher-label {{
+    font-size: 11px; color: var(--yt-text-2);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-right: 4px;
+  }}
+  .yt-variant-chip {{
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--yt-chip); color: var(--yt-text);
+    font-size: 12px; font-weight: 500;
+    text-decoration: none; border: 1px solid var(--yt-border);
+    transition: background .12s;
+  }}
+  .yt-variant-chip:hover {{ background: var(--yt-chip-hover); }}
+  .yt-variant-chip.active {{
+    background: var(--yt-text); color: white;
+    border-color: var(--yt-text);
+  }}
+
+  /* Review-only footer (small, unobtrusive) */
   .yt-review-footer {{
     max-width: 2160px; margin: 48px auto 24px;
     padding: 16px 24px; border-top: 1px dashed var(--yt-border);
-    color: var(--yt-text-2); font-size: 12px;
+    color: var(--yt-text-2); font-size: 11px;
   }}
   .yt-review-footer code {{
     background: var(--yt-chip); padding: 1px 6px; border-radius: 4px;
-    color: var(--yt-text);
+    color: var(--yt-text); font-size: 11px;
   }}
 </style>
 </head>
@@ -719,9 +789,12 @@ def _render_page_html(**ctx) -> str:
   </span>
   <div class="yt-search">
     <input placeholder="Rechercher" disabled>
-    <button class="yt-search-btn" disabled>🔍</button>
+    <button class="yt-search-btn" disabled aria-label="Rechercher">🔍</button>
   </div>
-  <span class="yt-preview-badge">Preview · {_esc(variant_name)}</span>
+  <div class="yt-variant-switcher" role="group" aria-label="Variant DA">
+    <span class="yt-variant-switcher-label">DA</span>
+    {variant_chips}
+  </div>
 </header>
 
 <div class="yt-banner">
@@ -733,18 +806,23 @@ def _render_page_html(**ctx) -> str:
 <section class="yt-profile">
   <div class="yt-avatar">{ctx["avatar_block"]}</div>
   <div class="yt-profile-info">
-    <h1 class="yt-channel-name">{_esc(ctx["channel_name"])} <span class="yt-verified" title="Vérifié">✓</span></h1>
+    <h1 class="yt-channel-name">
+      <span>{_esc(ctx["channel_name"])}</span>
+      <span class="yt-verified" title="Vérifié" aria-hidden="true">✓</span>
+    </h1>
     <div class="yt-channel-meta-row">
       <span class="yt-handle">{_esc(ctx["handle"])}</span>
-      &nbsp;·&nbsp; {_esc(ctx["stats"].get("subscribers", "0"))} abonnés
-      &nbsp;·&nbsp; {_esc(str(ctx["stats"].get("video_count", 0)))} vidéos
+      &nbsp;·&nbsp; <strong>{_esc(ctx["stats"].get("subscribers", "0"))}</strong> abonnés
+      &nbsp;·&nbsp; <strong>{_esc(str(ctx["stats"].get("video_count", 0)))}</strong> vidéos
     </div>
     {f'<div class="yt-tagline">{_esc(ctx["tagline"])}</div>' if ctx["tagline"] else ""}
-    <div class="yt-description-short">{_description_to_html(ctx["about"].get("description_short", ""))}</div>
+    <div class="yt-description-short">
+      {_description_to_html(ctx["about"].get("description_short", ""))}
+      <a href="#" id="yt-about-btn" class="yt-more-link">…plus</a>
+    </div>
     <div class="yt-actions">
       <button class="yt-btn yt-btn-subscribe">S'abonner</button>
-      <button class="yt-btn yt-btn-secondary">Rejoindre</button>
-      <button class="yt-btn yt-btn-secondary" id="yt-about-btn">Plus d'infos</button>
+      <button class="yt-btn yt-btn-outline">Rejoindre</button>
     </div>
   </div>
 </section>
@@ -765,9 +843,7 @@ def _render_page_html(**ctx) -> str:
 {ctx["sections_html"]}
 
 <div class="yt-review-footer">
-  Mode preview — variant <code>{_esc(variant_name)}</code> ·
-  Édite <code>projects/{_esc(project)}/youtube_preview/variants/{_esc(variant_name)}/channel.json</code>
-  puis recharge cette page. Pour switcher : <code>?variant=v2_xxx</code> dans l'URL ou modifier <code>active_variant.txt</code>.
+  Preview · variant <code>{_esc(variant_name)}</code> · édite <code>channel.json</code> du variant et recharge.
 </div>
 
 <!-- Video player modal -->
