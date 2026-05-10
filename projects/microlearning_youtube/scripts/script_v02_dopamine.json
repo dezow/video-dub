@@ -26,7 +26,8 @@
       "image_prompt": "Stick figure lying flat on back in bed, one arm raised up with empty hand suspended mid-air",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure lying flat on back inside a rectangular bed. One arm is raised straight up with hand open palm facing the ceiling, suspended mid-air with no object, frozen motion. Blanket pulled up to chest level. Eyes drawn as two small x marks showing surrender. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure flat on back in bed, one arm raised up with empty hand suspended mid-air, eyes x-shaped, surrendered posture, black ink on white"
+      "flux_prompt_E": "Stick figure flat on back in bed, one arm raised up with empty hand suspended mid-air, eyes x-shaped, surrendered posture, black ink on white",
+      "text_display": "T'as **pas envie**."
     },
     {
       "section": "hook",
@@ -98,7 +99,8 @@
       "image_prompt": "Stick figure staring at a hobby with completely flat face, a flatline where emotions should be",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stares at a guitar shape on the ground. Above the figure's head where a thought bubble would normally show emotions there is just a flat horizontal line. A flatline. Zero feeling. The emotional monitor is dead. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure staring at a hobby with completely flat face, a flatline where emotions should be, black ink on white"
+      "flux_prompt_E": "Stick figure staring at a hobby with completely flat face, a flatline where emotions should be, black ink on white",
+      "text_display": "Tu les regardes et tu ressens... **rien**."
     },
     {
       "id": 11,
@@ -116,7 +118,8 @@
       "image_prompt": "Same stick figure now with guilt cloud above, phone dropped to the side, face in hands",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure on the couch. The phone lies dropped on the couch cushion. Both hands cover the face. A dark scribble guilt cloud floats above the head. Regret and shame without having done anything. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same stick figure now with guilt cloud above, phone dropped to the side, face in hands, black ink on white"
+      "flux_prompt_E": "Same stick figure now with guilt cloud above, phone dropped to the side, face in hands, black ink on white",
+      "text_display": "Et après tu te sens **coupable** de n'avoir rien fait."
     },
     {
       "id": 13,

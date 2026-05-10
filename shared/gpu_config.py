@@ -249,8 +249,37 @@ def wait_until_cool(
 def cuda_visible_devices_for(job_type: str) -> str:
     """Convenience: return a string suitable for CUDA_VISIBLE_DEVICES env var
     based on `pick_gpu_for(job_type)`. Sets PCI bus ordering implicitly.
+
+    NOTE: Using CUDA_VISIBLE_DEVICES requires that the env var actually
+    propagates to the subprocess that loads PyTorch. We've observed that
+    grandchild processes (e.g. transformers spawned by tts_qwen_clone.py)
+    don't always inherit it cleanly. Prefer `device_for()` + an explicit
+    `--device cuda:N` CLI flag for robust pinning. This helper is kept
+    for callers that genuinely need the env-var form.
     """
     return str(pick_gpu_for(job_type))
+
+
+def device_for(job_type: str) -> str:
+    """Return the PyTorch device string (e.g. ``cuda:1`` or ``cpu``) for a
+    given job type — the *single source of truth* for device pinning.
+
+    Use this with an explicit ``--device`` CLI flag instead of the older
+    ``CUDA_VISIBLE_DEVICES`` env-var trick. The env-var approach is
+    fragile : grandchild Python processes (transformers / accelerate) do
+    not always inherit the parent subprocess's environment, so the
+    target GPU is silently mis-selected. An explicit device string
+    cannot be lost in transit.
+
+    Returns ``"cpu"`` if no CUDA GPU is detected (CI, headless dev box).
+    """
+    try:
+        gpus = available_gpus()
+    except Exception:  # noqa: BLE001 — nvidia-smi missing is "no GPU"
+        return "cpu"
+    if not gpus:
+        return "cpu"
+    return f"cuda:{pick_gpu_for(job_type)}"
 
 
 def thermal_check_or_throttle(

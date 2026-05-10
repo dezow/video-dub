@@ -47,10 +47,13 @@ Le pipeline est toujours le même, dans cet ordre :
 1. Pipeline ICL Chunked — voir section VOIX ci-dessous
 2. Split le texte en N chunks de ~700-800 chars à frontière de shot
 3. Clone ICL chaque chunk (max_tokens=2048, `--ref-text`)
-4. **Trim 0.4s** au début de CHAQUE chunk (artefact TTS en attaque)
+4. **Adaptive trim** (depuis 2026-05-09) : `shared.audio_utils.trim_to_speech_onset` détecte le début soutenu de la parole par RMS — remplace le `TRIM_S=0.4` aveugle qui mangeait du contenu sur les voix démarrant tôt (post-mortem v02 deep800)
 5. Concat les chunks trimés → `full_voice_{voice}.wav`
 6. **Garder les chunks** (`_chunk_{voice}_{N}.wav`) — JAMAIS supprimer
-7. Voix par défaut : deep600 (#1), deep800 (#2), youtube500 (#3)
+7. **Voix prod (depuis 2026-05-09)** :
+   - **`youtube500`** = DEFAULT canal Petit Malin (cf `output/output_manifest.json`)
+   - `deep600` = candidate alternative (acceptée)
+   - `deep800` = **REJECTED_STYLISTIC** — timbre refusé par user, ne pas re-générer ni proposer dans le viewer (voir feedback_voice_deep800_rejected.md)
 8. Script : `scripts/batch/clone_icl_all.py --episode {ep}`
 
 ### Étape 3 : Images
@@ -117,8 +120,19 @@ Exploiter systématiquement les biais cognitifs dans l'écriture des scripts :
 - **Bonhommes bâtons** en situations simples (1 action par image)
 - **Infographies minimalistes** : flèches, icônes, listes, avant/après
 - Style "dessin à main levée" / "tablette graphique" — pas parfait = authentique
-- Couleurs : **noir** (traits) + **rouge** (négatif) + **vert** (positif) + **jaune** (highlight)
+- Couleurs : **noir** (traits) + **rouge** (négatif) + **vert** (positif). Pour les highlights de texte/sous-titre on utilise **`#FF6A00` (orange Petit Malin)** — pas jaune (jaune réservé aux post-its dans les illustrations).
 - Fond : **BLANC** (pas beige/kraft — trop sale à l'écran)
+
+### Sous-titres animés (depuis 2026-05-10)
+Les sous-titres apparaissent dans les scenes (`shared/scene_renderer.py`)
+avec sub-titre + image animés en SMM-style transitions (fade + slide).
+Règles canon :
+
+- **Highlight orange** : entourer 1-3 mots-clés MAX par scène avec `**markdown**` dans le champ optionnel `text_display` du shot. Le mot rendu apparaît en `accent_color` (`#FF6A00`) au lieu de `text_color` noir. Le champ `text` (lu par TTS) reste **intact** — la lineage voix n'est jamais mutée.
+- **Pas de point final** : le `.` final de chaque sous-titre rendu est strippé automatiquement (`_strip_trailing_period_for_subtitle` dans `generate_scenes.py`). KEEP : `?`, `!`, `...`. Le script JSON garde TOUTE la ponctuation (TTS en a besoin pour la diction).
+- **Image-mot (word-image)** : pour remplacer une image GenAI insatisfaisante OU créer du dynamisme visuel, set `SceneSpec.word_image_text="DOPAMINE"` ou via CLI `--word-image N:WORD` ou via le checkbox "🟧 Image-mot" dans le viewer storyboard. Rend un fond plein orange + mot blanc HUGE centré, fond+texte avec timings indépendants (fond fade rapide 0.30s, texte 0.50s normal).
+- **List-card intro** : sur les shots qui démarrent une section "Technique numéro N", "Étape N", "Règle N", etc., le viewer + le pipeline assemblent le **list-card MP4** (`segments/<ep>/list_cards/technique_<n>.mp4`) en place de l'image GenAI. Détecteur strict text-match dans `shared/list_card_intro_detect.py` (audited zéro faux-positif sur v02-v07 — voir `feedback_scenes_highlight_word_image.md`).
+- **Cycle transitions** (anti-monotonie) : 8 paires (enter, exit) cycliques. **Règle de cohérence** : enter/exit doivent partager la **même direction nommée** (ex: `fade_slide_up + fade_slide_up` = motion UP continue), JAMAIS opposites — sinon l'image entre par le bas et ressort par le bas (bug 2026-05-10).
 
 ### Ce qui marche (AB test du 05-06/04)
 - Prompts SDXL atomiques : 1 concept, 1 personnage, 1 action
@@ -231,13 +245,15 @@ MAUVAIS : "Left side labeled DOPAMINE FACILE in red: stressed stick figure with 
 - Ton rapide et dynamique, surtout CLAIR
 - Style podcast intellectuel
 
-### 3 VOIX DE PRODUCTION (validated 07/04/2026)
+### 3 VOIX DE PRODUCTION (revised 2026-05-09 + 2026-05-10)
 
-| # | Nom | Ref source | Ref crop 14s | Transcription | Verdict |
+| # | Nom | Ref source | Ref crop 14s | Transcription | Verdict prod |
 |---|-----|-----------|-------------|---------------|---------|
-| 1 | **deep600** | `voice_samples/v5_design_deep_s600.wav` | `_voice_tests/_ref_deep600_14s.wav` | `_voice_tests/_ref_deep600_14s.txt` | **PREFERRED (DEFAULT)** |
-| 2 | **deep800** | `voice_samples/v5_design_deep_s800.wav` | `voice_samples/ref_deep800_14s.wav` | `_voice_tests/_ref_deep800_14s.txt` | EXCELLENT |
-| 3 | **youtube500** | `voice_samples/v4_design_youtube_s500.wav` | `_voice_tests/_ref_youtube500_14s.wav` | `_voice_tests/_ref_youtube500_14s.txt` | EXCELLENT |
+| 1 | **youtube500** | `voice_samples/v4_design_youtube_s500.wav` | `_voice_tests/_ref_youtube500_14s.wav` | `_voice_tests/_ref_youtube500_14s.txt` | **DEFAULT (canon Petit Malin)** |
+| 2 | **deep600** | `voice_samples/v5_design_deep_s600.wav` | `_voice_tests/_ref_deep600_14s.wav` | `_voice_tests/_ref_deep600_14s.txt` | candidate alternative |
+| 3 | ~~**deep800**~~ | `voice_samples/v5_design_deep_s800.wav` | `voice_samples/ref_deep800_14s.wav` | `_voice_tests/_ref_deep800_14s.txt` | **REJECTED_STYLISTIC** (timbre refusé user 2026-05-09 — ne pas proposer dans viewer ni regen) |
+
+**Source de vérité** : `output/output_manifest.json::voice_status`. Le viewer + la pipeline lisent ce fichier pour masquer les voix rejetées et défaut sur `selected_voice` per-épisode.
 
 #### Instruct "deep confident" (deep800, deep600)
 ```

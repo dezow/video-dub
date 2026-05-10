@@ -44,30 +44,42 @@ Multi-project content production pipeline. Four project types: episode-based dia
 └── workspace/.cache/            # Model cache (checkpoints, loras, vae)
 ```
 
-### Shared Modules (`shared/*.py`)
+### Shared Modules (`shared/*.py`) — 34 modules
 
 | Module | Purpose |
 |--------|---------|
 | `asset_discovery` | Asset finding (images, audio, video) — ALWAYS use this |
 | `asset_registry` | Complete asset tracking registry |
 | `audio_segmenter` | Segment narration audio into per-shot clips (Whisper) |
+| `audio_utils` | RMS-based adaptive trim (replaces blind 0.4s trim) |
 | `blur_detect` | Automatic blur zone detection in vertical video |
 | `comfyui_client` | Unified ComfyUI API client |
+| `comfyui_pool` | Round-robin dispatch across multiple ComfyUI instances (dual-GPU) |
 | `config` | Central configuration, env var overrides, cache paths |
+| `exceptions` | Project-wide exception hierarchy (VideoDubError, GPUSelectionError, etc.) |
 | `ffmpeg_utils` | extract_last_frame, concat_segments, etc. |
 | `frame_extractor` | Frame extraction (time/dialogue modes) |
+| `gpu_config` | Dual-GPU dispatch — ALWAYS use `pick_gpu_for(job)` / `device_for(job)` |
+| `gpu_thermal_log` | Continuous nvidia-smi logger with throttle/abort thresholds |
 | `guidelines` | Production rules with validators (raises on violation) |
 | `intro_outro` | Intro/outro generation for episodes |
+| `lineage_audit` | Asset lineage validator (manifest matches script) |
+| `list_card_intro_detect` | Strict text-match detector for "Technique numéro N" intros |
+| `list_card_renderer` | Section-transition list card MP4 (Petit Malin orange + Poppins) |
+| `logging_config` | Project-wide logging setup |
 | `models` | Lightweight dataclasses for inter-brick exchange |
 | `music_mixer` | Music selection and mixing |
 | `naming` | Single source of truth for asset file naming |
 | `post_effects` | Transitions, zoom, color grading |
 | `project_state` | Global project state aggregation |
+| `scene_renderer` | Per-shot scene MP4 (image + sub-titre + transition + highlight orange) |
+| `scene_timing` | Validated source-of-truth timing plan (Phase + progress per layer) |
 | `script_schema` | Script normalization (4 formats → Shot dataclass) |
 | `sfx_mixer` | Sound effect placement and mixing |
 | `take_scorer` | Automatic quality scoring for video take variants |
 | `text_splitter` | Text → timed segments for cut video generation |
 | `tracking` | Generation tracking / lineage metadata |
+| `tts_text_normalizer` | FR letter-by-letter acronym injection ("T.R.I.") |
 | `vision_describer` | Ollama vision for frame descriptions |
 | `workflow_builder` | LTX + Flux2 workflow builders |
 

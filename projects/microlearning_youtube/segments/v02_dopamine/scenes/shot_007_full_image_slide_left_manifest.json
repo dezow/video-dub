@@ -1,7 +1,7 @@
 {
   "name": "shot_007_full_image_slide_left",
   "spec": {
-    "text": "Les jeux vidéo.",
+    "text": "Les jeux vidéo",
     "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v02_dopamine/shot_07_flux_F.png",
     "layout": "full_image",
     "duration_s": 1.5,
@@ -15,7 +15,7 @@
     "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "slide_left",
-    "exit_transition": "slide_right",
+    "exit_transition": "slide_left",
     "enter_duration_s": 0.5,
     "exit_duration_s": 0.35,
     "enter_easing": "ease_out",
@@ -27,7 +27,10 @@
     "text_padding_px": 32,
     "text_align": "center",
     "text_weight": 700,
-    "text_letter_spacing_pct": 0.0
+    "text_letter_spacing_pct": 0.0,
+    "word_image_text": null,
+    "word_image_bg_fade_s": 0.3,
+    "word_image_text_offset_s": 0.18
   },
   "timing_plan": {
     "duration_s": 1.5,

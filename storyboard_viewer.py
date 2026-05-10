@@ -162,6 +162,448 @@ def _channel_checkboxes():
     return "".join(parts)
 
 
+def _episode_thumbnails(project_id: str, episode: str) -> list[dict]:
+    """Return the thumbnail variants available for `episode`, sourced from
+    the same data backing `/thumbnails/compare`.
+    """
+    try:
+        from viewer.pages.thumbnails_compare import (
+            _list_variants, _thumbs_for_variant,
+        )
+    except Exception:
+        return []
+    out: list[dict] = []
+    for v in _list_variants(project_id):
+        url = _thumbs_for_variant(project_id, v).get(episode)
+        if url:
+            out.append({"variant": v, "url": url})
+    return out
+
+
+def _top_frame_html(*, project_id: str, script_name: str, title: str,
+                    script_title: str, n_shots: int, n_speakers: int,
+                    total_dur: float, is_microlearning: bool) -> str:
+    """Refactored top frame for storyboard pages : brand + title + stats +
+    nav row. Thumbnail variants live in a dedicated section block below
+    (`#section-thumbnails`) — no inline dropdown here.
+    """
+    nav_links = (
+        f'<a href="/" class="tf-nav-item">📋 Index</a>'
+        f'<a href="/scenes?project={project_id}" class="tf-nav-item">🎬 scenes</a>'
+        f'<a href="/list_cards?project={project_id}" class="tf-nav-item">🃏 list-cards</a>'
+        f'<a href="/thumbnails/compare?project={project_id}" class="tf-nav-item">🖼️ thumbs</a>'
+        f'<a href="/youtube?project={project_id}" class="tf-nav-item">📺 chaîne</a>'
+    )
+
+    return (
+        f'<div class="tf-frame">'
+        f'  <div class="tf-row tf-row-main">'
+        f'    <span class="tf-brand">▶ Storyboard</span>'
+        f'    <span class="tf-divider">·</span>'
+        f'    <h1 class="tf-title">{title}</h1>'
+        f'    <span class="tf-script">{script_title}</span>'
+        f'    <span class="tf-stats">{n_shots} shots · {n_speakers} speakers · ~{round(total_dur)}s</span>'
+        f'    <span class="tf-nav">{nav_links}</span>'
+        f'  </div>'
+        f'</div>'
+    )
+
+
+def _pipeline_overview_html(*, project_id: str, episode: str,
+                             n_shots: int, total_dur: float) -> str:
+    """Pipeline-ordered overview : asset-type sections that summarise what
+    exists for this episode and let the user jump to the relevant block.
+
+    Order : SCRIPT → VOICE → IMAGES → SCENES → LIST-CARDS → FINAL.
+    """
+    pdir = ROOT / "projects" / project_id
+    seg_dir = pdir / "segments" / episode
+    out_dir = pdir / "output"
+
+    # Counts
+    script_path = pdir / "scripts" / f"script_{episode}.json"
+    script_chars = 0
+    n_text_display = 0
+    if script_path.exists():
+        try:
+            sd = json.loads(script_path.read_text())
+            script_chars = sum(len((s.get("text") or "")) for s in sd.get("shots", []))
+            n_text_display = sum(1 for s in sd.get("shots", []) if s.get("text_display"))
+        except Exception:
+            pass
+
+    n_flux = len(list(seg_dir.glob("shot_*_flux_*.png"))) if seg_dir.exists() else 0
+    n_word_image = len(list(seg_dir.glob("shot_*_word_*.png"))) if seg_dir.exists() else 0
+    n_scenes = len(list((seg_dir/"scenes").glob("*.mp4"))) if (seg_dir/"scenes").exists() else 0
+    n_listcards = len(list((seg_dir/"list_cards").glob("technique_*.mp4"))) \
+                  if (seg_dir/"list_cards").exists() else 0
+
+    # Final output
+    selected_voice = _resolve_default_voice(project_id, episode) or "youtube500"
+    final_mp4 = out_dir / f"{episode}_{selected_voice}.mp4"
+    final_status = "missing"
+    final_url = ""
+    final_size_mb = 0
+    if final_mp4.exists():
+        final_url = "/" + final_mp4.relative_to(ROOT).as_posix()
+        final_size_mb = final_mp4.stat().st_size // 1024 // 1024
+        # Stale check
+        thresholds = []
+        for p in (script_path, pdir/"tracking.json",
+                  seg_dir/f"full_voice_{selected_voice}.wav",
+                  seg_dir/f"voice_timings_{selected_voice}.json"):
+            if p.exists():
+                thresholds.append(p.stat().st_mtime)
+        mp4_mtime = final_mp4.stat().st_mtime
+        final_status = "stale" if any(mp4_mtime + 1 < t for t in thresholds) else "ready"
+
+    # Scene gallery — lazy : show poster image at load, swap to <video>
+    # only when user hovers/focuses a tile. Was 60 <video preload="metadata">
+    # = 60 metadata fetches on page load (lag).
+    scene_items = ""
+    if n_scenes:
+        scene_dir = seg_dir / "scenes"
+        for mp4 in sorted(scene_dir.glob("shot_*.mp4"))[:60]:
+            poster = mp4.with_name(mp4.stem + "_poster.png")
+            poster_url = f"/{poster.relative_to(ROOT).as_posix()}" if poster.exists() else ""
+            mp4_url = f"/{mp4.relative_to(ROOT).as_posix()}"
+            scene_items += (
+                f'<a class="po-tile" title="{mp4.stem}" data-mp4="{mp4_url}" '
+                f'onmouseenter="poTileHover(this)" onmouseleave="poTileLeave(this)">'
+                f'<img src="{poster_url}" loading="lazy" alt="{mp4.stem}">'
+                f'<span class="po-tile-label">{mp4.stem.split("_")[1]}</span>'
+                f'</a>'
+            )
+
+    # List-card gallery — same lazy strategy
+    lc_items = ""
+    if n_listcards:
+        for mp4 in sorted((seg_dir/"list_cards").glob("technique_*.mp4")):
+            if "_poster" in mp4.stem:
+                continue
+            poster = mp4.with_name(mp4.stem + "_poster.png")
+            poster_url = f"/{poster.relative_to(ROOT).as_posix()}" if poster.exists() else ""
+            mp4_url = f"/{mp4.relative_to(ROOT).as_posix()}"
+            n = mp4.stem.replace("technique_", "").split("_")[0]
+            lc_items += (
+                f'<a class="po-tile po-tile-lc" title="{mp4.stem}" data-mp4="{mp4_url}" '
+                f'onmouseenter="poTileHover(this)" onmouseleave="poTileLeave(this)">'
+                f'<img src="{poster_url}" loading="lazy" alt="{mp4.stem}">'
+                f'<span class="po-tile-label">tech {n}</span>'
+                f'</a>'
+            )
+
+    # Build the THUMBNAILS section (A/B side-by-side, not dropdown)
+    thumbs = _episode_thumbnails(project_id, episode)
+    thumbs_block = ""
+    if thumbs:
+        items = "".join(
+            f'<a class="po-thumb-tile" href="{t["url"]}" target="_blank" '
+            f'title="{t["variant"]} — clic = ouvrir taille réelle">'
+            f'<img src="{t["url"]}" alt="{t["variant"]}">'
+            f'<span class="po-thumb-label">{t["variant"]}</span>'
+            f"</a>"
+            for t in thumbs
+        )
+        thumbs_block = (
+            f'<details class="po-block" id="section-thumbnails" open>'
+            f'<summary class="po-block-title">🖼️ THUMBNAILS — '
+            f'<span class="po-block-meta">{len(thumbs)} variantes (A/B)</span> '
+            f'<a class="po-block-link" href="/thumbnails/compare?project={project_id}" '
+            f'onclick="event.stopPropagation()">tout voir ↗</a>'
+            f'</summary>'
+            f'<div class="po-thumb-row">{items}</div>'
+            f"</details>"
+        )
+
+    # Build the PREVIEW section (voice player on left + video on right)
+    full_voice_path = ROOT / f"projects/{project_id}/segments/{episode}/full_voice_{selected_voice}.wav"
+    if full_voice_path.exists():
+        full_voice_url = "/" + full_voice_path.relative_to(ROOT).as_posix()
+        preview_block = (
+            f'<details class="po-block" id="section-preview" open>'
+            f'<summary class="po-block-title">▶️ PREVIEW — '
+            f'<span class="po-block-meta">voice {selected_voice} + scènes/list-cards synchronisées</span>'
+            f'</summary>'
+            f'<div class="po-preview">'
+            f'<div class="po-preview-left">'
+            f'<div class="po-preview-section-label">🎙️ VOICE</div>'
+            f'<audio class="po-preview-audio" id="poVoiceAudio" controls preload="metadata" '
+            f'src="{full_voice_url}" data-project="{project_id}" data-episode="{episode}" '
+            f'data-voice="{selected_voice}"></audio>'
+            f'<div class="po-preview-controls">'
+            f'<button class="po-btn po-btn-primary" onclick="poStartPreview()">▶ Démarrer preview</button>'
+            f'<button class="po-btn" onclick="poPrevShot()">⏮ Prev shot</button>'
+            f'<button class="po-btn" onclick="poNextShot()">Next shot ⏭</button>'
+            f'<button class="po-btn po-btn-ghost" onclick="poStopPreview()">⏹ Stop</button>'
+            f'</div>'
+            f'<div class="po-preview-status" id="poPreviewStatus">'
+            f'<span class="po-preview-shot-id">—</span>'
+            f'<span class="po-preview-shot-text">cliquer ▶ Démarrer pour lancer la preview synchronisée</span>'
+            f'</div>'
+            f'</div>'
+            f'<div class="po-preview-right">'
+            f'<div class="po-preview-section-label">🎬 VIDEO (scene + transition + sub-titre)</div>'
+            f'<div class="po-preview-stage">'
+            f'<video class="po-preview-video" id="poPreviewVideo" muted loop playsinline></video>'
+            f'<img class="po-preview-image" id="poPreviewImage" alt="" '
+            f'style="display:none">'
+            f'</div>'
+            f'<div class="po-preview-asset-tag" id="poPreviewAssetTag">—</div>'
+            f'</div>'
+            f'</div>'
+            f"</details>"
+        )
+    else:
+        preview_block = (
+            f'<details class="po-block">'
+            f'<summary class="po-block-title">▶️ PREVIEW — '
+            f'<span class="po-block-meta">voice manquante : {selected_voice}</span>'
+            f'</summary>'
+            f'<div class="po-preview"><em class="po-empty">'
+            f'aucun full_voice_{selected_voice}.wav — lance la TTS d\'abord'
+            f'</em></div>'
+            f"</details>"
+        )
+
+    overview_summary = thumbs_block + preview_block
+
+    scenes_empty = (
+        f'<em class="po-empty">aucun scene MP4 — lance '
+        f'<code>generate_scenes.py --episode {episode}</code></em>'
+    )
+    lc_empty = (
+        f'<em class="po-empty">aucun list-card — lance '
+        f'<code>generate_list_cards.py --episode {episode}</code></em>'
+    )
+    final_empty = '<em class="po-empty">aucun MP4 final — lance assemble_microlearning.py</em>'
+    final_stale_note = (
+        ' · <span style="color:#fbbf24">⚠ stale (script ou audio plus récent)</span>'
+        if final_status == "stale" else ""
+    )
+    final_player = (
+        f'<video src="{final_url}" controls preload="metadata" '
+        f'style="max-width:720px;width:100%;border-radius:8px;background:#000;"></video>'
+        f'<div class="po-final-meta">{final_size_mb}M · {episode}_{selected_voice}.mp4'
+        f'{final_stale_note}</div>'
+    ) if final_url else final_empty
+    open_attr_scenes = "open" if n_scenes else ""
+    open_attr_lc = "open" if n_listcards else ""
+    open_attr_final = "open" if final_status != "missing" else ""
+
+    blocks = (
+        f'<details class="po-block" id="section-scenes" {open_attr_scenes}>'
+        f'<summary class="po-block-title">🎬 SCENES — '
+        f'<span class="po-block-meta">{n_scenes}/{n_shots} shots avec MP4 (image + sub-titre + transition)</span>'
+        f'</summary>'
+        f'<div class="po-row">{scene_items or scenes_empty}</div>'
+        f'</details>'
+        f'<details class="po-block" id="section-listcards" {open_attr_lc}>'
+        f'<summary class="po-block-title">🃏 LIST-CARDS — '
+        f'<span class="po-block-meta">{n_listcards} sections (Technique numéro N intros)</span>'
+        f'</summary>'
+        f'<div class="po-row">{lc_items or lc_empty}</div>'
+        f'</details>'
+        f'<details class="po-block" id="section-final" {open_attr_final}>'
+        f'<summary class="po-block-title">🎦 FINAL OUTPUT — '
+        f'<span class="po-block-meta">{episode}_{selected_voice}.mp4 · {final_status}</span>'
+        f'</summary>'
+        f'<div class="po-final">{final_player}</div>'
+        f'</details>'
+    )
+    return overview_summary + blocks
+
+
+def _resolve_default_voice(project_id: str, episode: str) -> str | None:
+    """Resolve the default voice for `episode` from `output/output_manifest.json`.
+
+    Priority :
+      1. `episodes[ep].selected_voice` (user-blessed canonical for this ep)
+      2. youtube500 if available + not rejected (channel canonical default)
+      3. deep600 if available + not rejected
+      4. deep800 if available + not rejected
+      5. None
+    """
+    mf_path = ROOT / f"projects/{project_id}/output/output_manifest.json"
+    if not mf_path.exists():
+        return None
+    try:
+        mf = json.loads(mf_path.read_text())
+    except Exception:
+        return None
+    rejected = {v for v, s in mf.get("voice_status", {}).items()
+                if str(s).startswith("rejected")}
+    ep_entry = mf.get("episodes", {}).get(episode, {})
+    sel = ep_entry.get("selected_voice")
+    if sel and sel not in rejected:
+        return sel
+    candidates = ep_entry.get("candidates", [])
+    # Iterate by VOICE preference (youtube500 first = channel canon),
+    # not by candidates list order. The candidates list is alphabetically
+    # ordered in the manifest which puts deep600 first — but our canonical
+    # preferred voice is youtube500.
+    for v in ("youtube500", "deep600", "deep800"):
+        if v in rejected:
+            continue
+        if any(v in cand for cand in candidates):
+            return v
+    return None
+
+
+def _microlearning_shot_audio_html(disco, shot_id: int) -> str | None:
+    """Per-shot audio playback for microlearning, where audio is stored as
+    one big `full_voice_<voice>.wav` + a `voice_timings_<voice>.json` with
+    Whisper-aligned start/end per shot — NOT as individual `line_NNN.wav`
+    files. So `disco.get_audio()` (which expects per-shot wavs) returns None
+    and the viewer used to show "audio missing" — misleading, the audio IS
+    available, just bundled.
+
+    Voice selection : honours `output/output_manifest.json::episodes[ep].
+    selected_voice` (the canonical, user-blessed default per episode).
+    Falls back to the freshest non-rejected voice_timings file.
+
+    Returns None if no `voice_timings_*.json` exists yet (truly missing).
+    """
+    seg_dir = disco.assets_dir
+    # 1. Try the manifest-blessed default voice first
+    default_voice = _resolve_default_voice(disco.project_id, disco.script_name)
+    timings_path = None
+    if default_voice:
+        candidate = seg_dir / f"voice_timings_{default_voice}.json"
+        if candidate.exists():
+            timings_path = candidate
+
+    # 2. Fallback : freshest canonical voice_timings JSON
+    if timings_path is None:
+        timings_files = sorted(
+            seg_dir.glob("voice_timings_*.json"),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        canonical = [p for p in timings_files
+                     if not any(s in p.stem for s in ("_cropped", "_pretrim", "_v1", "_v2", "_v3"))]
+        timings_files = canonical or timings_files
+        if not timings_files:
+            return None
+        timings_path = timings_files[0]
+
+    voice_name = timings_path.stem.replace("voice_timings_", "")
+    full_voice = seg_dir / f"full_voice_{voice_name}.wav"
+    if not full_voice.exists():
+        return None
+    try:
+        timings = json.loads(timings_path.read_text())
+    except Exception:
+        return None
+    shot_entry = next((s for s in timings.get("shots", []) if s.get("id") == shot_id), None)
+    if not shot_entry:
+        return None
+
+    start = float(shot_entry.get("start", 0))
+    end = float(shot_entry.get("end", start))
+    dur = max(0.0, end - start)
+    if dur <= 0:
+        return None
+
+    # No inline <audio> here — we target the shared `#poVoiceAudio` from the
+    # PREVIEW section via JS. Was 109 redundant <audio> tags pointing at the
+    # same 14 MB WAV (each triggering a HEAD/byte-range request) which lagged
+    # page load badly.
+    return (
+        f'<div class="shot-audio-inline shot-audio-seg" '
+        f'data-start="{start:.3f}" data-end="{end:.3f}" '
+        f'data-voice="{voice_name}">'
+        f'<button class="seg-play" onclick="playShotSegment(this)" '
+        f'title="Play shot segment {start:.2f}s → {end:.2f}s">▶</button>'
+        f'<div class="audio-meta">'
+        f'<span class="audio-badge">🎙️ shot segment</span> '
+        f'<span class="audio-dur">{dur:.2f}s</span> '
+        f'<span class="audio-file">{voice_name} · {start:.2f}s→{end:.2f}s</span>'
+        f"</div></div>"
+    )
+
+
+def _list_card_panel_html(project_id: str, episode: str, intro: dict) -> str:
+    """Render the list-card preview block in place of the Flux variants.
+
+    `intro` is a dict from `shared.list_card_intro_detect` :
+      {shot_id, n, idx, text, section, short_label}
+
+    Looks up the actual file pattern on disk because list cards may have a
+    pattern suffix (`technique_2_grid.mp4`) or none (`technique_2.mp4`).
+    Falls back to a "missing list-card" placeholder if no asset exists yet.
+    """
+    n = intro["n"]
+    seg_dir = ROOT / "projects" / project_id / "segments" / episode / "list_cards"
+    base = f"technique_{n}"
+
+    # Find any matching MP4 (with or without pattern suffix)
+    mp4_path = seg_dir / f"{base}.mp4"
+    poster_path = seg_dir / f"{base}_poster.png"
+    if not mp4_path.exists():
+        candidates = sorted(seg_dir.glob(f"{base}_*.mp4"))
+        if candidates:
+            mp4_path = candidates[0]
+            poster_path = mp4_path.with_name(mp4_path.stem + "_poster.png")
+
+    rel_mp4 = (
+        f"projects/{project_id}/segments/{episode}/list_cards/{mp4_path.name}"
+        if mp4_path.exists() else None
+    )
+    rel_poster = (
+        f"projects/{project_id}/segments/{episode}/list_cards/{poster_path.name}"
+        if poster_path.exists() else None
+    )
+    label = intro["short_label"]
+
+    if not rel_mp4:
+        return (
+            f'<div class="list-card-panel missing">'
+            f'<span class="lcp-tag">🃏 LIST-CARD #{n}</span>'
+            f'<span class="lcp-label">{label}</span>'
+            f'<span class="lcp-warn">⚠ asset manquant — '
+            f'<code>generate_list_cards.py --episode {episode}</code></span>'
+            f"</div>"
+        )
+
+    poster_attr = f' poster="/{rel_poster}"' if rel_poster else ""
+    return (
+        f'<div class="list-card-panel">'
+        f'<div class="lcp-head">'
+        f'<span class="lcp-tag">🃏 LIST-CARD #{n}</span>'
+        f'<span class="lcp-label">{label}</span>'
+        f'<span class="lcp-note">remplace l\'image GenAI sur shot intro de section</span>'
+        f"</div>"
+        f'<video class="lcp-video" src="/{rel_mp4}"{poster_attr} '
+        f'controls preload="metadata" muted loop></video>'
+        f"</div>"
+    )
+
+
+def _word_image_control_html(project_id: str, episode: str, shot_id: int) -> str:
+    """Per-shot inline UI : checkbox + word input + button to generate a
+    word-image PNG (orange bg + white word) used to substitute an
+    unsatisfying GenAI image. Saved as `shot_{NN}_word_{slug}.png` in the
+    segments dir (auto-discovered by AssetDiscovery on next refresh).
+    """
+    sid = f"{shot_id:02d}"
+    return (
+        f'<div class="word-image-ctrl" data-shot="{shot_id}">'
+        f'<label class="wic-toggle">'
+        f'<input type="checkbox" class="wic-cb" '
+        f'onchange="toggleWordImage(this)"> '
+        f'<span class="wic-icon">🟧</span> Image-mot</label>'
+        f'<input type="text" class="wic-input" placeholder="ex: DOPAMINE" '
+        f'maxlength="32" disabled '
+        f'data-project="{project_id}" data-episode="{episode}" '
+        f'data-shot="{shot_id}">'
+        f'<button class="wic-go" disabled '
+        f'onclick="generateWordImage(this)">Générer</button>'
+        f'<span class="wic-status" id="wic-status-{sid}"></span>'
+        f"</div>"
+    )
+
+
 # ═══════════════════════════════════════════════════════════════════════
 #  generate_page_html — SINGLE entry point for all project types
 # ═══════════════════════════════════════════════════════════════════════
@@ -269,23 +711,40 @@ def generate_page_html(project_id: str, script_name: str) -> str:
 
     # ── Voice selector (microlearning) ───────────────────────────────
     voice_sel = ""
-    # Show voices that have a full_voice WAV (no more per-shot clips)
+    # Read output_manifest.json — single source of truth for per-episode
+    # voice selection : `episodes[ep].selected_voice` and project-wide
+    # `voice_status` (rejected_stylistic voices are hidden).
+    manifest_path = ROOT / f"projects/{project_id}/output/output_manifest.json"
+    selected_voice = None
+    rejected_voices = set()
+    if manifest_path.exists():
+        try:
+            mf = json.loads(manifest_path.read_text())
+            for vname, status in mf.get("voice_status", {}).items():
+                if str(status).startswith("rejected"):
+                    rejected_voices.add(vname)
+            ep_entry = mf.get("episodes", {}).get(script_name, {})
+            selected_voice = ep_entry.get("selected_voice")
+        except Exception:
+            pass
+    # Show voices that have a full_voice WAV, exclude deprecated + rejected
     _deprecated_voices = {"youtube300", "podcast100", "podcast200", "docu150"}
     active_voices = []
     for v in voices:
-        if v.name in _deprecated_voices:
+        if v.name in _deprecated_voices or v.name in rejected_voices:
             continue
         fa = disco.assets_dir / f"full_voice_{v.name}.wav"
         if fa.exists():
             active_voices.append(v)
     if active_voices:
         opts = ""
-        # Default to deep600 if available, else first
+        # Default order : output_manifest selected_voice → first available
         default_idx = 0
-        for i, v in enumerate(active_voices):
-            if "deep600" in v.name:
-                default_idx = i
-                break
+        if selected_voice:
+            for i, v in enumerate(active_voices):
+                if v.name == selected_voice:
+                    default_idx = i
+                    break
         # Build full audio URLs + final-video URLs for each voice.
         # A MP4 is exposed only if mtime(mp4) >= max(mtime(audio), tracking, script).
         # Older MP4 = stale (audio regen / verdict change / script edit since assembly).
@@ -410,15 +869,13 @@ def generate_page_html(project_id: str, script_name: str) -> str:
 <title>{title} — {script_title}</title>
 <style>{_css()}</style>
 </head><body class="{"microlearning" if is_microlearning else "episode"}">
-<div class="top-bar">
-  <a href="/">Index</a>
-  <a href="/status">Status</a>
-  <h1>{title} — {script_title}</h1>
-  <span class="stats">{len(shots)} shots · {n_speakers} speakers · ~{round(total_dur)}s</span>
-  <span class="stats" id="prompt-mode-indicator" style="color:#a78bfa">Molette: toggle prompts</span>
-</div>
+{_top_frame_html(project_id=project_id, script_name=script_name, title=title,
+                 script_title=script_title, n_shots=len(shots),
+                 n_speakers=n_speakers, total_dur=total_dur,
+                 is_microlearning=is_microlearning)}
 {voice_sel}
 {vref_bar}
+{_pipeline_overview_html(project_id=project_id, episode=script_name, n_shots=len(shots), total_dur=total_dur) if is_microlearning else ""}
 {mode_toggle}
 <div class="layout" style="position:relative;">
   <div class="sidebar" id="sidebar">
@@ -493,6 +950,7 @@ def generate_page_html(project_id: str, script_name: str) -> str:
     <span id="pvCounter" class="pv-counter">Shot 1 / 146</span>
   </div>
   <img id="pvImage" class="pv-img" src="">
+  <video id="pvVideo" class="pv-img" style="display:none" muted loop playsinline></video>
   <div id="pvText" class="pv-text"></div>
   <div class="pv-verdicts">
     <button class="pv-verdict-approve" onclick="pvVerdict('approved')">Approve</button>
@@ -526,7 +984,18 @@ def _build_shot_panels(
     """Build the HTML for all shot panels."""
     from shared.tracking import get_line_data, get_verdict
 
+    is_microlearning = project_id == "microlearning_youtube"
     speakers = disco.speakers
+
+    # ── List-card intro detection (microlearning only) ─────────────────────
+    # For shots whose text starts with "Technique numéro X" / "Étape Y" /
+    # "Règle Z", we replace the regular Flux variants with a preview of the
+    # list-card poster + MP4 (the assembled section transition). Detection
+    # is strict text-match — no false positives on filler shots.
+    list_card_intros: dict[int, dict] = {}
+    if is_microlearning:
+        from shared.list_card_intro_detect import list_card_intros_by_shot_id
+        list_card_intros = list_card_intros_by_shot_id(disco.script)
     colors_list = ["#ff6b6b", "#4ecdc4", "#ffe66d", "#a78bfa", "#f97316", "#06b6d4"]
     speaker_colors = {sid: colors_list[i % len(colors_list)] for i, sid in enumerate(speakers)}
 
@@ -721,13 +1190,20 @@ def _build_shot_panels(
                 f"</div></div>"
             )
         else:
-            shot_audio_inline_html = (
-                f'<div class="shot-audio-inline missing">'
-                f'<div class="audio-meta">'
-                f'<span class="audio-badge">⚠️ audio missing</span> '
-                f'<span class="audio-file">expected: line_{shot.id:03d}_{shot.speaker}.wav</span>'
-                f"</div></div>"
-            )
+            # Microlearning fallback : audio is `full_voice_X.wav` +
+            # `voice_timings_X.json` (Whisper-aligned), not per-shot wavs.
+            ml_audio = (_microlearning_shot_audio_html(disco, shot.id)
+                        if is_microlearning else None)
+            if ml_audio:
+                shot_audio_inline_html = ml_audio
+            else:
+                shot_audio_inline_html = (
+                    f'<div class="shot-audio-inline missing">'
+                    f'<div class="audio-meta">'
+                    f'<span class="audio-badge">⚠️ audio missing</span> '
+                    f'<span class="audio-file">expected: line_{shot.id:03d}_{shot.speaker}.wav</span>'
+                    f"</div></div>"
+                )
 
         # ── Build shot panel ─────────────────────────────────────────
         # For episode projects with videos: skeleton + images + videos modes
@@ -780,7 +1256,8 @@ def _build_shot_panels(
               {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux">FLUX C:</span> ' + flux_prompts_C.get(shot.id, "").replace(chr(34), "&quot;").replace("<", "&lt;") + "</div>" if flux_prompts_C.get(shot.id) else ""}
               {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux" style="color:#22c55e;">E (Flux):</span> ' + flux_prompts_E.get(shot.id, "").replace(chr(34), "&quot;").replace("<", "&lt;") + "</div>" if flux_prompts_E.get(shot.id) else ""}
               {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux" style="color:#f59e0b;">F (Klein):</span> ' + klein_prompts_F.get(shot.id, "").replace(chr(34), "&quot;").replace("<", "&lt;") + "</div>" if klein_prompts_F.get(shot.id) else ""}
-              <div class="variants-row">{img_cards}</div>
+              {_list_card_panel_html(project_id, script_name, list_card_intros[shot.id]) if shot.id in list_card_intros else f'<div class="variants-row">{img_cards}</div>'}
+              {_word_image_control_html(project_id, script_name, shot.id) if is_microlearning and shot.id not in list_card_intros else ""}
             </div>"""
 
     # ── Free / Archive sidebar (fixed right panel) ──────────────────────
@@ -3314,10 +3791,23 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             # Load script for shot text
             script_path = pdir / "scripts" / f"script_{episode}.json"
             script_shots = {}
+            script_data = {}
             if script_path.exists():
-                sd = json.loads(script_path.read_text(encoding="utf-8"))
-                for s in sd.get("shots", []):
+                script_data = json.loads(script_path.read_text(encoding="utf-8"))
+                for s in script_data.get("shots", []):
                     script_shots[s["id"]] = s.get("text", "")
+
+            # Detect list-card intro shots (replace image with technique MP4)
+            list_card_intros = {}
+            scenes_dir = seg_dir / "scenes"
+            cards_dir = seg_dir / "list_cards"
+            try:
+                from shared.list_card_intro_detect import (
+                    list_card_intros_by_shot_id,
+                )
+                list_card_intros = list_card_intros_by_shot_id(script_data)
+            except Exception:
+                pass
 
             # Resolve image per shot
             # Priority: 1. approved (green) image, 2. E (fallback exists = F was bad),
@@ -3374,12 +3864,39 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                     line_data.get(f"verdict_{img_channel}_image", "") if img_channel else ""
                 )
 
+                # Resolve scene MP4 (image + sub-titre + transition rendered)
+                scene_mp4_rel = ""
+                if scenes_dir.exists():
+                    matches = sorted(scenes_dir.glob(f"shot_{sid:03d}_*.mp4"))
+                    # Prefer the most recent (latest regen with current rules)
+                    if matches:
+                        latest = max(matches, key=lambda p: p.stat().st_mtime)
+                        scene_mp4_rel = "/" + os.path.relpath(latest, ROOT)
+
+                # Resolve list-card MP4 if this is a section-intro shot
+                list_card_mp4_rel = ""
+                list_card_label = ""
+                if sid in list_card_intros:
+                    intro = list_card_intros[sid]
+                    n = intro["n"]
+                    list_card_label = intro["short_label"]
+                    if cards_dir.exists():
+                        cand = cards_dir / f"technique_{n}.mp4"
+                        if not cand.exists():
+                            cand_list = sorted(cards_dir.glob(f"technique_{n}_*.mp4"))
+                            cand = cand_list[0] if cand_list else None
+                        if cand and cand.exists():
+                            list_card_mp4_rel = "/" + os.path.relpath(cand, ROOT)
+
                 result_shots.append(
                     {
                         "id": sid,
                         "start": shot["start"],
                         "end": shot["end"],
                         "image": f"/{img_rel}" if img_rel else "",
+                        "scene_mp4": scene_mp4_rel,
+                        "list_card_mp4": list_card_mp4_rel,
+                        "list_card_label": list_card_label,
                         "text": script_shots.get(sid, ""),
                         "channel": img_channel,
                         "verdict": img_verdict,
@@ -3611,6 +4128,84 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
                 self.wfile.write(json.dumps({"ok": True}).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(str(e).encode())
+        elif parsed.path == "/api/word_image_generate":
+            # Generate a word-image PNG (orange bg + white word) for a shot.
+            # Saves as shot_{NN}_word_{slug}.png next to the regular flux variants
+            # so AssetDiscovery can pick it up. Returns the relative URL.
+            try:
+                data = json.loads(body)
+                project = data["project"]
+                episode = data["episode"]
+                shot_id = int(data["shot"])
+                word = (data.get("word") or "").strip()
+                if not word:
+                    raise ValueError("Empty word")
+
+                from PIL import Image as _Image
+                from shared.scene_renderer import (
+                    SceneSpec, _render_word_image_frame, _build_timing_plan
+                )
+
+                # Use a fixed mid-hold poster frame (no animation in PNG)
+                spec = SceneSpec(
+                    text="", word_image_text=word,
+                    duration_s=2.0, fps=30,
+                    size=(1920, 1080),  # 16:9 — same as scenes/final video
+                    bg_color="#FFFFFF",
+                    accent_color="#FF6A00",
+                )
+                plan = _build_timing_plan(spec)
+                # Mid-hold = peak opacity (bg fully visible, word visible)
+                mid_frame = int((spec.duration_s / 2) * spec.fps)
+                img = _render_word_image_frame(spec, mid_frame, plan)
+
+                # Sanitize the word for the filename
+                slug = re.sub(r"[^A-Za-z0-9_-]+", "_", word)[:24].strip("_") or "word"
+                fname = f"shot_{shot_id:02d}_word_{slug}.png"
+                out_path = (ROOT / "projects" / project / "segments" /
+                            episode / fname)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                img.save(out_path, "PNG", optimize=True)
+
+                # Lineage : write a sidecar manifest next to the PNG so the
+                # asset is fully traceable (word, params, generator, date).
+                # Keeps parity with how scene MP4s + Flux variants are tracked.
+                from datetime import datetime as _dt
+                manifest_path = out_path.with_suffix(".manifest.json")
+                manifest = {
+                    "kind": "word_image",
+                    "shot_id": shot_id,
+                    "word": word,
+                    "slug": slug,
+                    "spec": {
+                        "size": list(spec.size),
+                        "bg_color": spec.bg_color,
+                        "accent_color": spec.accent_color,
+                        "word_image_text": spec.word_image_text,
+                        "word_image_bg_fade_s": spec.word_image_bg_fade_s,
+                        "word_image_text_offset_s": spec.word_image_text_offset_s,
+                    },
+                    "generator": "storyboard_viewer.py /api/word_image_generate",
+                    "renderer": "shared.scene_renderer._render_word_image_frame",
+                    "renderer_version": 2,
+                    "created_at": _dt.now().isoformat(timespec="seconds"),
+                    "outputs": {"png": fname},
+                }
+                manifest_path.write_text(
+                    json.dumps(manifest, indent=2, ensure_ascii=False))
+
+                rel = f"projects/{project}/segments/{episode}/{fname}"
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    "ok": True, "rel": rel, "url": "/" + rel, "word": word,
+                    "manifest": manifest_path.name,
+                }).encode())
             except Exception as e:
                 self.send_response(400)
                 self.end_headers()

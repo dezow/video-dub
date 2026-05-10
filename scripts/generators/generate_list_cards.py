@@ -32,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
+from shared.list_card_intro_detect import detect_list_card_intros
 from shared.list_card_renderer import ListCardSpec, render_list_card
 
 PROJECT_DIR = ROOT / "projects" / "microlearning_youtube"
@@ -192,10 +193,28 @@ def main() -> int:
         if not script_path.exists():
             sys.exit(f"Script not found: {script_path}")
         script = json.loads(script_path.read_text())
-        cards = _extract_list_cards(script)
-        if not cards:
-            sys.exit(f"No list-cards detected in {args.episode}. Try tagging the "
-                     "intro shots with 'is_list_card': true in the script.")
+        # Use the SHARED strict detector (single source of truth).
+        # The earlier `_extract_list_cards` (kept below for ad-hoc use)
+        # combined section-name detection + regex which produced false
+        # positives on filler shots like v06 #95 "Andrew Huberman…" or
+        # v07 #32 "Un étudiant en médecine…". The strict detector
+        # requires the shot text to start with the keyword (technique /
+        # étape / règle / etc.) — audited zero false positives across
+        # v02-v07 (2026-05-10).
+        intros = detect_list_card_intros(script)
+        if not intros:
+            sys.exit(f"No list-cards detected in {args.episode}. Make sure "
+                     "intro shots start with 'Technique numéro N :', "
+                     "'Étape N :', or similar.")
+        # Map to the legacy `cards` shape (idx + shot_id + text + section)
+        # so the rendering loop below stays unchanged. Note `idx` here
+        # comes from the strict detector's text-extracted N (not seq) —
+        # so v06 with a Huberman filler doesn't bump the real tech 4.
+        cards = [
+            {"idx": i["n"], "shot_id": i["shot_id"], "text": i["text"],
+             "section": i["section"], "short_label": i["short_label"]}
+            for i in intros
+        ]
     else:
         sys.exit("Pass --episode <ep> or --text '…'")
 
@@ -212,8 +231,10 @@ def main() -> int:
     print(f"Cards : {len(cards)}")
 
     for c in cards:
-        # Normalise the verbose text ("Technique numéro un : …" → "1. …")
-        c["text"] = _normalize_to_short_label(c["idx"], c["text"])
+        # `short_label` comes from the strict detector and already strips
+        # the "Et " prefix and the "Technique numéro X :" boilerplate.
+        # For ad-hoc paths (no detector hit) fall back to legacy normaliser.
+        c["text"] = c.get("short_label") or _normalize_to_short_label(c["idx"], c["text"])
         for pat in patterns:
             base = args.name or f"technique_{c['idx']}"
             if len(patterns) > 1:

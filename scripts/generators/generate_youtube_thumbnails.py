@@ -31,16 +31,36 @@ FONTS_DIR = PREVIEW / "_shared" / "fonts"
 
 W, H = 1280, 720
 
-# Per-episode brief : (scene_shot, [line1, LINE2_HIGHLIGHT, line3])
-# 3-liners selected from viral_proposals_per_episode.md (option A —
-# loss-aversion + counter-intuitive + identity flattery patterns).
-EPISODES = {
+# Per-episode brief : per-variant (scene_shot, [line1, LINE2_HIGHLIGHT, line3])
+#
+# v1_doodle_minimal : option positive (loss-aversion + counter-intuitive +
+# identity flattery) — orange `#FF6A00`, ton mesuré, brand canon Petit Malin.
+#
+# v3_alert         : option "alarmant léger" — negative-identity listicle +
+# brutal-honesty signal calibré modéré (pas Dr Berg). Couleur orange-rouge
+# `#FF3B00` pour signaler l'alerte sans casser le brand. Inspiré des top
+# performers SMM (468k+ vues) : "Habits That Are Signs Of Low Intelligence",
+# "5 Brutal Signs That Make You Look Stupid".
+EPISODES_V1 = {
     "v02_dopamine":         ("shot_101_flux_F.png", ["Plus envie ?",       "DOPAMINE EN PANNE",   "c'est pas toi"]),
     "v03_anxiete":          ("shot_105_flux_F.png", ["Tu penses trop",     "C'EST PAS TOI",       "ton cerveau te piège"]),
     "v04_confiance":        ("shot_09_flux_F.png",  ["T'es pas nul",       "TU ES PLUS MALIN",    "que tu crois"]),
     "v05_procrastination":  ("shot_101_flux_F.png", ["99% procrastinent",  "PAS POUR LA FLEMME",  "la vraie raison"]),
     "v06_sommeil":          ("shot_05_flux_F.png",  ["Tu dors 8h",         "TOUJOURS NAZE ?",     "c'est pas la durée"]),
     "v07_memoire":          ("shot_104_flux_F.png", ["Retiens",            "N'IMPORTE QUOI",      "en 4 minutes"]),
+}
+EPISODES_V3 = {
+    "v02_dopamine":         ("shot_101_flux_F.png", ["5 habitudes",        "QUI TE BRISENT",      "sans le savoir"]),
+    "v03_anxiete":          ("shot_105_flux_F.png", ["5 signes brutaux",   "QUE TU PANIQUES",     "(et tu l'ignores)"]),
+    "v04_confiance":        ("shot_09_flux_F.png",  ["Si tu fais ça",      "TU TE SABOTES",       "(brutal mais vrai)"]),
+    "v05_procrastination":  ("shot_101_flux_F.png", ["5 signes que",       "TU RATES TA VIE",     "(tu le sens venir)"]),
+    "v06_sommeil":          ("shot_05_flux_F.png",  ["Mauvais sommeil",    "CERVEAU DÉTRUIT",     "5 signes cachés"]),
+    "v07_memoire":          ("shot_104_flux_F.png", ["Tu oublies tout ?",  "TON CERVEAU LÂCHE",   "(avant 40 ans)"]),
+}
+EPISODES = EPISODES_V1
+VARIANT_DEFAULTS = {
+    "v1_doodle_minimal": {"episodes": EPISODES_V1, "accent": "#FF6A00"},
+    "v3_alert":          {"episodes": EPISODES_V3, "accent": "#FF6A00"},  # canon DA
 }
 
 ORANGE = (255, 106, 0)
@@ -73,7 +93,8 @@ def _fit_line(line: str, font_path: Path, max_w: int, max_h: int,
 
 
 def render(ep: str, scene_shot: str, lines: list[str],
-           font_path: Path, *, accent_hex: str = "#FF6A00") -> Path:
+           font_path: Path, *, accent_hex: str = "#FF6A00",
+           variant: str = "v1_doodle_minimal") -> Path:
     """Compose thumbnail for one episode."""
     img = Image.new("RGB", (W, H), WHITE)
     draw = ImageDraw.Draw(img)
@@ -140,7 +161,7 @@ def render(ep: str, scene_shot: str, lines: list[str],
         draw.text((x - bbox[0], y - bbox[1]), line, font=font, fill=text_color)
         y += lh + line_gap
 
-    out_dir = PREVIEW / "variants" / "v1_doodle_minimal" / "assets" / "thumbnails"
+    out_dir = PREVIEW / "variants" / variant / "assets" / "thumbnails"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{ep}.png"
     img.save(out_path, "PNG", optimize=True)
@@ -153,16 +174,25 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--ep", help="Restrict to one episode (e.g. v02_dopamine)")
     p.add_argument("--font", default="Poppins-Bold.ttf")
-    p.add_argument("--accent", default="#FF6A00")
+    p.add_argument("--accent", default=None,
+                   help="Override accent hex. Default = variant default.")
+    p.add_argument("--variant", default="v1_doodle_minimal",
+                   choices=list(VARIANT_DEFAULTS.keys()),
+                   help="Variant style : v1_doodle_minimal (positive, canon) "
+                        "or v3_alert (negative-id, alarmant léger).")
     args = p.parse_args()
 
     font_path = FONTS_DIR / args.font
     if not font_path.exists():
         sys.exit(f"Font not found: {font_path}")
 
-    eps = {args.ep: EPISODES[args.ep]} if args.ep else EPISODES
+    spec = VARIANT_DEFAULTS[args.variant]
+    accent = args.accent or spec["accent"]
+    episodes = spec["episodes"]
+    eps = {args.ep: episodes[args.ep]} if args.ep else episodes
+    print(f"[thumbs] variant={args.variant}  accent={accent}  episodes={len(eps)}")
     for ep, (scene, lines) in eps.items():
-        render(ep, scene, lines, font_path, accent_hex=args.accent)
+        render(ep, scene, lines, font_path, accent_hex=accent, variant=args.variant)
     return 0
 
 

@@ -34,6 +34,31 @@ sys.path.insert(0, str(ROOT))
 
 from shared.scene_renderer import SceneSpec, render_scene
 
+
+def _strip_trailing_period_for_subtitle(text: str) -> str:
+    """Drop the final lone period from displayed subtitle text.
+
+    Rules :
+      - "Hello."     → "Hello"      (single trailing `.` stripped)
+      - "Hello..."   → "Hello..."   (ellipsis kept — 3 dots = pause)
+      - "Hello!"     → "Hello!"     (kept)
+      - "Hello?"     → "Hello?"     (kept)
+      - "Tu... rien." → "Tu... rien" (mid `...` stays, final `.` stripped)
+      - "Hello.."    → "Hello.."    (preserved — unusual, treat as intentional)
+
+    The script's `text` field is never mutated — this only normalises the
+    subtitle layer of the scene render, so TTS lineage (full_text_chars)
+    stays valid.
+    """
+    s = text.rstrip()
+    if not s:
+        return s
+    # Strip a single bare period at the end. A `..` or `...` doesn't match
+    # because the second-to-last char is also `.`.
+    if s[-1] == "." and (len(s) < 2 or s[-2] != "."):
+        return s[:-1].rstrip()
+    return s
+
 PROJECT_DIR = ROOT / "projects" / "microlearning_youtube"
 SCRIPTS_DIR = PROJECT_DIR / "scripts"
 SEGMENTS_DIR = PROJECT_DIR / "segments"
@@ -54,18 +79,26 @@ DEFAULT_LAYOUT_CYCLE = [
 ]
 
 # Transition rotation : alternate enter/exit pairs across consecutive shots
-# so the video doesn't feel mechanical (always the same fade-slide-up).
-# Each entry is (enter_transition, exit_transition).
-# Pattern : the dominant fade_slide_up is anchor, punctuated with variations.
+# so the video doesn't feel mechanical. Each entry is (enter, exit).
+#
+# IMPORTANT — motion coherence rule :
+# A "slide" transition in our convention is named after the DIRECTION OF
+# MOTION (e.g. fade_slide_up = the layer moves UPWARD, both enter and exit).
+# Therefore enter and exit MUST share the same direction so the layer
+# flows through the frame coherently. Mixing fade_slide_down enter with
+# fade_slide_up exit makes the layer "come from above and leave above" —
+# visually broken (user-reported bug 2026-05-10).
+#
+# Use *paired* directions in this cycle.
 DEFAULT_TRANSITION_CYCLE = [
-    ("fade_slide_up",   "fade_slide_up"),    # SMM signature (50% of shots)
+    ("fade_slide_up",   "fade_slide_up"),    # UP-flow (signature SMM, ≈ 50% of shots)
     ("fade_slide_up",   "fade_slide_up"),
     ("fade",            "fade"),             # pure fade for emphasis
     ("fade_slide_up",   "fade_slide_up"),
-    ("scale",           "fade"),             # zoom-in entry, fade-out exit
+    ("scale",           "scale"),            # zoom in & out (same axis)
     ("fade_slide_up",   "fade_slide_up"),
-    ("slide_left",      "slide_right"),      # horizontal punctuation
-    ("fade_slide_down", "fade_slide_up"),    # rare reverse direction
+    ("slide_left",      "slide_left"),       # LEFT-flow (continuous leftward motion)
+    ("fade_slide_down", "fade_slide_down"),  # DOWN-flow (continuous downward motion)
 ]
 
 
@@ -122,7 +155,19 @@ def main() -> int:
                    help="Voice for timings JSON (default youtube500)")
     p.add_argument("--output-subdir", default="scenes",
                    help="Output dir name under segments/<ep>/ (default 'scenes')")
+    p.add_argument("--word-image", action="append", default=[],
+                   help="Override a shot to render as word-image. Format: "
+                        "'<shot_id>:<WORD>' (repeatable). "
+                        "Example: --word-image 5:DOPAMINE --word-image 12:BOOM")
     args = p.parse_args()
+
+    # Parse --word-image overrides into a dict {shot_id: word}
+    word_image_overrides: dict[int, str] = {}
+    for entry in args.word_image:
+        if ":" not in entry:
+            sys.exit(f"--word-image expects '<id>:<WORD>', got: {entry!r}")
+        sid_str, word = entry.split(":", 1)
+        word_image_overrides[int(sid_str)] = word.strip()
 
     w, h = (int(x) for x in args.size.split("x"))
     script_path = SCRIPTS_DIR / f"script_{args.episode}.json"
@@ -150,13 +195,31 @@ def main() -> int:
     n_done = 0
     for i, shot in enumerate(shots):
         sid = shot.get("id")
-        text = (shot.get("text") or "").strip()
+        # `text_display` (optional) carries `**markdown**` highlights for the
+        # scene renderer; falls back to `text` (the canonical TTS input).
+        # We separate the two so adding highlights NEVER mutates the TTS
+        # lineage (voice_manifest.full_text_chars stays valid).
+        # Then strip the trailing lone period — a writer-vs-screen rule :
+        # the script keeps "." for TTS diction, the subtitle drops it for
+        # cleaner visual punctuation. `?`, `!`, and `...` are preserved.
+        text_render = (shot.get("text_display") or shot.get("text") or "").strip()
+        text_render = _strip_trailing_period_for_subtitle(text_render)
+        text = text_render
         if not text:
             continue
-        img_path = _pick_image(seg_dir, sid)
-        if not img_path:
-            print(f"  ⚠ shot {sid}: no image found, skipping")
-            continue
+        # Word-image mode : overrides image lookup. Source priority:
+        #   1. --word-image CLI override
+        #   2. shot.word_image_text in the script JSON
+        word_image_text = (
+            word_image_overrides.get(sid)
+            or shot.get("word_image_text")
+        )
+        img_path = None
+        if not word_image_text:
+            img_path = _pick_image(seg_dir, sid)
+            if not img_path:
+                print(f"  ⚠ shot {sid}: no image found, skipping")
+                continue
         layout = args.layout or DEFAULT_LAYOUT_CYCLE[i % len(DEFAULT_LAYOUT_CYCLE)]
         if args.enter_transition or args.exit_transition:
             enter_t = args.enter_transition or "fade_slide_up"
@@ -165,17 +228,23 @@ def main() -> int:
             enter_t, exit_t = DEFAULT_TRANSITION_CYCLE[i % len(DEFAULT_TRANSITION_CYCLE)]
         duration = _shot_duration_s(timings_path, sid)
         spec = SceneSpec(
-            text=text, image_path=str(img_path), layout=layout,
+            text=text, image_path=str(img_path) if img_path else None,
+            layout=layout,
             duration_s=duration, fps=args.fps, size=(w, h),
             bg_color=args.bg, text_color=args.text_color,
             accent_color=args.accent,
             enter_transition=enter_t,
             exit_transition=exit_t,
+            word_image_text=word_image_text,
         )
-        name = f"shot_{sid:03d}_{layout}_{enter_t}"
+        if word_image_text:
+            name = f"shot_{sid:03d}_word_image_{enter_t}"
+        else:
+            name = f"shot_{sid:03d}_{layout}_{enter_t}"
         paths = render_scene(spec, out_dir, name=name)
         n_done += 1
-        print(f"  ✓ shot {sid:>3}  {layout:<22}  {duration:.1f}s  "
+        tag = f"WORD:{word_image_text}" if word_image_text else layout
+        print(f"  ✓ shot {sid:>3}  {tag:<22}  {duration:.1f}s  "
               f"{paths['video'].stat().st_size//1024}K")
 
     print(f"\nDone : {n_done} scenes written to {out_dir}")

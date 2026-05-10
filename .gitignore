@@ -84,3 +84,12 @@ comfyui/custom_nodes/*
 # media-toolkit (external dependency — only our Linux start script is tracked)
 media-toolkit/*
 !media-toolkit/start.sh
+
+# Local IDE state (Claude Code session, etc.)
+.claude/
+.logs
+
+# Personal meeting transcripts (not project assets)
+projects/_meeting_transcript/
+projects/double_meeting_full_context*.m4a
+projects/double_meeting_full_context*.txt

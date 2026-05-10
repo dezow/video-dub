@@ -1,7 +1,7 @@
 {
   "name": "shot_006_text_below_fade_slide_up",
   "spec": {
-    "text": "Même les trucs que t'adorais avant.",
+    "text": "Même les trucs que t'adorais avant",
     "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v02_dopamine/shot_06_flux_F.png",
     "layout": "text_below",
     "duration_s": 1.88,
@@ -27,7 +27,10 @@
     "text_padding_px": 32,
     "text_align": "center",
     "text_weight": 700,
-    "text_letter_spacing_pct": 0.0
+    "text_letter_spacing_pct": 0.0,
+    "word_image_text": null,
+    "word_image_bg_fade_s": 0.3,
+    "word_image_text_offset_s": 0.18
   },
   "timing_plan": {
     "duration_s": 1.88,

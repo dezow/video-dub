@@ -3,8 +3,8 @@
   "_doc": "Final MP4 selection per episode for the YouTube channel. Voice variants generated: deep600 (variant 1), deep800 (variant 2), youtube500 (variant 3). 'selected' = the file to publish.",
   "last_updated": "2026-05-09",
   "voice_status": {
-    "deep600":    "candidate",
-    "deep800":    "rejected_stylistic — user dislikes this voice timbre regardless of trim correctness",
+    "deep600": "candidate",
+    "deep800": "rejected_stylistic — user dislikes this voice timbre regardless of trim correctness",
     "youtube500": "candidate"
   },
   "episodes": {
@@ -27,10 +27,70 @@
         "v02_dopamine_youtube500.mp4"
       ]
     },
-    "v03_anxiete":         {"selected": null, "candidates": ["v03_anxiete_deep600.mp4", "v03_anxiete_deep800.mp4", "v03_anxiete_youtube500.mp4"]},
-    "v04_confiance":       {"selected": null, "candidates": ["v04_confiance_deep600.mp4", "v04_confiance_deep800.mp4", "v04_confiance_youtube500.mp4"]},
-    "v05_procrastination": {"selected": null, "candidates": ["v05_procrastination_deep600.mp4", "v05_procrastination_deep800.mp4", "v05_procrastination_youtube500.mp4"]},
-    "v06_sommeil":         {"selected": null, "candidates": ["v06_sommeil_deep600.mp4", "v06_sommeil_deep800.mp4", "v06_sommeil_youtube500.mp4"]},
-    "v07_memoire":         {"selected": null, "candidates": ["v07_memoire_deep600.mp4", "v07_memoire_deep800.mp4", "v07_memoire_youtube500.mp4"]}
+    "v03_anxiete": {
+      "selected": "v03_anxiete_youtube500.mp4",
+      "candidates": [
+        "v03_anxiete_deep600.mp4",
+        "v03_anxiete_deep800.mp4",
+        "v03_anxiete_youtube500.mp4"
+      ],
+      "selected_voice": "youtube500",
+      "decided_at": "2026-05-10",
+      "notes": [
+        "Default applied 2026-05-10 : youtube500 (canon Petit Malin per voice_status)."
+      ]
+    },
+    "v04_confiance": {
+      "selected": "v04_confiance_youtube500.mp4",
+      "candidates": [
+        "v04_confiance_deep600.mp4",
+        "v04_confiance_deep800.mp4",
+        "v04_confiance_youtube500.mp4"
+      ],
+      "selected_voice": "youtube500",
+      "decided_at": "2026-05-10",
+      "notes": [
+        "Default applied 2026-05-10 : youtube500 (canon Petit Malin per voice_status)."
+      ]
+    },
+    "v05_procrastination": {
+      "selected": "v05_procrastination_youtube500.mp4",
+      "candidates": [
+        "v05_procrastination_deep600.mp4",
+        "v05_procrastination_deep800.mp4",
+        "v05_procrastination_youtube500.mp4"
+      ],
+      "selected_voice": "youtube500",
+      "decided_at": "2026-05-10",
+      "notes": [
+        "Default applied 2026-05-10 : youtube500 (canon Petit Malin per voice_status)."
+      ]
+    },
+    "v06_sommeil": {
+      "selected": "v06_sommeil_youtube500.mp4",
+      "candidates": [
+        "v06_sommeil_deep600.mp4",
+        "v06_sommeil_deep800.mp4",
+        "v06_sommeil_youtube500.mp4"
+      ],
+      "selected_voice": "youtube500",
+      "decided_at": "2026-05-10",
+      "notes": [
+        "Default applied 2026-05-10 : youtube500 (canon Petit Malin per voice_status)."
+      ]
+    },
+    "v07_memoire": {
+      "selected": "v07_memoire_youtube500.mp4",
+      "candidates": [
+        "v07_memoire_deep600.mp4",
+        "v07_memoire_deep800.mp4",
+        "v07_memoire_youtube500.mp4"
+      ],
+      "selected_voice": "youtube500",
+      "decided_at": "2026-05-10",
+      "notes": [
+        "Default applied 2026-05-10 : youtube500 (canon Petit Malin per voice_status)."
+      ]
+    }
   }
 }

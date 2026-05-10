@@ -341,9 +341,30 @@ function updatePreviewShot(idx) {{
   pvIdx=idx;
   const shot=pvData.shots[idx];
   const img=document.getElementById('pvImage');
-  if(img && shot.image) img.src=shot.image;
+  const vid=document.getElementById('pvVideo');
+  // Preview asset priority : list_card_mp4 → scene_mp4 → static image
+  // The audio (full_voice) remains the master clock; the video element is
+  // played in sync (muted) and looped so its duration doesn't constrain.
+  const useVideo = !!(shot.list_card_mp4 || shot.scene_mp4);
+  if(useVideo && vid) {{
+    const src = shot.list_card_mp4 || shot.scene_mp4;
+    if(vid.src !== location.origin + src && vid.getAttribute('src') !== src) {{
+      vid.src = src;
+    }}
+    vid.muted = true; vid.loop = true; vid.style.display = 'block';
+    vid.play().catch(()=>{{}});
+    if(img) img.style.display = 'none';
+  }} else {{
+    if(vid) {{ vid.pause(); vid.style.display = 'none'; vid.removeAttribute('src'); vid.load(); }}
+    if(img) {{
+      img.style.display = 'block';
+      if(shot.image) img.src = shot.image;
+    }}
+  }}
   const txt=document.getElementById('pvText');
-  if(txt) txt.textContent=shot.text||'';
+  if(txt) {{
+    txt.textContent = shot.list_card_label || shot.text || '';
+  }}
   const ctr=document.getElementById('pvCounter');
   // Show verdict + channel in counter
   const v=shot.verdict||'';
@@ -525,48 +546,298 @@ document.querySelectorAll('.cut-col:not([data-initial-verdict])').forEach(c=>{{
   if(c.querySelector('audio,video')) c.classList.add('variant-new');
 }});
 
-// ── Zoom on hover (mousewheel) ────────────────────────────
-document.addEventListener('wheel',e=>{{
-  const card=e.target.closest('.variant-card');
-  if(!card) return;
-  const img=card.querySelector('img');
-  if(!img) return;
-  e.preventDefault();
-  let zoom=parseFloat(card.dataset.zoomLevel||'1.0');
-  const step=0.05;
-  zoom=e.deltaY<0?Math.min(zoom+step,3.0):Math.max(zoom-step,1.0);
-  card.dataset.zoomLevel=zoom.toFixed(2);
-  img.style.transform='scale('+zoom.toFixed(2)+')';
-  const badge=card.querySelector('.zoom-badge');
-  if(badge){{badge.textContent=zoom.toFixed(1)+'x';badge.style.display='block';}}
-}},{{passive:false}});
+// Mousewheel zoom on variant cards REMOVED 2026-05-10 (user found it
+// unergonomic). Image variants now use plain hover/click — see lightbox
+// for full-size view.
 
-// ── Zoom reset on mouseleave (revert to locked level) ─────
-document.querySelectorAll('.variant-card').forEach(card=>{{
-  card.addEventListener('mouseleave',()=>{{
-    const locked=parseFloat(card.dataset.lockedZoom||'1.0');
-    card.dataset.zoomLevel=locked.toFixed(2);
-    const img=card.querySelector('img');
-    if(img) img.style.transform=locked>1.0?'scale('+locked.toFixed(2)+')':'';
-    const badge=card.querySelector('.zoom-badge');
-    if(badge){{
-      badge.style.display=locked>1.0?'block':'none';
-      badge.textContent=locked.toFixed(1)+'x';
-    }}
-    if(locked>1.0) card.classList.add('has-locked-zoom');
-    else card.classList.remove('has-locked-zoom');
-  }});
-}});
-
-// ── Stop all audio/video when clicking play on another ──
+// ── Stop other audible media when clicking play on a new one ──
+// IMPORTANT : MUTED media (the preview video stage, gallery hover-tiles)
+// never displace the active audio — they're decorative and synchronised
+// with the audio, NOT competing with it. Without this guard, vid.play()
+// in the preview transitions would pause the audio (was the "shot 1 then
+// freeze" bug).
 const _activePlayers=new Set();
 document.querySelectorAll('audio, video').forEach(el=>{{
   el.addEventListener('play',()=>{{
-    _activePlayers.forEach(other=>{{ if(other!==el && !other.paused) other.pause(); }});
+    if (el.muted) return;  // muted = decorative, no audio conflict
+    _activePlayers.forEach(other=>{{
+      if (other === el || other.muted) return;
+      if (!other.paused) other.pause();
+    }});
     _activePlayers.add(el);
   }});
   el.addEventListener('pause',()=>{{ _activePlayers.delete(el); }});
 }});
+
+// ── In-page PREVIEW section (voice player on left, video stage on right) ──
+// Audio is the master clock. The video stage swaps src on shot transitions.
+// Sync model : we listen to the audio's `timeupdate` event (fires ~4×/sec
+// during playback) instead of requestAnimationFrame — more robust against
+// browser frame skips and doesn't depend on a "poPvActive" flag that can
+// drift out of sync with the audio's actual paused state.
+let poPvData = null;
+let poPvIdx = -1;
+let poPvLoaded = false;
+
+async function poEnsureData() {{
+  if (poPvData) return poPvData;
+  const audio = document.getElementById('poVoiceAudio');
+  if (!audio) return null;
+  const project = audio.dataset.project, episode = audio.dataset.episode;
+  const voice = audio.dataset.voice;
+  const status = document.getElementById('poPreviewStatus');
+  if (status) status.querySelector('.po-preview-shot-text').textContent = 'chargement timings…';
+  try {{
+    const r = await fetch(`/api/timings?project=${{project}}&episode=${{episode}}&voice=${{voice}}`);
+    poPvData = await r.json();
+    if (status) status.querySelector('.po-preview-shot-text').textContent = '';
+  }} catch (e) {{
+    if (status) status.querySelector('.po-preview-shot-text').textContent = 'erreur timings: ' + e.message;
+    return null;
+  }}
+  // Bind sync listener exactly once
+  if (!poPvLoaded) {{
+    audio.addEventListener('timeupdate', poPvSync);
+    audio.addEventListener('seeked', poPvSync);
+    audio.addEventListener('ended', () => {{
+      const vid = document.getElementById('poPreviewVideo');
+      if (vid) vid.pause();
+    }});
+    poPvLoaded = true;
+  }}
+  return poPvData;
+}}
+
+async function poStartPreview() {{
+  const audio = document.getElementById('poVoiceAudio');
+  if (!audio) return;
+  const data = await poEnsureData();
+  if (!data) return;
+  // Cancel any segment-play state — otherwise the _segWatch would pause
+  // the audio at the previous segment's end during the preview.
+  if (typeof _segReset === 'function') _segReset();
+  audio.currentTime = 0;
+  poPvIdx = -1;             // force re-render of shot 0
+  poPvSync();               // render before play to avoid initial flash
+  audio.play().catch(e => console.warn('audio play err', e));
+}}
+
+function poStopPreview() {{
+  const audio = document.getElementById('poVoiceAudio');
+  if (audio) audio.pause();
+  const vid = document.getElementById('poPreviewVideo');
+  if (vid) vid.pause();
+  if (typeof _segReset === 'function') _segReset();
+}}
+
+async function poNextShot() {{
+  await poEnsureData();
+  if (!poPvData) return;
+  const target = Math.min(poPvIdx + 1, poPvData.shots.length - 1);
+  if (target === poPvIdx) return;
+  const audio = document.getElementById('poVoiceAudio');
+  if (audio) audio.currentTime = poPvData.shots[target].start + 0.01;
+  // poPvSync runs via timeupdate/seeked listener
+}}
+
+async function poPrevShot() {{
+  await poEnsureData();
+  if (!poPvData) return;
+  const target = Math.max(poPvIdx - 1, 0);
+  if (target === poPvIdx) return;
+  const audio = document.getElementById('poVoiceAudio');
+  if (audio) audio.currentTime = poPvData.shots[target].start + 0.01;
+}}
+
+function poPvSync() {{
+  if (!poPvData) return;
+  const audio = document.getElementById('poVoiceAudio');
+  if (!audio) return;
+  const t = audio.currentTime;
+  // Binary search for the shot whose start <= t < next.start
+  let lo = 0, hi = poPvData.shots.length - 1, best = 0;
+  while (lo <= hi) {{
+    const mid = (lo + hi) >> 1;
+    if (poPvData.shots[mid].start <= t) {{ best = mid; lo = mid + 1; }}
+    else {{ hi = mid - 1; }}
+  }}
+  if (best !== poPvIdx) {{
+    poPvIdx = best;
+    poRenderShot(best);
+  }}
+}}
+
+function poRenderShot(idx) {{
+  if (!poPvData) return;
+  const shot = poPvData.shots[idx];
+  if (!shot) return;
+  const vid = document.getElementById('poPreviewVideo');
+  const img = document.getElementById('poPreviewImage');
+  const tag = document.getElementById('poPreviewAssetTag');
+  const status = document.getElementById('poPreviewStatus');
+  const dur = shot.end - shot.start;
+  const src = shot.list_card_mp4 || shot.scene_mp4 || '';
+
+  if (src && vid) {{
+    // Order matters : setup attributes BEFORE src change so the new video
+    // inherits muted/loop on its first play attempt. Browsers reset some
+    // playback state when src changes.
+    vid.muted = true;
+    vid.loop = !!shot.list_card_mp4 || dur < 2.0;
+    vid.style.display = 'block';
+    if (img) img.style.display = 'none';
+    const currentSrc = vid.getAttribute('src') || '';
+    if (currentSrc !== src) {{
+      vid.src = src;
+    }}
+    // Always attempt play. The browser queues the play() Promise until the
+    // resource is loaded enough — no need for `loadedmetadata` listener
+    // (which can fail to fire if the video errors). play() returns a
+    // Promise that we catch to log any rejection.
+    const p = vid.play();
+    if (p && p.catch) p.catch(e => {{
+      console.warn('[preview] vid play error shot', idx, e && e.name, e && e.message);
+    }});
+    if (tag) tag.textContent = (shot.list_card_mp4 ? '🃏 ' : '🎬 ') + src.split('/').pop();
+  }} else {{
+    if (vid) {{ vid.pause(); vid.style.display = 'none'; vid.removeAttribute('src'); }}
+    if (img) {{
+      img.style.display = 'block';
+      if (shot.image) img.src = shot.image;
+    }}
+    if (tag) tag.textContent = '🖼️ ' + (shot.image || '').split('/').pop();
+  }}
+  if (status) {{
+    status.querySelector('.po-preview-shot-id').textContent =
+      `Shot ${{shot.id}}/${{poPvData.shots.length}} · ${{shot.start.toFixed(2)}}s → ${{shot.end.toFixed(2)}}s (${{dur.toFixed(2)}}s)`;
+    status.querySelector('.po-preview-shot-text').textContent =
+      shot.list_card_label || shot.text || '';
+  }}
+}}
+
+// ── Lazy scene/list-card gallery tiles (poster img → video on hover) ──
+function poTileHover(tile) {{
+  const url = tile.dataset.mp4;
+  if (!url) return;
+  let vid = tile.querySelector('video');
+  if (!vid) {{
+    vid = document.createElement('video');
+    vid.src = url;
+    vid.muted = true; vid.loop = true; vid.playsInline = true;
+    vid.preload = 'auto';
+    tile.appendChild(vid);
+  }}
+  vid.play().catch(() => {{}});
+}}
+function poTileLeave(tile) {{
+  const vid = tile.querySelector('video');
+  if (vid) vid.pause();
+}}
+
+// ── Per-shot segment audio (microlearning) ──
+// Plays only [start, end] of full_voice_X.wav using a SHARED audio element
+// (`#poVoiceAudio` in the PREVIEW section).
+//
+// State is centralised in `_segActiveBtn` + `_segEnd`. We bind the
+// timeupdate listener ONCE (`_segWatchBound`) and the listener checks the
+// global `_segEnd` — this way starting the full preview can simply clear
+// `_segEnd = null` and the segment-watch becomes a no-op (no listener
+// leak, no audio.pause() at the segment boundary).
+let _segActiveBtn = null;
+let _segEnd = null;
+let _segWatchBound = false;
+
+function _segWatch() {{
+  if (_segEnd === null) return;  // not playing a segment → idle
+  const audio = document.getElementById('poVoiceAudio');
+  if (!audio || audio.paused) return;
+  if (audio.currentTime >= _segEnd) {{
+    audio.pause();
+    if (_segActiveBtn) {{
+      _segActiveBtn.classList.remove('playing'); _segActiveBtn.textContent = '▶';
+    }}
+    _segActiveBtn = null;
+    _segEnd = null;
+  }}
+}}
+
+function _segReset() {{
+  if (_segActiveBtn) {{
+    _segActiveBtn.classList.remove('playing'); _segActiveBtn.textContent = '▶';
+  }}
+  _segActiveBtn = null;
+  _segEnd = null;
+}}
+
+function playShotSegment(btn) {{
+  const audio = document.getElementById('poVoiceAudio');
+  if (!audio) {{ console.warn('No shared #poVoiceAudio (PREVIEW section missing)'); return; }}
+  const ctrl = btn.closest('.shot-audio-seg');
+  const start = parseFloat(ctrl.dataset.start) || 0;
+  const end = parseFloat(ctrl.dataset.end) || 0;
+
+  // Toggle pause if user clicks the same playing button
+  if (_segActiveBtn === btn && !audio.paused) {{
+    audio.pause();
+    _segReset();
+    return;
+  }}
+  // Reset previous button state, then take ownership
+  if (_segActiveBtn && _segActiveBtn !== btn) _segReset();
+
+  audio.currentTime = start;
+  _segEnd = end;
+  _segActiveBtn = btn;
+  btn.classList.add('playing'); btn.textContent = '⏸';
+
+  if (!_segWatchBound) {{
+    audio.addEventListener('timeupdate', _segWatch);
+    _segWatchBound = true;
+  }}
+  audio.play().catch(e => {{
+    _segReset();
+    console.warn('seg play error', e);
+  }});
+}}
+
+// ── Word-image generator (per-shot inline UI) ──
+function toggleWordImage(cb) {{
+  const ctrl = cb.closest('.word-image-ctrl');
+  const inp = ctrl.querySelector('.wic-input');
+  const go  = ctrl.querySelector('.wic-go');
+  inp.disabled = !cb.checked;
+  go.disabled  = !cb.checked || !inp.value.trim();
+  if (cb.checked) inp.focus();
+  inp.oninput = () => {{ go.disabled = !inp.value.trim(); }};
+}}
+async function generateWordImage(btn) {{
+  const ctrl = btn.closest('.word-image-ctrl');
+  const inp = ctrl.querySelector('.wic-input');
+  const status = ctrl.querySelector('.wic-status');
+  const word = inp.value.trim();
+  if (!word) return;
+  btn.disabled = true; status.textContent = '...'; status.classList.remove('err');
+  try {{
+    const r = await fetch('/api/word_image_generate', {{
+      method: 'POST', headers: {{'Content-Type':'application/json'}},
+      body: JSON.stringify({{
+        project: inp.dataset.project,
+        episode: inp.dataset.episode,
+        shot: parseInt(inp.dataset.shot, 10),
+        word: word,
+      }}),
+    }});
+    if (!r.ok) throw new Error(await r.text());
+    const data = await r.json();
+    status.textContent = '✓ ' + data.url.split('/').pop();
+    // Reload after a short delay so AssetDiscovery picks up the new file
+    setTimeout(() => location.reload(), 600);
+  }} catch (e) {{
+    status.classList.add('err');
+    status.textContent = 'erreur: ' + e.message;
+    btn.disabled = false;
+  }}
+}}
 """
 
 

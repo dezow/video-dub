@@ -11,6 +11,7 @@ Usage :
     --text "Bonsoir, voici les nouvelles." \
     --ref-audio /path/to/reference_voice.wav \
     --language French \
+    --device cuda:1 \
     --output /tmp/out.wav
 
 Sortie stdout :
@@ -19,9 +20,28 @@ Sortie stdout :
 
 import argparse
 import os
+import re
 import sys
 import warnings
 from pathlib import Path
+
+# Device pinning (depuis 2026-05-10) — accept "cpu" or "cuda:N" (0-9). The
+# previous mechanism (CUDA_VISIBLE_DEVICES env var) was unreliable because
+# the env didn't always propagate to the transformers grandchild process,
+# silently mis-selecting GPU 0 even when GPU 1 was intended. An explicit
+# CLI flag cannot be lost in transit.
+_DEVICE_RE = re.compile(r"^(cpu|cuda:[0-9])$")
+
+
+def _validate_device(value: str) -> str:
+    """argparse type-checker for ``--device``. Accept ``cpu`` or ``cuda:N``."""
+    v = value.strip().lower()
+    if not _DEVICE_RE.match(v):
+        raise argparse.ArgumentTypeError(
+            f"invalid --device {value!r} : expected 'cpu' or 'cuda:N' "
+            "(N in 0-9)"
+        )
+    return v
 
 warnings.filterwarnings("ignore")
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
@@ -71,6 +91,15 @@ def main():
         help="Tokens max (12Hz: 4096 ≈ 341s audio. 2048 trop bas pour textes >2min)",
     )
     parser.add_argument("--seed", type=int, default=-1)
+    parser.add_argument(
+        "--device",
+        type=_validate_device,
+        default="cuda:0",
+        help="PyTorch device for model load. 'cuda:N' (N in 0-9) or 'cpu'. "
+             "Default cuda:0 = backward-compatible single-GPU. On dual-GPU "
+             "setups, pass cuda:1 to pin Qwen3 TTS off the workhorse GPU "
+             "(see shared.gpu_config.device_for('tts')).",
+    )
     args = parser.parse_args()
 
     if not args.text.strip():
@@ -85,11 +114,25 @@ def main():
     print(f"[tts-qwen-clone] lang={args.language}, text={len(args.text)} chars", flush=True)
     print(f"[tts-qwen-clone] ref: {ref_audio.name}", flush=True)
 
+    # Resolve target device : honour --device unless CUDA is unavailable
+    # (in which case fall back to CPU even if cuda:N was requested, with
+    # a clear log line so the user knows their pin was ignored).
+    if args.device.startswith("cuda:") and not torch.cuda.is_available():
+        print(
+            f"[tts-qwen-clone] WARN : --device {args.device} requested but "
+            "CUDA unavailable, falling back to cpu",
+            file=sys.stderr, flush=True,
+        )
+        device = "cpu"
+    else:
+        device = args.device
+    print(f"[tts-qwen-clone] device: {device}", flush=True)
+
     from qwen_tts import Qwen3TTSModel
 
     model = Qwen3TTSModel.from_pretrained(
         "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-        device_map="cuda:0" if torch.cuda.is_available() else "cpu",
+        device_map=device,
         dtype=torch.bfloat16,
     )
 

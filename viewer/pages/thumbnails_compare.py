@@ -108,10 +108,14 @@ body {
 .tc-zoom-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 .tc-zoom-btn:hover:not(.active) { background: #ececec; }
 
-/* Compact responsive grid : episodes as rows, variants as cells */
+/* Compact responsive grid : episodes as rows, variants as cells.
+   IMPORTANT : we use grid-gap=0 + cell padding instead of gap=8px so
+   sticky cells fully cover any thumbnail that scrolls under them. With
+   grid-gap, the gap was a transparent strip that revealed thumbs scrolling
+   horizontally under the row labels (user-reported bug 2026-05-10). */
 .tc-grid-wrap { overflow-x: auto; }
 .tc-grid {
-  display: grid; gap: 8px;
+  display: grid; gap: 0;
   grid-template-columns: var(--label-w) repeat(var(--n-variants), var(--thumb-w));
   align-items: stretch;
   min-width: max-content;
@@ -120,32 +124,36 @@ body {
    when scrolling vertically. Background opaque so thumbnails stay hidden
    when they pass under. */
 .tc-cell-header {
-  font-size: 13px; font-weight: 600; padding: 8px 4px;
+  font-size: 13px; font-weight: 600; padding: 12px 4px 10px;
   border-bottom: 2px solid var(--text);
   position: sticky; top: 56px;
   background: var(--bg); z-index: 5;
   text-align: center;
-  /* Ensure the cell fully covers its column under it */
-  box-shadow: 0 0 0 1px var(--bg);
 }
 /* Row label : episode id. Sticky-left so it stays visible when
-   scrolling horizontally on a wide grid. */
+   scrolling horizontally on a wide grid.
+   Right border + opaque bg + high z-index = thumbs that scroll under
+   are fully hidden. The cell is a hard "wall" between the label and
+   the thumbnails on its right. */
 .tc-row-label {
-  padding: 8px 8px; font-size: 12px;
+  padding: 10px 12px; font-size: 12px;
   position: sticky; left: 0; z-index: 4;
-  background: var(--bg); border-right: 1px solid var(--border);
+  background: var(--bg);
+  border-right: 2px solid var(--text);
+  border-bottom: 1px solid var(--border);
   display: flex; flex-direction: column; justify-content: center;
 }
 /* Corner cell (row 0, col 0) : sticky in BOTH directions so it sits
-   above the row labels AND the variant headers when scrolling diagonally.
-   Without this the empty cell scrolls away and the label leaks under
-   the variant headers. */
+   above the row labels AND the variant headers when scrolling diagonally. */
 .tc-cell-corner {
   position: sticky; top: 56px; left: 0; z-index: 6;
   background: var(--bg);
   border-bottom: 2px solid var(--text);
-  border-right: 1px solid var(--border);
+  border-right: 2px solid var(--text);
 }
+/* Thumb cells need an explicit gap inside the padding (grid-gap is 0
+   now) to keep the same airy spacing between thumbnails. */
+.tc-grid > .tc-thumb { margin: 4px; }
 .tc-row-label .ep-id { font-weight: 600; font-size: 13px; }
 .tc-row-label .ep-title {
   color: var(--text-2); margin-top: 2px;

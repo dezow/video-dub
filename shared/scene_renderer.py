@@ -53,6 +53,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import shutil
 import subprocess
 import tempfile
@@ -139,6 +140,15 @@ class SceneSpec:
     text_align: str = "center"       # "left" | "center" | "right"
     text_weight: int = 700
     text_letter_spacing_pct: float = 0.0
+
+    # Word-image mode : when set, the "image" layer is replaced by a solid
+    # accent-colour rectangle (full canvas) and the "text" layer renders this
+    # word HUGE in white in the centre. The image_path is ignored.
+    # Used to substitute unsatisfying GenAI images and inject visual variety.
+    # Background and text have separate timings (bg fades fast, text follows).
+    word_image_text: str | None = None
+    word_image_bg_fade_s: float = 0.30  # fast bg fade-in for the orange rect
+    word_image_text_offset_s: float = 0.18  # text appears AFTER bg is mostly there
 
     @property
     def n_frames(self) -> int:
@@ -247,17 +257,28 @@ def _apply_transition(transition: str, progress: float,
 
 
 def _build_timing_plan(spec: SceneSpec) -> SceneTimingPlan:
-    """Construct the SceneTimingPlan from the spec — single source of truth."""
+    """Construct the SceneTimingPlan from the spec — single source of truth.
+
+    Word-image mode overrides the image layer's enter duration to a faster
+    `word_image_bg_fade_s` so the orange background pops in quickly, then the
+    text layer follows after `word_image_text_offset_s`.
+    """
+    is_word_image = spec.word_image_text is not None
+    image_enter = (spec.word_image_bg_fade_s
+                   if is_word_image else spec.enter_duration_s)
+    text_enter_offset = (spec.word_image_text_offset_s
+                         if is_word_image else spec.text_enter_offset_s)
+    image_enter_offset = 0.0 if is_word_image else spec.image_enter_offset_s
     return SceneTimingPlan.compute(
         duration_s=spec.duration_s,
         layers={
             "image": LayerTimingRequest(
-                enter_offset_s=spec.image_enter_offset_s,
-                enter_duration_s=spec.enter_duration_s,
+                enter_offset_s=image_enter_offset,
+                enter_duration_s=image_enter,
                 exit_duration_s=spec.exit_duration_s,
             ),
             "text": LayerTimingRequest(
-                enter_offset_s=spec.text_enter_offset_s,
+                enter_offset_s=text_enter_offset,
                 enter_duration_s=spec.enter_duration_s,
                 exit_duration_s=spec.exit_duration_s,
             ),
@@ -349,27 +370,132 @@ def _wrap_text(text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list[str]
     return lines
 
 
+# ── Markdown-style highlight parsing ─────────────────────────────────────────
+# Convention : wrap key words/phrases in `**...**` inside SceneSpec.text to
+# render them in `accent_color` (DA orange) instead of `text_color`. Use
+# sparingly — 1-3 highlighted spans per scene maximum. The effect must
+# punch ; spamming kills the impact.
+
+_HIGHLIGHT_RE = re.compile(r"\*\*(.+?)\*\*", flags=re.DOTALL)
+
+
+@dataclass
+class _Token:
+    text: str
+    highlighted: bool = False
+
+
+def _tokenize_highlights(text: str) -> list[_Token]:
+    """Split `text` into word-level tokens, marking spans wrapped in `**…**`.
+
+    Punctuation stays attached to its adjacent word — so `"**pas envie**."`
+    yields `[("T'as",F), ("pas",T), ("envie.",T)]`, NOT `[…, ("envie",T),
+    (".",F)]` (which would render with a stray space before the period).
+
+    Rule for cross-segment glue : if the segment boundary has no whitespace
+    on either side, the first word of the new segment is glued to the last
+    token (inheriting its highlight flag). Trailing punctuation that
+    follows a closing `**` is therefore absorbed by the last highlighted
+    word, which is the intuitive visual outcome.
+    """
+    tokens: list[_Token] = []
+    last_seg_trailing_space = True  # treat start-of-string as if preceded by space
+
+    def _emit(segment: str, highlighted: bool) -> None:
+        nonlocal last_seg_trailing_space
+        if not segment:
+            return
+        leading_space = segment[0].isspace()
+        glue_first = (not last_seg_trailing_space
+                      and not leading_space
+                      and bool(tokens))
+        words = segment.split()
+        if words:
+            if glue_first:
+                prev = tokens[-1]
+                tokens[-1] = _Token(prev.text + words[0], prev.highlighted)
+                words = words[1:]
+            for w in words:
+                tokens.append(_Token(w, highlighted))
+        last_seg_trailing_space = segment[-1].isspace()
+
+    pos = 0
+    for m in _HIGHLIGHT_RE.finditer(text):
+        _emit(text[pos:m.start()], False)
+        _emit(m.group(1), True)
+        pos = m.end()
+    _emit(text[pos:], False)
+    return tokens
+
+
+def _strip_highlights(text: str) -> str:
+    """Return `text` with `**` markers removed (for the wrap-fit pass)."""
+    return _HIGHLIGHT_RE.sub(r"\1", text)
+
+
+def _wrap_tokens(tokens: list[_Token], font: ImageFont.FreeTypeFont,
+                 max_w: int) -> list[list[_Token]]:
+    """Greedy word-wrap on a token list. Returns lines as token lists."""
+    if not tokens:
+        return []
+    space_w = font.getlength(" ")
+    lines: list[list[_Token]] = []
+    current: list[_Token] = []
+    current_w = 0.0
+    for tok in tokens:
+        tok_w = font.getlength(tok.text)
+        added_w = (space_w + tok_w) if current else tok_w
+        if current_w + added_w <= max_w or not current:
+            current.append(tok)
+            current_w += added_w
+        else:
+            lines.append(current)
+            current = [tok]
+            current_w = tok_w
+    if current:
+        lines.append(current)
+    return lines
+
+
 def _fit_text_in_slot(text: str, slot: tuple[int, int, int, int],
                       font_path: Path, max_lines: int,
-                      padding: int) -> tuple[ImageFont.FreeTypeFont, list[str]]:
-    """Pick the largest font size where the text fits the slot."""
+                      padding: int) -> tuple[ImageFont.FreeTypeFont, list[list[_Token]]]:
+    """Pick the largest font size where the text fits the slot.
+
+    Returns (font, lines) where each line is a list of `_Token` (with
+    highlight flag preserved). The text may contain `**...**` markdown for
+    highlights ; markers are parsed away and the highlighted-flag is set
+    on the relevant tokens.
+    """
     sx, sy, sw, sh = slot
     inner_w = sw - 2 * padding
     inner_h = sh - 2 * padding
 
+    tokens = _tokenize_highlights(text)
+    if not tokens:
+        return (ImageFont.truetype(str(font_path), 18), [])
+
     lo, hi = 18, 240
-    best = (ImageFont.truetype(str(font_path), lo), [text])
+    best: tuple[ImageFont.FreeTypeFont, list[list[_Token]]] = (
+        ImageFont.truetype(str(font_path), lo), [tokens]
+    )
     while lo <= hi:
         mid = (lo + hi) // 2
         f = ImageFont.truetype(str(font_path), mid)
-        lines = _wrap_text(text, f, inner_w)
+        lines = _wrap_tokens(tokens, f, inner_w)
         if len(lines) > max_lines:
             hi = mid - 1
             continue
-        line_h = max(f.getbbox(line)[3] - f.getbbox(line)[1] for line in lines) if lines else 0
+        # Approximate line height using ascent+descent (more stable than bbox)
+        ascent, descent = f.getmetrics()
+        line_h = ascent + descent
         gap = int(line_h * 0.18)
         total_h = line_h * len(lines) + gap * max(0, len(lines) - 1)
-        widths = [f.getbbox(line)[2] - f.getbbox(line)[0] for line in lines] or [0]
+        space_w = f.getlength(" ")
+        widths = [
+            sum(f.getlength(t.text) for t in line) + space_w * max(0, len(line) - 1)
+            for line in lines
+        ] or [0]
         if max(widths) <= inner_w and total_h <= inner_h:
             best = (f, lines)
             lo = mid + 1
@@ -381,8 +507,14 @@ def _fit_text_in_slot(text: str, slot: tuple[int, int, int, int],
 def _render_text_layer(text: str, slot: tuple[int, int, int, int],
                        font_path: Path, color: tuple[int, int, int],
                        align: str = "center", padding: int = 32,
-                       max_lines: int = 4, transparent_bg: bool = True
+                       max_lines: int = 4, transparent_bg: bool = True,
+                       accent_color: tuple[int, int, int] | None = None,
                        ) -> Image.Image:
+    """Render `text` onto a slot-sized RGBA buffer.
+
+    `text` may include `**word**` markdown to colour the wrapped words in
+    `accent_color` (the DA orange). Words without markers use `color`.
+    """
     sx, sy, sw, sh = slot
     bg_color = (0, 0, 0, 0) if transparent_bg else (255, 255, 255, 255)
     layer = Image.new("RGBA", (sw, sh), bg_color)
@@ -392,22 +524,29 @@ def _render_text_layer(text: str, slot: tuple[int, int, int, int],
     if not lines:
         return layer
 
-    line_h = max(font.getbbox(line)[3] - font.getbbox(line)[1] for line in lines)
+    ascent, descent = font.getmetrics()
+    line_h = ascent + descent
     gap = int(line_h * 0.18)
     total_h = line_h * len(lines) + gap * (len(lines) - 1)
+    space_w = font.getlength(" ")
 
     # Vertical centering inside slot
     y = (sh - total_h) // 2
-    for line in lines:
-        bbox = font.getbbox(line)
-        line_w = bbox[2] - bbox[0]
+    accent_rgb = accent_color if accent_color is not None else color
+    for line_tokens in lines:
+        widths = [font.getlength(t.text) for t in line_tokens]
+        line_w = sum(widths) + space_w * max(0, len(line_tokens) - 1)
         if align == "left":
             x = padding
         elif align == "right":
             x = sw - padding - line_w
         else:
-            x = (sw - line_w) // 2
-        draw.text((x - bbox[0], y - bbox[1]), line, font=font, fill=color + (255,))
+            x = (sw - line_w) / 2
+        for tok, tw in zip(line_tokens, widths):
+            tok_color = accent_rgb if tok.highlighted else color
+            # Use ascent so words with descenders/ascenders share a common baseline
+            draw.text((x, y), tok.text, font=font, fill=tok_color + (255,))
+            x += tw + space_w
         y += line_h + gap
     return layer
 
@@ -425,7 +564,13 @@ def _render_frame(spec: SceneSpec, frame_idx: int,
     output is **clipped to the slot rect** by construction. There is no
     way for the image to bleed into the text zone (or vice-versa) even
     if slide_distance_px is larger than the gap between slots.
+
+    Word-image mode (spec.word_image_text != None) replaces the image with a
+    full-canvas accent rectangle and renders the word HUGE in white over it.
     """
+    if spec.word_image_text:
+        return _render_word_image_frame(spec, frame_idx, plan)
+
     t = frame_idx / spec.fps
     canvas = Image.new("RGB", spec.size, _hex(spec.bg_color))
     slots = _layout_slots(spec.layout, spec.size)
@@ -464,16 +609,80 @@ def _render_frame(spec: SceneSpec, frame_idx: int,
         txt_state = _layer_state_at(spec, plan, t, "text")
         if txt_state.opacity > 0.001:
             sx, sy, sw, sh = slots["text"]
-            # _render_text_layer already returns a slot-sized RGBA buffer
             text_layer = _render_text_layer(
                 spec.text, slots["text"], _resolve_font(spec),
                 _hex(spec.text_color), spec.text_align,
                 spec.text_padding_px, spec.text_max_lines,
                 transparent_bg=True,
+                accent_color=_hex(spec.accent_color),
             )
             # Apply transform by drawing the text into a fresh slot-sized
             # buffer at offset (dx, dy) — clips automatically
             buf = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+            buf.paste(text_layer, (txt_state.dx, txt_state.dy), text_layer)
+            _paste_with_opacity(canvas, buf, (sx, sy), txt_state.opacity)
+
+    return canvas
+
+
+# ── Word-image (fond orange + mot blanc) ─────────────────────────────────────
+
+
+def _render_word_image_frame(spec: SceneSpec, frame_idx: int,
+                              plan: SceneTimingPlan | None = None
+                              ) -> Image.Image:
+    """Render one frame in word-image mode.
+
+    Two independent layers, each driven by the timing plan :
+      - image layer = orange rectangle full-canvas, fast fade-in (no slide).
+      - text layer  = the word HUGE in white centred, normal enter transition.
+
+    The bg layer ignores `enter_transition` and uses pure fade. The text
+    layer keeps the spec's enter/exit transitions for variety (slide_up,
+    slide_down, scale, fade...). After exit, both fade back to bg_color.
+    """
+    t = frame_idx / spec.fps
+    if plan is None:
+        plan = _build_timing_plan(spec)
+    canvas = Image.new("RGB", spec.size, _hex(spec.bg_color))
+    W, H = spec.size
+
+    # ── Background : orange rect, full canvas, FAST fade-in / fade-out ──
+    bg_phase, bg_progress = plan.state_at("image", t)
+    if bg_phase == Phase.HOLD:
+        bg_opacity = 1.0
+    elif bg_phase == Phase.ENTER:
+        bg_opacity = _ease_out_cubic(bg_progress)
+    elif bg_phase == Phase.EXIT:
+        bg_opacity = 1.0 - _ease_in_cubic(bg_progress)
+    else:
+        bg_opacity = 0.0
+    if bg_opacity > 0.001:
+        rect = Image.new("RGBA", (W, H), _hex(spec.accent_color) + (255,))
+        _paste_with_opacity(canvas, rect, (0, 0), bg_opacity)
+
+    # ── Word : huge, white, centred, with the spec's enter transition ──
+    if spec.word_image_text:
+        txt_state = _layer_state_at(spec, plan, t, "text")
+        if txt_state.opacity > 0.001:
+            slot_w = int(W * 0.84)
+            slot_h = int(H * 0.50)
+            sx = (W - slot_w) // 2
+            sy = (H - slot_h) // 2
+            # Use a single line, very large — max_lines=1 forces big font
+            text_layer = _render_text_layer(
+                spec.word_image_text,
+                (sx, sy, slot_w, slot_h),
+                _resolve_font(spec),
+                color=(255, 255, 255),
+                align="center",
+                padding=spec.text_padding_px,
+                max_lines=2,                  # allow a 2-line wrap if very long
+                transparent_bg=True,
+                accent_color=(255, 255, 255), # no markdown highlight in word-image
+            )
+            # Apply transform offset (dx, dy) inside a fresh buffer → clips
+            buf = Image.new("RGBA", (slot_w, slot_h), (0, 0, 0, 0))
             buf.paste(text_layer, (txt_state.dx, txt_state.dy), text_layer)
             _paste_with_opacity(canvas, buf, (sx, sy), txt_state.opacity)
 

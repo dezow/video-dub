@@ -118,20 +118,20 @@ def clone_icl_chunk(text, ref_audio, ref_text, output, seed=-1):
     if seed >= 0:
         cmd.extend(["--seed", str(seed)])
 
-    # Dual-GPU pinning (since 2026-05-07): when 2+ GPUs are available, prefer
-    # the one designated for "tts" by shared.gpu_config (default GPU 1, the
-    # warmer top card — image gen on GPU 0 stays the workhorse). On single-GPU
-    # setups this falls back to GPU 0 transparently.
-    env = os.environ.copy()
+    # Dual-GPU pinning (since 2026-05-10): pass an EXPLICIT --device flag.
+    # The earlier CUDA_VISIBLE_DEVICES env-var trick was unreliable —
+    # transformers grandchild processes don't always inherit the parent's
+    # env, silently mis-pinning to GPU 0. The CLI flag is propagated as
+    # an arg, which the OS guarantees to deliver intact.
     try:
-        from shared.gpu_config import cuda_visible_devices_for
-
-        env["CUDA_VISIBLE_DEVICES"] = cuda_visible_devices_for("tts")
+        from shared.gpu_config import device_for
+        cmd.extend(["--device", device_for("tts")])
     except Exception:  # noqa: BLE001 — gpu_config optional, non-blocking
+        # Fallback : tts_qwen_clone.py defaults to cuda:0 — single-GPU safe
         pass
 
     result = subprocess.run(
-        cmd, capture_output=True, text=True, cwd=str(ROOT), timeout=600, env=env
+        cmd, capture_output=True, text=True, cwd=str(ROOT), timeout=600
     )
     if result.returncode != 0:
         raise RuntimeError(f"Clone failed: {result.stderr[-500:]}")
@@ -355,13 +355,21 @@ def process_episode(episode_name, script_path, force=False):
 
 def main():
     import argparse
+    global VOICES
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--episode", help="Episode name (e.g. v03_anxiete)")
     parser.add_argument(
         "--force", action="store_true", help="Regenerate even if full_voice_*.wav exists"
     )
+    parser.add_argument(
+        "--voice", choices=list(VOICES.keys()), default=None,
+        help="Restrict regen to this single voice (default = all 3 voices)"
+    )
     args = parser.parse_args()
+    # Filter VOICES dict if --voice is specified
+    if args.voice:
+        VOICES = {args.voice: VOICES[args.voice]}
 
     # Check ComfyUI coexistence:
     #   - 1 GPU available → ComfyUI must NOT be running (shared VRAM, no coexistence)

@@ -86,6 +86,41 @@ def _resolve_shot_image(disco, sid: int, line_data: dict):
     return None, None
 
 
+def _resolve_shot_video_asset(seg_dir: Path, sid: int,
+                              list_card_intros: dict) -> tuple[Path | None, str]:
+    """Pick the best ANIMATED segment for shot `sid`.
+
+    Priority :
+      1. List-card MP4 (`list_cards/technique_<n>.mp4`) — when shot is a
+         section intro per `list_card_intros[sid]`.
+      2. Scene MP4 (`scenes/shot_NNN_*.mp4`) — image + subtitle + transition
+         pre-rendered with the latest features (highlight orange, period
+         strip, paired-direction transitions).
+
+    Returns (path, kind) where kind is "list_card", "scene", or "" (none).
+    The caller falls back to a static image when None is returned.
+    """
+    # 1. List-card intro
+    if sid in list_card_intros:
+        n = list_card_intros[sid]["n"]
+        cards_dir = seg_dir / "list_cards"
+        if cards_dir.exists():
+            cand = cards_dir / f"technique_{n}.mp4"
+            if not cand.exists():
+                matches = sorted(cards_dir.glob(f"technique_{n}_*.mp4"))
+                cand = matches[0] if matches else None
+            if cand and cand.exists():
+                return cand, "list_card"
+    # 2. Scene MP4
+    scenes_dir = seg_dir / "scenes"
+    if scenes_dir.exists():
+        matches = sorted(scenes_dir.glob(f"shot_{sid:03d}_*.mp4"))
+        if matches:
+            latest = max(matches, key=lambda p: p.stat().st_mtime)
+            return latest, "scene"
+    return None, ""
+
+
 def assemble(
     project: str,
     episode: str,
@@ -93,6 +128,8 @@ def assemble(
     output: Path,
     resolution: str = "1920x1080",
     fps: int = 30,
+    *,
+    use_animated: bool = True,
 ) -> Path:
     """Assemble a microlearning video from continuous audio + timed images.
 
@@ -145,7 +182,23 @@ def assemble(
         shutil.rmtree(tmp_dir)
     tmp_dir.mkdir()
 
+    # Detect list-card intros once for the whole episode
+    list_card_intros = {}
+    if use_animated:
+        try:
+            from shared.list_card_intro_detect import (
+                list_card_intros_by_shot_id,
+            )
+            script_path = ROOT / f"projects/{project}/scripts/script_{episode}.json"
+            if script_path.exists():
+                list_card_intros = list_card_intros_by_shot_id(
+                    json.loads(script_path.read_text())
+                )
+        except Exception as e:
+            print(f"[assemble] list-card detector unavailable: {e}")
+
     segment_paths = []
+    n_lc = n_scene = n_static = 0
     for i, shot in enumerate(shots):
         sid = shot["id"]
         start = shot["start"]
@@ -160,6 +213,46 @@ def assemble(
         line_idx = str(sid - 1)
         line_data = ep_lines.get(line_idx, {})
 
+        # 1. Try list-card MP4 / scene MP4 (animated, with subtitle + transition)
+        animated_path, kind = (
+            _resolve_shot_video_asset(seg_dir, sid, list_card_intros)
+            if use_animated else (None, "")
+        )
+
+        seg_path = tmp_dir / f"seg_{i:03d}.mp4"
+        if animated_path:
+            # Trim/extend the animated clip to fit the audio segment duration.
+            # `tpad=stop_mode=clone` extends the last frame if too short ; `-t`
+            # truncates if too long. List-cards loop, scenes are exactly the
+            # voice_timings duration so no pad needed in practice.
+            _run(
+                [
+                    "ffmpeg", "-y",
+                    "-stream_loop", "-1" if kind == "list_card" else "0",
+                    "-i", str(animated_path),
+                    "-t", f"{duration:.3f}",
+                    "-vf",
+                    f"scale={w}:{h}:force_original_aspect_ratio=decrease,"
+                    f"pad={w}:{h}:-1:-1:color=white,"
+                    f"setsar=1,fps={fps}",
+                    "-c:v", "libx264",
+                    "-crf", "18", "-preset", "fast",
+                    "-pix_fmt", "yuv420p",
+                    "-an",
+                    str(seg_path),
+                ],
+                f"Shot {sid} {kind} segment",
+            )
+            tag = f"🃏 {animated_path.name}" if kind == "list_card" else f"🎬 {animated_path.name}"
+            print(f"  Shot {sid}: {duration:.1f}s | {tag}")
+            segment_paths.append(seg_path)
+            if kind == "list_card":
+                n_lc += 1
+            else:
+                n_scene += 1
+            continue
+
+        # 2. Fallback : static image (current behaviour)
         img_path, selected_variant = _resolve_shot_image(disco, sid, line_data)
         if img_path is None:
             print(f"  Shot {sid}: NO IMAGE FOUND, skipping")
@@ -169,41 +262,32 @@ def assemble(
         zoom_level = float(line_data.get(zoom_key, 1.0))
         final_img = get_assembly_image(img_path, zoom_level)
 
-        # Create video segment from static image
-        seg_path = tmp_dir / f"seg_{i:03d}.mp4"
         _run(
             [
-                "ffmpeg",
-                "-y",
-                "-loop",
-                "1",
-                "-i",
-                str(final_img),
-                "-t",
-                f"{duration:.3f}",
+                "ffmpeg", "-y",
+                "-loop", "1",
+                "-i", str(final_img),
+                "-t", f"{duration:.3f}",
                 "-vf",
                 f"scale={w}:{h}:force_original_aspect_ratio=decrease,"
-                f"pad={w}:{h}:-1:-1:color=black,"
+                f"pad={w}:{h}:-1:-1:color=white,"
                 f"setsar=1",
-                "-c:v",
-                "libx264",
-                "-crf",
-                "18",
-                "-preset",
-                "fast",
-                "-pix_fmt",
-                "yuv420p",
-                "-r",
-                str(fps),
+                "-c:v", "libx264",
+                "-crf", "18", "-preset", "fast",
+                "-pix_fmt", "yuv420p",
+                "-r", str(fps),
                 "-an",
                 str(seg_path),
             ],
-            f"Shot {sid} segment",
+            f"Shot {sid} static segment",
         )
 
         segment_paths.append(seg_path)
+        n_static += 1
         zoom_tag = f" [z{zoom_level:.1f}]" if zoom_level > 1.0 else ""
-        print(f"  Shot {sid}: {duration:.1f}s | {img_path.name}{zoom_tag}")
+        print(f"  Shot {sid}: {duration:.1f}s | 🖼️ {img_path.name}{zoom_tag}")
+
+    print(f"[assemble] segments → 🃏 list-cards: {n_lc} · 🎬 scenes: {n_scene} · 🖼️ static: {n_static}")
 
     # ── 5. Concat all segments ──
     print(f"[assemble] Concatenating {len(segment_paths)} segments...")
@@ -286,6 +370,9 @@ def main():
     parser.add_argument("--output", default=None)
     parser.add_argument("--resolution", default="1920x1080")
     parser.add_argument("--fps", type=int, default=30)
+    parser.add_argument("--no-animated", action="store_true",
+                        help="Disable scene/list-card MP4 use, fall back to "
+                             "static images only (legacy behaviour).")
     args = parser.parse_args()
 
     if args.output:
@@ -295,7 +382,8 @@ def main():
         out_dir.mkdir(exist_ok=True)
         out = out_dir / f"{args.episode}_{args.voice}.mp4"
 
-    assemble(args.project, args.episode, args.voice, out, args.resolution, args.fps)
+    assemble(args.project, args.episode, args.voice, out, args.resolution, args.fps,
+             use_animated=not args.no_animated)
 
 
 if __name__ == "__main__":

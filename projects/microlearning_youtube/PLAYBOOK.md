@@ -119,6 +119,37 @@ Structure :
   `"Technique numéro un : <titre>."` — c'est ce qui devient la
   list-card "1. <titre>" automatiquement
 
+### 1.3 bis — Highlights orange dans les sous-titres (OBLIGATOIRE — 3-5 par épisode)
+
+**Avant** de générer les scenes (Phase 3), passer le script en revue et
+ajouter **3-5 shots emblématiques** par épisode avec un champ
+`text_display` qui contient du markdown `**mot**` autour des mots-pivot.
+Ces mots seront rendus en orange `#FF6A00` dans les sous-titres animés.
+
+```json
+{
+  "id": 1, "section": "hook",
+  "text": "Il est 3 heures du matin.",          // <- INTACT pour le TTS
+  "text_display": "Il est **3 heures** du matin." // <- NOUVEAU pour le scene
+}
+```
+
+**Règles** :
+- 1-3 mots highlight par shot, jamais plus
+- 3-5 shots par épisode (pas plus — l'effet vient de la rareté)
+- Privilégier : chiffres choc (3 heures, 90%, 5 min), verbes-pivot
+  (souffres plus, brisent, calmer), noms-pivot (peur, dopamine, panne)
+- Le champ `text` du script reste **inchangé** → TTS / voice_manifest
+  / lineage tous valides
+- Si tu modifies `text_display` après avoir déjà généré les scenes :
+  relance `python scripts/generators/generate_scenes.py --episode <ep>
+  --shots <ids>` puis re-assemble
+
+**Cause d'oubli historique (2026-05-10)** : sans cette step explicite
+au PLAYBOOK, on régénère les scenes sans highlights et la feature ne
+s'active pas dans le MP4 final. C'est pour ça que c'est en 1.3 bis
+**avant** Phase 3.
+
 ### 1.4 — Titre + thumbnail
 
 Voir `_shared/viral_titles_biases.md` (10 biais recensés) puis
@@ -216,6 +247,16 @@ python scripts/generators/generate_list_cards.py --episode v02_dopamine
 
 ## PHASE 3 — Composition scenes
 
+### 3.0 — ⚠ AVANT scene gen : vérifier `text_display` highlights (Phase 1.3 bis)
+
+**Checklist OBLIGATOIRE** avant `generate_scenes.py` :
+- [ ] 3-5 shots du script ont `text_display` avec markdown `**mot**`
+- [ ] Mots highlight = chiffres choc, verbes-pivot, noms-pivot (1-3 par shot max)
+- [ ] Field `text` reste **intact** (TTS-safe)
+
+Sans cette step, les scenes seront générées en noir-uniquement et la
+feature highlight orange ne s'activera pas dans le MP4 final.
+
 ### 3.1 — Génération frames image+texte
 
 ```bash
@@ -228,6 +269,8 @@ Pour chaque shot :
 - Durée = audio shot via `voice_timings_<voice>.json`
 - Fond blanc fixe, image + texte sur calques **clippés à leur slot** (zéro overlap possible)
 - Timing piloté par `shared.scene_timing.SceneTimingPlan` (auto-fit si trop court)
+- **Si `text_display` existe** (cf 1.3 bis) → mots `**markdown**` rendus en orange `#FF6A00`
+- Trailing `.` final strippé automatiquement (`?`, `!`, `...` préservés)
 
 ### 3.2 — Layouts disponibles (7)
 
