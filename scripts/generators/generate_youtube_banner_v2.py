@@ -44,7 +44,8 @@ FONTS = {
     "nunito":    (FONTS_DIR / "Nunito-Variable.ttf",    900),  # rounded humanist
 }
 
-WORD1, WORD2 = "Petit", "malin"
+WORD1, WORD2 = "Petit", "Malin"
+ICON_AFTER_TEXT = True   # True: text + icon (icon at the end). False: word1 + icon + word2.
 
 
 def _hex(s: str) -> tuple[int, int, int]:
@@ -101,7 +102,7 @@ def _recolor_alpha_to_color(icon: Image.Image, color_hex: str) -> Image.Image:
 
 def render(font_key: str, *, bg_hex: str = "#FF6A00", fg_hex: str = "#FFFFFF",
            brain_color: str = "#000000",
-           icon_name: str = "brain_head_petitmalin.png",
+           icon_name: str = "head_brain_v2.png",
            variant: str = "v1_doodle_minimal",
            filename: str | None = None) -> Path:
     if font_key not in FONTS:
@@ -120,62 +121,58 @@ def render(font_key: str, *, bg_hex: str = "#FF6A00", fg_hex: str = "#FFFFFF",
     target_w = int(SAFE_W * 0.92)
     target_h = int(SAFE_H * 0.65)        # text + brain together fit in 65% of safe area height
 
-    # Icon-to-cap ratio: the icon is a CIRCLE that contains a head silhouette.
-    # The visible head inside is ~60% of the circle diameter. To make the head
-    # read at cap-height, the circle itself must be ~1.5x cap-height.
-    ICON_CIRCLE_TO_CAP = 1.55
+    # Icon size relative to cap-height. With the circle removed, the head
+    # silhouette is the ENTIRE icon. Make it noticeably bigger than the
+    # text for visual presence — head height ≈ 1.7× letter cap-height
+    # (matches the "logo + icon" balance of SMM proportions).
+    ICON_TO_CAP = 1.70
 
+    text = f"{WORD1} {WORD2}"
     lo, hi = 50, 900
     best = None
     while lo <= hi:
         mid = (lo + hi) // 2
         f = _load_font(font_path, mid, weight)
         cap = _measure_cap_height(f)
-        gap = int(cap * 0.30)
-        brain_h = int(cap * ICON_CIRCLE_TO_CAP)
-        w1 = f.getbbox(WORD1)[2] - f.getbbox(WORD1)[0]
-        w2 = f.getbbox(WORD2)[2] - f.getbbox(WORD2)[0]
-        full_h = max(f.getbbox(WORD1 + WORD2)[3] - f.getbbox(WORD1 + WORD2)[1], brain_h)
-        full_w = w1 + gap + brain_h + gap + w2
+        gap = int(cap * 0.40)            # gap between text and icon
+        brain_h = int(cap * ICON_TO_CAP)
+        bbox_text = f.getbbox(text)
+        text_w = bbox_text[2] - bbox_text[0]
+        text_h = bbox_text[3] - bbox_text[1]
+        full_h = max(text_h, brain_h)
+        full_w = text_w + gap + brain_h
         if full_w <= target_w and full_h <= target_h:
-            best = (mid, f, cap, gap, brain_h, w1, w2)
+            best = (mid, f, cap, gap, brain_h, text_w, text_h, bbox_text)
             lo = mid + 1
         else:
             hi = mid - 1
     if best is None:
         raise RuntimeError("Could not fit the logo")
-    size, f, cap, gap, brain_h, w1, w2 = best
+    size, f, cap, gap, brain_h, text_w, text_h, bbox_text = best
 
     # Icon: extracted PNG (preferred) → fallback to Lucide SVG
     icon_path = ICONS_DIR / icon_name
     if icon_path.exists() and icon_path.suffix.lower() == ".png":
-        # Brain icon is a circular icon; brain_h is the visual size we want
         brain_img = _load_icon(icon_path, brain_h)
         if brain_color != "#000000":
             brain_img = _recolor_alpha_to_color(brain_img, brain_color)
-        # Adjust brain_h to actual icon width for layout (since circle → wider too)
-        brain_h = brain_img.size[0]  # use width as the effective slot width
+        icon_w = brain_img.size[0]
     else:
         brain_img = _rasterize_svg(ICONS_DIR / "brain_lucide.svg", brain_h, color=brain_color)
+        icon_w = brain_img.size[0]
 
-    # Layout horizontally centered in safe area
-    full_w = w1 + gap + brain_h + gap + w2
+    # Layout horizontally centered in safe area : "Petit Malin" + gap + icon
+    full_w = text_w + gap + icon_w
     cx0 = SAFE_X + (SAFE_W - full_w) // 2
 
-    # Vertical: align text baseline. Use the font's ascent as the cap top.
-    bbox1 = f.getbbox(WORD1)
-    text_h = bbox1[3] - bbox1[1]
-    text_top_y = SAFE_Y + (SAFE_H - text_h) // 2 - bbox1[1]
+    # Vertical alignment
+    text_top_y = SAFE_Y + (SAFE_H - text_h) // 2 - bbox_text[1]
     brain_top_y = SAFE_Y + (SAFE_H - brain_h) // 2
 
-    # Word 1
-    draw.text((cx0 - bbox1[0], text_top_y), WORD1, font=f, fill=fg)
-    # Brain
-    img.paste(brain_img, (cx0 + w1 + gap, brain_top_y), brain_img)
-    # Word 2
-    bbox2 = f.getbbox(WORD2)
-    draw.text((cx0 + w1 + gap + brain_h + gap - bbox2[0], text_top_y),
-              WORD2, font=f, fill=fg)
+    # Text "Petit Malin"
+    draw.text((cx0 - bbox_text[0], text_top_y), text, font=f, fill=fg)
+    # Icon to the right of the text
+    img.paste(brain_img, (cx0 + text_w + gap, brain_top_y), brain_img)
 
     output_path = PREVIEW / "variants" / variant / "assets" / (
         filename or f"banner_{font_key}.png"

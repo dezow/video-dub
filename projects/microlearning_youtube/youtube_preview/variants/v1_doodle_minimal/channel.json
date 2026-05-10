@@ -5,8 +5,8 @@
   "created_at": "2026-05-10",
   "_doc_identity": "Identité publique de la chaîne. channel_name = ce que le visiteur lit en gros (max ~30 chars visibles, recommandé < 25). handle = unique YouTube, lowercase, underscore OK, doit être disponible. tagline = phrase courte sous le nom (rare sur YouTube standard mais utile pour notre preview).",
   "identity": {
-    "channel_name": "Ptit malin",
-    "handle": "@ptitmalin",
+    "channel_name": "Petit Malin",
+    "handle": "@petitmalin",
     "tagline": "À REMPLIR — phrase courte qui résume la promesse de la chaîne"
   },
   "_doc_branding": "Identité visuelle. profile_pic 800x800 (rendu rond ~98 px header). banner 2560x1440, safe area centrée 1546x423 (zone visible sur tous écrans). primary_color = couleur dominante (texte/CTA), accent_color = couleur d'attention (boutons s'abonner, highlights). thumbnail_style = nom de preset utilisé par le générateur (à venir). thumbnail_text_template = template de texte (e.g. 'AVANT / APRÈS').",

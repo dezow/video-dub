@@ -373,9 +373,10 @@ def generate_youtube_channel_page(project: str, variant: str | None = None) -> s
 
 
 def _render_page_html(**ctx) -> str:
-    """Bundle the final page HTML/CSS/JS. All variables come from `ctx`."""
-    accent = ctx["accent"]
-    primary = ctx["primary"]
+    """Bundle the final page HTML/CSS/JS. Faithful to YouTube light mode —
+    the brand orange ONLY appears inside the user-supplied banner / PP /
+    thumbnails, never in YouTube's own UI chrome (subscribe button stays
+    black, search bar stays grey, etc.)."""
     project = ctx["project"]
     variant_name = ctx["variant_name"]
     return f"""<!doctype html>
@@ -385,208 +386,243 @@ def _render_page_html(**ctx) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(ctx["channel_name"])} — chaîne YouTube (preview)</title>
 <style>
+  /* ── YouTube light-mode palette (matches youtube.com 2025) ────────── */
   :root {{
-    --yt-accent: {accent};
-    --yt-primary: {primary};
-    --yt-bg: #0f0f0f;
-    --yt-surface: #181818;
-    --yt-border: #303030;
-    --yt-text: #f1f1f1;
-    --yt-text-secondary: #aaa;
-    --yt-bg-light: #fff;
-    --yt-text-light: #0f0f0f;
+    --yt-bg:           #ffffff;
+    --yt-surface:      #f8f8f8;
+    --yt-border:       #e5e5e5;
+    --yt-text:         #0f0f0f;
+    --yt-text-2:       #606060;     /* secondary grey */
+    --yt-chip:         #f2f2f2;     /* default button bg */
+    --yt-chip-hover:   #e5e5e5;
+    --yt-subscribe-bg: #0f0f0f;     /* "S'abonner" = black on light */
+    --yt-subscribe-fg: #ffffff;
+    --yt-red:          #cc0000;     /* the only red */
   }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{ height: 100%; }}
   body {{
-    font-family: 'Roboto', 'Segoe UI', system-ui, sans-serif;
-    background: var(--yt-bg);
-    color: var(--yt-text);
-    min-height: 100vh;
-    line-height: 1.4;
+    font-family: 'Roboto', 'Arial', system-ui, sans-serif;
+    background: var(--yt-bg); color: var(--yt-text);
+    min-height: 100vh; line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
   }}
-  /* Top bar */
+
+  /* ── Top bar ──────────────────────────────────────────────────────── */
   .yt-topbar {{
     position: sticky; top: 0; z-index: 100;
-    display: flex; align-items: center; gap: 24px;
+    display: flex; align-items: center; gap: 16px;
     height: 56px; padding: 0 16px;
     background: var(--yt-bg);
-    border-bottom: 1px solid var(--yt-border);
+  }}
+  .yt-burger {{
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--yt-text); cursor: not-allowed; font-size: 20px;
   }}
   .yt-logo {{
-    font-weight: 700; font-size: 20px; letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 4px;
+    font-weight: 600; font-size: 20px; letter-spacing: -0.5px;
     color: var(--yt-text);
   }}
-  .yt-logo-red {{ color: #ff0000; }}
+  .yt-logo-icon {{
+    background: var(--yt-red); color: white;
+    width: 28px; height: 20px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 6px; font-size: 13px; line-height: 1;
+  }}
   .yt-search {{
-    flex: 1; max-width: 640px; display: flex;
+    flex: 1; max-width: 540px; margin: 0 24px;
+    display: flex; align-items: stretch;
     border: 1px solid var(--yt-border); border-radius: 999px;
-    background: #121212;
-    overflow: hidden;
+    background: var(--yt-bg); overflow: hidden;
   }}
   .yt-search input {{
-    flex: 1; padding: 10px 16px;
+    flex: 1; padding: 0 16px;
     background: transparent; border: 0;
     color: var(--yt-text); font-size: 14px;
     pointer-events: none;
   }}
-  .yt-search button {{
-    padding: 0 20px; background: #303030; border: 0;
-    color: var(--yt-text); cursor: not-allowed;
-    border-left: 1px solid var(--yt-border);
+  .yt-search-btn {{
+    padding: 0 20px; min-width: 64px;
+    background: var(--yt-chip); border: 0; border-left: 1px solid var(--yt-border);
+    color: var(--yt-text-2); cursor: not-allowed;
   }}
   .yt-preview-badge {{
     margin-left: auto;
     padding: 4px 10px; border-radius: 999px;
-    background: #1d1d1d; color: var(--yt-accent);
+    background: var(--yt-chip); color: var(--yt-text-2);
     font-size: 11px; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.5px;
   }}
 
-  /* Banner */
+  /* ── Banner ───────────────────────────────────────────────────────── */
   .yt-banner {{
-    width: 100%; max-width: 1920px; margin: 16px auto;
-    aspect-ratio: 1546 / 261;
+    width: 100%; max-width: 2160px; margin: 0 auto;
+    padding: 16px 24px 0;
+  }}
+  .yt-banner-inner {{
+    width: 100%; aspect-ratio: 1546 / 240;
     border-radius: 12px; overflow: hidden;
-    background: linear-gradient(135deg, var(--yt-accent), #1f1f1f);
+    background: var(--yt-surface);
   }}
   .yt-banner-img {{ width: 100%; height: 100%; object-fit: cover; }}
   .yt-banner-placeholder {{
     width: 100%; height: 100%;
     display: flex; align-items: center; justify-content: center;
-    color: rgba(255,255,255,0.7); font-style: italic;
+    color: var(--yt-text-2); font-style: italic;
   }}
 
-  /* Profile header */
+  /* ── Profile header ───────────────────────────────────────────────── */
   .yt-profile {{
-    max-width: 1620px; margin: 0 auto;
-    padding: 16px 24px 8px;
-    display: flex; gap: 24px; align-items: flex-start;
+    max-width: 2160px; margin: 0 auto;
+    padding: 24px 24px 0;
+    display: flex; gap: 32px; align-items: flex-start;
   }}
   .yt-avatar {{
     width: 160px; height: 160px; border-radius: 50%;
     overflow: hidden; flex-shrink: 0;
-    box-shadow: 0 0 0 1px var(--yt-border);
   }}
   .yt-avatar-img {{ width: 100%; height: 100%; object-fit: cover; }}
   .yt-avatar-placeholder {{
     width: 100%; height: 100%;
     display: flex; align-items: center; justify-content: center;
-    color: white; font-size: 48px; font-weight: 700;
+    color: white; font-size: 56px; font-weight: 700;
   }}
   .yt-profile-info {{ flex: 1; min-width: 0; }}
   .yt-channel-name {{
     font-size: 36px; font-weight: 700; line-height: 1.1;
+    margin-bottom: 8px; color: var(--yt-text);
+    display: flex; align-items: center; gap: 6px;
+  }}
+  .yt-verified {{ color: var(--yt-text-2); font-size: 16px; }}
+  .yt-channel-meta-row {{
+    font-size: 14px; color: var(--yt-text-2);
     margin-bottom: 4px;
   }}
-  .yt-handle {{
-    font-size: 14px; color: var(--yt-text-secondary);
-    margin-bottom: 4px;
+  .yt-channel-meta-row .yt-handle {{
+    color: var(--yt-text); font-weight: 500;
   }}
   .yt-tagline {{
-    font-size: 14px; color: var(--yt-text-secondary);
-    margin-bottom: 8px;
+    font-size: 14px; color: var(--yt-text-2);
+    margin-bottom: 4px;
   }}
-  .yt-stats {{
-    font-size: 14px; color: var(--yt-text-secondary);
+  .yt-description-short {{
+    font-size: 14px; color: var(--yt-text);
     margin-bottom: 12px;
   }}
-  .yt-stats .yt-stat-sep {{ margin: 0 6px; opacity: 0.6; }}
   .yt-actions {{ display: flex; gap: 8px; flex-wrap: wrap; }}
   .yt-btn {{
-    padding: 10px 16px; border-radius: 999px;
-    font-size: 14px; font-weight: 500; border: 0; cursor: pointer;
-    background: #272727; color: var(--yt-text);
+    padding: 0 16px; height: 36px;
+    border-radius: 999px;
+    font-family: inherit; font-size: 14px; font-weight: 500;
+    border: 0; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background .12s;
   }}
-  .yt-btn-primary {{ background: var(--yt-accent); color: #000; font-weight: 600; }}
-  .yt-btn-secondary {{ background: #272727; }}
+  .yt-btn-subscribe {{
+    background: var(--yt-subscribe-bg); color: var(--yt-subscribe-fg);
+  }}
+  .yt-btn-subscribe:hover {{ background: #272727; }}
+  .yt-btn-secondary {{
+    background: var(--yt-chip); color: var(--yt-text);
+  }}
+  .yt-btn-secondary:hover {{ background: var(--yt-chip-hover); }}
 
-  /* Tabs */
+  /* ── Tabs ─────────────────────────────────────────────────────────── */
+  .yt-tabs-wrap {{
+    max-width: 2160px; margin: 16px auto 0;
+    padding: 0 24px; border-bottom: 1px solid var(--yt-border);
+  }}
   .yt-tabs {{
-    max-width: 1620px; margin: 0 auto;
-    padding: 8px 24px; border-bottom: 1px solid var(--yt-border);
-    display: flex; gap: 24px;
-    overflow-x: auto;
+    display: flex; gap: 24px; overflow-x: auto;
   }}
   .yt-tab {{
     padding: 12px 4px; font-size: 14px; font-weight: 500;
-    color: var(--yt-text-secondary); cursor: not-allowed;
+    color: var(--yt-text-2); cursor: not-allowed;
     border-bottom: 2px solid transparent; white-space: nowrap;
   }}
-  .yt-tab.active {{ color: var(--yt-text); border-bottom-color: var(--yt-text); cursor: default; }}
+  .yt-tab.active {{
+    color: var(--yt-text); border-bottom-color: var(--yt-text);
+    cursor: default; font-weight: 600;
+  }}
 
-  /* Featured */
+  /* ── Featured ─────────────────────────────────────────────────────── */
   .yt-featured {{
-    max-width: 1620px; margin: 24px auto;
+    max-width: 2160px; margin: 24px auto;
     padding: 0 24px;
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     gap: 24px; align-items: start;
+    cursor: pointer;
   }}
   .yt-featured-thumb {{
     position: relative; aspect-ratio: 16/9;
     border-radius: 12px; overflow: hidden;
-    background: #1f1f1f;
+    background: var(--yt-surface);
   }}
   .yt-featured-thumb img {{ width: 100%; height: 100%; object-fit: cover; }}
   .yt-thumb-placeholder, .yt-thumb-placeholder-big {{
     width: 100%; height: 100%;
     display: flex; align-items: center; justify-content: center;
-    background: repeating-linear-gradient(45deg, #2a2a2a, #2a2a2a 10px, #232323 10px, #232323 20px);
-    color: #666; font-family: monospace; font-size: 14px;
+    background: repeating-linear-gradient(45deg, #ececec, #ececec 10px, #f5f5f5 10px, #f5f5f5 20px);
+    color: var(--yt-text-2); font-family: monospace; font-size: 14px;
   }}
   .yt-thumb-placeholder-big {{ font-size: 18px; }}
   .yt-play-btn {{
     position: absolute; left: 50%; top: 50%;
     transform: translate(-50%, -50%);
-    width: 80px; height: 80px; border-radius: 50%;
-    background: rgba(0,0,0,0.7); color: white;
-    border: 0; font-size: 28px; cursor: pointer;
+    width: 68px; height: 48px; border-radius: 12px;
+    background: rgba(0,0,0,0.85); color: white;
+    border: 0; font-size: 24px; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
   }}
-  .yt-play-btn:hover {{ background: var(--yt-accent); color: #000; }}
+  .yt-play-btn:hover {{ background: var(--yt-red); }}
   .yt-featured-caption {{
-    color: var(--yt-accent); font-weight: 700; font-size: 14px;
+    color: var(--yt-text-2); font-weight: 600; font-size: 12px;
     text-transform: uppercase; letter-spacing: 0.5px;
     margin-bottom: 8px;
   }}
   .yt-featured-title {{
-    font-size: 28px; font-weight: 600; margin-bottom: 8px;
-    line-height: 1.2;
+    font-size: 22px; font-weight: 600; margin-bottom: 8px;
+    line-height: 1.25; color: var(--yt-text);
   }}
   .yt-featured-channel {{
-    font-size: 14px; color: var(--yt-text-secondary);
-    margin-bottom: 12px;
+    font-size: 13px; color: var(--yt-text-2); margin-bottom: 12px;
   }}
   .yt-featured-desc {{
-    font-size: 14px; color: var(--yt-text-secondary);
-    max-height: 160px; overflow: hidden;
+    font-size: 14px; color: var(--yt-text-2);
+    max-height: 200px; overflow: hidden;
   }}
 
-  /* Sections */
+  /* ── Sections + cards ─────────────────────────────────────────────── */
   .yt-section {{
-    max-width: 1620px; margin: 32px auto;
+    max-width: 2160px; margin: 32px auto;
     padding: 0 24px;
   }}
   .yt-section-title {{
-    font-size: 18px; font-weight: 600; margin-bottom: 16px;
+    font-size: 16px; font-weight: 700; margin-bottom: 16px;
+    color: var(--yt-text);
   }}
   .yt-grid {{
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px 12px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px 16px;
   }}
 
-  /* Card */
   .yt-card {{ cursor: pointer; }}
-  .yt-card:hover .yt-card-title {{ color: var(--yt-accent); }}
   .yt-thumb {{
     position: relative; aspect-ratio: 16/9;
     border-radius: 12px; overflow: hidden;
-    background: #1f1f1f;
-    margin-bottom: 8px;
+    background: var(--yt-surface);
+    margin-bottom: 12px;
   }}
-  .yt-thumb img {{ width: 100%; height: 100%; object-fit: cover; transition: transform .2s; }}
-  .yt-card:hover .yt-thumb img {{ transform: scale(1.02); }}
+  .yt-thumb img {{
+    width: 100%; height: 100%; object-fit: cover;
+    transition: border-radius .15s;
+  }}
+  .yt-card:hover .yt-thumb {{ border-radius: 0; }}
+  .yt-card:hover .yt-thumb img {{ border-radius: 0; }}
   .yt-hover-video {{
     position: absolute; inset: 0;
     width: 100%; height: 100%;
@@ -596,37 +632,39 @@ def _render_page_html(**ctx) -> str:
   }}
   .yt-card:hover .yt-hover-video.loaded {{ opacity: 1; }}
   .yt-duration {{
-    position: absolute; right: 6px; bottom: 6px;
+    position: absolute; right: 8px; bottom: 8px;
     background: rgba(0,0,0,0.85); color: white;
-    padding: 1px 4px; border-radius: 4px;
+    padding: 2px 4px; border-radius: 4px;
     font-size: 12px; font-weight: 500;
   }}
   .yt-card-meta {{ padding: 0 4px; }}
   .yt-card-title {{
     font-size: 14px; font-weight: 500;
-    line-height: 1.3; margin-bottom: 4px;
+    line-height: 1.4; margin-bottom: 4px;
+    color: var(--yt-text);
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
     overflow: hidden;
   }}
   .yt-card-channel {{
-    font-size: 12px; color: var(--yt-text-secondary);
+    font-size: 12px; color: var(--yt-text-2);
     margin-bottom: 2px;
   }}
   .yt-card-stats {{
-    font-size: 12px; color: var(--yt-text-secondary);
+    font-size: 12px; color: var(--yt-text-2);
   }}
 
-  /* Modals */
+  /* ── Modals ───────────────────────────────────────────────────────── */
   .yt-modal-backdrop {{
-    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75);
     display: none; align-items: center; justify-content: center;
     z-index: 200;
   }}
   .yt-modal-backdrop.open {{ display: flex; }}
   .yt-modal-content {{
     width: min(960px, 92vw); max-height: 90vh;
-    background: var(--yt-surface); border-radius: 12px;
+    background: var(--yt-bg); border-radius: 12px;
     overflow: hidden; display: flex; flex-direction: column;
+    color: var(--yt-text);
   }}
   .yt-modal-content video {{
     width: 100%; aspect-ratio: 16/9; background: black;
@@ -641,67 +679,86 @@ def _render_page_html(**ctx) -> str:
     font-size: 18px; line-height: 1;
   }}
 
-  .yt-link {{ color: #3ea6ff; }}
-  a {{ color: var(--yt-accent); text-decoration: none; }}
+  .yt-link {{ color: #065fd4; }}
+  a {{ color: var(--yt-text); text-decoration: none; }}
 
-  /* About modal-specific */
-  .yt-about-section {{ margin-bottom: 16px; }}
-  .yt-about-section h3 {{ font-size: 14px; color: var(--yt-text-secondary); margin-bottom: 6px; }}
-  .yt-about-section p {{ font-size: 14px; }}
+  /* About modal */
+  .yt-about-section {{ margin-bottom: 20px; }}
+  .yt-about-section h3 {{
+    font-size: 13px; color: var(--yt-text-2);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }}
+  .yt-about-section p {{ font-size: 14px; color: var(--yt-text); }}
   .yt-about-link {{
     display: inline-block; margin-right: 12px;
-    color: var(--yt-accent); font-size: 14px;
+    color: var(--yt-text); font-size: 14px;
+    border-bottom: 1px solid var(--yt-border);
+    padding-bottom: 1px;
   }}
 
-  /* Footer (review-only, hidden from real page mood) */
+  /* Review-only footer */
   .yt-review-footer {{
-    max-width: 1620px; margin: 48px auto 24px;
+    max-width: 2160px; margin: 48px auto 24px;
     padding: 16px 24px; border-top: 1px dashed var(--yt-border);
-    color: var(--yt-text-secondary); font-size: 12px;
+    color: var(--yt-text-2); font-size: 12px;
   }}
   .yt-review-footer code {{
-    background: #272727; padding: 1px 6px; border-radius: 4px;
+    background: var(--yt-chip); padding: 1px 6px; border-radius: 4px;
+    color: var(--yt-text);
   }}
 </style>
 </head>
 <body>
 
 <header class="yt-topbar">
-  <span class="yt-logo"><span class="yt-logo-red">▶</span> YouTube</span>
+  <span class="yt-burger" aria-hidden="true">☰</span>
+  <span class="yt-logo">
+    <span class="yt-logo-icon">▶</span>
+    <span>YouTube</span>
+  </span>
   <div class="yt-search">
     <input placeholder="Rechercher" disabled>
-    <button disabled>🔍</button>
+    <button class="yt-search-btn" disabled>🔍</button>
   </div>
   <span class="yt-preview-badge">Preview · {_esc(variant_name)}</span>
 </header>
 
 <div class="yt-banner">
-  {ctx["banner_block"]}
+  <div class="yt-banner-inner">
+    {ctx["banner_block"]}
+  </div>
 </div>
 
 <section class="yt-profile">
   <div class="yt-avatar">{ctx["avatar_block"]}</div>
   <div class="yt-profile-info">
-    <h1 class="yt-channel-name">{_esc(ctx["channel_name"])}</h1>
-    <div class="yt-handle">{_esc(ctx["handle"])} · {_esc(ctx["stats"].get("subscribers", "0") + " abonnés")} · {_esc(str(ctx["stats"].get("video_count", 0)) + " vidéos")}</div>
-    <div class="yt-tagline">{_esc(ctx["tagline"])}</div>
-    <div class="yt-stats">{_description_to_html(ctx["about"].get("description_short", ""))}</div>
+    <h1 class="yt-channel-name">{_esc(ctx["channel_name"])} <span class="yt-verified" title="Vérifié">✓</span></h1>
+    <div class="yt-channel-meta-row">
+      <span class="yt-handle">{_esc(ctx["handle"])}</span>
+      &nbsp;·&nbsp; {_esc(ctx["stats"].get("subscribers", "0"))} abonnés
+      &nbsp;·&nbsp; {_esc(str(ctx["stats"].get("video_count", 0)))} vidéos
+    </div>
+    {f'<div class="yt-tagline">{_esc(ctx["tagline"])}</div>' if ctx["tagline"] else ""}
+    <div class="yt-description-short">{_description_to_html(ctx["about"].get("description_short", ""))}</div>
     <div class="yt-actions">
-      <button class="yt-btn yt-btn-primary">S'abonner</button>
+      <button class="yt-btn yt-btn-subscribe">S'abonner</button>
       <button class="yt-btn yt-btn-secondary">Rejoindre</button>
-      <button class="yt-btn yt-btn-secondary" id="yt-about-btn">À propos</button>
+      <button class="yt-btn yt-btn-secondary" id="yt-about-btn">Plus d'infos</button>
     </div>
   </div>
 </section>
 
-<nav class="yt-tabs">
-  <span class="yt-tab active">Accueil</span>
-  <span class="yt-tab">Vidéos</span>
-  <span class="yt-tab">Shorts</span>
-  <span class="yt-tab">Playlists</span>
-  <span class="yt-tab">Communauté</span>
-  <span class="yt-tab">À propos</span>
-</nav>
+<div class="yt-tabs-wrap">
+  <nav class="yt-tabs">
+    <span class="yt-tab active">Accueil</span>
+    <span class="yt-tab">Vidéos</span>
+    <span class="yt-tab">Shorts</span>
+    <span class="yt-tab">Playlists</span>
+    <span class="yt-tab">Communauté</span>
+    <span class="yt-tab">À propos</span>
+  </nav>
+</div>
 
 {ctx["featured_html"]}
 
@@ -720,7 +777,7 @@ def _render_page_html(**ctx) -> str:
     <video id="yt-player-video" controls></video>
     <div class="yt-modal-meta">
       <h2 id="yt-player-title"></h2>
-      <div id="yt-player-desc" style="font-size:14px; color:var(--yt-text-secondary); white-space:pre-wrap;"></div>
+      <div id="yt-player-desc" style="font-size:14px; color:var(--yt-text-2); white-space:pre-wrap;"></div>
     </div>
   </div>
 </div>
@@ -740,16 +797,16 @@ def _render_page_html(**ctx) -> str:
         <p>{_esc(ctx["stats"].get("subscribers", "0"))} abonnés ·
         {_esc(str(ctx["stats"].get("video_count", 0)))} vidéos ·
         {_esc(ctx["stats"].get("view_count", "—"))} vues</p>
-        <p style="color:var(--yt-text-secondary);">{_esc(ctx["stats"].get("joined_at_displayed", ""))}</p>
+        <p style="color:var(--yt-text-2);">{_esc(ctx["stats"].get("joined_at_displayed", ""))}</p>
       </div>
       <div class="yt-about-section">
         <h3>Coordonnées</h3>
         <p>{_esc(ctx["about"].get("business_email", "—"))}</p>
-        <p style="color:var(--yt-text-secondary);">{_esc(ctx["about"].get("country", ""))}</p>
+        <p style="color:var(--yt-text-2);">{_esc(ctx["about"].get("country", ""))}</p>
       </div>
       <div class="yt-about-section">
         <h3>Liens</h3>
-        <div>{ctx["about_links_html"] or "<p style='color:var(--yt-text-secondary);'>—</p>"}</div>
+        <div>{ctx["about_links_html"] or "<p style='color:var(--yt-text-2);'>—</p>"}</div>
       </div>
       <div class="yt-about-section">
         <h3>Sujets</h3>
