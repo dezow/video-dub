@@ -2888,6 +2888,22 @@ def generate_index_html(projects: list) -> str:
             uses_completion = any(a.get("completion") for a in ep_assets.values())
             th_video = "Final" if uses_completion else "Vidéo"
 
+        # Per-project shortcut links (YouTube preview, list cards, compare thumbs)
+        shortcuts = []
+        if p.get("is_microlearning"):
+            shortcuts.append(
+                f'<a class="proj-shortcut" href="/youtube?project={p["id"]}" title="Preview chaîne YouTube">📺 chaîne</a>'
+            )
+            shortcuts.append(
+                f'<a class="proj-shortcut" href="/list_cards?project={p["id"]}" title="Preview list-cards (transitions section)">🃏 list cards</a>'
+            )
+            shortcuts.append(
+                f'<a class="proj-shortcut" href="/thumbnails/compare?project={p["id"]}" title="Comparer thumbnails entre variants">🖼️ compare thumbs</a>'
+            )
+        shortcuts_html = (
+            f'<div class="project-shortcuts">{" ".join(shortcuts)}</div>' if shortcuts else ""
+        )
+
         sections_html += f"""
         <div class="project-section">
           <div class="project-header">
@@ -2897,6 +2913,7 @@ def generate_index_html(projects: list) -> str:
             </div>
             <div class="project-header-right">{" ".join(badges)}</div>
           </div>
+          {shortcuts_html}
           <table class="ep-table">
             <thead><tr>
               <th class="col-ep">Ep</th>
@@ -2974,8 +2991,54 @@ def generate_index_html(projects: list) -> str:
   .prog-wrap.prog-zero {{ }}
   .prog-fill {{ display: block; height: 100%; border-radius: 2px; opacity: 0.75; }}
   .prog-text {{ position: absolute; top: 0; left: 0; right: 0; text-align: center; font-size: 0.62em; line-height: 14px; color: #bbb; font-weight: 600; }}
+
+  /* Top navigation bar */
+  .topnav {{
+    position: sticky; top: 0; z-index: 50;
+    background: #0f1729; border-bottom: 1px solid #283348;
+    padding: 10px 20px; margin: -24px -40px 24px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }}
+  .topnav-brand {{
+    font-weight: 700; color: #a78bfa; font-size: 0.95em;
+    margin-right: 16px;
+  }}
+  .topnav a {{
+    color: #cbd5e1; text-decoration: none;
+    padding: 6px 12px; border-radius: 6px;
+    font-size: 0.82em; font-weight: 500;
+    background: #1e293b; border: 1px solid #334155;
+    transition: background .12s, border-color .12s;
+  }}
+  .topnav a:hover {{ background: #283348; border-color: #475569; color: #fff; }}
+  .topnav a.active {{ background: #4f46e5; border-color: #6366f1; color: #fff; }}
+  .topnav-sep {{ color: #475569; margin: 0 4px; }}
+
+  /* Per-project shortcut row */
+  .project-shortcuts {{
+    display: flex; gap: 6px; padding: 8px 16px;
+    background: #131e36; border-bottom: 1px solid #283348;
+    flex-wrap: wrap;
+  }}
+  .proj-shortcut {{
+    color: #c4b5fd; text-decoration: none;
+    font-size: 0.78em; padding: 4px 10px;
+    background: #1e1b4b; border: 1px solid #312e81; border-radius: 999px;
+    transition: background .12s;
+  }}
+  .proj-shortcut:hover {{ background: #312e81; color: #fff; }}
 </style>
 </head><body>
+<nav class="topnav">
+  <span class="topnav-brand">▶ Storyboard Viewer</span>
+  <a href="/" class="active">📋 Index</a>
+  <a href="/status">📊 Status</a>
+  <span class="topnav-sep">·</span>
+  <span style="font-size:0.7em;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;">Petit Malin</span>
+  <a href="/youtube?project=microlearning_youtube">📺 chaîne</a>
+  <a href="/list_cards?project=microlearning_youtube">🃏 list cards</a>
+  <a href="/thumbnails/compare?project=microlearning_youtube">🖼️ thumbs compare</a>
+</nav>
 <h1>Storyboard Viewer</h1>
 <div class="subtitle">{len(projects)} projets</div>
 <div class="container">{sections_html}</div>
@@ -3072,8 +3135,13 @@ def generate_status_html() -> str:
 </style>
 </head><body>
 <div class="nav">
-  <a href="/">Index</a>
-  <a href="/status" style="font-weight:bold">Status</a>
+  <a href="/">📋 Index</a>
+  <a href="/status" style="font-weight:bold">📊 Status</a>
+  <span style="color:#475569;margin:0 4px;">·</span>
+  <span style="font-size:0.7em;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;margin-right:6px;">Petit Malin</span>
+  <a href="/youtube?project=microlearning_youtube">📺 chaîne</a>
+  <a href="/list_cards?project=microlearning_youtube">🃏 list cards</a>
+  <a href="/thumbnails/compare?project=microlearning_youtube">🖼️ thumbs compare</a>
 </div>
 <h1>Pipeline Status</h1>
 <div class="summary">{total_assets} assets | {total_size:.0f} MB | {len(state)} projects</div>

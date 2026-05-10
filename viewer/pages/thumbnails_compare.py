@@ -70,8 +70,23 @@ body {
 }
 .tc-topbar { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
 .tc-topbar h1 { font-size: 20px; font-weight: 700; }
-.tc-topbar a { color: var(--text); font-size: 13px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; }
-.tc-topbar a:hover { background: var(--surface); }
+
+.tc-topnav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 0; margin-bottom: 16px;
+  border-bottom: 1px solid var(--border); background: var(--bg);
+}
+.tc-topnav-brand { font-weight: 700; color: var(--accent); margin-right: 12px; }
+.tc-topnav-sep { color: #cbd5e1; margin: 0 4px; }
+.tc-topnav a {
+  color: var(--text); text-decoration: none;
+  padding: 6px 12px; border-radius: 6px;
+  font-size: 13px; font-weight: 500;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.tc-topnav a:hover { background: #ececec; }
+.tc-topnav a.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
 .tc-table {
   display: grid; gap: 16px;
   grid-template-columns: 200px repeat(var(--n-variants), minmax(280px, 1fr));
@@ -150,10 +165,17 @@ def generate_thumbnails_compare_page(project: str) -> str:
 <style>{_CSS}</style>
 </head>
 <body>
+  <nav class="tc-topnav">
+    <span class="tc-topnav-brand">▶ Storyboard Viewer</span>
+    <a href="/">📋 Index</a>
+    <a href="/status">📊 Status</a>
+    <span class="tc-topnav-sep">·</span>
+    <a href="/youtube?project={_esc(project)}">📺 chaîne</a>
+    <a href="/list_cards?project={_esc(project)}">🃏 list cards</a>
+    <a href="/thumbnails/compare?project={_esc(project)}" class="active">🖼️ thumbs compare</a>
+  </nav>
   <header class="tc-topbar">
     <h1>Comparer thumbnails · {_esc(project)}</h1>
-    <a href="/youtube?project={_esc(project)}">↩ chaîne YouTube</a>
-    <a href="/list_cards?project={_esc(project)}">→ list cards</a>
   </header>
   <div class="tc-table" style="--n-variants:{n_variants}">
     {header}

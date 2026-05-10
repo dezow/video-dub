@@ -87,8 +87,24 @@ body {
 }
 .lc-topbar { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
 .lc-topbar h1 { font-size: 20px; font-weight: 700; }
-.lc-topbar a { color: var(--accent); text-decoration: none; font-size: 13px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; }
-.lc-topbar a:hover { background: var(--surface); }
+
+.lc-topnav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 0; margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.lc-topnav-brand { font-weight: 700; color: var(--accent); margin-right: 12px; }
+.lc-topnav-sep { color: #475569; margin: 0 4px; }
+.lc-topnav a {
+  color: var(--text); text-decoration: none;
+  padding: 6px 12px; border-radius: 6px;
+  font-size: 13px; font-weight: 500;
+  background: var(--surface); border: 1px solid var(--border);
+  transition: background .12s;
+}
+.lc-topnav a:hover { background: #2a2a2a; color: #fff; }
+.lc-topnav a.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
 .lc-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 24px; }
 .lc-tab {
   padding: 6px 14px; border-radius: 999px;
@@ -191,10 +207,17 @@ def generate_list_cards_page(project: str, episode: str | None = None) -> str:
 <style>{_CSS}</style>
 </head>
 <body>
+  <nav class="lc-topnav">
+    <span class="lc-topnav-brand">▶ Storyboard Viewer</span>
+    <a href="/">📋 Index</a>
+    <a href="/status">📊 Status</a>
+    <span class="lc-topnav-sep">·</span>
+    <a href="/youtube?project={_esc(project)}">📺 chaîne</a>
+    <a href="/list_cards?project={_esc(project)}" class="active">🃏 list cards</a>
+    <a href="/thumbnails/compare?project={_esc(project)}">🖼️ thumbs compare</a>
+  </nav>
   <header class="lc-topbar">
     <h1>List cards · {_esc(project)}</h1>
-    <a href="/youtube?project={_esc(project)}">↩ chaîne YouTube</a>
-    <a href="/thumbnails/compare?project={_esc(project)}">→ comparer thumbnails</a>
   </header>
   <nav class="lc-tabs">{tabs}</nav>
   {cards_html}
