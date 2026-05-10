@@ -422,16 +422,23 @@ def _wrap_text(text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list[str]
 
 
 def _resolve_font(spec: ListCardSpec) -> Path:
+    """Resolve the text font for the list card.
+
+    Defaults to Poppins-Medium (regular-weight, not bold) per user feedback :
+    list-card titles read better when not over-emphasised. Falls back to
+    Bold then Quicksand-Variable if Medium is missing.
+    """
     if spec.text_font_path:
         return Path(spec.text_font_path)
     candidates = [
+        ROOT / "projects" / "microlearning_youtube" / "youtube_preview" / "_shared" / "fonts" / "Poppins-Medium.ttf",
         ROOT / "projects" / "microlearning_youtube" / "youtube_preview" / "_shared" / "fonts" / "Poppins-Bold.ttf",
         ROOT / "projects" / "microlearning_youtube" / "youtube_preview" / "_shared" / "fonts" / "Quicksand-Variable.ttf",
     ]
     for c in candidates:
         if c.exists():
             return c
-    raise FileNotFoundError("No Poppins-Bold.ttf nor Quicksand-Variable.ttf found")
+    raise FileNotFoundError("No Poppins-Medium.ttf, Poppins-Bold.ttf, or Quicksand-Variable.ttf found")
 
 
 def _fit_font(text_lines: list[str], font_path: Path,

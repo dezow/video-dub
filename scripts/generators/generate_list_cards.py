@@ -69,10 +69,13 @@ def _normalize_to_short_label(idx: int, text: str) -> str:
     Examples
     --------
     "Technique numéro un : le jeûne dopaminergique réaliste."
-        → "1. Le jeûne dopaminergique réaliste."
-    "1. La règle des 5 minutes"  (already short)
+        → "1. Le jeûne dopaminergique réaliste"
+    "1. La règle des 5 minutes."
         → "1. La règle des 5 minutes"
     Anything else  → "N. <text>"  using the discovered idx.
+
+    Always strips the trailing period (list-card titles read better without
+    it — they're titles, not full sentences).
     """
     text = text.strip()
     m = _INTRO_CAPTURE_RE.match(text)
@@ -84,10 +87,13 @@ def _normalize_to_short_label(idx: int, text: str) -> str:
         # Capitalize first letter only ("le jeûne…" → "Le jeûne…")
         if rest:
             rest = rest[0].upper() + rest[1:]
-        return f"{num}. {rest}"
-    if _NUM_PREFIX_RE.match(text):
-        return text  # already in "N." form
-    return f"{idx}. {text}"
+        result = f"{num}. {rest}"
+    elif _NUM_PREFIX_RE.match(text):
+        result = text  # already in "N." form
+    else:
+        result = f"{idx}. {text}"
+    # Strip trailing period (list-card titles aren't full sentences)
+    return result.rstrip(".")
 
 
 def _extract_list_cards(script: dict) -> list[dict]:
@@ -126,7 +132,7 @@ def _extract_list_cards(script: dict) -> list[dict]:
     return out
 
 
-def _build_spec(text: str, *, pattern: str = "drift_dots",
+def _build_spec(text: str, *, pattern: str = "grid",
                 accent: str = "#FF6A00",
                 bg: str = "#131312",
                 line: str = "#3a3a3a",            # lighter than before (#262626 → #3a3a3a)
@@ -156,12 +162,11 @@ def main() -> int:
     p.add_argument("--text", help="Single card text (overrides --episode)")
     p.add_argument("--name", help="Output basename (default = derived from idx)")
     p.add_argument("--output-dir", help="Override output dir")
-    p.add_argument("--pattern", default="drift_dots",
-                   help="Comma-separated pattern names. Sober originals: "
-                        "drift_dots, concentric_rings, constellation, "
-                        "topo_contours, soft_grid_dots. "
-                        "SMM-derivative (legacy): grid, dots, diagonal, hexagons, "
-                        "waves, crosses.")
+    p.add_argument("--pattern", default="grid",
+                   help="Comma-separated pattern names. Default: grid (validated DA). "
+                        "Other sober originals: drift_dots, concentric_rings, "
+                        "constellation, topo_contours, soft_grid_dots. "
+                        "SMM-derivative: dots, diagonal, hexagons, waves, crosses.")
     p.add_argument("--accent", default="#FF6A00")
     p.add_argument("--bg", default="#131312")
     p.add_argument("--line", default="#262626")

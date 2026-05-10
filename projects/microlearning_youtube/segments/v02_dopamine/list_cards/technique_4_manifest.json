@@ -1,8 +1,8 @@
 {
-  "name": "technique_3_topo_contours",
+  "name": "technique_4",
   "spec": {
-    "text": "3. Le dopamine stacking.",
-    "pattern": "topo_contours",
+    "text": "4. L'alternance effort-récompense",
+    "pattern": "grid",
     "accent_color": "#FF6A00",
     "bg_color": "#131312",
     "line_color": "#262626",
@@ -29,8 +29,8 @@
     "seed": 0
   },
   "outputs": {
-    "poster": "technique_3_topo_contours_poster.png",
-    "video": "technique_3_topo_contours.mp4"
+    "poster": "technique_4_poster.png",
+    "video": "technique_4.mp4"
   },
   "renderer_version": 1
 }
