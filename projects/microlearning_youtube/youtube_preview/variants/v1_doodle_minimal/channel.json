@@ -34,19 +34,48 @@
     "country": "France",
     "business_email": "à@remplir.com",
     "links": [
-      {"label": "Instagram", "url": "https://instagram.com/à_remplir"},
-      {"label": "TikTok",    "url": "https://tiktok.com/@à_remplir"}
+      {
+        "label": "Instagram",
+        "url": "https://instagram.com/à_remplir"
+      },
+      {
+        "label": "TikTok",
+        "url": "https://tiktok.com/@à_remplir"
+      }
     ],
-    "topics": ["psychologie", "neurosciences", "développement personnel"]
+    "topics": [
+      "psychologie",
+      "neurosciences",
+      "développement personnel"
+    ]
   },
   "_doc_homepage_layout": "Layout de la page d'accueil chaîne. featured_video = ID épisode (e.g. 'v02_dopamine') affiché en grand en haut. featured_video_caption = phrase d'accroche sous le featured. sections = liste de blocs : type 'videos_recent' = grille des dernières vidéos (limit configurable), type 'playlist' = grille filtrée sur video_ids. L'ordre des sections détermine l'ordre vertical d'affichage.",
   "homepage_layout": {
     "featured_video": "v02_dopamine",
     "featured_video_caption": "À REMPLIR — phrase d'accroche pour la vidéo featured",
     "sections": [
-      {"title": "Dernières publications", "type": "videos_recent", "limit": 6},
-      {"title": "Comprendre ton cerveau",  "type": "playlist", "video_ids": ["v03_anxiete", "v04_confiance", "v07_memoire"]},
-      {"title": "Mieux vivre au quotidien", "type": "playlist", "video_ids": ["v05_procrastination", "v06_sommeil"]}
+      {
+        "title": "Dernières publications",
+        "type": "videos_recent",
+        "limit": 6
+      },
+      {
+        "title": "Comprendre ton cerveau",
+        "type": "playlist",
+        "video_ids": [
+          "v03_anxiete",
+          "v04_confiance",
+          "v07_memoire"
+        ]
+      },
+      {
+        "title": "Mieux vivre au quotidien",
+        "type": "playlist",
+        "video_ids": [
+          "v05_procrastination",
+          "v06_sommeil"
+        ]
+      }
     ]
   },
   "_doc_video_card_style": "Apparence des cards de vidéos. thumbnail_aspect = '16:9' (standard YouTube). show_duration_overlay = badge durée bas-droite de la thumbnail. title_max_lines = nombre de lignes max avant troncation '…'. show_view_count / show_upload_age = afficher 'X vues • il y a Y' sous le titre.",

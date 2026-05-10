@@ -1,6 +1,9 @@
 # Projects: track configs, scripts, images, manifests, voice refs, output videos
 # Ignore heavy intermediate audio (full_voice, chunks) and non-production projects' segments
 assets/
+# But: track YouTube channel preview assets (banner, profile_pic, thumbnails)
+!*/youtube_preview/**/assets/
+!*/youtube_preview/**/assets/**
 scene.png
 
 # Microlearning: track production assets
