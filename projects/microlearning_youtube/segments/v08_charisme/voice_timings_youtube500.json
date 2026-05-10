@@ -1,0 +1,1137 @@
+{
+  "source": "full_voice_youtube500.wav",
+  "voice_name": "youtube500",
+  "language": "fr",
+  "method": "chunked_whisper_punctuation_v2",
+  "trim_method": "adaptive",
+  "trim_params": {
+    "silence_thresh_db": -40.0,
+    "max_trim_s": 1.5,
+    "lead_first_chunk_s": 0.15,
+    "lead_other_chunk_s": 0.25
+  },
+  "n_chunks": 8,
+  "total_duration": 341.97,
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 0.78,
+      "text": "Trois secondes.",
+      "n_words_matched": 1,
+      "output_file": ""
+    },
+    {
+      "id": 2,
+      "start": 0.78,
+      "end": 2.12,
+      "text": "C'est tout ce qu'il faut.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 3,
+      "start": 2.12,
+      "end": 4.32,
+      "text": "Pour qu'on décide si t'es intéressant.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 4,
+      "start": 4.32,
+      "end": 6.24,
+      "text": "Avant même que t'ouvres la bouche.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 5,
+      "start": 6.24,
+      "end": 7.82,
+      "text": "L'autre a déjà classé.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 6,
+      "start": 7.82,
+      "end": 11.42,
+      "text": "Princeton, 2006. Willis et Todorov.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 7,
+      "start": 11.42,
+      "end": 12.94,
+      "text": "Étude sur la première impression.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 8,
+      "start": 12.94,
+      "end": 16.7,
+      "text": "Compétence, confiance, chaleur. Tout est noté en 3 secondes.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 9,
+      "start": 16.7,
+      "end": 20.22,
+      "text": "Et 95% des gens font 4 erreurs sur ces 3 secondes.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 10,
+      "start": 20.22,
+      "end": 21.42,
+      "text": "Sans le savoir.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 11,
+      "start": 21.42,
+      "end": 23.02,
+      "text": "Moi, je les faisais toutes.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 12,
+      "start": 23.02,
+      "end": 26.04,
+      "text": "Dans cette vidéo, 5 techniques de neurosciences pour les corriger.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 13,
+      "start": 26.04,
+      "end": 30.0,
+      "text": "Pour comprendre pourquoi 3 secondes suffisent, faut connaître un mot.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 14,
+      "start": 30.0,
+      "end": 33.86,
+      "text": "Mirror neurons. Neurones miroirs.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 15,
+      "start": 33.86,
+      "end": 36.78,
+      "text": "Découverts par Rizzolatti en 1996.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 16,
+      "start": 36.78,
+      "end": 38.0,
+      "text": "À l'université de Parme.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 17,
+      "start": 38.0,
+      "end": 40.29,
+      "text": "L'équipe étudiait des macaques.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 18,
+      "start": 40.29,
+      "end": 41.55,
+      "text": "Ils ont remarqué un truc bizarre.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 19,
+      "start": 41.55,
+      "end": 48.55,
+      "text": "Quand un singe voyait un autre saisir un objet...",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 20,
+      "start": 48.55,
+      "end": 50.21,
+      "text": "...les mêmes neurones s'activaient chez l'observateur.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 21,
+      "start": 50.21,
+      "end": 51.59,
+      "text": "Comme s'il faisait l'action lui-même.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 22,
+      "start": 51.59,
+      "end": 53.37,
+      "text": "Pareil chez l'humain. Confirmé en 2010.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 23,
+      "start": 53.37,
+      "end": 54.97,
+      "text": "Étude IRM. Université de Californie.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 24,
+      "start": 54.97,
+      "end": 59.65,
+      "text": "Tu observes quelqu'un qui sourit, ton cortex active les mêmes zones.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 25,
+      "start": 59.65,
+      "end": 60.53,
+      "text": "Sans que tu décides.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 26,
+      "start": 60.53,
+      "end": 61.97,
+      "text": "Automatique.",
+      "n_words_matched": 1,
+      "output_file": ""
+    },
+    {
+      "id": 27,
+      "start": 61.97,
+      "end": 69.67,
+      "text": "Maintenant écoute bien.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 28,
+      "start": 69.67,
+      "end": 71.51,
+      "text": "Quand l'autre te regarde pour la première fois...",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 29,
+      "start": 71.51,
+      "end": 73.67,
+      "text": "...son système miroir scanne ton corps.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 30,
+      "start": 73.67,
+      "end": 74.95,
+      "text": "Posture. Regard. Voix. Souffle.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 31,
+      "start": 74.95,
+      "end": 76.03,
+      "text": "Six informations par seconde.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 32,
+      "start": 76.03,
+      "end": 76.65,
+      "text": "En trois secondes, il a fait 18 lectures.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 33,
+      "start": 76.65,
+      "end": 77.55,
+      "text": "Son cerveau a décidé.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 34,
+      "start": 77.55,
+      "end": 78.42,
+      "text": "Intéressant. Pas intéressant. Menace. Allié.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 35,
+      "start": 78.42,
+      "end": 81.22,
+      "text": "Verdict rendu. Sans appel.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 36,
+      "start": 81.22,
+      "end": 84.42,
+      "text": "Sauf si tu sais comment hacker ces 3 secondes.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 37,
+      "start": 84.42,
+      "end": 86.72,
+      "text": "Technique numéro un : la pause stratégique.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 38,
+      "start": 86.72,
+      "end": 88.1,
+      "text": "On répond trop vite.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 39,
+      "start": 88.1,
+      "end": 90.56,
+      "text": "Quelqu'un te pose une question, t'enchaînes direct.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 40,
+      "start": 90.56,
+      "end": 93.48,
+      "text": "Mais le cerveau humain perçoit ça comme un signal de panique.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 41,
+      "start": 93.48,
+      "end": 96.34,
+      "text": "Une étude de Stanford l'a mesuré en 2017.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 42,
+      "start": 96.34,
+      "end": 99.3,
+      "text": "Les recruteurs jugent les candidats qui pausent plus compétents.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 43,
+      "start": 99.3,
+      "end": 101.18,
+      "text": "De 23% en moyenne.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 44,
+      "start": 101.18,
+      "end": 104.38,
+      "text": "Le truc : compter deux secondes avant de répondre.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 45,
+      "start": 104.38,
+      "end": 104.82,
+      "text": "Un... deux...",
+      "n_words_matched": 0,
+      "output_file": ""
+    },
+    {
+      "id": 46,
+      "start": 104.82,
+      "end": 106.6,
+      "text": "Dans ta tête. Pas à voix haute.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 47,
+      "start": 106.6,
+      "end": 108.84,
+      "text": "Ce silence active une zone précise.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 48,
+      "start": 108.84,
+      "end": 111.18,
+      "text": "Le cortex préfrontal de l'observateur.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 49,
+      "start": 111.18,
+      "end": 114.54,
+      "text": "Il associe : silence avant réponse = réflexion.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 50,
+      "start": 114.54,
+      "end": 116.74,
+      "text": "Réflexion = personne qui pèse ses mots.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 51,
+      "start": 116.74,
+      "end": 118.45,
+      "text": "Tu passes pour quelqu'un de posé.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 52,
+      "start": 118.45,
+      "end": 120.05,
+      "text": "Sans rien dire.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 53,
+      "start": 120.05,
+      "end": 123.65,
+      "text": "Bonus : ça élimine les heu, les hum, les bah.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 54,
+      "start": 123.65,
+      "end": 127.17,
+      "text": "Deux secondes. Toutes les questions importantes. Test à faire demain.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 55,
+      "start": 127.17,
+      "end": 129.57,
+      "text": "Technique numéro deux : la descente vocale.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 56,
+      "start": 129.57,
+      "end": 131.17,
+      "text": "Écoute comment finissent tes phrases.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 57,
+      "start": 131.17,
+      "end": 133.35,
+      "text": "Si elles montent en fin, comme une question...",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 58,
+      "start": 133.35,
+      "end": 134.97,
+      "text": "...même si t'affirmes un truc...",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 59,
+      "start": 134.97,
+      "end": 136.39,
+      "text": "...l'autre entend du doute.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 60,
+      "start": 136.39,
+      "end": 138.01,
+      "text": "On appelle ça l'upspeak.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 61,
+      "start": 138.01,
+      "end": 140.55,
+      "text": "Étudié massivement depuis 2014.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 62,
+      "start": 140.55,
+      "end": 141.73,
+      "text": "Université du Maryland.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 63,
+      "start": 141.73,
+      "end": 144.41,
+      "text": "Les chercheurs ont fait écouter deux versions du même texte.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 64,
+      "start": 144.41,
+      "end": 147.13,
+      "text": "Une montante en fin de phrase. Une descendante.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 65,
+      "start": 147.13,
+      "end": 150.71,
+      "text": "Verdict des auditeurs : la version descendante semble plus autoritaire.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 66,
+      "start": 150.71,
+      "end": 153.97,
+      "text": "Score : 72 versus 28 sur 100.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 67,
+      "start": 153.97,
+      "end": 154.57,
+      "text": "Énorme.",
+      "n_words_matched": 1,
+      "output_file": ""
+    },
+    {
+      "id": 68,
+      "start": 154.57,
+      "end": 157.37,
+      "text": "Le fix : termine chaque phrase importante en BAS.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 69,
+      "start": 157.37,
+      "end": 159.15,
+      "text": "Baisse la voix sur le dernier mot.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 70,
+      "start": 159.15,
+      "end": 163.17,
+      "text": "Comme un point posé. Pas un point d'interrogation invisible.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 71,
+      "start": 163.17,
+      "end": 166.15,
+      "text": "Exercice : enregistre-toi sur ton téléphone.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 72,
+      "start": 166.15,
+      "end": 169.19,
+      "text": "Une minute. Réécoute. Tu vas voir.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 73,
+      "start": 169.19,
+      "end": 171.51,
+      "text": "Technique numéro trois : le mirror match.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 74,
+      "start": 171.51,
+      "end": 173.55,
+      "text": "Reviens aux neurones miroirs.",
+      "n_words_matched": 1,
+      "output_file": ""
+    },
+    {
+      "id": 75,
+      "start": 173.55,
+      "end": 174.81,
+      "text": "Ils créent du lien quand tu copies l'autre.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 76,
+      "start": 174.81,
+      "end": 177.13,
+      "text": "Mais attention. Pas une imitation singe.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 77,
+      "start": 177.13,
+      "end": 180.09,
+      "text": "Une étude de Princeton en 2009 a chiffré ça.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 78,
+      "start": 180.09,
+      "end": 183.43,
+      "text": "Mirroring subtil à 80%. Variation à 20%.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 79,
+      "start": 183.43,
+      "end": 187.83,
+      "text": "Les gens trouvent l'interlocuteur plus sympathique dans 81% des cas.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 80,
+      "start": 187.83,
+      "end": 189.73,
+      "text": "Concrètement : observe la posture de l'autre.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 81,
+      "start": 189.73,
+      "end": 192.07,
+      "text": "Si penchée en avant, penche-toi un peu.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 82,
+      "start": 192.07,
+      "end": 194.77,
+      "text": "Si bras croisés, ramène les tiens vers le centre.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 83,
+      "start": 194.77,
+      "end": 196.71,
+      "text": "Pas pareil. Juste proche.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 84,
+      "start": 196.71,
+      "end": 198.53,
+      "text": "Même chose pour le débit de parole.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 85,
+      "start": 198.53,
+      "end": 200.38,
+      "text": "Quelqu'un de lent, ralentis.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 86,
+      "start": 200.38,
+      "end": 202.24,
+      "text": "Quelqu'un de rapide, accélère.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 87,
+      "start": 202.24,
+      "end": 206.24,
+      "text": "Tu actives sa neurochimie sociale. Ocytocine, dopamine.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 88,
+      "start": 206.24,
+      "end": 209.3,
+      "text": "Sans qu'il sache pourquoi, il se sent bien avec toi.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 89,
+      "start": 209.3,
+      "end": 212.66,
+      "text": "Délai d'activation : 90 secondes de conversation.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 90,
+      "start": 212.66,
+      "end": 214.68,
+      "text": "Confirmé par IRM en 2015.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 91,
+      "start": 214.68,
+      "end": 217.4,
+      "text": "Technique numéro quatre : le triangle du regard.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 92,
+      "start": 217.4,
+      "end": 219.88,
+      "text": "Regarder quelqu'un dans les yeux fixement, c'est intimidant.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 93,
+      "start": 219.88,
+      "end": 222.24,
+      "text": "Ne pas le regarder du tout, c'est fuyant.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 94,
+      "start": 222.24,
+      "end": 225.42,
+      "text": "Solution scientifique : le triangle 3-2-1.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 95,
+      "start": 225.42,
+      "end": 227.14,
+      "text": "Trois secondes : œil droit.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 96,
+      "start": 227.14,
+      "end": 228.54,
+      "text": "Deux secondes : œil gauche.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 97,
+      "start": 228.54,
+      "end": 229.56,
+      "text": "Une seconde : la bouche.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 98,
+      "start": 229.56,
+      "end": 232.34,
+      "text": "Puis blink reset. Brève fermeture des yeux.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 99,
+      "start": 232.34,
+      "end": 233.36,
+      "text": "Tu recommences.",
+      "n_words_matched": 2,
+      "output_file": ""
+    },
+    {
+      "id": 100,
+      "start": 233.36,
+      "end": 234.58,
+      "text": "Pourquoi ça marche ?",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 101,
+      "start": 234.58,
+      "end": 236.42,
+      "text": "Le micro-mouvement entre les deux yeux...",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 102,
+      "start": 236.42,
+      "end": 240.18,
+      "text": "...mime le pattern visuel d'un cerveau en pleine écoute.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 103,
+      "start": 240.18,
+      "end": 242.24,
+      "text": "Étude de l'université de Hambourg, 2018.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 104,
+      "start": 242.24,
+      "end": 245.88,
+      "text": "Les sujets pratiquant le triangle paraissent 34% plus attentifs.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 105,
+      "start": 245.88,
+      "end": 249.02,
+      "text": "Et 27% plus dignes de confiance.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 106,
+      "start": 249.02,
+      "end": 252.78,
+      "text": "Astuce de pro : la bouche, c'est l'arme secrète.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 107,
+      "start": 252.78,
+      "end": 255.22,
+      "text": "Regarder brièvement la bouche signale l'intérêt sans pression.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 108,
+      "start": 255.22,
+      "end": 257.9,
+      "text": "Pratique sur un miroir avant d'oser en vrai.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 109,
+      "start": 257.9,
+      "end": 260.32,
+      "text": "Technique numéro cinq : la boucle ouverte.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 110,
+      "start": 260.32,
+      "end": 261.72,
+      "text": "Tu connais les séries Netflix.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 111,
+      "start": 261.72,
+      "end": 263.68,
+      "text": "Pourquoi tu cliques sur l'épisode suivant ?",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 112,
+      "start": 263.68,
+      "end": 266.12,
+      "text": "Cliffhanger. Une question sans réponse.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 113,
+      "start": 266.12,
+      "end": 269.34,
+      "text": "Le cerveau humain déteste les boucles ouvertes.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 114,
+      "start": 269.34,
+      "end": 272.2,
+      "text": "Étude Loewenstein, 1994. Carnegie Mellon.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 115,
+      "start": 272.2,
+      "end": 275.06,
+      "text": "Le curiosity gap force la mémorisation.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 116,
+      "start": 275.06,
+      "end": 277.48,
+      "text": "Application en conversation : ne livre pas tout.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 117,
+      "start": 277.48,
+      "end": 279.58,
+      "text": "Au lieu de raconter ton histoire jusqu'au bout...",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 118,
+      "start": 279.58,
+      "end": 281.46,
+      "text": "...arrête-toi avant la chute.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 119,
+      "start": 281.46,
+      "end": 285.15,
+      "text": "Exemple. Pas : la fin était folle, je vais te raconter pourquoi.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 120,
+      "start": 285.15,
+      "end": 289.59,
+      "text": "Mais : la fin était folle. Bref. Sinon, et toi ?",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 121,
+      "start": 289.59,
+      "end": 292.23,
+      "text": "L'autre va ramener la conversation sur ton histoire.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 122,
+      "start": 292.23,
+      "end": 295.55,
+      "text": "Mémorisation : tu deviens la personne avec une histoire non finie.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 123,
+      "start": 295.55,
+      "end": 298.53,
+      "text": "Cerveau de l'autre flagué : reviens vers cette personne.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 124,
+      "start": 298.53,
+      "end": 301.81,
+      "text": "Effet Zeigarnik. Démontré dès 1927.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 125,
+      "start": 301.81,
+      "end": 304.11,
+      "text": "Plus efficace que cinq blagues bien placées.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 126,
+      "start": 304.11,
+      "end": 306.99,
+      "text": "Et tu parais mystérieux. Sans rien forcer.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 127,
+      "start": 306.99,
+      "end": 309.29,
+      "text": "Récap rapide.",
+      "n_words_matched": 2,
+      "output_file": ""
+    },
+    {
+      "id": 128,
+      "start": 309.29,
+      "end": 311.75,
+      "text": "Un : pause deux secondes avant chaque réponse importante.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 129,
+      "start": 311.75,
+      "end": 314.07,
+      "text": "Deux : descente vocale en fin de phrase.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 130,
+      "start": 314.07,
+      "end": 318.17,
+      "text": "Trois : mirror match 80-20 sur posture et débit.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 131,
+      "start": 318.17,
+      "end": 320.89,
+      "text": "Quatre : triangle 3-2-1 du regard.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 132,
+      "start": 320.89,
+      "end": 322.71,
+      "text": "Cinq : boucle ouverte sur tes histoires.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 133,
+      "start": 322.71,
+      "end": 325.39,
+      "text": "Cinq techniques. Zéro talent inné requis.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 134,
+      "start": 325.39,
+      "end": 327.93,
+      "text": "Appliquées ensemble : impact perçu multiplié par quatre.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 135,
+      "start": 327.93,
+      "end": 330.69,
+      "text": "Mesuré par Berkeley en 2020. 1200 sujets.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 136,
+      "start": 330.69,
+      "end": 333.91,
+      "text": "Dans sept jours d'usage quotidien, ton entourage va le sentir.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 137,
+      "start": 333.91,
+      "end": 335.67,
+      "text": "Quel scénario tu veux tester en premier ?",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 138,
+      "start": 335.67,
+      "end": 338.05,
+      "text": "Réunion ? Rencard ? Présentation pro ?",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 139,
+      "start": 338.05,
+      "end": 339.15,
+      "text": "Dis-le en commentaire.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 140,
+      "start": 339.15,
+      "end": 341.85,
+      "text": "Et abonne-toi pour les techniques que personne ne t'enseigne.",
+      "n_words_matched": 11,
+      "output_file": ""
+    }
+  ]
+}

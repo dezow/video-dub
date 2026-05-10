@@ -48,6 +48,7 @@ EPISODES_V1 = {
     "v05_procrastination":  ("shot_101_flux_F.png", ["99% procrastinent",  "PAS POUR LA FLEMME",  "la vraie raison"]),
     "v06_sommeil":          ("shot_05_flux_F.png",  ["Tu dors 8h",         "TOUJOURS NAZE ?",     "c'est pas la durée"]),
     "v07_memoire":          ("shot_104_flux_F.png", ["Retiens",            "N'IMPORTE QUOI",      "en 4 minutes"]),
+    "v08_charisme":         ("shot_08_flux_F.png",  ["3 secondes",         "TON CHARISME JUGÉ",   "5 fix neuro"]),
 }
 EPISODES_V3 = {
     "v02_dopamine":         ("shot_101_flux_F.png", ["5 habitudes",        "QUI TE BRISENT",      "sans le savoir"]),
@@ -56,6 +57,7 @@ EPISODES_V3 = {
     "v05_procrastination":  ("shot_101_flux_F.png", ["5 signes que",       "TU RATES TA VIE",     "(tu le sens venir)"]),
     "v06_sommeil":          ("shot_05_flux_F.png",  ["Mauvais sommeil",    "CERVEAU DÉTRUIT",     "5 signes cachés"]),
     "v07_memoire":          ("shot_104_flux_F.png", ["Tu oublies tout ?",  "TON CERVEAU LÂCHE",   "(avant 40 ans)"]),
+    "v08_charisme":         ("shot_94_flux_F.png",  ["4 erreurs invisibles","EN 3 SECONDES",      "(95% les font)"]),
 }
 EPISODES = EPISODES_V1
 VARIANT_DEFAULTS = {
@@ -94,7 +96,8 @@ def _fit_line(line: str, font_path: Path, max_w: int, max_h: int,
 
 def render(ep: str, scene_shot: str, lines: list[str],
            font_path: Path, *, accent_hex: str = "#FF6A00",
-           variant: str = "v1_doodle_minimal") -> Path:
+           variant: str = "v1_doodle_minimal",
+           out_name: str | None = None) -> Path:
     """Compose thumbnail for one episode."""
     img = Image.new("RGB", (W, H), WHITE)
     draw = ImageDraw.Draw(img)
@@ -163,11 +166,40 @@ def render(ep: str, scene_shot: str, lines: list[str],
 
     out_dir = PREVIEW / "variants" / variant / "assets" / "thumbnails"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"{ep}.png"
+    # When the same episode produces multiple candidates (--use-candidates),
+    # the caller passes `out_name` to disambiguate. Default keeps the
+    # legacy single-thumbnail-per-episode naming for backward compat.
+    out_name = (out_name or ep) + ".png"
+    out_path = out_dir / out_name
     img.save(out_path, "PNG", optimize=True)
     print(f"  → {out_path.relative_to(PREVIEW)}  ({out_path.stat().st_size // 1024} KB, "
           f"scene={scene_shot})")
     return out_path
+
+
+def _read_thumbnail_candidates(project: str, episode: str) -> list[int]:
+    """Return shot_ids selected as thumbnail candidates from output_manifest."""
+    import json
+    p = (ROOT / "projects" / project / "output" / "output_manifest.json")
+    if not p.exists():
+        return []
+    try:
+        d = json.loads(p.read_text())
+    except Exception:
+        return []
+    return list(d.get("episodes", {}).get(episode, {}).get(
+        "thumbnail_candidates", []))
+
+
+def _shot_image_path(episode: str, shot_id: int) -> str | None:
+    """Resolve a shot_NN_flux_*.png for the given shot, F → E → D → A → B → C."""
+    seg = SEGMENTS / episode
+    for ch in ("F", "E", "D", "A", "B", "C"):
+        for cand in seg.glob(f"shot_{shot_id:02d}_flux_{ch}*.png"):
+            if "_archive" in str(cand) or "_v2" in cand.stem:
+                continue
+            return cand.name
+    return None
 
 
 def main() -> int:
@@ -180,6 +212,10 @@ def main() -> int:
                    choices=list(VARIANT_DEFAULTS.keys()),
                    help="Variant style : v1_doodle_minimal (positive, canon) "
                         "or v3_alert (negative-id, alarmant léger).")
+    p.add_argument("--use-candidates", action="store_true",
+                   help="Use shots flagged in output_manifest as thumbnail "
+                        "candidates (set via /storyboard checkbox). "
+                        "Produces 1 thumbnail per (candidate × variant).")
     args = p.parse_args()
 
     font_path = FONTS_DIR / args.font
@@ -191,8 +227,32 @@ def main() -> int:
     episodes = spec["episodes"]
     eps = {args.ep: episodes[args.ep]} if args.ep else episodes
     print(f"[thumbs] variant={args.variant}  accent={accent}  episodes={len(eps)}")
-    for ep, (scene, lines) in eps.items():
-        render(ep, scene, lines, font_path, accent_hex=accent, variant=args.variant)
+
+    n_total = 0
+    for ep, (default_scene, lines) in eps.items():
+        if args.use_candidates:
+            cands = _read_thumbnail_candidates(PROJECT, ep)
+            if not cands:
+                print(f"  ⚠ {ep}: no thumbnail_candidates in output_manifest, "
+                      f"skipping (use the storyboard checkbox to mark shots)")
+                continue
+            print(f"  {ep}: {len(cands)} candidate shots → {cands}")
+            for shot_id in cands:
+                shot_img = _shot_image_path(ep, shot_id)
+                if not shot_img:
+                    print(f"     ⚠ shot {shot_id}: no image found, skip")
+                    continue
+                # name = "<ep>_shot<NN>" so multiple candidates coexist
+                out_name = f"{ep}_shot{shot_id:02d}"
+                render(ep, shot_img, lines, font_path,
+                       accent_hex=accent, variant=args.variant,
+                       out_name=out_name)
+                n_total += 1
+        else:
+            render(ep, default_scene, lines, font_path,
+                   accent_hex=accent, variant=args.variant)
+            n_total += 1
+    print(f"[thumbs] {n_total} thumbnails generated")
     return 0
 
 

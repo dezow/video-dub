@@ -233,6 +233,15 @@ class AssetDiscovery:
                 version = f"v{ver_match.group(1)}"
                 rest = rest[: ver_match.start()]
 
+            # Word-images : `shot_NN_word_<slug>.png` → channel W (dedicated).
+            # Word-images are user-generated overrides (orange BG + white word)
+            # via /api/word_image_generate. Before this rule they squatted
+            # E/F dynamic channels because rest started with "word_<word>"
+            # and was treated as an unknown style (2026-05-10 fix).
+            if rest.startswith("word_"):
+                file_info.append((img, "W", "word", "", version))
+                continue
+
             # Parse: {style}_s{seed}
             parts = rest.rsplit("_s", 1)
             style = parts[0] if parts else rest

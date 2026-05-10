@@ -320,6 +320,47 @@ def _fit_image_to_slot(image: Image.Image, slot: tuple[int, int, int, int]) -> I
     return image.resize(new_size, Image.LANCZOS)
 
 
+def _ink_to_alpha(image: Image.Image) -> Image.Image:
+    """Convert a white-bg ink-art PNG to transparent-bg RGBA.
+
+    Klein 4B / Flux 2 outputs are nominally "white background, black ink"
+    but the white is imperfect (253-254 RGB at edges, slight noise inside).
+    Pasting such an image on any canvas leaves a visible rectangular halo
+    where the off-white meets the canvas.
+
+    This helper produces a clean transparent-background image suitable for
+    compositing on any color :
+
+      - RGB forced to pure black (no gray leakage on AA edges)
+      - alpha = 255 - luminance (white→0 transparent, black→255 opaque,
+                                 anti-aliased edges keep proportional alpha)
+
+    Result :
+      - Pure white pixel (255,255,255) → fully transparent
+      - Pure black pixel (0,0,0)       → fully opaque black
+      - Edge gray pixel (128,128,128)  → 50% opaque black (clean AA on
+                                         any canvas color)
+
+    Side-effects : 0. The source PNG on disk is untouched (this operates
+    on a Pillow Image in memory, called at composite time).
+
+    Use this for Klein/Flux line-art rendered onto colored backgrounds or
+    when stacking multiple layers — it is *not* needed for full-color
+    photographic images.
+    """
+    if image.mode != "RGB":
+        image = image.convert("RGB")
+    # Luminance per ITU-R BT.601 (Pillow "L" mode default)
+    luma = image.convert("L")
+    # alpha = 255 - luma  (white→0, black→255)
+    from PIL import ImageOps
+    alpha = ImageOps.invert(luma)
+    # Force RGB to pure black so AA edges blend cleanly on any canvas
+    out = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    out.putalpha(alpha)
+    return out
+
+
 def _paste_with_opacity(canvas: Image.Image, layer: Image.Image,
                         position: tuple[int, int], opacity: float) -> None:
     """Paste an RGB(A) layer onto canvas at given position with given opacity."""
@@ -594,13 +635,17 @@ def _render_frame(spec: SceneSpec, frame_idx: int,
                                 max(1, int(fh * img_state.scale)))
                     fitted = fitted.resize(new_size, Image.LANCZOS)
 
+                # 1.5. Convert white-bg ink-art to transparent-bg so the AA
+                # edges blend cleanly on any canvas color (eliminates the
+                # 253-254 RGB halo that Klein/Flux outputs produce on white).
+                fitted_rgba = _ink_to_alpha(fitted)
+
                 # 2. Build slot-sized buffer; centre image in it + apply offset
                 buf = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
-                fw, fh = fitted.size
+                fw, fh = fitted_rgba.size
                 px = (sw - fw) // 2 + img_state.dx
                 py = (sh - fh) // 2 + img_state.dy
-                buf.paste(fitted.convert("RGBA"), (px, py),
-                          fitted.convert("RGBA"))
+                buf.paste(fitted_rgba, (px, py), fitted_rgba)
                 # 3. Composite onto canvas at slot origin, with opacity
                 _paste_with_opacity(canvas, buf, (sx, sy), img_state.opacity)
 

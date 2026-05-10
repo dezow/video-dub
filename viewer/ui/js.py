@@ -715,6 +715,35 @@ function poRenderShot(idx) {{
   }}
 }}
 
+// ── Thumbnail candidate toggle (per-shot checkbox in storyboard) ──
+async function thumbCandToggle(cb) {{
+  const ctrl = cb.closest('.thumb-cand-ctrl');
+  const project = ctrl.dataset.project;
+  const episode = ctrl.dataset.episode;
+  const shot = parseInt(ctrl.dataset.shot, 10);
+  const wantOn = cb.checked;
+  cb.disabled = true;
+  try {{
+    const r = await fetch('/api/thumbnail_candidate_toggle', {{
+      method: 'POST',
+      headers: {{'Content-Type': 'application/json'}},
+      body: JSON.stringify({{
+        project, episode, shot, action: wantOn ? 'add' : 'remove',
+      }}),
+    }});
+    if (!r.ok) throw new Error(await r.text());
+    const data = await r.json();
+    cb.checked = data.is_candidate;
+    ctrl.classList.toggle('tc-cand-active', data.is_candidate);
+  }} catch (e) {{
+    console.warn('thumb-cand toggle err', e);
+    cb.checked = !wantOn;  // revert
+    alert('Erreur : ' + e.message);
+  }} finally {{
+    cb.disabled = false;
+  }}
+}}
+
 // ── Lazy scene/list-card gallery tiles (poster img → video on hover) ──
 function poTileHover(tile) {{
   const url = tile.dataset.mp4;

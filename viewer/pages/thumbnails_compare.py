@@ -162,11 +162,53 @@ body {
   overflow: hidden;
 }
 .tc-thumb {
+  position: relative;
   aspect-ratio: 16/9; border-radius: 6px; overflow: hidden;
   background: var(--surface); border: 1px solid var(--border);
   cursor: zoom-in; transition: transform .12s, box-shadow .12s;
 }
 .tc-thumb:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.tc-thumb-winner {
+  border: 3px solid #FF6A00;
+  box-shadow: 0 0 0 1px #FF6A00, 0 6px 20px rgba(255,106,0,0.35);
+}
+.tc-crown {
+  position: absolute; top: 4px; left: 4px;
+  font-size: 24px;
+  z-index: 5;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));
+}
+.tc-thumb-meta-bar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent 0%, rgba(0,0,0,0.65) 60%);
+  padding: 14px 6px 5px; display: flex; justify-content: space-between;
+  align-items: center; z-index: 4;
+}
+.tc-thumb-label {
+  font-size: 10px; color: #fff; font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.tc-pick-btn {
+  font-size: 10px; padding: 3px 8px;
+  background: rgba(255,255,255,0.92); color: #000;
+  border: 1px solid #fff; border-radius: 3px;
+  cursor: pointer; font-weight: 600;
+  transition: background 0.12s, transform 0.1s;
+}
+.tc-pick-btn:hover:not(:disabled) { background: #FF6A00; color: #fff; border-color: #FF6A00; }
+.tc-pick-btn:active { transform: scale(0.95); }
+.tc-pick-btn-active { background: #FF6A00; color: #fff; border-color: #FF6A00; }
+.tc-pick-btn:disabled { opacity: 0.6; cursor: wait; }
+
+.tc-winner-info {
+  display: block; margin-top: 4px; font-size: 10px;
+}
+.tc-winner-badge {
+  background: rgba(255,106,0,0.15); color: #FF6A00;
+  padding: 2px 6px; border-radius: 3px; font-weight: 600;
+}
+.tc-winner-none { color: var(--text-2); font-style: italic; }
 .tc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tc-thumb.empty {
   display: flex; align-items: center; justify-content: center;
@@ -198,22 +240,66 @@ body {
 """
 
 
+def _winners_per_episode(project: str) -> dict[str, str]:
+    """Read thumbnail_winner per episode from output_manifest.json.
+    Returns {episode_id: winner_path} (only non-null entries)."""
+    import json as _json
+    p = ROOT / "projects" / project / "output" / "output_manifest.json"
+    if not p.exists():
+        return {}
+    try:
+        d = _json.loads(p.read_text())
+    except Exception:
+        return {}
+    out = {}
+    for ep, info in d.get("episodes", {}).items():
+        w = info.get("thumbnail_winner")
+        if w:
+            out[ep] = w
+    return out
+
+
+def _list_all_thumbnails_per_episode(project: str) -> dict[str, list[tuple[str, str]]]:
+    """Like `_thumbs_for_variant` but enumerates ALL thumbnails per episode
+    across all variants (handles multi-candidate files like
+    `v04_confiance_shot25.png`). Returns {ep_id: [(label, url), ...]}.
+    """
+    import re as _re
+    base = ROOT / "projects" / project / "youtube_preview" / "variants"
+    out: dict[str, list[tuple[str, str]]] = {}
+    if not base.exists():
+        return out
+    for variant_dir in sorted(base.iterdir()):
+        if not variant_dir.is_dir():
+            continue
+        thumbs_dir = variant_dir / "assets" / "thumbnails"
+        if not thumbs_dir.exists():
+            continue
+        for png in sorted(thumbs_dir.glob("*.png")):
+            # Filename : {ep}.png OR {ep}_shot{NN}.png
+            stem = png.stem
+            m = _re.match(r"(v\d+_[a-z]+)(?:_shot(\d+))?$", stem)
+            if not m:
+                continue
+            ep, shot = m.group(1), m.group(2)
+            url = "/" + png.relative_to(ROOT).as_posix()
+            label = f"{variant_dir.name}" + (f" · shot{shot}" if shot else "")
+            out.setdefault(ep, []).append((label, url))
+    return out
+
+
 def generate_thumbnails_compare_page(project: str) -> str:
     variants = _list_variants(project)
     if not variants:
         return f"<h1>Aucun variant pour {_esc(project)}</h1>"
 
     titles = _episode_titles(project)
-    # All episode ids = union of episode keys across variants
-    all_eps: set[str] = set()
-    thumbs_by_variant = {}
-    for v in variants:
-        d = _thumbs_for_variant(project, v)
-        thumbs_by_variant[v] = d
-        all_eps.update(d.keys())
-    eps = sorted(all_eps)
+    # All thumbnails per episode (across variants AND multi-candidates)
+    all_thumbs = _list_all_thumbnails_per_episode(project)
+    eps = sorted(all_thumbs.keys())
+    winners = _winners_per_episode(project)
 
-    # Header row : empty corner (sticky in both directions) + 1 cell per variant
+    # Old-style grid header (kept for layout consistency)
     header = '<div class="tc-cell-corner"></div>' + "".join(
         f'<div class="tc-cell-header">{_esc(v)}</div>'
         for v in variants
@@ -223,24 +309,49 @@ def generate_thumbnails_compare_page(project: str) -> str:
     n_thumbs = 0
     for ep in eps:
         title = titles.get(ep, "")
+        winner_path = winners.get(ep, "")
+        winner_badge = (
+            f'<span class="tc-winner-badge">🏆 {_esc(winner_path.split("/")[-1])}</span>'
+            if winner_path else
+            '<span class="tc-winner-none">no winner picked</span>'
+        )
         cells = [
             f'<div class="tc-row-label"><span class="ep-id">{_esc(ep)}</span>'
-            f'<span class="ep-title">{_esc(title[:80])}</span></div>'
+            f'<span class="ep-title">{_esc(title[:60])}</span>'
+            f'<span class="tc-winner-info">{winner_badge}</span>'
+            f'</div>'
         ]
-        for v in variants:
-            url = thumbs_by_variant[v].get(ep)
-            if url:
-                cells.append(
-                    f'<div class="tc-thumb" data-src="{_esc(url)}" '
-                    f'data-meta="{_esc(ep)} · {_esc(v)}">'
-                    f'<img src="{_esc(url)}" alt="{_esc(ep)} {_esc(v)}" loading="lazy"></div>'
-                )
-                n_thumbs += 1
-            else:
-                cells.append('<div class="tc-thumb empty">—</div>')
+        # Show ALL thumbnails for this ep (not just 1 per variant). When
+        # there are multi-candidates, they appear as additional cells.
+        thumbs_for_ep = all_thumbs.get(ep, [])
+        for label, url in thumbs_for_ep:
+            is_winner = (url == winner_path)
+            extra_cls = " tc-thumb-winner" if is_winner else ""
+            crown = '<span class="tc-crown">🏆</span>' if is_winner else ""
+            cells.append(
+                f'<div class="tc-thumb{extra_cls}" data-src="{_esc(url)}" '
+                f'data-url="{_esc(url)}" data-ep="{_esc(ep)}" '
+                f'data-label="{_esc(label)}" '
+                f'data-meta="{_esc(ep)} · {_esc(label)}">'
+                f'{crown}'
+                f'<img src="{_esc(url)}" alt="{_esc(ep)} {_esc(label)}" loading="lazy">'
+                f'<div class="tc-thumb-meta-bar">'
+                f'<span class="tc-thumb-label">{_esc(label)}</span>'
+                f'<button class="tc-pick-btn{" tc-pick-btn-active" if is_winner else ""}" '
+                f'onclick="event.stopPropagation();tcPickWinner(this)">'
+                f'{"🏆 winner" if is_winner else "Pick"}'
+                f'</button>'
+                f'</div>'
+                f'</div>'
+            )
+            n_thumbs += 1
+        # If empty row, still add a placeholder
+        if not thumbs_for_ep:
+            cells.append('<div class="tc-thumb empty">—</div>')
         rows.extend(cells)
+    # Variants count for the header column-count style — use max across eps
+    n_variants = max((len(t) for t in all_thumbs.values()), default=len(variants))
 
-    n_variants = len(variants)
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -318,6 +429,34 @@ def generate_thumbnails_compare_page(project: str) -> str:
     document.addEventListener('keydown', e => {{
       if (e.key === 'Escape') lb.classList.remove('open');
     }});
+
+    // ── Pick winner : POST /api/thumbnail_pick_winner with the chosen path
+    window.tcPickWinner = async function(btn) {{
+      const cell = btn.closest('.tc-thumb');
+      if (!cell) return;
+      const project = '{_esc(project)}';
+      const episode = cell.dataset.ep;
+      const path = cell.dataset.url;
+      const wasWinner = btn.classList.contains('tc-pick-btn-active');
+      btn.disabled = true;
+      try {{
+        const r = await fetch('/api/thumbnail_pick_winner', {{
+          method: 'POST',
+          headers: {{'Content-Type': 'application/json'}},
+          body: JSON.stringify({{
+            project, episode,
+            path: wasWinner ? null : path,  // toggle off if already winner
+          }}),
+        }});
+        if (!r.ok) throw new Error(await r.text());
+        // Reload to refresh winner highlights
+        location.reload();
+      }} catch (e) {{
+        console.warn('pick winner err', e);
+        alert('Erreur : ' + e.message);
+        btn.disabled = false;
+      }}
+    }};
   </script>
 </body>
 </html>

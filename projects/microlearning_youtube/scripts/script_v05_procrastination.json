@@ -374,8 +374,8 @@
       "text": "Pas 30 minutes. Pas une heure.",
       "image_prompt": "A crossed-out large clock, replaced by a tiny timer",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large hourglass shape with a bold X through it. On the right a tiny square timer shape with a bold checkmark next to it. Big commitments crossed out small commitments embraced. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A crossed-out large hourglass, replaced by a tiny timer, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A single large hourglass shape in the center with a bold X drawn diagonally across it. Nothing else. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A single large hourglass with a bold X across it, black ink on white"
     },
     {
       "id": 42,
@@ -428,8 +428,8 @@
       "text": "C'est l'effet Zeigarnik.",
       "image_prompt": "A brain physically pulled by a magnet toward an unfinished task",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the right an incomplete rectangle shape with one side missing representing an unfinished task. A horseshoe magnet shape next to it pulls a brain outline from the left toward it. The brain slides across with motion lines. Magnetic attraction to completion. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain physically pulled by a magnet toward an unfinished task, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A single puzzle outline with three pieces filled in and one piece missing in the bottom right corner, leaving an empty notch shape. Nothing else. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A puzzle outline with one piece missing in the bottom right corner, black ink on white"
     },
     {
       "id": 48,
@@ -455,8 +455,8 @@
       "text": "Ton cerveau fonctionne pareil.",
       "image_prompt": "A brain with a task list: items in progress are bold, completed ones are faded and disappearing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline next to a vertical list. The top three items on the list are bold with thick lines and the brain looks intently at them. The bottom two items are faded with dashed lines and small checkmarks. Completed tasks fade away. In progress tasks dominate attention. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with a task list: items in progress are bold, completed ones are faded and disappearing, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline on the left. A bold equals sign in the middle. An identical brain outline on the right. Nothing else. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two identical brain outlines side by side with a bold equals sign between them, black ink on white"
     },
     {
       "id": 51,
@@ -716,8 +716,8 @@
       "text": "Le Pomodoro classique : 25 minutes de travail, 5 de pause.",
       "image_prompt": "Simple sequence of blocks: work block then small pause block, repeating twice",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal row of alternating blocks. Large rectangle work blocks and small rectangle pause blocks alternate: work-pause-work-pause. Simple clean pattern. Each work block is about five times wider than each pause block. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple sequence of blocks: work block then small pause block, repeating twice, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A round tomato shape with a small leafy stem on top in the center. Next to it on the right a small zzz sleep symbol made of three short stacked z letters. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A round tomato with a leafy stem next to a small zzz sleep symbol, black ink on white"
     },
     {
       "id": 80,
@@ -761,8 +761,8 @@
       "text": "Pourquoi ? Encore l'effet Zeigarnik.",
       "image_prompt": "The jigsaw puzzle with one piece missing, brain magnetically drawn to it",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same incomplete puzzle from earlier with one piece missing. The brain outline next to it is pulled toward the gap by a dotted arrow line. The brain cannot stop thinking about the missing piece during the break. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The jigsaw puzzle with one piece missing, brain magnetically drawn to it, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large bold question mark above a puzzle outline with one piece missing in the bottom right corner. Nothing else. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A large bold question mark above a puzzle with one piece missing, black ink on white"
     },
     {
       "id": 85,
@@ -815,8 +815,8 @@
       "text": "Technique numéro cinq : le hack du premier pas.",
       "image_prompt": "Bold number 5 next to tiny footprint at the base of a mountain",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle with number 5. On the right a simple triangle mountain shape. At the very base of the mountain a tiny single footprint mark. Just one small step. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bold number 5 next to tiny footprint at the base of a mountain, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A very large bold digit 5 in the upper half of the frame. Below it a single shoe footprint shape pointing forward. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A very large bold digit 5 above a single shoe footprint, black ink on white"
     },
     {
       "id": 91,
@@ -824,8 +824,8 @@
       "text": "Ton cerveau ne résiste pas aux petites tâches.",
       "image_prompt": "A brain calmly handling a tiny pebble, no stress at all",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with small stick arms easily holds a tiny circle pebble in one hand. The brain has calm relaxed eyes and a slight smile. Zero stress. The task is so small it triggers no resistance. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain calmly handling a tiny pebble, no stress at all, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline on the left. A tiny filled circle pebble shape on the right. A short arrow from the brain points to the pebble. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain outline and a tiny pebble shape with a short arrow between, black ink on white"
     },
     {
       "id": 92,
@@ -887,8 +887,8 @@
       "text": "Ouvrir le site web ? Un clic.",
       "image_prompt": "A stick figure casually clicking a mouse button, one finger, no stress",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A close-up of a stick figure hand with one finger pressing down on a simple mouse shape. One small click line. The easiest possible action. No stress no resistance just one click. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure casually clicking a mouse, one finger pressing down, no stress, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple computer mouse outline with a cable curling behind it. Above the mouse a small star burst shape indicating a single click. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A simple computer mouse with a small star burst above it indicating a click, black ink on white"
     },
     {
       "id": 99,

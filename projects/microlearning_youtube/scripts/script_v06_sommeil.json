@@ -455,8 +455,8 @@
       "text": "Et tu te sens 3 fois plus reposé.",
       "image_prompt": "Before-after: left zombie stick figure with wrong timing, right refreshed stick figure with right timing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures. Left figure is a zombie with spiral eyes droopy posture and dark eye circles from wrong timing. Right figure is bright alert standing tall with full battery icon from correct timing. Both slept the same hours. Only timing differs. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Before-after: left zombie stick figure with wrong timing, right refreshed stick figure with right timing, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A single stick figure standing tall with both arms raised triumphantly above the head, wide smile, three small sparkle stars floating around the head. Energetic. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure standing with arms raised triumphantly, smiling, three sparkle stars around the head, black ink on white"
     },
     {
       "id": 51,
@@ -707,8 +707,8 @@
       "text": "Le matin, ton cortisol est au maximum naturellement.",
       "image_prompt": "A graph showing cortisol peaking at wake-up time, natural energy",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A line graph with the line peaking high on the left at wake-up time marked by a small sun icon. The peak is the body's natural energy. The line gradually descends to the right throughout the day. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A graph showing cortisol peaking at wake-up time, natural energy, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A sun shape with eight radiating beams in the upper half of the frame. Below the sun a single stick figure standing with arms slightly raised, eyes open, alert posture. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A sun with radiating beams above a stick figure with arms slightly raised and alert posture, black ink on white"
     },
     {
       "id": 79,
@@ -734,8 +734,8 @@
       "text": "Un thé vert à 17h, c'est l'équivalent d'un demi-café à 23h.",
       "image_prompt": "A tea cup at 5 PM equals half a coffee cup at 11 PM, timeline showing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Left: a tea cup at a 5 PM circle. Right: half a coffee cup at an 11 PM circle. An equals sign between them. The tea consumed in the afternoon is still active at bedtime. Surprising equivalence. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A tea cup at 5 PM equals half a coffee cup at 11 PM, timeline showing, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a tea cup with a small sun shape floating above it. A bold equals sign in the center. On the right a coffee cup with a small crescent moon shape floating above it. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A tea cup with a sun above equals a coffee cup with a crescent moon above, black ink on white"
     },
     {
       "id": 82,
@@ -743,8 +743,8 @@
       "text": "Le décaféiné ? Il contient encore 15 à 30% de caféine.",
       "image_prompt": "A decaf coffee cup with a small but visible caffeine amount remaining inside, not zero",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A coffee cup shape with a small crossed-out leaf icon representing decaf. Inside the cup a small but visible amount of liquid remains representing 15-30 percent caffeine. Not zero. A surprised exclamation mark above. Even decaf has caffeine. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A decaf coffee cup with a small but visible caffeine amount remaining inside, not zero, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A single coffee cup outline in the center. A tiny leaf shape with a bold X crossed through it on the side of the cup. Inside the cup a single drop visible. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A coffee cup with a crossed-out leaf icon on the side and a single drop visible inside, black ink on white"
     },
     {
       "id": 83,
@@ -752,8 +752,8 @@
       "text": "Si tu es sensible, coupe tout à midi.",
       "image_prompt": "A bold boundary line at noon, all caffeine sources crossed out after it",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline with a bold vertical boundary at noon. Before noon: coffee tea chocolate all with checkmarks. After noon: all the same items with bold X marks. For sensitive people cut everything at noon. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A bold boundary line at noon, all caffeine sources crossed out after it, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A pair of open scissors in the center, blades crossed mid-cut. Above the scissors a sun shape. Below the scissors a coffee cup outline with a bold X drawn across it. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Open scissors in the middle with a sun above and a crossed-out coffee cup below, black ink on white"
     },
     {
       "id": 84,
@@ -1049,8 +1049,8 @@
       "text": "Résultat : zéro mélatonine. Et tu mets 45 minutes à t'endormir.",
       "image_prompt": "A melatonin meter at zero, a clock showing 45 minutes of tossing and turning",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a vertical bar at zero with no fill showing zero melatonin. On the right an hourglass with the number 45 next to it and a stick figure tossing in bed. The two are connected: no melatonine equals long time to fall asleep. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A melatonin bar at zero, an hourglass showing 45 minutes of tossing and turning, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left an empty pill capsule outline with a bold zero inside. On the right a stick figure lying flat on a simple bed, eyes wide open, several squiggle lines above the head showing restless thoughts. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "An empty pill capsule with a zero inside beside a stick figure lying awake in bed with restless squiggle lines, black ink on white"
     },
     {
       "id": 117,

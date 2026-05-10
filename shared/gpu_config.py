@@ -15,9 +15,9 @@ Usage:
     os.environ["CUDA_VISIBLE_DEVICES"] = str(gpu)
 
 Configurable via env vars (override defaults):
-    GPU_TEMP_THROTTLE  (default 80)  — pause submission above this °C
-    GPU_TEMP_COOLDOWN  (default 75)  — resume after this °C
-    GPU_TEMP_ABORT     (default 88)  — abort job above this °C
+    GPU_TEMP_THROTTLE  (default 75)  — pause submission above this °C
+    GPU_TEMP_COOLDOWN  (default 70)  — resume after this °C
+    GPU_TEMP_ABORT     (default 85)  — abort job above this °C
     GPU_PREFER_FOR_<JOB>  e.g. GPU_PREFER_FOR_TTS=1 forces TTS on GPU 1
 """
 from __future__ import annotations
@@ -47,9 +47,9 @@ def _env_float(name: str, default: float) -> float:
         return default
 
 
-GPU_TEMP_THROTTLE = _env_float("GPU_TEMP_THROTTLE", 80.0)
-GPU_TEMP_COOLDOWN = _env_float("GPU_TEMP_COOLDOWN", 75.0)
-GPU_TEMP_ABORT = _env_float("GPU_TEMP_ABORT", 88.0)
+GPU_TEMP_THROTTLE = _env_float("GPU_TEMP_THROTTLE", 75.0)
+GPU_TEMP_COOLDOWN = _env_float("GPU_TEMP_COOLDOWN", 70.0)
+GPU_TEMP_ABORT = _env_float("GPU_TEMP_ABORT", 85.0)
 
 
 # ── GPU descriptor ───────────────────────────────────────────────────────────

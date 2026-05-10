@@ -76,7 +76,17 @@ body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMac
 .layout { display: flex; }
 .sidebar { width: 220px; padding: 10px; background: #161b22; border-right: 1px solid #30363d; overflow-y: auto; transition: width 0.2s, padding 0.2s, opacity 0.2s; position: sticky; top: 0; height: 100vh; flex-shrink: 0; }
 .sidebar.collapsed { width: 0; padding: 0; overflow: hidden; opacity: 0; border: none; }
-.sidebar-toggle { position: fixed; left: 220px; top: 12px; z-index: 100; background: #21262d; border: 1px solid #30363d; color: #8b949e; cursor: pointer; padding: 6px 8px; border-radius: 0 6px 6px 0; font-size: 16px; transition: left 0.2s; box-shadow: 2px 2px 8px rgba(0,0,0,0.3); }
+/* Sidebar collapse toggle : fixed pour rester visible au scroll, top
+   ajusté à 80px pour ne pas être recouvert par le top frame refactoré
+   (brand+title+nav+stats ≈ 60px tall). */
+.sidebar-toggle {
+  position: fixed; left: 220px; top: 80px; z-index: 100;
+  background: #21262d; border: 1px solid #30363d; color: #8b949e;
+  cursor: pointer; padding: 8px 10px; border-radius: 0 6px 6px 0;
+  font-size: 18px; transition: left 0.2s, top 0.2s;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+}
+.sidebar-toggle:hover { background: #30363d; color: #fff; }
 .sidebar.collapsed + .sidebar-toggle { left: 0; }
 .sidebar h3 { font-size: 0.7em; color: #6e7681; text-transform: uppercase; margin-bottom: 6px; }
 .snav-item { display: block; padding: 4px 8px; margin: 1px 0; border-radius: 4px; color: #c9d1d9; text-decoration: none; font-size: 0.75em; }
@@ -468,6 +478,28 @@ audio { height: 32px; max-width: 300px; }
   .po-preview { grid-template-columns: 1fr; }
   .po-preview-stage { max-width: none; }
 }
+
+/* ── Per-shot thumbnail-candidate checkbox ─────────────────────────────── */
+.thumb-cand-ctrl {
+  display: flex; align-items: center;
+  margin: 4px 0 0; padding: 4px 8px;
+  font-size: 0.78em; color: #aaa;
+  border-top: 1px solid #1f2937;
+}
+.thumb-cand-ctrl.tc-cand-active {
+  background: linear-gradient(90deg, rgba(255,106,0,0.12) 0%, transparent 100%);
+  border-top-color: #FF6A00;
+}
+.thumb-cand-ctrl .tc-cand-toggle {
+  cursor: pointer; user-select: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 6px; border-radius: 4px;
+  transition: background 0.15s;
+}
+.thumb-cand-ctrl .tc-cand-toggle:hover { background: #1f2937; }
+.thumb-cand-ctrl input[type="checkbox"] { margin: 0; cursor: pointer; }
+.thumb-cand-ctrl .tc-cand-icon { font-size: 0.95em; }
+.thumb-cand-ctrl.tc-cand-active .tc-cand-label { color: #FF6A00; font-weight: 600; }
 
 /* ── Per-shot segment audio (microlearning) ───────────────────────────── */
 .shot-audio-inline.shot-audio-seg {

@@ -1,0 +1,35 @@
+{
+  "source_method": "qwen3_clone_icl_chunked",
+  "model": "Qwen3-TTS (via tts_qwen_clone.py ICL mode)",
+  "ref_audio": "segments/voice_samples/ref_youtube500_14s.wav",
+  "ref_text_file": "segments/voice_samples/ref_youtube500_14s.txt",
+  "episode": "v08_charisme",
+  "voice_name": "youtube500",
+  "n_shots": 140,
+  "n_chunks": 8,
+  "full_text_chars": 5737,
+  "max_tokens_per_chunk": 2048,
+  "temperature": 0.9,
+  "repetition_penalty": 1.05,
+  "language": "French",
+  "trim_method": "adaptive_silence_onset",
+  "trim_params": {
+    "silence_thresh_db": -40.0,
+    "max_trim_s": 1.5,
+    "lead_first_chunk_s": 0.15,
+    "lead_other_chunk_s": 0.25
+  },
+  "trim_applied_per_chunk_s": [
+    0.67,
+    0.67,
+    0.61,
+    0.52,
+    0.91,
+    0.56,
+    0.27,
+    0.62
+  ],
+  "total_duration": 341.97,
+  "sample_rate": 24000,
+  "generated_at": "2026-05-10T23:32:55.205932"
+}

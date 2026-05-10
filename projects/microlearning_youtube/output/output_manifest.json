@@ -51,7 +51,11 @@
       "decided_at": "2026-05-10",
       "notes": [
         "Default applied 2026-05-10 : youtube500 (canon Petit Malin per voice_status)."
-      ]
+      ],
+      "thumbnail_candidates": [
+        25
+      ],
+      "thumbnail_winner": "/projects/microlearning_youtube/youtube_preview/variants/v3_alert/assets/thumbnails/v04_confiance.png"
     },
     "v05_procrastination": {
       "selected": "v05_procrastination_youtube500.mp4",
@@ -90,6 +94,17 @@
       "decided_at": "2026-05-10",
       "notes": [
         "Default applied 2026-05-10 : youtube500 (canon Petit Malin per voice_status)."
+      ]
+    },
+    "v08_charisme": {
+      "selected": "v08_charisme_youtube500.mp4",
+      "candidates": [
+        "v08_charisme_youtube500.mp4"
+      ],
+      "selected_voice": "youtube500",
+      "decided_at": "2026-05-11",
+      "notes": [
+        "Created 2026-05-11. Theme: '3 secondes — et ton charisme est déjà jugé'. 140 shots, 5598 chars, 5:42 voiced. Anchor: Princeton 2006 Willis & Todorov. 5 techniques: pause stratégique, descente vocale, mirror match, triangle 3-2-1, boucle ouverte. Scenes rendered with ink-to-alpha transparency fix applied."
       ]
     }
   }

@@ -150,7 +150,7 @@ def _file_date(path) -> str:
 
 def _channel_checkboxes():
     """Generate channel filter checkboxes HTML."""
-    channels = ["A", "B", "C", "D", "E", "F"]
+    channels = ["W", "A", "B", "C", "D", "E", "F"]
     parts = []
     for ch in channels:
         sq = "'"
@@ -316,12 +316,15 @@ def _pipeline_overview_html(*, project_id: str, episode: str,
             f"</details>"
         )
 
-    # Build the PREVIEW section (voice player on left + video on right)
+    # Build the PREVIEW section (voice player on left + video on right).
+    # Auto-collapse when final MP4 EXISTS (ready or stale) — user focuses
+    # on the FINAL output.
     full_voice_path = ROOT / f"projects/{project_id}/segments/{episode}/full_voice_{selected_voice}.wav"
+    preview_open = "" if final_status != "missing" else "open"
     if full_voice_path.exists():
         full_voice_url = "/" + full_voice_path.relative_to(ROOT).as_posix()
         preview_block = (
-            f'<details class="po-block" id="section-preview" open>'
+            f'<details class="po-block" id="section-preview" {preview_open}>'
             f'<summary class="po-block-title">▶️ PREVIEW — '
             f'<span class="po-block-meta">voice {selected_voice} + scènes/list-cards synchronisées</span>'
             f'</summary>'
@@ -387,9 +390,14 @@ def _pipeline_overview_html(*, project_id: str, episode: str,
         f'<div class="po-final-meta">{final_size_mb}M · {episode}_{selected_voice}.mp4'
         f'{final_stale_note}</div>'
     ) if final_url else final_empty
-    open_attr_scenes = "open" if n_scenes else ""
-    open_attr_lc = "open" if n_listcards else ""
-    open_attr_final = "open" if final_status != "missing" else ""
+    # Collapse logic : when a final MP4 EXISTS (ready OR stale), the user
+    # mainly wants to SEE THE FINAL → collapse PREVIEW/SCENES/LIST-CARDS,
+    # expand FINAL. When final is missing, working sections stay open so
+    # the user can debug/iterate on the upstream assets.
+    final_exists = (final_status != "missing")
+    open_attr_scenes = "" if final_exists else ("open" if n_scenes else "")
+    open_attr_lc = "" if final_exists else ("open" if n_listcards else "")
+    open_attr_final = "open" if final_exists else ""
 
     blocks = (
         f'<details class="po-block" id="section-scenes" {open_attr_scenes}>'
@@ -412,6 +420,33 @@ def _pipeline_overview_html(*, project_id: str, episode: str,
         f'</details>'
     )
     return overview_summary + blocks
+
+
+def _read_output_manifest(project_id: str) -> tuple[dict, Path]:
+    """Read `projects/<p>/output/output_manifest.json` (creating an empty
+    skeleton if missing). Returns (data, path) so callers can save back."""
+    mf_path = ROOT / f"projects/{project_id}/output/output_manifest.json"
+    if mf_path.exists():
+        try:
+            return json.loads(mf_path.read_text()), mf_path
+        except Exception:
+            pass
+    return {"project": project_id, "episodes": {}}, mf_path
+
+
+def _thumbnail_candidates(project_id: str, episode: str) -> list[int]:
+    """Return list of shot_ids selected as thumbnail candidates for this ep."""
+    mf, _ = _read_output_manifest(project_id)
+    ep = mf.get("episodes", {}).get(episode, {})
+    return list(ep.get("thumbnail_candidates", []))
+
+
+def _thumbnail_winner(project_id: str, episode: str) -> int | None:
+    """Return shot_id picked as thumbnail winner (or None)."""
+    mf, _ = _read_output_manifest(project_id)
+    ep = mf.get("episodes", {}).get(episode, {})
+    w = ep.get("thumbnail_winner")
+    return int(w) if w is not None else None
 
 
 def _resolve_default_voice(project_id: str, episode: str) -> str | None:
@@ -577,6 +612,33 @@ def _list_card_panel_html(project_id: str, episode: str, intro: dict) -> str:
         f'<video class="lcp-video" src="/{rel_mp4}"{poster_attr} '
         f'controls preload="metadata" muted loop></video>'
         f"</div>"
+    )
+
+
+def _thumbnail_candidate_control_html(project_id: str, episode: str,
+                                      shot_id: int,
+                                      is_candidate: bool) -> str:
+    """Per-shot inline checkbox to mark a shot as thumbnail candidate.
+
+    State persisted in `output/output_manifest.json::episodes[ep].
+    thumbnail_candidates` via POST /api/thumbnail_candidate_toggle.
+    The checked state propagates to `generate_youtube_thumbnails.py
+    --use-candidates` which produces 1 thumbnail per (candidate × variant).
+    """
+    checked = "checked" if is_candidate else ""
+    cls = "tc-cand-active" if is_candidate else ""
+    return (
+        f'<div class="thumb-cand-ctrl {cls}" data-shot="{shot_id}" '
+        f'data-project="{project_id}" data-episode="{episode}">'
+        f'<label class="tc-cand-toggle" '
+        f'title="Mark this shot as a thumbnail candidate for A/B test in '
+        f'/thumbnails/compare">'
+        f'<input type="checkbox" {checked} '
+        f'onchange="thumbCandToggle(this)"> '
+        f'<span class="tc-cand-icon">🖼️</span> '
+        f'<span class="tc-cand-label">Use as thumbnail</span>'
+        f'</label>'
+        f'</div>'
     )
 
 
@@ -993,9 +1055,12 @@ def _build_shot_panels(
     # list-card poster + MP4 (the assembled section transition). Detection
     # is strict text-match — no false positives on filler shots.
     list_card_intros: dict[int, dict] = {}
+    thumb_candidates: set[int] = set()
     if is_microlearning:
         from shared.list_card_intro_detect import list_card_intros_by_shot_id
         list_card_intros = list_card_intros_by_shot_id(disco.script)
+        # Persistent thumbnail-candidate marks (per-episode in output_manifest)
+        thumb_candidates = set(_thumbnail_candidates(project_id, script_name))
     colors_list = ["#ff6b6b", "#4ecdc4", "#ffe66d", "#a78bfa", "#f97316", "#06b6d4"]
     speaker_colors = {sid: colors_list[i % len(colors_list)] for i, sid in enumerate(speakers)}
 
@@ -1082,8 +1147,12 @@ def _build_shot_panels(
             badges += '<span class="badge badge-ok">Video</span>'
 
         # ── Image variant cards ──────────────────────────────────────
+        # Channel display order : W (word-image override, user-generated)
+        # appears FIRST so it's visually prioritised. Then A-F alphabetical.
+        def _channel_sort_key(letter: str) -> tuple[int, str]:
+            return (0, letter) if letter == "W" else (1, letter)
         img_cards = ""
-        for letter in sorted(images.keys()):
+        for letter in sorted(images.keys(), key=_channel_sort_key):
             assets = images[letter]
             if not assets:
                 continue
@@ -1257,6 +1326,7 @@ def _build_shot_panels(
               {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux" style="color:#22c55e;">E (Flux):</span> ' + flux_prompts_E.get(shot.id, "").replace(chr(34), "&quot;").replace("<", "&lt;") + "</div>" if flux_prompts_E.get(shot.id) else ""}
               {'<div class="shot-prompt flux-prompt"><span class="prompt-label-flux" style="color:#f59e0b;">F (Klein):</span> ' + klein_prompts_F.get(shot.id, "").replace(chr(34), "&quot;").replace("<", "&lt;") + "</div>" if klein_prompts_F.get(shot.id) else ""}
               {_list_card_panel_html(project_id, script_name, list_card_intros[shot.id]) if shot.id in list_card_intros else f'<div class="variants-row">{img_cards}</div>'}
+              {_thumbnail_candidate_control_html(project_id, script_name, shot.id, shot.id in thumb_candidates) if is_microlearning and shot.id not in list_card_intros else ""}
               {_word_image_control_html(project_id, script_name, shot.id) if is_microlearning and shot.id not in list_card_intros else ""}
             </div>"""
 
@@ -4132,6 +4202,77 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self.send_response(400)
                 self.end_headers()
                 self.wfile.write(str(e).encode())
+        elif parsed.path == "/api/thumbnail_candidate_toggle":
+            # Toggle a shot's thumbnail-candidate flag in output_manifest.
+            # Body: {project, episode, shot, action: "add"|"remove"}
+            try:
+                data = json.loads(body)
+                project = data["project"]
+                episode = data["episode"]
+                shot = int(data["shot"])
+                action = data.get("action", "toggle")  # add | remove | toggle
+
+                mf, mf_path = _read_output_manifest(project)
+                episodes = mf.setdefault("episodes", {})
+                ep = episodes.setdefault(episode, {})
+                cands = list(ep.get("thumbnail_candidates", []))
+
+                if action == "add" and shot not in cands:
+                    cands.append(shot)
+                elif action == "remove" and shot in cands:
+                    cands.remove(shot)
+                elif action == "toggle":
+                    if shot in cands:
+                        cands.remove(shot)
+                    else:
+                        cands.append(shot)
+                cands.sort()
+                ep["thumbnail_candidates"] = cands
+                mf_path.parent.mkdir(parents=True, exist_ok=True)
+                mf_path.write_text(json.dumps(mf, indent=2, ensure_ascii=False))
+
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    "ok": True,
+                    "candidates": cands,
+                    "is_candidate": shot in cands,
+                }).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(str(e).encode())
+        elif parsed.path == "/api/thumbnail_pick_winner":
+            # Mark a thumbnail FILE as the final winner for an episode.
+            # Body: {project, episode, path}  where `path` is the relative
+            # URL of the chosen thumbnail (e.g.
+            # "/projects/.../variants/v3_alert/.../v04_confiance_shot25.png").
+            # path=null clears the winner.
+            #
+            # Storing the full path (vs just shot_id) handles all cases :
+            # multi-variant (v1/v3), multi-candidate (shot25/shot76), and
+            # legacy single-thumbnail-per-episode files.
+            try:
+                data = json.loads(body)
+                project = data["project"]
+                episode = data["episode"]
+                winner = data.get("path")
+                mf, mf_path = _read_output_manifest(project)
+                episodes = mf.setdefault("episodes", {})
+                ep = episodes.setdefault(episode, {})
+                ep["thumbnail_winner"] = winner if winner else None
+                mf_path.write_text(json.dumps(mf, indent=2, ensure_ascii=False))
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    "ok": True, "winner": ep["thumbnail_winner"],
+                }).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(str(e).encode())
         elif parsed.path == "/api/word_image_generate":
             # Generate a word-image PNG (orange bg + white word) for a shot.
             # Saves as shot_{NN}_word_{slug}.png next to the regular flux variants
@@ -4199,12 +4340,40 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                     json.dumps(manifest, indent=2, ensure_ascii=False))
 
                 rel = f"projects/{project}/segments/{episode}/{fname}"
+
+                # Auto-approve channel W in tracking : when user generates
+                # a word-image, they intentionally chose to override the
+                # GenAI image with a stylised orange-bg+white-word card.
+                # That intent IS a verdict → mark W approved + selected so
+                # the assembler picks it up. Avoids the "verdict E got
+                # overwritten by word-image" bug (2026-05-10).
+                try:
+                    from shared.tracking import (
+                        get_line_data, load_tracking, save_tracking,
+                        update_verdict,
+                    )
+                    tracking = load_tracking(project)
+                    line = shot_id - 1  # tracking lines are 0-indexed (int — update_verdict does `line + 1` internally)
+                    update_verdict(tracking, episode, line, "W", "approved", "image")
+                    line_data = get_line_data(tracking, episode, line)
+                    line_data["verdict_W_image_file"] = rel
+                    line_data["verdict_W_image_version"] = slug
+                    line_data["selected_image"] = "W"
+                    line_data["selected_image_file"] = rel
+                    line_data["selected_image_version"] = slug
+                    save_tracking(project, tracking)
+                except Exception as _e:
+                    # Non-fatal : the file is on disk + manifest written.
+                    # Tracking auto-update is a UX nicety, not a hard req.
+                    print(f"[word-image] tracking update warn: {_e}")
+
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
                 self.wfile.write(json.dumps({
                     "ok": True, "rel": rel, "url": "/" + rel, "word": word,
                     "manifest": manifest_path.name,
+                    "channel": "W", "verdict": "approved", "selected": True,
                 }).encode())
             except Exception as e:
                 self.send_response(400)

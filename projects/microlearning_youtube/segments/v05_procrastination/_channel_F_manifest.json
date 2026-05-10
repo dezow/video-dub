@@ -10,10 +10,7 @@
   "seed": 900,
   "resolution": "1024x576",
   "prompt_field": "klein_prompt",
-  "prompt_style": "Hand-crafted geometric stick-figure descriptions. Each visual element described as precise shapes with positions and expressions.",
   "episode": "v05_procrastination",
   "n_shots": 122,
-  "generated_at": "2026-04-08T01:10:00",
-  "generation_range": "2026-04-08T01:10 to 2026-04-08T01:17",
-  "notes": "Prompts stored in script JSON under klein_prompt field for each shot."
+  "generated_at": "2026-05-11T00:01:26.244223"
 }

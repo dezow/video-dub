@@ -39,6 +39,7 @@ EPISODES = {
     "v05_procrastination": PROJECTS / "scripts/script_v05_procrastination.json",
     "v06_sommeil": PROJECTS / "scripts/script_v06_sommeil.json",
     "v07_memoire": PROJECTS / "scripts/script_v07_memoire.json",
+    "v08_charisme": PROJECTS / "scripts/script_v08_charisme.json",
 }
 
 CHANNEL_CONFIG = {
