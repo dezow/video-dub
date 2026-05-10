@@ -3130,6 +3130,16 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self._send_html(html)
             else:
                 self._send_html("<h1>Missing project or personality parameter</h1>")
+        elif parsed.path == "/youtube":
+            params = parse_qs(parsed.query)
+            project = params.get("project", [""])[0]
+            variant = params.get("variant", [""])[0] or None
+            if project:
+                from viewer.pages.youtube_channel import generate_youtube_channel_page
+                html = generate_youtube_channel_page(project, variant)
+                self._send_html(html)
+            else:
+                self._send_html("<h1>Missing project parameter</h1>")
         elif parsed.path == "/sosie/compare":
             params = parse_qs(parsed.query)
             project = params.get("project", [""])[0]
