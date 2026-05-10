@@ -119,11 +119,11 @@ Structure :
   `"Technique numéro un : <titre>."` — c'est ce qui devient la
   list-card "1. <titre>" automatiquement
 
-### 1.3 bis — Highlights orange dans les sous-titres (OBLIGATOIRE — 3-5 par épisode)
+### 1.3 bis — Highlights orange dans les sous-titres (OBLIGATOIRE — 12-15% des shots)
 
 **Avant** de générer les scenes (Phase 3), passer le script en revue et
-ajouter **3-5 shots emblématiques** par épisode avec un champ
-`text_display` qui contient du markdown `**mot**` autour des mots-pivot.
+ajouter un champ `text_display` (avec markdown `**mot**`) sur
+**12 à 15% des shots** (≈ 15-20 shots pour un épisode de 100-146 shots).
 Ces mots seront rendus en orange `#FF6A00` dans les sous-titres animés.
 
 ```json
@@ -134,21 +134,39 @@ Ces mots seront rendus en orange `#FF6A00` dans les sous-titres animés.
 }
 ```
 
-**Règles** :
-- 1-3 mots highlight par shot, jamais plus
-- 3-5 shots par épisode (pas plus — l'effet vient de la rareté)
-- Privilégier : chiffres choc (3 heures, 90%, 5 min), verbes-pivot
-  (souffres plus, brisent, calmer), noms-pivot (peur, dopamine, panne)
+**Règles** (révisées 2026-05-11 après user feedback répété "pas assez") :
+- **12-15% des shots** ont un highlight → **15-20 par épisode** (pas 3-5,
+  l'ancienne règle était fausse)
+- Max **1 highlight par shot** (clarté visuelle) mais nombreux shots
+  taggés
+- Privilégier dans cet ordre :
+  1. **Stats chiffrées** : "23%", "5 fois plus", "3 secondes", "1885",
+     "Princeton 2006", "70% des gens"
+  2. **Verdicts brutaux** : "**zéro chance**", "**inévitable**",
+     "**personne ne survit**"
+  3. **Promesses payoff** : "**multiplié par 4**", "**en 7 jours**",
+     "**impact massif**"
+  4. **Cliffhanger / curiosity** : "**Le pire ?**", "**Et là, tout
+     change**"
+  5. **Identité flatterie** : "**les gens intelligents**", "**les 5%**"
+- **NE PAS** mettre le markdown dans `text` direct — TTS lit `text` et
+  les `**` perturbent la diction. Toujours créer un champ
+  `text_display` parallèle.
 - Le champ `text` du script reste **inchangé** → TTS / voice_manifest
   / lineage tous valides
+- Distribution : étaler les highlights tout au long de l'épisode
+  (hook 2-3, explication 3-4, chaque technique 2-3, recap 2, cta 1)
 - Si tu modifies `text_display` après avoir déjà généré les scenes :
   relance `python scripts/generators/generate_scenes.py --episode <ep>
-  --shots <ids>` puis re-assemble
+  --shots <ids>` (force regen sur les shots modifiés) puis re-assemble
 
-**Cause d'oubli historique (2026-05-10)** : sans cette step explicite
-au PLAYBOOK, on régénère les scenes sans highlights et la feature ne
-s'active pas dans le MP4 final. C'est pour ça que c'est en 1.3 bis
-**avant** Phase 3.
+**Cause d'oubli historique (2026-05-10/11)** : sans cette step
+explicite, on régénère les scenes sans highlights et la feature ne
+s'active pas dans le MP4 final. v04/v05/v06/v07 ont eu 0 highlights
+malgré la directive — user a dû le signaler 4 fois avant correction
+définitive. C'est pour ça que c'est en 1.3 bis **avant** Phase 3 et
+qu'il y a un audit obligatoire (`grep -c text_display script.json`
+doit retourner ≥ 15 pour un épisode 130-shots).
 
 ### 1.4 — Titre + thumbnail
 
@@ -250,12 +268,23 @@ python scripts/generators/generate_list_cards.py --episode v02_dopamine
 ### 3.0 — ⚠ AVANT scene gen : vérifier `text_display` highlights (Phase 1.3 bis)
 
 **Checklist OBLIGATOIRE** avant `generate_scenes.py` :
-- [ ] 3-5 shots du script ont `text_display` avec markdown `**mot**`
-- [ ] Mots highlight = chiffres choc, verbes-pivot, noms-pivot (1-3 par shot max)
-- [ ] Field `text` reste **intact** (TTS-safe)
+- [ ] **12-15% des shots** ont `text_display` avec markdown `**mot**`
+      (≈ 15-20 shots pour un épisode 100-146 shots, PAS 3-5)
+- [ ] Audit auto : `python -c "import json; d=json.load(open('script.json'));
+      n=sum(1 for s in d['shots'] if '**' in s.get('text_display',''));
+      print(f'{n}/{len(d[\"shots\"])} ({100*n/len(d[\"shots\"]):.1f}%)')"`
+      → résultat doit afficher ≥ 12%
+- [ ] Mots highlight = stats chiffrées (priorité 1), verdicts brutaux,
+      promesses payoff, cliffhanger, identité-flatterie
+- [ ] Max 1 highlight par shot (clarté visuelle)
+- [ ] Distribution équilibrée : hook 2-3, explication 3-4, chaque
+      technique 2-3, recap 2, cta 1
+- [ ] Field `text` reste **intact** (TTS-safe — pas de `**` dedans)
 
 Sans cette step, les scenes seront générées en noir-uniquement et la
 feature highlight orange ne s'activera pas dans le MP4 final.
+v04/v05/v06/v07 ont oublié cette step jusqu'au 2026-05-11 (résultat :
+0 highlight → vidéos plates → user reprise 4 fois). Ne pas répéter.
 
 ### 3.1 — Génération frames image+texte
 

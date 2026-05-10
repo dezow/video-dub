@@ -299,11 +299,18 @@ def generate_thumbnails_compare_page(project: str) -> str:
     eps = sorted(all_thumbs.keys())
     winners = _winners_per_episode(project)
 
-    # Old-style grid header (kept for layout consistency)
-    header = '<div class="tc-cell-corner"></div>' + "".join(
-        f'<div class="tc-cell-header">{_esc(v)}</div>'
-        for v in variants
-    )
+    # Number of columns = max thumbs any episode has (pad shorter rows with
+    # empty placeholders so the CSS grid stays aligned — bug fix 2026-05-11).
+    n_variants = max((len(t) for t in all_thumbs.values()), default=len(variants))
+
+    # Header : 1 corner + n_variants column headers. Use known variant names
+    # for the first len(variants) columns, then generic "+N" for any extras
+    # from multi-candidate thumbs.
+    header_cells = ['<div class="tc-cell-corner"></div>']
+    for i in range(n_variants):
+        label = variants[i] if i < len(variants) else f'+{i - len(variants) + 1}'
+        header_cells.append(f'<div class="tc-cell-header">{_esc(label)}</div>')
+    header = ''.join(header_cells)
 
     rows = []
     n_thumbs = 0
@@ -345,12 +352,14 @@ def generate_thumbnails_compare_page(project: str) -> str:
                 f'</div>'
             )
             n_thumbs += 1
-        # If empty row, still add a placeholder
-        if not thumbs_for_ep:
+        # Pad row to exactly n_variants thumb cells so the grid stays aligned
+        # even when some episodes have fewer thumbs than others (e.g. v04 has
+        # 3 candidates but v02 has 2 → without padding, v02's row would
+        # shift the v04 row by one column).
+        n_in_row = len(thumbs_for_ep)
+        for _ in range(n_variants - n_in_row):
             cells.append('<div class="tc-thumb empty">—</div>')
         rows.extend(cells)
-    # Variants count for the header column-count style — use max across eps
-    n_variants = max((len(t) for t in all_thumbs.values()), default=len(variants))
 
     return f"""<!doctype html>
 <html lang="fr">
