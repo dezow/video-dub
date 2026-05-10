@@ -62,14 +62,25 @@ _CSS = """
 :root {
   --bg: #ffffff; --surface: #f8f8f8; --border: #e5e5e5;
   --text: #0f0f0f; --text-2: #606060; --accent: #FF6A00;
+  /* Thumbnail base width — overridden by JS via [data-zoom] on body */
+  --thumb-w: 200px;
+  --label-w: 130px;
 }
+body[data-zoom="s"]  { --thumb-w: 140px; --label-w: 110px; }
+body[data-zoom="m"]  { --thumb-w: 200px; --label-w: 130px; }
+body[data-zoom="l"]  { --thumb-w: 280px; --label-w: 150px; }
+body[data-zoom="xl"] { --thumb-w: 380px; --label-w: 170px; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: 'Roboto','Arial',sans-serif;
-  background: var(--bg); color: var(--text); padding: 24px;
+  background: var(--bg); color: var(--text); padding: 16px 24px;
 }
-.tc-topbar { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
-.tc-topbar h1 { font-size: 20px; font-weight: 700; }
+.tc-topbar { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.tc-topbar h1 { font-size: 18px; font-weight: 700; }
+.tc-topbar .tc-stats {
+  font-size: 12px; color: var(--text-2);
+  margin-left: auto;
+}
 
 .tc-topnav {
   position: sticky; top: 0; z-index: 50;
@@ -87,31 +98,77 @@ body {
 }
 .tc-topnav a:hover { background: #ececec; }
 .tc-topnav a.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
-.tc-table {
-  display: grid; gap: 16px;
-  grid-template-columns: 200px repeat(var(--n-variants), minmax(280px, 1fr));
-  align-items: start;
+.tc-zoom-label { font-size: 11px; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.05em; }
+.tc-zoom-btn {
+  font-family: inherit; font-size: 12px; font-weight: 600;
+  padding: 4px 10px; min-width: 36px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); cursor: pointer; border-radius: 6px;
+}
+.tc-zoom-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tc-zoom-btn:hover:not(.active) { background: #ececec; }
+
+/* Compact responsive grid : episodes as rows, variants as cells */
+.tc-grid-wrap { overflow-x: auto; }
+.tc-grid {
+  display: grid; gap: 8px;
+  grid-template-columns: var(--label-w) repeat(var(--n-variants), var(--thumb-w));
+  align-items: stretch;
+  min-width: max-content;
 }
 .tc-cell-header {
-  font-size: 14px; font-weight: 600; padding: 12px 4px;
-  border-bottom: 1px solid var(--border); position: sticky; top: 0;
-  background: var(--bg); z-index: 1;
+  font-size: 13px; font-weight: 600; padding: 8px 4px;
+  border-bottom: 2px solid var(--text);
+  position: sticky; top: 56px;
+  background: var(--bg); z-index: 5;
+  text-align: center;
 }
-.tc-row-label { padding: 12px 4px; font-size: 13px; }
-.tc-row-label .ep-id { font-weight: 600; }
+.tc-row-label {
+  padding: 8px 8px; font-size: 12px;
+  position: sticky; left: 0; z-index: 4;
+  background: var(--bg); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.tc-row-label .ep-id { font-weight: 600; font-size: 13px; }
 .tc-row-label .ep-title {
-  display: block; color: var(--text-2); margin-top: 4px;
-  font-size: 12px; line-height: 1.3;
+  color: var(--text-2); margin-top: 2px;
+  font-size: 11px; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .tc-thumb {
-  aspect-ratio: 16/9; border-radius: 8px; overflow: hidden;
+  aspect-ratio: 16/9; border-radius: 6px; overflow: hidden;
   background: var(--surface); border: 1px solid var(--border);
+  cursor: zoom-in; transition: transform .12s, box-shadow .12s;
 }
+.tc-thumb:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
 .tc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tc-thumb.empty {
   display: flex; align-items: center; justify-content: center;
-  color: var(--text-2); font-size: 12px;
-  background: repeating-linear-gradient(45deg, #f0f0f0, #f0f0f0 8px, #f8f8f8 8px, #f8f8f8 16px);
+  color: var(--text-2); font-size: 11px; cursor: default;
+  background: repeating-linear-gradient(45deg, #f0f0f0, #f0f0f0 6px, #f8f8f8 6px, #f8f8f8 12px);
+}
+.tc-thumb.empty:hover { transform: none; box-shadow: none; }
+
+/* Lightbox — click any thumbnail to expand */
+.tc-lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.92);
+  display: none; align-items: center; justify-content: center;
+  cursor: zoom-out; padding: 32px;
+}
+.tc-lightbox.open { display: flex; }
+.tc-lightbox img {
+  max-width: 100%; max-height: 100%;
+  object-fit: contain; border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+.tc-lightbox-meta {
+  position: absolute; bottom: 16px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.8); color: #fff;
+  padding: 6px 14px; border-radius: 999px;
+  font-size: 13px;
 }
 """
 
@@ -138,6 +195,7 @@ def generate_thumbnails_compare_page(project: str) -> str:
     )
 
     rows = []
+    n_thumbs = 0
     for ep in eps:
         title = titles.get(ep, "")
         cells = [
@@ -148,12 +206,13 @@ def generate_thumbnails_compare_page(project: str) -> str:
             url = thumbs_by_variant[v].get(ep)
             if url:
                 cells.append(
-                    f'<div class="tc-thumb"><img src="{_esc(url)}" alt="{_esc(ep)}"></div>'
+                    f'<div class="tc-thumb" data-src="{_esc(url)}" '
+                    f'data-meta="{_esc(ep)} · {_esc(v)}">'
+                    f'<img src="{_esc(url)}" alt="{_esc(ep)} {_esc(v)}" loading="lazy"></div>'
                 )
+                n_thumbs += 1
             else:
-                cells.append(
-                    '<div class="tc-thumb empty">— absent —</div>'
-                )
+                cells.append('<div class="tc-thumb empty">—</div>')
         rows.extend(cells)
 
     n_variants = len(variants)
@@ -164,23 +223,76 @@ def generate_thumbnails_compare_page(project: str) -> str:
 <title>Compare thumbnails — {_esc(project)}</title>
 <style>{_CSS}</style>
 </head>
-<body>
+<body data-zoom="m">
   <nav class="tc-topnav">
     <span class="tc-topnav-brand">▶ Storyboard Viewer</span>
     <a href="/">📋 Index</a>
-    <a href="/status">📊 Status</a>
     <span class="tc-topnav-sep">·</span>
     <a href="/youtube?project={_esc(project)}">📺 chaîne</a>
     <a href="/list_cards?project={_esc(project)}">🃏 list cards</a>
     <a href="/thumbnails/compare?project={_esc(project)}" class="active">🖼️ thumbs compare</a>
+    <span class="tc-topnav-sep">·</span>
+    <span class="tc-zoom-label">zoom :</span>
+    <button class="tc-zoom-btn" data-zoom="s">S</button>
+    <button class="tc-zoom-btn active" data-zoom="m">M</button>
+    <button class="tc-zoom-btn" data-zoom="l">L</button>
+    <button class="tc-zoom-btn" data-zoom="xl">XL</button>
   </nav>
   <header class="tc-topbar">
     <h1>Comparer thumbnails · {_esc(project)}</h1>
+    <span class="tc-stats">{len(eps)} épisodes · {n_variants} variants · {n_thumbs} thumbnails</span>
   </header>
-  <div class="tc-table" style="--n-variants:{n_variants}">
-    {header}
-    {"".join(rows)}
+  <div class="tc-grid-wrap">
+    <div class="tc-grid" style="--n-variants:{n_variants}">
+      {header}
+      {"".join(rows)}
+    </div>
   </div>
+
+  <!-- Lightbox : click on any thumbnail to expand it full-screen -->
+  <div class="tc-lightbox" id="tc-lightbox">
+    <img id="tc-lightbox-img" src="" alt="">
+    <span class="tc-lightbox-meta" id="tc-lightbox-meta"></span>
+  </div>
+
+  <script>
+    // Zoom buttons → switch [data-zoom] on body
+    document.querySelectorAll('.tc-zoom-btn').forEach(btn => {{
+      btn.addEventListener('click', () => {{
+        const zoom = btn.dataset.zoom;
+        document.body.dataset.zoom = zoom;
+        document.querySelectorAll('.tc-zoom-btn').forEach(b =>
+          b.classList.toggle('active', b === btn));
+        // Persist preference in localStorage
+        try {{ localStorage.setItem('tc-zoom', zoom); }} catch (e) {{}}
+      }});
+    }});
+    // Restore zoom from localStorage on load
+    try {{
+      const saved = localStorage.getItem('tc-zoom');
+      if (saved) {{
+        document.body.dataset.zoom = saved;
+        document.querySelectorAll('.tc-zoom-btn').forEach(b =>
+          b.classList.toggle('active', b.dataset.zoom === saved));
+      }}
+    }} catch (e) {{}}
+
+    // Lightbox : click thumbnail → fullscreen
+    const lb = document.getElementById('tc-lightbox');
+    const lbImg = document.getElementById('tc-lightbox-img');
+    const lbMeta = document.getElementById('tc-lightbox-meta');
+    document.querySelectorAll('.tc-thumb[data-src]').forEach(el => {{
+      el.addEventListener('click', () => {{
+        lbImg.src = el.dataset.src;
+        lbMeta.textContent = el.dataset.meta || '';
+        lb.classList.add('open');
+      }});
+    }});
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', e => {{
+      if (e.key === 'Escape') lb.classList.remove('open');
+    }});
+  </script>
 </body>
 </html>
 """

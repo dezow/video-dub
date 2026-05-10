@@ -3032,7 +3032,6 @@ def generate_index_html(projects: list) -> str:
 <nav class="topnav">
   <span class="topnav-brand">▶ Storyboard Viewer</span>
   <a href="/" class="active">📋 Index</a>
-  <a href="/status">📊 Status</a>
   <span class="topnav-sep">·</span>
   <span style="font-size:0.7em;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;">Petit Malin</span>
   <a href="/youtube?project=microlearning_youtube">📺 chaîne</a>
@@ -3159,9 +3158,6 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path in ("/", "/index.html"):
             html = generate_index_html(list_projects())
-            self._send_html(html)
-        elif parsed.path == "/status":
-            html = generate_status_html()
             self._send_html(html)
         elif parsed.path == "/storyboard":
             params = parse_qs(parsed.query)

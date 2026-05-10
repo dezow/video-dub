@@ -223,7 +223,174 @@ def _draw_crosses(draw: ImageDraw.ImageDraw, size: tuple[int, int],
         y += period
 
 
+# ── Original sober patterns (5 nouveaux) ─────────────────────────────────────
+
+
+def _draw_drift_dots(draw: ImageDraw.ImageDraw, size: tuple[int, int],
+                     period: int, line_color: tuple[int, int, int],
+                     offset_x: float, offset_y: float, dot_radius: int = 4) -> None:
+    """Sparse large dots — gives a sky-like calm. Period = spacing between dots.
+    Sliding the whole field along the configured angle creates a gentle drift.
+    """
+    W, H = size
+    # Use jittered grid so it doesn't look like a regular grid : seed is fixed
+    # (deterministic across frames), positions don't change with offset.
+    import random
+    rng = random.Random(42)
+    jitter = period * 0.30
+    y = -period + (offset_y % period)
+    while y < H + period:
+        x = -period + (offset_x % period)
+        while x < W + period:
+            jx = (rng.random() - 0.5) * jitter * 2
+            jy = (rng.random() - 0.5) * jitter * 2
+            cx, cy = int(x + jx), int(y + jy)
+            draw.ellipse(
+                (cx - dot_radius, cy - dot_radius,
+                 cx + dot_radius, cy + dot_radius),
+                fill=line_color,
+            )
+            x += period
+        y += period
+    # Re-seed for next call so all frames share the same jitter pattern
+    rng.seed(42)
+
+
+def _draw_concentric_rings(draw: ImageDraw.ImageDraw, size: tuple[int, int],
+                           period: int, line_color: tuple[int, int, int],
+                           offset_x: float, offset_y: float,
+                           line_width: int = 1) -> None:
+    """Concentric outline rings expanding outward from the centre. Animation =
+    each ring grows linearly over the loop, then a new ring spawns at r=0.
+    Seamless because at frame n_frames the outer ring exits & a new inner ring
+    is born at r=0 — visually identical to frame 0.
+    """
+    W, H = size
+    cx, cy = W // 2, H // 2
+    max_r = int(math.hypot(W, H) / 2 + period)
+    # offset_x is the shared travel; we use only its magnitude for radius growth
+    travel = math.hypot(offset_x, offset_y)
+    # Phase = 0..1 = how far we are along the loop
+    phase = (travel / period) % 1.0
+    r = phase * period
+    while r < max_r:
+        bbox = (cx - r, cy - r, cx + r, cy + r)
+        draw.ellipse(bbox, outline=line_color, width=line_width)
+        r += period
+
+
+def _draw_constellation(draw: ImageDraw.ImageDraw, size: tuple[int, int],
+                        period: int, line_color: tuple[int, int, int],
+                        offset_x: float, offset_y: float,
+                        line_width: int = 1, dot_radius: int = 3) -> None:
+    """Low-poly mesh : random points + edges between near-neighbours. Animation =
+    very gentle Lissajous oscillation of every point (each one cycles within a
+    small radius), creating a slow breathing effect. Seamless if the cycle is
+    one period of the Lissajous : we use offset_x as the phase.
+    """
+    import random
+    rng = random.Random(123)
+    W, H = size
+    # Generate ~30-40 anchor points on an oversized canvas
+    n_pts = max(20, (W * H) // (period * period * 4))
+    n_pts = min(n_pts, 60)
+    base_pts = []
+    for _ in range(n_pts):
+        bx = rng.uniform(-period, W + period)
+        by = rng.uniform(-period, H + period)
+        # Each point has a tiny phase offset and amplitude
+        ax = rng.uniform(period * 0.05, period * 0.20)
+        ay = rng.uniform(period * 0.05, period * 0.20)
+        ph = rng.uniform(0, 2 * math.pi)
+        base_pts.append((bx, by, ax, ay, ph))
+
+    # Phase derived from offset_x (loops every full pattern_speed)
+    phase = 2 * math.pi * (offset_x / max(1, period))
+
+    # Compute current point positions
+    pts = []
+    for bx, by, ax, ay, ph in base_pts:
+        x = bx + math.cos(phase + ph) * ax
+        y = by + math.sin(phase + ph * 1.3) * ay
+        pts.append((x, y))
+
+    # Connect each point to its 2 nearest neighbours
+    threshold = period * 1.6
+    for i, (x1, y1) in enumerate(pts):
+        # Find neighbours within threshold
+        for j in range(i + 1, len(pts)):
+            x2, y2 = pts[j]
+            d = math.hypot(x2 - x1, y2 - y1)
+            if d < threshold:
+                draw.line([(int(x1), int(y1)), (int(x2), int(y2))],
+                          fill=line_color, width=line_width)
+    # Draw points on top
+    for x, y in pts:
+        cx, cy = int(x), int(y)
+        draw.ellipse(
+            (cx - dot_radius, cy - dot_radius,
+             cx + dot_radius, cy + dot_radius),
+            fill=line_color,
+        )
+
+
+def _draw_topo_contours(draw: ImageDraw.ImageDraw, size: tuple[int, int],
+                        period: int, line_color: tuple[int, int, int],
+                        offset_x: float, offset_y: float,
+                        line_width: int = 1) -> None:
+    """Topographic-style contour curves stacked vertically. Each curve is a
+    sinusoid with the same wavelength but shifted phase — animation = phase
+    sliding horizontally. Sober and elegant.
+    """
+    W, H = size
+    spacing = max(20, period // 2)
+    wavelen = period * 4
+    amplitude = period * 0.35
+    # Phase shift moves with offset_x
+    base_phase = (offset_x / wavelen) * 2 * math.pi
+    # Each row gets its own phase offset that depends on its y position so
+    # consecutive rows don't move in lockstep
+    y0 = -spacing
+    while y0 < H + spacing:
+        row_phase = base_phase + (y0 / spacing) * 0.18
+        pts = []
+        for x in range(0, W + 4, 4):
+            y = y0 + amplitude * math.sin(2 * math.pi * x / wavelen + row_phase)
+            pts.append((x, int(y)))
+        draw.line(pts, fill=line_color, width=line_width, joint="curve")
+        y0 += spacing
+
+
+def _draw_soft_grid_dots(draw: ImageDraw.ImageDraw, size: tuple[int, int],
+                         period: int, line_color: tuple[int, int, int],
+                         offset_x: float, offset_y: float,
+                         dot_radius: int = 2) -> None:
+    """Sparse refined grid of small dots at intersections (no lines). Slides
+    diagonally. The sober alternative to a full grid — much less visual weight.
+    """
+    W, H = size
+    y = -period + (offset_y % period)
+    while y < H + period:
+        x = -period + (offset_x % period)
+        while x < W + period:
+            cx, cy = int(x), int(y)
+            draw.ellipse(
+                (cx - dot_radius, cy - dot_radius,
+                 cx + dot_radius, cy + dot_radius),
+                fill=line_color,
+            )
+            x += period
+        y += period
+
+
 PATTERNS = {
+    # Sober originals (recommended defaults for Petit Malin)
+    "drift_dots":       _draw_drift_dots,
+    "concentric_rings": _draw_concentric_rings,
+    "constellation":    _draw_constellation,
+    "topo_contours":    _draw_topo_contours,
+    "soft_grid_dots":   _draw_soft_grid_dots,
+    # SMM-style legacy patterns (kept for back-compat / ad-hoc)
     "grid":     _draw_grid,
     "dots":     _draw_dots,
     "diagonal": _draw_diagonal,

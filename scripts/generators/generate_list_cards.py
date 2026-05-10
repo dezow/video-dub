@@ -49,6 +49,46 @@ _TECHNIQUE_INTRO_RE = re.compile(                                  # "Technique 
 )
 _NUMBERED_SECTIONS = ("technique_", "etape_", "step_", "raison_")
 
+# Convert "Technique numéro un : le jeûne dopaminergique réaliste."
+# into                "1. Le jeûne dopaminergique réaliste."
+_FR_NUMERAL = {
+    "un": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5,
+    "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10,
+}
+_INTRO_CAPTURE_RE = re.compile(
+    r"^(?P<keyword>technique|étape|raison|secret|astuce|piège|signe|règle|conseil|méthode)\s+"
+    r"(?:num[ée]ro\s+)?(?P<num>un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|\d+)\s*"
+    r"[:\-—]\s*(?P<rest>.+)$",
+    flags=re.IGNORECASE,
+)
+
+
+def _normalize_to_short_label(idx: int, text: str) -> str:
+    """Turn the verbose script line into a punchy "N. Title" form.
+
+    Examples
+    --------
+    "Technique numéro un : le jeûne dopaminergique réaliste."
+        → "1. Le jeûne dopaminergique réaliste."
+    "1. La règle des 5 minutes"  (already short)
+        → "1. La règle des 5 minutes"
+    Anything else  → "N. <text>"  using the discovered idx.
+    """
+    text = text.strip()
+    m = _INTRO_CAPTURE_RE.match(text)
+    if m:
+        # Take the captured number if explicit (digit), else use idx
+        raw_num = m.group("num").lower()
+        num = _FR_NUMERAL.get(raw_num, idx) if raw_num.isalpha() else int(raw_num)
+        rest = m.group("rest").strip()
+        # Capitalize first letter only ("le jeûne…" → "Le jeûne…")
+        if rest:
+            rest = rest[0].upper() + rest[1:]
+        return f"{num}. {rest}"
+    if _NUM_PREFIX_RE.match(text):
+        return text  # already in "N." form
+    return f"{idx}. {text}"
+
 
 def _extract_list_cards(script: dict) -> list[dict]:
     """Detect list-card intro shots. Three layers (in order of priority) :
@@ -86,13 +126,13 @@ def _extract_list_cards(script: dict) -> list[dict]:
     return out
 
 
-def _build_spec(text: str, *, pattern: str = "grid",
+def _build_spec(text: str, *, pattern: str = "drift_dots",
                 accent: str = "#FF6A00",
                 bg: str = "#131312",
                 line: str = "#262626",
                 text_color: str = "#FFFFFF",
                 size: tuple[int, int] = (1920, 1080),
-                duration_s: float = 2.5,
+                duration_s: float = 8.0,           # slow + calm by default
                 fps: int = 30) -> ListCardSpec:
     return ListCardSpec(
         text=text,
@@ -104,9 +144,9 @@ def _build_spec(text: str, *, pattern: str = "grid",
         size=size,
         fps=fps,
         duration_s=duration_s,
-        pattern_period_px=80,
-        pattern_speed_px_per_loop=80,   # slides exactly one tile per loop = seamless
-        pattern_angle_deg=0.0,
+        pattern_period_px=120,
+        pattern_speed_px_per_loop=120,  # one tile per loop = seamless
+        pattern_angle_deg=20.0,         # slight diagonal, less mechanical
     )
 
 
@@ -116,15 +156,19 @@ def main() -> int:
     p.add_argument("--text", help="Single card text (overrides --episode)")
     p.add_argument("--name", help="Output basename (default = derived from idx)")
     p.add_argument("--output-dir", help="Override output dir")
-    p.add_argument("--pattern", default="grid",
-                   help="Comma-separated pattern names (grid,dots,diagonal,hexagons,waves,crosses)")
+    p.add_argument("--pattern", default="drift_dots",
+                   help="Comma-separated pattern names. Sober originals: "
+                        "drift_dots, concentric_rings, constellation, "
+                        "topo_contours, soft_grid_dots. "
+                        "SMM-derivative (legacy): grid, dots, diagonal, hexagons, "
+                        "waves, crosses.")
     p.add_argument("--accent", default="#FF6A00")
     p.add_argument("--bg", default="#131312")
     p.add_argument("--line", default="#262626")
     p.add_argument("--text-color", default="#FFFFFF")
     p.add_argument("--size", default="1920x1080", help="WxH (default 1920x1080)")
-    p.add_argument("--duration", type=float, default=2.5,
-                   help="Loop duration in seconds (default 2.5)")
+    p.add_argument("--duration", type=float, default=8.0,
+                   help="Loop duration in seconds (default 8.0 — slow & calm)")
     p.add_argument("--fps", type=int, default=30)
     args = p.parse_args()
 
@@ -163,6 +207,8 @@ def main() -> int:
     print(f"Cards : {len(cards)}")
 
     for c in cards:
+        # Normalise the verbose text ("Technique numéro un : …" → "1. …")
+        c["text"] = _normalize_to_short_label(c["idx"], c["text"])
         for pat in patterns:
             base = args.name or f"technique_{c['idx']}"
             if len(patterns) > 1:
