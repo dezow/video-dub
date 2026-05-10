@@ -203,6 +203,20 @@ def generate_youtube_real_page(project: str, variant: str | None = None) -> str:
 
     html = template_path.read_text(encoding="utf-8")
 
+    # 0) Strip all <script>…</script> blocks — they try to phone home to
+    # youtube.com APIs and fail under our origin, breaking the layout.
+    # The static DOM rendered at save-time is enough for a visual preview.
+    html = re.sub(
+        r"<script\b[^>]*>.*?</script>",
+        "",
+        html,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    # Also remove the inline JS that schedules re-rendering
+    html = re.sub(r"<noscript[^>]*>.*?</noscript>", "", html, flags=re.DOTALL | re.IGNORECASE)
+    # Disable any onload/onclick handlers that might still be triggered by Polymer
+    html = re.sub(r'\son(?:load|click|error)\s*=\s*"[^"]*"', "", html)
+
     # 1) Rewrite asset paths to absolute /projects/.../DA/...
     html = _rewrite_asset_paths(html, project)
 
