@@ -788,16 +788,32 @@ _SELECT_CSS = """
 
 
 def _compact_candidate(c: dict) -> dict:
+    aid = c.get("id")
     return {
-        "id": c.get("id"),
-        "source": c.get("source"),
-        "slug": c.get("slug"),
+        "id": aid,
+        "src": c.get("source"),
+        "sg": c.get("slug"),
         "lp": c.get("local_path"),
-        "score": c.get("score"),
+        "sc": c.get("score"),
     }
 
 
+_THUMBS_ROOT = ROOT / "workspace" / ".cache" / "stock_thumbs"
+
+
+def _thumb_url(asset_id: int) -> str:
+    """Return path to pre-rasterized 224×224 PNG thumb (from CLIP encode pass).
+    Falls back gracefully if missing."""
+    return f"/workspace/.cache/stock_thumbs/{asset_id}.png"
+
+
 def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int | None = None, filter_mode: str = "all") -> str:
+    """SPA-style select tab : all data loaded once, Q/D nav is client-only.
+
+    No page reload between shots. Image cards use pre-rasterized 224×224 PNG
+    thumbs from workspace/.cache/stock_thumbs/{id}.png (cached during CLIP
+    encoding pass, fallback to raw SVG path if thumb missing).
+    """
     matches = _read_matches(project, episode)
     shots_data = matches.get("shots", {})
     if not shots_data:
@@ -807,14 +823,97 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
     list_card_ids = _list_card_intro_shot_ids(project, episode)
     selected_ids = _selected_shots_for(project, episode)
 
-    # Skip list-card shots from navigation entirely — they don't need stock
-    nav_ids_full = [s for s in all_shot_ids if s not in list_card_ids]
-    # Filter "todo" = shots not yet validated AND not list-card intros
-    nav_ids_todo = [s for s in nav_ids_full if s not in selected_ids]
+    # Build flat per-shot data — embedded in page once, JS handles nav
+    voice = _selected_voice(project, episode)
+    timings = _voice_timings(project, episode, voice)
+    timings_by_id = {t.get("id"): t for t in timings.get("shots", [])}
+    full_audio_url = f"/projects/{project}/segments/{episode}/full_voice_{voice}.wav"
 
+    # Pre-load tracking once
+    tracking = _read_json(ROOT / "projects" / project / "tracking.json")
+    tracking_lines = tracking.get("episodes", {}).get(episode, {}).get("lines", {})
+
+    # Pre-resolve "selected file missing from matches" lookups in bulk
+    seen_paths: set[str] = set()
+    paths_to_resolve: list[str] = []
+    for sid in all_shot_ids:
+        tr = tracking_lines.get(str(sid - 1), {})
+        sp = (tr.get("selected_image_file") or "").lstrip("/")
+        if sp and sp not in seen_paths:
+            seen_paths.add(sp)
+            paths_to_resolve.append(sp)
+    path_to_asset: dict[str, dict] = {}
+    if paths_to_resolve:
+        from shared.stock.catalog import db as _db
+        with _db() as conn:
+            placeholders = ",".join("?" * len(paths_to_resolve))
+            for r in conn.execute(
+                f"SELECT id, source, slug, local_path FROM assets WHERE local_path IN ({placeholders})",
+                paths_to_resolve,
+            ).fetchall():
+                path_to_asset[r["local_path"]] = {"id": r["id"], "src": r["source"], "sg": r["slug"], "lp": r["local_path"], "sc": 999}
+
+    GALLERY_LIMIT = 60  # smaller than 100 to keep total page weight low
+    all_shots_data: list[dict] = []
+    for sid in all_shot_ids:
+        sd = shots_data.get(str(sid), {})
+        tr = tracking_lines.get(str(sid - 1), {})
+        selected_path = (tr.get("selected_image_file") or "").lstrip("/")
+
+        # Merge + dedupe + sort by score
+        seen: set = set()
+        merged: list[dict] = []
+        for ch in ("I", "S", "P"):
+            for c in sd.get(ch, []):
+                aid = c.get("id")
+                if aid in seen:
+                    continue
+                seen.add(aid)
+                merged.append(c)
+        merged.sort(key=lambda c: -c.get("score", 0))
+
+        # Selected first
+        sel_idx = None
+        for i, c in enumerate(merged):
+            if c.get("local_path") == selected_path:
+                sel_idx = i
+                break
+        if sel_idx is not None:
+            sel = merged.pop(sel_idx)
+            merged.insert(0, sel)
+        elif selected_path and selected_path in path_to_asset:
+            merged.insert(0, dict(path_to_asset[selected_path]))
+
+        gallery = merged[:GALLERY_LIMIT]
+        # Compact JSON for the wire
+        cands = []
+        for c in gallery:
+            cands.append({
+                "id": c.get("id"),
+                "src": c.get("source") or c.get("src"),
+                "sg": c.get("slug") or c.get("sg"),
+                "lp": c.get("local_path") or c.get("lp"),
+            })
+
+        tsh = timings_by_id.get(sid, {})
+        all_shots_data.append({
+            "id": sid,
+            "text": sd.get("text", ""),
+            "section": sd.get("section", ""),
+            "q": sd.get("query_en", ""),
+            "lc": sid in list_card_ids,
+            "as": tsh.get("start", 0.0),
+            "ae": tsh.get("end", 1.0),
+            "sp": selected_path,
+            "cands": cands,
+        })
+
+    # Filter "todo"
+    nav_ids_full = [d["id"] for d in all_shots_data if not d["lc"]]
+    nav_ids_todo = [d["id"] for d in all_shots_data if not d["lc"] and not d["sp"]]
     nav_ids = nav_ids_todo if filter_mode == "todo" else nav_ids_full
+
     if not nav_ids:
-        # All shots are validated under current filter
         if filter_mode == "todo":
             return f"{_topbar_html(project, episode, eps)}{_tabs_html(project, episode, 'select')}<div style='padding:60px;text-align:center;color:#0d6;'><h2>🎉 Tous les shots sont validés !</h2><p style='margin-top:12px;color:#999;'>Bascule sur <a style='color:#FF6A00' href='/studio?project={_esc(project)}&episode={_esc(episode)}&tab=select&filter=all'>filter=all</a> pour re-naviguer.</p></div>"
         return f"{_topbar_html(project, episode, eps)}{_tabs_html(project, episode, 'select')}<div style='padding:60px;text-align:center;color:#999;'>Aucun shot disponible.</div>"
@@ -822,97 +921,14 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
     if shot is None or shot not in nav_ids:
         shot = nav_ids[0]
 
-    is_list_card = shot in list_card_ids
-    sd = shots_data.get(str(shot), {})
-
-    # Merge all candidates from all channels, dedupe, sort by score desc.
-    seen: set = set()
-    merged: list[dict] = []
-    for ch in ("I", "S", "P"):
-        for c in sd.get(ch, []):
-            aid = c.get("id")
-            if aid in seen:
-                continue
-            seen.add(aid)
-            merged.append(c)
-    merged.sort(key=lambda c: -c.get("score", 0))
-
-    tr = _read_tracking_line(project, episode, shot)
-    selected_path = (tr.get("selected_image_file") or "").lstrip("/")
-    selected_source = tr.get("selected_image_source", "")
-
-    # Reorder candidates : already-selected first
-    selected_idx = None
-    for i, c in enumerate(merged):
-        if c.get("local_path") == selected_path:
-            selected_idx = i
-            break
-    if selected_idx is not None:
-        sel = merged.pop(selected_idx)
-        merged.insert(0, sel)
-    elif selected_path:
-        # Selected asset isn't in current candidates pool — inject it at top
-        # so user sees what's already chosen even if not in matches
-        from shared.stock.catalog import db as _db
-        with _db() as conn:
-            row = conn.execute("SELECT id, source, slug, local_path FROM assets WHERE local_path = ?", (selected_path,)).fetchone()
-        if row:
-            merged.insert(0, {
-                "id": row["id"], "source": row["source"], "slug": row["slug"],
-                "local_path": row["local_path"], "score": 999,  # high score for sorting
-            })
-
-    GALLERY_LIMIT = 100
-    gallery = merged[:GALLERY_LIMIT]
-
-    # Audio timings for this shot
-    voice = _selected_voice(project, episode)
-    timings = _voice_timings(project, episode, voice)
-    audio_url = f"/projects/{project}/segments/{episode}/full_voice_{voice}.wav"
-    shot_start, shot_end = 0.0, 1.0
-    for tsh in timings.get("shots", []):
-        if tsh.get("id") == shot:
-            shot_start = tsh.get("start", 0.0)
-            shot_end = tsh.get("end", 1.0)
-            break
-
-    # Nav helpers respecting filter
-    cur_idx = nav_ids.index(shot)
-    prev_shot = nav_ids[max(0, cur_idx - 1)]
-    next_shot = nav_ids[min(len(nav_ids) - 1, cur_idx + 1)]
-
-    nav_progress = f"{cur_idx + 1} / {len(nav_ids)}"
     todo_count = len(nav_ids_todo)
     full_count = len(nav_ids_full)
-    n_total_candidates = len(merged)
-
-    js_data = {
-        "candidates": [_compact_candidate(c) for c in gallery],
-    }
-
+    # Legacy variables still referenced by the template below
+    is_list_card = False  # initial render will handle this client-side
+    n_total_candidates = next((len(d["cands"]) for d in all_shots_data if d["id"] == shot), 0)
+    sd = next((d for d in all_shots_data if d["id"] == shot), {})
+    audio_url = full_audio_url
     list_card_msg = ""
-    if is_list_card:
-        list_card_msg = f"""
-<div class="list-card-placeholder">
-  <h2>📋 List-card shot</h2>
-  <p>Ce shot ("{_esc(sd.get('text', '')[:80])}…") est une intro section "Technique numéro X".<br>
-  Il est rendu automatiquement par <code style='background:rgba(0,0,0,.2);padding:2px 6px;border-radius:3px;'>list_card_renderer</code> (animation MP4 séparée).<br>
-  <strong>Aucune image stock requise.</strong> Press <kbd style='background:#000;color:#FF6A00;padding:2px 6px;border-radius:3px;'>D</kbd> pour passer au suivant.</p>
-</div>
-"""
-
-    # Build gallery cards server-side
-    gallery_html_parts = []
-    for c in gallery:
-        is_sel = (c.get("local_path") == selected_path)
-        cls = "card selected" if is_sel else "card"
-        gallery_html_parts.append(
-            f'<div class="{cls}" data-asset-id="{c["id"]}" data-lp="{_esc(c["local_path"])}">'
-            f'<img class="card-img" src="/{_esc(c["local_path"])}" alt="{_esc(c.get("slug", ""))}" loading="lazy">'
-            f'<div class="card-meta">{_esc(c.get("source", ""))} · {_esc(c.get("slug", ""))}</div>'
-            f'</div>'
-        )
-    gallery_html = "".join(gallery_html_parts)
 
     filter_toggle_url_all = f"/studio?project={_esc(project)}&episode={_esc(episode)}&tab=select&filter=all&shot={shot}"
     filter_toggle_url_todo = f"/studio?project={_esc(project)}&episode={_esc(episode)}&tab=select&filter=todo"
@@ -926,10 +942,10 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
 {_tabs_html(project, episode, "select")}
 
 <div class="shot-bar">
-  <span class="shot-pos">Shot #{shot} · {nav_progress}{" · LIST-CARD" if is_list_card else ""}</span>
-  <span class="shot-section">{_esc(sd.get('section', ''))}</span>
-  <span class="shot-text">{_esc(sd.get('text', ''))}</span>
-  <span class="shot-query">→ {_esc(sd.get('query_en', ''))}</span>
+  <span class="shot-pos" id="shot-pos">…</span>
+  <span class="shot-section" id="shot-section">…</span>
+  <span class="shot-text" id="shot-text">…</span>
+  <span class="shot-query" id="shot-query">…</span>
   <span class="shot-audio">
     <audio id="audio" src="{audio_url}" preload="auto"></audio>
     🔊 <span id="audio-status">ready</span>
@@ -938,17 +954,17 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
 
 <div class="filter-bar">
   {filter_btn_html}
-  <span class="filter-info">{n_total_candidates} candidats · 🟢 sélectionné en premier</span>
+  <span class="filter-info" id="filter-info">Loading…</span>
 </div>
 
 <div class="main-area">
-  {('<div class="gallery">' + gallery_html + '</div>') if not is_list_card else list_card_msg}
+  <div class="gallery" id="gallery"><div style="grid-column:1/-1;padding:60px;text-align:center;color:#888;">Loading shots…</div></div>
 
   <aside class="side-panel">
     <div class="side-section">
       <h3>Preview</h3>
       <div class="preview-stage" id="preview">
-        <div class="preview-empty">Click une image dans un carré pour voir le rendu.</div>
+        <div class="preview-empty">Click une image pour preview MP4 réel.</div>
       </div>
       <div class="preview-caption">
         <span id="preview-caption-left">—</span>
@@ -978,9 +994,7 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
   <div>
     <kbd>Q</kbd> prev shot · <kbd>D</kbd> next shot · <kbd>Z</kbd> confirm · <kbd>S</kbd> skip
   </div>
-  <div>
-    Click une image = preview · Z confirme · {n_total_candidates} candidats affichés
-  </div>
+  <div id="bottom-bar-info">Loading…</div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1002,11 +1016,10 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
 <div class="modal-bg" id="modal-genai">
   <div class="modal">
     <h3>🤖 GenAI request — prompt auto-généré</h3>
-    <label>Prompt Klein/Flux généré par le viewer (texte du shot + concepts EN extraits) :</label>
+    <label>Prompt Klein/Flux généré (auto, éditable) :</label>
     <textarea id="genai-input" placeholder="Loading auto-generated prompt..." rows="6"></textarea>
     <p style="font-size:11px;color:#888;margin-bottom:12px;">
-      Tu peux ajuster avant d'envoyer. Sera ajouté à <code>_genai_queue.json</code>.
-      Génération réelle = pipeline existant (generate_images_fe.py) à lancer ensuite.
+      Ajoute à <code>_genai_queue.json</code> · run pipeline plus tard.
     </p>
     <div class="actions">
       <button onclick="closeModal('genai')">Cancel</button>
@@ -1018,16 +1031,20 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
 <script>
 const project = "{_esc(project)}";
 const episode = "{_esc(episode)}";
-const shot = {shot};
-const navIds = {json.dumps(nav_ids)};
 const filterMode = {json.dumps(filter_mode)};
-const selectedPath = {json.dumps(selected_path)};
-const shotStart = {shot_start};
-const shotEnd = {shot_end};
-const isListCard = {json.dumps(is_list_card)};
+// All shots' data embedded in page once. JS handles all nav client-side.
+const ALL_SHOTS = {json.dumps(all_shots_data)};
+const NAV_IDS = {json.dumps(nav_ids)};
+const TODO_COUNT = {todo_count};
+const FULL_COUNT = {full_count};
 
+// Build {{ shot_id: data }} index for O(1) lookups
+const SHOT_BY_ID = {{}};
+for (const s of ALL_SHOTS) SHOT_BY_ID[s.id] = s;
+
+let currentShot = {shot};
 let _previewedAssetId = null;
-let _previewedPath = null;
+const _previewCache = new Map();  // key=`${{shot}}_${{asset}}` → preview_url
 
 function toast(msg, color) {{
   const t = document.getElementById('toast');
@@ -1037,106 +1054,181 @@ function toast(msg, color) {{
   setTimeout(() => t.classList.remove('show'), 1300);
 }}
 
+function thumbUrl(assetId, fallbackLp) {{
+  // Cached 224×224 PNG from CLIP encoding pass. Browser caches aggressively.
+  return `/workspace/.cache/stock_thumbs/${{assetId}}.png`;
+}}
+
+function renderShot(sid) {{
+  currentShot = sid;
+  const d = SHOT_BY_ID[sid];
+  if (!d) return;
+
+  // Header
+  const idxInNav = NAV_IDS.indexOf(sid);
+  const progress = idxInNav >= 0 ? `${{idxInNav + 1}} / ${{NAV_IDS.length}}` : '—';
+  document.getElementById('shot-pos').textContent = `Shot #${{sid}} · ${{progress}}${{d.lc ? ' · LIST-CARD' : ''}}`;
+  document.getElementById('shot-section').textContent = d.section;
+  document.getElementById('shot-text').textContent = d.text;
+  document.getElementById('shot-query').textContent = '→ ' + d.q;
+  document.getElementById('filter-info').textContent = `${{d.cands.length}} candidats · 🟢 sélectionné en premier`;
+  document.getElementById('bottom-bar-info').textContent = `Click image = preview · Z confirme · ${{d.cands.length}} candidats`;
+
+  // Gallery
+  const gallery = document.getElementById('gallery');
+  if (d.lc) {{
+    gallery.innerHTML = `
+      <div class="list-card-placeholder">
+        <h2>📋 List-card shot</h2>
+        <p>Ce shot ("${{escapeHtml(d.text.slice(0,80))}}…") est une intro "Technique numéro X".<br>
+        Rendu auto par <code>list_card_renderer</code>.<br>
+        <strong>Aucune image stock requise.</strong> Press <kbd>D</kbd> pour passer.</p>
+      </div>`;
+  }} else {{
+    // Lazy-render gallery with native loading
+    let html = '';
+    for (const c of d.cands) {{
+      const isSel = (c.lp === d.sp);
+      html += `<div class="card${{isSel ? ' selected' : ''}}" data-asset-id="${{c.id}}" data-lp="${{escapeHtml(c.lp)}}">`;
+      html += `<img class="card-img" src="${{thumbUrl(c.id)}}" alt="${{escapeHtml(c.sg)}}" loading="lazy" `;
+      html += `onerror="this.onerror=null;this.src='/'+this.dataset.lp;" data-lp="${{escapeHtml(c.lp)}}">`;
+      html += `<div class="card-meta">${{escapeHtml(c.src)}} · ${{escapeHtml(c.sg)}}</div></div>`;
+    }}
+    gallery.innerHTML = html;
+    // Wire up click handlers
+    gallery.querySelectorAll('.card').forEach(card => {{
+      card.addEventListener('click', () => previewCard(card));
+    }});
+  }}
+
+  // Audio seek (single element, no reload)
+  if (!d.lc) {{
+    audio.currentTime = d.as;
+    _stopAt = d.ae;
+    audio.play().catch(() => {{}});
+    document.getElementById('audio-status').textContent = `playing ${{d.as.toFixed(1)}}s-${{d.ae.toFixed(1)}}s`;
+  }} else {{
+    audio.pause();
+    document.getElementById('audio-status').textContent = 'list-card';
+  }}
+
+  // Auto-preview the selected card if present
+  _previewedAssetId = null;
+  document.getElementById('preview').innerHTML = `<div class="preview-empty">Click une image pour preview MP4.</div>`;
+  document.getElementById('preview-caption-left').textContent = '—';
+  document.getElementById('preview-caption-right').textContent = '';
+  const selCard = gallery.querySelector('.card.selected');
+  if (selCard && !d.lc) {{
+    setTimeout(() => previewCard(selCard), 100);
+  }}
+
+  // Update URL without reload
+  const newUrl = `/studio?project=${{encodeURIComponent(project)}}&episode=${{encodeURIComponent(episode)}}&tab=select&shot=${{sid}}&filter=${{filterMode}}`;
+  history.replaceState({{}}, '', newUrl);
+
+  // Prefetch next/prev shot thumbs (idle)
+  setTimeout(() => prefetchAdjacent(sid), 200);
+}}
+
+function escapeHtml(s) {{
+  return String(s).replace(/[&<>"']/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}})[c]);
+}}
+
+function prefetchAdjacent(sid) {{
+  const idx = NAV_IDS.indexOf(sid);
+  const targets = [NAV_IDS[idx + 1], NAV_IDS[idx - 1]].filter(x => x !== undefined);
+  for (const t of targets) {{
+    const d = SHOT_BY_ID[t];
+    if (!d) continue;
+    for (const c of d.cands.slice(0, 24)) {{
+      const img = new Image();
+      img.src = thumbUrl(c.id);
+    }}
+  }}
+}}
+
 function navShot(target) {{
-  if (target === shot) return;
-  window.location.href = `/studio?project=${{encodeURIComponent(project)}}` +
-    `&episode=${{encodeURIComponent(episode)}}&tab=select&shot=${{target}}&filter=${{filterMode}}`;
+  if (target === currentShot) return;
+  renderShot(target);
 }}
 
 function nextShot() {{
-  const idx = navIds.indexOf(shot);
-  if (idx >= 0 && idx + 1 < navIds.length) return navIds[idx + 1];
-  return shot;
+  const idx = NAV_IDS.indexOf(currentShot);
+  if (idx >= 0 && idx + 1 < NAV_IDS.length) return NAV_IDS[idx + 1];
+  return currentShot;
 }}
 function prevShot() {{
-  const idx = navIds.indexOf(shot);
-  if (idx > 0) return navIds[idx - 1];
-  return shot;
+  const idx = NAV_IDS.indexOf(currentShot);
+  if (idx > 0) return NAV_IDS[idx - 1];
+  return currentShot;
 }}
 
-// Preview: render REAL scene MP4 with image + subtitle + shot audio
-function previewCard(cardEl) {{
+// Preview: REAL scene MP4
+async function previewCard(cardEl) {{
   const assetId = parseInt(cardEl.dataset.assetId);
-  const lp = cardEl.dataset.lp;
   _previewedAssetId = assetId;
-  _previewedPath = lp;
 
-  // Visual : mark this card as previewed
   document.querySelectorAll('.card.previewed').forEach(c => c.classList.remove('previewed'));
   cardEl.classList.add('previewed');
 
+  const cacheKey = `${{currentShot}}_${{assetId}}`;
   const stage = document.getElementById('preview');
-  stage.innerHTML = `<div class="preview-empty">⏳ Rendering scene MP4...</div>`;
 
-  fetch(`/api/preview_render?project=${{encodeURIComponent(project)}}` +
-        `&episode=${{encodeURIComponent(episode)}}&shot=${{shot}}` +
-        `&asset_id=${{assetId}}`)
-    .then(r => r.json())
-    .then(j => {{
-      if (j.ok) {{
-        const t = Date.now();
-        stage.innerHTML = `<video src="${{j.preview_url}}?t=${{t}}" autoplay muted controls playsinline style="max-width:100%;max-height:100%;"></video>`;
-        document.getElementById('preview-caption-left').textContent =
-          cardEl.querySelector('.card-meta').textContent;
-        document.getElementById('preview-caption-right').textContent = `${{j.duration ? j.duration.toFixed(2)+'s' : ''}}`;
-      }} else {{
-        stage.innerHTML = `<div class="preview-empty">Erreur preview : ${{j.error || '?'}}</div>`;
-      }}
-    }})
-    .catch(() => {{
-      stage.innerHTML = `<div class="preview-empty">Network error</div>`;
-    }});
+  if (_previewCache.has(cacheKey)) {{
+    const url = _previewCache.get(cacheKey);
+    stage.innerHTML = `<video src="${{url}}" autoplay muted controls playsinline style="max-width:100%;max-height:100%;"></video>`;
+    document.getElementById('preview-caption-left').textContent = cardEl.querySelector('.card-meta').textContent;
+    return;
+  }}
+
+  stage.innerHTML = `<div class="preview-empty">⏳ Render MP4...</div>`;
+  try {{
+    const r = await fetch(`/api/preview_render?project=${{encodeURIComponent(project)}}&episode=${{encodeURIComponent(episode)}}&shot=${{currentShot}}&asset_id=${{assetId}}`);
+    const j = await r.json();
+    if (j.ok) {{
+      _previewCache.set(cacheKey, j.preview_url);
+      stage.innerHTML = `<video src="${{j.preview_url}}" autoplay muted controls playsinline style="max-width:100%;max-height:100%;"></video>`;
+      document.getElementById('preview-caption-left').textContent = cardEl.querySelector('.card-meta').textContent;
+      document.getElementById('preview-caption-right').textContent = j.duration ? j.duration.toFixed(2)+'s' : '';
+    }} else {{
+      stage.innerHTML = `<div class="preview-empty">Erreur : ${{j.error || '?'}}</div>`;
+    }}
+  }} catch (e) {{
+    stage.innerHTML = `<div class="preview-empty">Network error</div>`;
+  }}
 }}
 
 async function confirmSelection() {{
-  if (!_previewedAssetId) {{
-    toast('Click d\\'abord une image pour preview avant de confirmer (Z)', '#f55');
-    return;
-  }}
+  if (!_previewedAssetId) {{ toast('Click une image d\\'abord', '#f55'); return; }}
   try {{
-    const resp = await fetch('/api/stock_select', {{
-      method: 'POST',
-      headers: {{'Content-Type': 'application/json'}},
-      body: JSON.stringify({{
-        project, episode, shot, channel: 'S', asset_id: _previewedAssetId
-      }})
+    const r = await fetch('/api/stock_select', {{
+      method: 'POST', headers: {{'Content-Type': 'application/json'}},
+      body: JSON.stringify({{project, episode, shot: currentShot, channel: 'S', asset_id: _previewedAssetId}})
     }});
-    const j = await resp.json();
+    const j = await r.json();
     if (j.ok) {{
-      toast('✓ ' + j.source + ' · ' + j.slug + ' — confirmé');
-      setTimeout(() => navShot(nextShot()), 350);
+      toast('✓ ' + j.source + ' · ' + j.slug);
+      // Update local state so the selected mark shows even on re-render
+      const d = SHOT_BY_ID[currentShot];
+      if (d) d.sp = j.local_path;
+      setTimeout(() => navShot(nextShot()), 250);
     }} else {{
       toast('✗ ' + (j.error || 'erreur'), '#f55');
     }}
-  }} catch (e) {{
-    toast('✗ network', '#f55');
-  }}
+  }} catch (e) {{ toast('✗ network', '#f55'); }}
 }}
 
 function skipShot() {{ navShot(nextShot()); }}
 
-// Audio playback : auto-play shot range on load
+// Audio : single element, seek only on shot change
 const audio = document.getElementById('audio');
-const audioStatus = document.getElementById('audio-status');
 let _stopAt = null;
-
-function playShotAudio() {{
-  if (!audio) return;
-  audio.currentTime = shotStart;
-  _stopAt = shotEnd;
-  audio.play().catch(() => {{}});
-  audioStatus.textContent = `playing ${{shotStart.toFixed(1)}}s - ${{shotEnd.toFixed(1)}}s`;
-}}
 audio.addEventListener('timeupdate', () => {{
   if (_stopAt !== null && audio.currentTime >= _stopAt) {{
     audio.pause();
     _stopAt = null;
-    audioStatus.textContent = 'paused';
+    document.getElementById('audio-status').textContent = 'paused';
   }}
-}});
-audio.addEventListener('loadedmetadata', () => {{
-  // Auto-play on shot load
-  setTimeout(playShotAudio, 200);
 }});
 
 // Modals
@@ -1144,21 +1236,16 @@ function openWordImage() {{ document.getElementById('modal-word').classList.add(
 async function openGenAI() {{
   document.getElementById('modal-genai').classList.add('show');
   const ta = document.getElementById('genai-input');
-  ta.value = '⏳ Génération du prompt sur mesure ...';
-  // Hit the API immediately with empty prompt to get an auto-suggestion
+  ta.value = '⏳ Generating prompt...';
   try {{
     const r = await fetch('/api/genai_request', {{
       method: 'POST', headers: {{'Content-Type': 'application/json'}},
-      body: JSON.stringify({{project, episode, shot, prompt: '__preview_only__'}})
+      body: JSON.stringify({{project, episode, shot: currentShot, prompt: '__preview_only__'}})
     }});
     const j = await r.json();
-    if (j.ok && j.generated_prompt) {{
-      ta.value = j.generated_prompt;
-    }} else {{
-      ta.value = 'A flat illustration of [shot concept], single character, transparent background.';
-    }}
+    ta.value = (j.ok && j.generated_prompt) ? j.generated_prompt : 'A flat illustration of [concept], single character, transparent background.';
   }} catch (e) {{
-    ta.value = 'A flat illustration of [shot concept], single character, transparent background.';
+    ta.value = 'A flat illustration of [concept], single character, transparent background.';
   }}
   ta.focus();
 }}
@@ -1168,19 +1255,15 @@ async function submitWordImage() {{
   const word = document.getElementById('word-input').value.trim();
   if (!word) {{ toast('Mot vide', '#f55'); return; }}
   closeModal('word');
-  toast('Génération word image ' + word + '...');
+  toast('Génération word ' + word + '...');
   try {{
     const r = await fetch('/api/word_image_generate', {{
       method: 'POST', headers: {{'Content-Type': 'application/json'}},
-      body: JSON.stringify({{project, episode, shot, word}})
+      body: JSON.stringify({{project, episode, shot: currentShot, word}})
     }});
     const j = await r.json();
-    if (j.ok || j.success) {{
-      toast('✓ Word image généré, advance suivante');
-      setTimeout(() => navShot(nextShot()), 600);
-    }} else {{
-      toast('✗ ' + (j.error || 'erreur word image'), '#f55');
-    }}
+    if (j.ok || j.success) {{ toast('✓ Word généré'); setTimeout(() => navShot(nextShot()), 500); }}
+    else {{ toast('✗ ' + (j.error || 'erreur'), '#f55'); }}
   }} catch (e) {{ toast('✗ network', '#f55'); }}
 }}
 
@@ -1191,36 +1274,33 @@ async function submitGenAI() {{
   try {{
     const r = await fetch('/api/genai_request', {{
       method: 'POST', headers: {{'Content-Type': 'application/json'}},
-      body: JSON.stringify({{project, episode, shot, prompt}})
+      body: JSON.stringify({{project, episode, shot: currentShot, prompt}})
     }});
     const j = await r.json();
-    if (j.ok) {{ toast('✓ Demande GenAI enregistrée'); }}
-    else {{ toast('✗ ' + (j.error || 'erreur'), '#f55'); }}
+    toast(j.ok ? '✓ GenAI enregistré' : ('✗ ' + (j.error || 'erreur')), j.ok ? null : '#f55');
   }} catch (e) {{ toast('✗ network', '#f55'); }}
 }}
 
-// Gallery card clicks
-document.querySelectorAll('.card').forEach(card => {{
-  card.addEventListener('click', () => previewCard(card));
-}});
-
-// Keyboard ZQSD — Q/D nav, Z confirm, S skip
+// Keyboard ZQSD
 document.addEventListener('keydown', e => {{
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const tag = (e.target.tagName || '').toUpperCase();
   if (tag === 'INPUT' || tag === 'TEXTAREA') return;
   const k = e.key.toLowerCase();
   if (k === 'z') {{ e.preventDefault(); confirmSelection(); return; }}
-  if (k === 'q' || e.key === 'ArrowLeft') {{ navShot(prevShot()); return; }}
-  if (k === 'd' || e.key === 'ArrowRight') {{ navShot(nextShot()); return; }}
+  if (k === 'q' || e.key === 'ArrowLeft') {{ e.preventDefault(); navShot(prevShot()); return; }}
+  if (k === 'd' || e.key === 'ArrowRight') {{ e.preventDefault(); navShot(nextShot()); return; }}
   if (k === 's') {{ skipShot(); return; }}
 }});
 
-// If a card is already selected, auto-preview it so user sees current pick
-const _selCard = document.querySelector('.card.selected');
-if (_selCard && !isListCard) {{
-  setTimeout(() => previewCard(_selCard), 100);
-}}
+// Initial render
+audio.addEventListener('loadedmetadata', () => {{ renderShot(currentShot); }}, {{ once: true }});
+// Fallback : render immediately even if metadata fires late
+setTimeout(() => {{
+  if (!document.querySelector('#gallery .card') && !document.querySelector('#gallery .list-card-placeholder')) {{
+    renderShot(currentShot);
+  }}
+}}, 300);
 </script>
 """
 
