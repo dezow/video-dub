@@ -4637,11 +4637,12 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             self.end_headers()
 
     def _handle_preview_render(self, params):
-        """Render a REAL scene MP4 preview : image + subtitle (orange HL) +
-        synced shot-range audio. Uses shared.scene_renderer for the visual,
-        then ffmpeg-mixes the audio segment from full_voice_<voice>.wav.
+        """Render a STATIC scene PNG preview of the settled state (post-fade-in).
 
-        Returns {ok, preview_url} pointing to MP4 under workspace/.cache/preview/.
+        User wants a fast still-frame, not an MP4. Picks the frame just after
+        the enter animation completes (~enter_duration_s + 0.1) and renders ONE
+        frame via shared.scene_renderer._render_frame.
+        Returns {ok, preview_url} pointing to PNG under workspace/.cache/preview/.
         """
         try:
             project = params.get("project", [""])[0]
@@ -4703,10 +4704,9 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             cache_dir = ROOT / "workspace" / ".cache" / "preview"
             cache_dir.mkdir(parents=True, exist_ok=True)
             png_input = cache_dir / f"asset_{asset_id}.png"
-            video_no_audio = cache_dir / f"scene_{project}_{episode}_s{shot_id}_a{asset_id}_silent.mp4"
-            video_with_audio = cache_dir / f"scene_{project}_{episode}_s{shot_id}_a{asset_id}.mp4"
+            preview_png = cache_dir / f"scene_{project}_{episode}_s{shot_id}_a{asset_id}.png"
 
-            # Rasterize SVG → 1920×1080 PNG (or copy raster as-is)
+            # Rasterize SVG → high-res PNG (or copy raster as-is)
             if file_format == "svg":
                 import cairosvg
                 cairosvg.svg2png(url=str(asset_path), write_to=str(png_input),
@@ -4715,8 +4715,11 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 import shutil as _sh
                 _sh.copy2(asset_path, png_input)
 
-            # Build SceneSpec + render MP4 (silent for now)
-            from shared.scene_renderer import SceneSpec, render_video
+            # Build SceneSpec, render the SETTLED frame (post-enter animation)
+            from shared.scene_renderer import (
+                SceneSpec, _build_timing_plan, _render_frame
+            )
+            from PIL import Image as _Image
             spec = SceneSpec(
                 text=shot_text,
                 image_path=str(png_input),
@@ -4731,31 +4734,20 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 enter_duration_s=0.35,
                 exit_duration_s=0.25,
             )
-            render_video(spec, video_no_audio)
+            plan = _build_timing_plan(spec)
+            # Pick the frame at the midpoint between enter-end and exit-start
+            # = scene fully settled, no animation
+            enter_end = max(spec.image_enter_offset_s, spec.text_enter_offset_s) + spec.enter_duration_s
+            exit_start = max(0.5, duration - spec.exit_duration_s - 0.1)
+            settled_t = max(enter_end + 0.05, min(duration * 0.5, exit_start - 0.1))
+            settled_frame_idx = int(settled_t * spec.fps)
+            # Cache the source PIL image once so _render_frame doesn't re-open
+            _src = _Image.open(str(png_input))
+            cached_image = _src.convert("RGBA") if "A" in _src.mode or _src.mode == "P" else _src.convert("RGB")
+            img = _render_frame(spec, settled_frame_idx, plan=plan, cached_image=cached_image)
+            img.save(preview_png, "PNG", optimize=False)
 
-            # Mix in the shot's audio range with ffmpeg
-            audio_src = ROOT / "projects" / project / "segments" / episode / f"full_voice_{voice}.wav"
-            if audio_src.exists():
-                import subprocess as _sp
-                cmd = [
-                    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                    "-i", str(video_no_audio),
-                    "-ss", f"{shot_start:.3f}", "-t", f"{duration:.3f}",
-                    "-i", str(audio_src),
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
-                    "-shortest", "-movflags", "+faststart",
-                    str(video_with_audio),
-                ]
-                r = _sp.run(cmd, capture_output=True, text=True)
-                if r.returncode != 0:
-                    # Fall back to silent video
-                    import shutil as _sh
-                    _sh.copy2(video_no_audio, video_with_audio)
-            else:
-                import shutil as _sh
-                _sh.copy2(video_no_audio, video_with_audio)
-
-            preview_url = "/" + str(video_with_audio.relative_to(ROOT))
+            preview_url = "/" + str(preview_png.relative_to(ROOT))
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Cache-Control", "no-cache")
@@ -4764,6 +4756,7 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 "ok": True,
                 "preview_url": preview_url,
                 "duration": duration,
+                "settled_t": settled_t,
                 "asset_path": str(asset_path.relative_to(ROOT)),
             }).encode())
         except Exception as e:

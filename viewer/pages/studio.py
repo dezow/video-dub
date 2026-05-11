@@ -699,12 +699,32 @@ _SELECT_CSS = """
   min-height: 0; overflow: hidden;
 }
 .gallery {
-  background: #0a0a0c; padding: 8px; overflow-y: auto;
-  display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px;
-  align-content: start;
+  background: #0a0a0c; padding: 12px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 18px;
 }
-@media (min-width: 1600px) { .gallery { grid-template-columns: repeat(10, 1fr); } }
-@media (min-width: 2000px) { .gallery { grid-template-columns: repeat(12, 1fr); } }
+.cat-section {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.cat-header {
+  font-size: 12px; font-weight: 700; color: #FF6A00;
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 6px 4px 2px; border-bottom: 1px solid #2a2a2a;
+}
+.src-section { display: flex; flex-direction: column; gap: 4px; padding-bottom: 4px; }
+.src-header {
+  font-size: 10px; color: #888; font-weight: 600;
+  text-transform: lowercase; padding: 2px 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+.src-header .src-count {
+  background: rgba(255,106,0,.15); color: #FF6A00;
+  padding: 1px 6px; border-radius: 3px; font-size: 10px;
+}
+.src-grid {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px 12px;
+}
+@media (min-width: 1600px) { .src-grid { grid-template-columns: repeat(10, 1fr); } }
+@media (min-width: 2000px) { .src-grid { grid-template-columns: repeat(12, 1fr); } }
 .card {
   background: #fafafa; aspect-ratio: 1 / 1;
   display: flex; align-items: center; justify-content: center;
@@ -1148,25 +1168,62 @@ function renderShot(sid) {{
         <strong>Aucune image stock requise.</strong> Press <kbd>D</kbd> pour passer.</p>
       </div>`;
   }} else {{
-    // Lazy-render gallery — legacy A-F at the end with separator
-    let html = '';
-    let legacySeparatorInserted = false;
+    // Group candidates by category > source for visual scanning.
+    // Category mapping (display order matters):
+    const CATEGORY_OF_SOURCE = {{
+      'carbon-pictograms':   ['📐 Pictogrammes colorés', 1],
+      'storyset-pana':       ['🎨 Drawings (single character)', 2],
+      'undraw':              ['🎨 Drawings (single character)', 2],
+      'ira-design':          ['🎨 Drawings (single character)', 2],
+      'open-doodles':        ['🎨 Drawings (single character)', 2],
+      'fluent-color':        ['😀 Emojis colorés', 3],
+      'fluent-flat':         ['😀 Emojis flat', 3],
+      'twemoji':             ['😀 Emojis colorés', 3],
+      'noto-emoji':          ['😀 Emojis colorés', 3],
+    }};
+    const LEGACY_CAT = ['🤖 Anciens GenAI Klein/Flux (A-F)', 99];
+
+    // Bucket: {{ catName: {{ order: N, sources: {{ srcName: [cards] }} }} }}
+    const buckets = new Map();
     for (const c of d.cands) {{
-      if (c.legacy && !legacySeparatorInserted) {{
-        html += `<div class="legacy-separator">
-          <span class="legacy-label">— Anciens GenAI Klein/Flux (A-F) générés précédemment —</span>
-        </div>`;
-        legacySeparatorInserted = true;
+      let catName, catOrder;
+      if (c.legacy) {{
+        [catName, catOrder] = LEGACY_CAT;
+      }} else {{
+        const entry = CATEGORY_OF_SOURCE[c.src] || ['📁 Autres', 50];
+        [catName, catOrder] = entry;
       }}
-      const isSel = (c.lp === d.sp);
-      const cls = ['card', isSel ? 'selected' : '', c.legacy ? 'legacy' : ''].filter(Boolean).join(' ');
-      const dataAttrs = `data-asset-id="${{escapeHtml(String(c.id))}}" data-lp="${{escapeHtml(c.lp)}}"${{c.legacy ? ' data-legacy="1"' : ''}}`;
-      // Legacy = raw raster PNG path. Stock = thumb cache (224×224 RGBA).
-      const imgSrc = c.legacy ? ('/' + c.lp) : thumbUrl(c.id);
-      html += `<div class="${{cls}}" ${{dataAttrs}}>`;
-      html += `<img class="card-img" src="${{imgSrc}}" alt="${{escapeHtml(c.sg)}}" loading="lazy" `;
-      html += `onerror="this.onerror=null;this.src='/'+this.dataset.lp;">`;
-      html += `<div class="card-meta">${{escapeHtml(c.src)}} · ${{escapeHtml(c.sg)}}</div></div>`;
+      if (!buckets.has(catName)) buckets.set(catName, {{order: catOrder, sources: new Map()}});
+      const bucket = buckets.get(catName);
+      const srcKey = c.legacy ? `legacy-${{(c.sg.match(/_([A-F])$/)||['','?'])[1]}}` : c.src;
+      if (!bucket.sources.has(srcKey)) bucket.sources.set(srcKey, []);
+      bucket.sources.get(srcKey).push(c);
+    }}
+
+    // Sort buckets by order
+    const sortedBuckets = [...buckets.entries()].sort((a, b) => a[1].order - b[1].order);
+
+    let html = '';
+    for (const [catName, bucket] of sortedBuckets) {{
+      html += `<section class="cat-section"><div class="cat-header">${{escapeHtml(catName)}}</div>`;
+      for (const [src, cards] of bucket.sources) {{
+        html += `<div class="src-section">
+          <div class="src-header">${{escapeHtml(src)}} <span class="src-count">${{cards.length}}</span></div>
+          <div class="src-grid">`;
+        for (const c of cards) {{
+          const isSel = (c.lp === d.sp);
+          const cls = ['card', isSel ? 'selected' : '', c.legacy ? 'legacy' : ''].filter(Boolean).join(' ');
+          const dataAttrs = `data-asset-id="${{escapeHtml(String(c.id))}}" data-lp="${{escapeHtml(c.lp)}}"${{c.legacy ? ' data-legacy="1"' : ''}}`;
+          const imgSrc = c.legacy ? ('/' + c.lp) : thumbUrl(c.id);
+          html += `<div class="${{cls}}" ${{dataAttrs}}>
+            <img class="card-img" src="${{imgSrc}}" alt="${{escapeHtml(c.sg)}}" loading="lazy"
+              onerror="this.onerror=null;this.src='/'+this.dataset.lp;">
+            <div class="card-meta">${{escapeHtml(c.sg)}}</div>
+          </div>`;
+        }}
+        html += `</div></div>`;
+      }}
+      html += `</section>`;
     }}
     gallery.innerHTML = html;
     gallery.querySelectorAll('.card').forEach(card => {{
@@ -1256,12 +1313,12 @@ async function previewCard(cardEl) {{
 
   if (_previewCache.has(cacheKey)) {{
     const url = _previewCache.get(cacheKey);
-    stage.innerHTML = `<video src="${{url}}" autoplay muted controls playsinline style="max-width:100%;max-height:100%;"></video>`;
+    stage.innerHTML = `<img src="${{url}}" alt="preview" style="max-width:100%;max-height:100%;object-fit:contain;">`;
     document.getElementById('preview-caption-left').textContent = cardEl.querySelector('.card-meta').textContent;
     return;
   }}
 
-  stage.innerHTML = `<div class="preview-empty">⏳ Render MP4...</div>`;
+  stage.innerHTML = `<div class="preview-empty">⏳ Rendering preview...</div>`;
   try {{
     const apiUrl = isLegacy
       ? `/api/preview_render?project=${{encodeURIComponent(project)}}&episode=${{encodeURIComponent(episode)}}&shot=${{currentShot}}&legacy_path=${{encodeURIComponent(lp)}}`
@@ -1269,10 +1326,12 @@ async function previewCard(cardEl) {{
     const r = await fetch(apiUrl);
     const j = await r.json();
     if (j.ok) {{
-      _previewCache.set(cacheKey, j.preview_url);
-      stage.innerHTML = `<video src="${{j.preview_url}}" autoplay muted controls playsinline style="max-width:100%;max-height:100%;"></video>`;
+      const cacheBust = `${{j.preview_url}}?t=${{Date.now()}}`;
+      _previewCache.set(cacheKey, cacheBust);
+      // Static PNG preview = settled frame, no video compression artifacts
+      stage.innerHTML = `<img src="${{cacheBust}}" alt="preview" style="max-width:100%;max-height:100%;object-fit:contain;">`;
       document.getElementById('preview-caption-left').textContent = cardEl.querySelector('.card-meta').textContent;
-      document.getElementById('preview-caption-right').textContent = j.duration ? j.duration.toFixed(2)+'s' : '';
+      document.getElementById('preview-caption-right').textContent = j.settled_t ? `t=${{j.settled_t.toFixed(2)}}s (settled)` : '';
     }} else {{
       stage.innerHTML = `<div class="preview-empty">Erreur : ${{j.error || '?'}}</div>`;
     }}
