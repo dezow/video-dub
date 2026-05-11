@@ -3863,26 +3863,29 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             tab = params.get("tab", ["select"])[0]
             shot_str = params.get("shot", [""])[0]
             shot = int(shot_str) if shot_str.isdigit() else None
+            filter_mode = params.get("filter", ["all"])[0]
+            if filter_mode not in ("all", "todo"):
+                filter_mode = "all"
             from viewer.pages.studio import generate_studio_page
-            self._send_html(generate_studio_page(project, episode, tab, shot))
+            self._send_html(generate_studio_page(project, episode, tab, shot, filter_mode))
         elif parsed.path == "/api/preview_render":
             self._handle_preview_render(parse_qs(parsed.query))
         elif parsed.path == "/stock-library":
             from viewer.pages.stock_library import generate_stock_library_page
             self._send_html(generate_stock_library_page())
         elif parsed.path == "/stock-select":
+            # Legacy route — redirect to /studio?tab=select
             params = parse_qs(parsed.query)
-            project = params.get("project", [""])[0]
-            episode = params.get("episode", [""])[0] or None
-            shot_str = params.get("shot", [""])[0]
-            channel = params.get("channel", ["S"])[0]
-            shot = int(shot_str) if shot_str.isdigit() else None
-            if project:
-                from viewer.pages.stock_select import generate_stock_select_page
-                html = generate_stock_select_page(project, episode, shot, channel)
-                self._send_html(html)
-            else:
-                self._send_html("<h1>Missing project parameter</h1>")
+            qs = []
+            for k in ("project", "episode", "shot"):
+                v = params.get(k, [""])[0]
+                if v:
+                    qs.append(f"{k}={v}")
+            qs.append("tab=select")
+            new_url = "/studio?" + "&".join(qs)
+            self.send_response(302)
+            self.send_header("Location", new_url)
+            self.end_headers()
         elif parsed.path == "/api/timings":
             self._handle_timings_api(parse_qs(parsed.query))
         else:

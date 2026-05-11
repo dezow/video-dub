@@ -96,7 +96,32 @@ def _bucket_by_source(shot_data: dict) -> dict[str, list[dict]]:
     return dict(by_src)
 
 
-_DEFAULT_TILE_SOURCES = ["lucide", "tabler", "undraw", "phosphor"]
+def _list_card_intro_shot_ids(project: str, episode: str) -> set[int]:
+    """Shots whose text starts with 'Technique numéro X' etc. — handled by
+    list_card_renderer, not stock images. Excluded from /studio select."""
+    try:
+        script = _read_script(project, episode)
+        from shared.list_card_intro_detect import list_card_intros_by_shot_id
+        return set(list_card_intros_by_shot_id(script).keys())
+    except Exception:
+        return set()
+
+
+def _selected_shots_for(project: str, episode: str) -> set[int]:
+    """Shots that already have a selected_image_file (any channel)."""
+    p = ROOT / "projects" / project / "tracking.json"
+    if not p.exists():
+        return set()
+    try:
+        t = _read_json(p)
+        out: set[int] = set()
+        lines = t.get("episodes", {}).get(episode, {}).get("lines", {})
+        for k, line in lines.items():
+            if line.get("selected_image_file"):
+                out.add(int(k) + 1)  # tracking is 0-indexed, shot id 1-indexed
+        return out
+    except Exception:
+        return set()
 
 
 # ────────────────────────────── CSS (shared by 3 tabs) ──────────────────────────────
@@ -354,40 +379,56 @@ _SELECT_CSS = """
   flex-grow: 1; display: grid; grid-template-columns: 1fr 380px;
   min-height: 0; overflow: hidden;
 }
-.quad-grid {
-  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
-  gap: 2px; background: #000; padding: 2px; overflow: hidden;
+.gallery {
+  background: #0a0a0c; padding: 8px; overflow-y: auto;
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px;
+  align-content: start;
 }
-.tile {
-  background: #fafafa; position: relative; cursor: pointer;
+@media (min-width: 1600px) { .gallery { grid-template-columns: repeat(10, 1fr); } }
+@media (min-width: 2000px) { .gallery { grid-template-columns: repeat(12, 1fr); } }
+.card {
+  background: #fafafa; aspect-ratio: 1 / 1;
   display: flex; align-items: center; justify-content: center;
-  overflow: hidden; border: 3px solid transparent;
-  transition: filter .12s;
+  cursor: pointer; border: 3px solid transparent; border-radius: 4px;
+  overflow: hidden; position: relative; transition: transform .08s, border-color .1s;
 }
-.tile:hover { filter: brightness(1.04); }
-.tile.selected { border-color: #00d56a; }
-.tile.previewed { border-color: #FF6A00; }
-.tile.empty { background: #1a1a1c; color: #666; font-size: 13px; cursor: not-allowed; padding: 16px; text-align: center; }
-.tile-img { max-width: 70%; max-height: 70%; pointer-events: none; user-select: none; }
-.tile-header {
-  position: absolute; top: 0; left: 0; right: 0;
-  background: rgba(0,0,0,.78); color: #eee;
-  padding: 5px 10px; display: flex; justify-content: space-between;
-  font-size: 11px; font-weight: 600; pointer-events: none;
-}
-.tile-pos { font-size: 11px; color: #ddd; font-weight: 600; }
-.tile-meta {
+.card:hover { transform: translateY(-2px); border-color: #FF6A00; z-index: 5; }
+.card.selected { border-color: #00d56a; border-width: 3px; }
+.card.previewed { box-shadow: 0 0 0 3px #FF6A00 inset; }
+.card-img { max-width: 86%; max-height: 86%; pointer-events: none; user-select: none; }
+.card-meta {
   position: absolute; bottom: 0; left: 0; right: 0;
-  background: rgba(0,0,0,.7); color: #fff;
-  padding: 4px 10px; font-size: 11px; pointer-events: none;
-  display: flex; justify-content: space-between;
-}
-.tile-source-label {
-  color: #FF6A00; font-weight: 700; letter-spacing: .3px;
-  text-transform: none; font-size: 13px;
+  background: rgba(0,0,0,.78); color: #fff;
+  font-size: 10px; padding: 2px 6px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  max-width: 75%;
+  opacity: 0; transition: opacity .12s; pointer-events: none;
 }
+.card:hover .card-meta { opacity: 1; }
+.card.selected::after {
+  content: "✓ SELECTED"; position: absolute; top: 4px; right: 4px;
+  background: #00d56a; color: #000; padding: 2px 6px; border-radius: 3px;
+  font-size: 9px; font-weight: 700; pointer-events: none;
+}
+
+.list-card-placeholder {
+  background: #FF6A00; color: #000; padding: 40px; border-radius: 8px;
+  margin: 24px; text-align: center;
+}
+.list-card-placeholder h2 { font-size: 24px; margin-bottom: 8px; }
+.list-card-placeholder p { font-size: 14px; opacity: 0.85; }
+
+.filter-bar {
+  background: #15151a; padding: 6px 16px; border-bottom: 1px solid #2a2a2a;
+  display: flex; gap: 8px; align-items: center; flex-shrink: 0; font-size: 12px;
+}
+.filter-btn {
+  background: #2a2a2a; color: #aaa; padding: 4px 12px;
+  text-decoration: none; border-radius: 4px; font-weight: 600;
+  border: 1px solid #444; font-size: 12px;
+}
+.filter-btn:hover { background: #3a3a3a; color: #fff; }
+.filter-btn.active { background: #FF6A00; color: #000; border-color: #FF6A00; }
+.filter-info { color: #888; margin-left: auto; }
 
 .side-panel {
   background: #15151a; border-left: 1px solid #2a2a2a;
@@ -469,18 +510,34 @@ def _compact_candidate(c: dict) -> dict:
     }
 
 
-def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int | None = None) -> str:
+def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int | None = None, filter_mode: str = "all") -> str:
     matches = _read_matches(project, episode)
     shots_data = matches.get("shots", {})
     if not shots_data:
         return f"{_topbar_html(project, episode, eps)}{_tabs_html(project, episode, 'select')}<div style='padding:60px;text-align:center;color:#666;'>Pas de stock_matches.json pour {_esc(episode)}.<br>Lance <code>scripts/stock/03_match_episode.py --episode {_esc(episode)}</code></div>"
 
-    shot_ids_int = sorted(int(k) for k in shots_data.keys())
-    if shot is None:
-        shot = shot_ids_int[0]
-    shot = max(shot_ids_int[0], min(shot, shot_ids_int[-1]))
+    all_shot_ids = sorted(int(k) for k in shots_data.keys())
+    list_card_ids = _list_card_intro_shot_ids(project, episode)
+    selected_ids = _selected_shots_for(project, episode)
 
+    # Skip list-card shots from navigation entirely — they don't need stock
+    nav_ids_full = [s for s in all_shot_ids if s not in list_card_ids]
+    # Filter "todo" = shots not yet validated AND not list-card intros
+    nav_ids_todo = [s for s in nav_ids_full if s not in selected_ids]
+
+    nav_ids = nav_ids_todo if filter_mode == "todo" else nav_ids_full
+    if not nav_ids:
+        # All shots are validated under current filter
+        if filter_mode == "todo":
+            return f"{_topbar_html(project, episode, eps)}{_tabs_html(project, episode, 'select')}<div style='padding:60px;text-align:center;color:#0d6;'><h2>🎉 Tous les shots sont validés !</h2><p style='margin-top:12px;color:#999;'>Bascule sur <a style='color:#FF6A00' href='/studio?project={_esc(project)}&episode={_esc(episode)}&tab=select&filter=all'>filter=all</a> pour re-naviguer.</p></div>"
+        return f"{_topbar_html(project, episode, eps)}{_tabs_html(project, episode, 'select')}<div style='padding:60px;text-align:center;color:#999;'>Aucun shot disponible.</div>"
+
+    if shot is None or shot not in nav_ids:
+        shot = nav_ids[0]
+
+    is_list_card = shot in list_card_ids
     sd = shots_data.get(str(shot), {})
+
     # Merge all candidates from all channels, dedupe, sort by score desc.
     seen: set = set()
     merged: list[dict] = []
@@ -492,18 +549,34 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
             seen.add(aid)
             merged.append(c)
     merged.sort(key=lambda c: -c.get("score", 0))
-    js_shot_data = {
-        "candidates": [_compact_candidate(c) for c in merged],
-    }
-    # also keep by_source for stats sidebar
-    by_src = _bucket_by_source(sd)
 
     tr = _read_tracking_line(project, episode, shot)
     selected_path = (tr.get("selected_image_file") or "").lstrip("/")
+    selected_source = tr.get("selected_image_source", "")
 
-    # Total candidates + per-source breakdown for the sidebar
-    n_total = len(merged)
-    src_breakdown = sorted(((src, len(by_src[src])) for src in by_src), key=lambda x: -x[1])
+    # Reorder candidates : already-selected first
+    selected_idx = None
+    for i, c in enumerate(merged):
+        if c.get("local_path") == selected_path:
+            selected_idx = i
+            break
+    if selected_idx is not None:
+        sel = merged.pop(selected_idx)
+        merged.insert(0, sel)
+    elif selected_path:
+        # Selected asset isn't in current candidates pool — inject it at top
+        # so user sees what's already chosen even if not in matches
+        from shared.stock.catalog import db as _db
+        with _db() as conn:
+            row = conn.execute("SELECT id, source, slug, local_path FROM assets WHERE local_path = ?", (selected_path,)).fetchone()
+        if row:
+            merged.insert(0, {
+                "id": row["id"], "source": row["source"], "slug": row["slug"],
+                "local_path": row["local_path"], "score": 999,  # high score for sorting
+            })
+
+    GALLERY_LIMIT = 100
+    gallery = merged[:GALLERY_LIMIT]
 
     # Audio timings for this shot
     voice = _selected_voice(project, episode)
@@ -516,19 +589,57 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
             shot_end = tsh.get("end", 1.0)
             break
 
-    # Each tile starts at a different offset in the merged pool for parallel exploration
-    step = max(1, n_total // 4) if n_total else 1
-    tile_initial_idx = [i * step % max(1, n_total) for i in range(4)] if n_total else [0, 0, 0, 0]
+    # Nav helpers respecting filter
+    cur_idx = nav_ids.index(shot)
+    prev_shot = nav_ids[max(0, cur_idx - 1)]
+    next_shot = nav_ids[min(len(nav_ids) - 1, cur_idx + 1)]
 
-    next_shot = shot + 1 if (shot + 1) in shot_ids_int else shot
-    prev_shot = shot - 1 if (shot - 1) in shot_ids_int else shot
+    nav_progress = f"{cur_idx + 1} / {len(nav_ids)}"
+    todo_count = len(nav_ids_todo)
+    full_count = len(nav_ids_full)
+    n_total_candidates = len(merged)
+
+    js_data = {
+        "candidates": [_compact_candidate(c) for c in gallery],
+    }
+
+    list_card_msg = ""
+    if is_list_card:
+        list_card_msg = f"""
+<div class="list-card-placeholder">
+  <h2>📋 List-card shot</h2>
+  <p>Ce shot ("{_esc(sd.get('text', '')[:80])}…") est une intro section "Technique numéro X".<br>
+  Il est rendu automatiquement par <code style='background:rgba(0,0,0,.2);padding:2px 6px;border-radius:3px;'>list_card_renderer</code> (animation MP4 séparée).<br>
+  <strong>Aucune image stock requise.</strong> Press <kbd style='background:#000;color:#FF6A00;padding:2px 6px;border-radius:3px;'>D</kbd> pour passer au suivant.</p>
+</div>
+"""
+
+    # Build gallery cards server-side
+    gallery_html_parts = []
+    for c in gallery:
+        is_sel = (c.get("local_path") == selected_path)
+        cls = "card selected" if is_sel else "card"
+        gallery_html_parts.append(
+            f'<div class="{cls}" data-asset-id="{c["id"]}" data-lp="{_esc(c["local_path"])}">'
+            f'<img class="card-img" src="/{_esc(c["local_path"])}" alt="{_esc(c.get("slug", ""))}" loading="lazy">'
+            f'<div class="card-meta">{_esc(c.get("source", ""))} · {_esc(c.get("slug", ""))}</div>'
+            f'</div>'
+        )
+    gallery_html = "".join(gallery_html_parts)
+
+    filter_toggle_url_all = f"/studio?project={_esc(project)}&episode={_esc(episode)}&tab=select&filter=all&shot={shot}"
+    filter_toggle_url_todo = f"/studio?project={_esc(project)}&episode={_esc(episode)}&tab=select&filter=todo"
+    filter_btn_html = (
+        f'<a class="filter-btn{" active" if filter_mode == "todo" else ""}" href="{filter_toggle_url_todo}">🔘 todo only ({todo_count})</a>'
+        f'<a class="filter-btn{" active" if filter_mode == "all" else ""}" href="{filter_toggle_url_all}">📋 all non-list-card ({full_count})</a>'
+    )
 
     return f"""
 {_topbar_html(project, episode, eps)}
 {_tabs_html(project, episode, "select")}
 
 <div class="shot-bar">
-  <span class="shot-pos">Shot #{shot} / {len(shot_ids_int)}</span>
+  <span class="shot-pos">Shot #{shot} · {nav_progress}{" · LIST-CARD" if is_list_card else ""}</span>
   <span class="shot-section">{_esc(sd.get('section', ''))}</span>
   <span class="shot-text">{_esc(sd.get('text', ''))}</span>
   <span class="shot-query">→ {_esc(sd.get('query_en', ''))}</span>
@@ -538,13 +649,13 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
   </span>
 </div>
 
+<div class="filter-bar">
+  {filter_btn_html}
+  <span class="filter-info">{n_total_candidates} candidats · 🟢 sélectionné en premier</span>
+</div>
+
 <div class="main-area">
-  <div class="quad-grid">
-    <div class="tile" id="tile-0" data-tile-idx="0"></div>
-    <div class="tile" id="tile-1" data-tile-idx="1"></div>
-    <div class="tile" id="tile-2" data-tile-idx="2"></div>
-    <div class="tile" id="tile-3" data-tile-idx="3"></div>
-  </div>
+  {('<div class="gallery">' + gallery_html + '</div>') if not is_list_card else list_card_msg}
 
   <aside class="side-panel">
     <div class="side-section">
@@ -581,7 +692,7 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
     <kbd>Q</kbd> prev shot · <kbd>D</kbd> next shot · <kbd>Z</kbd> confirm · <kbd>S</kbd> skip
   </div>
   <div>
-    🖱️ Wheel = cycle candidat · Shift+wheel = jump 10 · <kbd>1</kbd>-<kbd>4</kbd> preview tile · {n_total} candidats au total
+    Click une image = preview · Z confirme · {n_total_candidates} candidats affichés
   </div>
 </div>
 
@@ -620,19 +731,13 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
 const project = "{_esc(project)}";
 const episode = "{_esc(episode)}";
 const shot = {shot};
-const shotIds = {json.dumps(shot_ids_int)};
-const data = {json.dumps(js_shot_data)};
-const tileInitialIdx = {json.dumps(tile_initial_idx)};
+const navIds = {json.dumps(nav_ids)};
+const filterMode = {json.dumps(filter_mode)};
 const selectedPath = {json.dumps(selected_path)};
 const shotStart = {shot_start};
 const shotEnd = {shot_end};
-const candidates = data.candidates || [];
-const totalCands = candidates.length;
+const isListCard = {json.dumps(is_list_card)};
 
-// Per-tile state : each tile holds an index into the MERGED candidates pool.
-// Wheel cycles the tile through ALL candidates (across all libraries).
-const state = tileInitialIdx.map(i => ({{idx: i}}));
-let _previewedTileIdx = null;
 let _previewedAssetId = null;
 let _previewedPath = null;
 
@@ -644,95 +749,50 @@ function toast(msg, color) {{
   setTimeout(() => t.classList.remove('show'), 1300);
 }}
 
-function currentCandidate(tileIdx) {{
-  if (!totalCands) return null;
-  const s = state[tileIdx];
-  return candidates[s.idx] || null;
-}}
-
-function renderTile(tileIdx) {{
-  const el = document.getElementById('tile-' + tileIdx);
-  if (!el) return;
-  const c = currentCandidate(tileIdx);
-  el.classList.remove('selected', 'previewed', 'empty');
-  if (!c) {{
-    el.classList.add('empty');
-    el.innerHTML = `Aucun candidat pour ce shot.<br>Essaie 🟧 Word ou 🤖 GenAI`;
-    return;
-  }}
-  if (c.lp === selectedPath) el.classList.add('selected');
-  if (tileIdx === _previewedTileIdx) el.classList.add('previewed');
-  const pos = state[tileIdx].idx + 1;
-  el.innerHTML = `
-    <div class="tile-header">
-      <span class="tile-source-label">${{c.source}} · ${{c.slug}}</span>
-      <span class="tile-pos">${{pos}} / ${{totalCands}}</span>
-    </div>
-    <img class="tile-img" src="/${{c.lp}}" alt="${{c.slug}}" loading="lazy">
-    <div class="tile-meta">
-      <span style="font-weight:600;">✦${{c.score}}</span>
-      <span style="opacity:.6;">tile ${{tileIdx + 1}}</span>
-    </div>
-  `;
-}}
-
-function renderAll() {{ for (let i = 0; i < 4; i++) renderTile(i); }}
-
-function cycleCandidateInTile(tileIdx, dir) {{
-  if (!totalCands) return;
-  const s = state[tileIdx];
-  s.idx = (s.idx + dir + totalCands) % totalCands;
-  renderTile(tileIdx);
-}}
-
-function jumpInTile(tileIdx, jumpAmount) {{
-  if (!totalCands) return;
-  const s = state[tileIdx];
-  s.idx = (s.idx + jumpAmount + totalCands * 10) % totalCands;
-  renderTile(tileIdx);
-}}
-
 function navShot(target) {{
   if (target === shot) return;
   window.location.href = `/studio?project=${{encodeURIComponent(project)}}` +
-    `&episode=${{encodeURIComponent(episode)}}&tab=select&shot=${{target}}`;
+    `&episode=${{encodeURIComponent(episode)}}&tab=select&shot=${{target}}&filter=${{filterMode}}`;
 }}
 
 function nextShot() {{
-  const idx = shotIds.indexOf(shot);
-  if (idx >= 0 && idx + 1 < shotIds.length) return shotIds[idx + 1];
+  const idx = navIds.indexOf(shot);
+  if (idx >= 0 && idx + 1 < navIds.length) return navIds[idx + 1];
   return shot;
 }}
 function prevShot() {{
-  const idx = shotIds.indexOf(shot);
-  if (idx > 0) return shotIds[idx - 1];
+  const idx = navIds.indexOf(shot);
+  if (idx > 0) return navIds[idx - 1];
   return shot;
 }}
 
-// Preview: show selected image with shot text in side panel
-function previewTile(tileIdx) {{
-  const c = currentCandidate(tileIdx);
-  if (!c) {{ toast('Aucun candidat dans ce carré', '#f55'); return; }}
-  _previewedTileIdx = tileIdx;
-  _previewedAssetId = c.id;
-  _previewedPath = c.lp;
+// Preview: render image + shot text overlay into the side panel
+function previewCard(cardEl) {{
+  const assetId = parseInt(cardEl.dataset.assetId);
+  const lp = cardEl.dataset.lp;
+  _previewedAssetId = assetId;
+  _previewedPath = lp;
+
+  // Visual : mark this card as previewed
+  document.querySelectorAll('.card.previewed').forEach(c => c.classList.remove('previewed'));
+  cardEl.classList.add('previewed');
+
   const stage = document.getElementById('preview');
-  // Render with shot text overlay (highlights orange)
   fetch(`/api/preview_render?project=${{encodeURIComponent(project)}}` +
         `&episode=${{encodeURIComponent(episode)}}&shot=${{shot}}` +
-        `&asset_id=${{c.id}}`)
+        `&asset_id=${{assetId}}`)
     .then(r => r.json())
     .then(j => {{
       if (j.ok) {{
         stage.innerHTML = `<img src="${{j.preview_url}}?t=${{Date.now()}}" alt="preview">`;
-        document.getElementById('preview-caption-left').textContent = `${{c.source}} · ${{c.slug}}`;
-        document.getElementById('preview-caption-right').textContent = `tile ${{tileIdx + 1}}`;
-        renderAll();
+        document.getElementById('preview-caption-left').textContent =
+          cardEl.querySelector('.card-meta').textContent;
+        document.getElementById('preview-caption-right').textContent = 'preview';
       }} else {{
         stage.innerHTML = `<div class="preview-empty">Erreur preview : ${{j.error || '?'}}</div>`;
       }}
     }})
-    .catch(e => {{
+    .catch(() => {{
       stage.innerHTML = `<div class="preview-empty">Network error</div>`;
     }});
 }}
@@ -828,23 +888,14 @@ async function submitGenAI() {{
   }} catch (e) {{ toast('✗ network', '#f55'); }}
 }}
 
-// Tile wheel + click
-// Wheel = step 1 candidate · Shift+wheel = jump 10 candidates
-for (let i = 0; i < 4; i++) {{
-  const el = document.getElementById('tile-' + i);
-  el.addEventListener('click', () => previewTile(i));
-  el.addEventListener('wheel', e => {{
-    e.preventDefault();
-    const dir = e.deltaY > 0 ? 1 : -1;
-    if (e.shiftKey) jumpInTile(i, dir * 10);
-    else cycleCandidateInTile(i, dir);
-  }}, {{passive: false}});
-}}
+// Gallery card clicks
+document.querySelectorAll('.card').forEach(card => {{
+  card.addEventListener('click', () => previewCard(card));
+}});
 
-// Keyboard ZQSD
+// Keyboard ZQSD — Q/D nav, Z confirm, S skip
 document.addEventListener('keydown', e => {{
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  // Don't trap typing in modal inputs
   const tag = (e.target.tagName || '').toUpperCase();
   if (tag === 'INPUT' || tag === 'TEXTAREA') return;
   const k = e.key.toLowerCase();
@@ -852,16 +903,19 @@ document.addEventListener('keydown', e => {{
   if (k === 'q' || e.key === 'ArrowLeft') {{ navShot(prevShot()); return; }}
   if (k === 'd' || e.key === 'ArrowRight') {{ navShot(nextShot()); return; }}
   if (k === 's') {{ skipShot(); return; }}
-  if (/^[1-4]$/.test(e.key)) {{ previewTile(parseInt(e.key) - 1); return; }}
 }});
 
-renderAll();
+// If a card is already selected, auto-preview it so user sees current pick
+const _selCard = document.querySelector('.card.selected');
+if (_selCard && !isListCard) {{
+  setTimeout(() => previewCard(_selCard), 100);
+}}
 </script>
 """
 
 
 # ────────────────────────────── Top-level dispatch ──────────────────────────────
-def generate_studio_page(project: str, episode: str | None = None, tab: str = "select", shot: int | None = None) -> str:
+def generate_studio_page(project: str, episode: str | None = None, tab: str = "select", shot: int | None = None, filter_mode: str = "all") -> str:
     eps = _list_episodes_with_matches(project)
     if not eps:
         # No matches yet — show a minimal placeholder
@@ -882,7 +936,7 @@ def generate_studio_page(project: str, episode: str | None = None, tab: str = "s
     elif tab == "audio":
         body = _generate_audio_tab(project, episode, eps)
     else:
-        body = _generate_select_tab(project, episode, eps, shot)
+        body = _generate_select_tab(project, episode, eps, shot, filter_mode)
 
     return f"""<!doctype html>
 <html lang="fr">

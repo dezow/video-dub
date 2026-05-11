@@ -50,6 +50,9 @@ ILLUSTRATION_SOURCES = [
     ("S", "fluent-color",  "S/_raw_clones/fluent_emoji/assets",                                  "MIT",   "Microsoft Fluent Emoji (Color style)",               "/Color/"),
     ("S", "twemoji",       "S/_raw_clones/twemoji/assets/svg",                                   "MIT",   "Twitter Twemoji",                                     None),
     ("S", "noto-emoji",    "S/_raw_clones/noto_emoji/svg",                                       "OFL-1.1", "Google Noto Emoji",                                None),
+    # Storyset : only `pana` for THIS project, others reserved for future DAs.
+    # Pana SVGs are pre-processed to strip bg groups → transparent illustrations.
+    ("S", "storyset-pana",   "S/storyset_pana_clean",                                            "Freepik-Free", "Illustrations by Storyset.com",              None),
 ]
 
 
