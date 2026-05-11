@@ -272,15 +272,34 @@ python scripts/generators/generate_list_cards.py --episode v02_dopamine
 
 ## PHASE 3 — Composition scenes
 
-### 3.0 — ⚠ AVANT scene gen : vérifier `text_display` highlights (Phase 1.3 bis)
+### 3.0 — ⚠ AVANT scene gen : audit éléments orange (Phase 1.3 bis)
 
 **Checklist OBLIGATOIRE** avant `generate_scenes.py` :
-- [ ] **12-15% des shots** ont `text_display` avec markdown `**mot**`
-      (≈ 15-20 shots pour un épisode 100-146 shots, PAS 3-5)
-- [ ] Audit auto : `python -c "import json; d=json.load(open('script.json'));
-      n=sum(1 for s in d['shots'] if '**' in s.get('text_display',''));
-      print(f'{n}/{len(d[\"shots\"])} ({100*n/len(d[\"shots\"]):.1f}%)')"`
-      → résultat doit afficher ≥ 12%
+- [ ] **30-40% des shots** ont un élément orange combiné (highlights
+      texte + word-images W + list-cards techniques), conforme à la
+      règle révisée v3 (cf. `feedback_scenes_highlight_word_image.md`)
+- [ ] Audit auto multi-source :
+      ```python
+      python -c '
+      import json
+      script = json.load(open("scripts/script_<ep>.json"))
+      tracking = json.load(open("tracking.json"))
+      shots = script["shots"]; n = len(shots)
+      ep_lines = tracking.get("episodes", {}).get("<ep>", {}).get("lines", {})
+      w_set = {int(k)+1 for k, ln in ep_lines.items() if ln.get("selected_image")=="W"}
+      lc_set, prev = set(), None
+      for s in shots:
+          sec = s.get("section", "")
+          if sec.startswith("technique_") and sec != prev:
+              lc_set.add(s["id"]); prev = sec
+          elif not sec.startswith("technique_"):
+              prev = None
+      hl_set = {s["id"] for s in shots if "**" in (s.get("text_display") or "")}
+      total = w_set | lc_set | hl_set
+      print(f"{len(total)}/{n} = {100*len(total)/n:.1f}%  W={len(w_set)} LC={len(lc_set)} HL={len(hl_set)}")
+      '
+      ```
+      → résultat doit afficher ≥ 30%
 - [ ] Mots highlight = stats chiffrées (priorité 1), verdicts brutaux,
       promesses payoff, cliffhanger, identité-flatterie
 - [ ] Max 1 highlight par shot (clarté visuelle)
