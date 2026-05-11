@@ -3856,6 +3856,17 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self._send_html(html)
             else:
                 self._send_html("<h1>Usage: /ab_test?project=...&folder=...</h1>")
+        elif parsed.path == "/studio":
+            params = parse_qs(parsed.query)
+            project = params.get("project", ["microlearning_youtube"])[0]
+            episode = params.get("episode", [""])[0] or None
+            tab = params.get("tab", ["select"])[0]
+            shot_str = params.get("shot", [""])[0]
+            shot = int(shot_str) if shot_str.isdigit() else None
+            from viewer.pages.studio import generate_studio_page
+            self._send_html(generate_studio_page(project, episode, tab, shot))
+        elif parsed.path == "/api/preview_render":
+            self._handle_preview_render(parse_qs(parsed.query))
         elif parsed.path == "/stock-library":
             from viewer.pages.stock_library import generate_stock_library_page
             self._send_html(generate_stock_library_page())
@@ -4439,6 +4450,33 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self.send_response(400)
                 self.end_headers()
                 self.wfile.write(str(e).encode())
+        elif parsed.path == "/api/genai_request":
+            try:
+                data = json.loads(body)
+                project = data["project"]; episode = data["episode"]
+                shot = int(data["shot"]); prompt = data["prompt"]
+                # Record to a queue file for later pickup by GenAI pipeline
+                queue_path = ROOT / "projects" / project / "segments" / episode / "_genai_queue.json"
+                queue_path.parent.mkdir(parents=True, exist_ok=True)
+                queue = []
+                if queue_path.exists():
+                    try: queue = json.loads(queue_path.read_text())
+                    except: queue = []
+                queue.append({
+                    "shot": shot,
+                    "prompt": prompt,
+                    "requested_at": datetime.now().isoformat(timespec="seconds"),
+                    "status": "pending",
+                })
+                queue_path.write_text(json.dumps(queue, indent=2, ensure_ascii=False))
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": True, "queued": len(queue)}).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode())
         elif parsed.path == "/api/stock_select":
             try:
                 data = json.loads(body)
@@ -4515,6 +4553,119 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         else:
             self.send_response(404)
             self.end_headers()
+
+    def _handle_preview_render(self, params):
+        """Render a quick PNG preview: image + shot subtitle (with orange highlights).
+
+        Used by /studio Select tab when user clicks a tile. Returns a JSON
+        {ok, preview_url} pointing to a cached PNG under workspace/.cache/preview/.
+        """
+        try:
+            project = params.get("project", [""])[0]
+            episode = params.get("episode", [""])[0]
+            shot_id = int(params.get("shot", ["0"])[0])
+            asset_id = int(params.get("asset_id", ["0"])[0])
+            if not project or not episode or not shot_id or not asset_id:
+                raise ValueError("missing required params")
+
+            # Load asset
+            from shared.stock.catalog import db as _stock_db
+            with _stock_db() as conn:
+                row = conn.execute(
+                    "SELECT local_path, file_format FROM assets WHERE id = ?", (asset_id,)
+                ).fetchone()
+                if not row:
+                    raise ValueError(f"asset {asset_id} not found")
+                asset_path = ROOT / row["local_path"]
+                file_format = row["file_format"]
+
+            # Load shot text from script
+            script_path = ROOT / "projects" / project / "scripts" / f"script_{episode}.json"
+            script = json.loads(script_path.read_text(encoding="utf-8"))
+            shot_text = ""
+            for s in script.get("shots", []):
+                if s.get("id") == shot_id or s.get("shot_id") == shot_id:
+                    shot_text = s.get("text_display") or s.get("text", "")
+                    break
+
+            # Render: 1920x1080 white canvas + image scaled to 60% + subtitle below
+            from PIL import Image, ImageDraw, ImageFont
+            cache_dir = ROOT / "workspace" / ".cache" / "preview"
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            preview_path = cache_dir / f"prev_{project}_{episode}_s{shot_id}_a{asset_id}.png"
+
+            W, H = 1920, 1080
+            canvas = Image.new("RGB", (W, H), "white")
+
+            # Rasterize SVG if needed
+            if file_format == "svg":
+                try:
+                    import cairosvg, io as _io
+                    png_data = cairosvg.svg2png(url=str(asset_path), output_width=1000, output_height=1000)
+                    img = Image.open(_io.BytesIO(png_data)).convert("RGBA")
+                except ImportError:
+                    # Fallback: use PIL's limited SVG support (none really) — return error
+                    raise RuntimeError("cairosvg not installed; pip install cairosvg")
+            else:
+                img = Image.open(asset_path).convert("RGBA")
+
+            # Scale image to fit within 1000x600 box, preserve aspect
+            from PIL import ImageOps
+            img_thumb = ImageOps.contain(img, (1000, 600))
+            ix = (W - img_thumb.width) // 2
+            iy = 80
+            # Composite via alpha
+            canvas.paste(img_thumb, (ix, iy), img_thumb if img_thumb.mode == "RGBA" else None)
+
+            # Subtitle below — orange highlights via **bold** markdown
+            try:
+                font = ImageFont.truetype(
+                    str(ROOT / "shared" / "fonts" / "Poppins-Medium.ttf"), 48
+                )
+            except Exception:
+                try:
+                    font = ImageFont.truetype(
+                        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 48
+                    )
+                except Exception:
+                    font = ImageFont.load_default()
+
+            draw = ImageDraw.Draw(canvas)
+            # Parse **bold** as orange spans, normal text in black
+            import re as _re
+            parts = []
+            for m in _re.finditer(r"\*\*([^*]+)\*\*|([^*]+)", shot_text or ""):
+                if m.group(1) is not None:
+                    parts.append(("hl", m.group(1)))
+                elif m.group(2) is not None:
+                    parts.append(("n", m.group(2)))
+
+            # Measure total width to center
+            total_w = 0
+            for kind, t in parts:
+                bbox = draw.textbbox((0, 0), t, font=font)
+                total_w += bbox[2] - bbox[0]
+            x = max(40, (W - total_w) // 2)
+            y = 750
+            for kind, t in parts:
+                color = "#FF6A00" if kind == "hl" else "#222222"
+                draw.text((x, y), t, fill=color, font=font)
+                bbox = draw.textbbox((0, 0), t, font=font)
+                x += bbox[2] - bbox[0]
+
+            canvas.save(preview_path, "PNG", optimize=True)
+            preview_url = "/" + str(preview_path.relative_to(ROOT))
+
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            self.wfile.write(json.dumps({"ok": True, "preview_url": preview_url}).encode())
+        except Exception as e:
+            self.send_response(400)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode())
 
     def _send_html(self, html):
         self.send_response(200)
