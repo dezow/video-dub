@@ -36,20 +36,34 @@ def _run(cmd: list, desc: str = "") -> subprocess.CompletedProcess:
     return r
 
 
+# Verdicts that select a variant (the user picked it as best/usable).
+# `passable` = "acceptable not great" — still selecting per shared/tracking.py.
+_SELECTING_VERDICTS = ("approved", "passable")
+
+
 def _resolve_shot_image(disco, sid: int, line_data: dict):
     """Resolve which image file to use for a shot, honoring the verdict cascade.
 
     Uses AssetDiscovery.get_images(sid) for image discovery (= no glob hardcoded
     here, no path-construction duplication). Verdict cascade:
 
-      1. `selected_image` X if `verdict_X_image == "approved"` AND the version
-         declared in `verdict_X_image_file` (e.g. `_v2.png`) exists on disk.
+      1. `selected_image=X` (X ≠ W) if `verdict_X_image ∈ {approved, passable}`
+         AND the version declared in `verdict_X_image_file` (e.g. `_v2.png`)
+         exists on disk.
       2. Otherwise scan F → E → D → C → B → A; pick the first channel whose
-         verdict is "approved" and whose canonical/versioned file exists.
+         verdict is a selecting verdict and whose canonical/versioned file
+         exists.
       3. Last resort (unreviewed shot): canonical/latest variant for any
          channel that exists, F first.
 
     Returns (Path, channel_letter) or (None, None) if nothing on disk.
+
+    Word-image (W) is intentionally excluded — the assembly's animated path
+    handles W via the scene MP4 rendered by generate_scenes (which detects
+    `selected_image=W` and renders an orange+word scene). If we reach the
+    static-image fallback here AND selected is W, we still skip W and pick
+    the next viable channel ; the W word-image PNG should never be used
+    as a static segment because it lacks the entry animation.
     """
     images = disco.get_images(sid)  # {channel_letter: [ImageAsset, ...]}
 
@@ -60,21 +74,22 @@ def _resolve_shot_image(disco, sid: int, line_data: dict):
             p = ROOT / rel
             if p.exists():
                 return p
-        # Else use AssetDiscovery's first asset for this channel (latest version)
+        # Else use AssetDiscovery's first asset for this channel (latest)
         assets = images.get(channel, [])
-        if assets:
-            p = Path(assets[0].abs_path) if hasattr(assets[0], "abs_path") else Path(assets[0].path)
+        if assets and assets[0].path:
+            p = Path(assets[0].path)
             return p if p.exists() else None
         return None
 
     sel = line_data.get("selected_image")
-    if sel and line_data.get(f"verdict_{sel}_image") == "approved":
+    if (sel and sel != "W"
+            and line_data.get(f"verdict_{sel}_image") in _SELECTING_VERDICTS):
         f = _approved_file_for(sel)
         if f:
             return f, sel
 
     for ch in "FEDCBA":
-        if line_data.get(f"verdict_{ch}_image") == "approved":
+        if line_data.get(f"verdict_{ch}_image") in _SELECTING_VERDICTS:
             f = _approved_file_for(ch)
             if f:
                 return f, ch
@@ -292,7 +307,15 @@ def assemble(
     # ── 5. Concat all segments ──
     print(f"[assemble] Concatenating {len(segment_paths)} segments...")
     concat_list = tmp_dir / "concat.txt"
-    concat_list.write_text("\n".join(f"file '{p.resolve()}'" for p in segment_paths))
+    # ffmpeg concat demuxer : single-quoted paths. Internal `'` must be
+    # escaped as `'\''` (close quote, escaped quote, reopen quote). Any
+    # other character is literal. T11 fix 2026-05-11 — previously assumed
+    # no quotes in paths ; a project path with `'` would break concat.
+    def _ffmpeg_escape(path: str) -> str:
+        return path.replace("'", r"'\''")
+    concat_list.write_text("\n".join(
+        f"file '{_ffmpeg_escape(str(p.resolve()))}'" for p in segment_paths
+    ))
     video_only = tmp_dir / "video_only.mp4"
     _run(
         [

@@ -256,22 +256,39 @@ def _match_shots_to_words(shots: list[dict], words: list[dict]) -> list[ShotTimi
         shot_first_wi.append(resolved[first_k])
         shot_n_matched.append(sum(1 for k in my_indices if script_to_whisper[k] >= 0))
 
+    # End-time strategy (single source of truth, no double assignment).
+    # See refactor notes (T3 2026-05-11) :
+    #   - Aligned next shot → use next.first_word.start (clean boundary).
+    #   - Unaligned next shot → use end of the last word in this shot's
+    #     range (.end, never .start — `.start` collapses to start_time when
+    #     wi_end == wi_start, producing zero-duration shots that
+    #     `_redistribute_unreliable` then has to paper over).
+    #   - Floor : if math still collapses (single-word shot with adjacent
+    #     unaligned next), force minimum 0.01s duration to keep the
+    #     shot present in the timeline rather than zero-len.
     for i, shot in enumerate(shots):
         wi_start = shot_first_wi[i]
         if i + 1 < len(shots):
-            wi_end = max(wi_start, shot_first_wi[i + 1] - 1)
-            end_time = (
-                round(words[wi_end]["end"], 3)
-                if shot_first_aligned[i + 1]
-                else round(words[wi_end]["start"], 3)
-            )
             if shot_first_aligned[i + 1]:
+                # Next shot's first matched word marks our clean boundary.
                 end_time = round(words[shot_first_wi[i + 1]]["start"], 3)
+            else:
+                # Next shot unaligned : fall back to .end of last word in
+                # our shot's range. `.start` here is wrong because it
+                # equals start_time when wi_end == wi_start.
+                wi_end = max(wi_start, shot_first_wi[i + 1] - 1)
+                end_time = round(words[wi_end]["end"], 3)
         else:
-            wi_end = max(wi_start, total_words - 1)
-            end_time = round(words[wi_end]["end"], 3)
+            end_time = round(words[total_words - 1]["end"], 3)
 
         start_time = round(words[wi_start]["start"], 3)
+        # Zero-duration guard : force at least 10 ms so downstream
+        # consumers (scene renderer, ffmpeg) never see end == start.
+        if end_time <= start_time:
+            end_time = round(words[min(wi_start, total_words - 1)]["end"], 3)
+            if end_time <= start_time:
+                end_time = round(start_time + 0.01, 3)
+
         timings.append(
             ShotTiming(
                 id=shot["id"],
@@ -552,63 +569,84 @@ def segment_narration_chunked(
     all_timings = []
     cumulative_offset = 0.0
 
-    for chunk_idx, (chunk_file, (shot_start, shot_end)) in enumerate(zip(chunk_files, ranges)):
-        chunk_shots = shots[shot_start:shot_end]
+    # PID-keyed tmp file so two concurrent runs (different processes on
+    # the same voice/episode) never overwrite each other's trimmed WAV
+    # mid-transcribe. T9 fix 2026-05-11. The collision was a pure race
+    # window (file written → Whisper read) so it surfaced rarely, but
+    # could silently corrupt timings if it hit.
+    # Same-process threading is NOT safe (same PID, same filename) —
+    # callers must serialize or use multiprocessing.
+    import os as _os
+    tmp_path = chunk_dir / f"_tmp_trimmed_{voice_name}_pid{_os.getpid()}.wav"
 
-        # Read chunk, trim, write temp for Whisper
-        data, sr = sf.read(str(chunk_file))
-        if trim_method == "adaptive":
-            lead = adaptive_lead_first_s if chunk_idx == 0 else adaptive_lead_other_s
-            trimmed_data, _applied = trim_to_speech_onset(
-                data, sr,
-                target_lead_s=lead,
-                max_trim_s=adaptive_max_trim_s,
-                silence_thresh_db=adaptive_thresh_db,
-            )
-        else:
-            trim_samples = int(trim_s * sr)
-            trimmed_data = data[trim_samples:]
-        trimmed_duration = len(trimmed_data) / sr
+    try:
+        for chunk_idx, (chunk_file, (shot_start, shot_end)) in enumerate(
+            zip(chunk_files, ranges)
+        ):
+            chunk_shots = shots[shot_start:shot_end]
 
-        tmp_path = chunk_dir / f"_tmp_trimmed_{voice_name}.wav"
-        sf.write(str(tmp_path), trimmed_data, sr)
-
-        # Transcribe trimmed chunk with Whisper
-        segments_iter, _info = _model.transcribe(
-            str(tmp_path),
-            language=language,
-            word_timestamps=True,
-            vad_filter=False,
-            beam_size=5,
-        )
-        words = []
-        for seg in segments_iter:
-            for w in seg.words:
-                words.append(
-                    {"word": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)}
+            # Read chunk, trim, write temp for Whisper
+            data, sr = sf.read(str(chunk_file))
+            if trim_method == "adaptive":
+                lead = (adaptive_lead_first_s if chunk_idx == 0
+                        else adaptive_lead_other_s)
+                trimmed_data, _applied = trim_to_speech_onset(
+                    data, sr,
+                    target_lead_s=lead,
+                    max_trim_s=adaptive_max_trim_s,
+                    silence_thresh_db=adaptive_thresh_db,
                 )
+            else:
+                trim_samples = int(trim_s * sr)
+                trimmed_data = data[trim_samples:]
+            trimmed_duration = len(trimmed_data) / sr
 
-        # Match shots to words using proportional budget (robust, no cascade)
-        chunk_timings = _match_shots_to_words(chunk_shots, words)
+            sf.write(str(tmp_path), trimmed_data, sr)
 
-        # Apply cumulative offset for global timestamps
-        for t in chunk_timings:
-            t.start = round(t.start + cumulative_offset, 3)
-            t.end = round(t.end + cumulative_offset, 3)
+            # Transcribe trimmed chunk with Whisper
+            segments_iter, _info = _model.transcribe(
+                str(tmp_path),
+                language=language,
+                word_timestamps=True,
+                vad_filter=False,
+                beam_size=5,
+            )
+            words = []
+            for seg in segments_iter:
+                for w in seg.words:
+                    words.append(
+                        {"word": w.word.strip(),
+                         "start": round(w.start, 3),
+                         "end": round(w.end, 3)}
+                    )
 
-        print(
-            f"    Chunk {chunk_idx + 1}/{n_chunks}: shots {shot_start + 1}-{shot_end}, "
-            f"{len(chunk_shots)} shots, {trimmed_duration:.1f}s, offset={cumulative_offset:.1f}s",
-            flush=True,
-        )
+            # Match shots to words using proportional budget (robust, no cascade)
+            chunk_timings = _match_shots_to_words(chunk_shots, words)
 
-        all_timings.extend(chunk_timings)
-        cumulative_offset += trimmed_duration
+            # Apply cumulative offset for global timestamps
+            for t in chunk_timings:
+                t.start = round(t.start + cumulative_offset, 3)
+                t.end = round(t.end + cumulative_offset, 3)
 
-    # Clean up temp file
-    tmp_path = chunk_dir / f"_tmp_trimmed_{voice_name}.wav"
-    if tmp_path.exists():
-        tmp_path.unlink()
+            print(
+                f"    Chunk {chunk_idx + 1}/{n_chunks}: "
+                f"shots {shot_start + 1}-{shot_end}, "
+                f"{len(chunk_shots)} shots, {trimmed_duration:.1f}s, "
+                f"offset={cumulative_offset:.1f}s",
+                flush=True,
+            )
+
+            all_timings.extend(chunk_timings)
+            cumulative_offset += trimmed_duration
+    finally:
+        # Always clean up the PID-keyed tmp WAV, even if Whisper raised
+        # mid-loop. Otherwise a transcribe crash leaves a multi-MB file
+        # in chunk_dir for every interrupted run. T9 fix 2026-05-11.
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass  # cleanup failure is non-fatal — file lingers, that's it
 
     # Redistribute unreliable runs across reliable anchors using global
     # timestamps (after cumulative offset). audio_end = total trimmed duration.

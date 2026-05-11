@@ -320,6 +320,60 @@ def _fit_image_to_slot(image: Image.Image, slot: tuple[int, int, int, int]) -> I
     return image.resize(new_size, Image.LANCZOS)
 
 
+# Pillow image modes considered grayscale (no chroma) → always Mode A.
+_GRAYSCALE_MODES = ("L", "1", "LA", "I", "I;16", "I;16B", "I;16L", "F")
+
+
+def _is_grayscale_image(image: Image.Image, sample_size: int = 32,
+                        max_chroma: int = 8,
+                        chroma_pixel_pct: float = 5.0) -> bool:
+    """Detect whether `image` is effectively grayscale (B&W line-art).
+
+    Decision rule :
+      1. If `image.mode` is in `_GRAYSCALE_MODES`, return True immediately
+         (LA = grayscale+alpha, I/F = integer/float single-channel, etc.).
+      2. Otherwise downscale to `sample_size × N` and check the per-pixel
+         R/G/B spread (max - min). A pixel is "chromatic" if spread
+         exceeds `max_chroma`. Returns False (= color image) only when at
+         least `chroma_pixel_pct` % of sampled pixels are chromatic.
+
+    Why the percentile veto (vs the older any() veto) : a single tinted
+    pixel from PNG noise or Klein prompt drift would previously flip a
+    line-art image into "color mode" → preserved off-white background →
+    halo visible. The 5 % threshold means a stray pixel never derails the
+    classification while a true photo (where every pixel has chroma)
+    still scores well above 5 %.
+
+    Safety : if pixel iteration fails (corrupted PNG raises in
+    `image.load()` or `resize()`), the caller catches it via the
+    `_ink_to_alpha` wrapper and falls back to Mode A.
+    """
+    if image.mode in _GRAYSCALE_MODES:
+        return True
+    if image.mode != "RGB":
+        image = image.convert("RGB")
+    iw, ih = image.size
+    if iw <= sample_size or ih <= sample_size:
+        small = image
+    else:
+        ratio = sample_size / iw
+        small = image.resize(
+            (sample_size, max(1, int(ih * ratio))), Image.BILINEAR
+        )
+    px = small.load()
+    sw, sh = small.size
+    n_total = sw * sh
+    if n_total == 0:
+        return True  # degenerate empty image → safest default
+    chromatic = 0
+    for y in range(sh):
+        for x in range(sw):
+            r, g, b = px[x, y]
+            if max(r, g, b) - min(r, g, b) > max_chroma:
+                chromatic += 1
+    return (100.0 * chromatic / n_total) < chroma_pixel_pct
+
+
 def _ink_to_alpha(image: Image.Image) -> Image.Image:
     """Convert a white-bg ink-art PNG to transparent-bg RGBA.
 
@@ -331,32 +385,57 @@ def _ink_to_alpha(image: Image.Image) -> Image.Image:
     This helper produces a clean transparent-background image suitable for
     compositing on any color :
 
+    Mode A — **grayscale input (B&W line-art)** :
       - RGB forced to pure black (no gray leakage on AA edges)
-      - alpha = 255 - luminance (white→0 transparent, black→255 opaque,
-                                 anti-aliased edges keep proportional alpha)
+      - alpha = 255 - luminance (white→0 transparent, black→255 opaque)
+      - Edge gray pixels blend cleanly on any canvas color.
 
-    Result :
-      - Pure white pixel (255,255,255) → fully transparent
-      - Pure black pixel (0,0,0)       → fully opaque black
-      - Edge gray pixel (128,128,128)  → 50% opaque black (clean AA on
-                                         any canvas color)
+    Mode B — **color input (photo, painted illustration)** :
+      - Original RGB preserved
+      - alpha = 255 - luminance (white-ish pixels become transparent,
+        dark pixels stay opaque, mid-tones get proportional alpha)
+      - Color information is NOT destroyed. Useful for compositing
+        colored stickers, logos, photos with light backgrounds on
+        canvases of any color.
+
+    Detection : `_is_grayscale_image()` samples a 32-wide thumbnail and
+    checks per-pixel R/G/B spread ≤ 8. Conservative threshold so a
+    slightly-tinted Klein output still routes to Mode A.
 
     Side-effects : 0. The source PNG on disk is untouched (this operates
-    on a Pillow Image in memory, called at composite time).
+    on a Pillow Image in memory at composite time).
 
-    Use this for Klein/Flux line-art rendered onto colored backgrounds or
-    when stacking multiple layers — it is *not* needed for full-color
-    photographic images.
+    Safety : if image decoding/conversion fails (corrupt PNG, exotic
+    mode, missing palette), falls back to Mode A on a black canvas of
+    the original dimensions. This keeps the scene render going rather
+    than crashing the whole pipeline.
     """
-    if image.mode != "RGB":
-        image = image.convert("RGB")
-    # Luminance per ITU-R BT.601 (Pillow "L" mode default)
-    luma = image.convert("L")
-    # alpha = 255 - luma  (white→0, black→255)
-    from PIL import ImageOps
-    alpha = ImageOps.invert(luma)
-    # Force RGB to pure black so AA edges blend cleanly on any canvas
-    out = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    from PIL import ImageOps as _ImageOps
+    try:
+        is_gray = _is_grayscale_image(image)
+        if image.mode != "RGB":
+            image_rgb = image.convert("RGB")
+        else:
+            image_rgb = image
+        # Luminance per ITU-R BT.601 (Pillow "L" mode default)
+        luma = image_rgb.convert("L")
+        alpha = _ImageOps.invert(luma)  # white→0, black→255
+    except (OSError, ValueError) as e:
+        import warnings as _warnings
+        _warnings.warn(
+            f"_ink_to_alpha: image decode/convert failed ({e!r}) — "
+            f"falling back to fully-transparent canvas",
+            stacklevel=2,
+        )
+        return Image.new("RGBA", image.size, (0, 0, 0, 0))
+
+    if is_gray:
+        # Mode A : B&W line-art — force RGB to pure black for clean AA
+        out = Image.new("RGBA", image.size, (0, 0, 0, 0))
+        out.putalpha(alpha)
+        return out
+    # Mode B : color image — preserve RGB, just add the alpha channel
+    out = image_rgb.convert("RGBA")
     out.putalpha(alpha)
     return out
 

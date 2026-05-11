@@ -153,34 +153,58 @@ def get_selected_variant(tracking: dict, episode: str, line: int, asset_type: st
 def get_completion(tracking: dict, episode: str) -> dict:
     """Calculate completion stats for an episode.
 
-    Returns: {"total_lines": N, "approved": N, "rejected": N, "pending": N, "pct": float}
+    Returns dict with keys :
+      - total_lines : total lines in episode
+      - approved    : lines with at least one verdict_X == "approved"
+      - passable    : lines with no "approved" but at least one "passable"
+      - selected    : approved + passable (user has picked SOMETHING)
+      - rejected_all: lines where every set verdict_X is "rejected" (need regen)
+      - pending     : remaining (unreviewed)
+      - pct         : 100 * selected / total_lines
+
+    Note : verdict_*_timestamp keys are excluded from the verdict scan
+    (they end in _timestamp, but their values are ISO strings that would
+    fail value matches anyway — explicit suffix filter for clarity).
+    Empty line_data (no verdicts at all) → counted as "pending".
     """
     ep = tracking.get("episodes", {}).get(episode, {})
     lines = ep.get("lines", {})
 
     total = len(lines) if lines else 0
     approved = 0
+    passable = 0
     rejected_all = 0
 
+    def _is_verdict_key(k: str) -> bool:
+        # Verdict keys look like 'verdict_F_image' / 'verdict_F_video'.
+        # We exclude 'verdict_F_image_timestamp' / 'verdict_F_image_file'
+        # (metadata, not verdict values).
+        if not k.startswith("verdict_"):
+            return False
+        return k.endswith("_image") or k.endswith("_video")
+
     for line_key, line_data in lines.items():
-        has_approved = any(
-            v == "approved" for k, v in line_data.items() if k.startswith("verdict_")
-        )
-        all_rejected = all(
-            v == "rejected" for k, v in line_data.items() if k.startswith("verdict_") and v
-        ) and any(k.startswith("verdict_") for k in line_data)
-
-        if has_approved:
+        verdict_values = [v for k, v in line_data.items()
+                          if _is_verdict_key(k) and v]
+        if not verdict_values:
+            continue  # pending (no verdicts at all)
+        if "approved" in verdict_values:
             approved += 1
-        elif all_rejected:
+        elif "passable" in verdict_values:
+            passable += 1
+        elif all(v == "rejected" for v in verdict_values):
             rejected_all += 1
+        # else : mix of unknown verdict strings → treat as pending
 
-    pending = total - approved - rejected_all
-    pct = round(approved / total * 100, 1) if total > 0 else 0
+    selected = approved + passable
+    pending = total - selected - rejected_all
+    pct = round(selected / total * 100, 1) if total > 0 else 0
 
     return {
         "total_lines": total,
         "approved": approved,
+        "passable": passable,
+        "selected": selected,
         "rejected_all": rejected_all,
         "pending": pending,
         "pct": pct,

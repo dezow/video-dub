@@ -75,16 +75,51 @@ class Voice:
 # ── Version sorting ──────────────────────────────────────────────────
 
 
+# Sentinel marking a tracking.json that failed to parse — used as cache
+# value so we don't re-attempt the read + spam warnings on every
+# `get_images()` call after the first failure. Distinct from `None`
+# (which means "not yet attempted") and from a real `dict` (success).
+_TRACKING_CACHE_ERROR = object()
+
+
 def _version_sort_key(version_str: str) -> tuple:
-    """Sort versions: v9c > v9 > v8c > v8 > ... > v1 > hdc > hd > ''"""
+    """Sort versions deterministically (high to low).
+
+    Recognized formats (high → low) :
+      - v9c > v9 > v8c > v8 > ... > v1
+        (`c` suffix = "clean", promoted within the same numeric version)
+      - hdc > hd
+        (legacy high-def variants)
+      - seed-based versions (`s42`, `s100`) — sorted by seed value desc
+      - free-text versions (e.g. `free`, `v0`, ``) — sorted alphabetically
+
+    Returns a tuple `(group_priority, sub_priority, tiebreaker)` :
+      group_priority : 4 = v-numbered, 3 = hd, 2 = seed, 1 = anything else
+      sub_priority   : numeric part (negative for `else` so empty < 'a')
+      tiebreaker     : 1 if `c` suffix, 0 otherwise (or 0 for non-v).
+
+    T10 fix 2026-05-11 : the previous version returned (-2, 0) for any
+    non-matching string, so `'s42'`, `''`, `'free'` all tied — Python's
+    stable sort preserved insertion order which is brittle. The new
+    grouping gives deterministic strict ordering for every input.
+    """
+    # Intentionally NOT anchored — `v1_clean` etc. are treated as v1 (group
+    # priority 4) to preserve backward compat with legacy production files.
+    # Future formats should pick names like `v1c` or use the seed group.
     m = re.match(r"v(\d+)(c?)", version_str)
     if m:
-        return (int(m.group(1)), 1 if m.group(2) == "c" else 0)
+        return (4, int(m.group(1)), 1 if m.group(2) == "c" else 0)
     if version_str == "hdc":
-        return (-1, 1)
+        return (3, 0, 1)
     if version_str == "hd":
-        return (-1, 0)
-    return (-2, 0)
+        return (3, 0, 0)
+    m_seed = re.match(r"s(\d+)", version_str)
+    if m_seed:
+        return (2, int(m_seed.group(1)), 0)
+    # Free-text fallback : alphabetical (negative codepoint of first char
+    # for descending compatibility — empty string sorts lowest in its
+    # group, longer strings tie-break by length).
+    return (1, ord(version_str[0]) if version_str else -1, len(version_str))
 
 
 # ── Main discovery class ────────────────────────────────────────────
@@ -116,6 +151,14 @@ class AssetDiscovery:
 
         # Cache
         self._shots = None
+        # Lazy caches : populated on first access by the relevant method.
+        # T12 fix 2026-05-11 — previously relied on hasattr() probes which
+        # made the type-checker complain and obscured the cache lifetime.
+        # `None` means "not yet built". `_TRACKING_CACHE_ERROR` is the
+        # typed sentinel set by `_discover_episode_images` to skip
+        # re-parsing a known-corrupt tracking.json after the first warn.
+        self._audio_cache: dict | None = None
+        self._tracking_cache: dict | None | object = None
 
     def _find_script(self) -> dict:
         """Find and load script JSON, checking multiple locations."""
@@ -408,12 +451,23 @@ class AssetDiscovery:
                 ]
 
             # Legacy B/C: optionB_seeds and optionC_poses dirs
+            # T7 fix : use scene_id (1-based from shot.scene_id) not idx+1.
+            # When a scene contains multiple dialogue lines, all lines share
+            # the same scene_id. Previously `idx + 1` advanced per line and
+            # silently skipped the B/C variants of lines 2, 3... of a scene.
+            #
+            # Defensive fallback : some legacy scripts use `id` instead of
+            # `scene_id` → script_schema.normalize_script returns Shot with
+            # scene_id=0 (default). In that case fall back to `idx + 1` to
+            # preserve historical behavior — at worst we get the OLD bug
+            # back, never a silent zero-hit glob (`scene_00*.png`).
+            scene_for_glob = scene_id if scene_id > 0 else (idx + 1)
             ep_match = re.match(r"(s\d+e\d+)", self.script_name)
             base_ep = ep_match.group(1) if ep_match else self.script_name
             for var_letter, dir_suffix in [("B", "optionB_seeds"), ("C", "optionC_poses")]:
                 var_dir = self.pdir / "segments" / f"{base_ep}_{dir_suffix}"
                 if var_dir.exists():
-                    for img in sorted(var_dir.glob(f"scene_{idx + 1:02d}*.png")):
+                    for img in sorted(var_dir.glob(f"scene_{scene_for_glob:02d}*.png")):
                         if var_letter not in result:
                             result[var_letter] = []
                         result[var_letter].append(
@@ -424,34 +478,94 @@ class AssetDiscovery:
                             )
                         )
 
-        # Canal F: check tracking for assigned free images
-        try:
-            import json as _json
+        # Canal F: check tracking for assigned free images.
+        # Errors are narrow-scoped + logged via warnings rather than
+        # swallowed silently (T8 fix 2026-05-11).
+        #
+        # Warnings dedup : we cache the parse failure per tracking_path on
+        # the AssetDiscovery instance so repeat `get_images()` calls (one
+        # per shot in a 100-shot episode) don't emit 100 identical warnings.
+        # Path traversal guard : `assigned_free_image` MUST resolve inside
+        # ROOT — an absolute or `..`-bearing path is rejected (a malformed
+        # tracking.json that pointed at /etc/passwd would currently work
+        # because pathlib.Path("/abs") absorbs the rhs in `ROOT / "/abs"`).
+        import json as _json
+        import warnings as _warnings
 
-            tracking_path = self.pdir / "tracking.json"
-            if tracking_path.exists():
-                _trk = _json.loads(tracking_path.read_text(encoding="utf-8"))
-                _ep_match = re.match(r"(s\d+e\d+)", self.script_name)
-                _ep_key = _ep_match.group(1) if _ep_match else self.script_name
-                _line_data = (
-                    _trk.get("episodes", {}).get(_ep_key, {}).get("lines", {}).get(str(idx), {})
+        tracking_path = self.pdir / "tracking.json"
+        if not tracking_path.exists():
+            return result
+
+        # Use instance-level cache so we parse tracking.json once per
+        # AssetDiscovery instance and dedup warnings per failing path.
+        # Cache values : None (not yet attempted), _TRACKING_CACHE_ERROR
+        # sentinel (parse failed, skip), or the parsed dict.
+        if self._tracking_cache is None:
+            try:
+                self._tracking_cache = _json.loads(
+                    tracking_path.read_text(encoding="utf-8")
                 )
-                assigned = _line_data.get("assigned_free_image", "")
-                if assigned:
-                    assigned_path = ROOT / assigned
-                    if assigned_path.exists():
-                        if "F" not in result:
-                            result["F"] = []
-                        result["F"].append(
+            except (_json.JSONDecodeError, OSError, UnicodeDecodeError) as e:
+                _warnings.warn(
+                    f"asset_discovery: tracking.json read failed for "
+                    f"{tracking_path} : {e!r} — channel F free-image "
+                    "lookup skipped for the rest of this run",
+                    stacklevel=3,
+                )
+                self._tracking_cache = _TRACKING_CACHE_ERROR
+
+        if self._tracking_cache is _TRACKING_CACHE_ERROR:
+            return result
+
+        try:
+            _ep_match = re.match(r"(s\d+e\d+)", self.script_name)
+            _ep_key = _ep_match.group(1) if _ep_match else self.script_name
+            _line_data = (
+                self._tracking_cache.get("episodes", {}).get(_ep_key, {})
+                .get("lines", {}).get(str(idx), {})
+            )
+            assigned = _line_data.get("assigned_free_image", "")
+            if assigned:
+                # Path traversal guard : reject absolute paths and `..`
+                # escapes. `ROOT / "/etc/passwd"` would silently return
+                # /etc/passwd via pathlib semantics — must resolve and
+                # check containment.
+                try:
+                    candidate = (ROOT / assigned).resolve()
+                    if not candidate.is_relative_to(ROOT.resolve()):
+                        _warnings.warn(
+                            f"asset_discovery: assigned_free_image "
+                            f"escapes ROOT ({assigned!r}) — rejected",
+                            stacklevel=3,
+                        )
+                    elif candidate.exists():
+                        result.setdefault("F", []).append(
                             ImageAsset(
-                                path=assigned_path,
+                                path=candidate,
                                 rel=assigned,
                                 variant="F",
                                 version="free",
                             )
                         )
-        except Exception:
-            pass
+                    else:
+                        _warnings.warn(
+                            f"asset_discovery: assigned_free_image points "
+                            f"to missing file {assigned!r} for line {idx} "
+                            f"of {self.script_name}",
+                            stacklevel=3,
+                        )
+                except (OSError, ValueError) as e:
+                    _warnings.warn(
+                        f"asset_discovery: assigned_free_image path "
+                        f"resolution failed for {assigned!r}: {e!r}",
+                        stacklevel=3,
+                    )
+        except (KeyError, TypeError, AttributeError) as e:
+            _warnings.warn(
+                f"asset_discovery: malformed tracking entry for "
+                f"{self.script_name} line {idx}: {e!r}",
+                stacklevel=3,
+            )
 
         return result
 
@@ -534,8 +648,12 @@ class AssetDiscovery:
 
         Returns dict: {(shot_id, voice_name) -> Path}
         Keeps the latest versioned file per (shot, voice) pair.
+
+        Cache lifetime : one build per AssetDiscovery instance. Repeat
+        callers get the cached dict. To force a rebuild (e.g. after
+        external file generation), discard the instance.
         """
-        if hasattr(self, "_audio_cache"):
+        if self._audio_cache is not None:
             return self._audio_cache
         import re
 

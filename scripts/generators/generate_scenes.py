@@ -32,7 +32,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
+from shared.asset_discovery import AssetDiscovery
 from shared.scene_renderer import SceneSpec, render_scene
+
+PROJECT_ID = "microlearning_youtube"
+# Verdicts that select a variant (the user picked it as best/usable).
+# `passable` = "acceptable not great" — still selecting (per shared/tracking.py).
+_SELECTING_VERDICTS = ("approved", "passable")
 
 
 def _strip_trailing_period_for_subtitle(text: str) -> str:
@@ -102,19 +108,65 @@ DEFAULT_TRANSITION_CYCLE = [
 ]
 
 
-def _pick_image(seg_dir: Path, shot_id: int) -> Path | None:
+def _pick_image(disco: AssetDiscovery, shot_id: int,
+                line_data: dict) -> Path | None:
     """Find the best available image variant for this shot.
-    Priority : approved channel from tracking → F → E → D → A → B → C.
-    For now we just take F (most common) and fallback to E.
+
+    Verdict cascade (mirrors assemble_microlearning._resolve_shot_image so
+    scenes and assembly agree on the same source image) :
+
+      1. `selected_image=X` + `verdict_X_image ∈ {approved, passable}` →
+         honor `verdict_X_image_file` if pinned (versioned PNG), else the
+         latest X-channel asset from AssetDiscovery.
+      2. Scan F→E→D→C→B→A, pick the first channel whose verdict is a
+         selecting verdict and whose canonical/versioned file exists.
+      3. Last resort (unreviewed shot) : latest variant for any channel
+         that exists, F first.
+
+    Returns the absolute path to the chosen PNG, or None if no image
+    exists for this shot (caller should `skip` then).
+
+    Note : W (word-image) is handled upstream by
+    `_selected_word_image_for_shot()` → SceneSpec.word_image_text, so
+    this function never returns a W path even if `selected_image="W"`.
+
+    `passable` is treated as a selecting verdict because
+    `shared.tracking.update_verdict` writes it whenever the user marks a
+    shot "passable" (acceptable not great) — same selecting semantics as
+    "approved" except for the UI badge.
     """
-    for channel in ("F", "E", "D", "A", "B", "C"):
-        for f in seg_dir.glob(f"shot_{shot_id:02d}_flux_{channel}*.png"):
-            if "v2" not in f.stem and "_z" not in f.stem:
+    images = disco.get_images(shot_id)  # {channel_letter: [ImageAsset, ...]}
+
+    def _approved_file_for(channel: str) -> Path | None:
+        # Honor the verdict's pinned file (e.g. `_v2.png`) if specified
+        rel = line_data.get(f"verdict_{channel}_image_file") or ""
+        if rel:
+            p = ROOT / rel
+            if p.exists():
+                return p
+        assets = images.get(channel, [])
+        if assets and assets[0].path:
+            p = Path(assets[0].path)
+            return p if p.exists() else None
+        return None
+
+    sel = line_data.get("selected_image")
+    if (sel and sel != "W"
+            and line_data.get(f"verdict_{sel}_image") in _SELECTING_VERDICTS):
+        f = _approved_file_for(sel)
+        if f:
+            return f
+
+    for ch in "FEDCBA":
+        if line_data.get(f"verdict_{ch}_image") in _SELECTING_VERDICTS:
+            f = _approved_file_for(ch)
+            if f:
                 return f
-        # Match without underscore suffix
-        candidate = seg_dir / f"shot_{shot_id:02d}_flux_{channel}.png"
-        if candidate.exists():
-            return candidate
+
+    for ch in "FEDCBA":
+        f = _approved_file_for(ch)
+        if f:
+            return f
     return None
 
 
@@ -232,6 +284,22 @@ def main() -> int:
     script = json.loads(script_path.read_text())
     shots = script.get("shots", [])
 
+    # AssetDiscovery + tracking are loaded once and reused per shot in
+    # `_pick_image()` so the verdict cascade honors `selected_image=X` and
+    # `verdict_X_image_file=...` per shot (T1 fix 2026-05-11).
+    disco = AssetDiscovery(PROJECT_ID, args.episode)
+    tracking_path = ROOT / "projects" / PROJECT_ID / "tracking.json"
+    tracking = {}
+    if tracking_path.exists():
+        try:
+            tracking = json.loads(tracking_path.read_text())
+        except Exception as e:
+            print(f"  ⚠ tracking.json parse error: {e} — proceeding without verdicts")
+    ep_lines = tracking.get("episodes", {}).get(args.episode, {}).get("lines", {})
+    # Surface the staleness moment so a regen launched while user edits
+    # verdicts in the viewer doesn't silently miss them.
+    print(f"Tracking : {len(ep_lines)} lines snapshotted from {tracking_path}")
+
     # Filter shots
     if args.shots:
         wanted = {int(x) for x in args.shots.split(",")}
@@ -265,11 +333,12 @@ def main() -> int:
         word_image_text = (
             word_image_overrides.get(sid)
             or shot.get("word_image_text")
-            or _selected_word_image_for_shot("microlearning_youtube", args.episode, sid)
+            or _selected_word_image_for_shot(PROJECT_ID, args.episode, sid)
         )
         img_path = None
         if not word_image_text:
-            img_path = _pick_image(seg_dir, sid)
+            line_data = ep_lines.get(str(sid - 1), {})
+            img_path = _pick_image(disco, sid, line_data)
             if not img_path:
                 print(f"  ⚠ shot {sid}: no image found, skipping")
                 continue
