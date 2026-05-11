@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -228,6 +229,28 @@ _SCRIPT_CSS = """
   border-bottom: 1px solid #2a2a2a; font-size: 13px;
 }
 .script-stats .stat strong { color: #FF6A00; }
+
+.da-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  padding: 16px 24px; background: #0f0f12; border-bottom: 1px solid #2a2a2a;
+}
+.da-card {
+  background: #1a1a1c; border: 1px solid #2a2a2a; border-radius: 8px;
+  padding: 14px;
+}
+.da-card h4 {
+  font-size: 12px; font-weight: 700; color: #FF6A00;
+  text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px;
+}
+.da-score { font-size: 28px; font-weight: 700; color: #FF6A00; }
+.bias-row {
+  display: grid; grid-template-columns: 90px 1fr 30px; gap: 8px;
+  align-items: center; margin-bottom: 4px; font-size: 11px;
+}
+.bias-name { color: #ccc; }
+.bias-bar { background: #0a0a0c; height: 8px; border-radius: 4px; overflow: hidden; }
+.bias-fill { height: 100%; transition: width .2s; }
+.bias-count { color: #888; font-weight: 600; text-align: right; }
 """
 
 
@@ -239,11 +262,96 @@ def _render_text_with_highlights(text: str) -> str:
     return re.sub(r"\*\*([^*]+)\*\*", repl, _esc(text))
 
 
+_COGNITIVE_BIAS_PATTERNS = {
+    "negativity": re.compile(r"\b(perdre|risque|danger|erreur|piège|fail|échec|sans|jamais|0|zéro|brule|brûle|gâche|gâcher|fini|grillé|cassé)\b", re.IGNORECASE),
+    "authority":  re.compile(r"\b(Harvard|Stanford|MIT|Berkeley|Yale|Princeton|Oxford|Cambridge|étude|recherche|chercheur|prof|docteur|psy|expert|NASA|neurosci|Huberman|Kahneman)\b", re.IGNORECASE),
+    "anchoring":  re.compile(r"\b\d+\s?(%|secondes?|min|minutes?|heures?|jours?|fois|x)\b", re.IGNORECASE),
+    "completeness": re.compile(r"\b(tout|toujours|jamais|partout|100\s?%|complet|complète|entièrement)\b", re.IGNORECASE),
+    "scarcity":   re.compile(r"\b(seul|unique|rare|exclusiv|juste|seulement|aujourd'?hui|maintenant|dans \d+ jour)\b", re.IGNORECASE),
+    "reciprocity":re.compile(r"\b(gratuit|cadeau|offre|reçois|partage|donne|aide)\b", re.IGNORECASE),
+    "curiosity":  re.compile(r"\b(secret|voici|découvrir|c'est pourquoi|la raison|truc|hack|astuce)\b", re.IGNORECASE),
+    "social_proof": re.compile(r"\b(millions?|milliers?|tout le monde|chacun|on est|gens|personnes|utilisateurs)\b", re.IGNORECASE),
+}
+
+
+def _analyze_script(shots: list[dict]) -> dict:
+    """Return a DA-quality dashboard for the script."""
+    n = len(shots) or 1
+    text_all = " ".join((s.get("text") or "") for s in shots)
+
+    # Cognitive biases : count shots that contain at least one match
+    bias_counts: dict[str, int] = {}
+    for name, pat in _COGNITIVE_BIAS_PATTERNS.items():
+        bias_counts[name] = sum(1 for s in shots if pat.search(s.get("text") or ""))
+
+    # Hook quality (first 5 shots)
+    hook_shots = shots[:5]
+    hook_text = " ".join((s.get("text") or "") for s in hook_shots)
+    hook_has_stat = bool(re.search(r"\d+\s?(%|secondes?|min|fois|x)", hook_text, re.IGNORECASE))
+    hook_has_question = "?" in hook_text
+    hook_has_tu = re.search(r"\btu\b", hook_text, re.IGNORECASE) is not None
+    hook_has_anchor = bool(_COGNITIVE_BIAS_PATTERNS["anchoring"].search(hook_text))
+    hook_has_curiosity = bool(_COGNITIVE_BIAS_PATTERNS["curiosity"].search(hook_text))
+    hook_score = sum([hook_has_stat, hook_has_question, hook_has_tu, hook_has_anchor, hook_has_curiosity])
+
+    # Rhythm : highlights density + avg word count per shot
+    word_counts = [len((s.get("text") or "").split()) for s in shots]
+    avg_words = sum(word_counts) / max(1, len(word_counts))
+    hl_count = sum(1 for s in shots if "**" in (s.get("text_display") or ""))
+    hl_pct = 100 * hl_count / n
+
+    # Virality score (heuristic 0-100)
+    bias_pct = 100 * sum(1 for c in bias_counts.values() if c >= 3) / max(1, len(bias_counts))  # how many biases used ≥3 times
+    virality = round(
+        20 * (hook_score / 5)                  # hook quality
+        + 30 * min(1, hl_pct / 25)             # highlights ≥25% gives full
+        + 30 * (bias_pct / 100)                # biases coverage
+        + 10 * (1 if avg_words < 12 else 0.5)  # short punchy shots
+        + 10 * (1 if "?" in text_all and text_all.count("?") >= 5 else 0.3)  # multiple questions
+    )
+
+    return {
+        "total": n,
+        "highlights": hl_count,
+        "hl_pct": hl_pct,
+        "avg_words": avg_words,
+        "biases": bias_counts,
+        "hook_score": hook_score,
+        "hook_checks": {
+            "stat": hook_has_stat,
+            "question": hook_has_question,
+            "tu": hook_has_tu,
+            "anchor": hook_has_anchor,
+            "curiosity": hook_has_curiosity,
+        },
+        "virality": virality,
+    }
+
+
 def _generate_script_tab(project: str, episode: str, eps: list[str]) -> str:
     script = _read_script(project, episode)
     shots = script.get("shots", [])
-    total = len(shots)
-    hl_count = sum(1 for s in shots if "**" in (s.get("text_display") or ""))
+    a = _analyze_script(shots)
+
+    # Hook checklist
+    hcs = a["hook_checks"]
+    hook_html = "<ul style='margin-top:6px;font-size:12px;list-style:none;padding:0;'>" + "".join(
+        f"<li style='padding:2px 0;color:{'#0d6' if v else '#888'};'>{'✓' if v else '○'} {k}</li>"
+        for k, v in [("stat chiffrée", hcs["stat"]), ("question (?)", hcs["question"]), ("tutoiement", hcs["tu"]), ("ancrage temporel", hcs["anchor"]), ("curiosity gap", hcs["curiosity"])]
+    ) + "</ul>"
+
+    # Biases bar chart
+    biases_html = ""
+    max_count = max(a["biases"].values()) or 1
+    for name, count in sorted(a["biases"].items(), key=lambda x: -x[1]):
+        pct = 100 * count / max(1, max_count)
+        color = "#FF6A00" if count >= 3 else "#666"
+        biases_html += f"""
+<div class='bias-row'>
+  <span class='bias-name'>{name}</span>
+  <div class='bias-bar'><div class='bias-fill' style='width:{pct}%; background:{color};'></div></div>
+  <span class='bias-count'>{count}</span>
+</div>"""
 
     rows = []
     for s in shots:
@@ -260,18 +368,46 @@ def _generate_script_tab(project: str, episode: str, eps: list[str]) -> str:
   <div class="duration">{_esc(str(duration))}</div>
 </div>""")
 
+    virality_color = "#0d6" if a["virality"] >= 70 else ("#FFC107" if a["virality"] >= 50 else "#f55")
+
     return f"""
 {_topbar_html(project, episode, eps)}
 {_tabs_html(project, episode, "script")}
-<div class="script-stats">
-  <span class="stat"><strong>{total}</strong> shots</span>
-  <span class="stat"><strong>{hl_count}</strong> highlights orange</span>
-  <span class="stat">Cible : <strong>30-40%</strong> shots avec élément orange combiné (HL + W + list-cards)</span>
+
+<div class="da-grid">
+  <div class="da-card">
+    <h4>🎯 Hook (first 5 shots)</h4>
+    <div class="da-score" style="color:#FF6A00;">{a["hook_score"]} / 5</div>
+    {hook_html}
+  </div>
+  <div class="da-card">
+    <h4>🧠 Biais cognitifs (count par shot)</h4>
+    <div style="font-size:11px;color:#888;margin-bottom:6px;">cible : ≥3 occurrences sur ≥4 biais</div>
+    {biases_html}
+  </div>
+  <div class="da-card">
+    <h4>⚡ Rythme</h4>
+    <div class="da-score">{a["avg_words"]:.1f} mots/shot</div>
+    <div style="font-size:12px;color:#888;margin-top:6px;">Cible : 8-14 mots/shot. {a["total"]} shots total.</div>
+    <div style="margin-top:10px;">
+      <div style="font-size:12px;">Highlights orange : <strong style="color:#FF6A00;">{a["highlights"]}</strong> ({a["hl_pct"]:.1f}%)</div>
+      <div style="font-size:11px;color:#888;margin-top:4px;">Cible combinée (HL + W + list-cards) : 30-40%</div>
+    </div>
+  </div>
+  <div class="da-card">
+    <h4>🚀 Virality score</h4>
+    <div class="da-score" style="color:{virality_color};font-size:48px;">{a["virality"]}</div>
+    <div style="font-size:11px;color:#888;">heuristic = hook×20% + HL×30% + biais×30% + rythme×10% + questions×10%</div>
+    <div style="margin-top:10px;font-size:11px;">
+      <a href="/projects/{_esc(project)}/PLAYBOOK.md" target="_blank" style="color:#FF6A00;">📖 PLAYBOOK</a>
+    </div>
+  </div>
 </div>
+
 <div class="script-body">
   <p style="color:#888;font-size:13px;margin-bottom:16px;">
-    Édition inline à venir. Pour le moment, modifie le JSON directement :
-    <code style="background:#222;padding:2px 6px;border-radius:3px;">projects/microlearning_youtube/scripts/script_{_esc(episode)}.json</code>
+    Édition inline = TODO. Pour modifier : <code style="background:#222;padding:2px 6px;border-radius:3px;">projects/microlearning_youtube/scripts/script_{_esc(episode)}.json</code>
+    puis re-charger la page.
   </p>
   <div class="script-grid">{"".join(rows)}</div>
 </div>
@@ -281,6 +417,42 @@ def _generate_script_tab(project: str, episode: str, eps: list[str]) -> str:
 # ────────────────────────────── TAB: audio ──────────────────────────────
 _AUDIO_CSS = """
 .audio-body { padding: 16px 24px; overflow-y: auto; flex-grow: 1; }
+.audio-section {
+  background: #1a1a1c; padding: 14px 24px; border-bottom: 1px solid #2a2a2a;
+}
+.audio-section h3 {
+  font-size: 13px; font-weight: 700; color: #FF6A00;
+  text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px;
+}
+.voice-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
+}
+.voice-card {
+  background: #0f0f12; border: 2px solid #2a2a2a; border-radius: 6px;
+  padding: 10px;
+}
+.voice-card.selected { border-color: #00d56a; }
+.voice-name { font-weight: 700; color: #fff; }
+.voice-stats { font-size: 11px; color: #888; margin: 4px 0 8px; }
+.voice-card audio { width: 100%; height: 32px; margin-bottom: 6px; }
+.voice-actions button {
+  background: #2a2a2a; color: #fff; border: 1px solid #444;
+  padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;
+  width: 100%;
+}
+.voice-card.selected .voice-actions button { background: #00d56a; color: #000; border-color: #00d56a; }
+.voice-card:not(.selected) .voice-actions button:hover { background: #FF6A00; color: #000; }
+
+.voice-samples-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px;
+}
+.voice-sample {
+  background: #0f0f12; padding: 6px 10px; border-radius: 4px;
+  border: 1px solid #2a2a2a; display: flex; align-items: center; gap: 8px;
+}
+.sample-name { font-size: 11px; color: #ccc; min-width: 100px; }
+.voice-sample audio { flex-grow: 1; height: 28px; }
+
 .audio-controls {
   background: #1a1a1c; padding: 14px 24px; display: flex; gap: 16px; align-items: center;
   border-bottom: 1px solid #2a2a2a;
@@ -303,6 +475,70 @@ _AUDIO_CSS = """
 """
 
 
+def _list_available_voices(project: str, episode: str) -> list[dict]:
+    """List all voices that have both voice_timings_*.json AND full_voice_*.wav.
+
+    Excludes -cropped / -pretrim / -trimmed / -old24shots / -pre_dedup variants
+    (those are intermediate artefacts kept for lineage, not selectable refs).
+    """
+    seg = ROOT / "projects" / project / "segments" / episode
+    if not seg.exists():
+        return []
+    out = []
+    EXCLUDE_SUFFIXES = ("_cropped", "_pretrim", "_trimmed", "_old24shots", "_pre_dedup")
+    seen: set[str] = set()
+    for tjson in sorted(seg.glob("voice_timings_*.json")):
+        name = tjson.stem.replace("voice_timings_", "")
+        if any(name.endswith(suf) or f"{suf}_v" in name for suf in EXCLUDE_SUFFIXES):
+            continue
+        # Drop _v1/_v2/_v3 etc. suffixes — pick newest
+        base = re.sub(r"_v\d+$", "", name)
+        if base in seen:
+            continue
+        seen.add(base)
+        wav = seg / f"full_voice_{name}.wav"
+        if not wav.exists():
+            # try base name
+            wav = seg / f"full_voice_{base}.wav"
+            if not wav.exists():
+                continue
+            name = base
+        try:
+            timings = json.loads(tjson.read_text())
+            n_shots = len(timings.get("shots", []))
+            duration = timings.get("total_duration", 0)
+        except Exception:
+            n_shots = 0
+            duration = 0
+        out.append({
+            "name": name,
+            "n_shots": n_shots,
+            "duration": duration,
+            "wav_url": "/" + wav.relative_to(ROOT).as_posix(),
+            "wav_size": wav.stat().st_size,
+        })
+    return out
+
+
+def _list_voice_samples(project: str) -> list[dict]:
+    """Reference voice samples (voice-ref WAVs used to clone)."""
+    # Look in projects/<p>/segments/voice_samples + segments/v*/_voice_tests
+    samples = []
+    root = ROOT / "projects" / project / "segments"
+    if root.exists():
+        # Project-level voice_samples folder
+        vs_dir = root / "voice_samples"
+        if vs_dir.exists():
+            for w in sorted(vs_dir.glob("*.wav")):
+                samples.append({
+                    "name": w.stem,
+                    "url": "/" + w.relative_to(ROOT).as_posix(),
+                    "size": w.stat().st_size,
+                    "loc": "voice_samples",
+                })
+    return samples[:24]  # cap to avoid huge lists
+
+
 def _generate_audio_tab(project: str, episode: str, eps: list[str]) -> str:
     voice = _selected_voice(project, episode)
     timings = _voice_timings(project, episode, voice)
@@ -310,6 +546,35 @@ def _generate_audio_tab(project: str, episode: str, eps: list[str]) -> str:
     total_dur = timings.get("total_duration", 0)
     full_voice_path = f"projects/{project}/segments/{episode}/full_voice_{voice}.wav"
 
+    voices = _list_available_voices(project, episode)
+    samples = _list_voice_samples(project)
+
+    # Voice picker cards
+    voice_cards_html = ""
+    for v in voices:
+        is_sel = v["name"] == voice
+        cls = "voice-card selected" if is_sel else "voice-card"
+        size_mb = v["wav_size"] / 1024 / 1024
+        voice_cards_html += f"""
+<div class="{cls}" data-voice="{_esc(v["name"])}">
+  <div class="voice-name">{_esc(v["name"])} {' ✓' if is_sel else ''}</div>
+  <div class="voice-stats">{v["n_shots"]} shots · {v["duration"]:.1f}s · {size_mb:.1f} MB</div>
+  <audio controls preload="none" src="{_esc(v["wav_url"])}"></audio>
+  <div class="voice-actions">
+    <button onclick="selectVoice('{_esc(v["name"])}')">{'✓ Selected' if is_sel else '✏ Use this voice'}</button>
+  </div>
+</div>"""
+
+    # Voice samples (reference WAVs)
+    samples_html = ""
+    for s in samples[:8]:
+        samples_html += f"""
+<div class="voice-sample">
+  <span class="sample-name">{_esc(s["name"])}</span>
+  <audio controls preload="none" src="{_esc(s["url"])}"></audio>
+</div>"""
+
+    # Per-shot timing rows
     rows = []
     for s in shots:
         sid = s.get("id")
@@ -328,18 +593,24 @@ def _generate_audio_tab(project: str, episode: str, eps: list[str]) -> str:
     return f"""
 {_topbar_html(project, episode, eps)}
 {_tabs_html(project, episode, "audio")}
-<div class="audio-controls">
-  <audio id="audio" controls src="/{full_voice_path}"></audio>
-  <span class="audio-info">
-    Voice : <strong>{_esc(voice)}</strong> · {total_dur:.1f}s total · {len(shots)} shots
-  </span>
+
+<div class="audio-section">
+  <h3>🎙️ Voice refs disponibles ({len(voices)})</h3>
+  <div class="voice-grid">{voice_cards_html if voices else '<em style="color:#888;">Aucune voix dispo (manque voice_timings_*.json + full_voice_*.wav)</em>'}</div>
 </div>
+
+{('<div class="audio-section"><h3>🔊 Samples voice ref (project)</h3><div class="voice-samples-grid">' + samples_html + '</div></div>') if samples_html else ''}
+
+<div class="audio-section">
+  <h3>🎵 Audio complet — voice <strong style="color:#FF6A00;">{_esc(voice)}</strong> ({total_dur:.1f}s)</h3>
+  <audio id="audio" controls src="/{full_voice_path}" style="width:100%;max-width:800px;"></audio>
+</div>
+
 <div class="audio-body">
-  <p style="color:#888;font-size:13px;margin-bottom:14px;">
-    Click sur un shot pour jouer la plage [start, end] uniquement.
-  </p>
+  <h3 style="font-size:13px;color:#FF6A00;text-transform:uppercase;margin-bottom:10px;">📋 Per-shot segments — click pour jouer la plage</h3>
   <div class="audio-shots">{"".join(rows)}</div>
 </div>
+
 <script>
 const audio = document.getElementById('audio');
 let _stopAt = null;
@@ -355,6 +626,22 @@ audio.addEventListener('timeupdate', () => {{
     _stopAt = null;
   }}
 }});
+
+async function selectVoice(name) {{
+  try {{
+    const r = await fetch('/api/set_voice', {{
+      method: 'POST',
+      headers: {{'Content-Type': 'application/json'}},
+      body: JSON.stringify({{project: '{_esc(project)}', episode: '{_esc(episode)}', voice: name}})
+    }});
+    const j = await r.json();
+    if (j.ok) {{
+      location.reload();
+    }} else {{
+      alert('Error: ' + (j.error || 'unknown'));
+    }}
+  }} catch (e) {{ alert('Network error'); }}
+}}
 </script>
 """
 
@@ -711,18 +998,19 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
   </div>
 </div>
 
-<!-- GenAI modal -->
+<!-- GenAI modal — auto-generated prompt -->
 <div class="modal-bg" id="modal-genai">
   <div class="modal">
-    <h3>🤖 GenAI request</h3>
-    <label>Prompt sur mesure pour Klein/Flux (sera ajouté à la queue) :</label>
-    <textarea id="genai-input" placeholder="A flat illustration of a tired person..."></textarea>
+    <h3>🤖 GenAI request — prompt auto-généré</h3>
+    <label>Prompt Klein/Flux généré par le viewer (texte du shot + concepts EN extraits) :</label>
+    <textarea id="genai-input" placeholder="Loading auto-generated prompt..." rows="6"></textarea>
     <p style="font-size:11px;color:#888;margin-bottom:12px;">
-      Le viewer note ta demande. La génération réelle se fera plus tard via le pipeline existant.
+      Tu peux ajuster avant d'envoyer. Sera ajouté à <code>_genai_queue.json</code>.
+      Génération réelle = pipeline existant (generate_images_fe.py) à lancer ensuite.
     </p>
     <div class="actions">
       <button onclick="closeModal('genai')">Cancel</button>
-      <button class="ok" onclick="submitGenAI()">Enregistrer demande</button>
+      <button class="ok" onclick="submitGenAI()">Queue prompt</button>
     </div>
   </div>
 </div>
@@ -766,7 +1054,7 @@ function prevShot() {{
   return shot;
 }}
 
-// Preview: render image + shot text overlay into the side panel
+// Preview: render REAL scene MP4 with image + subtitle + shot audio
 function previewCard(cardEl) {{
   const assetId = parseInt(cardEl.dataset.assetId);
   const lp = cardEl.dataset.lp;
@@ -778,16 +1066,19 @@ function previewCard(cardEl) {{
   cardEl.classList.add('previewed');
 
   const stage = document.getElementById('preview');
+  stage.innerHTML = `<div class="preview-empty">⏳ Rendering scene MP4...</div>`;
+
   fetch(`/api/preview_render?project=${{encodeURIComponent(project)}}` +
         `&episode=${{encodeURIComponent(episode)}}&shot=${{shot}}` +
         `&asset_id=${{assetId}}`)
     .then(r => r.json())
     .then(j => {{
       if (j.ok) {{
-        stage.innerHTML = `<img src="${{j.preview_url}}?t=${{Date.now()}}" alt="preview">`;
+        const t = Date.now();
+        stage.innerHTML = `<video src="${{j.preview_url}}?t=${{t}}" autoplay muted controls playsinline style="max-width:100%;max-height:100%;"></video>`;
         document.getElementById('preview-caption-left').textContent =
           cardEl.querySelector('.card-meta').textContent;
-        document.getElementById('preview-caption-right').textContent = 'preview';
+        document.getElementById('preview-caption-right').textContent = `${{j.duration ? j.duration.toFixed(2)+'s' : ''}}`;
       }} else {{
         stage.innerHTML = `<div class="preview-empty">Erreur preview : ${{j.error || '?'}}</div>`;
       }}
@@ -850,7 +1141,27 @@ audio.addEventListener('loadedmetadata', () => {{
 
 // Modals
 function openWordImage() {{ document.getElementById('modal-word').classList.add('show'); document.getElementById('word-input').focus(); }}
-function openGenAI() {{ document.getElementById('modal-genai').classList.add('show'); document.getElementById('genai-input').focus(); }}
+async function openGenAI() {{
+  document.getElementById('modal-genai').classList.add('show');
+  const ta = document.getElementById('genai-input');
+  ta.value = '⏳ Génération du prompt sur mesure ...';
+  // Hit the API immediately with empty prompt to get an auto-suggestion
+  try {{
+    const r = await fetch('/api/genai_request', {{
+      method: 'POST', headers: {{'Content-Type': 'application/json'}},
+      body: JSON.stringify({{project, episode, shot, prompt: '__preview_only__'}})
+    }});
+    const j = await r.json();
+    if (j.ok && j.generated_prompt) {{
+      ta.value = j.generated_prompt;
+    }} else {{
+      ta.value = 'A flat illustration of [shot concept], single character, transparent background.';
+    }}
+  }} catch (e) {{
+    ta.value = 'A flat illustration of [shot concept], single character, transparent background.';
+  }}
+  ta.focus();
+}}
 function closeModal(name) {{ document.getElementById('modal-' + name).classList.remove('show'); }}
 
 async function submitWordImage() {{

@@ -4453,12 +4453,70 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self.send_response(400)
                 self.end_headers()
                 self.wfile.write(str(e).encode())
+        elif parsed.path == "/api/set_voice":
+            try:
+                data = json.loads(body)
+                project = data["project"]; episode = data["episode"]; voice = data["voice"]
+                # Update output_manifest.episodes.<ep>.selected_voice
+                om_path = ROOT / "projects" / project / "output" / "output_manifest.json"
+                om = json.loads(om_path.read_text()) if om_path.exists() else {"project": project, "episodes": {}}
+                om.setdefault("episodes", {}).setdefault(episode, {})["selected_voice"] = voice
+                om["last_updated"] = datetime.now().isoformat(timespec="seconds")
+                om_path.parent.mkdir(parents=True, exist_ok=True)
+                om_path.write_text(json.dumps(om, indent=2, ensure_ascii=False))
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": True, "voice": voice}).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode())
         elif parsed.path == "/api/genai_request":
             try:
                 data = json.loads(body)
                 project = data["project"]; episode = data["episode"]
-                shot = int(data["shot"]); prompt = data["prompt"]
-                # Record to a queue file for later pickup by GenAI pipeline
+                shot = int(data["shot"])
+                # Auto-generate a Flux/Klein prompt tailored to this shot
+                # using the shot text + section + episode topic.
+                script = json.loads((ROOT / "projects" / project / "scripts" / f"script_{episode}.json").read_text())
+                shot_data = None
+                for s in script.get("shots", []):
+                    if (s.get("id") or s.get("shot_id")) == shot:
+                        shot_data = s
+                        break
+                if not shot_data:
+                    raise ValueError(f"shot {shot} not found in script")
+
+                from shared.stock.query_gen import expand_query_fr_to_en
+                topic = episode.split("_", 1)[-1] if "_" in episode else ""
+                expanded = expand_query_fr_to_en(
+                    shot_data.get("text", ""),
+                    section=shot_data.get("section", ""),
+                    topic=topic,
+                )
+                concepts = expanded.get("matched_concepts", [])[:6]
+
+                # Build a Klein/Flux prompt following the project conventions
+                # (single character, flat illustration, transparent bg, brand orange palette)
+                base = ", ".join(concepts) if concepts else "abstract concept"
+                generated_prompt = (
+                    f"Flat vector illustration, single character, transparent background, "
+                    f"orange and white palette (#FF6A00 #FFFFFF), microlearning Petit Malin style. "
+                    f"Subject : {base}. "
+                    f"Context : FR microlearning shot '{shot_data.get('text', '')[:120]}'. "
+                    f"No text in image. Bold simple shapes."
+                )
+
+                user_prompt = data.get("prompt", "").strip()
+                # Dry-run : __preview_only__ returns the generated prompt without queueing
+                if user_prompt == "__preview_only__":
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"ok": True, "generated_prompt": generated_prompt}).encode())
+                    return
+
                 queue_path = ROOT / "projects" / project / "segments" / episode / "_genai_queue.json"
                 queue_path.parent.mkdir(parents=True, exist_ok=True)
                 queue = []
@@ -4467,7 +4525,11 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                     except: queue = []
                 queue.append({
                     "shot": shot,
-                    "prompt": prompt,
+                    "shot_text": shot_data.get("text", ""),
+                    "section": shot_data.get("section", ""),
+                    "auto_generated_prompt": generated_prompt,
+                    "user_override_prompt": user_prompt or None,
+                    "expanded_concepts": concepts,
                     "requested_at": datetime.now().isoformat(timespec="seconds"),
                     "status": "pending",
                 })
@@ -4475,7 +4537,7 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
-                self.wfile.write(json.dumps({"ok": True, "queued": len(queue)}).encode())
+                self.wfile.write(json.dumps({"ok": True, "queued": len(queue), "generated_prompt": generated_prompt}).encode())
             except Exception as e:
                 self.send_response(400)
                 self.end_headers()
@@ -4558,10 +4620,11 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             self.end_headers()
 
     def _handle_preview_render(self, params):
-        """Render a quick PNG preview: image + shot subtitle (with orange highlights).
+        """Render a REAL scene MP4 preview : image + subtitle (orange HL) +
+        synced shot-range audio. Uses shared.scene_renderer for the visual,
+        then ffmpeg-mixes the audio segment from full_voice_<voice>.wav.
 
-        Used by /studio Select tab when user clicks a tile. Returns a JSON
-        {ok, preview_url} pointing to a cached PNG under workspace/.cache/preview/.
+        Returns {ok, preview_url} pointing to MP4 under workspace/.cache/preview/.
         """
         try:
             project = params.get("project", [""])[0]
@@ -4571,7 +4634,7 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             if not project or not episode or not shot_id or not asset_id:
                 raise ValueError("missing required params")
 
-            # Load asset
+            # Load asset metadata
             from shared.stock.catalog import db as _stock_db
             with _stock_db() as conn:
                 row = conn.execute(
@@ -4582,93 +4645,103 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 asset_path = ROOT / row["local_path"]
                 file_format = row["file_format"]
 
-            # Load shot text from script
-            script_path = ROOT / "projects" / project / "scripts" / f"script_{episode}.json"
-            script = json.loads(script_path.read_text(encoding="utf-8"))
-            shot_text = ""
+            # Load shot text + section from script
+            script = json.loads((ROOT / "projects" / project / "scripts" / f"script_{episode}.json").read_text())
+            shot_data = None
             for s in script.get("shots", []):
-                if s.get("id") == shot_id or s.get("shot_id") == shot_id:
-                    shot_text = s.get("text_display") or s.get("text", "")
+                if (s.get("id") or s.get("shot_id")) == shot_id:
+                    shot_data = s
                     break
+            if not shot_data:
+                raise ValueError(f"shot {shot_id} not in script")
+            shot_text = shot_data.get("text_display") or shot_data.get("text", "")
 
-            # Render: 1920x1080 white canvas + image scaled to 60% + subtitle below
-            from PIL import Image, ImageDraw, ImageFont
+            # Resolve voice + shot timings
+            from viewer.pages.studio import _selected_voice, _voice_timings  # type: ignore
+            voice = _selected_voice(project, episode)
+            timings = _voice_timings(project, episode, voice)
+            shot_start = shot_end = None
+            for tsh in timings.get("shots", []):
+                if tsh.get("id") == shot_id:
+                    shot_start = tsh.get("start", 0.0)
+                    shot_end = tsh.get("end", 1.0)
+                    break
+            if shot_start is None:
+                shot_start, shot_end = 0.0, 3.0
+            duration = max(0.5, shot_end - shot_start)
+
             cache_dir = ROOT / "workspace" / ".cache" / "preview"
             cache_dir.mkdir(parents=True, exist_ok=True)
-            preview_path = cache_dir / f"prev_{project}_{episode}_s{shot_id}_a{asset_id}.png"
+            png_input = cache_dir / f"asset_{asset_id}.png"
+            video_no_audio = cache_dir / f"scene_{project}_{episode}_s{shot_id}_a{asset_id}_silent.mp4"
+            video_with_audio = cache_dir / f"scene_{project}_{episode}_s{shot_id}_a{asset_id}.mp4"
 
-            W, H = 1920, 1080
-            canvas = Image.new("RGB", (W, H), "white")
-
-            # Rasterize SVG if needed
+            # Rasterize SVG → 1920×1080 PNG (or copy raster as-is)
             if file_format == "svg":
-                try:
-                    import cairosvg, io as _io
-                    png_data = cairosvg.svg2png(url=str(asset_path), output_width=1000, output_height=1000)
-                    img = Image.open(_io.BytesIO(png_data)).convert("RGBA")
-                except ImportError:
-                    # Fallback: use PIL's limited SVG support (none really) — return error
-                    raise RuntimeError("cairosvg not installed; pip install cairosvg")
+                import cairosvg
+                cairosvg.svg2png(url=str(asset_path), write_to=str(png_input),
+                                 output_width=1200, output_height=1200)
             else:
-                img = Image.open(asset_path).convert("RGBA")
+                import shutil as _sh
+                _sh.copy2(asset_path, png_input)
 
-            # Scale image to fit within 1000x600 box, preserve aspect
-            from PIL import ImageOps
-            img_thumb = ImageOps.contain(img, (1000, 600))
-            ix = (W - img_thumb.width) // 2
-            iy = 80
-            # Composite via alpha
-            canvas.paste(img_thumb, (ix, iy), img_thumb if img_thumb.mode == "RGBA" else None)
+            # Build SceneSpec + render MP4 (silent for now)
+            from shared.scene_renderer import SceneSpec, render_video
+            spec = SceneSpec(
+                text=shot_text,
+                image_path=str(png_input),
+                layout="text_below",
+                duration_s=duration,
+                fps=30,
+                bg_color="#FFFFFF",
+                text_color="#222222",
+                accent_color="#FF6A00",
+                enter_transition="fade_slide_up",
+                exit_transition="fade_slide_up",
+                enter_duration_s=0.35,
+                exit_duration_s=0.25,
+            )
+            render_video(spec, video_no_audio)
 
-            # Subtitle below — orange highlights via **bold** markdown
-            try:
-                font = ImageFont.truetype(
-                    str(ROOT / "shared" / "fonts" / "Poppins-Medium.ttf"), 48
-                )
-            except Exception:
-                try:
-                    font = ImageFont.truetype(
-                        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 48
-                    )
-                except Exception:
-                    font = ImageFont.load_default()
+            # Mix in the shot's audio range with ffmpeg
+            audio_src = ROOT / "projects" / project / "segments" / episode / f"full_voice_{voice}.wav"
+            if audio_src.exists():
+                import subprocess as _sp
+                cmd = [
+                    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                    "-i", str(video_no_audio),
+                    "-ss", f"{shot_start:.3f}", "-t", f"{duration:.3f}",
+                    "-i", str(audio_src),
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
+                    "-shortest", "-movflags", "+faststart",
+                    str(video_with_audio),
+                ]
+                r = _sp.run(cmd, capture_output=True, text=True)
+                if r.returncode != 0:
+                    # Fall back to silent video
+                    import shutil as _sh
+                    _sh.copy2(video_no_audio, video_with_audio)
+            else:
+                import shutil as _sh
+                _sh.copy2(video_no_audio, video_with_audio)
 
-            draw = ImageDraw.Draw(canvas)
-            # Parse **bold** as orange spans, normal text in black
-            import re as _re
-            parts = []
-            for m in _re.finditer(r"\*\*([^*]+)\*\*|([^*]+)", shot_text or ""):
-                if m.group(1) is not None:
-                    parts.append(("hl", m.group(1)))
-                elif m.group(2) is not None:
-                    parts.append(("n", m.group(2)))
-
-            # Measure total width to center
-            total_w = 0
-            for kind, t in parts:
-                bbox = draw.textbbox((0, 0), t, font=font)
-                total_w += bbox[2] - bbox[0]
-            x = max(40, (W - total_w) // 2)
-            y = 750
-            for kind, t in parts:
-                color = "#FF6A00" if kind == "hl" else "#222222"
-                draw.text((x, y), t, fill=color, font=font)
-                bbox = draw.textbbox((0, 0), t, font=font)
-                x += bbox[2] - bbox[0]
-
-            canvas.save(preview_path, "PNG", optimize=True)
-            preview_url = "/" + str(preview_path.relative_to(ROOT))
-
+            preview_url = "/" + str(video_with_audio.relative_to(ROOT))
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Cache-Control", "no-cache")
             self.end_headers()
-            self.wfile.write(json.dumps({"ok": True, "preview_url": preview_url}).encode())
+            self.wfile.write(json.dumps({
+                "ok": True,
+                "preview_url": preview_url,
+                "duration": duration,
+                "asset_path": str(asset_path.relative_to(ROOT)),
+            }).encode())
         except Exception as e:
+            import traceback as _tb
             self.send_response(400)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
-            self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode())
+            self.wfile.write(json.dumps({"ok": False, "error": str(e), "trace": _tb.format_exc()[-500:]}).encode())
 
     def _send_html(self, html):
         self.send_response(200)
