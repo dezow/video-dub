@@ -4548,39 +4548,55 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 project = data["project"]
                 episode = data["episode"]
                 shot = int(data["shot"])
-                channel = data["channel"]  # I | S | P
-                asset_id = int(data["asset_id"])
+                channel = data["channel"]  # I | S | P (or legacy channel A-F when legacy_path used)
+                raw_asset_id = data.get("asset_id")
+                legacy_path = data.get("legacy_path")  # for A-F legacy Klein/Flux PNGs
 
-                # Load asset from sqlite catalog
-                from shared.stock.catalog import db as _stock_db
-                with _stock_db() as conn:
-                    row = conn.execute(
-                        "SELECT source, slug, local_path, license, original_url FROM assets WHERE id = ?",
-                        (asset_id,),
-                    ).fetchone()
-                    if not row:
-                        raise ValueError(f"asset {asset_id} not in catalog")
-                    # bump used_count
-                    conn.execute(
-                        "UPDATE assets SET used_count = used_count + 1, last_used_at = ? WHERE id = ?",
-                        (datetime.now().isoformat(timespec="seconds"), asset_id),
-                    )
+                source = slug = license_id = None
+                local_path = None
+                asset_id: int | None = None
 
-                # Update tracking.json
+                if legacy_path:
+                    # Legacy A-F selection : asset_id is synthetic, save the path
+                    local_path = str(legacy_path).lstrip("/")
+                    import re as _re
+                    m = _re.match(r"shot_\d+_flux_([A-F])(?:_v\d+)?\.png$", Path(local_path).name)
+                    leg_channel = m.group(1) if m else "?"
+                    channel = leg_channel  # override to A/B/C/D/E/F
+                    source = f"legacy-{leg_channel}"
+                    slug = Path(local_path).stem
+                    license_id = "internal"
+                else:
+                    asset_id = int(raw_asset_id)
+                    from shared.stock.catalog import db as _stock_db
+                    with _stock_db() as conn:
+                        row = conn.execute(
+                            "SELECT source, slug, local_path, license FROM assets WHERE id = ?",
+                            (asset_id,),
+                        ).fetchone()
+                        if not row:
+                            raise ValueError(f"asset {asset_id} not in catalog")
+                        conn.execute(
+                            "UPDATE assets SET used_count = used_count + 1, last_used_at = ? WHERE id = ?",
+                            (datetime.now().isoformat(timespec="seconds"), asset_id),
+                        )
+                    source, slug, local_path, license_id = row["source"], row["slug"], row["local_path"], row["license"]
+
                 from shared.tracking import get_line_data, load_tracking, save_tracking, update_verdict
 
                 tracking = load_tracking(project)
-                line_idx = shot - 1  # 0-indexed
+                line_idx = shot - 1
                 update_verdict(tracking, episode, line_idx, channel, "approved", "image")
                 line_data = get_line_data(tracking, episode, line_idx)
                 vkey = f"verdict_{channel}_image"
                 line_data["selected_image"] = channel
-                line_data["selected_image_file"] = row["local_path"]
-                line_data["selected_image_source"] = row["source"]
-                line_data[f"{vkey}_file"] = row["local_path"]
-                line_data[f"{vkey}_source"] = row["source"]
-                line_data[f"{vkey}_asset_id"] = asset_id
-                line_data[f"{vkey}_license"] = row["license"]
+                line_data["selected_image_file"] = local_path
+                line_data["selected_image_source"] = source
+                line_data[f"{vkey}_file"] = local_path
+                line_data[f"{vkey}_source"] = source
+                if asset_id is not None:
+                    line_data[f"{vkey}_asset_id"] = asset_id
+                line_data[f"{vkey}_license"] = license_id
                 save_tracking(project, tracking)
 
                 self.send_response(200)
@@ -4588,9 +4604,10 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(json.dumps({
                     "ok": True,
-                    "source": row["source"],
-                    "slug": row["slug"],
-                    "local_path": row["local_path"],
+                    "source": source,
+                    "slug": slug,
+                    "local_path": local_path,
+                    "channel": channel,
                 }).encode())
             except Exception as e:
                 self.send_response(400)
@@ -4630,20 +4647,33 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             project = params.get("project", [""])[0]
             episode = params.get("episode", [""])[0]
             shot_id = int(params.get("shot", ["0"])[0])
-            asset_id = int(params.get("asset_id", ["0"])[0])
-            if not project or not episode or not shot_id or not asset_id:
-                raise ValueError("missing required params")
+            legacy_path_raw = params.get("legacy_path", [""])[0]
+            asset_id_raw = params.get("asset_id", [""])[0]
 
-            # Load asset metadata
-            from shared.stock.catalog import db as _stock_db
-            with _stock_db() as conn:
-                row = conn.execute(
-                    "SELECT local_path, file_format FROM assets WHERE id = ?", (asset_id,)
-                ).fetchone()
-                if not row:
-                    raise ValueError(f"asset {asset_id} not found")
-                asset_path = ROOT / row["local_path"]
-                file_format = row["file_format"]
+            if not project or not episode or not shot_id:
+                raise ValueError("missing project/episode/shot")
+
+            if legacy_path_raw:
+                # Legacy Klein/Flux PNG path (already raster on disk)
+                local_path = legacy_path_raw.lstrip("/")
+                asset_path = ROOT / local_path
+                if not asset_path.exists():
+                    raise ValueError(f"legacy path not found: {local_path}")
+                file_format = "png"
+                asset_id = abs(hash(local_path)) % (10**8)  # cache key
+            else:
+                asset_id = int(asset_id_raw or 0)
+                if not asset_id:
+                    raise ValueError("missing asset_id or legacy_path")
+                from shared.stock.catalog import db as _stock_db
+                with _stock_db() as conn:
+                    row = conn.execute(
+                        "SELECT local_path, file_format FROM assets WHERE id = ?", (asset_id,)
+                    ).fetchone()
+                    if not row:
+                        raise ValueError(f"asset {asset_id} not found")
+                    asset_path = ROOT / row["local_path"]
+                    file_format = row["file_format"]
 
             # Load shot text + section from script
             script = json.loads((ROOT / "projects" / project / "scripts" / f"script_{episode}.json").read_text())

@@ -63,16 +63,18 @@ def encode_text(query: str) -> np.ndarray:
     return feats.cpu().numpy().astype(np.float32)[0]  # (768,)
 
 
-_EMB_CACHE: dict[int, tuple[np.ndarray, list[tuple]]] = {}
+_EMB_CACHE: dict[int, tuple] = {}  # (gpu_tensor, meta)
 _EMB_CACHE_LOCK = threading.Lock()
 
 
-def _load_all_embeddings(channel: str | None = None, source: str | None = None) -> tuple[np.ndarray, list[tuple]]:
-    """Load all embeddings (and asset metadata) for the given channel/source.
+def _load_all_embeddings(channel: str | None = None, source: str | None = None):
+    """Load embeddings as a torch tensor on the same device as CLIP (GPU when
+    available). Cached per (channel, source) key.
 
-    Returns (matrix [N×768], list of (id, source, slug, local_path, license)).
-    Cached per (channel, source) key.
+    Returns (gpu_tensor [N×768], list of (id, source, slug, local_path, license, tags)).
     """
+    import torch
+
     key_hash = hash((channel, source))
     with _EMB_CACHE_LOCK:
         if key_hash in _EMB_CACHE:
@@ -90,23 +92,28 @@ def _load_all_embeddings(channel: str | None = None, source: str | None = None) 
         rows = conn.execute(sql, params).fetchall()
 
     if not rows:
-        empty = np.zeros((0, 768), dtype=np.float32)
+        _, _, device = _load_clip()
+        empty = torch.zeros((0, 768), dtype=torch.float32, device=device)
         with _EMB_CACHE_LOCK:
             _EMB_CACHE[key_hash] = (empty, [])
         return empty, []
 
+    _, _, device = _load_clip()
     n = len(rows)
-    mat = np.zeros((n, 768), dtype=np.float32)
+    mat_np = np.zeros((n, 768), dtype=np.float32)
     meta: list[tuple] = []
     for i, r in enumerate(rows):
         emb = np.frombuffer(r["clip_embedding"], dtype=np.float32)
         if emb.shape[0] == 768:
-            mat[i] = emb
+            mat_np[i] = emb
         meta.append((r["id"], r["source"], r["slug"], r["local_path"], r["license"], r["provider_tags"]))
 
+    # Move to GPU once and keep there for all subsequent queries
+    mat_gpu = torch.from_numpy(mat_np).to(device)
+
     with _EMB_CACHE_LOCK:
-        _EMB_CACHE[key_hash] = (mat, meta)
-    return mat, meta
+        _EMB_CACHE[key_hash] = (mat_gpu, meta)
+    return mat_gpu, meta
 
 
 def clip_search(
@@ -116,7 +123,7 @@ def clip_search(
     limit: int = 100,
     alpha: float = 0.8,
 ) -> list[dict]:
-    """Hybrid CLIP + keyword search.
+    """Hybrid CLIP + keyword search (GPU-accelerated cosine).
 
     score = alpha * clip_cos + (1 - alpha) * keyword_score_norm
 
@@ -129,14 +136,23 @@ def clip_search(
 
     Returns list of dicts (id, source, slug, local_path, license, score, clip_score, keyword_score).
     """
+    import torch
+
     mat, meta = _load_all_embeddings(channel=channel, source=source)
     if not len(meta):
         return []
 
-    q_vec = encode_text(query)  # (768,)
-    clip_scores = mat @ q_vec  # cosine since both normalized
+    # Text encode (GPU)
+    _, _, device = _load_clip()
+    q_np = encode_text(query)
+    q_tensor = torch.from_numpy(q_np).to(device)
 
-    # Keyword boost: score the slug + tags
+    # Cosine on GPU
+    with torch.no_grad():
+        clip_scores_gpu = mat @ q_tensor  # (N,) since both L2-normalized
+    clip_scores = clip_scores_gpu.cpu().numpy()
+
+    # Keyword boost on CPU (cheap, no need to GPU it)
     tokens = tokenize(query)
     keyword_scores = np.zeros(len(meta), dtype=np.float32)
     if tokens:
@@ -146,7 +162,10 @@ def clip_search(
     keyword_norm = keyword_scores / max_kw
 
     final = alpha * clip_scores + (1 - alpha) * keyword_norm
-    top_idx = np.argsort(-final)[:limit]
+
+    # Top-K via GPU argsort would be marginal; stay numpy here
+    top_idx = np.argpartition(-final, min(limit, len(final) - 1))[:limit]
+    top_idx = top_idx[np.argsort(-final[top_idx])]
 
     out = []
     for idx in top_idx:

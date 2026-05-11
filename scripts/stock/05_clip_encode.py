@@ -30,7 +30,10 @@ THUMB_CACHE.mkdir(parents=True, exist_ok=True)
 
 
 def rasterize_one(asset_id: int, local_path: str, file_format: str) -> tuple[int, str | None]:
-    """Rasterize asset → 224×224 PNG. Returns (asset_id, png_path or None)."""
+    """Rasterize asset → 224×224 RGBA PNG (preserves transparency for SVGs).
+
+    Returns (asset_id, png_path or None).
+    """
     out = THUMB_CACHE / f"{asset_id}.png"
     if out.exists() and out.stat().st_size > 100:
         return (asset_id, str(out))
@@ -41,16 +44,17 @@ def rasterize_one(asset_id: int, local_path: str, file_format: str) -> tuple[int
         if file_format == "svg":
             import cairosvg
             png_bytes = cairosvg.svg2png(url=str(src), output_width=224, output_height=224)
+            # Keep RGBA so transparent SVGs display correctly in the gallery.
             with Image.open(io.BytesIO(png_bytes)) as im:
-                im = im.convert("RGB")
+                im = im.convert("RGBA")
                 im.save(out, "PNG", optimize=True)
         else:
             with Image.open(src) as im:
-                im = im.convert("RGB")
+                im = im.convert("RGBA")
                 im.thumbnail((224, 224))
-                # Pad to square
-                bg = Image.new("RGB", (224, 224), "white")
-                bg.paste(im, ((224 - im.width) // 2, (224 - im.height) // 2))
+                # Pad to 224x224 with transparent bg
+                bg = Image.new("RGBA", (224, 224), (255, 255, 255, 0))
+                bg.paste(im, ((224 - im.width) // 2, (224 - im.height) // 2), im)
                 bg.save(out, "PNG", optimize=True)
         return (asset_id, str(out))
     except Exception:

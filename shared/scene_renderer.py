@@ -704,7 +704,9 @@ def _render_frame(spec: SceneSpec, frame_idx: int,
             sx, sy, sw, sh = slots["image"]
             base = cached_image
             if base is None and Path(spec.image_path).exists():
-                base = Image.open(spec.image_path).convert("RGB")
+                # Keep RGBA so transparent SVG/PNG don't render with black bg
+                _src = Image.open(spec.image_path)
+                base = _src.convert("RGBA") if "A" in _src.mode or _src.mode == "P" else _src.convert("RGB")
             if base is not None:
                 # 1. Fit image to slot, optionally scale
                 fitted = _fit_image_to_slot(base, slots["image"])
@@ -837,7 +839,9 @@ def render_video(spec: SceneSpec, output_path: Path,
     output_path.parent.mkdir(parents=True, exist_ok=True)
     cached_image = None
     if spec.image_path and Path(spec.image_path).exists():
-        cached_image = Image.open(spec.image_path).convert("RGB")
+        # Preserve alpha for transparent SVG/PNG (else transparent → black bg)
+        _src = Image.open(spec.image_path)
+        cached_image = _src.convert("RGBA") if "A" in _src.mode or _src.mode == "P" else _src.convert("RGB")
 
     # Build the timing plan once (avoids redoing the validation per-frame)
     plan = _build_timing_plan(spec)
@@ -847,7 +851,20 @@ def render_video(spec: SceneSpec, output_path: Path,
         for i in range(spec.n_frames):
             img = _render_frame(spec, i, plan=plan, cached_image=cached_image)
             img.save(tmp_path / f"f_{i:04d}.png")
-        cmd = [
+
+        # Prefer NVIDIA NVENC GPU encoder when available — ~5-10× faster than libx264.
+        # Falls back to libx264 if NVENC fails (e.g. all GPU encoder slots busy).
+        nvenc_cmd = [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-framerate", str(spec.fps),
+            "-i", str(tmp_path / "f_%04d.png"),
+            "-c:v", "h264_nvenc", "-preset", "p4", "-tune", "hq",
+            "-rc", "vbr", "-cq", "20", "-b:v", "0",
+            "-pix_fmt", "yuv420p",
+            "-movflags", "+faststart",
+            str(output_path),
+        ]
+        x264_cmd = [
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
             "-framerate", str(spec.fps),
             "-i", str(tmp_path / "f_%04d.png"),
@@ -856,9 +873,12 @@ def render_video(spec: SceneSpec, output_path: Path,
             "-movflags", "+faststart",
             str(output_path),
         ]
-        result = subprocess.run(cmd, capture_output=True, text=True)
+        result = subprocess.run(nvenc_cmd, capture_output=True, text=True)
         if result.returncode != 0:
-            raise RuntimeError(f"ffmpeg failed: {result.stderr}")
+            # NVENC unavailable / busy → fall back to CPU libx264
+            result = subprocess.run(x264_cmd, capture_output=True, text=True)
+            if result.returncode != 0:
+                raise RuntimeError(f"ffmpeg failed (both encoders): {result.stderr}")
 
         if keep_frames:
             frames_dir = output_path.parent / f"{output_path.stem}_frames"
