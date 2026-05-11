@@ -36,69 +36,18 @@ def _run(cmd: list, desc: str = "") -> subprocess.CompletedProcess:
     return r
 
 
-# Verdicts that select a variant (the user picked it as best/usable).
-# `passable` = "acceptable not great" — still selecting per shared/tracking.py.
-_SELECTING_VERDICTS = ("approved", "passable")
+def _resolve_shot_image(disco, sid: int, line_data: dict | None = None):
+    """Resolve which image file to use for a shot via the verdict cascade.
 
+    Thin wrapper around `AssetDiscovery.selected_image_for_shot()` (T14
+    2026-05-11). The `line_data` arg is kept for backward compatibility
+    but no longer used — AssetDiscovery loads tracking itself with its
+    own caching + warning dedup. Returns (Path, channel) or (None, None).
 
-def _resolve_shot_image(disco, sid: int, line_data: dict):
-    """Resolve which image file to use for a shot, honoring the verdict cascade.
-
-    Uses AssetDiscovery.get_images(sid) for image discovery (= no glob hardcoded
-    here, no path-construction duplication). Verdict cascade:
-
-      1. `selected_image=X` (X ≠ W) if `verdict_X_image ∈ {approved, passable}`
-         AND the version declared in `verdict_X_image_file` (e.g. `_v2.png`)
-         exists on disk.
-      2. Otherwise scan F → E → D → C → B → A; pick the first channel whose
-         verdict is a selecting verdict and whose canonical/versioned file
-         exists.
-      3. Last resort (unreviewed shot): canonical/latest variant for any
-         channel that exists, F first.
-
-    Returns (Path, channel_letter) or (None, None) if nothing on disk.
-
-    Word-image (W) is intentionally excluded — the assembly's animated path
-    handles W via the scene MP4 rendered by generate_scenes (which detects
-    `selected_image=W` and renders an orange+word scene). If we reach the
-    static-image fallback here AND selected is W, we still skip W and pick
-    the next viable channel ; the W word-image PNG should never be used
-    as a static segment because it lacks the entry animation.
+    W (word-image) is excluded from the cascade — handled by the
+    animated scene MP4 path in `_resolve_shot_video_asset`.
     """
-    images = disco.get_images(sid)  # {channel_letter: [ImageAsset, ...]}
-
-    def _approved_file_for(channel: str) -> Path | None:
-        # Honor the verdict's exact file pin (e.g. `_v2.png`) if specified
-        rel = line_data.get(f"verdict_{channel}_image_file") or ""
-        if rel:
-            p = ROOT / rel
-            if p.exists():
-                return p
-        # Else use AssetDiscovery's first asset for this channel (latest)
-        assets = images.get(channel, [])
-        if assets and assets[0].path:
-            p = Path(assets[0].path)
-            return p if p.exists() else None
-        return None
-
-    sel = line_data.get("selected_image")
-    if (sel and sel != "W"
-            and line_data.get(f"verdict_{sel}_image") in _SELECTING_VERDICTS):
-        f = _approved_file_for(sel)
-        if f:
-            return f, sel
-
-    for ch in "FEDCBA":
-        if line_data.get(f"verdict_{ch}_image") in _SELECTING_VERDICTS:
-            f = _approved_file_for(ch)
-            if f:
-                return f, ch
-
-    for ch in "FEDCBA":
-        f = _approved_file_for(ch)
-        if f:
-            return f, ch
-    return None, None
+    return disco.selected_image_for_shot(sid)
 
 
 def _resolve_shot_video_asset(seg_dir: Path, sid: int,

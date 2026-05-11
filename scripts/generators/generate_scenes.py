@@ -36,9 +36,10 @@ from shared.asset_discovery import AssetDiscovery
 from shared.scene_renderer import SceneSpec, render_scene
 
 PROJECT_ID = "microlearning_youtube"
-# Verdicts that select a variant (the user picked it as best/usable).
-# `passable` = "acceptable not great" — still selecting (per shared/tracking.py).
-_SELECTING_VERDICTS = ("approved", "passable")
+# `_SELECTING_VERDICTS` was previously declared here for the local
+# verdict cascade. Cascade now lives in AssetDiscovery — kept module-
+# private only if any downstream code in this file needs it
+# (currently none).
 
 
 def _strip_trailing_period_for_subtitle(text: str) -> str:
@@ -108,66 +109,17 @@ DEFAULT_TRANSITION_CYCLE = [
 ]
 
 
-def _pick_image(disco: AssetDiscovery, shot_id: int,
-                line_data: dict) -> Path | None:
+def _pick_image(disco: AssetDiscovery, shot_id: int) -> Path | None:
     """Find the best available image variant for this shot.
 
-    Verdict cascade (mirrors assemble_microlearning._resolve_shot_image so
-    scenes and assembly agree on the same source image) :
-
-      1. `selected_image=X` + `verdict_X_image ∈ {approved, passable}` →
-         honor `verdict_X_image_file` if pinned (versioned PNG), else the
-         latest X-channel asset from AssetDiscovery.
-      2. Scan F→E→D→C→B→A, pick the first channel whose verdict is a
-         selecting verdict and whose canonical/versioned file exists.
-      3. Last resort (unreviewed shot) : latest variant for any channel
-         that exists, F first.
-
-    Returns the absolute path to the chosen PNG, or None if no image
-    exists for this shot (caller should `skip` then).
-
-    Note : W (word-image) is handled upstream by
-    `_selected_word_image_for_shot()` → SceneSpec.word_image_text, so
-    this function never returns a W path even if `selected_image="W"`.
-
-    `passable` is treated as a selecting verdict because
-    `shared.tracking.update_verdict` writes it whenever the user marks a
-    shot "passable" (acceptable not great) — same selecting semantics as
-    "approved" except for the UI badge.
+    Thin wrapper around `AssetDiscovery.selected_image_for_shot()` —
+    the cascade logic lives in shared/asset_discovery.py so generate_scenes
+    and assemble_microlearning stay in lockstep (T14 2026-05-11). W
+    channel is excluded ; word-images are handled separately by
+    `_selected_word_image_for_shot()` → SceneSpec.word_image_text.
     """
-    images = disco.get_images(shot_id)  # {channel_letter: [ImageAsset, ...]}
-
-    def _approved_file_for(channel: str) -> Path | None:
-        # Honor the verdict's pinned file (e.g. `_v2.png`) if specified
-        rel = line_data.get(f"verdict_{channel}_image_file") or ""
-        if rel:
-            p = ROOT / rel
-            if p.exists():
-                return p
-        assets = images.get(channel, [])
-        if assets and assets[0].path:
-            p = Path(assets[0].path)
-            return p if p.exists() else None
-        return None
-
-    sel = line_data.get("selected_image")
-    if (sel and sel != "W"
-            and line_data.get(f"verdict_{sel}_image") in _SELECTING_VERDICTS):
-        f = _approved_file_for(sel)
-        if f:
-            return f
-
-    for ch in "FEDCBA":
-        if line_data.get(f"verdict_{ch}_image") in _SELECTING_VERDICTS:
-            f = _approved_file_for(ch)
-            if f:
-                return f
-
-    for ch in "FEDCBA":
-        f = _approved_file_for(ch)
-        if f:
-            return f
-    return None
+    path, _channel = disco.selected_image_for_shot(shot_id)
+    return path
 
 
 def _selected_word_image_for_shot(project: str, episode: str, shot_id: int) -> str | None:
@@ -284,21 +236,11 @@ def main() -> int:
     script = json.loads(script_path.read_text())
     shots = script.get("shots", [])
 
-    # AssetDiscovery + tracking are loaded once and reused per shot in
-    # `_pick_image()` so the verdict cascade honors `selected_image=X` and
-    # `verdict_X_image_file=...` per shot (T1 fix 2026-05-11).
+    # AssetDiscovery handles tracking loading + verdict cascade (T14).
+    # We just need the disco instance ; staleness moment is surfaced via
+    # disco's first cache-populating call.
     disco = AssetDiscovery(PROJECT_ID, args.episode)
-    tracking_path = ROOT / "projects" / PROJECT_ID / "tracking.json"
-    tracking = {}
-    if tracking_path.exists():
-        try:
-            tracking = json.loads(tracking_path.read_text())
-        except Exception as e:
-            print(f"  ⚠ tracking.json parse error: {e} — proceeding without verdicts")
-    ep_lines = tracking.get("episodes", {}).get(args.episode, {}).get("lines", {})
-    # Surface the staleness moment so a regen launched while user edits
-    # verdicts in the viewer doesn't silently miss them.
-    print(f"Tracking : {len(ep_lines)} lines snapshotted from {tracking_path}")
+    print(f"Tracking : snapshot from {disco.pdir / 'tracking.json'}")
 
     # Filter shots
     if args.shots:
@@ -337,8 +279,7 @@ def main() -> int:
         )
         img_path = None
         if not word_image_text:
-            line_data = ep_lines.get(str(sid - 1), {})
-            img_path = _pick_image(disco, sid, line_data)
+            img_path = _pick_image(disco, sid)
             if not img_path:
                 print(f"  ⚠ shot {sid}: no image found, skipping")
                 continue

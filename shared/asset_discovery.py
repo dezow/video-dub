@@ -81,6 +81,12 @@ class Voice:
 # (which means "not yet attempted") and from a real `dict` (success).
 _TRACKING_CACHE_ERROR = object()
 
+# Verdict states that indicate "user selected this variant" — both
+# `approved` (perfect) and `passable` (acceptable not great) are
+# considered selecting verdicts. `shared.tracking.update_verdict`
+# writes either based on which button the user clicked.
+_SELECTING_VERDICTS = ("approved", "passable")
+
 
 def _version_sort_key(version_str: str) -> tuple:
     """Sort versions deterministically (high to low).
@@ -237,6 +243,113 @@ class AssetDiscovery:
             result = self._discover_linkedin_images(shot_idx)
 
         return result
+
+    def selected_image_for_shot(self, shot_id: int, *,
+                                 channel_order: str = "FEDCBA",
+                                 skip_channels: tuple[str, ...] = ("W",)
+                                 ) -> tuple[Path | None, str | None]:
+        """Resolve the canonical image for a shot via the verdict cascade.
+
+        Centralized version of the cascade previously duplicated in
+        `generate_scenes._pick_image` and
+        `assemble_microlearning._resolve_shot_image` (T14 2026-05-11).
+
+        Cascade :
+          1. `selected_image=X` (X ∉ skip_channels) + `verdict_X_image ∈
+             {approved, passable}` → honor `verdict_X_image_file` (pinned
+             versioned PNG) if present, else AssetDiscovery's latest X.
+          2. Scan `channel_order` for any channel with a selecting
+             verdict (approved or passable).
+          3. Last resort : latest variant for any channel in
+             `channel_order`, in order.
+
+        `skip_channels` defaults to ("W",) — word-image is handled
+        separately by callers via scene_renderer's word_image_text mode.
+
+        Returns (Path, channel_letter) or (None, None) when no image is
+        found on disk.
+
+        Loads tracking.json on first call per AssetDiscovery instance
+        (cached via `_tracking_cache`). If tracking.json is missing or
+        unparseable, the cascade falls through to step 3 silently.
+        """
+        images = self.get_images(shot_id)
+        line_data = self._line_data_from_tracking(shot_id - 1)
+
+        def _file_for(channel: str) -> Path | None:
+            # Honor the verdict's pinned file path (versioned), if any.
+            rel = line_data.get(f"verdict_{channel}_image_file") or ""
+            if rel:
+                p = ROOT / rel
+                if p.exists():
+                    return p
+            assets = images.get(channel, [])
+            if assets and assets[0].path:
+                p = Path(assets[0].path)
+                return p if p.exists() else None
+            return None
+
+        sel = line_data.get("selected_image")
+        if (sel and sel not in skip_channels
+                and line_data.get(f"verdict_{sel}_image") in _SELECTING_VERDICTS):
+            f = _file_for(sel)
+            if f:
+                return f, sel
+
+        for ch in channel_order:
+            if ch in skip_channels:
+                continue
+            if line_data.get(f"verdict_{ch}_image") in _SELECTING_VERDICTS:
+                f = _file_for(ch)
+                if f:
+                    return f, ch
+
+        for ch in channel_order:
+            if ch in skip_channels:
+                continue
+            f = _file_for(ch)
+            if f:
+                return f, ch
+        return None, None
+
+    def _line_data_from_tracking(self, line_idx: int) -> dict:
+        """Internal : per-shot tracking line lookup with caching.
+
+        Returns the line_data dict (possibly empty) or {} on any error.
+        Errors are logged once per AssetDiscovery instance via the
+        existing `_tracking_cache` sentinel mechanism.
+        """
+        import json as _json
+        import warnings as _warnings
+
+        if self._tracking_cache is _TRACKING_CACHE_ERROR:
+            return {}
+        if self._tracking_cache is None:
+            tracking_path = self.pdir / "tracking.json"
+            if not tracking_path.exists():
+                self._tracking_cache = _TRACKING_CACHE_ERROR
+                return {}
+            try:
+                self._tracking_cache = _json.loads(
+                    tracking_path.read_text(encoding="utf-8")
+                )
+            except (_json.JSONDecodeError, OSError, UnicodeDecodeError) as e:
+                _warnings.warn(
+                    f"asset_discovery: tracking.json read failed for "
+                    f"{tracking_path}: {e!r}",
+                    stacklevel=3,
+                )
+                self._tracking_cache = _TRACKING_CACHE_ERROR
+                return {}
+        # Episode key in tracking : full `script_name` for microlearning
+        # ("v02_dopamine"), or the `s\d+e\d+` prefix for dialogue
+        # projects ("s01e01" extracted from "s01e01_v3_xxx").
+        _ep_match = re.match(r"(s\d+e\d+)", self.script_name)
+        ep_key = _ep_match.group(1) if _ep_match else self.script_name
+        return (self._tracking_cache.get("episodes", {})
+                .get(ep_key, {})
+                .get("lines", {})
+                .get(str(line_idx), {}))
 
     def _discover_shot_images(self, shot_id: int) -> dict[str, list[ImageAsset]]:
         """Discover images for microlearning shots: shot_NN_*.png
