@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+from datetime import datetime
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -3855,6 +3856,22 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self._send_html(html)
             else:
                 self._send_html("<h1>Usage: /ab_test?project=...&folder=...</h1>")
+        elif parsed.path == "/stock-library":
+            from viewer.pages.stock_library import generate_stock_library_page
+            self._send_html(generate_stock_library_page())
+        elif parsed.path == "/stock-select":
+            params = parse_qs(parsed.query)
+            project = params.get("project", [""])[0]
+            episode = params.get("episode", [""])[0] or None
+            shot_str = params.get("shot", [""])[0]
+            channel = params.get("channel", ["S"])[0]
+            shot = int(shot_str) if shot_str.isdigit() else None
+            if project:
+                from viewer.pages.stock_select import generate_stock_select_page
+                html = generate_stock_select_page(project, episode, shot, channel)
+                self._send_html(html)
+            else:
+                self._send_html("<h1>Missing project parameter</h1>")
         elif parsed.path == "/api/timings":
             self._handle_timings_api(parse_qs(parsed.query))
         else:
@@ -4422,6 +4439,60 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self.send_response(400)
                 self.end_headers()
                 self.wfile.write(str(e).encode())
+        elif parsed.path == "/api/stock_select":
+            try:
+                data = json.loads(body)
+                project = data["project"]
+                episode = data["episode"]
+                shot = int(data["shot"])
+                channel = data["channel"]  # I | S | P
+                asset_id = int(data["asset_id"])
+
+                # Load asset from sqlite catalog
+                from shared.stock.catalog import db as _stock_db
+                with _stock_db() as conn:
+                    row = conn.execute(
+                        "SELECT source, slug, local_path, license, original_url FROM assets WHERE id = ?",
+                        (asset_id,),
+                    ).fetchone()
+                    if not row:
+                        raise ValueError(f"asset {asset_id} not in catalog")
+                    # bump used_count
+                    conn.execute(
+                        "UPDATE assets SET used_count = used_count + 1, last_used_at = ? WHERE id = ?",
+                        (datetime.now().isoformat(timespec="seconds"), asset_id),
+                    )
+
+                # Update tracking.json
+                from shared.tracking import get_line_data, load_tracking, save_tracking, update_verdict
+
+                tracking = load_tracking(project)
+                line_idx = shot - 1  # 0-indexed
+                update_verdict(tracking, episode, line_idx, channel, "approved", "image")
+                line_data = get_line_data(tracking, episode, line_idx)
+                vkey = f"verdict_{channel}_image"
+                line_data["selected_image"] = channel
+                line_data["selected_image_file"] = row["local_path"]
+                line_data["selected_image_source"] = row["source"]
+                line_data[f"{vkey}_file"] = row["local_path"]
+                line_data[f"{vkey}_source"] = row["source"]
+                line_data[f"{vkey}_asset_id"] = asset_id
+                line_data[f"{vkey}_license"] = row["license"]
+                save_tracking(project, tracking)
+
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    "ok": True,
+                    "source": row["source"],
+                    "slug": row["slug"],
+                    "local_path": row["local_path"],
+                }).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode())
         elif parsed.path == "/api/pending_fixes":
             try:
                 data = json.loads(body)
