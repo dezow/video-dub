@@ -8,15 +8,49 @@
   "description_template": "Princeton, 2006.\n\n3 secondes — c'est tout ce que l'autre prend pour décider si t'es intéressant ou pas.\n\nEt 95% des gens font 4 erreurs sur ces 3 secondes. Sans le savoir.\n\nDans cette vidéo, 5 techniques de neurosciences pour les corriger :\n✅ La pause stratégique (2 secondes)\n✅ La descente vocale\n✅ Le mirror match 80-20\n✅ Le triangle du regard 3-2-1\n✅ La boucle ouverte (effet Zeigarnik)\n\n💬 Dis-moi en commentaire : quel scénario tu veux tester en premier ?\n🔔 Abonne-toi pour les techniques que personne ne t'enseigne.",
   "hashtags": "#charisme #premièreImpression #neurosciences #communication #confiance #magnétisme #développementPersonnel #social #microlearning #psychologie",
   "cognitive_biases_inventory": {
-    "hook": ["authority (Princeton 2006)", "time anxiety (3 seconds)", "ignorance shaming (95% font sans le savoir)", "vulnerability flex (moi je les faisais toutes)"],
-    "explication": ["counter-intuitive (automatique, pas conscient)", "neuroscience authority (Rizzolatti, IRM)"],
-    "technique_1": ["authority (Stanford 2017)", "precision (23%)", "actionable (deux secondes)"],
-    "technique_2": ["authority (Maryland)", "precision (72 vs 28)", "identity flattery (autoritaire)"],
-    "technique_3": ["neuroscience anchor (Rizzolatti)", "precision (80/20, 81%)", "biochemistry (ocytocine)"],
-    "technique_4": ["authority (Hambourg 2018)", "precision (34%, 27%)", "pro insight (la bouche)"],
-    "technique_5": ["pop culture analogy (Netflix)", "authority (Loewenstein, Carnegie Mellon)", "memorability (Zeigarnik 1927)"],
-    "recap": ["precision (multiplié par 4, Berkeley 2020)", "promise (7 jours)"],
-    "cta": ["engagement (question)", "scenario projection"]
+    "hook": [
+      "authority (Princeton 2006)",
+      "time anxiety (3 seconds)",
+      "ignorance shaming (95% font sans le savoir)",
+      "vulnerability flex (moi je les faisais toutes)"
+    ],
+    "explication": [
+      "counter-intuitive (automatique, pas conscient)",
+      "neuroscience authority (Rizzolatti, IRM)"
+    ],
+    "technique_1": [
+      "authority (Stanford 2017)",
+      "precision (23%)",
+      "actionable (deux secondes)"
+    ],
+    "technique_2": [
+      "authority (Maryland)",
+      "precision (72 vs 28)",
+      "identity flattery (autoritaire)"
+    ],
+    "technique_3": [
+      "neuroscience anchor (Rizzolatti)",
+      "precision (80/20, 81%)",
+      "biochemistry (ocytocine)"
+    ],
+    "technique_4": [
+      "authority (Hambourg 2018)",
+      "precision (34%, 27%)",
+      "pro insight (la bouche)"
+    ],
+    "technique_5": [
+      "pop culture analogy (Netflix)",
+      "authority (Loewenstein, Carnegie Mellon)",
+      "memorability (Zeigarnik 1927)"
+    ],
+    "recap": [
+      "precision (multiplié par 4, Berkeley 2020)",
+      "promise (7 jours)"
+    ],
+    "cta": [
+      "engagement (question)",
+      "scenario projection"
+    ]
   },
   "shots": [
     {
@@ -71,7 +105,8 @@
       "image_prompt": "A diploma scroll with a university column building below it, stamp seal on the scroll",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. In the upper half a rolled diploma scroll with a small ribbon and a round stamp seal on it. Below the scroll a stylized university building facade with two tall columns and a triangular pediment on top. Academic authority. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A diploma scroll above a university column building, academic authority, black ink on white"
+      "flux_prompt_E": "A diploma scroll above a university column building, academic authority, black ink on white",
+      "text_display": "Princeton, **2006**. Willis et Todorov."
     },
     {
       "id": 7,
@@ -80,7 +115,8 @@
       "image_prompt": "Two stick figures meeting, eye contact arrows between them, the first meeting",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures face each other in the center. From the eyes of each figure a dashed arrow line points toward the other figure's eyes, indicating mutual gaze. First contact. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two stick figures with dashed gaze lines connecting their eyes, first meeting, black ink on white"
+      "flux_prompt_E": "Two stick figures with dashed gaze lines connecting their eyes, first meeting, black ink on white",
+      "text_display": "**Étude** sur la première impression."
     },
     {
       "id": 8,
@@ -99,7 +135,8 @@
       "image_prompt": "A large bold 95% in the center, four small X marks scattered around it",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. The bold digits 95 with a percent sign occupy the center of the frame, very large. Around the number four small bold X marks float in different positions, suggesting errors. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Large bold 95 percent with four small X marks scattered around it, black ink on white"
+      "flux_prompt_E": "Large bold 95 percent with four small X marks scattered around it, black ink on white",
+      "text_display": "Et **95% des gens** font 4 erreurs sur ces 3 secondes."
     },
     {
       "id": 10,
@@ -135,7 +172,8 @@
       "image_prompt": "An open dictionary book with a magnifying glass over a single word entry",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. An open dictionary book with two pages visible. Several short horizontal lines represent text entries. A magnifying glass hovers over one specific entry, isolating it. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "An open dictionary with a magnifying glass over one entry, black ink on white"
+      "flux_prompt_E": "An open dictionary with a magnifying glass over one entry, black ink on white",
+      "text_display": "Pour comprendre pourquoi **3 secondes** suffisent, faut connaître un mot."
     },
     {
       "id": 14,
@@ -144,7 +182,8 @@
       "image_prompt": "Two facing brain outlines with double-arrow synchronization lines between them",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two brain outlines face each other side by side. Between them three short horizontal double-headed arrows connect equivalent regions, indicating synchronization. Mirror neurons. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two brain outlines facing each other with double-headed arrows between them, mirror neurons, black ink on white"
+      "flux_prompt_E": "Two brain outlines facing each other with double-headed arrows between them, mirror neurons, black ink on white",
+      "text_display": "Mirror neurons. **Neurones** miroirs."
     },
     {
       "id": 15,
@@ -153,7 +192,8 @@
       "image_prompt": "A scientist silhouette with a lab coat next to a labeled brain diagram, year 1996 below",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a scientist silhouette wearing a lab coat outline. On the right a brain diagram with a small arrow pointing to one region. Below the scene the year 1996 in bold digits. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A scientist with lab coat beside a brain diagram, year 1996, black ink on white"
+      "flux_prompt_E": "A scientist with lab coat beside a brain diagram, year 1996, black ink on white",
+      "text_display": "Découverts par Rizzolatti en **1996**."
     },
     {
       "id": 16,
@@ -162,7 +202,8 @@
       "image_prompt": "A simplified university building facade with columns and a banner with text-free pennants",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stylized university building facade with four tall columns and a triangular pediment. Two small triangular pennants on top, with no text. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A university facade with columns and pennants without text, black ink on white"
+      "flux_prompt_E": "A university facade with columns and pennants without text, black ink on white",
+      "text_display": "À l'université de **Parme**."
     },
     {
       "id": 17,
@@ -180,7 +221,8 @@
       "image_prompt": "A magnifying glass over a question mark, a single eyebrow raised stick face nearby",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A magnifying glass hovers over a bold question mark in the center. To the side a small stick-face with one raised eyebrow watches. Curiosity. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A magnifying glass over a question mark with a curious face nearby, black ink on white"
+      "flux_prompt_E": "A magnifying glass over a question mark with a curious face nearby, black ink on white",
+      "text_display": "Ils ont remarqué un **truc** bizarre."
     },
     {
       "id": 19,
@@ -216,7 +258,8 @@
       "image_prompt": "A stick human and a stick monkey side by side, both with brain outlines synced",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a stick figure human standing. On the right a small monkey silhouette. Above each, a brain outline. A short double-headed arrow connects the two brains. Below the scene the year 2010 in bold. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A human stick figure and a monkey with brain outlines synced, year 2010, black ink on white"
+      "flux_prompt_E": "A human stick figure and a monkey with brain outlines synced, year 2010, black ink on white",
+      "text_display": "Pareil chez l'humain. Confirmé en **2010**."
     },
     {
       "id": 23,
@@ -225,7 +268,8 @@
       "image_prompt": "A simplified MRI machine tunnel with a head inside, a brain scan image beside it",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a simplified MRI scanner: a cylindrical tunnel with a small head visible inside. On the right a brain scan outline with cross-section lines. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A simplified MRI scanner tunnel with a head inside, brain scan beside, black ink on white"
+      "flux_prompt_E": "A simplified MRI scanner tunnel with a head inside, brain scan beside, black ink on white",
+      "text_display": "**Étude** IRM. Université de Californie."
     },
     {
       "id": 24,
@@ -334,7 +378,8 @@
       "image_prompt": "A judge's gavel with a sealed envelope nearby, final stamp icon below",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A judge's gavel on the left, struck down. On the right a sealed envelope with a small wax-seal-like circle. Below them a square stamp shape with checkmark inside. Final. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A gavel with sealed envelope and a stamp with checkmark, final verdict, black ink on white"
+      "flux_prompt_E": "A gavel with sealed envelope and a stamp with checkmark, final verdict, black ink on white",
+      "text_display": "**Verdict** rendu. Sans appel."
     },
     {
       "id": 36,
@@ -343,7 +388,8 @@
       "image_prompt": "A digital lock shape with a small key turning, 3 seconds dial beside",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. A square digital lock shape on the left with a small slot. A short key is inserted, mid-turn. On the right a circular dial with a single index mark at the digit 3 position. Hack the three seconds. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A digital lock with a turning key and a dial pointing at 3, hack, black ink on white"
+      "flux_prompt_E": "A digital lock with a turning key and a dial pointing at 3, hack, black ink on white",
+      "text_display": "Sauf si tu sais comment hacker ces **3 secondes**."
     },
     {
       "id": 37,
@@ -388,7 +434,8 @@
       "image_prompt": "A university column building with a measuring ruler beside it, year 2017 below",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. A simplified university column building facade on the left. A vertical measuring ruler with tick marks beside it on the right. Below the scene the year 2017 in bold digits. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A university facade with a measuring ruler beside it, year 2017, black ink on white"
+      "flux_prompt_E": "A university facade with a measuring ruler beside it, year 2017, black ink on white",
+      "text_display": "Une étude de Stanford l'a mesuré en **2017**."
     },
     {
       "id": 42,
@@ -407,7 +454,8 @@
       "image_prompt": "A bold percentage value 23 with a plus sign and a short upward arrow",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. The bold digits 23 with a percent sign occupy the center, very large. A bold plus sign sits to the left of the number. A short upward arrow rises from the right side of the percent sign. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Large bold plus 23 percent with a small upward arrow, black ink on white"
+      "flux_prompt_E": "Large bold plus 23 percent with a small upward arrow, black ink on white",
+      "text_display": "De **23%** en moyenne."
     },
     {
       "id": 44,
@@ -569,7 +617,8 @@
       "image_prompt": "A stack of research papers with a date 2014 on the top one",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stack of three rectangular research papers, slightly offset. The top paper has the year 2014 written in bold digits at the top. Several short horizontal lines on each paper represent text. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stack of three research papers with year 2014 on top, black ink on white"
+      "flux_prompt_E": "A stack of three research papers with year 2014 on top, black ink on white",
+      "text_display": "Étudié massivement depuis **2014**."
     },
     {
       "id": 62,
@@ -587,7 +636,8 @@
       "image_prompt": "Two headphone icons side by side with an arrow between them, A B comparison",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two simple headphone shapes side by side. Between them a horizontal double-headed arrow. Above each headphone a single circle, one with a letter A inside, one with a letter B inside. A B audio comparison. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two headphones side by side with A B circles and a double-headed arrow, comparison, black ink on white"
+      "flux_prompt_E": "Two headphones side by side with A B circles and a double-headed arrow, comparison, black ink on white",
+      "text_display": "Les **chercheurs** ont fait écouter deux versions du même texte."
     },
     {
       "id": 64,
@@ -624,7 +674,8 @@
       "image_prompt": "A bold three-stroke exclamation mark, oversized for emphasis",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A single very large bold exclamation mark dominates the entire frame. Nothing else. Emphasis. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A single very large bold exclamation mark filling the frame, emphasis, black ink on white"
+      "flux_prompt_E": "A single very large bold exclamation mark filling the frame, emphasis, black ink on white",
+      "text_display": "**Énorme**."
     },
     {
       "id": 68,
@@ -714,7 +765,8 @@
       "image_prompt": "A university column building with a calculator beside it, year 2009 below",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a simplified university column building facade. On the right a small calculator outline with a screen and a grid of buttons, no text. Below the year 2009 in bold digits. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A university facade beside a small calculator, year 2009 below, black ink on white"
+      "flux_prompt_E": "A university facade beside a small calculator, year 2009 below, black ink on white",
+      "text_display": "Une étude de Princeton en **2009** a chiffré ça."
     },
     {
       "id": 78,
@@ -723,7 +775,8 @@
       "image_prompt": "A pie chart split 80 percent and 20 percent with two clear sections",
       "duration_est": 4,
       "klein_prompt": "Simple black and white line drawing on pure white background. A circular pie chart split into two sections. The larger section, roughly four fifths of the circle, has the bold digits 80 with a percent sign inside. The smaller section, one fifth, has the bold digits 20 with a percent sign inside. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A pie chart split 80 percent and 20 percent with bold numbers in each section, black ink on white"
+      "flux_prompt_E": "A pie chart split 80 percent and 20 percent with bold numbers in each section, black ink on white",
+      "text_display": "Mirroring subtil à **80%**. Variation à 20%."
     },
     {
       "id": 79,
@@ -823,7 +876,8 @@
       "image_prompt": "A stopwatch with a bold 90 and the letter s in the center",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. A circular stopwatch outline with two small top buttons. Inside the dial the bold digits 90 with a small letter s beside them. Activation window. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stopwatch with bold 90 and letter s inside the dial, activation window, black ink on white"
+      "flux_prompt_E": "A stopwatch with bold 90 and letter s inside the dial, activation window, black ink on white",
+      "text_display": "Délai d'activation : **90 secondes** de conversation."
     },
     {
       "id": 90,
@@ -832,7 +886,8 @@
       "image_prompt": "An MRI tunnel with a brain scan image beside it and 2015 below",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a simplified MRI scanner tunnel with a small head visible inside. On the right a circular brain scan outline with cross-section lines. Below the year 2015 in bold digits. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "An MRI tunnel and brain scan with year 2015 below, black ink on white"
+      "flux_prompt_E": "An MRI tunnel and brain scan with year 2015 below, black ink on white",
+      "text_display": "Confirmé par IRM en **2015**."
     },
     {
       "id": 91,
@@ -950,7 +1005,8 @@
       "image_prompt": "A university column building with year 2018 below it",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. A simplified university building facade with three tall columns and a triangular pediment. Below the building the year 2018 in bold digits. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A university facade with year 2018 below it, black ink on white"
+      "flux_prompt_E": "A university facade with year 2018 below it, black ink on white",
+      "text_display": "Étude de l'université de Hambourg, **2018**."
     },
     {
       "id": 104,
@@ -959,7 +1015,8 @@
       "image_prompt": "A stick figure with three small lines like attention rays above, 34 percent label beside",
       "duration_est": 4,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands facing forward. Above its head three short upward radial dashes like attention rays. Beside the figure the bold digits 34 with a percent sign and a small upward arrow. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure with attention rays above and 34 percent label with upward arrow, black ink on white"
+      "flux_prompt_E": "A stick figure with attention rays above and 34 percent label with upward arrow, black ink on white",
+      "text_display": "Les sujets pratiquant le triangle paraissent **34%** plus attentifs."
     },
     {
       "id": 105,
@@ -968,7 +1025,8 @@
       "image_prompt": "A handshake icon with 27 percent label and upward arrow",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. A simple handshake icon in the center: two hands gripping each other. Beside the handshake the bold digits 27 with a percent sign and a short upward arrow. Trust score. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A handshake icon with 27 percent label and upward arrow, trust, black ink on white"
+      "flux_prompt_E": "A handshake icon with 27 percent label and upward arrow, trust, black ink on white",
+      "text_display": "Et **27%** plus dignes de confiance."
     },
     {
       "id": 106,
@@ -1094,7 +1152,8 @@
       "image_prompt": "A speech bubble with a long ellipsis and a downward arrow, full reveal antipattern crossed",
       "duration_est": 4,
       "klein_prompt": "Simple black and white line drawing on pure white background. A large speech bubble in the center. Inside the bubble a long horizontal ellipsis of seven dots, and a downward arrow at the end. A bold X crosses out the entire bubble. Anti-pattern. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A large speech bubble with long ellipsis and downward arrow inside crossed out by X, anti-pattern, black ink on white"
+      "flux_prompt_E": "A large speech bubble with long ellipsis and downward arrow inside crossed out by X, anti-pattern, black ink on white",
+      "text_display": "Exemple. Pas : la fin était **folle**, je vais te raconter pourquoi."
     },
     {
       "id": 120,
@@ -1103,7 +1162,8 @@
       "image_prompt": "A small speech bubble with a tail, then a forward arrow handing off to a question icon",
       "duration_est": 4,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a small speech bubble with a downward tail and three dots inside. In the middle a short forward arrow pointing right. On the right a bold question mark icon. Handoff to the other. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A small speech bubble then a forward arrow to a question mark icon, handoff, black ink on white"
+      "flux_prompt_E": "A small speech bubble then a forward arrow to a question mark icon, handoff, black ink on white",
+      "text_display": "Mais : la fin était **folle**. Bref. Sinon, et toi ?"
     },
     {
       "id": 121,
@@ -1140,7 +1200,8 @@
       "image_prompt": "A portrait silhouette with the year 1927 below, classic psychology origin",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. A simple silhouette portrait bust outline in the center. Below the portrait the year 1927 in bold digits. Classic origin. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A silhouette portrait bust with year 1927 below, classic origin, black ink on white"
+      "flux_prompt_E": "A silhouette portrait bust with year 1927 below, classic origin, black ink on white",
+      "text_display": "Effet Zeigarnik. Démontré dès **1927**."
     },
     {
       "id": 125,
@@ -1149,7 +1210,8 @@
       "image_prompt": "An open loop on left vs five small smile shapes on right with a bold scale tipping left",
       "duration_est": 4,
       "klein_prompt": "Simple black and white line drawing on pure white background. A balance scale tipping clearly to the left. On the left pan a small open loop with a gap. On the right pan five small upward curved smile shapes stacked. The left pan is heavier. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A balance scale tipping left with an open loop on left and five smiles on right, black ink on white"
+      "flux_prompt_E": "A balance scale tipping left with an open loop on left and five smiles on right, black ink on white",
+      "text_display": "**Plus efficace** que cinq blagues bien placées."
     },
     {
       "id": 126,
@@ -1221,7 +1283,8 @@
       "image_prompt": "A bold number 5 alongside a 0 with a DNA helix crossed out beside",
       "duration_est": 4,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold digit 5. In the middle a large bold digit 0. On the right a small DNA double helix outline with a bold X crossing through it. No innate talent required. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bold 5 then bold 0 then a crossed-out DNA helix, no innate talent, black ink on white"
+      "flux_prompt_E": "Bold 5 then bold 0 then a crossed-out DNA helix, no innate talent, black ink on white",
+      "text_display": "Cinq techniques. **Zéro talent** inné requis."
     },
     {
       "id": 134,
@@ -1240,7 +1303,8 @@
       "image_prompt": "A university column building with year 2020 below and a small group of figures icon",
       "duration_est": 4,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a simplified university column building facade with the year 2020 in bold digits beneath. On the right a cluster of six tiny stick figure heads side by side representing a sample group. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A university facade with 2020 below and a small cluster of stick figures, sample, black ink on white"
+      "flux_prompt_E": "A university facade with 2020 below and a small cluster of stick figures, sample, black ink on white",
+      "text_display": "Mesuré par Berkeley en 2020. **1200 sujets**."
     },
     {
       "id": 136,

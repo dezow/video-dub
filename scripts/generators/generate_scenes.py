@@ -118,6 +118,56 @@ def _pick_image(seg_dir: Path, shot_id: int) -> Path | None:
     return None
 
 
+def _selected_word_image_for_shot(project: str, episode: str, shot_id: int) -> str | None:
+    """If tracking has `selected_image=W` for this shot, return the word
+    embedded in the corresponding word-image PNG manifest.
+
+    Lookup order :
+      1. tracking.json[episodes][ep][lines][shot_id - 1]
+      2. selected_image_file or verdict_W_image_file → resolve next to it
+         the matching `*.manifest.json` and read its `word` key
+      3. fallback : glob `shot_NN_word_*.manifest.json` and pick the most
+         recently approved one (mtime)
+
+    Returns the word string (to feed to SceneSpec.word_image_text) or
+    None if the shot has no approved W word-image.
+    """
+    import json as _json
+    tracking_p = ROOT / "projects" / project / "tracking.json"
+    if not tracking_p.exists():
+        return None
+    try:
+        tracking = _json.loads(tracking_p.read_text())
+    except Exception:
+        return None
+    line_key = str(shot_id - 1)  # tracking uses 0-indexed line ids
+    line = (tracking.get("episodes", {}).get(episode, {})
+            .get("lines", {}).get(line_key, {}))
+    if line.get("selected_image") != "W":
+        return None
+    # Resolve the manifest path for the W PNG
+    rel = line.get("selected_image_file") or line.get("verdict_W_image_file") or ""
+    manifest_path = None
+    if rel:
+        p = ROOT / rel
+        if p.exists():
+            manifest_path = p.with_suffix(".manifest.json")
+    # Fallback : glob the segments dir for any matching word-image manifest
+    if not manifest_path or not manifest_path.exists():
+        seg = ROOT / "projects" / project / "segments" / episode
+        manifests = sorted(seg.glob(f"shot_{shot_id:02d}_word_*.manifest.json"),
+                           key=lambda x: x.stat().st_mtime, reverse=True)
+        if manifests:
+            manifest_path = manifests[0]
+    if not manifest_path or not manifest_path.exists():
+        return None
+    try:
+        m = _json.loads(manifest_path.read_text())
+        return m.get("word") or m.get("spec", {}).get("word_image_text")
+    except Exception:
+        return None
+
+
 def _shot_duration_s(timings_path: Path, shot_id: int) -> float:
     """Read voice_timings JSON to get the audio duration of this shot."""
     if not timings_path.exists():
@@ -210,9 +260,12 @@ def main() -> int:
         # Word-image mode : overrides image lookup. Source priority:
         #   1. --word-image CLI override
         #   2. shot.word_image_text in the script JSON
+        #   3. tracking.json says selected_image=W (user picked the
+        #      word-image variant in the viewer) → read word from manifest
         word_image_text = (
             word_image_overrides.get(sid)
             or shot.get("word_image_text")
+            or _selected_word_image_for_shot("microlearning_youtube", args.episode, sid)
         )
         img_path = None
         if not word_image_text:

@@ -33,7 +33,8 @@
       "image_prompt": "Same stick figure slouched back in chair, laptop showing cat icon, clock showing 2 hours passed",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure now slouched back in the chair with arms hanging limp. The laptop screen shows a simple cat face icon. Above the desk a simple hourglass with almost all sand fallen to the bottom half showing 2 hours passed. Expression is guilt: downturned mouth, half-closed eyes. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same stick figure slouched back in chair, laptop showing cat icon, hourglass with sand fully fallen showing 2 hours passed, black ink on white"
+      "flux_prompt_E": "Same stick figure slouched back in chair, laptop showing cat icon, hourglass with sand fully fallen showing 2 hours passed, black ink on white",
+      "text_display": "Et **2 heures** plus tard, t'as regardé 14 vidéos sur des chats qui tombent de tables."
     },
     {
       "id": 4,
@@ -69,7 +70,8 @@
       "image_prompt": "Large crowd of stick figures, 19 out of 20 highlighted with phone icons above their heads",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Twenty stick figures with round heads in four rows of five. Nineteen of them have a small rectangle phone icon floating above their heads. One single figure has nothing above its head. All figures same size evenly spaced. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Large crowd of stick figures, 19 out of 20 highlighted with phone icons above their heads, black ink on white"
+      "flux_prompt_E": "Large crowd of stick figures, 19 out of 20 highlighted with phone icons above their heads, black ink on white",
+      "text_display": "**95% des étudiants** procrastinent régulièrement."
     },
     {
       "id": 8,
@@ -141,7 +143,8 @@
       "image_prompt": "A serious businessman stick figure in a suit at a desk inside a brain, organized papers",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Inside a brain outline a small stick figure sits at a rectangle desk wearing a rectangle suit jacket. On the desk neat stacks of paper rectangles. The figure has a calm serious expression with straight mouth and level eyes. Organized and rational. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A serious businessman stick figure in a suit at a desk inside a brain, organized papers, black ink on white"
+      "flux_prompt_E": "A serious businessman stick figure in a suit at a desk inside a brain, organized papers, black ink on white",
+      "text_display": "Le premier, c'est ton **cortex** préfrontal. Le manager."
     },
     {
       "id": 16,
@@ -186,7 +189,8 @@
       "image_prompt": "The teenager grabbing candy from a jar with both hands, wild excited expression",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. The spiky-haired stick figure reaches both arms into a large circle jar shape and grabs small circle candy shapes with both hands. Eyes are wide excited circles. Mouth is a huge upward grin. Small motion lines show grabbing speed. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The teenager grabbing candy from a jar with both hands, wild excited expression, black ink on white"
+      "flux_prompt_E": "The teenager grabbing candy from a jar with both hands, wild excited expression, black ink on white",
+      "text_display": "Lui, il veut du plaisir. Maintenant. Pas dans **3 mois**."
     },
     {
       "id": 21,
@@ -249,7 +253,8 @@
       "image_prompt": "A large reward far away appearing tiny through a shrinking lens",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the right a large star reward shape at full size. A long dotted line extends to the left representing distance and time. At the far left end the same star appears as a tiny dot barely visible. Distance shrinks the perceived value. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A large reward far away appearing tiny through a shrinking lens, black ink on white"
+      "flux_prompt_E": "A large reward far away appearing tiny through a shrinking lens, black ink on white",
+      "text_display": "Un plaisir dans **3 mois**, pour lui ça vaut presque rien."
     },
     {
       "id": 28,
@@ -312,7 +317,8 @@
       "image_prompt": "A scientist looking at brain scans on a screen, pointing at a highlighted area",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in a rectangle lab coat on the left points at a rectangle screen on the right. On the screen two brain outlines displayed side by side with one area highlighted by a bold circle and radiating lines. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A scientist looking at brain scans on a screen, pointing at a highlighted area, black ink on white"
+      "flux_prompt_E": "A scientist looking at brain scans on a screen, pointing at a highlighted area, black ink on white",
+      "text_display": "Des **chercheurs** de Sheffield ont scanné des procrastinateurs chroniques."
     },
     {
       "id": 35,
@@ -321,7 +327,8 @@
       "image_prompt": "Brain cross-section with amygdala glowing hot and enlarged",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in cross-section from the side. In the lower center a small oval shape is enlarged with dense cross-hatch shading and bold radiating heat lines around it. The rest of the brain is normal outline. The amygdala dominates. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Brain cross-section with amygdala glowing hot and enlarged, black ink on white"
+      "flux_prompt_E": "Brain cross-section with amygdala glowing hot and enlarged, black ink on white",
+      "text_display": "Résultat : leur **amygdale** est plus grosse et plus réactive."
     },
     {
       "id": 36,
@@ -348,7 +355,8 @@
       "image_prompt": "A stick figure hiding under a phone-shaped umbrella while responsibilities rain down",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands in the center holding a large rectangle phone shape above its head like an umbrella. Around the figure small task rectangles and deadline hourglass shapes fall like rain. The phone blocks them all. The figure looks comfortable underneath. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure hiding under a phone-shaped umbrella while responsibilities rain down, black ink on white"
+      "flux_prompt_E": "A stick figure hiding under a phone-shaped umbrella while responsibilities rain down, black ink on white",
+      "text_display": "Et le téléphone, c'est l'abri parfait. **Zéro risque**, zéro effort, plaisir immédiat."
     },
     {
       "id": 39,
@@ -366,7 +374,8 @@
       "image_prompt": "Stick figure at desk with calm expression, tiny timer showing 2 on the desk",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head sits at a rectangle desk with a calm neutral expression. On the desk a tiny square timer shape with the number 2 on its face. The figure's posture is relaxed not stressed. No pressure. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure at desk with calm expression, tiny timer showing 2 on the desk, black ink on white"
+      "flux_prompt_E": "Stick figure at desk with calm expression, tiny timer showing 2 on the desk, black ink on white",
+      "text_display": "Si une tâche te paralyse, dis-toi juste : **2 minutes** et j'arrête."
     },
     {
       "id": 41,
@@ -375,7 +384,8 @@
       "image_prompt": "A crossed-out large clock, replaced by a tiny timer",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A single large hourglass shape in the center with a bold X drawn diagonally across it. Nothing else. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A single large hourglass with a bold X across it, black ink on white"
+      "flux_prompt_E": "A single large hourglass with a bold X across it, black ink on white",
+      "text_display": "Pas **30 minutes**. Pas une heure."
     },
     {
       "id": 42,
@@ -402,7 +412,8 @@
       "image_prompt": "A small flame being lit, tiny but growing",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A small triangle flame shape in the center just lit with tiny radiating glow lines. The flame is small but clearly growing. A small stick figure hand holds a match that just lit it. The beginning of momentum. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A small flame being lit, tiny but growing, black ink on white"
+      "flux_prompt_E": "A small flame being lit, tiny but growing, black ink on white",
+      "text_display": "**Et là**, un truc magique se passe."
     },
     {
       "id": 45,
@@ -411,7 +422,8 @@
       "image_prompt": "A progress bar that was supposed to stop at the beginning but keeps going to 80 percent filled",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal rectangle progress bar across the frame. A tiny mark at the far left shows where it was supposed to stop. But the bar is filled boldly to about four-fifths of the way across. It kept going way past the planned stop point. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A progress bar that was supposed to stop at the beginning but keeps going to 80 percent filled, black ink on white"
+      "flux_prompt_E": "A progress bar that was supposed to stop at the beginning but keeps going to 80 percent filled, black ink on white",
+      "text_display": "Dans **80% des cas**, tu continues."
     },
     {
       "id": 46,
@@ -429,7 +441,8 @@
       "image_prompt": "A brain physically pulled by a magnet toward an unfinished task",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A single puzzle outline with three pieces filled in and one piece missing in the bottom right corner, leaving an empty notch shape. Nothing else. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A puzzle outline with one piece missing in the bottom right corner, black ink on white"
+      "flux_prompt_E": "A puzzle outline with one piece missing in the bottom right corner, black ink on white",
+      "text_display": "C'est l'effet **Zeigarnik**."
     },
     {
       "id": 48,
@@ -465,7 +478,8 @@
       "image_prompt": "A stick figure running downhill effortlessly, gravity pulling forward, big momentum smile",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head runs down a simple slope from left to right. Bold motion lines trail behind. A gravity arrow pulls the figure forward and downhill. The expression is a wide smile of effortless momentum. No struggle. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure running downhill effortlessly, gravity pulling forward, big momentum smile, black ink on white"
+      "flux_prompt_E": "A stick figure running downhill effortlessly, gravity pulling forward, big momentum smile, black ink on white",
+      "text_display": "Une **fois lancé**, il veut finir."
     },
     {
       "id": 52,
@@ -483,7 +497,8 @@
       "image_prompt": "Stick figure looking at a scary task paper, setting a tiny timer, taking a deep breath",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure on the left looks at a large rectangle task paper with a bold exclamation mark on it. The figure's one hand sets a tiny timer on the desk. The other hand is on the chest taking a breath. Brave but calm expression. About to start. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure looking at a scary task paper, setting a tiny timer, taking a deep breath, black ink on white"
+      "flux_prompt_E": "Stick figure looking at a scary task paper, setting a tiny timer, taking a deep breath, black ink on white",
+      "text_display": "Teste ce soir. Choisis ta tâche la plus effrayante. Fais juste **2 minutes**."
     },
     {
       "id": 54,
@@ -501,7 +516,8 @@
       "image_prompt": "Two objects tied together: headphones and a broom, connected by a knot",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a circle headphone shape. On the right a simple broom shape with stick and bristles. Between them a bold knot ties them together with a short rope line. Two opposites forced together. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two objects tied together: headphones and a broom, connected by a knot, black ink on white"
+      "flux_prompt_E": "Two objects tied together: headphones and a broom, connected by a knot, black ink on white",
+      "text_display": "Le principe : tu colles un **truc** que t'adores avec un truc que tu détestes."
     },
     {
       "id": 56,
@@ -546,7 +562,8 @@
       "image_prompt": "A simple bar chart showing dramatic improvement, 51% label",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A simple bar chart with two vertical rectangle bars. The left bar is medium height. The right bar is noticeably taller about 1.5 times. A bold upward arrow between them. The number 51 sits above the difference. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A simple bar chart showing dramatic improvement with 51 percent difference, black ink on white"
+      "flux_prompt_E": "A simple bar chart showing dramatic improvement with 51 percent difference, black ink on white",
+      "text_display": "Une étude de Wharton a testé ça sur **226 personnes**."
     },
     {
       "id": 61,
@@ -555,7 +572,8 @@
       "image_prompt": "The bar chart zoomed in, the improvement highlighted with emphasis lines",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Close-up of the taller bar from the chart with bold radiating emphasis lines around its top. The increase is dramatic and clear. Small sparkle marks at the peak. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The bar chart zoomed in, the improvement highlighted with emphasis lines, black ink on white"
+      "flux_prompt_E": "The bar chart zoomed in, the improvement highlighted with emphasis lines, black ink on white",
+      "text_display": "Résultat : **51% de régularité** en plus."
     },
     {
       "id": 62,
@@ -609,7 +627,8 @@
       "image_prompt": "Two stick figures at desks in same room, both focused and productive",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures at rectangle desks in the same space indicated by a simple floor line connecting them. Both figures lean forward focused on their work. Small concentration lines near their heads. Productive parallel work. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two stick figures at desks in same room, both focused and productive, black ink on white"
+      "flux_prompt_E": "Two stick figures at desks in same room, both focused and productive, black ink on white",
+      "text_display": "C'est un **hack** utilisé par les personnes T.D.A.H. depuis des années."
     },
     {
       "id": 68,
@@ -645,7 +664,8 @@
       "image_prompt": "The manager inside the brain straightening up because someone is watching",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Inside a brain outline the suited manager figure who was slumped now sits up straight with alert eyes. Outside the brain a second stick figure simply sits nearby working. An arrow from the external figure to the manager shows the implicit activation. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The manager inside the brain straightening up because someone is watching, black ink on white"
+      "flux_prompt_E": "The manager inside the brain straightening up because someone is watching, black ink on white",
+      "text_display": "Ton **cortex** préfrontal s'active par pression sociale implicite."
     },
     {
       "id": 72,
@@ -654,7 +674,8 @@
       "image_prompt": "Simple bar chart showing 32 percent improvement, two figures working side by side below",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Top half: two vertical bars the right one taller by about a third with a bold upward arrow and the number 32. Bottom half: two stick figures at desks side by side. The chart above shows their productivity boost. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple bar chart showing 32 percent improvement, two figures working side by side below, black ink on white"
+      "flux_prompt_E": "Simple bar chart showing 32 percent improvement, two figures working side by side below, black ink on white",
+      "text_display": "Une étude montre **32% de productivité** en plus."
     },
     {
       "id": 73,
@@ -717,7 +738,8 @@
       "image_prompt": "Simple sequence of blocks: work block then small pause block, repeating twice",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A round tomato shape with a small leafy stem on top in the center. Next to it on the right a small zzz sleep symbol made of three short stacked z letters. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A round tomato with a leafy stem next to a small zzz sleep symbol, black ink on white"
+      "flux_prompt_E": "A round tomato with a leafy stem next to a small zzz sleep symbol, black ink on white",
+      "text_display": "Le Pomodoro classique : **25 minutes** de travail, 5 de pause."
     },
     {
       "id": 80,
@@ -726,7 +748,8 @@
       "image_prompt": "A crossed-out timer, replaced by a lightbulb with an arrow pointing to a specific moment",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a circle timer with a bold X through it. Not the important part. On the right a lightbulb shape with a bold arrow pointing downward to a specific spot between two blocks. The real trick is WHEN you stop. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A crossed-out timer, replaced by a lightbulb with an arrow pointing to a specific moment, black ink on white"
+      "flux_prompt_E": "A crossed-out timer, replaced by a lightbulb with an arrow pointing to a specific moment, black ink on white",
+      "text_display": "Mais la vraie **astuce**, c'est pas le timer."
     },
     {
       "id": 81,
@@ -762,7 +785,8 @@
       "image_prompt": "The jigsaw puzzle with one piece missing, brain magnetically drawn to it",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A large bold question mark above a puzzle outline with one piece missing in the bottom right corner. Nothing else. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A large bold question mark above a puzzle with one piece missing, black ink on white"
+      "flux_prompt_E": "A large bold question mark above a puzzle with one piece missing, black ink on white",
+      "text_display": "Pourquoi ? Encore l'effet **Zeigarnik**."
     },
     {
       "id": 85,
@@ -789,7 +813,8 @@
       "image_prompt": "A smooth flat surface with a stick figure sliding effortlessly from break to work",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A perfectly flat horizontal surface. A stick figure slides smoothly from a couch shape on the left to a desk shape on the right. No bumps no obstacles. Motion lines show frictionless gliding. The transition is seamless. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A smooth flat surface with a stick figure sliding effortlessly from break to work, black ink on white"
+      "flux_prompt_E": "A smooth flat surface with a stick figure sliding effortlessly from break to work, black ink on white",
+      "text_display": "**Zéro friction**. Zéro procrastination."
     },
     {
       "id": 88,
@@ -870,7 +895,8 @@
       "image_prompt": "A stick figure casually folding three shirts, drawer open, easy smile",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands in front of an open rectangle drawer. Both hands fold a small rectangle shirt shape. Two more shirts wait on the side. The figure has a casual easy smile. Simple task no resistance. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure casually folding three shirts, drawer open, easy smile, black ink on white"
+      "flux_prompt_E": "A stick figure casually folding three shirts, drawer open, easy smile, black ink on white",
+      "text_display": "Mettre 3 t-shirts dans le tiroir ? **30 secondes**."
     },
     {
       "id": 97,
@@ -897,7 +923,8 @@
       "image_prompt": "A chain of small star bursts, each triggering the next, building momentum",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal chain of small star burst shapes from left to right. Each star is slightly bigger than the previous. Small arrows connect each star to the next showing chain reaction. Momentum builds from tiny sparks to bigger energy. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A chain of small star bursts, each triggering the next, building momentum, black ink on white"
+      "flux_prompt_E": "A chain of small star bursts, each triggering the next, building momentum, black ink on white",
+      "text_display": "Chaque micro-action déclenche un micro-boost de **dopamine**."
     },
     {
       "id": 100,
@@ -915,7 +942,8 @@
       "image_prompt": "A stick figure fully in flow at their desk, papers flying, productive chaos, huge smile",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure at a desk working intensely. Papers and ideas represented by lightbulbs fly around the figure. The posture is fully engaged leaning forward. Motion lines suggest speed and flow. The expression is a huge joyful smile. Completely in the zone. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure fully in flow at their desk, papers flying, productive chaos, huge smile, black ink on white"
+      "flux_prompt_E": "A stick figure fully in flow at their desk, papers flying, productive chaos, huge smile, black ink on white",
+      "text_display": "Au bout de **5 minutes**, t'es lancé."
     },
     {
       "id": 102,
@@ -933,7 +961,8 @@
       "image_prompt": "A stick figure leaning forward with a secretive expression, hand cupped near mouth",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head leans forward toward the viewer. One hand is cupped near the mouth as if sharing a secret. The expression is conspiratorial with raised eyebrows and a slight knowing smile. About to reveal something important. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure leaning forward with a secretive expression, hand cupped near mouth, black ink on white"
+      "flux_prompt_E": "A stick figure leaning forward with a secretive expression, hand cupped near mouth, black ink on white",
+      "text_display": "Maintenant je vais te dire un **truc** que personne dit."
     },
     {
       "id": 104,
@@ -1014,7 +1043,8 @@
       "image_prompt": "Number 1 and a tiny timer next to a door being pushed open",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 1 in a circle on the left. On the right a tiny timer shape next to a simple rectangle door being pushed open by a hand. The door crack lets light through. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 1 and a tiny timer next to a door being pushed open, black ink on white"
+      "flux_prompt_E": "Number 1 and a tiny timer next to a door being pushed open, black ink on white",
+      "text_display": "Un : la règle des **2 minutes** pour briser l'inertie."
     },
     {
       "id": 113,
@@ -1050,7 +1080,8 @@
       "image_prompt": "Number 5 and a tiny footstep at the base of a mountain",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 5 in a circle on the left. On the right a tiny footprint at the base of a triangle mountain. The smallest step defeats the biggest fear. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 5 and a tiny footstep at the base of a mountain, black ink on white"
+      "flux_prompt_E": "Number 5 and a tiny footstep at the base of a mountain, black ink on white",
+      "text_display": "Cinq : le hack du premier pas pour neutraliser la **paralysie**."
     },
     {
       "id": 117,

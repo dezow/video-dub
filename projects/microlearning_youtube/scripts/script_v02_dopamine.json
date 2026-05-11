@@ -109,7 +109,8 @@
       "image_prompt": "Stick figure slumped on couch scrolling phone, clock showing 2 hours passed, zombie expression",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure slouches on a simple couch shape. One arm holds a rectangle phone. Eyes are glazed half-open. Above the couch a small hourglass with all sand at the bottom. The figure scrolls on autopilot. A zombie doing nothing. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure slumped on couch scrolling phone, hourglass fully emptied beside, zombie expression, black ink on white"
+      "flux_prompt_E": "Stick figure slumped on couch scrolling phone, hourglass fully emptied beside, zombie expression, black ink on white",
+      "text_display": "Tu scrolles pendant **2 heures**."
     },
     {
       "id": 12,
@@ -173,7 +174,8 @@
       "image_prompt": "A brain with a crossed-out smiley, debunking the myth",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. Above it a circle smiley face with a bold X drawn through it. The common belief is wrong. Below the crossed smiley a bold question mark. What is dopamine really? Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with a crossed-out smiley, debunking the myth, black ink on white"
+      "flux_prompt_E": "A brain with a crossed-out smiley, debunking the myth, black ink on white",
+      "text_display": "La **dopamine**, c'est pas ce que tu crois."
     },
     {
       "id": 19,
@@ -200,7 +202,8 @@
       "image_prompt": "A brain leaning forward eagerly, eyes focused on something ahead, excited about what's coming",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline leaning forward to the right with wide eager circle eyes. One stick arm reaches forward toward a distant glowing star shape. Motion lines show forward movement. The brain is excited about what's COMING not what it HAS. Anticipation not pleasure. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain leaning forward eagerly, eyes focused on something ahead, excited about what's coming, black ink on white"
+      "flux_prompt_E": "A brain leaning forward eagerly, eyes focused on something ahead, excited about what's coming, black ink on white",
+      "text_display": "La **dopamine**, c'est l'hormone de l'anticipation."
     },
     {
       "id": 22,
@@ -245,7 +248,8 @@
       "image_prompt": "A stick figure eating ice cream but with a flat expression, feeling it but not caring",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure holds an ice cream cone shape and licks it. The mouth technically tastes it. But the expression is completely flat. No smile no excitement. The figure FEELS the pleasure but doesn't CARE. Without dopamine pleasure exists but desire doesn't. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure eating ice cream but with a flat expression, feeling it but not caring, black ink on white"
+      "flux_prompt_E": "A stick figure eating ice cream but with a flat expression, feeling it but not caring, black ink on white",
+      "text_display": "Sans **dopamine**, tu peux encore ressentir du plaisir."
     },
     {
       "id": 27,
@@ -272,7 +276,8 @@
       "image_prompt": "Three icons: play button, heart, bell, each shooting a tiny spark into the brain",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Three icons in a row: a rectangle phone screen, a heart shape, a bell shape. Each shoots a tiny spark line toward a brain outline below. The sparks are very small. Micro-doses. Frequent but tiny. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Three icons: phone screen, heart, bell, each shooting a tiny spark into the brain, black ink on white"
+      "flux_prompt_E": "Three icons: phone screen, heart, bell, each shooting a tiny spark into the brain, black ink on white",
+      "text_display": "Chaque vidéo, chaque like, chaque notification donne un micro-shot de **dopamine**."
     },
     {
       "id": 30,
@@ -299,7 +304,8 @@
       "image_prompt": "A comparison: tiny dopamine drops from real activities vs a flood from the phone",
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. Left side: a dumbbell, a desk, a paintbrush each producing one tiny droplet upward. Right side: a phone producing a massive waterfall of droplets. The real activities can't compete with the phone's instant flood. The brain turns toward the phone. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A comparison: tiny dopamine drops from real activities vs a flood from the phone, black ink on white"
+      "flux_prompt_E": "A comparison: tiny dopamine drops from real activities vs a flood from the phone, black ink on white",
+      "text_display": "Et les vrais trucs — le sport, le travail, la créativité — ça produit moins de **dopamine** que ton téléphone."
     },
     {
       "id": 33,
@@ -380,7 +386,8 @@
       "image_prompt": "A clock showing 2 hours, a phone placed in a drawer, simple and doable",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A small hourglass with sand halfway through. Next to it a rectangle phone being placed inside a simple drawer shape by a stick hand. The drawer closes. Simple achievable daily habit. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "An hourglass next to a phone placed in a drawer, simple and doable, black ink on white"
+      "flux_prompt_E": "An hourglass next to a phone placed in a drawer, simple and doable, black ink on white",
+      "text_display": "Juste **2 heures** par jour. Sans stimulation facile."
     },
     {
       "id": 42,
@@ -425,7 +432,8 @@
       "image_prompt": "The same stick figure now looking around with slight curiosity, something shifting",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure but the posture has shifted. The figure looks around with slightly raised eyebrows. One hand releases the chair. A small question mark of curiosity floats nearby. Something is changing inside. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The same stick figure now looking around with slight curiosity, something shifting, black ink on white"
+      "flux_prompt_E": "The same stick figure now looking around with slight curiosity, something shifting, black ink on white",
+      "text_display": "Et puis un **truc** bizarre se passe."
     },
     {
       "id": 47,
@@ -443,7 +451,8 @@
       "image_prompt": "A brain looking around the empty room, starting to generate its own ideas",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline looking left and right with searching eyes. No phone no screen. Inside the brain small lightbulb shapes start appearing one by one. The brain generates its own ideas when external stimulation is removed. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain looking around the empty room, starting to generate its own ideas, black ink on white"
+      "flux_prompt_E": "A brain looking around the empty room, starting to generate its own ideas, black ink on white",
+      "text_display": "L'ennui, c'est le signal que ton cerveau cherche de la **dopamine** ailleurs."
     },
     {
       "id": 49,
@@ -470,7 +479,8 @@
       "image_prompt": "Large bold number 2 with hourglass below, sand flowing",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A large bold numeral 2 in the center of the frame. Below the 2 a simple hourglass shape with sand flowing from the top chamber down to the bottom chamber. Small radiating straight lines around the hourglass to emphasize duration. Just these two elements. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Large bold number 2 in center, hourglass below with sand flowing from top to bottom, small radiating lines around hourglass, black ink on white"
+      "flux_prompt_E": "Large bold number 2 in center, hourglass below with sand flowing from top to bottom, small radiating lines around hourglass, black ink on white",
+      "text_display": "**2 heures** par jour. Pas plus."
     },
     {
       "id": 52,
@@ -497,7 +507,8 @@
       "image_prompt": "A brain releasing a spark each time a checkbox gets ticked, cause and effect",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline at the top. Below it three checkboxes in a row. As each box gets a checkmark a small spark shoots upward from the box to the brain. Each completion triggers a dopamine release. Direct cause and effect. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain releasing a spark each time a checkbox gets ticked, cause and effect, black ink on white"
+      "flux_prompt_E": "A brain releasing a spark each time a checkbox gets ticked, cause and effect, black ink on white",
+      "text_display": "Ton cerveau produit de la dopamine chaque **fois que** tu termines quelque chose."
     },
     {
       "id": 55,
@@ -506,7 +517,8 @@
       "image_prompt": "Three tiny tasks: making bed, washing a cup, sending one message, all with checkmarks",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Three tiny scenes in a row. Left: a rectangle bed being made neatly with a checkmark. Center: a circle cup being washed with a checkmark. Right: a phone with one sent message with a checkmark. Ridiculously small tasks. But they work. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Three tiny tasks: making bed, washing a cup, sending one message, all with checkmarks, black ink on white"
+      "flux_prompt_E": "Three tiny tasks: making bed, washing a cup, sending one message, all with checkmarks, black ink on white",
+      "text_display": "N'importe quoi. Même un **truc** minuscule."
     },
     {
       "id": 56,
@@ -515,7 +527,8 @@
       "image_prompt": "A stick figure quickly organizing a messy desk, timer showing 3 minutes",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure rapidly organizing a messy rectangle desk. Papers stacked items aligned. A small timer shows 3 minutes. The desk goes from chaos to order. A checkmark appears above. Quick win. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure quickly organizing a messy desk, timer showing 3 minutes, black ink on white"
+      "flux_prompt_E": "A stick figure quickly organizing a messy desk, timer showing 3 minutes, black ink on white",
+      "text_display": "Range ton bureau. Ça prend **3 minutes**."
     },
     {
       "id": 57,
@@ -524,7 +537,8 @@
       "image_prompt": "A stick figure doing one pushup, timer showing 1 minute, tiny effort big reward",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in pushup position. Arms bent body straight. A tiny timer shows 1 minute. The effort is minimal but the brain above releases a spark anyway. The brain doesn't care about the SIZE of the achievement. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure doing one pushup, timer showing 1 minute, tiny effort big reward, black ink on white"
+      "flux_prompt_E": "A stick figure doing one pushup, timer showing 1 minute, tiny effort big reward, black ink on white",
+      "text_display": "Fais 10 pompes. Ça prend **1 minute**."
     },
     {
       "id": 58,
@@ -569,7 +583,8 @@
       "image_prompt": "A chain reaction: tidy desk → open laptop → write one line → full document, chain links",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Four scenes connected by bold arrows left to right. First: a tidy desk. Second: an open laptop. Third: a laptop screen with one wavy line. Fourth: a laptop screen full of wavy lines. Each tiny step triggers the next. Chain reaction. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A chain of four steps with arrows: tidy desk, open laptop, one wavy line on screen, full screen of wavy lines, black ink on white"
+      "flux_prompt_E": "A chain of four steps with arrows: tidy desk, open laptop, one wavy line on screen, full screen of wavy lines, black ink on white",
+      "text_display": "Un **truc** rangé mène à un projet commencé."
     },
     {
       "id": 63,
@@ -623,7 +638,8 @@
       "duration_est": 3,
       "image_prompt": "Three separate small sparks merging into one large burst",
       "klein_prompt": "Simple black and white line drawing on pure white background. Three small circle shapes on the left, each with tiny radiating lines like sparks. Curved arrows from all three converge toward one large starburst shape on the right. The starburst has bold thick radiating lines much larger than the individual sparks. Combination is more powerful. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Three small sparks on the left merging via arrows into one large starburst on the right, combination is powerful, black ink on white"
+      "flux_prompt_E": "Three small sparks on the left merging via arrows into one large starburst on the right, combination is powerful, black ink on white",
+      "text_display": "L'idée : empiler plusieurs sources naturelles de **dopamine** en même temps."
     },
     {
       "id": 69,
@@ -650,7 +666,8 @@
       "duration_est": 3,
       "image_prompt": "Three small bars merging into one tall bar",
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left three short vertical rectangle bars side by side, each about one third height. A bold plus sign between each bar. On the right separated by an equals sign, one tall vertical rectangle bar reaching three times the height. The multiplication effect of combining sources. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Three short bars with plus signs between them, equals sign, then one tall bar three times the height, multiplication effect, black ink on white"
+      "flux_prompt_E": "Three short bars with plus signs between them, equals sign, then one tall bar three times the height, multiplication effect, black ink on white",
+      "text_display": "Chacun libère un peu de **dopamine**. Ensemble, l'effet est multiplié."
     },
     {
       "id": 72,
@@ -659,7 +676,8 @@
       "duration_est": 3,
       "image_prompt": "A stick figure professor pointing at the three stacked blocks with a checkmark",
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a stick figure with round head wearing a simple triangle lab coat shape. One arm extends pointing to the right. On the right the same three stacked blocks from shot 62 with a bold checkmark next to them. Validated by research. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure in a lab coat pointing at three stacked blocks with a bold checkmark, validated by research, black ink on white"
+      "flux_prompt_E": "A stick figure in a lab coat pointing at three stacked blocks with a bold checkmark, validated by research, black ink on white",
+      "text_display": "Andrew **Huberman** appelle ça le stacking. Et c'est validé par la recherche."
     },
     {
       "id": 73,
@@ -695,7 +713,8 @@
       "duration_est": 3,
       "image_prompt": "Stick figure slumped on couch with phone, food, and screen simultaneously",
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head slouches on a simple rectangle couch. One hand holds a rectangle phone. On the lap a rectangle food tray. In front a large rectangle screen shape. The figure has glazed half-closed eyes. Triple stimulation zero effort. Dashed downward arrow beside the figure. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure slumped on couch holding phone, food tray on lap, screen in front, glazed eyes, triple stimulation zero effort, black ink on white"
+      "flux_prompt_E": "A stick figure slumped on couch holding phone, food tray on lap, screen in front, glazed eyes, triple stimulation zero effort, black ink on white",
+      "text_display": "Scroller en mangeant en regardant une série : triple dose, **zéro effort**."
     },
     {
       "id": 77,
@@ -767,7 +786,8 @@
       "image_prompt": "A stick figure working focused at desk, then same figure relaxing with phone, structured rotation",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two scenes connected by a bold arrow. Left: stick figure working at desk with focused posture for 45 min shown on a timer. Right: same figure relaxing on couch with phone for 15 min. Structured rotation. Earned pleasure. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure working focused at desk, then same figure relaxing with phone, structured rotation, black ink on white"
+      "flux_prompt_E": "A stick figure working focused at desk, then same figure relaxing with phone, structured rotation, black ink on white",
+      "text_display": "**45 minutes** de travail. 15 minutes de ce que tu veux."
     },
     {
       "id": 85,
@@ -821,7 +841,8 @@
       "image_prompt": "A stick figure leaning forward with a knowing expression, about to share something important",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head leans forward toward the viewer. One hand raised with index finger up. A knowing half-smile. About to share the most important insight of the video. Conspiratorial intimate. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure leaning forward with a knowing expression, about to share something important, black ink on white"
+      "flux_prompt_E": "A stick figure leaning forward with a knowing expression, about to share something important, black ink on white",
+      "text_display": "Un dernier **truc**."
     },
     {
       "id": 91,
@@ -848,7 +869,8 @@
       "image_prompt": "A pathway in the brain getting wider and bolder with each choice of effort over phone",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Inside a brain outline a pathway from a desk icon to a star grows wider and bolder in three stages left to right. Each stage shows the path getting more defined and the phone shortcut getting fainter. Repeated choice strengthens the right path. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A pathway in the brain getting wider and bolder with each choice of effort over phone, black ink on white"
+      "flux_prompt_E": "A pathway in the brain getting wider and bolder with each choice of effort over phone, black ink on white",
+      "text_display": "Chaque **fois que** tu choisis l'effort au lieu du scroll, tu renforces le circuit."
     },
     {
       "id": 94,
@@ -866,7 +888,8 @@
       "image_prompt": "Same stick figure now walking easily, light feet, the path is established",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure now walking forward with light easy steps. No weight lines. A smooth well-worn path extends ahead. The expression is calm and natural. Two weeks of practice and the hard becomes easy. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same stick figure now walking easily, light feet, the path is established, black ink on white"
+      "flux_prompt_E": "Same stick figure now walking easily, light feet, the path is established, black ink on white",
+      "text_display": "Après **2 semaines**, c'est une habitude."
     },
     {
       "id": 96,
@@ -902,7 +925,8 @@
       "image_prompt": "Number 1 and a phone in a drawer with a 2-hour clock",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 1 in circle on left. On right a phone in a drawer and a small hourglass. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 1 and a phone in a drawer with a small hourglass, black ink on white"
+      "flux_prompt_E": "Number 1 and a phone in a drawer with a small hourglass, black ink on white",
+      "text_display": "Un : le jeûne dopaminergique. **2 heures** par jour sans stimulation facile."
     },
     {
       "id": 100,
@@ -920,7 +944,8 @@
       "image_prompt": "Number 3 and a tiny timer next to a boulder rolling downhill",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 3 in circle on left. On right a tiny timer next to a boulder rolling downhill on its own with motion lines. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 3 and a tiny timer next to a boulder rolling downhill, black ink on white"
+      "flux_prompt_E": "Number 3 and a tiny timer next to a boulder rolling downhill, black ink on white",
+      "text_display": "Trois : le hack du juste **2 minutes**. Commence, et laisse l'inertie faire le reste."
     },
     {
       "id": 102,
@@ -929,7 +954,8 @@
       "image_prompt": "Number 4 and alternating work-play blocks",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 4 in circle on left. On right a stick figure at a desk for a large dark block then the same figure relaxing on a couch for a smaller light block. Two blocks side by side showing the rhythm of work then play. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 4 in a circle, stick figure working at desk then relaxing on couch, work-play rhythm, black ink on white"
+      "flux_prompt_E": "Number 4 in a circle, stick figure working at desk then relaxing on couch, work-play rhythm, black ink on white",
+      "text_display": "Quatre : l'alternance effort-récompense. **45 minutes** de travail, 15 de plaisir mérité."
     },
     {
       "id": 103,

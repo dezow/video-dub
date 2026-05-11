@@ -119,12 +119,19 @@ Structure :
   `"Technique numéro un : <titre>."` — c'est ce qui devient la
   list-card "1. <titre>" automatiquement
 
-### 1.3 bis — Highlights orange dans les sous-titres (OBLIGATOIRE — 12-15% des shots)
+### 1.3 bis — Éléments orange combinés (OBLIGATOIRE — 30-40% des shots)
 
-**Avant** de générer les scenes (Phase 3), passer le script en revue et
-ajouter un champ `text_display` (avec markdown `**mot**`) sur
-**12 à 15% des shots** (≈ 15-20 shots pour un épisode de 100-146 shots).
-Ces mots seront rendus en orange `#FF6A00` dans les sous-titres animés.
+**Cible globale (2026-05-11 v3)** : entre **30 et 40% des shots** de
+chaque épisode doivent avoir un **élément orange** = ratio "1 sur 2.5-3.3".
+
+Trois sources contribuent au total :
+1. **Text highlights** : champ `text_display` avec `**mot**` markdown
+2. **Word-images (channel W)** : `selected_image=W` dans tracking
+3. **List-cards** : intros `Technique numéro N` (auto, 4-6 par épisode)
+
+**Avant** de générer les scenes (Phase 3), passer le script en revue
+et ajouter `text_display` aux shots qui n'ont ni W ni list-card, en
+visant un total combiné de 30-40%.
 
 ```json
 {
@@ -468,11 +475,55 @@ Total temps machine : ~30 min GPU + ~15 min CPU.
 - **DA visuelle** : `_shared/da_references.md` (banner + PP + couleurs)
 - **Bio + identité** : `_shared/bio_proposals.md` (3 angles)
 - **Titres viraux + biais** : `_shared/viral_titles_biases.md`
-- **Titres par épisode v02-v07** : `_shared/viral_proposals_per_episode.md`
+- **Titres par épisode v02-v08** : `_shared/viral_proposals_per_episode.md`
 - **List cards (transitions section)** : `_shared/list_cards_system.md`
 - **Scenes (image + texte composé)** : `_shared/scenes_system.md`
 - **Anonymat upload** : `scripts/clean_metadata.sh`
 - **DA legacy (channels A-F)** : `DIRECTION_ARTISTIQUE.md` (pré-DA refonte mai 2026)
+
+## Fixes critiques 2026-05-11 (à NE PAS oublier en cas de reprise neuve)
+
+Ces fixes sont déjà intégrés au code mais documentés ici pour un agent
+qui prendrait le projet en main sans contexte :
+
+1. **Ink-to-alpha transparency** (`shared/scene_renderer.py::_ink_to_alpha`) :
+   chaque PNG Klein/Flux line-art passe par cette helper avant compositing.
+   Convertit le fond 253-254 blanc imparfait → transparent + RGB noir pur.
+   Élimine le halo rectangulaire visible sur n'importe quel canvas color.
+
+2. **W channel priority** (`scripts/generators/generate_scenes.py::_selected_word_image_for_shot`) :
+   quand un shot a `selected_image=W` dans `tracking.json` (utilisateur a
+   généré un word-image via le viewer), le generator lit le mot depuis le
+   `*.manifest.json` du PNG W et passe `word_image_text=<mot>` à SceneSpec
+   au lieu de l'image flux. La scene est rendue en mode orange BG + mot
+   blanc dynamique. **Sans ce fix**, l'assembly utilise l'ancienne image
+   flux malgré la sélection W.
+
+3. **Stale detection per-episode verdict timestamps**
+   (`storyboard_viewer.py` lignes 248 & 836) : la fraîcheur d'un MP4
+   compare contre les `verdict_*_image_timestamp` de l'épisode SPÉCIFIQUE
+   dans `tracking.json`, NOT le mtime du fichier tracking.json (qui change
+   pour any verdict any episode → false-positive stale). Le viewer dit
+   "ready" quand le MP4 est plus récent que tous les inputs *vraiment*
+   pertinents.
+
+4. **Highlights orange — 30-40% combiné** (révision v3 2026-05-11) :
+   compter les 3 sources (text_display + W + list-cards) ensemble, pas
+   les highlights texte seuls. Voir Phase 1.3 bis ci-dessus.
+
+5. **Voice timings v04 fix** : si shot 1 > 5s pour un texte court,
+   c'est l'ancien matcher LCS qui a échoué — régénérer avec
+   `generate_timings_all.py --episode <ep> --voice <v> --force`. Le
+   period-counting matcher actuel devrait corriger.
+
+6. **Thumbnails compare grid padding** (`viewer/pages/thumbnails_compare.py`) :
+   `n_variants` = max thumbs across eps, chaque row paddée avec
+   `tc-thumb empty` jusqu'à n_variants. Sans ça, un épisode avec plus de
+   thumbnails que les autres décale toutes les rows suivantes.
+
+7. **`update_verdict` exige `line` en int** (`shared/tracking.py`) : passer
+   un str cause TypeError silencieux sur `line + 1` au sein de la
+   fonction. Tous les sites d'appel doivent convertir explicitement.
 
 ---
 

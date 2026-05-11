@@ -247,13 +247,38 @@ def _pipeline_overview_html(*, project_id: str, episode: str,
     if final_mp4.exists():
         final_url = "/" + final_mp4.relative_to(ROOT).as_posix()
         final_size_mb = final_mp4.stat().st_size // 1024 // 1024
-        # Stale check
+        # Stale check : compare MP4 mtime to the latest input that would
+        # legitimately invalidate it. Inputs :
+        #   - script.json mtime (text or prompts changed)
+        #   - full_voice_<voice>.wav mtime (audio re-rendered)
+        #   - voice_timings_<voice>.json mtime (timing alignment changed)
+        #   - latest verdict_*_timestamp for THIS episode in tracking.json
+        #     (NOT the whole file's mtime, which changes for any verdict
+        #     across any episode — false-positive stale otherwise)
         thresholds = []
-        for p in (script_path, pdir/"tracking.json",
+        for p in (script_path,
                   seg_dir/f"full_voice_{selected_voice}.wav",
                   seg_dir/f"voice_timings_{selected_voice}.json"):
             if p.exists():
                 thresholds.append(p.stat().st_mtime)
+        # Per-episode verdict timestamp (from tracking.json content, not file mtime)
+        try:
+            import json as _json
+            from datetime import datetime as _dt
+            _tracking = _json.loads((pdir/"tracking.json").read_text())
+            _ep_lines = _tracking.get("episodes", {}).get(episode, {}).get("lines", {})
+            _latest = 0.0
+            for _line in _ep_lines.values():
+                for _k, _v in _line.items():
+                    if _k.endswith("_timestamp") and isinstance(_v, str):
+                        try:
+                            _latest = max(_latest, _dt.fromisoformat(_v).timestamp())
+                        except ValueError:
+                            pass
+            if _latest > 0:
+                thresholds.append(_latest)
+        except Exception:
+            pass
         mp4_mtime = final_mp4.stat().st_mtime
         final_status = "stale" if any(mp4_mtime + 1 < t for t in thresholds) else "ready"
 
@@ -817,9 +842,27 @@ def generate_page_html(project_id: str, script_name: str) -> str:
         script_path = ROOT / f"projects/{project_id}/scripts/script_{script_name}.json"
         tracking_path = ROOT / f"projects/{project_id}/tracking.json"
         shared_thresholds = []
-        for p in (script_path, tracking_path):
-            if p.exists():
-                shared_thresholds.append(p.stat().st_mtime)
+        if script_path.exists():
+            shared_thresholds.append(script_path.stat().st_mtime)
+        # Use per-episode verdict timestamps from tracking.json content
+        # (NOT the file mtime — that changes for any episode's verdict).
+        try:
+            import json as _json
+            from datetime import datetime as _dt
+            _tracking = _json.loads(tracking_path.read_text()) if tracking_path.exists() else {}
+            _ep_lines = _tracking.get("episodes", {}).get(script_name, {}).get("lines", {})
+            _latest_verdict = 0.0
+            for _line in _ep_lines.values():
+                for _k, _v in _line.items():
+                    if _k.endswith("_timestamp") and isinstance(_v, str):
+                        try:
+                            _latest_verdict = max(_latest_verdict, _dt.fromisoformat(_v).timestamp())
+                        except ValueError:
+                            pass
+            if _latest_verdict > 0:
+                shared_thresholds.append(_latest_verdict)
+        except Exception:
+            pass
         for v in active_voices:
             fa = disco.assets_dir / f"full_voice_{v.name}.wav"
             if fa.exists():
