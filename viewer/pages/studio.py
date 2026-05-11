@@ -375,13 +375,7 @@ _SELECT_CSS = """
   padding: 5px 10px; display: flex; justify-content: space-between;
   font-size: 11px; font-weight: 600; pointer-events: none;
 }
-.tile-keylabel {
-  position: absolute; top: 32px; left: 10px;
-  background: rgba(255,106,0,.95); color: #000;
-  width: 22px; height: 22px; border-radius: 4px;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 13px; pointer-events: none;
-}
+.tile-pos { font-size: 11px; color: #ddd; font-weight: 600; }
 .tile-meta {
   position: absolute; bottom: 0; left: 0; right: 0;
   background: rgba(0,0,0,.7); color: #fff;
@@ -389,8 +383,10 @@ _SELECT_CSS = """
   display: flex; justify-content: space-between;
 }
 .tile-source-label {
-  color: #FF6A00; font-weight: 700; letter-spacing: .5px;
-  text-transform: uppercase; font-size: 11px;
+  color: #FF6A00; font-weight: 700; letter-spacing: .3px;
+  text-transform: none; font-size: 13px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 75%;
 }
 
 .side-panel {
@@ -485,16 +481,29 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
     shot = max(shot_ids_int[0], min(shot, shot_ids_int[-1]))
 
     sd = shots_data.get(str(shot), {})
-    by_src = _bucket_by_source(sd)
-    sources_by_size = sorted(by_src.keys(), key=lambda s: -len(by_src[s]))
-
+    # Merge all candidates from all channels, dedupe, sort by score desc.
+    seen: set = set()
+    merged: list[dict] = []
+    for ch in ("I", "S", "P"):
+        for c in sd.get(ch, []):
+            aid = c.get("id")
+            if aid in seen:
+                continue
+            seen.add(aid)
+            merged.append(c)
+    merged.sort(key=lambda c: -c.get("score", 0))
     js_shot_data = {
-        "sources": sources_by_size,
-        "by_source": {src: [_compact_candidate(c) for c in by_src[src]] for src in by_src},
+        "candidates": [_compact_candidate(c) for c in merged],
     }
+    # also keep by_source for stats sidebar
+    by_src = _bucket_by_source(sd)
 
     tr = _read_tracking_line(project, episode, shot)
     selected_path = (tr.get("selected_image_file") or "").lstrip("/")
+
+    # Total candidates + per-source breakdown for the sidebar
+    n_total = len(merged)
+    src_breakdown = sorted(((src, len(by_src[src])) for src in by_src), key=lambda x: -x[1])
 
     # Audio timings for this shot
     voice = _selected_voice(project, episode)
@@ -507,18 +516,9 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
             shot_end = tsh.get("end", 1.0)
             break
 
-    # Default tile sources
-    defaults = []
-    for src in _DEFAULT_TILE_SOURCES:
-        if src in by_src and src not in defaults:
-            defaults.append(src)
-    for src in sources_by_size:
-        if len(defaults) >= 4:
-            break
-        if src not in defaults:
-            defaults.append(src)
-    while len(defaults) < 4:
-        defaults.append("")
+    # Each tile starts at a different offset in the merged pool for parallel exploration
+    step = max(1, n_total // 4) if n_total else 1
+    tile_initial_idx = [i * step % max(1, n_total) for i in range(4)] if n_total else [0, 0, 0, 0]
 
     next_shot = shot + 1 if (shot + 1) in shot_ids_int else shot
     prev_shot = shot - 1 if (shot - 1) in shot_ids_int else shot
@@ -581,7 +581,7 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
     <kbd>Q</kbd> prev shot · <kbd>D</kbd> next shot · <kbd>Z</kbd> confirm · <kbd>S</kbd> skip
   </div>
   <div>
-    🖱️ Wheel = cycle source · Shift+wheel = cycle candidat · <kbd>1</kbd>-<kbd>4</kbd> preview tile
+    🖱️ Wheel = cycle candidat · Shift+wheel = jump 10 · <kbd>1</kbd>-<kbd>4</kbd> preview tile · {n_total} candidats au total
   </div>
 </div>
 
@@ -622,13 +622,16 @@ const episode = "{_esc(episode)}";
 const shot = {shot};
 const shotIds = {json.dumps(shot_ids_int)};
 const data = {json.dumps(js_shot_data)};
-const defaultSources = {json.dumps(defaults)};
+const tileInitialIdx = {json.dumps(tile_initial_idx)};
 const selectedPath = {json.dumps(selected_path)};
 const shotStart = {shot_start};
 const shotEnd = {shot_end};
+const candidates = data.candidates || [];
+const totalCands = candidates.length;
 
-// Per-tile state
-const state = defaultSources.map(src => ({{src, idx: 0}}));
+// Per-tile state : each tile holds an index into the MERGED candidates pool.
+// Wheel cycles the tile through ALL candidates (across all libraries).
+const state = tileInitialIdx.map(i => ({{idx: i}}));
 let _previewedTileIdx = null;
 let _previewedAssetId = null;
 let _previewedPath = null;
@@ -642,59 +645,50 @@ function toast(msg, color) {{
 }}
 
 function currentCandidate(tileIdx) {{
+  if (!totalCands) return null;
   const s = state[tileIdx];
-  if (!s || !s.src) return null;
-  const list = data.by_source[s.src] || [];
-  return list[s.idx] || null;
+  return candidates[s.idx] || null;
 }}
 
 function renderTile(tileIdx) {{
   const el = document.getElementById('tile-' + tileIdx);
   if (!el) return;
-  const s = state[tileIdx];
   const c = currentCandidate(tileIdx);
   el.classList.remove('selected', 'previewed', 'empty');
   if (!c) {{
     el.classList.add('empty');
-    el.innerHTML = `Source "${{s ? s.src : '—'}}"<br>aucun candidat<br>🖱️ scroll pour cycler`;
+    el.innerHTML = `Aucun candidat pour ce shot.<br>Essaie 🟧 Word ou 🤖 GenAI`;
     return;
   }}
-  const list = data.by_source[s.src] || [];
   if (c.lp === selectedPath) el.classList.add('selected');
   if (tileIdx === _previewedTileIdx) el.classList.add('previewed');
+  const pos = state[tileIdx].idx + 1;
   el.innerHTML = `
     <div class="tile-header">
-      <span class="tile-source-label">${{s.src}}</span>
-      <span>${{s.idx + 1}} / ${{list.length}}</span>
+      <span class="tile-source-label">${{c.source}} · ${{c.slug}}</span>
+      <span class="tile-pos">${{pos}} / ${{totalCands}}</span>
     </div>
-    <div class="tile-keylabel">${{tileIdx + 1}}</div>
     <img class="tile-img" src="/${{c.lp}}" alt="${{c.slug}}" loading="lazy">
     <div class="tile-meta">
-      <span style="font-weight:600;">${{c.slug}}</span>
-      <span>✦${{c.score}}</span>
+      <span style="font-weight:600;">✦${{c.score}}</span>
+      <span style="opacity:.6;">tile ${{tileIdx + 1}}</span>
     </div>
   `;
 }}
 
 function renderAll() {{ for (let i = 0; i < 4; i++) renderTile(i); }}
 
-function cycleSourceInTile(tileIdx, dir) {{
-  const all = data.sources;
-  if (!all.length) return;
-  let cur = state[tileIdx].src || all[0];
-  let i = all.indexOf(cur);
-  if (i < 0) i = 0;
-  i = (i + dir + all.length) % all.length;
-  state[tileIdx] = {{src: all[i], idx: 0}};
+function cycleCandidateInTile(tileIdx, dir) {{
+  if (!totalCands) return;
+  const s = state[tileIdx];
+  s.idx = (s.idx + dir + totalCands) % totalCands;
   renderTile(tileIdx);
 }}
 
-function cycleCandidateInTile(tileIdx, dir) {{
+function jumpInTile(tileIdx, jumpAmount) {{
+  if (!totalCands) return;
   const s = state[tileIdx];
-  if (!s || !s.src) return;
-  const list = data.by_source[s.src] || [];
-  if (!list.length) return;
-  s.idx = (s.idx + dir + list.length) % list.length;
+  s.idx = (s.idx + jumpAmount + totalCands * 10) % totalCands;
   renderTile(tileIdx);
 }}
 
@@ -835,14 +829,15 @@ async function submitGenAI() {{
 }}
 
 // Tile wheel + click
+// Wheel = step 1 candidate · Shift+wheel = jump 10 candidates
 for (let i = 0; i < 4; i++) {{
   const el = document.getElementById('tile-' + i);
   el.addEventListener('click', () => previewTile(i));
   el.addEventListener('wheel', e => {{
     e.preventDefault();
     const dir = e.deltaY > 0 ? 1 : -1;
-    if (e.shiftKey) cycleCandidateInTile(i, dir);
-    else cycleSourceInTile(i, dir);
+    if (e.shiftKey) jumpInTile(i, dir * 10);
+    else cycleCandidateInTile(i, dir);
   }}, {{passive: false}});
 }}
 

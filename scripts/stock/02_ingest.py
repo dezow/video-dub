@@ -42,7 +42,14 @@ ICON_SOURCES = [
 ]
 
 ILLUSTRATION_SOURCES = [
-    ("S", "undraw", "S/_raw_clones/undraw/svgs", "MIT", "Illustrations by Katerina Limpitsouni (unDraw)"),
+    # (channel, source_name, source_root_rel, license, attribution, path_filter)
+    ("S", "undraw",        "S/_raw_clones/undraw/svgs",                                          "MIT",   "Illustrations by Katerina Limpitsouni (unDraw)",     None),
+    ("S", "ira-design",    "S/ira_design",                                                       "MIT",   "IRA Design by Creative Tim",                          None),
+    ("S", "open-doodles",  "S/open_doodles",                                                     "CC0",   "Open Doodles by Pablo Stanley",                       None),
+    ("S", "fluent-flat",   "S/_raw_clones/fluent_emoji/assets",                                  "MIT",   "Microsoft Fluent Emoji (Flat style)",                "/Flat/"),
+    ("S", "fluent-color",  "S/_raw_clones/fluent_emoji/assets",                                  "MIT",   "Microsoft Fluent Emoji (Color style)",               "/Color/"),
+    ("S", "twemoji",       "S/_raw_clones/twemoji/assets/svg",                                   "MIT",   "Twitter Twemoji",                                     None),
+    ("S", "noto-emoji",    "S/_raw_clones/noto_emoji/svg",                                       "OFL-1.1", "Google Noto Emoji",                                None),
 ]
 
 
@@ -55,7 +62,7 @@ def _slug_to_keywords(slug: str) -> list[str]:
     return [p for p in parts if p and len(p) > 1]
 
 
-def _ingest_source(conn, channel: str, source_name: str, source_root_rel: str, license_id: str, attribution: str) -> tuple[int, int]:
+def _ingest_source(conn, channel: str, source_name: str, source_root_rel: str, license_id: str, attribution: str, path_filter: str | None = None) -> tuple[int, int]:
     src_dir = STOCK_ROOT / source_root_rel
     if not src_dir.exists():
         print(f"  [skip] {source_name}: {src_dir} does not exist")
@@ -66,6 +73,9 @@ def _ingest_source(conn, channel: str, source_name: str, source_root_rel: str, l
 
     # Material/some sets nest deeper — recursively walk
     for svg_path in src_dir.rglob("*.svg"):
+        # Apply path_filter if any (e.g. "/Flat/" for Fluent emoji Flat style only)
+        if path_filter and path_filter not in str(svg_path):
+            continue
         try:
             stat = svg_path.stat()
             if stat.st_size < 50:  # tiny files = probably broken
@@ -116,9 +126,13 @@ def _ingest_source(conn, channel: str, source_name: str, source_root_rel: str, l
 
 def main():
     with db() as conn:
-        for channel, source_name, src_rel, license_id, attribution in ICON_SOURCES + ILLUSTRATION_SOURCES:
+        # Icon sources use 5-field tuples, illustration sources 6-field (with path_filter)
+        all_sources = (
+            [(*s, None) for s in ICON_SOURCES] + list(ILLUSTRATION_SOURCES)
+        )
+        for channel, source_name, src_rel, license_id, attribution, path_filter in all_sources:
             print(f"\nIngesting {channel}/{source_name} ...")
-            n_added, n_skipped = _ingest_source(conn, channel, source_name, src_rel, license_id, attribution)
+            n_added, n_skipped = _ingest_source(conn, channel, source_name, src_rel, license_id, attribution, path_filter)
             print(f"  → +{n_added} added, {n_skipped} skipped")
             write_ingest_log(conn, channel, source_name, n_added, n_skipped)
 
