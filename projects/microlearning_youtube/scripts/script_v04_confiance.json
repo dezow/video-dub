@@ -15,8 +15,7 @@
       "image_prompt": "A stick figure standing on a small podium holding a trophy cup above its head with both hands, wide smile",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands on a small rectangular podium shape. Both arms raised holding a simple trophy cup shape. Mouth is a wide upward curve. Small star shapes near the trophy. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure on podium holding trophy above head, big smile, black ink on white",
-      "text_display": "T'as réussi un **truc**."
+      "flux_prompt_E": "Stick figure on podium holding trophy above head, big smile, black ink on white"
     },
     {
       "id": 2,
@@ -61,8 +60,7 @@
       "image_prompt": "A brain wearing a detective hat examining itself with suspicion in a mirror",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline on the left with a triangle detective hat on top. It faces a rectangle mirror on the right. The reflection shows the brain smaller and darker. Brain eyes are narrow suspicious lines examining its own reflection. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Brain with detective hat looking at itself suspiciously in a mirror, black ink on white",
-      "text_display": "Ça, c'est le **syndrome** de l'imposteur."
+      "flux_prompt_E": "Brain with detective hat looking at itself suspiciously in a mirror, black ink on white"
     },
     {
       "id": 7,
@@ -127,8 +125,7 @@
       "image_prompt": "A magnifying glass zooming into a brain revealing gears inside",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A large magnifying glass on the right with its circle lens over a brain outline on the left. Through the lens small gear shapes and connecting lines visible inside. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Magnifying glass zooming into brain revealing gears inside, black ink on white",
-      "text_display": "Pour neutraliser l'**imposteur**, il faut comprendre son mécanisme."
+      "flux_prompt_E": "Magnifying glass zooming into brain revealing gears inside, black ink on white"
     },
     {
       "id": 14,
@@ -138,7 +135,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A balance scale in center. Left side hanging lower has one small circle stone with cross-hatch shading. Right side hanging higher has five small trophy shapes. Dark stone outweighs all trophies. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Balance scale: one dark stone outweighing five trophies, black ink on white",
-      "text_display": "Ton cerveau accorde **5 fois** plus de poids aux échecs qu'aux réussites."
+      "text_display": "Ton cerveau accorde **5 fois plus** de poids aux échecs qu'aux réussites."
     },
     {
       "id": 15,
@@ -166,7 +163,8 @@
       "image_prompt": "A brain with a built-in safety margin, always underestimating its own abilities as protection",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with an internal dial. The dial is stuck pointing to the low end marked by a downward arrow. A small lock prevents it from going higher. Built-in underestimation as a safety feature. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with a built-in safety margin, always underestimating its own abilities as protection, black ink on white"
+      "flux_prompt_E": "A brain with a built-in safety margin, always underestimating its own abilities as protection, black ink on white",
+      "text_display": "Se sous-estimer, c'était plus sûr que se surestimer. Ton **cerveau** a gardé ce réflexe."
     },
     {
       "id": 18,
@@ -193,8 +191,7 @@
       "image_prompt": "One bold X mark glowing in the foreground while everything else fades",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Center foreground: one large bold X mark with thick lines and radiating emphasis lines dominating attention. Background: faded barely visible checkmarks scattered. All focus on the single failure. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "One bold X mark glowing foreground, faded checkmarks behind, black ink on white",
-      "text_display": "Et tu te focalises sur le seul **truc** qui a raté."
+      "flux_prompt_E": "One bold X mark glowing foreground, faded checkmarks behind, black ink on white"
     },
     {
       "id": 21,
@@ -230,7 +227,8 @@
       "image_prompt": "A brain shrugging while holding a trophy, dismissing it",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain with stick arms holds a small trophy at arm's length. Shoulders raised in a shrug. Mouth a dismissive sideways line. Other arm waves trophy away. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Brain shrugging holding trophy at arm's length dismissively, black ink on white"
+      "flux_prompt_E": "Brain shrugging holding trophy at arm's length dismissively, black ink on white",
+      "text_display": "Quand **tu réussis**, ton cerveau attribue ça à la chance."
     },
     {
       "id": 25,
@@ -474,7 +472,7 @@
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. Left: two vertical bars, first tall second less than half height. Bold downward arrow between. Right: small calendar shape with four rows. Dramatic measurable improvement. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Bar chart dropping dramatically, calendar showing 4 weeks, black ink on white",
-      "text_display": "Une étude de l'université de Manchester : moins **45% de syndrome** de l'imposteur en 4 semaines."
+      "text_display": "Une étude de l'université de Manchester : moins 45% de syndrome de l'imposteur en **4 semaines**."
     },
     {
       "id": 52,
@@ -630,7 +628,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure in center standing on a mountain of small broken lightbulb shapes piled high. At the very top one single lightbulb glows with radiating lines. The pile is the foundation of success. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Stick figure on mountain of broken lightbulbs, one working lightbulb glowing on top, black ink on white",
-      "text_display": "Thomas Edison a échoué 10 **000 fois** avant d'inventer l'ampoule."
+      "text_display": "Thomas Edison a échoué **10 000 fois** avant d'inventer l'ampoule."
     },
     {
       "id": 69,
@@ -640,7 +638,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On left an oval speech bubble with X through it and a sad face inside. Bold X crossing it out. On right a clean speech bubble with curious face and lightbulb appearing. Arrow from left to right. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Crossed-out sad speech bubble replaced by curious one with lightbulb, arrow between, black ink on white",
-      "text_display": "Il a pas dit 'j'ai échoué 10 **000 fois**'."
+      "text_display": "Il a pas dit 'j'ai échoué **10 000 fois**'."
     },
     {
       "id": 70,
@@ -695,7 +693,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure kneeling on ground. Both hands collect small diamond gem shapes scattered around. Each gem has tiny lightbulb inside. About five gems on ground three collected. Expression focused and positive. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Stick figure kneeling collecting glowing gem shapes from ground after a fall, black ink on white",
-      "text_display": "La prochaine **fois que** tu rates quelque chose, demande-toi : qu'est-ce que j'apprends ?"
+      "text_display": "La prochaine fois que **tu rates** quelque chose, demande-toi : qu'est-ce que j'apprends ?"
     },
     {
       "id": 76,
@@ -713,8 +711,7 @@
       "image_prompt": "Stick figure with three question marks at different heights above head",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure in center. Above head three question marks at three heights: small low, medium middle, large high. Figure looks up thoughtfully hand on chin. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure with three question marks at different heights above head, thoughtful pose, black ink on white",
-      "text_display": "Quand une peur te **bloque**, pose-toi trois questions."
+      "flux_prompt_E": "Stick figure with three question marks at different heights above head, thoughtful pose, black ink on white"
     },
     {
       "id": 78,
@@ -879,8 +876,7 @@
       "image_prompt": "Dark shadow approaching, stick figure raises hand in stop gesture",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Dark shadow outline approaches from right. Main stick figure raises one hand in bold stop gesture palm facing shadow. Firm upright posture. Shadow halted at distance. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Dark shadow approaching, stick figure raises hand in stop gesture, firm posture, black ink on white",
-      "text_display": "Le filtre : chaque **fois que** la voix critique arrive."
+      "flux_prompt_E": "Dark shadow approaching, stick figure raises hand in stop gesture, firm posture, black ink on white"
     },
     {
       "id": 96,
@@ -934,8 +930,7 @@
       "image_prompt": "A stick figure alone in clean space, no shadow anywhere, peaceful confident posture",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Stick figure standing alone in clean empty space. No shadow no dark clouds nothing. Just the figure with confident straight posture slight smile hands relaxed. Complete peace. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure alone in clean empty space, no shadow, confident posture, complete peace, black ink on white",
-      "text_display": "Et un jour, tu te rends compte que la voix **critique** a disparu."
+      "flux_prompt_E": "Stick figure alone in clean empty space, no shadow, confident posture, complete peace, black ink on white"
     },
     {
       "id": 102,
@@ -953,8 +948,7 @@
       "image_prompt": "Five shield icons in a row glowing",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Five shield shapes in a row evenly spaced each with radiating lines. Different symbol inside each: checkmark, question mark, magnifying glass, hourglass, funnel. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Five shield icons in row each glowing with different symbol inside, black ink on white",
-      "text_display": "5 armes contre le **syndrome** de l'imposteur."
+      "flux_prompt_E": "Five shield icons in row each glowing with different symbol inside, black ink on white"
     },
     {
       "id": 104,
@@ -1017,8 +1011,7 @@
       "image_prompt": "Dark shadow retreating in three stages getting smaller",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Dark shadow outline retreating right in three stages. Each stage smaller and more faded. Small footprints on ground show retreat. Leftmost position nearly gone as scattered dots. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Dark shadow retreating in three stages getting smaller and more faded, footprints, black ink on white",
-      "text_display": "Et chaque jour, l'**imposteur** perd du terrain."
+      "flux_prompt_E": "Dark shadow retreating in three stages getting smaller and more faded, footprints, black ink on white"
     },
     {
       "id": 111,
@@ -1054,8 +1047,7 @@
       "image_prompt": "Thought bubble with question mark, inviting engagement",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Large oval thought bubble with bold question mark. Below stick figure looks up curious tilted head hand on chin. Inviting open. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Thought bubble with bold question mark, stick figure looking up curious hand on chin, black ink on white",
-      "text_display": "Dis-moi en commentaire : dans quel domaine tu te sens **imposteur**."
+      "flux_prompt_E": "Thought bubble with bold question mark, stick figure looking up curious hand on chin, black ink on white"
     },
     {
       "id": 115,

@@ -162,7 +162,8 @@
       "image_prompt": "A brain with slower wave patterns, calmer but still somewhat active",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with medium-frequency wave lines inside. The waves are slower and wider than awake state but still present. The brain has half-closed relaxed eyes. Slowing down but not yet deep. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with slower wave patterns, calmer but still somewhat active, black ink on white"
+      "flux_prompt_E": "A brain with slower wave patterns, calmer but still somewhat active, black ink on white",
+      "text_display": "Phase 2 : sommeil léger. Le **cerveau** ralentit."
     },
     {
       "id": 18,
@@ -252,7 +253,8 @@
       "image_prompt": "A small molecule shape next to a bold label arrow, introducing the key character",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A small triangle molecule shape in the center with three circles connected. A bold arrow points to it from the left highlighting its importance. Small emphasis radiating lines. The key chemical character of the story. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A small molecule shape next to a bold pointing arrow with emphasis lines, introducing the key character, black ink on white"
+      "flux_prompt_E": "A small molecule shape next to a bold pointing arrow with emphasis lines, introducing the key character, black ink on white",
+      "text_display": "Maintenant, l'**adénosine**."
     },
     {
       "id": 28,
@@ -307,8 +309,7 @@
       "image_prompt": "A caffeine molecule plugging into brain receptors, blocking adenosine from connecting",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Inside a brain outline a simple receptor shape like a small socket. A circle caffeine molecule plugs into the socket blocking it. Behind the caffeine a triangle adenosine molecule waits unable to connect. The socket is occupied. Adenosine blocked. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A caffeine molecule plugging into brain receptors, blocking adenosine from connecting, black ink on white",
-      "text_display": "Elle bloque les récepteurs d'**adénosine**."
+      "flux_prompt_E": "A caffeine molecule plugging into brain receptors, blocking adenosine from connecting, black ink on white"
     },
     {
       "id": 34,
@@ -336,8 +337,7 @@
       "image_prompt": "A bed at 10 PM with half a coffee cup floating above it, impossible to sleep deeply",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A simple bed shape at the bottom. Above the bed a half-full coffee cup floats. A stick figure lies in bed with open frustrated eyes staring at the floating cup. The caffeine prevents deep sleep even 6 hours later. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A bed at 10 PM with half a coffee cup floating above it, impossible to sleep deeply, black ink on white",
-      "text_display": "Ton café de **16h**, à 22h t'en as encore la moitié dans le sang."
+      "flux_prompt_E": "A bed at 10 PM with half a coffee cup floating above it, impossible to sleep deeply, black ink on white"
     },
     {
       "id": 37,
@@ -411,7 +411,8 @@
       "image_prompt": "An alarm cutting through a deep wave with scissors, brutal interruption",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A smooth deep wave in the center. A buzzing rectangle above holds simple scissor shapes that cut through the wave at its deepest point. The wave is severed. Below the cut a stick figure stumbles with spiral eyes. Brutal mid-cycle wake. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A buzzing rectangle cutting through a deep wave with scissors, brutal interruption, black ink on white"
+      "flux_prompt_E": "A buzzing rectangle cutting through a deep wave with scissors, brutal interruption, black ink on white",
+      "text_display": "Si ton réveil coupe un cycle au milieu, t'es **détruit**."
     },
     {
       "id": 45,
@@ -429,8 +430,7 @@
       "image_prompt": "A clock counting backwards in 90-minute steps from 7 AM: 5h30, 4h00, 2h30, 1h00, 11h30 PM",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline running from right to left going backwards. On the far right 7 AM with a sun icon. Going left in equal steps: 5h30 4h00 2h30 1h00 and finally 11h30 PM with a moon icon. Each step is 90 minutes. Count backwards to find bedtime. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A timeline counting backwards in 90-minute steps from 7 AM: 5h30, 4h00, 2h30, 1h00, 11h30 PM, black ink on white",
-      "text_display": "Le **hack** : compte en arrière depuis ton heure de lever."
+      "flux_prompt_E": "A timeline counting backwards in 90-minute steps from 7 AM: 5h30, 4h00, 2h30, 1h00, 11h30 PM, black ink on white"
     },
     {
       "id": 47,
@@ -439,8 +439,7 @@
       "image_prompt": "Two clocks: bedtime at 11:30 PM and wake at 7 AM, connected by 5 wave cycles",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Left: a circle with 11:30 and a moon. Right: a circle with 7 and a sun. Between them five small wave shapes in a row connecting the two times. Five complete cycles equals perfect timing. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two circles: bedtime at 11:30 PM with moon and wake at 7 AM with sun, connected by 5 wave cycles, black ink on white",
-      "text_display": "Si tu te lèves à **7h**, endors-toi à 23h30."
+      "flux_prompt_E": "Two circles: bedtime at 11:30 PM with moon and wake at 7 AM with sun, connected by 5 wave cycles, black ink on white"
     },
     {
       "id": 48,
@@ -449,8 +448,7 @@
       "image_prompt": "Two clocks crossed out at midnight and 11 PM, wrong timing",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two circles side by side. Left circle shows 12 with an X through it. Right circle shows 11 with an X through it. Both wrong times. They would cut through a deep sleep cycle at the wrong moment. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two circles crossed out showing 12 and 11, wrong timing, black ink on white",
-      "text_display": "Pas à minuit. Pas à **23h**."
+      "flux_prompt_E": "Two circles crossed out showing 12 and 11, wrong timing, black ink on white"
     },
     {
       "id": 49,
@@ -469,7 +467,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A single stick figure standing tall with both arms raised triumphantly above the head, wide smile, three small sparkle stars floating around the head. Energetic. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A stick figure standing with arms raised triumphantly, smiling, three sparkle stars around the head, black ink on white",
-      "text_display": "Et tu te sens **3 fois** plus reposé."
+      "text_display": "Et tu te sens **3 fois plus** reposé."
     },
     {
       "id": 51,
@@ -479,7 +477,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two beds side by side. Left bed: a small number 6 above and a happy stick figure sitting up refreshed. Right bed: a larger number 8 above but a miserable stick figure slouching exhausted. Less sleep but better timing wins. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Two beds: left with 6h and happy face, right with 8h and sad face, counterintuitive, black ink on white",
-      "text_display": "**6 heures** bien calées valent mieux que 8 heures mal coupées."
+      "text_display": "6 heures bien calées valent mieux que **8 heures** mal coupées."
     },
     {
       "id": 52,
@@ -508,7 +506,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two brain outlines side by side. Under the left brain a wave cycle shape slightly shorter than the one under the right brain. Each person's cycle length varies slightly. Not everyone is exactly 90 minutes. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Two brains side by side with different cycle lengths: one 85 min, one 95 min, black ink on white",
-      "text_display": "Un **truc** que personne te dit : les cycles varient d'une personne à l'autre."
+      "text_display": "Un truc que **personne te** dit : les cycles varient d'une personne à l'autre."
     },
     {
       "id": 55,
@@ -527,7 +525,8 @@
       "image_prompt": "A stick figure writing sleep times in a notebook for 7 days, a week of data",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure at a desk writing in a rectangle notebook. On the notebook seven rows representing seven days each with a small moon and sun icon. The figure collects personal sleep data over a week. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure writing sleep times in a notebook for 7 days, a week of data, black ink on white"
+      "flux_prompt_E": "A stick figure writing sleep times in a notebook for 7 days, a week of data, black ink on white",
+      "text_display": "Comment trouver le tien ? Pendant une semaine, note l'heure où **tu t'endors** naturellement."
     },
     {
       "id": 57,
@@ -554,8 +553,7 @@
       "image_prompt": "A confident stick figure with a personalized sleep schedule, bright and energetic every morning",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing tall and confident with a bright smile. Above the head a personalized hourglass with cycle arrows fitted perfectly. A full battery icon above. Small radiating energy lines. Optimized sleep. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A confident stick figure with a personalized sleep schedule, bright and energetic every morning, black ink on white",
-      "text_display": "Et une **fois que** tu connais ton cycle, tu deviens inarrêtable."
+      "flux_prompt_E": "A confident stick figure with a personalized sleep schedule, bright and energetic every morning, black ink on white"
     },
     {
       "id": 60,
@@ -646,7 +644,8 @@
       "image_prompt": "Blood vessels in feet dilating, heat escaping through feet, body cooling",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two simple foot outlines at the bottom. Inside the feet tube shapes representing blood vessels expand wider. Heat arrow lines rise upward and outward from the feet. The body cools through the extremities. Same mechanism simpler method. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Blood vessels in feet dilating, heat escaping through feet, body cooling, black ink on white"
+      "flux_prompt_E": "Blood vessels in feet dilating, heat escaping through feet, body cooling, black ink on white",
+      "text_display": "Ça suffit pour **déclencher** la vasodilatation et le refroidissement."
     },
     {
       "id": 70,
@@ -701,7 +700,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two horizontal bars representing time to fall asleep. Top bar is long representing without shower. Bottom bar is notably shorter about two-thirds length. A bold percentage number 36 next to the improvement. Faster onset. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A bar chart showing faster sleep onset, dramatic improvement, black ink on white",
-      "text_display": "Résultat : tu t'endors **36%** plus vite."
+      "text_display": "Résultat : tu t'endors **36% plus** vite."
     },
     {
       "id": 76,
@@ -729,7 +728,8 @@
       "image_prompt": "A graph showing cortisol peaking at wake-up time, natural energy",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A sun shape with eight radiating beams in the upper half of the frame. Below the sun a single stick figure standing with arms slightly raised, eyes open, alert posture. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A sun with radiating beams above a stick figure with arms slightly raised and alert posture, black ink on white"
+      "flux_prompt_E": "A sun with radiating beams above a stick figure with arms slightly raised and alert posture, black ink on white",
+      "text_display": "Le matin, ton **cortisol** est au maximum naturellement."
     },
     {
       "id": 79,
@@ -756,8 +756,7 @@
       "image_prompt": "A tea cup at 5 PM equals half a coffee cup at 11 PM, timeline showing",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a tea cup with a small sun shape floating above it. A bold equals sign in the center. On the right a coffee cup with a small crescent moon shape floating above it. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A tea cup with a sun above equals a coffee cup with a crescent moon above, black ink on white",
-      "text_display": "Un thé vert à **17h**, c'est l'équivalent d'un demi-café à 23h."
+      "flux_prompt_E": "A tea cup with a sun above equals a coffee cup with a crescent moon above, black ink on white"
     },
     {
       "id": 82,
@@ -803,8 +802,7 @@
       "image_prompt": "A timeline: wake up, wait 90 minutes, then coffee, with checkmark",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline. Left end: a sun icon for wake-up. A 90-minute gap shown by dotted line. Right end: a coffee cup with a bold checkmark. The gap between waking and coffee is the key. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A timeline: wake up, wait 90 minutes, then coffee, with checkmark, black ink on white",
-      "text_display": "Attends **90 minutes** après le réveil pour ton premier café."
+      "flux_prompt_E": "A timeline: wake up, wait 90 minutes, then coffee, with checkmark, black ink on white"
     },
     {
       "id": 87,
@@ -813,8 +811,7 @@
       "image_prompt": "The cortisol curve descending, coffee kicks in right where it dips, perfect timing",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. The cortisol curve descending from its morning peak. At the point where it dips below a threshold line a coffee cup arrives from the right with an arrow. The coffee fills the gap perfectly. Optimal timing. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The cortisol curve descending, coffee kicks in right where it dips, perfect timing, black ink on white",
-      "text_display": "Ton cortisol descend naturellement. **Et là**, le café prend le relais."
+      "flux_prompt_E": "The cortisol curve descending, coffee kicks in right where it dips, perfect timing, black ink on white"
     },
     {
       "id": 88,
@@ -842,7 +839,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A coffee cup shape in the center with a bold X through it. A circle next to it with the number 2 inside representing 2 PM. Simple clear non-negotiable rule. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A coffee cup with a bold X, a circle showing the number 2 for 2 PM, simple rule, black ink on white",
-      "text_display": "Zéro caféine après **14h**."
+      "text_display": "**Zéro caféine** après 14h."
     },
     {
       "id": 91,
@@ -861,7 +858,8 @@
       "image_prompt": "A bed with half a coffee cup hovering above, preventing deep sleep",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A bed shape at the bottom with a stick figure lying in it. Above the bed floating in the air a half-full coffee cup. The figure's eyes are open and frustrated looking up at the cup. The remaining caffeine blocks deep sleep. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A bed with half a coffee cup hovering above, preventing deep sleep, black ink on white"
+      "flux_prompt_E": "A bed with half a coffee cup hovering above, preventing deep sleep, black ink on white",
+      "text_display": "Cette demi-vie de la caféine, c'est un **piège** invisible."
     },
     {
       "id": 93,
@@ -907,7 +905,7 @@
       "duration_est": 3,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two scenes side by side. Left: outdoors with cloud shapes but still many light ray lines filling the space representing strong natural light. Right: indoors with a small lamp giving tiny weak light lines. Bold numbers show 50x difference. Even cloudy days win. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Split: outdoor cloudy day still bright versus indoor lamp looking dim by comparison, black ink on white",
-      "text_display": "Les jours nuageux ? Ça marche quand même. La lumière naturelle est **50 fois** plus forte que la lumière intérieure."
+      "text_display": "Les jours nuageux ? Ça marche quand même. La lumière naturelle est **50 fois plus** forte que la lumière intérieure."
     },
     {
       "id": 98,
@@ -1016,7 +1014,8 @@
       "image_prompt": "A brain clock being set by morning light, a 14-hour countdown timer starting",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with its internal hourglass. Incoming light ray arrows from a sun set the rhythm. From the hourglass a dotted countdown line extends to the right toward a moon shape 14 hours away. The morning light starts the evening sleep timer. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain hourglass being set by morning light, a 14-hour countdown timer starting, black ink on white"
+      "flux_prompt_E": "A brain hourglass being set by morning light, a 14-hour countdown timer starting, black ink on white",
+      "text_display": "Ça synchronise ton horloge et lance le compte à rebours vers la **mélatonine**."
     },
     {
       "id": 110,
@@ -1118,8 +1117,7 @@
       "image_prompt": "Number 1 and a clock with cycle wave arrows",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 1 in circle on left. On right an hourglass with small wave cycle arrows around it. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 1 and an hourglass with cycle wave arrows, black ink on white",
-      "text_display": "Un : cale ton réveil sur des cycles de **90 minutes**."
+      "flux_prompt_E": "Number 1 and an hourglass with cycle wave arrows, black ink on white"
     },
     {
       "id": 121,
@@ -1138,7 +1136,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 3 in circle on left. On right a coffee cup with an X and an hourglass showing timing boundaries. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Number 3 and a coffee cup with hourglass timing markers, black ink on white",
-      "text_display": "Trois : zéro café après **14h** et pas dans les 90 premières minutes."
+      "text_display": "Trois : **zéro café** après 14h et pas dans les 90 premières minutes."
     },
     {
       "id": 123,

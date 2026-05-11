@@ -43,7 +43,8 @@
       "image_prompt": "Stick figure face-palming with thought bubble showing the to-do list, guilt cloud above",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head in center, one hand covering the face in a facepalm. Above the head a thought bubble contains the long scroll to-do list from shot 1. A small dark scribble cloud of guilt floats above the thought bubble. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure face-palming with thought bubble showing the to-do list, guilt cloud above, black ink on white"
+      "flux_prompt_E": "Stick figure face-palming with thought bubble showing the to-do list, guilt cloud above, black ink on white",
+      "text_display": "**Le pire ?** Tu le sais. Tu le fais quand même."
     },
     {
       "id": 5,
@@ -89,7 +90,8 @@
       "image_prompt": "A brain with small glitch lines and a settings gear showing wrong configuration",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with small zigzag glitch lines on the surface. Next to it a gear shape with a small wrench indicating wrong settings. Not broken just misconfigured. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with small glitch lines and a settings gear showing wrong configuration, black ink on white"
+      "flux_prompt_E": "A brain with small glitch lines and a settings gear showing wrong configuration, black ink on white",
+      "text_display": "C'est un glitch du **cerveau**. Un défaut de paramétrage."
     },
     {
       "id": 10,
@@ -263,7 +265,8 @@
       "image_prompt": "A phone with instant spark lines around it, dopamine burst",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle phone shape in the center. Around it small zigzag spark lines burst outward in all directions showing instant reward. Small star shapes scatter from the phone. Instantaneous pleasure. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A phone with instant spark lines around it, dopamine burst, black ink on white"
+      "flux_prompt_E": "A phone with instant spark lines around it, dopamine burst, black ink on white",
+      "text_display": "**Scroller** donne du plaisir en une demi-seconde."
     },
     {
       "id": 29,
@@ -317,8 +320,7 @@
       "image_prompt": "A scientist looking at brain scans on a screen, pointing at a highlighted area",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in a rectangle lab coat on the left points at a rectangle screen on the right. On the screen two brain outlines displayed side by side with one area highlighted by a bold circle and radiating lines. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A scientist looking at brain scans on a screen, pointing at a highlighted area, black ink on white",
-      "text_display": "Des **chercheurs** de Sheffield ont scanné des procrastinateurs chroniques."
+      "flux_prompt_E": "A scientist looking at brain scans on a screen, pointing at a highlighted area, black ink on white"
     },
     {
       "id": 35,
@@ -412,8 +414,7 @@
       "image_prompt": "A small flame being lit, tiny but growing",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A small triangle flame shape in the center just lit with tiny radiating glow lines. The flame is small but clearly growing. A small stick figure hand holds a match that just lit it. The beginning of momentum. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A small flame being lit, tiny but growing, black ink on white",
-      "text_display": "**Et là**, un truc magique se passe."
+      "flux_prompt_E": "A small flame being lit, tiny but growing, black ink on white"
     },
     {
       "id": 45,
@@ -478,8 +479,7 @@
       "image_prompt": "A stick figure running downhill effortlessly, gravity pulling forward, big momentum smile",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head runs down a simple slope from left to right. Bold motion lines trail behind. A gravity arrow pulls the figure forward and downhill. The expression is a wide smile of effortless momentum. No struggle. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure running downhill effortlessly, gravity pulling forward, big momentum smile, black ink on white",
-      "text_display": "Une **fois lancé**, il veut finir."
+      "flux_prompt_E": "A stick figure running downhill effortlessly, gravity pulling forward, big momentum smile, black ink on white"
     },
     {
       "id": 52,
@@ -516,8 +516,7 @@
       "image_prompt": "Two objects tied together: headphones and a broom, connected by a knot",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a circle headphone shape. On the right a simple broom shape with stick and bristles. Between them a bold knot ties them together with a short rope line. Two opposites forced together. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two objects tied together: headphones and a broom, connected by a knot, black ink on white",
-      "text_display": "Le principe : tu colles un **truc** que t'adores avec un truc que tu détestes."
+      "flux_prompt_E": "Two objects tied together: headphones and a broom, connected by a knot, black ink on white"
     },
     {
       "id": 56,
@@ -562,8 +561,7 @@
       "image_prompt": "A simple bar chart showing dramatic improvement, 51% label",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A simple bar chart with two vertical rectangle bars. The left bar is medium height. The right bar is noticeably taller about 1.5 times. A bold upward arrow between them. The number 51 sits above the difference. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A simple bar chart showing dramatic improvement with 51 percent difference, black ink on white",
-      "text_display": "Une étude de Wharton a testé ça sur **226 personnes**."
+      "flux_prompt_E": "A simple bar chart showing dramatic improvement with 51 percent difference, black ink on white"
     },
     {
       "id": 61,
@@ -627,8 +625,7 @@
       "image_prompt": "Two stick figures at desks in same room, both focused and productive",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures at rectangle desks in the same space indicated by a simple floor line connecting them. Both figures lean forward focused on their work. Small concentration lines near their heads. Productive parallel work. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two stick figures at desks in same room, both focused and productive, black ink on white",
-      "text_display": "C'est un **hack** utilisé par les personnes T.D.A.H. depuis des années."
+      "flux_prompt_E": "Two stick figures at desks in same room, both focused and productive, black ink on white"
     },
     {
       "id": 68,
@@ -665,7 +662,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Inside a brain outline the suited manager figure who was slumped now sits up straight with alert eyes. Outside the brain a second stick figure simply sits nearby working. An arrow from the external figure to the manager shows the implicit activation. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "The manager inside the brain straightening up because someone is watching, black ink on white",
-      "text_display": "Ton **cortex** préfrontal s'active par pression sociale implicite."
+      "text_display": "Ton cortex préfrontal s'**active** par pression sociale implicite."
     },
     {
       "id": 72,
@@ -748,8 +745,7 @@
       "image_prompt": "A crossed-out timer, replaced by a lightbulb with an arrow pointing to a specific moment",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a circle timer with a bold X through it. Not the important part. On the right a lightbulb shape with a bold arrow pointing downward to a specific spot between two blocks. The real trick is WHEN you stop. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A crossed-out timer, replaced by a lightbulb with an arrow pointing to a specific moment, black ink on white",
-      "text_display": "Mais la vraie **astuce**, c'est pas le timer."
+      "flux_prompt_E": "A crossed-out timer, replaced by a lightbulb with an arrow pointing to a specific moment, black ink on white"
     },
     {
       "id": 81,
@@ -905,7 +901,8 @@
       "image_prompt": "A stick figure staring at a mountain of forms and numbers, completely frozen",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands before a desk covered with tall stacks of rectangle papers covered in tiny dots representing numbers. The figure is frozen stiff with wide scared eyes. The paperwork mountain is overwhelming. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure staring at a mountain of forms and numbers, completely frozen, black ink on white"
+      "flux_prompt_E": "A stick figure staring at a mountain of forms and numbers, completely frozen, black ink on white",
+      "text_display": "Faire tes impôts ? **Impossible**."
     },
     {
       "id": 98,
@@ -924,7 +921,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal chain of small star burst shapes from left to right. Each star is slightly bigger than the previous. Small arrows connect each star to the next showing chain reaction. Momentum builds from tiny sparks to bigger energy. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A chain of small star bursts, each triggering the next, building momentum, black ink on white",
-      "text_display": "Chaque micro-action déclenche un micro-boost de **dopamine**."
+      "text_display": "Chaque micro-action **déclenche** un micro-boost de dopamine."
     },
     {
       "id": 100,
@@ -962,7 +959,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head leans forward toward the viewer. One hand is cupped near the mouth as if sharing a secret. The expression is conspiratorial with raised eyebrows and a slight knowing smile. About to reveal something important. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A stick figure leaning forward with a secretive expression, hand cupped near mouth, black ink on white",
-      "text_display": "Maintenant je vais te dire un **truc** que personne dit."
+      "text_display": "Maintenant je vais te dire un truc que **personne dit**."
     },
     {
       "id": 104,
@@ -1044,7 +1041,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 1 in a circle on the left. On the right a tiny timer shape next to a simple rectangle door being pushed open by a hand. The door crack lets light through. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Number 1 and a tiny timer next to a door being pushed open, black ink on white",
-      "text_display": "Un : la règle des **2 minutes** pour briser l'inertie."
+      "text_display": "Un : la règle des 2 minutes pour **briser** l'inertie."
     },
     {
       "id": 113,
@@ -1062,7 +1059,8 @@
       "image_prompt": "Number 3 and two stick figures working side by side",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 3 in a circle on the left. On the right two stick figures at desks side by side both focused. Simple paired presence. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 3 and two stick figures working side by side, black ink on white"
+      "flux_prompt_E": "Number 3 and two stick figures working side by side, black ink on white",
+      "text_display": "Trois : le body doubling pour **activer** le mode social."
     },
     {
       "id": 115,
@@ -1080,8 +1078,7 @@
       "image_prompt": "Number 5 and a tiny footstep at the base of a mountain",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 5 in a circle on the left. On the right a tiny footprint at the base of a triangle mountain. The smallest step defeats the biggest fear. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 5 and a tiny footstep at the base of a mountain, black ink on white",
-      "text_display": "Cinq : le hack du premier pas pour neutraliser la **paralysie**."
+      "flux_prompt_E": "Number 5 and a tiny footstep at the base of a mountain, black ink on white"
     },
     {
       "id": 117,

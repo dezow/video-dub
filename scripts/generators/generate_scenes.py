@@ -66,6 +66,31 @@ def _strip_trailing_period_for_subtitle(text: str) -> str:
         return s[:-1].rstrip()
     return s
 
+
+def _strip_em_dashes_for_subtitle(text: str) -> str:
+    """Replace em-dashes with commas for cleaner subtitle rendering.
+
+    Em-dashes (`—`, U+2014) and en-dashes (`–`, U+2013) are over-used in
+    LLM-generated text and read as a "computer-style" tell on screen.
+    The Petit Malin DA prefers natural French punctuation : commas for
+    parentheticals, periods for sentence breaks.
+
+    Rules :
+      "Tu te réveilles — t'as pas envie" → "Tu te réveilles, t'as pas envie"
+      "3 secondes—c'est tout"            → "3 secondes, c'est tout"
+      "5 fois—  pause—reprise"           → "5 fois, pause, reprise"
+
+    The script's `text` field is never mutated — TTS keeps the original
+    punctuation for diction. Only the subtitle layer is normalised.
+    """
+    import re as _re
+    # Collapse any em/en-dash with surrounding whitespace to ", "
+    s = _re.sub(r"\s*[—–]\s*", ", ", text)
+    # Collapse accidental double commas / double spaces left behind
+    s = _re.sub(r",\s*,", ",", s)
+    s = _re.sub(r"\s{2,}", " ", s)
+    return s.strip()
+
 PROJECT_DIR = ROOT / "projects" / "microlearning_youtube"
 SCRIPTS_DIR = PROJECT_DIR / "scripts"
 SEGMENTS_DIR = PROJECT_DIR / "segments"
@@ -263,6 +288,7 @@ def main() -> int:
         # the script keeps "." for TTS diction, the subtitle drops it for
         # cleaner visual punctuation. `?`, `!`, and `...` are preserved.
         text_render = (shot.get("text_display") or shot.get("text") or "").strip()
+        text_render = _strip_em_dashes_for_subtitle(text_render)
         text_render = _strip_trailing_period_for_subtitle(text_render)
         text = text_render
         if not text:

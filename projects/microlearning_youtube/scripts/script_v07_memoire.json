@@ -62,8 +62,7 @@
       "image_prompt": "A broken wrench next to a perfectly good brain, the tool is the problem",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. On the left a brain outline in perfect condition with a checkmark. On the right a broken wrench shape snapped in two pieces. The tool is the problem not the brain. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A broken wrench next to a perfectly good brain, the tool is the problem, black ink on white",
-      "text_display": "C'est ta **méthode**."
+      "flux_prompt_E": "A broken wrench next to a perfectly good brain, the tool is the problem, black ink on white"
     },
     {
       "id": 7,
@@ -148,7 +147,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two simple neuron shapes: circles with small branching lines. Between them a connecting line. Three stages left to right show the line getting thicker and bolder with each activation. Stronger connection means stronger memory. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Two neuron shapes connected by a line that gets thicker with each use, black ink on white",
-      "text_display": "Ton cerveau stocke les souvenirs en renforçant les connexions entre **neurones**."
+      "text_display": "Ton **cerveau** stocke les souvenirs en renforçant les connexions entre neurones."
     },
     {
       "id": 16,
@@ -222,8 +221,7 @@
       "image_prompt": "Two identical brains, one with good tools succeeds, one without fails, same hardware different software",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two identical brain outlines side by side. Left brain has tool icons above and a checkmark. Right brain has nothing above and an X. Same brain hardware different learning software. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two identical brains, one with good tools succeeds, one without fails, same hardware different software, black ink on white",
-      "text_display": "La différence, c'est pas l'intelligence. C'est la **méthode**."
+      "flux_prompt_E": "Two identical brains, one with good tools succeeds, one without fails, same hardware different software, black ink on white"
     },
     {
       "id": 24,
@@ -271,7 +269,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two vertical bars. Left bar short representing 1x with a book icon below. Right bar three times taller representing 3x with a quiz icon below. Bold emphasis on the difference. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A bar chart: passive reading = 1x, active recall = 3x, dramatic difference, black ink on white",
-      "text_display": "Le rappel difficile renforce la connexion **3 fois** plus que la relecture passive."
+      "text_display": "Le rappel difficile renforce la connexion **3 fois plus** que la relecture passive."
     },
     {
       "id": 29,
@@ -300,8 +298,7 @@
       "image_prompt": "A sleeping brain with data transfer arrows active, moon and stars, productive sleep",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain with closed peaceful eyes. Small data arrows actively move from center to edges. Moon and dot stars above. The brain works hard during sleep consolidating memories. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A sleeping brain with data transfer arrows active, moon and stars, productive sleep, black ink on white",
-      "text_display": "C'est pour ça que le sommeil est **crucial** pour la mémoire."
+      "flux_prompt_E": "A sleeping brain with data transfer arrows active, moon and stars, productive sleep, black ink on white"
     },
     {
       "id": 32,
@@ -328,8 +325,7 @@
       "image_prompt": "Four identical icons: same book, same teacher, same brain, but different method tool, result changes",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Four icons in a row each with an equals sign between them: a book, a stick teacher figure, a brain, all identical with equal signs. But the last icon shows a different tool and the result jumps dramatically. Only the method changed. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Four identical icons: same book, same teacher, same brain, but different method tool, result changes, black ink on white",
-      "text_display": "Même cours. Même prof. Même cerveau. Juste une meilleure **méthode**."
+      "flux_prompt_E": "Four identical icons: same book, same teacher, same brain, but different method tool, result changes, black ink on white"
     },
     {
       "id": 35,
@@ -365,8 +361,7 @@
       "image_prompt": "Stick figure lifting a heavy barbell overhead, brain shape with sparkles above head",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in a wide stance lifting a large horizontal barbell shape directly over the head. Above the figure's head a round brain-like circle with three small sparkle marks around it showing activation. Effort creates activation. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure in wide stance lifting a heavy barbell overhead, round brain circle above head with three sparkle marks, effort activates brain, black ink on white",
-      "text_display": "Et le plus **fou** : plus c'est dur, mieux tu retiens."
+      "flux_prompt_E": "Stick figure in wide stance lifting a heavy barbell overhead, round brain circle above head with three sparkle marks, effort activates brain, black ink on white"
     },
     {
       "id": 39,
@@ -375,8 +370,7 @@
       "image_prompt": "A brain lifting a heavy barbell with a checkmark on it, transforming struggle into strength",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain with stick arms lifts a heavy barbell above its head. The barbell has a checkmark on it. The effort is desirable. Small star shapes around the brain show the struggle creating strength. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain lifting a heavy barbell with a checkmark on it, transforming struggle into strength, black ink on white",
-      "text_display": "Les **chercheurs** appellent ça la 'difficulté désirable'."
+      "flux_prompt_E": "A brain lifting a heavy barbell with a checkmark on it, transforming struggle into strength, black ink on white"
     },
     {
       "id": 40,
@@ -739,7 +733,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two vertical bars. Left bar tiny at about 10 percent height with a cross mark. Right bar tall at about 90 percent height with a bold checkmark. The difference between no technique and spaced repetition. Life-changing improvement. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Two bars: without spaced repetition 10 percent, with spaced repetition 90 percent, dramatic, black ink on white",
-      "text_display": "Et tu retiens **90%** au lieu de 10%."
+      "text_display": "Et tu retiens **90% au** lieu de 10%."
     },
     {
       "id": 80,
@@ -775,8 +769,7 @@
       "image_prompt": "A brain trying to juggle 8 balls, all falling and crashing, overwhelmed",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A brain with stick arms trying to juggle eight circle balls. The balls scatter and fall in all directions. The brain has panicked X eyes. Everything crashes when you exceed the limit. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain trying to juggle 8 balls, all falling and crashing, overwhelmed, black ink on white",
-      "text_display": "Si t'essaies d'en retenir plus, **tout s'effondre**."
+      "flux_prompt_E": "A brain trying to juggle 8 balls, all falling and crashing, overwhelmed, black ink on white"
     },
     {
       "id": 84,
@@ -848,7 +841,8 @@
       "image_prompt": "Ten individual digit circles scattered, impossible to remember",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Ten small individual circles spread randomly across the frame. Each circle contains a single digit number. They are scattered and disorganized. Impossible to hold all ten individually. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Ten individual digit circles scattered, impossible to remember, black ink on white"
+      "flux_prompt_E": "Ten individual digit circles scattered, impossible to remember, black ink on white",
+      "text_display": "Un numéro de téléphone à 10 chiffres, c'est **impossible**."
     },
     {
       "id": 92,
@@ -1086,8 +1080,7 @@
       "image_prompt": "Two brains identical, one using the palace method succeeds, one without fails",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Two identical brain outlines side by side. The left brain has a small house icon above it and a bold checkmark: success. The right brain has nothing above and an X: failure. Same brains different methods. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two brains identical, one using the palace method succeeds, one without fails, black ink on white",
-      "text_display": "C'est la **méthode** qui fait la différence. Pas le talent."
+      "flux_prompt_E": "Two brains identical, one using the palace method succeeds, one without fails, black ink on white"
     },
     {
       "id": 118,
@@ -1188,7 +1181,7 @@
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure centered holding a small rectangular book shape in one hand. Directly above the figure's head a large bold circle outline representing a filled brain. The figure is drawn with a confident small smile curve and upright posture. Less input bigger result. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Stick figure centered holding a small rectangular book in one hand, a large bold brain circle above the head, confident smile, upright posture, black ink on white",
-      "text_display": "Avec les bonnes techniques, tu retiens **5 fois** plus en étudiant moins longtemps."
+      "text_display": "Avec les bonnes techniques, tu retiens **5 fois plus** en étudiant moins longtemps."
     },
     {
       "id": 129,
@@ -1206,8 +1199,7 @@
       "image_prompt": "Bell ringing next to thumbs up",
       "duration_est": 2,
       "klein_prompt": "Simple black and white line drawing on pure white background. Bell shape on left with motion lines. Bold thumbs-up on right. Warm inviting final shot. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bell ringing next to thumbs up, black ink on white",
-      "text_display": "Abonne-toi et **active** la cloche pour ne rien manquer."
+      "flux_prompt_E": "Bell ringing next to thumbs up, black ink on white"
     }
   ],
   "image_style_prefix": "doodle, doodleredm, ",
