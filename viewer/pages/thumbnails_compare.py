@@ -83,11 +83,22 @@ body {
 }
 
 .tc-topnav {
+  /* Fixed height + scroll inner overflow → guaranteed predictable
+     height for downstream sticky offsets. Without this, flex-wrap kicks
+     in on narrower windows, the topnav becomes 2 lines tall (~96px)
+     while .tc-cell-header sticks at the hardcoded top: 56px and ends
+     up UNDERNEATH the topnav, overlapping the first thumbnail row
+     (shot row "hidden by header" bug reported 2026-05-12).
+     Solution : single-line nav, X-scroll for overflow, declared height. */
   position: sticky; top: 0; z-index: 50;
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 10px 0; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+  height: 56px; padding: 0 0;
+  overflow-x: auto; overflow-y: hidden;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--border); background: var(--bg);
+  scrollbar-width: thin;
 }
+.tc-topnav > * { flex-shrink: 0; }
 .tc-topnav-brand { font-weight: 700; color: var(--accent); margin-right: 12px; }
 .tc-topnav-sep { color: #cbd5e1; margin: 0 4px; }
 .tc-topnav a {
@@ -120,21 +131,24 @@ body {
   align-items: stretch;
   min-width: max-content;
 }
-/* Header row : variant names. Sticky-top so they stay above thumbnails
-   when scrolling vertically. Background opaque so thumbnails stay hidden
-   when they pass under. */
+/* Header row : variant names. NON-sticky vertically — they scroll away
+   when the user scrolls down past them, then come back when scrolling
+   up. Previously they were `sticky top:56px`, which caused episode rows
+   to be partially hidden behind them when scrolling (user-reported
+   "2eme ligne de v02 cachée par les headers" 2026-05-12 nuit).
+   Trade-off accepted : user scrolls back to see column labels (cheap
+   since only 7 episodes total fit in <1 viewport).
+   Headers keep sticky-LEFT via the corner cell so horizontal scroll
+   still shows them. */
 .tc-cell-header {
   font-size: 13px; font-weight: 600; padding: 12px 4px 10px;
   border-bottom: 2px solid var(--text);
-  position: sticky; top: 56px;
-  background: var(--bg); z-index: 5;
+  background: var(--bg); z-index: 1;
   text-align: center;
 }
-/* Row label : episode id. Sticky-left so it stays visible when
-   scrolling horizontally on a wide grid.
-   Right border + opaque bg + high z-index = thumbs that scroll under
-   are fully hidden. The cell is a hard "wall" between the label and
-   the thumbnails on its right. */
+/* Row label : episode id. Sticky-LEFT so it stays visible when
+   scrolling horizontally on a wide grid. NO sticky-top — see header
+   comment above. */
 .tc-row-label {
   padding: 10px 12px; font-size: 12px;
   position: sticky; left: 0; z-index: 4;
@@ -143,10 +157,11 @@ body {
   border-bottom: 1px solid var(--border);
   display: flex; flex-direction: column; justify-content: center;
 }
-/* Corner cell (row 0, col 0) : sticky in BOTH directions so it sits
-   above the row labels AND the variant headers when scrolling diagonally. */
+/* Corner cell (row 0, col 0) : sticky-LEFT only (was sticky-both —
+   sticky-top removed to fix overlap bug above). When user scrolls
+   horizontally, this cell stays visible alongside the row labels. */
 .tc-cell-corner {
-  position: sticky; top: 56px; left: 0; z-index: 6;
+  position: sticky; left: 0; z-index: 6;
   background: var(--bg);
   border-bottom: 2px solid var(--text);
   border-right: 2px solid var(--text);
@@ -276,14 +291,28 @@ def _list_all_thumbnails_per_episode(project: str) -> dict[str, list[tuple[str, 
         if not thumbs_dir.exists():
             continue
         for png in sorted(thumbs_dir.glob("*.png")):
-            # Filename : {ep}.png OR {ep}_shot{NN}.png
+            # Accept any name that STARTS with `<ep_prefix>` where ep_prefix
+            # is `v<NN>_<word>` (canonical episode id format). Everything
+            # after the prefix becomes the candidate-label suffix. We extract
+            # the shot number from anywhere in that suffix so naming like
+            # `v02_dopamine_a_pos_shot21.png` still surfaces "shot21" cleanly.
+            # Before the regex was strict `<ep>(_shot\d+)?$` → multi-token
+            # suffixes silently dropped the file (shot 21 thumbs invisible
+            # bug 2026-05-12 nuit).
             stem = png.stem
-            m = _re.match(r"(v\d+_[a-z]+)(?:_shot(\d+))?$", stem)
+            m = _re.match(r"(v\d+_[a-z]+)(?:_(.+))?$", stem)
             if not m:
                 continue
-            ep, shot = m.group(1), m.group(2)
+            ep, suffix = m.group(1), (m.group(2) or "")
+            shot_m = _re.search(r"shot(\d+)", suffix)
+            shot = shot_m.group(1) if shot_m else None
             url = "/" + png.relative_to(ROOT).as_posix()
-            label = f"{variant_dir.name}" + (f" · shot{shot}" if shot else "")
+            if shot:
+                label = f"{variant_dir.name} · shot{shot}"
+            elif suffix:
+                label = f"{variant_dir.name} · {suffix}"
+            else:
+                label = variant_dir.name
             out.setdefault(ep, []).append((label, url))
     return out
 

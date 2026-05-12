@@ -1,7 +1,7 @@
 {
   "project": "microlearning_youtube",
   "_doc": "Final MP4 selection per episode for the YouTube channel. Voice variants generated: deep600 (variant 1), deep800 (variant 2), youtube500 (variant 3). 'selected' = the file to publish.",
-  "last_updated": "2026-05-09",
+  "last_updated": "2026-05-11T17:12:26",
   "voice_status": {
     "deep600": "candidate",
     "deep800": "rejected_stylistic — user dislikes this voice timbre regardless of trim correctness",
@@ -9,11 +9,13 @@
   },
   "episodes": {
     "v02_dopamine": {
-      "selected": "v02_dopamine_youtube500.mp4",
+      "selected": "v02_dopamine/final_2026-05-12_v2.mp4",
       "selected_voice": "youtube500",
-      "decided_at": "2026-05-09",
+      "decided_at": "2026-05-12",
       "notes": [
-        "Adaptive-trim retrim of deep800 was demonstrated on this episode 2026-05-09: full_voice_deep800_pretrim_v1.wav + voice_timings_deep800_pretrim_v1.json + v02_dopamine_deep800_pretrim_v1.mp4 archived as the buggy version; the current v02_dopamine_deep800.mp4 is the corrected adaptive-trim build (250.02 s, first energy at 0.150 s, 'Tu te réveilles' intact). User declined to propagate to v03-v07 because the deep800 voice timbre is rejected stylistically anyway."
+        "Adaptive-trim retrim of deep800 was demonstrated on this episode 2026-05-09: full_voice_deep800_pretrim_v1.wav + voice_timings_deep800_pretrim_v1.json + v02_dopamine_deep800_pretrim_v1.mp4 archived as the buggy version; the current v02_dopamine_deep800.mp4 is the corrected adaptive-trim build (250.02 s, first energy at 0.150 s, 'Tu te réveilles' intact). User declined to propagate to v03-v07 because the deep800 voice timbre is rejected stylistically anyway.",
+        "2026-05-12 final assembly : 109 shots, 4:31, includes new highlight rhythm pass (62% classic-HL), word-image '10 POMPES' shot 57, full SVG-rasterization for stock G/H/I selections.",
+        "2026-05-12 v2 : TTS chunks 4+5 regen (une minute / +), Whisper re-aligned (274s), shot 109 clamped to capture trailing tout changer, -shortest no longer truncates."
       ],
       "rejected": {
         "deep800 (voice)": {

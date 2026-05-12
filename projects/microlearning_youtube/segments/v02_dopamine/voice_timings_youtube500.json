@@ -3,877 +3,884 @@
   "voice_name": "youtube500",
   "language": "fr",
   "method": "chunked_whisper_punctuation_v2",
-  "n_shots": 109,
-  "total_duration": 271.78,
+  "trim_method": "adaptive",
+  "trim_params": {
+    "silence_thresh_db": -40.0,
+    "max_trim_s": 1.5,
+    "lead_first_chunk_s": 0.15,
+    "lead_other_chunk_s": 0.25
+  },
+  "n_chunks": 7,
+  "total_duration": 274.03,
   "shots": [
     {
       "id": 1,
       "start": 0.0,
-      "end": 0.78,
+      "end": 0.66,
       "text": "Tu te réveilles.",
       "n_words_matched": 3,
       "output_file": ""
     },
     {
       "id": 2,
-      "start": 0.78,
-      "end": 1.66,
+      "start": 0.66,
+      "end": 1.54,
       "text": "T'as pas envie.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 3,
-      "start": 1.66,
-      "end": 3.04,
+      "start": 1.54,
+      "end": 2.94,
       "text": "Pas envie de te lever.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 4,
-      "start": 3.04,
-      "end": 4.42,
+      "start": 2.94,
+      "end": 4.32,
       "text": "Pas envie de bosser.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 5,
-      "start": 4.42,
-      "end": 5.9,
+      "start": 4.32,
+      "end": 5.8,
       "text": "Pas envie de voir tes potes.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 6,
-      "start": 5.9,
-      "end": 7.78,
+      "start": 5.8,
+      "end": 7.66,
       "text": "Même les trucs que t'adorais avant.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 7,
-      "start": 7.78,
-      "end": 8.88,
+      "start": 7.66,
+      "end": 8.76,
       "text": "Les jeux vidéo.",
       "n_words_matched": 3,
       "output_file": ""
     },
     {
       "id": 8,
-      "start": 8.88,
-      "end": 9.72,
+      "start": 8.76,
+      "end": 9.62,
       "text": "La musique.",
       "n_words_matched": 2,
       "output_file": ""
     },
     {
       "id": 9,
-      "start": 9.72,
-      "end": 10.56,
+      "start": 9.62,
+      "end": 10.46,
       "text": "Le sport.",
       "n_words_matched": 2,
       "output_file": ""
     },
     {
       "id": 10,
-      "start": 10.56,
-      "end": 12.74,
+      "start": 10.46,
+      "end": 12.64,
       "text": "Tu les regardes et tu ressens... rien.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 11,
-      "start": 12.74,
-      "end": 14.46,
+      "start": 12.64,
+      "end": 14.36,
       "text": "Tu scrolles pendant 2 heures.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 12,
-      "start": 14.46,
-      "end": 17.14,
+      "start": 14.36,
+      "end": 17.0,
       "text": "Et après tu te sens coupable de n'avoir rien fait.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 13,
-      "start": 17.14,
-      "end": 18.46,
+      "start": 17.0,
+      "end": 18.36,
       "text": "C'est pas de la paresse.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 14,
-      "start": 18.46,
-      "end": 20.58,
+      "start": 18.36,
+      "end": 20.46,
       "text": "C'est ton cerveau qui est en panne de carburant.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 15,
-      "start": 20.58,
-      "end": 22.72,
+      "start": 20.46,
+      "end": 22.61,
       "text": "Ce carburant, c'est la dopamine.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 16,
-      "start": 22.72,
-      "end": 25.0,
+      "start": 22.61,
+      "end": 24.63,
       "text": "Et cette vidéo va t'expliquer comment la relancer.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 17,
-      "start": 25.0,
-      "end": 27.8,
+      "start": 24.63,
+      "end": 27.41,
       "text": "4 techniques. Validées par les neurosciences.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 18,
-      "start": 27.8,
-      "end": 30.04,
+      "start": 27.41,
+      "end": 29.65,
       "text": "La dopamine, c'est pas ce que tu crois.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 19,
-      "start": 30.04,
-      "end": 32.1,
+      "start": 29.65,
+      "end": 31.73,
       "text": "Tout le monde dit que c'est l'hormone du plaisir.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 20,
-      "start": 32.1,
-      "end": 32.98,
+      "start": 31.73,
+      "end": 32.61,
       "text": "C'est faux.",
       "n_words_matched": 2,
       "output_file": ""
     },
     {
       "id": 21,
-      "start": 32.98,
-      "end": 35.7,
+      "start": 32.61,
+      "end": 35.31,
       "text": "La dopamine, c'est l'hormone de l'anticipation.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 22,
-      "start": 35.7,
-      "end": 37.4,
+      "start": 35.31,
+      "end": 37.03,
       "text": "C'est elle qui te fait vouloir les choses.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 23,
-      "start": 37.4,
-      "end": 39.38,
+      "start": 37.03,
+      "end": 38.99,
       "text": "C'est elle qui te fait te lever le matin.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 24,
-      "start": 39.38,
-      "end": 40.9,
+      "start": 38.99,
+      "end": 40.51,
       "text": "Qui te fait commencer un projet.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 25,
-      "start": 40.9,
-      "end": 42.36,
+      "start": 40.51,
+      "end": 41.99,
       "text": "Qui te fait courir un marathon.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 26,
-      "start": 42.36,
-      "end": 45.48,
+      "start": 41.99,
+      "end": 45.09,
       "text": "Sans dopamine, tu peux encore ressentir du plaisir.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 27,
-      "start": 45.48,
-      "end": 47.34,
+      "start": 45.09,
+      "end": 46.97,
       "text": "Mais tu n'as plus envie de rien.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 28,
-      "start": 47.34,
-      "end": 49.82,
+      "start": 46.97,
+      "end": 49.45,
       "text": "C'est exactement ce qui se passe quand tu scrolles.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 29,
-      "start": 49.82,
-      "end": 54.08,
+      "start": 49.45,
+      "end": 53.69,
       "text": "Chaque vidéo, chaque like, chaque notification donne un micro-shot de dopamine.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 30,
-      "start": 54.08,
-      "end": 56.24,
+      "start": 53.69,
+      "end": 55.86,
       "text": "Ton cerveau s'y habitue.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 31,
-      "start": 56.24,
-      "end": 57.94,
+      "start": 55.86,
+      "end": 57.44,
       "text": "Il en veut toujours plus.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 32,
-      "start": 57.94,
-      "end": 64.06,
+      "start": 57.44,
+      "end": 63.6,
       "text": "Et les vrais trucs — le sport, le travail, la créativité — ça produit moins de dopamine que ton téléphone.",
       "n_words_matched": 18,
       "output_file": ""
     },
     {
       "id": 33,
-      "start": 64.06,
-      "end": 66.66,
+      "start": 63.6,
+      "end": 66.32,
       "text": "Donc ton cerveau ne voit plus l'intérêt.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 34,
-      "start": 66.66,
-      "end": 68.26,
+      "start": 66.32,
+      "end": 67.78,
       "text": "Résultat : t'es bloqué.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 35,
-      "start": 68.26,
-      "end": 70.96,
+      "start": 67.78,
+      "end": 70.44,
       "text": "Tu veux faire des trucs. Mais ton corps dit non.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 36,
-      "start": 70.96,
-      "end": 72.54,
+      "start": 70.44,
+      "end": 72.0,
       "text": "C'est pas un problème de volonté.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 37,
-      "start": 72.54,
-      "end": 73.92,
+      "start": 72.0,
+      "end": 73.42,
       "text": "C'est un problème de chimie.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 38,
-      "start": 73.92,
-      "end": 75.5,
+      "start": 73.42,
+      "end": 75.24,
       "text": "Et la chimie, ça se corrige.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 39,
-      "start": 75.5,
-      "end": 79.18,
+      "start": 75.24,
+      "end": 78.68,
       "text": "Technique numéro un : le jeûne dopaminergique réaliste.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 40,
-      "start": 79.18,
-      "end": 82.6,
+      "start": 78.68,
+      "end": 82.1,
       "text": "Non, t'as pas besoin de passer un week-end dans le noir sans ton téléphone.",
       "n_words_matched": 16,
       "output_file": ""
     },
     {
       "id": 41,
-      "start": 82.6,
-      "end": 85.7,
+      "start": 82.1,
+      "end": 85.16,
       "text": "Juste 2 heures par jour. Sans stimulation facile.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 42,
-      "start": 85.7,
-      "end": 88.58,
+      "start": 85.16,
+      "end": 88.0,
       "text": "Pas de réseaux. Pas de vidéos. Pas de notifications.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 43,
-      "start": 88.58,
-      "end": 90.72,
+      "start": 88.0,
+      "end": 90.2,
       "text": "Tu lis. Tu marches. Tu t'ennuies.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 44,
-      "start": 90.72,
-      "end": 92.1,
+      "start": 90.2,
+      "end": 91.56,
       "text": "Ton cerveau va résister.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 45,
-      "start": 92.1,
-      "end": 94.0,
+      "start": 91.56,
+      "end": 93.49,
       "text": "Les 30 premières minutes sont dures.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 46,
-      "start": 94.0,
-      "end": 96.26,
+      "start": 93.49,
+      "end": 95.45,
       "text": "Et puis un truc bizarre se passe.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 47,
-      "start": 96.26,
-      "end": 97.22,
+      "start": 95.45,
+      "end": 96.41,
       "text": "L'ennui.",
       "n_words_matched": 2,
       "output_file": ""
     },
     {
       "id": 48,
-      "start": 97.22,
-      "end": 100.6,
+      "start": 96.41,
+      "end": 100.25,
       "text": "L'ennui, c'est le signal que ton cerveau cherche de la dopamine ailleurs.",
       "n_words_matched": 14,
       "output_file": ""
     },
     {
       "id": 49,
-      "start": 100.6,
-      "end": 105.64,
+      "start": 100.25,
+      "end": 105.49,
       "text": "Et 'ailleurs', c'est les vrais trucs. Le sport. La créativité. Les projets.",
       "n_words_matched": 13,
       "output_file": ""
     },
     {
       "id": 50,
-      "start": 105.64,
-      "end": 108.12,
+      "start": 105.49,
+      "end": 107.99,
       "text": "Tu viens de recalibrer tes récepteurs.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 51,
-      "start": 108.12,
-      "end": 109.4,
+      "start": 107.99,
+      "end": 109.59,
       "text": "2 heures par jour. Pas plus.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 52,
-      "start": 109.4,
-      "end": 111.44,
+      "start": 109.59,
+      "end": 112.23,
       "text": "En une semaine, tu vas sentir la différence.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 53,
-      "start": 111.44,
-      "end": 114.28,
+      "start": 112.23,
+      "end": 114.57,
       "text": "Technique numéro deux : les micro-victoires.",
-      "n_words_matched": 6,
+      "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 54,
-      "start": 114.28,
-      "end": 117.44,
+      "start": 114.57,
+      "end": 117.87,
       "text": "Ton cerveau produit de la dopamine chaque fois que tu termines quelque chose.",
       "n_words_matched": 13,
       "output_file": ""
     },
     {
       "id": 55,
-      "start": 117.44,
-      "end": 119.84,
+      "start": 117.87,
+      "end": 120.95,
       "text": "N'importe quoi. Même un truc minuscule.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 56,
-      "start": 119.84,
-      "end": 122.18,
+      "start": 120.95,
+      "end": 122.99,
       "text": "Range ton bureau. Ça prend 3 minutes.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 57,
-      "start": 122.18,
-      "end": 124.36,
-      "text": "Fais 10 pompes. Ça prend 1 minute.",
-      "n_words_matched": 5,
+      "start": 122.99,
+      "end": 125.29,
+      "text": "Fais 10 pompes. Ça prend une minute.",
+      "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 58,
-      "start": 124.36,
-      "end": 126.98,
+      "start": 125.29,
+      "end": 127.33,
       "text": "Écris 3 phrases. N'importe lesquelles.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 59,
-      "start": 126.98,
-      "end": 129.78,
+      "start": 127.33,
+      "end": 130.09,
       "text": "Chaque micro-tâche terminée envoie un signal à ton cerveau.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 60,
-      "start": 129.78,
-      "end": 132.96,
+      "start": 130.09,
+      "end": 132.9,
       "text": "Le signal dit : t'es capable. Continue.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 61,
-      "start": 132.96,
-      "end": 135.08,
+      "start": 132.9,
+      "end": 134.74,
       "text": "Et ça crée un effet boule de neige.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 62,
-      "start": 135.08,
-      "end": 137.5,
+      "start": 134.74,
+      "end": 137.16,
       "text": "Un truc rangé mène à un projet commencé.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 63,
-      "start": 137.5,
-      "end": 140.38,
+      "start": 137.16,
+      "end": 139.82,
       "text": "Un projet commencé mène à un projet fini.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 64,
-      "start": 140.38,
-      "end": 142.36,
+      "start": 139.82,
+      "end": 142.02,
       "text": "La motivation vient après l'action.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 65,
-      "start": 142.36,
-      "end": 143.84,
+      "start": 142.02,
+      "end": 143.38,
       "text": "Pas avant.",
       "n_words_matched": 2,
       "output_file": ""
     },
     {
       "id": 66,
-      "start": 143.84,
-      "end": 147.3,
+      "start": 143.38,
+      "end": 147.04,
       "text": "Commence par la tâche la plus ridicule. Et regarde ce qui se passe.",
       "n_words_matched": 13,
       "output_file": ""
     },
     {
       "id": 67,
-      "start": 147.3,
-      "end": 149.7,
+      "start": 147.04,
+      "end": 149.68,
       "text": "Technique numéro trois : le dopamine stacking.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 68,
-      "start": 149.7,
-      "end": 153.16,
+      "start": 149.68,
+      "end": 153.76,
       "text": "L'idée : empiler plusieurs sources naturelles de dopamine en même temps.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 69,
-      "start": 153.16,
-      "end": 158.68,
+      "start": 153.76,
+      "end": 159.32,
       "text": "Tu cours. Bien. Mais si tu cours au soleil avec ta playlist préférée, c'est triple dose.",
       "n_words_matched": 17,
       "output_file": ""
     },
     {
       "id": 70,
-      "start": 158.68,
-      "end": 161.36,
+      "start": 159.32,
+      "end": 162.02,
       "text": "Lumière naturelle. Mouvement. Musique.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 71,
-      "start": 161.36,
-      "end": 165.22,
+      "start": 162.02,
+      "end": 166.6,
       "text": "Chacun libère un peu de dopamine. Ensemble, l'effet est multiplié.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 72,
-      "start": 165.22,
-      "end": 169.2,
+      "start": 166.6,
+      "end": 170.92,
       "text": "Andrew Huberman appelle ça le stacking. Et c'est validé par la recherche.",
       "n_words_matched": 13,
       "output_file": ""
     },
     {
       "id": 73,
-      "start": 169.2,
-      "end": 172.82,
+      "start": 170.92,
+      "end": 174.4,
       "text": "Autre combo : cuisiner un nouveau plat en écoutant un podcast.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 74,
-      "start": 172.82,
-      "end": 175.66,
-      "text": "Création manuelle plus apprentissage plus résultat tangible.",
-      "n_words_matched": 7,
+      "start": 174.4,
+      "end": 177.74,
+      "text": "Création manuelle + apprentissage + résultat tangible.",
+      "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 75,
-      "start": 175.66,
-      "end": 178.76,
+      "start": 177.74,
+      "end": 180.66,
       "text": "Le piège, c'est de stacker avec des sources faciles.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 76,
-      "start": 178.76,
-      "end": 182.68,
+      "start": 180.66,
+      "end": 184.88,
       "text": "Scroller en mangeant en regardant une série : triple dose, zéro effort.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 77,
-      "start": 182.68,
-      "end": 186.38,
+      "start": 184.88,
+      "end": 188.54,
       "text": "Ça crée une tolérance. Et le lendemain, t'as besoin de plus.",
       "n_words_matched": 12,
       "output_file": ""
     },
     {
       "id": 78,
-      "start": 186.38,
-      "end": 190.32,
+      "start": 188.54,
+      "end": 192.46,
       "text": "La règle : au moins une des sources doit demander un effort physique ou mental.",
       "n_words_matched": 14,
       "output_file": ""
     },
     {
       "id": 79,
-      "start": 190.32,
-      "end": 193.34,
+      "start": 192.46,
+      "end": 195.52,
       "text": "Technique numéro quatre : l'alternance effort-récompense.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 80,
-      "start": 193.34,
-      "end": 195.22,
+      "start": 195.52,
+      "end": 197.4,
       "text": "Le problème, c'est pas le plaisir.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 81,
-      "start": 195.22,
-      "end": 196.84,
+      "start": 197.4,
+      "end": 199.02,
       "text": "C'est le plaisir sans effort.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 82,
-      "start": 196.84,
-      "end": 200.2,
+      "start": 199.02,
+      "end": 202.18,
       "text": "Quand tu récompenses ton cerveau sans effort, il désapprend l'effort.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 83,
-      "start": 200.2,
-      "end": 203.64,
+      "start": 202.18,
+      "end": 205.8,
       "text": "La règle : pour chaque bloc d'effort, un bloc de plaisir.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 84,
-      "start": 203.64,
-      "end": 206.42,
+      "start": 205.8,
+      "end": 208.6,
       "text": "45 minutes de travail. 15 minutes de ce que tu veux.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 85,
-      "start": 206.42,
-      "end": 208.9,
+      "start": 208.6,
+      "end": 211.1,
       "text": "Le plaisir est le même. Mais il est mérité.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 86,
-      "start": 208.9,
-      "end": 211.86,
+      "start": 211.1,
+      "end": 213.98,
       "text": "Et ton cerveau réapprend que l'effort mène à la récompense.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 87,
-      "start": 211.86,
-      "end": 214.52,
+      "start": 213.98,
+      "end": 216.68,
       "text": "Petit à petit, l'effort lui-même devient satisfaisant.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 88,
-      "start": 214.52,
-      "end": 215.88,
+      "start": 216.68,
+      "end": 218.06,
       "text": "C'est le cercle vertueux.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 89,
-      "start": 215.88,
-      "end": 218.48,
+      "start": 218.06,
+      "end": 220.58,
       "text": "L'opposé exact du cercle vicieux du scroll.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 90,
-      "start": 218.48,
-      "end": 219.76,
+      "start": 220.58,
+      "end": 221.94,
       "text": "Un dernier truc.",
       "n_words_matched": 3,
       "output_file": ""
     },
     {
       "id": 91,
-      "start": 219.76,
-      "end": 221.94,
+      "start": 221.94,
+      "end": 223.9,
       "text": "Ta motivation ne va pas revenir d'un coup.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 92,
-      "start": 221.94,
-      "end": 224.64,
+      "start": 223.9,
+      "end": 226.6,
       "text": "C'est un muscle. Il se renforce à l'usage.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 93,
-      "start": 224.64,
-      "end": 228.44,
+      "start": 226.6,
+      "end": 230.42,
       "text": "Chaque fois que tu choisis l'effort au lieu du scroll, tu renforces le circuit.",
       "n_words_matched": 15,
       "output_file": ""
     },
     {
       "id": 94,
-      "start": 228.44,
-      "end": 229.76,
+      "start": 230.42,
+      "end": 231.7,
       "text": "Au début c'est dur.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 95,
-      "start": 229.76,
-      "end": 232.0,
+      "start": 231.7,
+      "end": 233.94,
       "text": "Après 2 semaines, c'est une habitude.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 96,
-      "start": 232.0,
-      "end": 233.66,
+      "start": 233.94,
+      "end": 235.64,
       "text": "Après un mois, c'est qui tu es.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 97,
-      "start": 233.66,
-      "end": 234.94,
+      "start": 235.64,
+      "end": 236.88,
       "text": "On récap.",
       "n_words_matched": 1,
       "output_file": ""
     },
     {
       "id": 98,
-      "start": 234.94,
-      "end": 237.04,
+      "start": 236.88,
+      "end": 239.0,
       "text": "4 outils pour relancer ta dopamine.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 99,
-      "start": 237.04,
-      "end": 241.32,
+      "start": 239.0,
+      "end": 243.28,
       "text": "Un : le jeûne dopaminergique. 2 heures par jour sans stimulation facile.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 100,
-      "start": 241.32,
-      "end": 246.16,
+      "start": 243.28,
+      "end": 248.1,
       "text": "Deux : les micro-victoires. Range un truc, fais 10 pompes, écris 3 phrases.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 101,
-      "start": 246.16,
-      "end": 251.12,
+      "start": 248.1,
+      "end": 253.06,
       "text": "Trois : le hack du juste 2 minutes. Commence, et laisse l'inertie faire le reste.",
       "n_words_matched": 13,
       "output_file": ""
     },
     {
       "id": 102,
-      "start": 251.12,
-      "end": 255.82,
+      "start": 253.06,
+      "end": 257.76,
       "text": "Quatre : l'alternance effort-récompense. 45 minutes de travail, 15 de plaisir mérité.",
       "n_words_matched": 12,
       "output_file": ""
     },
     {
       "id": 103,
-      "start": 255.82,
-      "end": 256.88,
+      "start": 257.76,
+      "end": 258.84,
       "text": "T'es pas paresseux.",
       "n_words_matched": 4,
       "output_file": ""
     },
     {
       "id": 104,
-      "start": 256.88,
-      "end": 258.8,
+      "start": 258.84,
+      "end": 260.76,
       "text": "T'as juste un cerveau qui tourne à vide.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 105,
-      "start": 258.8,
-      "end": 260.8,
+      "start": 260.76,
+      "end": 262.74,
       "text": "Et maintenant tu sais comment le remplir.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 106,
-      "start": 260.8,
-      "end": 264.38,
+      "start": 262.74,
+      "end": 266.34,
       "text": "Dis-moi en commentaire : quel est ton plus gros piège à dopamine facile ?",
       "n_words_matched": 13,
       "output_file": ""
     },
     {
       "id": 107,
-      "start": 264.38,
-      "end": 267.52,
+      "start": 266.34,
+      "end": 269.46,
       "text": "Like et abonne-toi pour reprendre le contrôle de ton cerveau.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 108,
-      "start": 267.52,
-      "end": 270.04,
+      "start": 269.46,
+      "end": 271.98,
       "text": "Ton cerveau a encore plein de secrets à te révéler.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 109,
-      "start": 270.04,
-      "end": 271.78,
+      "start": 271.98,
+      "end": 273.98,
       "text": "Et crois-moi, ça va tout changer.",
       "n_words_matched": 7,
       "output_file": ""

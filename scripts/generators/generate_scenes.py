@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -90,6 +91,63 @@ DEFAULT_TRANSITION_CYCLE = [
 ]
 
 
+_SVG_RASTER_CACHE = ROOT / "workspace" / ".cache" / "svg_rasters"
+
+
+def _archive_prior_scene_variants(out_dir: Path, shot_id: int, *, keep_name: str) -> None:
+    """Move every `shot_NNN_*.{mp4,png,json}` already present in `out_dir`
+    to `out_dir/_archive/` so the directory ends up with EXACTLY ONE scene
+    per shot — the freshly-rendered one. Stale variants are kept (lineage
+    rule "never delete generated assets") but prefixed with the archival
+    timestamp so they don't collide if archived again later.
+
+    `keep_name` is the basename we're about to write (without extension) —
+    files with that exact base are LEFT IN PLACE so the soon-to-overwrite
+    render finds them and replaces atomically. Everything else moves.
+    """
+    archive = out_dir / "_archive"
+    archive.mkdir(parents=True, exist_ok=True)
+    prefix = f"shot_{shot_id:03d}_"
+    ts = time.strftime("%Y%m%d_%H%M%S")
+    for f in out_dir.glob(f"{prefix}*"):
+        if f.is_dir():
+            continue
+        # The 3 files about to be overwritten by render_scene (same base)
+        # don't need archiving — overwrite is atomic on POSIX.
+        if f.stem == keep_name or f.stem.startswith(keep_name + "_") or f.stem == keep_name + "_poster" or f.stem == keep_name + "_manifest":
+            continue
+        target = archive / f"{ts}_{f.name}"
+        f.rename(target)
+
+
+def _rasterize_if_svg(path: Path | None) -> Path | None:
+    """Stock G/H/I selections may resolve to .svg files (lucide, undraw,
+    phosphor, fluent_emoji, etc.). PIL cannot open SVG directly — so we
+    rasterize to PNG once and cache the result (keyed by SVG mtime so
+    edits invalidate the cache).
+    Returns the PNG path (cached or freshly rendered), or the original
+    path if it's already a raster. None passes through.
+    """
+    if path is None:
+        return None
+    if path.suffix.lower() != ".svg":
+        return path
+    try:
+        import cairosvg  # noqa: PLC0415
+    except ImportError:
+        # No rasterizer available — return as-is and let downstream fail loud
+        return path
+    _SVG_RASTER_CACHE.mkdir(parents=True, exist_ok=True)
+    mtime = int(path.stat().st_mtime)
+    cache_name = f"{path.stem}_{abs(hash(str(path))) % 10**8}_m{mtime}.png"
+    cached = _SVG_RASTER_CACHE / cache_name
+    if cached.exists() and cached.stat().st_size > 0:
+        return cached
+    cairosvg.svg2png(url=str(path), write_to=str(cached),
+                     output_width=1200, output_height=1200)
+    return cached
+
+
 def _pick_image(disco: AssetDiscovery, shot_id: int) -> Path | None:
     """Find the best available image variant for this shot.
 
@@ -98,9 +156,10 @@ def _pick_image(disco: AssetDiscovery, shot_id: int) -> Path | None:
     and assemble_microlearning stay in lockstep (T14 2026-05-11). W
     channel is excluded ; word-images are handled separately by
     `_selected_word_image_for_shot()` → SceneSpec.word_image_text.
+    SVG outputs from stock channels are auto-rasterized to PNG.
     """
     path, _channel = disco.selected_image_for_shot(shot_id)
-    return path
+    return _rasterize_if_svg(path)
 
 
 def _selected_word_image_for_shot(project: str, episode: str, shot_id: int) -> str | None:
@@ -328,6 +387,14 @@ def main() -> int:
             name = f"shot_{sid:03d}_word_image_{enter_t}"
         else:
             name = f"shot_{sid:03d}_{layout}_{enter_t}"
+        # ── ARCHIVE ALL prior variants for this shot before rendering ──
+        # Without this, every layout/transition change leaves orphan MP4 +
+        # poster + manifest files in scenes/, and the assembler picks one
+        # of them by mtime — works by luck, breaks lineage. Authoritative
+        # state = ONE variant per shot. Stale files move to scenes/_archive/
+        # with a timestamp prefix so they're recoverable but not picked up
+        # by the assembler's `glob shot_NNN_*.mp4`.
+        _archive_prior_scene_variants(out_dir, sid, keep_name=name)
         paths = render_scene(spec, out_dir, name=name)
         n_done += 1
         tag = f"WORD:{word_image_text}" if word_image_text else layout

@@ -238,6 +238,3 @@ Les 30 v2 ont été générés (commit ea4cb88). Spot-check 4 samples :
 - line_023_fraise EP08 : ✗ REJECT (seed dimples face+body)
 
 **Constat** : Banane tient mieux sur EP07+EP08 (prompt v4 smooth fonctionne). Fraise toujours problématique même sur ces épisodes. Si user veut fixer Fraise : piste v3 ci-dessus avec seed shift.
-
-
-

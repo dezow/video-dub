@@ -18,6 +18,7 @@ Usage:
     python projects/sosie_instagram/scripts/sync_orphans.py --personality brigitte_macron
     python projects/sosie_instagram/scripts/sync_orphans.py --personality brigitte_macron --dry-run
 """
+
 import argparse
 import json
 import re
@@ -33,8 +34,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--personality", required=True)
     p.add_argument("--dry-run", action="store_true")
-    p.add_argument("--force", action="store_true",
-                   help="overwrite even if target exists")
+    p.add_argument("--force", action="store_true", help="overwrite even if target exists")
     args = p.parse_args()
 
     pers_path = SOSIE_PROJECT / "personalities" / f"{args.personality}.json"

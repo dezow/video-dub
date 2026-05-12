@@ -427,8 +427,20 @@ def _pipeline_overview_html(*, project_id: str, episode: str,
                   if (seg_dir/"list_cards").exists() else 0
 
     # Final output
+    # Lookup order :
+    #   1. output_manifest.episodes[ep].selected (explicit user pick, may be
+    #      a versioned subpath like "v02_dopamine/final_2026-05-12.mp4")
+    #   2. fallback to legacy `<episode>_<voice>.mp4` at output/ root
+    # This lets us version final builds without overwriting prior ones
+    # (rule "never delete validated outputs"). Set `selected` via
+    # output_manifest.json after assembly to surface the new build.
     selected_voice = _resolve_default_voice(project_id, episode) or "youtube500"
-    final_mp4 = out_dir / f"{episode}_{selected_voice}.mp4"
+    mf, _ = _read_output_manifest(project_id)
+    sel_rel = (mf.get("episodes", {}).get(episode, {}) or {}).get("selected") or ""
+    if sel_rel:
+        final_mp4 = out_dir / sel_rel
+    else:
+        final_mp4 = out_dir / f"{episode}_{selected_voice}.mp4"
     final_status = "missing"
     final_url = ""
     final_size_mb = 0
@@ -612,6 +624,34 @@ def _pipeline_overview_html(*, project_id: str, episode: str,
     open_attr_lc = "" if final_exists else ("open" if n_listcards else "")
     open_attr_final = "open" if final_exists else ""
 
+    # ── DESCRIPTION panel ──
+    # Reads projects/<p>/output/<episode>/UPLOAD_<episode>.md if present.
+    # That file holds title + YouTube description + tags + thumbnail picks +
+    # upload settings — produced by the assistant at publication time.
+    # Render as a styled <pre> to preserve markdown tables + lists exactly.
+    upload_md = out_dir / episode / f"UPLOAD_{episode}.md"
+    if upload_md.exists():
+        try:
+            md_content = upload_md.read_text(encoding="utf-8")
+            md_size = upload_md.stat().st_size // 1024
+            from html import escape as _h_esc
+            description_body = (
+                f'<div class="po-description-meta">'
+                f'  source : <code>{_h_esc(str(upload_md.relative_to(ROOT)))}</code> · {md_size}K · '
+                f'  <a href="/{upload_md.relative_to(ROOT).as_posix()}" target="_blank">raw</a>'
+                f'</div>'
+                f'<pre class="po-description-md">{_h_esc(md_content)}</pre>'
+            )
+        except Exception as e:
+            description_body = f'<em class="po-empty">erreur lecture : {e}</em>'
+    else:
+        description_body = (
+            f'<em class="po-empty">pas de pack publication trouvé — créer '
+            f'<code>output/{episode}/UPLOAD_{episode}.md</code> (titre + description '
+            f'YouTube + tags + settings) avant upload.</em>'
+        )
+    open_attr_description = "open" if final_exists else ""
+
     blocks = (
         f'<details class="po-block" id="section-scenes" {open_attr_scenes}>'
         f'<summary class="po-block-title">🎬 SCENES — '
@@ -630,6 +670,12 @@ def _pipeline_overview_html(*, project_id: str, episode: str,
         f'<span class="po-block-meta">{episode}_{selected_voice}.mp4 · {final_status}</span>'
         f'</summary>'
         f'<div class="po-final">{final_player}</div>'
+        f'</details>'
+        f'<details class="po-block" id="section-description" {open_attr_description}>'
+        f'<summary class="po-block-title">📝 DESCRIPTION — '
+        f'<span class="po-block-meta">titre + description YouTube + tags + settings publication</span>'
+        f'</summary>'
+        f'<div class="po-description">{description_body}</div>'
         f'</details>'
     )
     return overview_summary + blocks
@@ -4766,12 +4812,25 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 asset_id: int | None = None
 
                 if legacy_path:
-                    # Legacy A-F selection : asset_id is synthetic, save the path
+                    # Legacy selection : asset_id is synthetic, save the path.
+                    # Channel resolved from filename pattern :
+                    #   shot_NN_flux_<A-F>[_vN].png → A-F (Klein/Flux GenAI)
+                    #   shot_NN_word_<slug>.png    → W   (user-generated word-image)
+                    # Without W handling, the verdict was previously written
+                    # under channel "?" → tracking lost it → next nav-back
+                    # to the shot showed no SELECTED marker (shot 57 v02 incident).
                     local_path = str(legacy_path).lstrip("/")
                     import re as _re
-                    m = _re.match(r"shot_\d+_flux_([A-F])(?:_v\d+)?\.png$", Path(local_path).name)
-                    leg_channel = m.group(1) if m else "?"
-                    channel = leg_channel  # override to A/B/C/D/E/F
+                    fname = Path(local_path).name
+                    m_flux = _re.match(r"shot_\d+_flux_([A-F])(?:_v\d+)?\.png$", fname)
+                    m_word = _re.match(r"shot_\d+_word_.+\.png$", fname)
+                    if m_flux:
+                        leg_channel = m_flux.group(1)
+                    elif m_word:
+                        leg_channel = "W"
+                    else:
+                        leg_channel = "?"
+                    channel = leg_channel  # override to A/B/C/D/E/F or W
                     source = f"legacy-{leg_channel}"
                     slug = Path(local_path).stem
                     license_id = "internal"
@@ -4858,6 +4917,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             self._handle_calibrate_preview(body)
         elif parsed.path == "/api/calibrate_save":
             self._handle_calibrate_save(body)
+        elif parsed.path == "/api/save_text_display":
+            self._handle_save_text_display(body)
         elif parsed.path == "/api/pending_fixes":
             try:
                 data = json.loads(body)
@@ -4934,9 +4995,19 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             # The viewer preview was previously showing trailing periods even
             # though the rendered MP4 strips them — the preview misled the
             # user into thinking the render was wrong.
+            #
+            # `override_text_display` (optional query param) : when the user is
+            # editing highlights in the /studio Select tab, the JS sends the
+            # in-progress markdown here so the preview reflects the unsaved
+            # change. If absent, falls back to script's text_display, then text.
             from shared.subtitle_normalize import clean_subtitle
+            override_td = params.get("override_text_display", [None])[0]
+            if override_td is not None:
+                effective_td = override_td
+            else:
+                effective_td = shot_data.get("text_display") or shot_data.get("text", "")
             shot_text = clean_subtitle(
-                shot_data.get("text_display") or shot_data.get("text", "")
+                effective_td or shot_data.get("text", "")
             )
 
             # Resolve voice + shot timings
@@ -4956,11 +5027,21 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             cache_dir = ROOT / "workspace" / ".cache" / "preview"
             cache_dir.mkdir(parents=True, exist_ok=True)
             png_input = cache_dir / f"asset_{asset_id}.png"
-            # Cache key includes calibration mtime — if user changes calibration
-            # in the Calibrage tab, the preview cache invalidates automatically.
+            # Cache key components :
+            #   • `c<cal_mtime>`  — invalidates on /studio Calibrage change
+            #   • `h<td_hash>`    — invalidates whenever the EFFECTIVE
+            #                       text_display changes (override OR script).
+            #                       Without this, the cached PNG from before a
+            #                       highlight rewrite was served stale (shot 6
+            #                       v02 incident 2026-05-12 nuit).
+            # Use a stable hash (zlib.crc32) — Python's `hash()` is salted per
+            # process, so cache keys would shift across viewer restarts and
+            # produce churn instead of hits.
+            import zlib as _zlib
             cal_path = PROJECTS_DIR / project / "calibration.json"
             cal_mtime = int(cal_path.stat().st_mtime) if cal_path.exists() else 0
-            preview_png = cache_dir / f"scene_{project}_{episode}_s{shot_id}_a{asset_id}_c{cal_mtime}.png"
+            td_hash = _zlib.crc32((effective_td or "").encode("utf-8")) & 0xFFFFFF
+            preview_png = cache_dir / f"scene_{project}_{episode}_s{shot_id}_a{asset_id}_c{cal_mtime}_h{td_hash}.png"
 
             # Fast path : if the preview PNG already exists with this cache
             # key, return it immediately. This makes Q/D nav essentially free
@@ -4983,14 +5064,46 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                     }).encode())
                     return
 
-            # Rasterize SVG → high-res PNG (or copy raster as-is)
-            if file_format == "svg":
-                import cairosvg
-                cairosvg.svg2png(url=str(asset_path), write_to=str(png_input),
-                                 output_width=1200, output_height=1200)
-            else:
-                import shutil as _sh
-                _sh.copy2(asset_path, png_input)
+            # ── Word-image detection ──
+            # If the asset is a word-image (shot_NN_word_<slug>.png), switch
+            # to word-image render mode: full-canvas orange rect + huge white
+            # word, NO subtitle overlay. The associated `.manifest.json`
+            # holds the original cased word (e.g. "10 POMPES" vs slug "10_POMPES").
+            #
+            # WHY : word-images are user overrides of GenAI that fill the
+            # entire 16:9 frame. Pasting them into the regular image slot
+            # (with subtitle below) gives a tiny crop — defeats the purpose.
+            # _render_frame already handles word-image mode automatically
+            # when spec.word_image_text is non-empty.
+            word_image_text = None
+            asset_name = Path(asset_path).name
+            word_match = re.match(r"^shot_\d+_word_(.+?)(?:_v\d+)?\.png$", asset_name)
+            if word_match:
+                # Try manifest first (preserves original case + spaces)
+                manifest_path = asset_path.with_suffix(".manifest.json")
+                if not manifest_path.exists():
+                    manifest_path = asset_path.parent / (asset_path.stem + ".manifest.json")
+                if manifest_path.exists():
+                    try:
+                        wm = json.loads(manifest_path.read_text(encoding="utf-8"))
+                        word_image_text = wm.get("word") or wm.get("spec", {}).get("word_image_text")
+                    except Exception:
+                        pass
+                # Fallback : derive from slug (e.g. "10_POMPES" → "10 POMPES")
+                if not word_image_text:
+                    word_image_text = word_match.group(1).replace("_", " ").upper()
+
+            # Rasterize SVG → high-res PNG (or copy raster as-is). Skip
+            # rasterization for word-images: their PNG is unused — the renderer
+            # draws the orange rect from scratch.
+            if not word_image_text:
+                if file_format == "svg":
+                    import cairosvg
+                    cairosvg.svg2png(url=str(asset_path), write_to=str(png_input),
+                                     output_width=1200, output_height=1200)
+                else:
+                    import shutil as _sh
+                    _sh.copy2(asset_path, png_input)
 
             # Build SceneSpec, render the SETTLED frame (post-enter animation).
             # Apply the project's calibration so the Select-tab preview matches
@@ -5004,9 +5117,13 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             from PIL import Image as _Image
             _cal = _load_calibration(project)
             _cal_kwargs = _spec_kwargs_from_calibration(_cal)
+            # Word-image mode : drop subtitle (text=""), set word_image_text.
+            # _render_frame branches on spec.word_image_text != "" to call
+            # _render_word_image_frame (full-canvas accent + huge word).
+            spec_text = "" if word_image_text else shot_text
             spec = SceneSpec(
-                text=shot_text,
-                image_path=str(png_input),
+                text=spec_text,
+                image_path=str(png_input) if not word_image_text else "",
                 layout="text_below",
                 duration_s=duration,
                 fps=30,
@@ -5015,6 +5132,7 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 accent_color=_cal.get("accent_color", "#FF6A00"),
                 enter_transition="fade_slide_up",
                 exit_transition="fade_slide_up",
+                word_image_text=word_image_text,
                 **_cal_kwargs,
             )
             plan = _build_timing_plan(spec)
@@ -5024,9 +5142,14 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             exit_start = max(0.5, duration - spec.exit_duration_s - 0.1)
             settled_t = max(enter_end + 0.05, min(duration * 0.5, exit_start - 0.1))
             settled_frame_idx = int(settled_t * spec.fps)
-            # Cache the source PIL image once so _render_frame doesn't re-open
-            _src = _Image.open(str(png_input))
-            cached_image = _src.convert("RGBA") if "A" in _src.mode or _src.mode == "P" else _src.convert("RGB")
+            # Cache the source PIL image once so _render_frame doesn't re-open.
+            # Word-image mode skips this entirely — the renderer paints from
+            # scratch (orange rect + word), no source image consumed.
+            if word_image_text:
+                cached_image = None
+            else:
+                _src = _Image.open(str(png_input))
+                cached_image = _src.convert("RGBA") if "A" in _src.mode or _src.mode == "P" else _src.convert("RGB")
             img = _render_frame(spec, settled_frame_idx, plan=plan, cached_image=cached_image)
             img.save(preview_png, "PNG", optimize=False)
 
@@ -5062,6 +5185,69 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             self.send_header("Content-Type", "application/json")
             self.end_headers()
             self.wfile.write(json.dumps({"ok": True, "path": str(target.relative_to(ROOT))}).encode())
+        except Exception as e:
+            self.send_response(400)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode())
+
+    def _handle_save_text_display(self, body):
+        """POST /api/save_text_display → persist `text_display` markdown into
+        the shot of the script JSON. This is THE source of truth for orange
+        highlights: read by `generate_scenes.py` at production time and by
+        `/api/preview_render` for live preview.
+
+        Body : {project, episode, shot, text_display}
+        Where text_display contains markdown `**word**` to highlight in orange.
+
+        Writes back to projects/<project>/scripts/script_<episode>.json with a
+        safe read-modify-write (no race because the viewer is the only writer).
+        """
+        try:
+            data = json.loads(body)
+            project = data["project"]
+            episode = data["episode"]
+            shot_id = int(data["shot"])
+            text_display = data.get("text_display", "") or ""
+
+            script_path = ROOT / "projects" / project / "scripts" / f"script_{episode}.json"
+            if not script_path.exists():
+                raise FileNotFoundError(f"script not found: {script_path.relative_to(ROOT)}")
+
+            script = json.loads(script_path.read_text(encoding="utf-8"))
+            shots = script.get("shots", [])
+            target = None
+            for s in shots:
+                if (s.get("id") or s.get("shot_id")) == shot_id:
+                    target = s
+                    break
+            if target is None:
+                raise ValueError(f"shot {shot_id} not in script")
+
+            # Sanity: text_display without ** markers is still valid (=clears highlights).
+            # Strip if equals plain text (so we don't store redundant copies).
+            plain = target.get("text", "").strip()
+            if text_display.strip() == plain:
+                # No highlights: store empty so generate_scenes.py falls back to `text`
+                target["text_display"] = ""
+            else:
+                target["text_display"] = text_display
+
+            # Write with stable formatting (preserves 4-space indent like the rest of the file)
+            script_path.write_text(
+                json.dumps(script, ensure_ascii=False, indent=4),
+                encoding="utf-8",
+            )
+
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps({
+                "ok": True,
+                "shot": shot_id,
+                "text_display": target["text_display"],
+                "path": str(script_path.relative_to(ROOT)),
+            }).encode())
         except Exception as e:
             self.send_response(400)
             self.send_header("Content-Type", "application/json")

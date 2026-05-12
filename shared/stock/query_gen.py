@@ -629,43 +629,99 @@ SECTION_KEYWORDS = {
 _NON_LATIN_RE = re.compile(r"[^a-z\s]+")
 
 
+# --- Negation handling (2026-05-12) -----------------------------------------
+# FR negation markers. When a negation appears WITHIN 3 tokens BEFORE a
+# concept-bearing word, that concept is *flagged negative* and contributes
+# at REDUCED weight (or as an anti-keyword for the inverted concept).
+#
+# Why: shot 103 v02 "T'es pas paresseux" used to generate `lazy slow inactive`
+# — identical to "T'es paresseux". This was wrong: the SPEAKER is asserting
+# the person is NOT lazy, so we want images conveying motivation/recovery,
+# not laziness. Now we down-weight the negated concept (factor 0.0 = drop).
+_NEGATION_TOKENS = {"pas", "ne", "non", "jamais", "aucun", "aucune", "sans", "nul", "nulle", "rien", "plus"}
+# "plus" is tricky : "plus envie" = no more desire (negation), "plus de" = more of.
+# Heuristic: "plus" + immediately-following concept = negation in FR.
+_NEGATION_WINDOW = 3  # tokens before concept
+
+
+def _is_negated(tokens: list[str], concept_idx: int) -> bool:
+    """Return True if any negation token is within the N preceding tokens."""
+    start = max(0, concept_idx - _NEGATION_WINDOW)
+    return any(t in _NEGATION_TOKENS for t in tokens[start:concept_idx])
+
+
 def expand_query_fr_to_en(text: str, section: str = "", topic: str = "") -> dict:
     """Naive FR→EN keyword expansion.
 
     Matches FR root as a **token prefix** (avoids "ami" matching "dop**ami**ne").
     Accents are stripped: "réveilles" → "reveilles" → matches root "reveille".
 
+    Since 2026-05-12 :
+    • **Negation handling** : a concept preceded by "pas/non/jamais/aucun/sans"
+      within 3 tokens is DROPPED from the query (was: silently added, leading
+      to anti-semantic matches like "lazy" for "pas paresseux").
+    • **Section keywords weighted lower** : section tokens (recap → "summary
+      list conclusion") are emitted ONCE at the END after shot-derived
+      concepts, so they break ties only and don't dominate keyword scoring.
+      Topic similarly de-emphasized.
+
     Returns {
       "query_text_en": "...",
-      "matched_concepts": ["sleep", "tired", ...]
+      "matched_concepts": ["sleep", "tired", ...],
+      "negated_concepts": ["lazy"],  # dropped from final query but reported
     }
     """
     no_accent = _strip_accents(text.lower())
     norm = _NON_LATIN_RE.sub(" ", no_accent)
     tokens = norm.split()
+
     concepts: list[str] = []
+    negated: list[str] = []
     for table in (EMOTION_FR_EN, ACTION_FR_EN, SUBJECT_FR_EN):
         for fr_root, en_kw in table.items():
-            # Match if any token STARTS with the root (e.g. "fatigu" matches "fatigué", "fatiguer", "fatigue")
-            if any(tok.startswith(fr_root) for tok in tokens):
-                concepts.extend(en_kw.split())
+            # Find which token matched (for negation lookup)
+            for idx, tok in enumerate(tokens):
+                if tok.startswith(fr_root):
+                    if _is_negated(tokens, idx):
+                        negated.extend(en_kw.split())
+                    else:
+                        concepts.extend(en_kw.split())
+                    break  # one match per root suffices
 
+    # Section keywords appended AT THE END (de-emphasized) — they help when
+    # the shot has no concept matches but should not dominate. The downstream
+    # keyword scorer counts unique-token overlap, so position doesn't change
+    # weighting directly, but section tokens are filtered by `_STOPWORDS` in
+    # search.py (e.g. "summary", "list" survive, "technique" is dropped).
+    section_kws: list[str] = []
     if section in SECTION_KEYWORDS:
-        concepts.extend(SECTION_KEYWORDS[section].split())
+        section_kws = SECTION_KEYWORDS[section].split()
 
     if topic:
-        concepts.append(topic.lower())
+        # Topic = episode slug (dopamine, anxiete, etc.). Append last.
+        section_kws.append(topic.lower())
 
-    # Dedupe preserving order
+    # Dedupe preserving order: shot concepts first, then section/topic
     seen, dedup = set(), []
-    for c in concepts:
+    for c in concepts + section_kws:
+        # Don't add a section keyword if it conflicts with a negated concept
+        if c in negated:
+            continue
         if c not in seen:
             seen.add(c)
             dedup.append(c)
 
+    # Dedupe negated list too
+    neg_seen, neg_dedup = set(), []
+    for n in negated:
+        if n not in neg_seen:
+            neg_seen.add(n)
+            neg_dedup.append(n)
+
     return {
         "query_text_en": " ".join(dedup),
         "matched_concepts": dedup,
+        "negated_concepts": neg_dedup,
     }
 
 

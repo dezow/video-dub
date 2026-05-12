@@ -17,6 +17,7 @@ Usage:
     python projects/sosie_instagram/scripts/generate_sosie_post.py \
         --personality brigitte_macron --all      # generate all posts
 """
+
 import argparse
 import json
 import sys
@@ -39,17 +40,22 @@ PULID_REFS_DIR = PROJECT / "_pulid_refs"
 REFLATENT_REFS_DIR = PROJECT / "_pulid_refs"  # same dir, same images
 
 
-def render(personality_id: str, post_id: str | None = None,
-           seed_override: int | None = None, all_posts: bool = False,
-           variant_id: str | None = None, all_variants: bool = False,
-           pulid_ref: str | None = None,
-           pulid_strength: float = 1.0,
-           reflatent_ref: str | None = None,
-           reflatent_megapixels: float = 1.0,
-           pulid_refs: list | None = None,
-           steps_override: int | None = None,
-           width_override: int | None = None,
-           height_override: int | None = None) -> None:
+def render(
+    personality_id: str,
+    post_id: str | None = None,
+    seed_override: int | None = None,
+    all_posts: bool = False,
+    variant_id: str | None = None,
+    all_variants: bool = False,
+    pulid_ref: str | None = None,
+    pulid_strength: float = 1.0,
+    reflatent_ref: str | None = None,
+    reflatent_megapixels: float = 1.0,
+    pulid_refs: list | None = None,
+    steps_override: int | None = None,
+    width_override: int | None = None,
+    height_override: int | None = None,
+) -> None:
     """Generate one or all posts for a personality.
 
     Variant resolution:
@@ -132,7 +138,9 @@ def render(personality_id: str, post_id: str | None = None,
     ref_path = None
     # Strength tag (e.g. "_s07" for 0.7) appended only when ≠ 1.0 so legacy
     # outputs (strength=1.0) keep their existing filenames for backward compat.
-    strength_tag = "" if abs(pulid_strength - 1.0) < 0.01 else f"_s{int(round(pulid_strength*10)):02d}"
+    strength_tag = (
+        "" if abs(pulid_strength - 1.0) < 0.01 else f"_s{int(round(pulid_strength * 10)):02d}"
+    )
     if pulid_ref:
         ref_path, pulid_tag, pulid_input_filename = _ref_tag_and_input(
             pulid_ref, "PuLID", PULID_REFS_DIR
@@ -222,8 +230,12 @@ def render(personality_id: str, post_id: str | None = None,
             elif pulid_ref:
                 workflow_suffix = f" [PuLID ref={Path(pulid_ref).stem}, strength={pulid_strength}]"
             elif reflatent_ref:
-                workflow_suffix = f" [RefLatent ref={Path(reflatent_ref).stem}, mp={reflatent_megapixels}]"
-            print(f"\n[generate] {personality_id} / {post_id_str} ({slug}){label_suffix}{workflow_suffix}")
+                workflow_suffix = (
+                    f" [RefLatent ref={Path(reflatent_ref).stem}, mp={reflatent_megapixels}]"
+                )
+            print(
+                f"\n[generate] {personality_id} / {post_id_str} ({slug}){label_suffix}{workflow_suffix}"
+            )
             print(f"  resolution: {width}×{height}, seed={seed}, steps={steps}, cfg={cfg}")
             print(f"  prompt ({len(full_prompt)} chars): {full_prompt[:160]}…")
 
@@ -235,7 +247,11 @@ def render(personality_id: str, post_id: str | None = None,
                 workflow = Flux2PuLIDPromptBuilder.image(
                     text=full_prompt,
                     ref_image_filenames=pulid_multi_input_filenames,
-                    width=width, height=height, seed=seed, steps=steps, cfg=cfg,
+                    width=width,
+                    height=height,
+                    seed=seed,
+                    steps=steps,
+                    cfg=cfg,
                     pulid_strength=pulid_strength,
                     filename_prefix=prefix,
                 )
@@ -244,7 +260,11 @@ def render(personality_id: str, post_id: str | None = None,
                 workflow = Flux2PuLIDPromptBuilder.image(
                     text=full_prompt,
                     ref_image_filename=pulid_input_filename,
-                    width=width, height=height, seed=seed, steps=steps, cfg=cfg,
+                    width=width,
+                    height=height,
+                    seed=seed,
+                    steps=steps,
+                    cfg=cfg,
                     pulid_strength=pulid_strength,
                     filename_prefix=prefix,
                 )
@@ -253,14 +273,22 @@ def render(personality_id: str, post_id: str | None = None,
                 workflow = Flux2RefLatentPromptBuilder.image(
                     text=full_prompt,
                     ref_image_filename=reflatent_input_filename,
-                    width=width, height=height, seed=seed, steps=steps, cfg=cfg,
+                    width=width,
+                    height=height,
+                    seed=seed,
+                    steps=steps,
+                    cfg=cfg,
                     ref_megapixels=reflatent_megapixels,
                     filename_prefix=prefix,
                 )
             else:
                 workflow = Flux2PromptBuilder.image(
                     text=full_prompt,
-                    width=width, height=height, seed=seed, steps=steps, cfg=cfg,
+                    width=width,
+                    height=height,
+                    seed=seed,
+                    steps=steps,
+                    cfg=cfg,
                     filename_prefix=prefix,
                 )
 
@@ -273,7 +301,10 @@ def render(personality_id: str, post_id: str | None = None,
             client.extract_image(result, node_id="8", output_path=out_path)
             print(f"  ✓ saved {out_path.name}  ({elapsed:.1f}s)")
 
-            manifest_path = seg_dir / f"{post_id_str}_{slug}{variant_tag}{pulid_tag}{reflatent_tag}_manifest.json"
+            manifest_path = (
+                seg_dir
+                / f"{post_id_str}_{slug}{variant_tag}{pulid_tag}{reflatent_tag}_manifest.json"
+            )
             workflow_kind = "flux2"
             if pulid_refs:
                 workflow_kind = f"flux2_pulid_multi_x{len(pulid_multi_paths)}"
@@ -295,9 +326,14 @@ def render(personality_id: str, post_id: str | None = None,
                     "unet": "diffusion_models/flux2_dev_fp8mixed.safetensors",
                     "clip": "text_encoders/mistral_3_small_flux2_fp8.safetensors",
                     "vae": "vae/flux2-vae.safetensors",
-                    **({"pulid": "pulid/pulid_flux2_klein_v2.safetensors",
-                        "insightface": "insightface/models/antelopev2/*.onnx"}
-                       if (pulid_ref or pulid_refs) else {}),
+                    **(
+                        {
+                            "pulid": "pulid/pulid_flux2_klein_v2.safetensors",
+                            "insightface": "insightface/models/antelopev2/*.onnx",
+                        }
+                        if (pulid_ref or pulid_refs)
+                        else {}
+                    ),
                 },
                 "resolution": [width, height],
                 "seed": seed,
@@ -335,19 +371,43 @@ def main():
     p.add_argument("--post", help="post_id (e.g. post_01); ignored if --all")
     p.add_argument("--all", action="store_true", help="generate all posts in this personality")
     p.add_argument("--variant", help="variant_id from personality.variants (e.g. V1, V2…)")
-    p.add_argument("--all-variants", action="store_true",
-                   help="generate the post once per variant in personality.variants")
+    p.add_argument(
+        "--all-variants",
+        action="store_true",
+        help="generate the post once per variant in personality.variants",
+    )
     p.add_argument("--seed", type=int, help="override default seed")
-    p.add_argument("--steps", type=int, help="override default steps (28 for Flux 2 Dev). Use 18-20 for fast comparative tests.")
+    p.add_argument(
+        "--steps",
+        type=int,
+        help="override default steps (28 for Flux 2 Dev). Use 18-20 for fast comparative tests.",
+    )
     p.add_argument("--width", type=int, help="override output width (1080 default Insta 4:5)")
     p.add_argument("--height", type=int, help="override output height (1352 default Insta 4:5)")
-    p.add_argument("--pulid-ref", help="filename of a face-reference image inside _pulid_refs/ (e.g. ref1_closer_06_2024.jpg). Routes to Flux2PuLIDPromptBuilder.")
-    p.add_argument("--pulid-refs", help="comma-separated filenames for MULTI-REF PuLID (chained ApplyPuLIDFlux2). e.g. 'ref2_wikipedia_*.png,ref1_jdf_*.jpg'. Mutually exclusive with --pulid-ref.")
-    p.add_argument("--pulid-strength", type=float, default=1.0,
-                   help="PuLID identity strength applied at EACH ApplyPuLIDFlux2 node, 0.0=off, 1.0=standard, 2.0=aggressive (default 1.0). For multi-ref, consider lowering to 0.7-0.8.")
-    p.add_argument("--reflatent-ref", help="filename of a reference image inside _pulid_refs/ for native Flux 2 ReferenceLatent. Mutually exclusive with --pulid-ref.")
-    p.add_argument("--reflatent-megapixels", type=float, default=1.0,
-                   help="Reference image is scaled to this many megapixels before VAE encoding (default 1.0).")
+    p.add_argument(
+        "--pulid-ref",
+        help="filename of a face-reference image inside _pulid_refs/ (e.g. ref1_closer_06_2024.jpg). Routes to Flux2PuLIDPromptBuilder.",
+    )
+    p.add_argument(
+        "--pulid-refs",
+        help="comma-separated filenames for MULTI-REF PuLID (chained ApplyPuLIDFlux2). e.g. 'ref2_wikipedia_*.png,ref1_jdf_*.jpg'. Mutually exclusive with --pulid-ref.",
+    )
+    p.add_argument(
+        "--pulid-strength",
+        type=float,
+        default=1.0,
+        help="PuLID identity strength applied at EACH ApplyPuLIDFlux2 node, 0.0=off, 1.0=standard, 2.0=aggressive (default 1.0). For multi-ref, consider lowering to 0.7-0.8.",
+    )
+    p.add_argument(
+        "--reflatent-ref",
+        help="filename of a reference image inside _pulid_refs/ for native Flux 2 ReferenceLatent. Mutually exclusive with --pulid-ref.",
+    )
+    p.add_argument(
+        "--reflatent-megapixels",
+        type=float,
+        default=1.0,
+        help="Reference image is scaled to this many megapixels before VAE encoding (default 1.0).",
+    )
     args = p.parse_args()
 
     if not args.all and not args.post:
@@ -359,12 +419,22 @@ def main():
         if len(pulid_refs_list) < 2:
             p.error("--pulid-refs needs at least 2 filenames (else use --pulid-ref)")
 
-    render(args.personality, args.post, args.seed, args.all,
-           variant_id=args.variant, all_variants=args.all_variants,
-           pulid_ref=args.pulid_ref, pulid_strength=args.pulid_strength,
-           reflatent_ref=args.reflatent_ref, reflatent_megapixels=args.reflatent_megapixels,
-           pulid_refs=pulid_refs_list, steps_override=args.steps,
-           width_override=args.width, height_override=args.height)
+    render(
+        args.personality,
+        args.post,
+        args.seed,
+        args.all,
+        variant_id=args.variant,
+        all_variants=args.all_variants,
+        pulid_ref=args.pulid_ref,
+        pulid_strength=args.pulid_strength,
+        reflatent_ref=args.reflatent_ref,
+        reflatent_megapixels=args.reflatent_megapixels,
+        pulid_refs=pulid_refs_list,
+        steps_override=args.steps,
+        width_override=args.width,
+        height_override=args.height,
+    )
 
 
 if __name__ == "__main__":

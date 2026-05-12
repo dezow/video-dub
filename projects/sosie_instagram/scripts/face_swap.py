@@ -23,6 +23,7 @@ Usage:
 The target's first detected face is replaced with the source's first detected face.
 A `_swap_manifest.json` is written next to the output for lineage.
 """
+
 import argparse
 import json
 import sys
@@ -32,13 +33,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
 INSWAPPER_PATH = ROOT / "workspace/.cache/insightface_swapper/inswapper_128.onnx"
-INSIGHTFACE_ROOT = ROOT / "workspace/.cache/insightface_swapper"  # buffalo_l models live in models/buffalo_l/ here
+INSIGHTFACE_ROOT = (
+    ROOT / "workspace/.cache/insightface_swapper"
+)  # buffalo_l models live in models/buffalo_l/ here
 
 
-def swap(source_path: Path, target_path: Path, output_path: Path,
-         provider: str = "CUDAExecutionProvider",
-         source_face_index: int = 0,
-         target_face_index: int = 0) -> dict:
+def swap(
+    source_path: Path,
+    target_path: Path,
+    output_path: Path,
+    provider: str = "CUDAExecutionProvider",
+    source_face_index: int = 0,
+    target_face_index: int = 0,
+) -> dict:
     """Swap a face from source onto target. Returns lineage dict."""
     if not INSWAPPER_PATH.exists():
         sys.exit(f"❌ inswapper_128.onnx not found at {INSWAPPER_PATH}")
@@ -48,14 +55,14 @@ def swap(source_path: Path, target_path: Path, output_path: Path,
         sys.exit(f"❌ target not found: {target_path}")
 
     import cv2
-    import numpy as np
-    from insightface.app import FaceAnalysis
     from insightface import model_zoo
+    from insightface.app import FaceAnalysis
 
     # FaceAnalysis uses buffalo_l (det+rec). Antelopev2 is what PuLID uses; either works for detection.
     # root= overrides the default ~/.insightface/ location to keep weights on ssd1to.
-    app = FaceAnalysis(name="buffalo_l", root=str(INSIGHTFACE_ROOT),
-                       providers=[provider, "CPUExecutionProvider"])
+    app = FaceAnalysis(
+        name="buffalo_l", root=str(INSIGHTFACE_ROOT), providers=[provider, "CPUExecutionProvider"]
+    )
     app.prepare(ctx_id=0, det_size=(640, 640))
 
     swapper = model_zoo.get_model(str(INSWAPPER_PATH), providers=[provider, "CPUExecutionProvider"])
@@ -72,9 +79,13 @@ def swap(source_path: Path, target_path: Path, output_path: Path,
     if not tgt_faces:
         sys.exit(f"❌ no face detected in target: {target_path.name}")
     if source_face_index >= len(src_faces):
-        sys.exit(f"❌ source has only {len(src_faces)} face(s), --source-face-index {source_face_index} OOB")
+        sys.exit(
+            f"❌ source has only {len(src_faces)} face(s), --source-face-index {source_face_index} OOB"
+        )
     if target_face_index >= len(tgt_faces):
-        sys.exit(f"❌ target has only {len(tgt_faces)} face(s), --target-face-index {target_face_index} OOB")
+        sys.exit(
+            f"❌ target has only {len(tgt_faces)} face(s), --target-face-index {target_face_index} OOB"
+        )
 
     src_face = src_faces[source_face_index]
     tgt_face = tgt_faces[target_face_index]
@@ -110,23 +121,33 @@ def swap(source_path: Path, target_path: Path, output_path: Path,
 
 
 def main():
-    p = argparse.ArgumentParser(description="Face-swap a target image with a source face via InsightFace inswapper_128")
+    p = argparse.ArgumentParser(
+        description="Face-swap a target image with a source face via InsightFace inswapper_128"
+    )
     p.add_argument("--source", required=True, help="path to source image (high-res face reference)")
     p.add_argument("--target", required=True, help="path to target image (Flux 2 generated scene)")
     p.add_argument("--output", required=True, help="path to output PNG")
     p.add_argument("--source-face-index", type=int, default=0)
     p.add_argument("--target-face-index", type=int, default=0)
-    p.add_argument("--provider", default="CUDAExecutionProvider", choices=["CUDAExecutionProvider", "CPUExecutionProvider"])
+    p.add_argument(
+        "--provider",
+        default="CUDAExecutionProvider",
+        choices=["CUDAExecutionProvider", "CPUExecutionProvider"],
+    )
     args = p.parse_args()
 
     source = Path(args.source).resolve()
     target = Path(args.target).resolve()
     output = Path(args.output).resolve()
 
-    lineage = swap(source, target, output,
-                   provider=args.provider,
-                   source_face_index=args.source_face_index,
-                   target_face_index=args.target_face_index)
+    lineage = swap(
+        source,
+        target,
+        output,
+        provider=args.provider,
+        source_face_index=args.source_face_index,
+        target_face_index=args.target_face_index,
+    )
 
     manifest = output.parent / f"{output.stem}_manifest.json"
     # If a target manifest exists, preserve its lineage chain

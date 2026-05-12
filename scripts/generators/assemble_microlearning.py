@@ -284,6 +284,13 @@ def assemble(
     )
 
     # ── 6. Mux with full audio ──
+    # `-shortest` is correct here BUT requires video_only ≥ full_audio. If
+    # Whisper underdetects the last shot's end (common when the audio tail
+    # is a voiceless consonant like "changer."), voice_timings says shot
+    # ends early → video_only < full_audio → -shortest cuts audio mid-word.
+    # Mitigation lives in `generate_timings_all.py` : after Whisper, the
+    # last shot's end is clamped to (full_audio_dur - 0.05). Verify there
+    # if you see audio truncation again.
     print("[assemble] Muxing audio...")
     _run(
         [

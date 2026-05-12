@@ -4,19 +4,25 @@ Jeremy pass 1 LTX experiments — 3 variants to improve 'plate monotone' output.
 Pass 2 validated excellent, only pass 1 needs redo.
 Keep existing pass 1 intact (ltx_pass1_raw.mp4 etc.) — version outputs as v2a/v2b/v2c.
 """
+
 import sys
 from pathlib import Path
 
 ROOT = Path("/media/adam/ssd1to/ClaudeCode_video-dub")
 sys.path.insert(0, str(ROOT))
 
+import soundfile as sf
+from PIL import Image as PILImage
+
 from shared.comfyui_client import ComfyUIClient, ensure_comfyui
 from shared.ffmpeg_utils import (
-    pad_audio, pad_audio_end, depad_video, replace_audio, concat_segments,
+    concat_segments,
+    depad_video,
+    pad_audio,
+    pad_audio_end,
+    replace_audio,
 )
 from shared.workflow_builder import LTXWorkflowBuilder
-from PIL import Image as PILImage
-import soundfile as sf
 
 DIR = ROOT / "projects" / "linkedin_talking_selfie" / "segments" / "jeremy_attuil"
 OUT = ROOT / "projects" / "linkedin_talking_selfie" / "output"
@@ -100,14 +106,15 @@ for v in VARIANTS:
         img_name = client.copy_to_input(SELFIE, f"jeremy_p1_{name}_img.png")
         aud_name = client.copy_to_input(padded_p1, f"jeremy_p1_{name}_aud.wav")
         builder = LTXWorkflowBuilder()
-        prompt = (builder
-            .set_image(img_name)
+        prompt = (
+            builder.set_image(img_name)
             .set_audio(aud_name)
             .set_dimensions(w, h)
             .set_duration(pad_info.duration)
             .set_prompt(v["prompt"])
             .set_fps(30)
-            .build())
+            .build()
+        )
 
         # Override both RandomNoise nodes with variant's seed
         for nid, node in prompt.items():

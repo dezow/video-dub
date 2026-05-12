@@ -4,15 +4,15 @@
     "text": "Après un mois, c'est qui tu es",
     "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v02_dopamine/shot_96_flux_F.png",
     "layout": "text_below",
-    "duration_s": 1.6599999999999966,
+    "duration_s": 1.6999999999999886,
     "fps": 30,
     "size": [
       1920,
       1080
     ],
-    "bg_color": "#FFFFFF",
-    "text_color": "#0F0F0F",
-    "accent_color": "#FF6A00",
+    "bg_color": "#ffffff",
+    "text_color": "#0f0f0f",
+    "accent_color": "#ff6a00",
     "text_font_path": null,
     "enter_transition": "fade_slide_down",
     "exit_transition": "fade_slide_down",
@@ -30,10 +30,11 @@
     "text_letter_spacing_pct": 0.0,
     "word_image_text": null,
     "word_image_bg_fade_s": 0.3,
-    "word_image_text_offset_s": 0.18
+    "word_image_text_offset_s": 0.18,
+    "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 1.6599999999999966,
+    "duration_s": 1.6999999999999886,
     "was_compressed": false,
     "compression_factor": 1.0,
     "warnings": [],
@@ -41,16 +42,16 @@
       "image": {
         "enter_start_s": 0.0,
         "enter_end_s": 0.5,
-        "exit_start_s": 1.31,
-        "exit_end_s": 1.66,
-        "hold_s": 0.81
+        "exit_start_s": 1.35,
+        "exit_end_s": 1.7,
+        "hold_s": 0.8500000000000001
       },
       "text": {
         "enter_start_s": 0.1,
         "enter_end_s": 0.6,
-        "exit_start_s": 1.31,
-        "exit_end_s": 1.66,
-        "hold_s": 0.7100000000000001
+        "exit_start_s": 1.35,
+        "exit_end_s": 1.7,
+        "hold_s": 0.7500000000000001
       }
     }
   },

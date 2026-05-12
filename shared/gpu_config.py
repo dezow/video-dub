@@ -47,9 +47,12 @@ def _env_float(name: str, default: float) -> float:
         return default
 
 
+# Thermal floors lowered 2026-05-12 (user directive) — 3090 ageing + physical
+# sandwich (GPU 1 collée à GPU 0, +13°C delta idle). Anything beyond 83°C is
+# considered risky. Throttle/cooldown shifted down accordingly.
 GPU_TEMP_THROTTLE = _env_float("GPU_TEMP_THROTTLE", 75.0)
 GPU_TEMP_COOLDOWN = _env_float("GPU_TEMP_COOLDOWN", 70.0)
-GPU_TEMP_ABORT = _env_float("GPU_TEMP_ABORT", 85.0)
+GPU_TEMP_ABORT = _env_float("GPU_TEMP_ABORT", 83.0)
 
 
 # ── GPU descriptor ───────────────────────────────────────────────────────────

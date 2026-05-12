@@ -1,0 +1,25 @@
+{
+  "kind": "word_image",
+  "shot_id": 119,
+  "word": "RÉCAP'",
+  "slug": "R_CAP",
+  "spec": {
+    "size": [
+      1920,
+      1080
+    ],
+    "bg_color": "#FFFFFF",
+    "accent_color": "#FF6A00",
+    "word_image_text": "RÉCAP'",
+    "word_image_bg_fade_s": 0.3,
+    "word_image_text_offset_s": 0.18
+  },
+  "generator": "storyboard_viewer.py /api/word_image_generate",
+  "renderer": "shared.scene_renderer._render_word_image_frame",
+  "renderer_version": 2,
+  "created_at": "2026-05-11T11:34:07",
+  "outputs": {
+    "png": "shot_119_word_R_CAP.png"
+  },
+  "cloned_from": "v02_dopamine/shot_97_word_R_CAP.png"
+}

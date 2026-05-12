@@ -1,0 +1,24 @@
+{
+  "kind": "word_image",
+  "shot_id": 42,
+  "word": "PAUSE",
+  "slug": "PAUSE",
+  "spec": {
+    "size": [
+      1920,
+      1080
+    ],
+    "bg_color": "#FFFFFF",
+    "accent_color": "#FF6A00",
+    "word_image_text": "PAUSE",
+    "word_image_bg_fade_s": 0.3,
+    "word_image_text_offset_s": 0.18
+  },
+  "generator": "storyboard_viewer.py /api/word_image_generate",
+  "renderer": "shared.scene_renderer._render_word_image_frame",
+  "renderer_version": 2,
+  "created_at": "2026-05-11T00:08:44",
+  "outputs": {
+    "png": "shot_42_word_PAUSE.png"
+  }
+}

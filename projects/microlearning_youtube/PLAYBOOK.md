@@ -118,20 +118,32 @@ Structure :
 - Section `technique_*` : la **1ère shot** doit commencer par
   `"Technique numéro un : <titre>."` — c'est ce qui devient la
   list-card "1. <titre>" automatiquement
+- **PAS de em-dashes / en-dashes (`—` / `–`) dans le champ `text`** : le scene_renderer strippe ces caractères au render-time (`_strip_em_dashes_for_subtitle` → remplace par `, `) car ils lisent computer-style LLM à l'écran. **Mais le TTS lit `text` directement** — si tu mets un em-dash dedans, Qwen3 risque de le vocaliser ou de mal phraser. Préfère `,` ou `:` dans `text`. En revanche les `...` (pauses) sont OK pour la diction TTS.
 
-### 1.3 bis — Éléments orange combinés (OBLIGATOIRE — 30-40% des shots)
+### 1.3 bis — Éléments orange combinés (OBLIGATOIRE — règle rythme)
 
-**Cible globale (2026-05-11 v3)** : entre **30 et 40% des shots** de
-chaque épisode doivent avoir un **élément orange** = ratio "1 sur 2.5-3.3".
+**Cible globale (2026-05-12 v4)** : règles de rythme, pas de quota.
+
+⚠ **HARD CONSTRAINT** : jamais 2 slides consécutives "classiques" (non
+list-card, non word-image) avec texte tout noir. Au moins UN shot sur deux
+doit avoir orange (HL, W, ou LC).
+
+⚠ **SOFT CONSTRAINT** : pas plus de 3 HL d'affilée. Au-delà, l'orange
+dilue au lieu de "ressortir du lot".
 
 Trois sources contribuent au total :
 1. **Text highlights** : champ `text_display` avec `**mot**` markdown
 2. **Word-images (channel W)** : `selected_image=W` dans tracking
 3. **List-cards** : intros `Technique numéro N` (auto, 4-6 par épisode)
 
+**Résultat type** : ~55-65% des shots classiques en HL (l'alternance
+nécessite minimum 50%). C'est plus que l'ancienne cible 30-40% car cette
+dernière laissait des séries de 5+ plain noires d'affilée → sous-rythmé.
+
 **Avant** de générer les scenes (Phase 3), passer le script en revue
-et ajouter `text_display` aux shots qui n'ont ni W ni list-card, en
-visant un total combiné de 30-40%.
+avec l'éditeur Highlights dans `/studio?...&shot=N&filter=all` (sidebar
+"🎨 Highlights orange"). Live preview + bouton Sauver = persistance
+directe dans `script_<ep>.json`.
 
 ```json
 {
@@ -141,11 +153,11 @@ visant un total combiné de 30-40%.
 }
 ```
 
-**Règles** (révisées 2026-05-11 après user feedback répété "pas assez") :
-- **12-15% des shots** ont un highlight → **15-20 par épisode** (pas 3-5,
-  l'ancienne règle était fausse)
-- Max **1 highlight par shot** (clarté visuelle) mais nombreux shots
-  taggés
+**Règles** (révisées 2026-05-12 — règle rythme, plus de quota) :
+- Suivre la HARD CONSTRAINT ci-dessus (jamais 2 plain consécutifs)
+- Suivre la SOFT CONSTRAINT (max 3 HL consécutifs — sinon dilution)
+- Max **1 cluster orange par shot** (`**4 erreurs invisibles**` OK,
+  pas 2 spans `**A** ... **B**` séparés dans le même shot)
 - Privilégier dans cet ordre :
   1. **Stats chiffrées** : "23%", "5 fois plus", "3 secondes", "1885",
      "Princeton 2006", "70% des gens"
@@ -171,9 +183,12 @@ visant un total combiné de 30-40%.
 explicite, on régénère les scenes sans highlights et la feature ne
 s'active pas dans le MP4 final. v04/v05/v06/v07 ont eu 0 highlights
 malgré la directive — user a dû le signaler 4 fois avant correction
-définitive. C'est pour ça que c'est en 1.3 bis **avant** Phase 3 et
-qu'il y a un audit obligatoire (`grep -c text_display script.json`
-doit retourner ≥ 15 pour un épisode 130-shots).
+définitive. C'est pour ça que c'est en 1.3 bis **avant** Phase 3.
+
+**Audit auto** : `workspace/.cache/v02_highlight_thin.py` (ou un script
+similaire par épisode) — pass anti-3+ qui retire automatiquement les HL
+"du milieu" tout en respectant la HARD constraint et les highlights
+SACRED (user-validated avant la passe).
 
 ### 1.4 — Titre + thumbnail
 
@@ -278,6 +293,8 @@ python scripts/generators/generate_list_cards.py --episode v02_dopamine
 - [ ] **30-40% des shots** ont un élément orange combiné (highlights
       texte + word-images W + list-cards techniques), conforme à la
       règle révisée v3 (cf. `feedback_scenes_highlight_word_image.md`)
+- [ ] **Curation manuelle highlights via `scripts/_curate_highlights.py`** (révisé v4 2026-05-11) — auto-picker tier-scoring qui imite l'attention transformer. Action verbs 2ème personne (tu termines, tu scrolles) battent les connecteurs temporels. Topic word de l'épisode bloqué pour éviter overlap (ex: "dopamine" dans v02). Max 2 occurrences par mot par épisode (penalty 5pt par usage prior). Voir `feedback_scenes_highlight_word_image.md` § "How to apply (révisé v4 — attention mechanism)".
+- [ ] **Word-image "Récap" canonique** sur le premier shot de la section recap (texte "On récap." / "Récap rapide."). Source à cloner : `segments/v02_dopamine/shot_97_word_RECAP.png`. Tracking : verdict_W_image=approved, selected_image=shot_{NN}_word_RECAP.png. Cohérence visuelle inter-épisodes pour signaler "transition synthèse".
 - [ ] Audit auto multi-source :
       ```python
       python -c '

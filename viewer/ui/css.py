@@ -395,6 +395,31 @@ audio { height: 32px; max-width: 300px; }
 .po-final { padding: 8px 0 4px; }
 .po-final-meta { color: #9ca3af; font-size: 0.78em; margin-top: 4px; }
 
+/* DESCRIPTION panel — surfaces the YouTube upload pack (titre, description,
+   tags, thumbnails picks, settings) from output/<ep>/UPLOAD_<ep>.md.
+   Rendered as monospace pre to preserve markdown tables + lists exactly. */
+.po-description { padding: 8px 0 4px; }
+.po-description-meta {
+  color: #9ca3af; font-size: 0.78em; margin: 0 0 8px;
+}
+.po-description-meta code { background: #161b22; padding: 1px 6px; border-radius: 3px; }
+.po-description-meta a { color: #FF6A00; text-decoration: none; margin-left: 6px; }
+.po-description-meta a:hover { text-decoration: underline; }
+.po-description-md {
+  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 12px; line-height: 1.55;
+  color: #d1d5db;
+  background: #0a0e14;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin: 0;
+  max-height: 720px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
 .po-block-link {
   font-size: 0.72em; color: #FF6A00; text-decoration: none;
   margin-left: 8px; padding: 1px 8px; border: 1px solid #FF6A00; border-radius: 3px;

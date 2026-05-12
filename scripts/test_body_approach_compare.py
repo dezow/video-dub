@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """A/B test: negative wording vs positive-only wording for fruit body fix.
 Same prompt, same seed. Only the body clause differs."""
-import sys, json
+
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,16 +31,26 @@ TESTS = [
     {"name": "B_positive_ananas_pool", "seed": 4001, "clause": POSITIVE_CLAUSE},
     {"name": "C_strong_positive_ananas_pool", "seed": 4001, "clause": STRONG_POSITIVE_CLAUSE},
     # Same test with Banane (second hardest case)
-    {"name": "A_negative_banane_conf", "seed": 4002, "clause":
-        "Humanoid male body made entirely of smooth bright yellow banana-colored skin matching his fruit head, same smooth banana texture on entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere.",
-     "base": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, intimate pink neon lighting. The confessional booth with black velvet curtains and pink neon sign. An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff hairstyle. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. {BODY_CLAUSE} Lean but defined muscles, visible abs, narrow waist. Shirtless with only an open white linen shirt hanging off his shoulders, tight white swim trunks, gold anklet, single gold hoop earring. He sits with both hands behind his head. Intimate fuckboy confession energy."},
-    {"name": "B_positive_banane_conf", "seed": 4002, "clause":
-        "Humanoid male body — his entire body from face to fingers to toes is uniformly smooth bright yellow banana material on all visible skin, identical color and texture as his banana head.",
-     "base": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, intimate pink neon lighting. The confessional booth with black velvet curtains and pink neon sign. An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff hairstyle. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. {BODY_CLAUSE} Lean but defined muscles, visible abs, narrow waist. Shirtless with only an open white linen shirt hanging off his shoulders, tight white swim trunks, gold anklet, single gold hoop earring. He sits with both hands behind his head. Intimate fuckboy confession energy."},
-    {"name": "C_strong_positive_banane_conf", "seed": 4002, "clause":
-        "Humanoid male body sculpted entirely from bright yellow banana fruit material. Every inch of his skin — chest, arms, hands, legs — is the same bright yellow banana color and smooth texture as his head. He is a banana creature, not a human wearing a banana mask.",
-     "base": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, intimate pink neon lighting. The confessional booth with black velvet curtains and pink neon sign. An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff hairstyle. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. {BODY_CLAUSE} Lean but defined muscles, visible abs, narrow waist. Shirtless with only an open white linen shirt hanging off his shoulders, tight white swim trunks, gold anklet, single gold hoop earring. He sits with both hands behind his head. Intimate fuckboy confession energy."},
+    {
+        "name": "A_negative_banane_conf",
+        "seed": 4002,
+        "clause": "Humanoid male body made entirely of smooth bright yellow banana-colored skin matching his fruit head, same smooth banana texture on entire body from neck to toes. The fruit color and texture covers the ENTIRE body uniformly — there is NO normal human skin visible anywhere.",
+        "base": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, intimate pink neon lighting. The confessional booth with black velvet curtains and pink neon sign. An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff hairstyle. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. {BODY_CLAUSE} Lean but defined muscles, visible abs, narrow waist. Shirtless with only an open white linen shirt hanging off his shoulders, tight white swim trunks, gold anklet, single gold hoop earring. He sits with both hands behind his head. Intimate fuckboy confession energy.",
+    },
+    {
+        "name": "B_positive_banane_conf",
+        "seed": 4002,
+        "clause": "Humanoid male body — his entire body from face to fingers to toes is uniformly smooth bright yellow banana material on all visible skin, identical color and texture as his banana head.",
+        "base": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, intimate pink neon lighting. The confessional booth with black velvet curtains and pink neon sign. An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff hairstyle. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. {BODY_CLAUSE} Lean but defined muscles, visible abs, narrow waist. Shirtless with only an open white linen shirt hanging off his shoulders, tight white swim trunks, gold anklet, single gold hoop earring. He sits with both hands behind his head. Intimate fuckboy confession energy.",
+    },
+    {
+        "name": "C_strong_positive_banane_conf",
+        "seed": 4002,
+        "clause": "Humanoid male body sculpted entirely from bright yellow banana fruit material. Every inch of his skin — chest, arms, hands, legs — is the same bright yellow banana color and smooth texture as his head. He is a banana creature, not a human wearing a banana mask.",
+        "base": "Vertical 9:16 medium close-up, 3D Pixar-quality render, hyper-detailed textures, subsurface scattering on fruit skin, intimate pink neon lighting. The confessional booth with black velvet curtains and pink neon sign. An anthropomorphic banana with a smooth curved bright yellow banana-shaped head, slightly peeled at the top revealing creamy white inner skin like a styled quiff hairstyle. Heavy-lidded bedroom eyes with thick dark lashes, permanent suggestive half-smile, one dimple. {BODY_CLAUSE} Lean but defined muscles, visible abs, narrow waist. Shirtless with only an open white linen shirt hanging off his shoulders, tight white swim trunks, gold anklet, single gold hoop earring. He sits with both hands behind his head. Intimate fuckboy confession energy.",
+    },
 ]
+
 
 def main():
     client = ComfyUIClient()
@@ -51,23 +62,28 @@ def main():
         name = test["name"]
         output_path = OUTPUT_DIR / f"{name}.png"
         if output_path.exists():
-            print(f"  [{i+1}/{len(TESTS)}] SKIP {name}")
+            print(f"  [{i + 1}/{len(TESTS)}] SKIP {name}")
             continue
         base = test.get("base", BASE)
         full_prompt = base.replace("{BODY_CLAUSE}", test["clause"])
-        print(f"  [{i+1}/{len(TESTS)}] {name}...")
+        print(f"  [{i + 1}/{len(TESTS)}] {name}...")
         prompt = Flux2PromptBuilder.image(
-            text=full_prompt, width=720, height=1280,
-            seed=test["seed"], steps=20, cfg=3.5,
+            text=full_prompt,
+            width=720,
+            height=1280,
+            seed=test["seed"],
+            steps=20,
+            cfg=3.5,
             filename_prefix=name,
         )
         try:
             result = client.queue(prompt, timeout=600)
             client.extract_image(result, "8", output_path)
-            print(f"    -> OK")
+            print("    -> OK")
         except Exception as e:
             print(f"    -> FAILED: {e}")
     print(f"\nDone! Compare A vs B vs C in: {OUTPUT_DIR}")
+
 
 if __name__ == "__main__":
     main()

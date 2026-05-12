@@ -1,18 +1,18 @@
 {
   "name": "shot_031_full_image_slide_left",
   "spec": {
-    "text": "Il en veut toujours plus",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v02_dopamine/shot_31_flux_F.png",
+    "text": "Il en veut **toujours plus**",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/list-plus-bold_79958721_m1778499354.png",
     "layout": "full_image",
-    "duration_s": 1.6999999999999957,
+    "duration_s": 1.5799999999999983,
     "fps": 30,
     "size": [
       1920,
       1080
     ],
-    "bg_color": "#FFFFFF",
-    "text_color": "#0F0F0F",
-    "accent_color": "#FF6A00",
+    "bg_color": "#ffffff",
+    "text_color": "#0f0f0f",
+    "accent_color": "#ff6a00",
     "text_font_path": null,
     "enter_transition": "slide_left",
     "exit_transition": "slide_left",
@@ -30,10 +30,11 @@
     "text_letter_spacing_pct": 0.0,
     "word_image_text": null,
     "word_image_bg_fade_s": 0.3,
-    "word_image_text_offset_s": 0.18
+    "word_image_text_offset_s": 0.18,
+    "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 1.6999999999999957,
+    "duration_s": 1.5799999999999983,
     "was_compressed": false,
     "compression_factor": 1.0,
     "warnings": [],
@@ -41,16 +42,16 @@
       "image": {
         "enter_start_s": 0.0,
         "enter_end_s": 0.5,
-        "exit_start_s": 1.35,
-        "exit_end_s": 1.7,
-        "hold_s": 0.8500000000000001
+        "exit_start_s": 1.23,
+        "exit_end_s": 1.58,
+        "hold_s": 0.73
       },
       "text": {
         "enter_start_s": 0.1,
         "enter_end_s": 0.6,
-        "exit_start_s": 1.35,
-        "exit_end_s": 1.7,
-        "hold_s": 0.7500000000000001
+        "exit_start_s": 1.23,
+        "exit_end_s": 1.58,
+        "hold_s": 0.63
       }
     }
   },

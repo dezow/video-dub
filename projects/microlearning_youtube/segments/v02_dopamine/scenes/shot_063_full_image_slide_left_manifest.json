@@ -1,18 +1,18 @@
 {
   "name": "shot_063_full_image_slide_left",
   "spec": {
-    "text": "Un projet commencé mène à un projet fini",
+    "text": "Un projet commencé mène à un **projet fini**",
     "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v02_dopamine/shot_63_flux_F.png",
     "layout": "full_image",
-    "duration_s": 2.8799999999999955,
+    "duration_s": 2.6599999999999966,
     "fps": 30,
     "size": [
       1920,
       1080
     ],
-    "bg_color": "#FFFFFF",
-    "text_color": "#0F0F0F",
-    "accent_color": "#FF6A00",
+    "bg_color": "#ffffff",
+    "text_color": "#0f0f0f",
+    "accent_color": "#ff6a00",
     "text_font_path": null,
     "enter_transition": "slide_left",
     "exit_transition": "slide_left",
@@ -30,10 +30,11 @@
     "text_letter_spacing_pct": 0.0,
     "word_image_text": null,
     "word_image_bg_fade_s": 0.3,
-    "word_image_text_offset_s": 0.18
+    "word_image_text_offset_s": 0.18,
+    "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 2.8799999999999955,
+    "duration_s": 2.6599999999999966,
     "was_compressed": false,
     "compression_factor": 1.0,
     "warnings": [],
@@ -41,16 +42,16 @@
       "image": {
         "enter_start_s": 0.0,
         "enter_end_s": 0.5,
-        "exit_start_s": 2.53,
-        "exit_end_s": 2.88,
-        "hold_s": 2.03
+        "exit_start_s": 2.31,
+        "exit_end_s": 2.66,
+        "hold_s": 1.81
       },
       "text": {
         "enter_start_s": 0.1,
         "enter_end_s": 0.6,
-        "exit_start_s": 2.53,
-        "exit_end_s": 2.88,
-        "hold_s": 1.9299999999999997
+        "exit_start_s": 2.31,
+        "exit_end_s": 2.66,
+        "hold_s": 1.71
       }
     }
   },

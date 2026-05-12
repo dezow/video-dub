@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "variant_name": "v4_aggressive",
+  "variant_notes": "5 propositions agressives v02_dopamine (3 pos + 2 neg).",
+  "created_at": "2026-05-10",
+  "_doc_identity": "Identité publique de la chaîne. channel_name = ce que le visiteur lit en gros (max ~30 chars visibles, recommandé < 25). handle = unique YouTube, lowercase, underscore OK, doit être disponible. tagline = phrase courte sous le nom (rare sur YouTube standard mais utile pour notre preview).",
+  "identity": {
+    "channel_name": "Petit Malin",
+    "handle": "@petitmalin",
+    "tagline": "Comprendre ton cerveau en 5 minutes."
+  },
+  "_doc_branding": "Identité visuelle. profile_pic 800x800 (rendu rond ~98 px header). banner 2560x1440, safe area centrée 1546x423 (zone visible sur tous écrans). primary_color = couleur dominante (texte/CTA), accent_color = couleur d'attention (boutons s'abonner, highlights). thumbnail_style = nom de preset utilisé par le générateur (à venir). thumbnail_text_template = template de texte (e.g. 'AVANT / APRÈS').",
+  "branding": {
+    "profile_pic": "assets/profile_pic.png",
+    "banner": "assets/banner.png",
+    "banner_safe_area": "center",
+    "primary_color": "#000000",
+    "accent_color": "#FF6A00",
+    "_doc_accent_color": "Orange vive — base donnée par user. À ajuster vers une teinte précise au prochain message (e.g. #FF5A00 plus rouge, #FF8C00 plus chaud).",
+    "thumbnail_style": "moleskine_ink",
+    "thumbnail_text_template": "À DÉFINIR"
+  },
+  "_doc_stats_displayed": "Stats affichées dans le mockup. Fake-able pour preview (pas de vrais subscribers au lancement). Format français : '12,3 k abonnés', '234 k vues'.",
+  "stats_displayed": {
+    "subscribers": "0",
+    "video_count": 6,
+    "view_count": "—",
+    "joined_at_displayed": "Chaîne créée le 10 mai 2026"
+  },
+  "_doc_about": "Page À propos. description_short = 1ère phrase visible sans cliquer 'Plus' (max ~125 chars dans la card hover). description_full = description complète (5000 chars max YouTube). Tu peux mettre des #hashtags et @mentions dans description_full, ils s'afficheront colorés. links = max 14 sur YouTube réel, on en affiche jusqu'à 5 dans le preview. business_email = email pro affiché dans la section 'Coordonnées'.",
+  "about": {
+    "description_short": "Comprendre comment fonctionne ton cerveau, en 5 minutes par épisode. Sans bullshit, juste les neurosciences.",
+    "description_full": "🧠 Salut ! Ici Petit Malin — ta dose de neurosciences appliquées, en 5 minutes par épisode.\n\nIci, on décortique ce que ton cerveau fait dans ton dos : pourquoi tu procrastines, pourquoi tu rumines, pourquoi tu n'as plus envie de rien. Et surtout : ce que la science dit qu'on peut faire pour reprendre la main.\n\nAucun bullshit. Aucune méditation à 6h du matin. Juste des techniques qui ont été testées, mesurées, publiées dans des journaux scientifiques. Tu repars avec des trucs concrets que tu peux appliquer aujourd'hui.\n\n📅 Nouvelle vidéo tous les mardis.\n\n#neurosciences #psychologie #cerveau #productivite #motivation",
+    "country": "France",
+    "business_email": "contact@petitmalin.fr",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://instagram.com/petitmalin"
+      },
+      {
+        "label": "TikTok",
+        "url": "https://tiktok.com/@petitmalin"
+      },
+      {
+        "label": "Newsletter",
+        "url": "https://petitmalin.substack.com"
+      }
+    ],
+    "topics": [
+      "psychologie",
+      "neurosciences",
+      "développement personnel",
+      "productivité"
+    ]
+  },
+  "_doc_homepage_layout": "Layout de la page d'accueil chaîne. featured_video = ID épisode (e.g. 'v02_dopamine') affiché en grand en haut. featured_video_caption = phrase d'accroche sous le featured. sections = liste de blocs : type 'videos_recent' = grille des dernières vidéos (limit configurable), type 'playlist' = grille filtrée sur video_ids. L'ordre des sections détermine l'ordre vertical d'affichage.",
+  "homepage_layout": {
+    "featured_video": "v02_dopamine",
+    "featured_video_caption": "Commence par celle-ci",
+    "sections": [
+      {
+        "title": "Dernières publications",
+        "type": "videos_recent",
+        "limit": 6
+      },
+      {
+        "title": "Comprendre ton cerveau",
+        "type": "playlist",
+        "video_ids": [
+          "v03_anxiete",
+          "v04_confiance",
+          "v07_memoire"
+        ]
+      },
+      {
+        "title": "Mieux vivre au quotidien",
+        "type": "playlist",
+        "video_ids": [
+          "v05_procrastination",
+          "v06_sommeil"
+        ]
+      }
+    ]
+  },
+  "_doc_video_card_style": "Apparence des cards de vidéos. thumbnail_aspect = '16:9' (standard YouTube). show_duration_overlay = badge durée bas-droite de la thumbnail. title_max_lines = nombre de lignes max avant troncation '…'. show_view_count / show_upload_age = afficher 'X vues • il y a Y' sous le titre.",
+  "video_card_style": {
+    "thumbnail_aspect": "16:9",
+    "show_duration_overlay": true,
+    "title_max_lines": 2,
+    "show_view_count": true,
+    "show_upload_age": true
+  }
+}

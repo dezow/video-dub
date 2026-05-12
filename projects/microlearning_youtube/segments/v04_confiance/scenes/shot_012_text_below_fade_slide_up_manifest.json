@@ -1,0 +1,62 @@
+{
+  "name": "shot_012_text_below_fade_slide_up",
+  "spec": {
+    "text": "Et aujourd'hui, je vais te donner 5 outils concrets pour le faire taire",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v04_confiance/shot_12_flux_F.png",
+    "layout": "text_below",
+    "duration_s": 4.060000000000002,
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "bg_color": "#FFFFFF",
+    "text_color": "#0F0F0F",
+    "accent_color": "#FF6A00",
+    "text_font_path": null,
+    "enter_transition": "fade_slide_up",
+    "exit_transition": "fade_slide_up",
+    "enter_duration_s": 0.5,
+    "exit_duration_s": 0.35,
+    "enter_easing": "ease_out",
+    "exit_easing": "ease_in",
+    "slide_distance_px": 80,
+    "image_enter_offset_s": 0.0,
+    "text_enter_offset_s": 0.1,
+    "text_max_lines": 4,
+    "text_padding_px": 32,
+    "text_align": "center",
+    "text_weight": 700,
+    "text_letter_spacing_pct": 0.0,
+    "word_image_text": null,
+    "word_image_bg_fade_s": 0.3,
+    "word_image_text_offset_s": 0.18
+  },
+  "timing_plan": {
+    "duration_s": 4.060000000000002,
+    "was_compressed": false,
+    "compression_factor": 1.0,
+    "warnings": [],
+    "layers": {
+      "image": {
+        "enter_start_s": 0.0,
+        "enter_end_s": 0.5,
+        "exit_start_s": 3.71,
+        "exit_end_s": 4.06,
+        "hold_s": 3.21
+      },
+      "text": {
+        "enter_start_s": 0.1,
+        "enter_end_s": 0.6,
+        "exit_start_s": 3.71,
+        "exit_end_s": 4.06,
+        "hold_s": 3.11
+      }
+    }
+  },
+  "outputs": {
+    "poster": "shot_012_text_below_fade_slide_up_poster.png",
+    "video": "shot_012_text_below_fade_slide_up.mp4"
+  },
+  "renderer_version": 2
+}

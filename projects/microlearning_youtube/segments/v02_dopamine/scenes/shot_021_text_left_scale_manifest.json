@@ -2,17 +2,17 @@
   "name": "shot_021_text_left_scale",
   "spec": {
     "text": "La dopamine, c'est l'hormone de l'anticipation",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v02_dopamine/shot_21_flux_F.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/mind-map-3555_20607742_m1778511067.png",
     "layout": "text_left",
-    "duration_s": 2.720000000000006,
+    "duration_s": 2.700000000000003,
     "fps": 30,
     "size": [
       1920,
       1080
     ],
-    "bg_color": "#FFFFFF",
-    "text_color": "#0F0F0F",
-    "accent_color": "#FF6A00",
+    "bg_color": "#ffffff",
+    "text_color": "#0f0f0f",
+    "accent_color": "#ff6a00",
     "text_font_path": null,
     "enter_transition": "scale",
     "exit_transition": "scale",
@@ -30,10 +30,11 @@
     "text_letter_spacing_pct": 0.0,
     "word_image_text": null,
     "word_image_bg_fade_s": 0.3,
-    "word_image_text_offset_s": 0.18
+    "word_image_text_offset_s": 0.18,
+    "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 2.720000000000006,
+    "duration_s": 2.700000000000003,
     "was_compressed": false,
     "compression_factor": 1.0,
     "warnings": [],
@@ -41,16 +42,16 @@
       "image": {
         "enter_start_s": 0.0,
         "enter_end_s": 0.5,
-        "exit_start_s": 2.37,
-        "exit_end_s": 2.72,
-        "hold_s": 1.87
+        "exit_start_s": 2.35,
+        "exit_end_s": 2.7,
+        "hold_s": 1.85
       },
       "text": {
         "enter_start_s": 0.1,
         "enter_end_s": 0.6,
-        "exit_start_s": 2.37,
-        "exit_end_s": 2.72,
-        "hold_s": 1.77
+        "exit_start_s": 2.35,
+        "exit_end_s": 2.7,
+        "hold_s": 1.75
       }
     }
   },

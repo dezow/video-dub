@@ -1,18 +1,18 @@
 {
   "name": "shot_022_text_below_fade_slide_up",
   "spec": {
-    "text": "C'est elle qui te fait vouloir les choses",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v02_dopamine/shot_22_flux_F.png",
+    "text": "C'est elle qui te fait **vouloir** les choses",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/goal_44702085_m1711401975.png",
     "layout": "text_below",
-    "duration_s": 1.6999999999999957,
+    "duration_s": 1.7199999999999989,
     "fps": 30,
     "size": [
       1920,
       1080
     ],
-    "bg_color": "#FFFFFF",
-    "text_color": "#0F0F0F",
-    "accent_color": "#FF6A00",
+    "bg_color": "#ffffff",
+    "text_color": "#0f0f0f",
+    "accent_color": "#ff6a00",
     "text_font_path": null,
     "enter_transition": "fade_slide_up",
     "exit_transition": "fade_slide_up",
@@ -30,10 +30,11 @@
     "text_letter_spacing_pct": 0.0,
     "word_image_text": null,
     "word_image_bg_fade_s": 0.3,
-    "word_image_text_offset_s": 0.18
+    "word_image_text_offset_s": 0.18,
+    "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 1.6999999999999957,
+    "duration_s": 1.7199999999999989,
     "was_compressed": false,
     "compression_factor": 1.0,
     "warnings": [],
@@ -41,16 +42,16 @@
       "image": {
         "enter_start_s": 0.0,
         "enter_end_s": 0.5,
-        "exit_start_s": 1.35,
-        "exit_end_s": 1.7,
-        "hold_s": 0.8500000000000001
+        "exit_start_s": 1.37,
+        "exit_end_s": 1.72,
+        "hold_s": 0.8700000000000001
       },
       "text": {
         "enter_start_s": 0.1,
         "enter_end_s": 0.6,
-        "exit_start_s": 1.35,
-        "exit_end_s": 1.7,
-        "hold_s": 0.7500000000000001
+        "exit_start_s": 1.37,
+        "exit_end_s": 1.72,
+        "hold_s": 0.7700000000000001
       }
     }
   },

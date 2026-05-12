@@ -7,13 +7,19 @@
   "voice_name": "youtube500",
   "n_shots": 109,
   "n_chunks": 7,
-  "full_text_chars": 4903,
+  "full_text_chars": 4899,
   "max_tokens_per_chunk": 2048,
   "temperature": 0.9,
   "repetition_penalty": 1.05,
   "language": "French",
   "trim_per_chunk_s": 0.4,
-  "total_duration": 272.08,
+  "total_duration": 274.03,
   "sample_rate": 24000,
-  "generated_at": "2026-04-23T14:40:33.265312"
+  "generated_at": "2026-04-23T14:40:33.265312",
+  "regenerated_chunks": [
+    4,
+    5
+  ],
+  "regenerated_at": "2026-05-12T17:00:00",
+  "regen_reason": "TTS pitfalls — shot 57 '1 minute' → 'une minute', shot 74 'plus' → '+' (2 occurrences)"
 }

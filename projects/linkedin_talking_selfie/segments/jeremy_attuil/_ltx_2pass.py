@@ -4,19 +4,25 @@ Jeremy 2-pass LTX driver — same selfie (no relay drift), smart split at chunk_
 Pivot after chunk_02 ("process sans filet") = emotional hook/story → factual stat/pitch.
 Resolution kept 800×1000 per user directive.
 """
+
 import sys
 from pathlib import Path
 
 ROOT = Path("/media/adam/ssd1to/ClaudeCode_video-dub")
 sys.path.insert(0, str(ROOT))
 
+import soundfile as sf
+from PIL import Image as PILImage
+
 from shared.comfyui_client import ComfyUIClient, ensure_comfyui
 from shared.ffmpeg_utils import (
-    pad_audio, pad_audio_end, depad_video, replace_audio, concat_segments,
+    concat_segments,
+    depad_video,
+    pad_audio,
+    pad_audio_end,
+    replace_audio,
 )
 from shared.workflow_builder import LTXWorkflowBuilder
-from PIL import Image as PILImage
-import soundfile as sf
 
 DIR = ROOT / "projects" / "linkedin_talking_selfie" / "segments" / "jeremy_attuil"
 OUT = ROOT / "projects" / "linkedin_talking_selfie" / "output"
@@ -72,14 +78,15 @@ for p in passes:
         img_name = client.copy_to_input(SELFIE, f"jeremy_{name}_img.png")
         aud_name = client.copy_to_input(padded, f"jeremy_{name}_aud.wav")
         builder = LTXWorkflowBuilder()
-        prompt = (builder
-            .set_image(img_name)
+        prompt = (
+            builder.set_image(img_name)
             .set_audio(aud_name)
             .set_dimensions(w, h)
             .set_duration(pad_info.duration)
             .set_prompt(LTX_PROMPT)
             .set_fps(30)
-            .build())
+            .build()
+        )
         print(f"  queuing LTX {name} ({w}x{h}, {pad_info.duration:.1f}s)")
         result = client.queue(prompt, timeout=2400)
         client.extract_latest_video(raw_ltx)

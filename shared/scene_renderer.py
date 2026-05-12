@@ -645,7 +645,17 @@ def _tokenize_highlights(text: str) -> list[_Token]:
         if words:
             if glue_first:
                 prev = tokens[-1]
-                tokens[-1] = _Token(prev.text + words[0], prev.highlighted)
+                # OR-merge so the highlight flag propagates in BOTH directions :
+                #   - "...**word**." → "." glues into "word", inherits highlight ✓
+                #   - "t'**word**"   → "**word**" glues onto "t'", and the merged
+                #                       token still gets the highlight (the user's
+                #                       emphasis can't be silently dropped just
+                #                       because there's no space before `**`).
+                # Pre-fix : the merged token unconditionally took prev's flag, so
+                # `t'**adorais**` rendered fully plain — the orange was invisible
+                # (shot 6 v02 incident 2026-05-12 nuit).
+                merged_hl = prev.highlighted or highlighted
+                tokens[-1] = _Token(prev.text + words[0], merged_hl)
                 words = words[1:]
             for w in words:
                 tokens.append(_Token(w, highlighted))

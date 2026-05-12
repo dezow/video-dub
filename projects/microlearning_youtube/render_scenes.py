@@ -6,8 +6,8 @@ Generates one SVG + PNG per scene for the V02 dopamine script.
 Usage:
     python render_scenes.py [--script v02_dopamine] [--png]
 """
+
 import argparse
-import json
 import subprocess
 import sys
 from pathlib import Path
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from svg_library import Scene, StickFigure, Brain, TextBox, Arrow, CheckList, Icon, Divider, COLORS
+from svg_library import COLORS, Arrow, Brain, CheckList, Divider, Icon, Scene, StickFigure, TextBox
 
 
 def render_v02_dopamine(output_dir: Path):
@@ -26,7 +26,9 @@ def render_v02_dopamine(output_dir: Path):
     # ── Scene 1: HOOK — slumped on couch, phone, no motivation ───────
     s1 = Scene(1280, 720)
     # Couch (simple rectangle)
-    s1.add(TextBox(x=640, y=60, text="POURQUOI T'AS PLUS ENVIE DE RIEN", style="title", font_size=36))
+    s1.add(
+        TextBox(x=640, y=60, text="POURQUOI T'AS PLUS ENVIE DE RIEN", style="title", font_size=36)
+    )
     # Slumped figure on "couch"
     s1.add(StickFigure(x=400, y=520, pose="slumped", emotion="sleepy", scale=1.4))
     s1.add(Icon(x=460, y=370, icon_type="phone", scale=1.3))
@@ -42,7 +44,9 @@ def render_v02_dopamine(output_dir: Path):
 
     # ── Scene 2: Brain dopamine comparison ───────────────────────────
     s2 = Scene(1280, 720)
-    s2.add(TextBox(x=640, y=55, text="DOPAMINE FACILE vs DOPAMINE EFFORT", style="title", font_size=32))
+    s2.add(
+        TextBox(x=640, y=55, text="DOPAMINE FACILE vs DOPAMINE EFFORT", style="title", font_size=32)
+    )
     s2.add(Divider(x=640, y1=90, y2=650, style="lightning"))
 
     # Left: dopamine facile (bad)
@@ -52,7 +56,9 @@ def render_v02_dopamine(output_dir: Path):
     s2.add(TextBox(x=180, y=460, text="0.5 sec", style="label", font_size=16))
     s2.add(Icon(x=320, y=420, icon_type="coffee", scale=1.0, color="red"))
     s2.add(TextBox(x=460, y=460, text="instant", style="label", font_size=16))
-    s2.add(StickFigure(x=320, y=600, pose="slumped", emotion="sleepy", scale=1.0, label="ZÉRO ÉNERGIE"))
+    s2.add(
+        StickFigure(x=320, y=600, pose="slumped", emotion="sleepy", scale=1.0, label="ZÉRO ÉNERGIE")
+    )
 
     # Right: dopamine effort (good)
     s2.add(TextBox(x=960, y=130, text="DOPAMINE EFFORT", style="green", font_size=24))
@@ -60,7 +66,9 @@ def render_v02_dopamine(output_dir: Path):
     s2.add(Icon(x=880, y=420, icon_type="book", scale=1.1, color="green"))
     s2.add(TextBox(x=880, y=460, text="heures", style="label", font_size=16))
     s2.add(TextBox(x=1040, y=460, text="jours", style="label", font_size=16))
-    s2.add(StickFigure(x=960, y=600, pose="happy", emotion="happy", scale=1.0, label="SATISFACTION"))
+    s2.add(
+        StickFigure(x=960, y=600, pose="happy", emotion="happy", scale=1.0, label="SATISFACTION")
+    )
     scenes.append(("scene_02_explanation", s2))
 
     # ── Scene 3: Technique 1 — dopamine fast (phone in safe) ────────
@@ -81,8 +89,15 @@ def render_v02_dopamine(output_dir: Path):
     s3.add(StickFigure(x=1000, y=570, pose="standing", emotion="zen", scale=1.1))
 
     # Bottom note
-    s3.add(TextBox(x=640, y=650, text="Ton cerveau va s'ennuyer → il va chercher de la VRAIE motivation",
-                   style="subtitle", font_size=18))
+    s3.add(
+        TextBox(
+            x=640,
+            y=650,
+            text="Ton cerveau va s'ennuyer → il va chercher de la VRAIE motivation",
+            style="subtitle",
+            font_size=18,
+        )
+    )
     scenes.append(("scene_03_technique1", s3))
 
     # ── Scene 4: Technique 2 — micro-victories staircase ────────────
@@ -134,7 +149,9 @@ def render_v02_dopamine(output_dir: Path):
     s5.add(TextBox(x=960, y=575, text="tu continues !", style="label", font_size=18))
 
     s5.add(Arrow(x1=500, y1=400, x2=780, y2=400, color="green", label="lancé !"))
-    s5.add(TextBox(x=640, y=660, text="Le plus dur c'est de COMMENCER", style="subtitle", font_size=18))
+    s5.add(
+        TextBox(x=640, y=660, text="Le plus dur c'est de COMMENCER", style="subtitle", font_size=18)
+    )
     scenes.append(("scene_05_technique3", s5))
 
     # ── Scene 6: Technique 4 — effort/reward balance ────────────────
@@ -151,8 +168,18 @@ def render_v02_dopamine(output_dir: Path):
     ]
     for bx, by, bw, bh, label, col, dur in blocks:
         color = COLORS.get(col, col)
-        s6.add(TextBox(x=bx + bw // 2, y=by + bh // 2, text=label, style=col if col in ("green", "red") else "label", font_size=20))
-        s6.add(TextBox(x=bx + bw // 2, y=by + bh // 2 + 30, text=dur, style="subtitle", font_size=16))
+        s6.add(
+            TextBox(
+                x=bx + bw // 2,
+                y=by + bh // 2,
+                text=label,
+                style=col if col in ("green", "red") else "label",
+                font_size=20,
+            )
+        )
+        s6.add(
+            TextBox(x=bx + bw // 2, y=by + bh // 2 + 30, text=dur, style="subtitle", font_size=16)
+        )
         # Arrows between blocks
     s6.add(Arrow(x1=355, y1=310, x2=395, y2=310, color="ink"))
     s6.add(Arrow(x1=525, y1=310, x2=565, y2=310, color="ink"))
@@ -171,12 +198,20 @@ def render_v02_dopamine(output_dir: Path):
     s7 = Scene(1280, 720)
     s7.add(TextBox(x=640, y=55, text="RÉCAP", style="title", font_size=40))
 
-    s7.add(CheckList(x=150, y=170, items=[
-        ("Jeûne dopamine 2H / jour", True),
-        ("Micro-victoires (lancer la machine)", True),
-        ("'Juste 2 minutes' (vaincre l'inertie)", True),
-        ("Alterner effort ↔ récompense", True),
-    ], font_size=22, spacing=50))
+    s7.add(
+        CheckList(
+            x=150,
+            y=170,
+            items=[
+                ("Jeûne dopamine 2H / jour", True),
+                ("Micro-victoires (lancer la machine)", True),
+                ("'Juste 2 minutes' (vaincre l'inertie)", True),
+                ("Alterner effort ↔ récompense", True),
+            ],
+            font_size=22,
+            spacing=50,
+        )
+    )
 
     # Happy brain
     s7.add(Brain(x=900, y=280, scale=1.8, state="active"))
@@ -185,8 +220,15 @@ def render_v02_dopamine(output_dir: Path):
     s7.add(StickFigure(x=900, y=580, pose="happy", emotion="excited", scale=1.4))
 
     # CTA
-    s7.add(TextBox(x=640, y=680, text="ABONNE-TOI pour hacker ton cerveau chaque semaine !",
-                   style="highlight", font_size=22))
+    s7.add(
+        TextBox(
+            x=640,
+            y=680,
+            text="ABONNE-TOI pour hacker ton cerveau chaque semaine !",
+            style="highlight",
+            font_size=22,
+        )
+    )
     scenes.append(("scene_07_recap", s7))
 
     # ── Render all ───────────────────────────────────────────────────
@@ -207,7 +249,8 @@ def svg_to_png(svg_dir: Path, names: list):
         try:
             subprocess.run(
                 ["rsvg-convert", "-w", "1280", "-h", "720", str(svg), "-o", str(png)],
-                check=True, capture_output=True,
+                check=True,
+                capture_output=True,
             )
             print(f"  PNG: {png.name} ({png.stat().st_size // 1024}K)")
             continue
@@ -216,12 +259,19 @@ def svg_to_png(svg_dir: Path, names: list):
         # Fallback to Inkscape
         try:
             subprocess.run(
-                ["inkscape", str(svg), "--export-filename", str(png),
-                 "--export-width=1280", "--export-height=720"],
-                check=True, capture_output=True,
+                [
+                    "inkscape",
+                    str(svg),
+                    "--export-filename",
+                    str(png),
+                    "--export-width=1280",
+                    "--export-height=720",
+                ],
+                check=True,
+                capture_output=True,
             )
             print(f"  PNG: {png.name} ({png.stat().st_size // 1024}K)")
-        except (FileNotFoundError, subprocess.CalledProcessError) as e:
+        except (FileNotFoundError, subprocess.CalledProcessError):
             print(f"  SKIP PNG (no converter): {name} — install rsvg-convert or inkscape")
 
 

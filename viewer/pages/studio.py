@@ -115,20 +115,53 @@ def _bucket_by_source(shot_data: dict) -> dict[str, list[dict]]:
 
 
 _LEGACY_FILE_RE = re.compile(r"^shot_(\d+)_flux_([A-F])(?:_v\d+)?\.png$")
+_WORD_FILE_RE = re.compile(r"^shot_(\d+)_word_(.+?)(?:_v\d+)?\.png$")
 
 
 def _legacy_images_by_shot(project: str, episode: str) -> dict[int, list[dict]]:
-    """Glob historical Klein/Flux PNGs for each shot.
+    """Glob ALL pre-generated PNG variants for each shot, in display order.
 
-    Files like shot_05_flux_A.png, shot_05_flux_F_v1.png — generated
-    previously via generate_images_fe pipeline. Surfaced at the END of
-    the stock gallery as a "legacy" section so user can fall back to a
-    previously-generated image if no stock candidate fits.
+    Includes:
+      • Klein/Flux GenAI variants : `shot_NN_flux_{A..F}.png` → channels A-F
+      • Word-images (user-generated orange BG + white text) :
+        `shot_NN_word_<slug>.png` → channel W
+
+    Order matters : W variants surface FIRST (most recent user intent),
+    followed by A-F (historical pipeline output). Both appear in /studio's
+    left "GenAI" strip ; click selects, wheel cycles across variants.
+
+    ⚠ ANTI-REGRESSION : whenever a new on-disk channel/asset-type is
+    introduced (W in 2026-05-10, future X/Y/Z...), this function MUST be
+    extended to include it. The canonical resolver for ASSEMBLY remains
+    `shared.asset_discovery.AssetDiscovery.get_images()` (already handles
+    W via `rest.startswith("word_")` branch). Both viewers + assemble
+    must converge through compatible enumeration — divergence here is a
+    cross-viewer drift bug (see shot 57 v02 incident 2026-05-12).
     """
     seg = ROOT / "projects" / project / "segments" / episode
     if not seg.exists():
         return {}
     out: dict[int, list[dict]] = {}
+
+    # Word-images first (newest user-generated overrides)
+    for f in sorted(seg.glob("shot_*_word_*.png")):
+        m = _WORD_FILE_RE.match(f.name)
+        if not m:
+            continue
+        sid = int(m.group(1))
+        slug = m.group(2)
+        rel = f.relative_to(ROOT).as_posix()
+        out.setdefault(sid, []).append({
+            "id": f"legacy_{sid}_W_{f.name}",
+            "src": f"legacy-W",
+            "sg": f.stem,
+            "lp": rel,
+            "is_legacy": True,
+            "channel": "W",
+            "word_slug": slug,
+        })
+
+    # Klein/Flux A-F (historical pipeline)
     for f in sorted(seg.glob("shot_*_flux_*.png")):
         m = _LEGACY_FILE_RE.match(f.name)
         if not m:
@@ -137,11 +170,12 @@ def _legacy_images_by_shot(project: str, episode: str) -> dict[int, list[dict]]:
         channel = m.group(2)
         rel = f.relative_to(ROOT).as_posix()
         out.setdefault(sid, []).append({
-            "id": f"legacy_{sid}_{channel}_{f.name}",  # synthetic id for tracking
+            "id": f"legacy_{sid}_{channel}_{f.name}",
             "src": f"legacy-{channel}",
             "sg": f.stem,
             "lp": rel,
             "is_legacy": True,
+            "channel": channel,
         })
     return out
 
@@ -1113,6 +1147,14 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
     tracking = _read_json(ROOT / "projects" / project / "tracking.json")
     tracking_lines = tracking.get("episodes", {}).get(episode, {}).get("lines", {})
 
+    # Pre-load script too — `shots_data` comes from `stock_matches.json` which is
+    # FROZEN at the time of the last `03_match_episode.py` run and DOES NOT include
+    # `text_display`. The live source of truth for highlights is the script JSON.
+    # Without this, the highlight textarea in /studio always showed empty after
+    # script edits, even though /api/save_text_display had persisted them.
+    script_shots = _read_script(project, episode).get("shots", [])
+    script_by_id = {(s.get("id") or s.get("shot_id")): s for s in script_shots}
+
     # Pre-resolve "selected file missing from matches" lookups in bulk
     seen_paths: set[str] = set()
     paths_to_resolve: list[str] = []
@@ -1188,14 +1230,48 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
                 "legacy": True,
             })
 
-        # ── Legacy A-F bar : one card per channel (with verdict color)
-        # The Klein/Flux verdict cascade in tracking.json gives us the
-        # state (approved/passable/rejected) for each channel. We surface
-        # it here so the user sees, at a glance, what the old pipeline
-        # validated and can "challenge" it from /studio.
+        # ── Legacy bar : card per shot variant (with verdict color)
+        # Two families coexist :
+        #   • W word-images : ALL variants kept (user may have generated
+        #     multiple words for a same shot — e.g. "10 POMPES" + "1 minute"
+        #     on shot 57 v02). Selection compared via `selected_image_file`
+        #     (the exact path of the chosen variant).
+        #   • A-F Klein/Flux : ONE card per channel (newest variant per glob)
+        #     — verdict from `verdict_<X>_image` in tracking.json.
+        # Order : W first (most recent user intent), then A→F (pipeline history).
+        #
+        # ⚠ ANTI-REGRESSION : when adding a new on-disk asset type (e.g.
+        # future X, Y channels), extend BOTH the glob in
+        # `_legacy_images_by_shot` AND this construction loop (regex +
+        # ordering). The W word-images were missed in the v7 initial
+        # implementation (regex `shot_\d+_flux_([A-F])` skipped them via
+        # `continue`) — visible after shot 57 v02 incident 2026-05-12 soir.
         legacy_bar = []
+
+        # 1. W word-images — ALL variants, in glob order (older→newer)
+        sel_image_file = tr.get("selected_image_file") or ""
+        sel_is_w = (tr.get("selected_image") == "W")
+        verdict_w = (tr.get("verdict_W_image") or "").lower()
+        for leg in legacy_by_shot.get(sid, []):
+            if not leg.get("channel") == "W":
+                continue
+            # Selected if this exact W variant matches selected_image_file
+            this_path = leg["lp"]
+            is_selected = sel_is_w and (sel_image_file.endswith(leg["lp"].split("/")[-1])
+                                        or sel_image_file == this_path)
+            legacy_bar.append({
+                "ch": "W",
+                "lp": this_path,
+                "v": verdict_w if is_selected else "",  # verdict only attached to selected variant
+                "sel": 1 if is_selected else 0,
+                "slug": leg.get("word_slug", ""),  # display tag (e.g. "10_POMPES")
+            })
+
+        # 2. A-F Klein/Flux — collapse to newest per channel
         legacy_by_channel: dict[str, dict] = {}
         for leg in legacy_by_shot.get(sid, []):
+            if leg.get("channel") in (None, "W"):
+                continue
             ch_match = re.match(r"shot_\d+_flux_([A-F])", leg["sg"])
             if not ch_match:
                 continue
@@ -1211,7 +1287,7 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
             legacy_bar.append({
                 "ch": ch,
                 "lp": leg["lp"],
-                "v": verdict,           # "approved"|"passable"|"rejected"|""
+                "v": verdict,
                 "sel": 1 if is_selected else 0,
             })
 
@@ -1237,6 +1313,12 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
         all_shots_data.append({
             "id": sid,
             "text": sd.get("text", ""),
+            # text_display = same text with **markdown** for orange highlights.
+            # Source of truth = script.json `shots[].text_display` (read by
+            # generate_scenes.py at production). `shots_data` is from
+            # `stock_matches.json` which is frozen at match-time — it never
+            # has text_display. Always read this from the live script.
+            "td": (script_by_id.get(sid, {}).get("text_display") or ""),
             "section": sd.get("section", ""),
             "q": sd.get("query_en", ""),
             "lc": sid in list_card_ids,
@@ -1339,6 +1421,28 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
 
   <!-- RIGHT — actions + confirm (unchanged) -->
   <aside class="side-area">
+    <div class="side-section">
+      <h3>🎨 Highlights orange</h3>
+      <p style="color:#aaa;font-size:11px;margin-bottom:6px;line-height:1.4;">
+        Encadre les mots à mettre en orange avec <code>**mot**</code>. Vide = pas de highlights.
+        La preview se met à jour automatiquement après ~600ms.
+      </p>
+      <textarea id="hl-textarea"
+        style="width:100%;background:#1a1a1a;color:#eee;border:1px solid #333;padding:8px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.45;resize:vertical;min-height:60px;"
+        placeholder="Ex: Tu fais **4 erreurs** invisibles en 3 secondes."></textarea>
+      <div style="display:flex;gap:6px;margin-top:6px;">
+        <button id="hl-reset-btn" onclick="resetHighlights()"
+          style="background:#333;color:#ddd;border:1px solid #444;padding:6px 10px;border-radius:4px;cursor:pointer;font-size:11px;flex:1;">
+          ↺ Reset (=texte)
+        </button>
+        <button id="hl-save-btn" onclick="saveHighlights()"
+          style="background:#FF6A00;color:#000;border:none;padding:6px 10px;border-radius:4px;cursor:pointer;font-weight:700;font-size:11px;flex:2;">
+          💾 Sauver (persiste)
+        </button>
+      </div>
+      <div id="hl-status" style="font-size:10px;color:#777;margin-top:5px;min-height:13px;"></div>
+    </div>
+
     <div class="side-section">
       <h3>Autres options</h3>
       <div class="side-actions">
@@ -1448,6 +1552,16 @@ function renderShot(sid) {{
   document.getElementById('shot-query').textContent = '→ ' + d.q;
   document.getElementById('filter-info').textContent = `${{d.cands.length}} candidats · 🟢 sélectionné en premier`;
   document.getElementById('bottom-bar-info').textContent = `Click image = preview · Z confirme · ${{d.cands.length}} candidats`;
+
+  // Sync highlights textarea with this shot's text_display.
+  // Empty td → pre-fill with plain text so user can just add ** markers
+  // around the words they want orange (no need to retype the sentence).
+  const hlTa = document.getElementById('hl-textarea');
+  if (hlTa) {{
+    hlTa.value = d.td || d.text || '';
+    document.getElementById('hl-status').textContent =
+      d.td ? ('✓ saved · ' + (d.td.match(/\\*\\*/g)||[]).length/2 + ' highlight(s)') : '∅ pas de highlights';
+  }}
 
   // Gallery
   const gallery = document.getElementById('gallery');
@@ -1609,9 +1723,13 @@ function renderShot(sid) {{
         card.dataset.lp = leg.lp;
         card.dataset.legacy = '1';
         card.dataset.channel = leg.ch;
-        card.title = 'Channel ' + leg.ch + ' · ' + (leg.v || 'no verdict') + (leg.sel ? ' · SELECTED' : '');
+        // Label : "W" channel can have multiple slugged variants (e.g. 10_POMPES,
+        // 1_minute) — show slug for disambiguation. A-F just show the letter.
+        const label = (leg.ch === 'W' && leg.slug) ? leg.slug.replace(/_/g, ' ') : leg.ch;
+        const tooltipLabel = (leg.ch === 'W' && leg.slug) ? ('W · ' + leg.slug) : ('Channel ' + leg.ch);
+        card.title = tooltipLabel + ' · ' + (leg.v || 'no verdict') + (leg.sel ? ' · SELECTED' : '');
         card.innerHTML =
-          '<span class="legacy-card-label">' + leg.ch + '</span>' +
+          '<span class="legacy-card-label">' + label + '</span>' +
           '<img class="legacy-card-img" src="/' + leg.lp + '" loading="lazy">';
         card.addEventListener('click', () => previewCard(card));
         legStripEl.appendChild(card);
@@ -1804,17 +1922,29 @@ async function confirmSelection() {{
     const j = await r.json();
     if (j.ok) {{
       toast('✓ ' + j.source + ' · ' + j.slug);
-      // Update local state so the selected mark shows even on re-render :
-      //   - `d.sp` = new active path
-      //   - clear legbar `sel` flags : only one card can be "active"
-      //     across stock + legacy. The new selection wins, so all legacy
-      //     A-F cards lose their ✓ ACTIVE marker (they keep the muted
-      //     verdict color as history).
+      // Update local state so the selected mark survives SPA navigation :
+      //   - clear ALL legbar.sel flags (only one card can be active)
+      //   - if the new pick is a LEGACY (A-F or W) card, mark its entry sel=1
+      //     + update `lap`/`lac` so the "current production" badge is correct
+      //   - if STOCK pick (G/H/I source), just update `sp` (selected path)
+      //
+      // Without this, pressing Z on a W word-image then nav-back showed no
+      // SELECTED marker — the SPA cache had cleared every flag (shot 57 v02
+      // incident 2026-05-12).
       const d = SHOT_BY_ID[currentShot];
       if (d) {{
         d.sp = j.local_path;
         if (Array.isArray(d.legbar)) {{
           d.legbar.forEach(l => l.sel = 0);
+          if (_previewedIsLegacy && _previewedLp) {{
+            const hit = d.legbar.find(l => l.lp === _previewedLp);
+            if (hit) {{
+              hit.sel = 1;
+              hit.v = 'approved';  // verdict_<ch>_image set to "approved" backend-side
+              d.lap = _previewedLp;        // active legacy path (cascade resolver)
+              d.lac = j.channel || hit.ch; // active legacy channel (A-F or W)
+            }}
+          }}
         }}
       }}
       setTimeout(() => navShot(nextShot()), 250);
@@ -1904,6 +2034,74 @@ async function submitGenAI() {{
     toast(j.ok ? '✓ GenAI enregistré' : ('✗ ' + (j.error || 'erreur')), j.ok ? null : '#f55');
   }} catch (e) {{ toast('✗ network', '#f55'); }}
 }}
+
+// ── Highlights editor ──────────────────────────────────────────────────
+// Textarea-driven editor for `text_display` markdown (orange words).
+// Auto-preview after 600ms idle, persistent save via /api/save_text_display.
+// Source of truth = scripts/script_<ep>.json shots[].text_display, read by
+// generate_scenes.py at production time + by /api/preview_render for live preview.
+let _hlDebounce = null;
+function _hlAutoPreview() {{
+  // Debounced live preview using override_text_display (no save)
+  if (_hlDebounce) clearTimeout(_hlDebounce);
+  _hlDebounce = setTimeout(async () => {{
+    const td = document.getElementById('hl-textarea').value;
+    if (_previewedAssetId == null && !_previewedLp) {{
+      document.getElementById('hl-status').textContent = '⚠ clique une image pour activer la live preview';
+      return;
+    }}
+    const u = (_previewedLp
+      ? `/api/preview_render?project=${{encodeURIComponent(project)}}&episode=${{encodeURIComponent(episode)}}&shot=${{currentShot}}&legacy_path=${{encodeURIComponent(_previewedLp)}}&override_text_display=${{encodeURIComponent(td)}}`
+      : `/api/preview_render?project=${{encodeURIComponent(project)}}&episode=${{encodeURIComponent(episode)}}&shot=${{currentShot}}&asset_id=${{_previewedAssetId}}&override_text_display=${{encodeURIComponent(td)}}`);
+    try {{
+      const r = await fetch(u);
+      const j = await r.json();
+      if (j.ok) {{
+        const preview = document.getElementById('preview');
+        preview.innerHTML = `<img class="preview-img" src="${{j.preview_url}}?t=${{Date.now()}}" loading="eager">`;
+        const matches = (td.match(/\\*\\*/g) || []).length / 2;
+        document.getElementById('hl-status').textContent =
+          `↻ live preview · ${{matches}} highlight(s) · pas encore sauvé`;
+      }}
+    }} catch (e) {{ document.getElementById('hl-status').textContent = '✗ preview error'; }}
+  }}, 600);
+}}
+async function saveHighlights() {{
+  const td = document.getElementById('hl-textarea').value;
+  const btn = document.getElementById('hl-save-btn');
+  btn.disabled = true; btn.textContent = '⏳ saving…';
+  try {{
+    const r = await fetch('/api/save_text_display', {{
+      method: 'POST', headers: {{'Content-Type': 'application/json'}},
+      body: JSON.stringify({{project, episode, shot: currentShot, text_display: td}})
+    }});
+    const j = await r.json();
+    if (j.ok) {{
+      // Update local cache so nav back doesn't lose the change
+      const d = SHOT_BY_ID[currentShot];
+      if (d) d.td = j.text_display;
+      const matches = (j.text_display.match(/\\*\\*/g) || []).length / 2;
+      document.getElementById('hl-status').textContent =
+        `✓ saved · ${{matches}} highlight(s) · persisted to script.json`;
+      toast('✓ Highlights sauvés');
+    }} else {{
+      document.getElementById('hl-status').textContent = '✗ ' + (j.error || 'save error');
+      toast('✗ ' + (j.error || 'save error'), '#f55');
+    }}
+  }} catch (e) {{ toast('✗ network', '#f55'); }}
+  btn.disabled = false; btn.textContent = '💾 Sauver (persiste)';
+}}
+function resetHighlights() {{
+  const d = SHOT_BY_ID[currentShot];
+  if (!d) return;
+  document.getElementById('hl-textarea').value = d.text || '';
+  _hlAutoPreview();
+}}
+// Attach input listener once at startup (textarea reused across shots)
+setTimeout(() => {{
+  const ta = document.getElementById('hl-textarea');
+  if (ta) ta.addEventListener('input', _hlAutoPreview);
+}}, 100);
 
 // Keyboard ZQSD
 document.addEventListener('keydown', e => {{
