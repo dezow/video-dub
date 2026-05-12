@@ -764,7 +764,12 @@ _SELECT_CSS = """
   transition: transform .08s, border-color .1s;
 }
 .drawings-strip .card:hover { transform: scale(1.05); border-color: #FF6A00; z-index: 4; }
-.drawings-strip .card.selected { border-color: #00d56a; }
+/* Same selection-vs-history distinction as legacy-bar : bright orange
+   (DA color) marks the ACTIVE selection — only ONE per shot. */
+.drawings-strip .card.selected {
+  border-color: #FF6A00;
+  box-shadow: 0 0 0 2px #FF6A00, 0 0 10px rgba(255,106,0,.4);
+}
 .drawings-strip .card-img { max-width: 90%; max-height: 90%; pointer-events: none; }
 
 /* Preview area : grid cell 1×2, content forced to 16:9 inside */
@@ -831,13 +836,35 @@ _SELECT_CSS = """
   background: rgba(0,0,0,.7); color: #fff;
   font-size: 9px; font-weight: 700; padding: 1px 4px; border-radius: 2px;
 }
-.legacy-card.verdict-approved { border-color: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,.4); }
-.legacy-card.verdict-passable { border-color: #f59e0b; box-shadow: 0 0 4px rgba(245,158,11,.3); }
-.legacy-card.verdict-rejected { border-color: #ef4444; opacity: 0.5; }
+/* Verdict color encoding — see `feedback_viewer_selection_states.md`.
+   The DA splits SELECTION (only one per shot) from HISTORY (multiple
+   possible). Visually :
+     - bright orange ring (DA color) + ✓ on the ACTIVE selection (= the
+       one tracking.selected_image points to).
+     - subtle muted-green hint on past `approved` verdicts (history).
+     - subtle muted-amber on `passable`.
+     - red faded on `rejected`.
+   This way the user always sees AT MOST ONE bright marker per shot —
+   the current production choice — and the history is informational. */
+.legacy-card.verdict-approved {
+  border-color: rgba(34,197,94,.45);  /* muted history green */
+}
+.legacy-card.verdict-passable {
+  border-color: rgba(245,158,11,.40); opacity: 0.85;
+}
+.legacy-card.verdict-rejected {
+  border-color: rgba(239,68,68,.6); opacity: 0.5;
+}
+/* The single "active selection" highlight — overrides any verdict border */
+.legacy-card.verdict-selected {
+  border-color: #FF6A00 !important;
+  box-shadow: 0 0 0 2px #FF6A00, 0 0 12px rgba(255,106,0,.5) !important;
+  opacity: 1 !important;
+}
 .legacy-card.verdict-selected::after {
-  content: "✓"; position: absolute; bottom: 2px; right: 2px;
-  background: #00d56a; color: #000; font-size: 11px; font-weight: 800;
-  padding: 0 4px; border-radius: 2px;
+  content: "✓ ACTIVE"; position: absolute; bottom: 2px; right: 2px;
+  background: #FF6A00; color: #000; font-size: 9px; font-weight: 800;
+  padding: 1px 5px; border-radius: 2px;
 }
 .cat-row {
   display: grid;
@@ -878,7 +905,11 @@ _SELECT_CSS = """
   overflow: hidden; position: relative; transition: transform .08s, border-color .1s;
 }
 .card:hover { transform: translateY(-2px); border-color: #FF6A00; z-index: 5; }
-.card.selected { border-color: #00d56a; border-width: 3px; }
+.card.selected {
+  border-color: #FF6A00;  /* DA orange — single source of "active" marker */
+  border-width: 3px;
+  box-shadow: 0 0 0 1px #FF6A00, 0 0 12px rgba(255,106,0,.45);
+}
 .card.previewed { box-shadow: 0 0 0 3px #FF6A00 inset; }
 .card-img { max-width: 86%; max-height: 86%; pointer-events: none; user-select: none; }
 .card-meta {
@@ -890,8 +921,8 @@ _SELECT_CSS = """
 }
 .card:hover .card-meta { opacity: 1; }
 .card.selected::after {
-  content: "✓ SELECTED"; position: absolute; top: 4px; right: 4px;
-  background: #00d56a; color: #000; padding: 2px 6px; border-radius: 3px;
+  content: "✓ ACTIVE"; position: absolute; top: 4px; right: 4px;
+  background: #FF6A00; color: #000; padding: 2px 6px; border-radius: 3px;
   font-size: 9px; font-weight: 700; pointer-events: none;
 }
 
@@ -1744,9 +1775,19 @@ async function confirmSelection() {{
     const j = await r.json();
     if (j.ok) {{
       toast('✓ ' + j.source + ' · ' + j.slug);
-      // Update local state so the selected mark shows even on re-render
+      // Update local state so the selected mark shows even on re-render :
+      //   - `d.sp` = new active path
+      //   - clear legbar `sel` flags : only one card can be "active"
+      //     across stock + legacy. The new selection wins, so all legacy
+      //     A-F cards lose their ✓ ACTIVE marker (they keep the muted
+      //     verdict color as history).
       const d = SHOT_BY_ID[currentShot];
-      if (d) d.sp = j.local_path;
+      if (d) {{
+        d.sp = j.local_path;
+        if (Array.isArray(d.legbar)) {{
+          d.legbar.forEach(l => l.sel = 0);
+        }}
+      }}
       setTimeout(() => navShot(nextShot()), 250);
     }} else {{
       toast('✗ ' + (j.error || 'erreur'), '#f55');
