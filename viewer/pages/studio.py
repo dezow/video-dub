@@ -1159,6 +1159,24 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
                 "sel": 1 if is_selected else 0,
             })
 
+        # ── Active path resolved by AssetDiscovery cascade ──
+        # This is the path the OLD viewer / production pipeline would
+        # actually render for this shot (via verdict cascade + disk
+        # fallback). When the user opens /studio?tab=select, the preview
+        # should auto-load THIS image (the "current production choice")
+        # so they can compare against the new stock candidates.
+        try:
+            from shared.asset_discovery import AssetDiscovery as _AD
+            _disco = _AD(project, episode)
+            _resolved, _resolved_ch = _disco.selected_image_for_shot(sid)
+            active_legacy_path = (
+                str(_resolved.relative_to(ROOT)) if _resolved else ""
+            )
+            active_legacy_channel = _resolved_ch or ""
+        except Exception:
+            active_legacy_path = ""
+            active_legacy_channel = ""
+
         tsh = timings_by_id.get(sid, {})
         all_shots_data.append({
             "id": sid,
@@ -1170,7 +1188,9 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
             "ae": tsh.get("end", 1.0),
             "sp": selected_path,
             "cands": cands,
-            "legbar": legacy_bar,   # ← new : A-F variants for the GenAI bar
+            "legbar": legacy_bar,        # A-F GenAI cards with verdicts
+            "lap": active_legacy_path,   # resolved path by AssetDiscovery cascade
+            "lac": active_legacy_channel,  # channel letter (A-F) of the active legacy
         })
 
     # Filter "todo" — use the same `selected_ids` set computed by
@@ -1412,10 +1432,14 @@ function renderShot(sid) {{
       {{key: 'E', emoji: '😀', label: 'Emojis'}},
     ];
 
-    // Bucket candidates by category. Legacy A-F (Klein/Flux) → Drawings.
+    // Bucket candidates by category. Legacy A-F (Klein/Flux) are HIDDEN
+    // from the 3-category gallery because they have their own dedicated
+    // legacy-bar below the preview (where they show their verdict color).
+    // The bottom gallery is for fresh semantic stock matches only.
     const by_cat = {{D: [], P: [], E: []}};
     for (const c of d.cands) {{
-      const cat = c.legacy ? 'D' : (CATEGORY_OF_SOURCE[c.src] || 'D');
+      if (c.legacy) continue;
+      const cat = CATEGORY_OF_SOURCE[c.src] || 'D';
       by_cat[cat].push(c);
     }}
 
@@ -1470,14 +1494,16 @@ function renderShot(sid) {{
     }});
 
     // ── Left strip : top-K Drawings (uses the 140 px column we recovered
-    //    by constraining the preview to 16:9). 12-15 thumbs visible
-    //    without scroll on a typical screen.
+    //    by constraining the preview to 16:9). Stock-only — legacy A-F
+    //    GenAI cards are surfaced in the dedicated legacy-bar below the
+    //    preview, NOT here, so the user sees pure semantic-match drawings.
     const stripEl = document.getElementById('drawings-strip');
-    const drawingsTop = by_cat['D'].slice(0, 15);
+    const drawingsTop = by_cat['D'].filter(c => !c.legacy).slice(0, 15);
     const dsHeader = stripEl.querySelector('.drawings-strip-header');
     stripEl.innerHTML = '';
     stripEl.appendChild(dsHeader);
-    document.getElementById('ds-count').textContent = by_cat['D'].length + ' matches';
+    document.getElementById('ds-count').textContent =
+        by_cat['D'].filter(c => !c.legacy).length + ' matches';
     for (const c of drawingsTop) {{
       const isSel = (c.lp === d.sp);
       const wrap = document.createElement('div');
@@ -1545,12 +1571,13 @@ function renderShot(sid) {{
   }}
 
   // ── Auto-preview cascade ────────────────────────────────────────────
-  // 1. Show instant thumb of the top-1 candidate (or selected if any).
-  //    Zero latency : the user sees something pertinent immediately.
-  // 2. Fire /api/preview_render to get the full scene-render PNG (with
-  //    text overlay + layout + transitions). When it arrives (~300ms),
-  //    swap the thumb for the scene PNG.
-  // 3. If a shot has a validated selection, prefer that over top-1.
+  // Priority order (the FIRST match wins) :
+  //   1. Stock card already validated (`.card.selected` in bottom gallery)
+  //   2. Legacy A-F image resolved by AssetDiscovery (`d.lap`) — what the
+  //      OLD viewer / production pipeline would render. This is what the
+  //      user wants to see by default : "l'image déjà validée par l'ancien
+  //      viewer, lorsqu'elle existe".
+  //   3. Top semantic stock match (`gallery .cat-row .card` first)
   _previewedAssetId = null;
   _previewedIsLegacy = false;
   _previewedLp = null;
@@ -1560,20 +1587,31 @@ function renderShot(sid) {{
     document.getElementById('preview-caption-left').textContent = 'list-card';
     document.getElementById('preview-caption-right').textContent = '';
   }} else {{
-    // Find the auto-load target : selected card else first candidate of any cat
+    // 1. Stock card already validated ?
     let target = gallery.querySelector('.card.selected');
+    // 2. Legacy A-F resolved by AssetDiscovery — find the matching card
+    //    in the legacy-bar by data-lp.
+    if (!target && d.lap) {{
+      target = document.querySelector(
+        '.legacy-card[data-lp="' + CSS.escape(d.lap) + '"]'
+      );
+    }}
+    // 3. Top semantic stock match
     if (!target) target = gallery.querySelector('.cat-row .card');
     if (target) {{
-      // Phase 1 : instant thumb in preview stage. Don't wait for render.
       const lp = target.dataset.lp;
       const assetId = target.dataset.assetId;
       const isLegacy = target.dataset.legacy === '1';
       const thumbSrc = isLegacy ? ('/' + lp) : thumbUrl(assetId);
       document.getElementById('preview').innerHTML =
         `<img class="preview-thumb-instant" src="${{thumbSrc}}" alt="instant preview">`;
-      document.getElementById('preview-caption-left').textContent = '⏳ rendering full…';
+      document.getElementById('preview-caption-left').textContent =
+        isLegacy ? ('⏳ rendering full… (legacy ' + (target.dataset.channel || '?') + ')')
+                 : '⏳ rendering full…';
       document.getElementById('preview-caption-right').textContent = '';
-      // Phase 2 : kick off full scene render (async)
+      // Mark which legacy card is currently the active one
+      document.querySelectorAll('.legacy-card.previewed').forEach(c => c.classList.remove('previewed'));
+      if (isLegacy) target.classList.add('previewed');
       setTimeout(() => previewCard(target), 50);
     }} else {{
       document.getElementById('preview').innerHTML =
