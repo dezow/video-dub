@@ -735,13 +735,47 @@ _SELECT_CSS = """
 .main-area {
   flex-grow: 1; display: grid;
   grid-template-rows: minmax(320px, 1fr) auto;  /* preview top, cats bottom */
-  grid-template-columns: 140px 1fr 320px;       /* drawings strip + preview + side-actions */
+  /* 4-col layout : GenAI strip + Drawings strip + Preview + Side-actions.
+     Each strip = 180 px (1.3× the v6 width of 140 px — user feedback to
+     enlarge thumbs). Strips have fixed height = grid row; cards keep
+     their natural size and the strip scrolls (flex-shrink: 0). */
+  grid-template-columns: 180px 180px 1fr 320px;
   min-height: 0; overflow: hidden;
 }
-/* Left strip : top-K Drawings vertically — uses the horizontal space
-   we lose by constraining the preview canvas to 16:9. */
-.drawings-strip {
+/* Left strip #1 (col 1) : Legacy A-F GenAI variants, vertical with verdict
+   colors. Replaces the horizontal `.legacy-bar` that used to sit below the
+   preview — having two distinct review zones (left strip for stock vs
+   bottom bar for GenAI) made the user scan too many places at once. */
+.legacy-strip {
   grid-row: 1; grid-column: 1;
+  background: #111114; border-right: 1px solid #2a2a2a;
+  display: flex; flex-direction: column; gap: 4px; padding: 8px 6px;
+  overflow-y: auto; min-height: 0;
+}
+.legacy-strip-header {
+  font-size: 10px; font-weight: 700; color: #FF6A00;
+  text-transform: uppercase; letter-spacing: .5px;
+  padding: 2px 4px 6px; border-bottom: 1px solid #2a2a2a;
+  display: flex; flex-direction: column; gap: 1px;
+  flex-shrink: 0;
+}
+.legacy-strip-header .ls-count {
+  font-size: 9px; color: #888; font-weight: 500; text-transform: none;
+}
+.legacy-strip .legacy-card {
+  /* Vertical layout override : fill the strip width, 16:9 (GenAI images
+     are video shots so 16:9 makes sense here, unlike the 1:1 drawings). */
+  width: 100%; aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+.legacy-strip-empty {
+  color: #666; font-size: 10px; padding: 6px 4px; text-align: center;
+}
+
+/* Left strip #2 (col 2) : top-K Drawings — moved from col 1 to col 2 to
+   make room for the new legacy-strip on the left. */
+.drawings-strip {
+  grid-row: 1; grid-column: 2;
   background: #111114; border-right: 1px solid #2a2a2a;
   display: flex; flex-direction: column; gap: 4px; padding: 8px 6px;
   overflow-y: auto; min-height: 0;
@@ -751,17 +785,21 @@ _SELECT_CSS = """
   text-transform: uppercase; letter-spacing: .5px;
   padding: 2px 4px 6px; border-bottom: 1px solid #2a2a2a;
   display: flex; flex-direction: column; gap: 1px;
+  flex-shrink: 0;
 }
 .drawings-strip-header .ds-count {
   font-size: 9px; color: #888; font-weight: 500; text-transform: none;
 }
 .drawings-strip .card {
-  /* Compact thumb in the narrow strip — square aspect, dense layout */
+  /* Compact thumb in the narrow strip — square aspect, dense layout.
+     flex-shrink: 0 keeps the card at its intrinsic size when the strip
+     has more cards than fit; the strip scrolls instead of squishing. */
   background: #fafafa; aspect-ratio: 1 / 1;
   border: 2px solid transparent; border-radius: 3px;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; overflow: hidden; position: relative;
   transition: transform .08s, border-color .1s;
+  flex-shrink: 0;
 }
 .drawings-strip .card:hover { transform: scale(1.05); border-color: #FF6A00; z-index: 4; }
 /* Same selection-vs-history distinction as legacy-bar : bright orange
@@ -772,9 +810,10 @@ _SELECT_CSS = """
 }
 .drawings-strip .card-img { max-width: 90%; max-height: 90%; pointer-events: none; }
 
-/* Preview area : grid cell 1×2, content forced to 16:9 inside */
+/* Preview area : grid col 3 (was 2 before legacy-strip insertion), content
+   forced to 16:9 inside. */
 .preview-area {
-  grid-row: 1; grid-column: 2;
+  grid-row: 1; grid-column: 3;
   background: #0a0a0c;  /* matte around the white 16:9 canvas */
   display: flex; flex-direction: column; align-items: center;
   justify-content: center; min-height: 0; position: relative;
@@ -792,37 +831,23 @@ _SELECT_CSS = """
   box-shadow: 0 4px 20px rgba(0,0,0,.3);
 }
 .preview-canvas img { width: 100%; height: 100%; object-fit: contain; }
-/* Side-panel = top-right (actions/info) */
+/* Side-panel = top-right (col 4 since legacy-strip inserted at col 1) */
 .side-area {
-  grid-row: 1; grid-column: 3;
+  grid-row: 1; grid-column: 4;
   background: #15151a; border-left: 1px solid #2a2a2a;
   display: flex; flex-direction: column; min-height: 0; overflow-y: auto;
 }
-/* Categories area = bottom, full width across all 3 columns */
+/* Categories area = bottom, full width across all 4 columns */
 .gallery {
-  grid-row: 2; grid-column: 1 / 4;
+  grid-row: 2; grid-column: 1 / 5;
   background: #0a0a0c; padding: 10px 14px; overflow-y: auto;
   max-height: 55vh; display: flex; flex-direction: column; gap: 6px;
   border-top: 1px solid #2a2a2a;
 }
-/* Legacy A-F GenAI bar : just below the preview canvas, shows the
-   Klein/Flux variants from the OLD viewer with their verdict colors
-   so the user can see what they validated previously and challenge it. */
-.legacy-bar {
-  display: flex; gap: 6px; padding: 8px;
-  background: #111114; border-top: 1px solid #2a2a2a;
-  overflow-x: auto; flex-shrink: 0;
-}
-.legacy-bar-label {
-  font-size: 10px; font-weight: 700; color: #aaa;
-  text-transform: uppercase; letter-spacing: .5px;
-  padding: 4px 6px; min-width: 60px;
-  display: flex; align-items: center;
-  border-right: 1px solid #2a2a2a;
-}
+/* Legacy A-F GenAI card : base style. Sizing is set per container —
+   `.legacy-strip .legacy-card` makes them fill width with 16:9 ratio. */
 .legacy-card {
-  width: 70px; aspect-ratio: 16 / 9;
-  background: #fafafa; flex-shrink: 0;
+  background: #fafafa;
   border: 2px solid transparent; border-radius: 3px;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; overflow: hidden; position: relative;
@@ -1281,8 +1306,18 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
 </div>
 
 <div class="main-area">
-  <!-- LEFT — vertical strip of top-K Drawings (uses horizontal space
-       freed by 16:9 preview constraint) -->
+  <!-- COL 1 — Legacy A-F GenAI strip (vertical, verdict colors).
+       Klein/Flux variants from the OLD /storyboard pipeline so the user
+       can challenge previously-validated choices and migrate progressively. -->
+  <aside class="legacy-strip" id="legacy-strip">
+    <div class="legacy-strip-header">
+      <span>🤖 GenAI<br>A → F</span>
+      <span class="ls-count" id="ls-count">—</span>
+    </div>
+    <!-- legacy cards injected by renderShot() -->
+  </aside>
+
+  <!-- COL 2 — vertical strip of top-K Drawings -->
   <aside class="drawings-strip" id="drawings-strip">
     <div class="drawings-strip-header">
       <span>🎨 Top<br>Drawings</span>
@@ -1291,7 +1326,7 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
     <!-- thumbs injected by renderShot() — repurpose existing .card class -->
   </aside>
 
-  <!-- CENTER — 16:9 preview canvas + legacy A-F GenAI bar below it -->
+  <!-- COL 3 — 16:9 preview canvas -->
   <div class="preview-area">
     <div class="preview-canvas" id="preview">
       <div class="preview-empty">Loading…</div>
@@ -1299,13 +1334,6 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
     <div class="preview-caption">
       <span id="preview-caption-left">—</span>
       <span id="preview-caption-right"></span>
-    </div>
-    <!-- Legacy A-F bar : Klein/Flux GenAI variants from the OLD pipeline
-         (/storyboard) with their verdict color so the user can challenge
-         previously-validated choices and migrate progressively. -->
-    <div class="legacy-bar" id="legacy-bar">
-      <div class="legacy-bar-label">GenAI<br>A → F</div>
-      <!-- legacy cards injected by renderShot() -->
     </div>
   </div>
 
@@ -1465,7 +1493,7 @@ function renderShot(sid) {{
 
     // Bucket candidates by category. Legacy A-F (Klein/Flux) are HIDDEN
     // from the 3-category gallery because they have their own dedicated
-    // legacy-bar below the preview (where they show their verdict color).
+    // legacy-strip on the left of the preview (with verdict colors).
     // The bottom gallery is for fresh semantic stock matches only.
     const by_cat = {{D: [], P: [], E: []}};
     for (const c of d.cands) {{
@@ -1524,10 +1552,10 @@ function renderShot(sid) {{
       }});
     }});
 
-    // ── Left strip : top-K Drawings (uses the 140 px column we recovered
-    //    by constraining the preview to 16:9). Stock-only — legacy A-F
-    //    GenAI cards are surfaced in the dedicated legacy-bar below the
-    //    preview, NOT here, so the user sees pure semantic-match drawings.
+    // ── Left strip #2 : top-K Drawings (col 2 in the 4-col grid). Stock-
+    //    only — legacy A-F GenAI cards are surfaced in the legacy-strip
+    //    on col 1 (next to this one), so the user sees pure semantic-match
+    //    drawings here and the GenAI history alongside.
     const stripEl = document.getElementById('drawings-strip');
     const drawingsTop = by_cat['D'].filter(c => !c.legacy).slice(0, 15);
     const dsHeader = stripEl.querySelector('.drawings-strip-header');
@@ -1553,21 +1581,22 @@ function renderShot(sid) {{
       stripEl.appendChild(wrap);
     }}
 
-    // ── Legacy bar : A-F GenAI variants below the preview, with verdict
-    //    color (approved/passable/rejected) + selected check.
-    const legBar = document.getElementById('legacy-bar');
-    const legLabel = legBar.querySelector('.legacy-bar-label');
-    legBar.innerHTML = '';
-    legBar.appendChild(legLabel);
+    // ── Left strip #1 : Legacy A-F GenAI variants (vertical), with
+    //    verdict color (approved/passable/rejected) + selected check.
+    //    Moved out of the horizontal bar below the preview in v6 → now
+    //    a side strip with the same organization as the drawings strip.
+    const legStripEl = document.getElementById('legacy-strip');
+    const lsHeader = legStripEl.querySelector('.legacy-strip-header');
+    legStripEl.innerHTML = '';
+    legStripEl.appendChild(lsHeader);
     const legList = d.legbar || [];
+    document.getElementById('ls-count').textContent =
+        legList.length ? legList.length + ' variants' : '—';
     if (legList.length === 0) {{
-      const span = document.createElement('span');
-      span.style.color = '#666';
-      span.style.fontSize = '11px';
-      span.style.padding = '4px 8px';
-      span.style.alignSelf = 'center';
-      span.textContent = 'aucun GenAI Klein/Flux pour ce shot';
-      legBar.appendChild(span);
+      const span = document.createElement('div');
+      span.className = 'legacy-strip-empty';
+      span.textContent = 'aucun GenAI Klein/Flux';
+      legStripEl.appendChild(span);
     }} else {{
       for (const leg of legList) {{
         const cls = ['legacy-card'];
@@ -1585,7 +1614,7 @@ function renderShot(sid) {{
           '<span class="legacy-card-label">' + leg.ch + '</span>' +
           '<img class="legacy-card-img" src="/' + leg.lp + '" loading="lazy">';
         card.addEventListener('click', () => previewCard(card));
-        legBar.appendChild(card);
+        legStripEl.appendChild(card);
       }}
     }}
   }}
@@ -1621,7 +1650,7 @@ function renderShot(sid) {{
     // 1. Stock card already validated ?
     let target = gallery.querySelector('.card.selected');
     // 2. Legacy A-F resolved by AssetDiscovery — find the matching card
-    //    in the legacy-bar by data-lp.
+    //    in the legacy-strip by data-lp.
     if (!target && d.lap) {{
       target = document.querySelector(
         '.legacy-card[data-lp="' + CSS.escape(d.lap) + '"]'
