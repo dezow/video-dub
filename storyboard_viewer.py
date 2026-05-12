@@ -218,9 +218,19 @@ def _html_stock_variant_card(channel: str, candidates: list[dict],
     img_src = f"/workspace/.cache/stock_thumbs/{asset_id}.png"
     fallback = "/" + rel_path if rel_path else ""
 
+    # If the user has selected this exact image (e.g. via /studio), mark
+    # the card as approved so the legacy viewer paints the green border —
+    # symmetry with the A-F channels' `data-initial-verdict` mechanism.
+    # The wheel-cycle JS toggles the class on/off as the user scrolls
+    # away from the selected rank (see `_swapStockTo` in viewer/ui/js.py).
+    is_selected = bool(selected_path) and selected_path == rel_path
+    verdict_attr = ' data-initial-verdict="approved"' if is_selected else ""
+    sel_attr = f' data-stock-selected-path="{html.escape(selected_path, quote=True)}"' if selected_path else ""
+
     return (
         f'<div class="variant-card stock-channel" data-variant="{channel}" '
-        f'data-stock-rank="{init_rank}" data-stock-candidates="{html.escape(payload, quote=True)}">'
+        f'data-stock-rank="{init_rank}" data-stock-candidates="{html.escape(payload, quote=True)}"'
+        f'{verdict_attr}{sel_attr}>'
         f'<div class="variant-label">{channel}</div>'
         f'<span class="stock-rank-badge">{init_rank + 1}/{len(candidates)}</span>'
         f'<span class="stock-score-badge">{score:.2f}</span>'
@@ -4780,6 +4790,13 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                             (datetime.now().isoformat(timespec="seconds"), asset_id),
                         )
                     source, slug, local_path, license_id = row["source"], row["slug"], row["local_path"], row["license"]
+                    # /studio sends channel="S" for all stock picks (legacy
+                    # naming); remap to the proper /storyboard channel
+                    # (G/H/I) based on the asset's source so the legacy
+                    # viewer can show the green border on the right cell.
+                    mapped_ch = _STOCK_CHANNEL_OF_SOURCE.get(source)
+                    if mapped_ch:
+                        channel = mapped_ch
 
                 from shared.tracking import get_line_data, load_tracking, save_tracking, update_verdict
 

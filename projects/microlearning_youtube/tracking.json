@@ -1,6 +1,6 @@
 {
   "project_id": "microlearning_youtube",
-  "last_updated": "2026-05-12T02:41:20.451938",
+  "last_updated": "2026-05-12T03:18:18.894360",
   "voices": {},
   "episodes": {
     "v03_anxiete": {
@@ -1339,7 +1339,7 @@
           "verdict_F_image_timestamp": "2026-04-13T18:19:00.993086"
         },
         "24": {
-          "selected_image": "F",
+          "selected_image": "G",
           "zoom_B_image": 1.3,
           "verdict_B_image_version": "v1",
           "selected_image_version": "v1",
@@ -1347,10 +1347,25 @@
           "verdict_B_image_timestamp": "2026-04-13T18:19:08.311127",
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-13T18:19:08.319315",
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T18:54:50.689324",
           "verdict_C_image": "rejected",
-          "verdict_C_image_timestamp": "2026-04-13T18:19:08.316740"
+          "verdict_C_image_timestamp": "2026-04-13T18:19:08.316740",
+          "displayed_shot": 25,
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-12T03:06:41.796002",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/running-wild.svg",
+          "selected_image_source": "undraw",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/running-wild.svg",
+          "verdict_S_image_source": "undraw",
+          "verdict_S_image_asset_id": 16178,
+          "verdict_S_image_license": "MIT",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-12T03:06:41.796002",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/running-wild.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16178,
+          "verdict_G_image_license": "MIT"
         },
         "25": {
           "verdict_B_image": null,
@@ -1596,7 +1611,7 @@
           "displayed_shot": 51,
           "verdict_E_image": "rejected",
           "verdict_E_image_timestamp": "2026-04-22T23:02:15.691276",
-          "selected_image": "S",
+          "selected_image": "G",
           "verdict_S_image": "approved",
           "verdict_S_image_timestamp": "2026-05-12T02:40:35.732318",
           "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Time.svg",
@@ -1604,12 +1619,18 @@
           "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Time.svg",
           "verdict_S_image_source": "manypixels-monochrome",
           "verdict_S_image_asset_id": 276511,
-          "verdict_S_image_license": "MIT"
+          "verdict_S_image_license": "MIT",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-12T02:40:35.732318",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Time.svg",
+          "verdict_G_image_source": "manypixels-monochrome",
+          "verdict_G_image_asset_id": 276511,
+          "verdict_G_image_license": "MIT"
         },
         "51": {
           "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T19:22:05.746999",
-          "selected_image": "S",
+          "selected_image": "G",
           "displayed_shot": 52,
           "verdict_S_image": "approved",
           "verdict_S_image_timestamp": "2026-05-12T02:40:38.645648",
@@ -1618,7 +1639,13 @@
           "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Calendar.svg",
           "verdict_S_image_source": "manypixels-monochrome",
           "verdict_S_image_asset_id": 277039,
-          "verdict_S_image_license": "MIT"
+          "verdict_S_image_license": "MIT",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-12T02:40:38.645648",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Calendar.svg",
+          "verdict_G_image_source": "manypixels-monochrome",
+          "verdict_G_image_asset_id": 277039,
+          "verdict_G_image_license": "MIT"
         },
         "52": {
           "verdict_F_image": "approved",
@@ -1628,7 +1655,7 @@
         "53": {
           "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T19:22:09.189023",
-          "selected_image": "S",
+          "selected_image": "G",
           "displayed_shot": 54,
           "verdict_S_image": "approved",
           "verdict_S_image_timestamp": "2026-05-12T02:40:55.144201",
@@ -1637,7 +1664,13 @@
           "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
           "verdict_S_image_source": "storyset-pana",
           "verdict_S_image_asset_id": 173488,
-          "verdict_S_image_license": "Freepik-Free"
+          "verdict_S_image_license": "Freepik-Free",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-12T02:40:55.144201",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173488,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "54": {
           "verdict_F_image": "approved",
@@ -1742,22 +1775,57 @@
           "selected_image": "F"
         },
         "69": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T19:55:36.333560",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 70,
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-12T03:17:56.720706",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/listening-happy-music-5936.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/listening-happy-music-5936.svg",
+          "verdict_S_image_source": "storyset-pana",
+          "verdict_S_image_asset_id": 172516,
+          "verdict_S_image_license": "Freepik-Free",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-12T03:17:56.720706",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/listening-happy-music-5936.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172516,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "70": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-13T19:55:41.913563",
-          "selected_image": "E",
+          "selected_image": "G",
           "displayed_shot": 71,
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-22T23:02:58.189128"
+          "verdict_E_image": null,
+          "verdict_E_image_timestamp": "2026-04-22T23:02:58.189128",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-12T03:18:09.428906",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/two_color/Meditation.svg",
+          "selected_image_source": "manypixels-two-color",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/two_color/Meditation.svg",
+          "verdict_S_image_source": "manypixels-two-color",
+          "verdict_S_image_asset_id": 311864,
+          "verdict_S_image_license": "MIT",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-12T03:18:09.428906",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/two_color/Meditation.svg",
+          "verdict_G_image_source": "manypixels-two-color",
+          "verdict_G_image_asset_id": 311864,
+          "verdict_G_image_license": "MIT"
         },
         "71": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T19:55:45.412831",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-12T03:18:18.894325",
+          "selected_image": "F",
+          "displayed_shot": 72,
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_72_flux_F.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_72_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "72": {
           "verdict_F_image": "approved",

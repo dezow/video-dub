@@ -581,6 +581,16 @@ document.querySelectorAll('.cut-col:not([data-initial-verdict])').forEach(c=>{{
     if (rankBadge) rankBadge.textContent = (rank + 1) + '/' + cands.length;
     if (scoreBadge) scoreBadge.textContent = (c.sc || 0).toFixed(2);
     if (srcLabel) srcLabel.textContent = c.src || '?';
+    // Toggle the "approved" green border when the displayed rank matches
+    // (or no longer matches) the user-selected path stored on the card.
+    // Without this, scrolling past the chosen image would keep painting
+    // green on something the user didn't pick.
+    const selPath = card.dataset.stockSelectedPath || '';
+    if (selPath && (c.lp || '') === selPath) {{
+      card.classList.add('variant-approved');
+    }} else {{
+      card.classList.remove('variant-approved');
+    }}
   }}
   document.addEventListener('wheel', function(ev) {{
     const card = ev.target.closest && ev.target.closest('.variant-card.stock-channel');
@@ -613,8 +623,16 @@ document.querySelectorAll('.cut-col:not([data-initial-verdict])').forEach(c=>{{
     .then(r => r.json())
     .then(j => {{
       if (j.ok) {{
-        card.classList.remove('variant-approved','variant-passable','variant-rejected');
+        // Only ONE channel can be the active stock selection per shot
+        // (tracking.selected_image is single-valued). Clear sibling
+        // G/H/I cards in this shot panel before marking the new one.
+        const siblings = shotPanel.querySelectorAll('.variant-card.stock-channel');
+        siblings.forEach(s => {{
+          s.classList.remove('variant-approved','variant-passable','variant-rejected');
+          s.dataset.stockSelectedPath = '';
+        }});
         card.classList.add('variant-approved');
+        card.dataset.stockSelectedPath = img.dataset.relPath || '';
         if (typeof showToast === 'function') showToast('✓ ' + channel + ' · ' + (j.source || '') + ' · ' + (j.slug || ''));
       }} else {{
         if (typeof showToast === 'function') showToast('✗ ' + (j.error || 'erreur'), '#f55');
