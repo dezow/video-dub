@@ -215,6 +215,12 @@ body.has-free-sidebar { margin-right: calc(50vw + 10px); }
 .variant-card.stock-channel .variant-label { color: #58a6ff; }
 .variant-card.stock-channel img { background: #fff; }
 .variant-card.stock-channel.stock-empty { background: #1a1a1a; opacity: 0.4; }
+/* Verdict overrides for stock channels — same specificity bump as A-F
+   variants. Without these the .stock-channel rule above clobbers the
+   green/amber/red border-color set by .variant-approved et al. */
+.variant-card.stock-channel.variant-approved { border-color: #22c55e; box-shadow: 0 0 10px rgba(34,197,94,0.5); }
+.variant-card.stock-channel.variant-passable { border-color: #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.4); opacity: 0.7; }
+.variant-card.stock-channel.variant-rejected { border-color: #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.3); opacity: 0.35; }
 .stock-rank-badge { position: absolute; top: 6px; right: 6px; background: rgba(88,166,255,0.85); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; z-index: 3; pointer-events: none; }
 .stock-score-badge { position: absolute; top: 6px; right: 60px; background: rgba(0,0,0,0.75); color: #ffd76a; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; z-index: 3; pointer-events: none; font-family: monospace; }
 .stock-source-label { font-size: 10px; color: #888; padding: 3px 6px; background: #0d1117; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
