@@ -107,12 +107,22 @@ def upsert_asset(conn: sqlite3.Connection, row: dict) -> int:
 
     Uses local_path as unique key (ON CONFLICT updates the row).
     """
+    # Columns whose value must NEVER be wiped by a re-ingest.
+    # Ingest passes None for embeddings + used_count + last_used_at, but those
+    # are populated by later steps (CLIP encoder, selection events) and would
+    # be lost on every re-ingest if we let `ON CONFLICT DO UPDATE` overwrite them.
+    _PRESERVE_ON_CONFLICT = {
+        "clip_embedding", "caption_embedding", "vision_caption",
+        "emotions", "actions", "subjects", "setting",
+        "used_count", "last_used_at",
+    }
     cols = ", ".join(row.keys())
     placeholders = ", ".join(f":{k}" for k in row.keys())
+    update_cols = [k for k in row.keys() if k != "local_path" and k not in _PRESERVE_ON_CONFLICT]
     sql = (
         f"INSERT INTO assets ({cols}) VALUES ({placeholders}) "
         f"ON CONFLICT(local_path) DO UPDATE SET "
-        + ", ".join(f"{k}=excluded.{k}" for k in row.keys() if k != "local_path")
+        + ", ".join(f"{k}=excluded.{k}" for k in update_cols)
     )
     cur = conn.execute(sql, row)
     if cur.lastrowid:

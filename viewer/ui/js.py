@@ -550,6 +550,82 @@ document.querySelectorAll('.cut-col:not([data-initial-verdict])').forEach(c=>{{
 // unergonomic). Image variants now use plain hover/click — see lightbox
 // for full-size view.
 
+// ── Stock channels G/H/I : mousewheel cycles candidates ────────────────
+// Each `.variant-card.stock-channel` carries data-stock-candidates (JSON
+// array of {{id, lp, sc, src}}) + data-stock-rank (current 0-based index).
+// Wheel-up : rank-- (better score) / Wheel-down : rank++ (worse score).
+// Click swaps the global preview pane via the existing click handler
+// (uses data-asset-id of the inner <img>).
+(function() {{
+  function _swapStockTo(card, newRank) {{
+    let cands;
+    try {{ cands = JSON.parse(card.dataset.stockCandidates || '[]'); }}
+    catch (e) {{ return; }}
+    if (!cands.length) return;
+    const max = cands.length - 1;
+    const rank = Math.max(0, Math.min(max, newRank));
+    card.dataset.stockRank = String(rank);
+    const c = cands[rank];
+    const img = card.querySelector('img.stock-img');
+    if (!img) return;
+    // Prefer thumb (pre-rasterized 224×224 PNG) for speed ; fallback to raw asset path
+    img.src = '/workspace/.cache/stock_thumbs/' + c.id + '.png';
+    img.dataset.relPath = c.lp || '';
+    img.dataset.assetId = String(c.id);
+    img.dataset.source = c.src || '';
+    img.setAttribute('onerror', "this.onerror=null;this.src='/' + this.dataset.relPath;");
+    // Update badges
+    const rankBadge = card.querySelector('.stock-rank-badge');
+    const scoreBadge = card.querySelector('.stock-score-badge');
+    const srcLabel = card.querySelector('.stock-source-label');
+    if (rankBadge) rankBadge.textContent = (rank + 1) + '/' + cands.length;
+    if (scoreBadge) scoreBadge.textContent = (c.sc || 0).toFixed(2);
+    if (srcLabel) srcLabel.textContent = c.src || '?';
+  }}
+  document.addEventListener('wheel', function(ev) {{
+    const card = ev.target.closest && ev.target.closest('.variant-card.stock-channel');
+    if (!card) return;
+    if (card.classList.contains('stock-empty')) return;
+    ev.preventDefault();
+    const cur = parseInt(card.dataset.stockRank || '0', 10);
+    _swapStockTo(card, cur + (ev.deltaY > 0 ? 1 : -1));
+  }}, {{passive: false}});
+  // Click on stock-channel image = save selection to tracking.json
+  document.addEventListener('click', function(ev) {{
+    const img = ev.target;
+    if (!img || !img.classList || !img.classList.contains('stock-img')) return;
+    const card = img.closest('.variant-card.stock-channel');
+    if (!card) return;
+    const channel = card.dataset.variant;  // G | H | I
+    const assetId = parseInt(img.dataset.assetId, 10);
+    if (!channel || !assetId) return;
+    const shotPanel = card.closest('.shot-panel');
+    if (!shotPanel) return;
+    const shotId = parseInt(shotPanel.dataset.shot, 10);
+    if (!shotId) return;
+    fetch('/api/stock_select', {{
+      method: 'POST', headers: {{'Content-Type': 'application/json'}},
+      body: JSON.stringify({{
+        project: '{project_id}', episode: '{script_name}',
+        shot: shotId, channel: channel, asset_id: assetId,
+      }}),
+    }})
+    .then(r => r.json())
+    .then(j => {{
+      if (j.ok) {{
+        card.classList.remove('variant-approved','variant-passable','variant-rejected');
+        card.classList.add('variant-approved');
+        if (typeof showToast === 'function') showToast('✓ ' + channel + ' · ' + (j.source || '') + ' · ' + (j.slug || ''));
+      }} else {{
+        if (typeof showToast === 'function') showToast('✗ ' + (j.error || 'erreur'), '#f55');
+      }}
+    }})
+    .catch(() => {{
+      if (typeof showToast === 'function') showToast('✗ network', '#f55');
+    }});
+  }});
+}})();
+
 // ── Stop other audible media when clicking play on a new one ──
 // IMPORTANT : MUTED media (the preview video stage, gallery hover-tiles)
 // never displace the active audio — they're decorative and synchronised

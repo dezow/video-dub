@@ -11,17 +11,65 @@ Usage:
   # -> http://localhost:8765 — index of all projects
 """
 
+import html
 import json
 import os
 import re
 import sys
 from datetime import datetime
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from http.server import HTTPServer, SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent
 PROJECTS_DIR = ROOT / "projects"
+
+
+def _load_calibration(project: str) -> dict:
+    """Read projects/<p>/calibration.json (saved by the Studio Calibrage tab).
+
+    Returns an empty dict if missing/unreadable. Centralised here so every
+    SceneSpec built by the viewer (preview_render, calibrate_preview,
+    word_image_render) applies the same calibration as production runs of
+    `generate_scenes.py`.
+    """
+    p = PROJECTS_DIR / project / "calibration.json"
+    if not p.exists():
+        return {}
+    try:
+        return json.loads(p.read_text())
+    except Exception:
+        return {}
+
+
+def _spec_kwargs_from_calibration(cal: dict) -> dict:
+    """Translate a calibration dict into SceneSpec kwargs.
+
+    Centralised so adding a new calibration knob requires touching one
+    function instead of three SceneSpec call sites.
+    """
+    def f(k, default):
+        try:
+            return float(cal.get(k, default))
+        except Exception:
+            return default
+
+    def i(k, default):
+        try:
+            return int(float(cal.get(k, default)))
+        except Exception:
+            return default
+
+    return {
+        "image_size_pct": f("image_scale_pct", 100.0),
+        "text_padding_px": i("text_padding_px", 32),
+        "text_max_lines": i("text_max_lines", 4),
+        "enter_duration_s": f("enter_duration_s", 0.5),
+        "exit_duration_s": f("exit_duration_s", 0.35),
+        "image_enter_offset_s": f("image_enter_offset_s", 0.0),
+        "text_enter_offset_s": f("text_enter_offset_s", 0.10),
+        "slide_distance_px": i("slide_distance_px", 80),
+    }
 
 # ── Lazy imports (avoid circular / heavy deps at import time) ───────────
 
@@ -53,6 +101,135 @@ def _html_verdict_buttons() -> str:
         '<button class="variant-btn variant-btn-passable" title="Passable">~</button>'
         '<button class="variant-btn variant-btn-reject" title="Rejeter">&#10007;</button>'
         "</div>"
+    )
+
+
+# ── Stock channels (G=Drawings, H=Pictogrammes, I=Emojis) ──────────────
+# Source categorisation (kept in sync with viewer/pages/studio.py).
+_STOCK_CHANNEL_OF_SOURCE = {
+    # G — Drawings (illustrations / scenes / colored sketches)
+    "manypixels-flatline": "G", "manypixels-monochrome": "G",
+    "manypixels-outline":  "G", "manypixels-two-color":  "G",
+    "manypixels-isometric": "G",
+    "undraw": "G", "storyset-pana": "G", "ira-design": "G",
+    "lukasz-adam": "G", "flowbite-3d": "G", "mega-doodles": "G",
+    "open-doodles": "G", "open-doodles-stanley": "G",
+    "healthicons-filled": "G",
+    # H — Pictogrammes (line / solid icons)
+    "phosphor-fill": "H", "phosphor-bold": "H", "phosphor-duotone": "H",
+    "tabler-filled": "H", "heroicons-solid": "H",
+    "carbon-pictograms": "H", "lukasz-adam-icons": "H",
+    "public-domain": "H",
+    # I — Emojis
+    "twemoji": "I", "noto-emoji": "I",
+    "fluent-flat": "I", "fluent-color": "I",
+    "fluent-animated-png": "I", "openmoji-color": "I",
+}
+
+
+def _stock_top_per_channel(project_id: str, episode: str, shot_id: int,
+                            top_n: int = 50) -> dict:
+    """For one shot, return {'G': [cands…], 'H': [cands…], 'I': [cands…]}
+    sorted by score descending, top `top_n` per channel.
+
+    Reads stock_matches.json once per (project, episode, shot). Heavy
+    callers should cache at the page-render level (already done via the
+    _read_json mtime cache in viewer/pages/studio.py — here we read the
+    file once per page render too).
+    """
+    p = (PROJECTS_DIR / project_id / "segments" / episode / "stock_matches.json")
+    if not p.exists():
+        return {"G": [], "H": [], "I": []}
+    try:
+        m = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {"G": [], "H": [], "I": []}
+    shot = m.get("shots", {}).get(str(shot_id), {})
+
+    by_ch: dict[str, list[dict]] = {"G": [], "H": [], "I": []}
+    # Pool I + S (and P when populated) — they're already pre-sorted by score
+    # within each channel. We re-bucket by source-mapping into G/H/I.
+    seen_ids: set = set()
+    pool: list[dict] = []
+    for src_ch in ("I", "S", "P"):
+        for c in shot.get(src_ch, []):
+            aid = c.get("id")
+            if aid in seen_ids:
+                continue
+            seen_ids.add(aid)
+            pool.append(c)
+    pool.sort(key=lambda c: -c.get("score", 0))
+
+    for c in pool:
+        target = _STOCK_CHANNEL_OF_SOURCE.get(c.get("source"))
+        if target is None:
+            continue
+        if len(by_ch[target]) < top_n:
+            by_ch[target].append(c)
+    return by_ch
+
+
+def _html_stock_variant_card(channel: str, candidates: list[dict],
+                              selected_path: str = "") -> str:
+    """Render one /storyboard cell for the G/H/I stock channels.
+
+    - Top score shown by default (rank 0).
+    - Mousewheel cycles through up to 50 next-scoring candidates client-side.
+    - Click promotes the current rank to the global preview pane (handled
+      by existing JS via .variant-card click handler).
+    - All 50 candidates embedded as data-candidates JSON for instant
+      cycling (avg ~30 chars × 50 = 1.5 KB per cell × 3 cells × 140 shots
+      = ~630 KB extra HTML — acceptable for a page that already weights
+      ~1 MB).
+    """
+    if not candidates:
+        return (
+            f'<div class="variant-card stock-channel stock-empty" '
+            f'data-variant="{channel}">'
+            f'<div class="variant-label">{channel}</div>'
+            f'<div class="variant-no-asset">no match</div>'
+            f'</div>'
+        )
+    # Pre-select : if the user already validated this stock channel for
+    # this shot, find that rank as the initial display.
+    init_rank = 0
+    if selected_path:
+        for i, c in enumerate(candidates):
+            if c.get("local_path") == selected_path:
+                init_rank = i
+                break
+    top = candidates[init_rank]
+    rel_path = top.get("local_path", "")
+    score = top.get("score", 0)
+    src = top.get("source", "?")
+
+    # Minimal JSON payload : asset id + path + score per candidate
+    payload = json.dumps([
+        {"id": c.get("id"), "lp": c.get("local_path"),
+         "sc": round(float(c.get("score", 0)), 3),
+         "src": c.get("source")}
+        for c in candidates
+    ], separators=(",", ":"))
+
+    # Image tag — for SVG, browser renders inline ; thumbs are 224×224 PNG
+    # at /workspace/.cache/stock_thumbs/{id}.png (already generated by
+    # CLIP encode pipeline). Fallback to raw SVG path if thumb missing.
+    asset_id = top.get("id")
+    img_src = f"/workspace/.cache/stock_thumbs/{asset_id}.png"
+    fallback = "/" + rel_path if rel_path else ""
+
+    return (
+        f'<div class="variant-card stock-channel" data-variant="{channel}" '
+        f'data-stock-rank="{init_rank}" data-stock-candidates="{html.escape(payload, quote=True)}">'
+        f'<div class="variant-label">{channel}</div>'
+        f'<span class="stock-rank-badge">{init_rank + 1}/{len(candidates)}</span>'
+        f'<span class="stock-score-badge">{score:.2f}</span>'
+        f'<img class="stock-img" src="{img_src}" '
+        f'data-rel-path="{rel_path}" data-asset-id="{asset_id}" '
+        f'data-source="{src}" '
+        f'loading="lazy" onerror="this.onerror=null;this.src=\'{fallback}\';">'
+        f'<div class="stock-source-label">{src}</div>'
+        f'</div>'
     )
 
 
@@ -1247,6 +1424,24 @@ def _build_shot_panels(
                 extra_css=extra_css,
                 zoom_level=saved_zoom,
                 is_new=is_new,
+            )
+
+        # ── Stock channels G/H/I (semantic-search categories) ────────────
+        # Top-scoring stock candidate per category, with mousewheel
+        # cycling client-side through up to 50 ranked candidates.
+        # Inserted AFTER A-F so the user keeps the familiar Klein/Flux
+        # variants first and the new semantic suggestions to the right.
+        _stock_by_ch = _stock_top_per_channel(project_id, script_name, shot.id, top_n=50)
+        # If the user has already validated a stock channel for this shot,
+        # honour it as the initial rank pre-selection.
+        _stock_sel_path = ""
+        _stock_sel_ch = line_trk.get("selected_image")
+        if _stock_sel_ch in ("G", "H", "I"):
+            _stock_sel_path = line_trk.get("selected_image_file") or ""
+        for ch in ("G", "H", "I"):
+            img_cards += _html_stock_variant_card(
+                ch, _stock_by_ch.get(ch, []),
+                selected_path=_stock_sel_path if _stock_sel_ch == ch else "",
             )
 
         # ── Video variant cards ──────────────────────────────────────
@@ -4365,13 +4560,17 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                     SceneSpec, _render_word_image_frame, _build_timing_plan
                 )
 
-                # Use a fixed mid-hold poster frame (no animation in PNG)
+                # Use a fixed mid-hold poster frame (no animation in PNG).
+                # Apply the project's calibration so the orange word lands at
+                # the same scale as production scenes.
+                _cal = _load_calibration(project)
                 spec = SceneSpec(
                     text="", word_image_text=word,
                     duration_s=2.0, fps=30,
                     size=(1920, 1080),  # 16:9 — same as scenes/final video
-                    bg_color="#FFFFFF",
-                    accent_color="#FF6A00",
+                    bg_color=_cal.get("bg_color", "#FFFFFF"),
+                    accent_color=_cal.get("accent_color", "#FF6A00"),
+                    **_spec_kwargs_from_calibration(_cal),
                 )
                 plan = _build_timing_plan(spec)
                 # Mid-hold = peak opacity (bg fully visible, word visible)
@@ -4613,6 +4812,35 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self.send_response(400)
                 self.end_headers()
                 self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode())
+        elif parsed.path == "/api/stock_unselect":
+            try:
+                data = json.loads(body)
+                project = data["project"]
+                episode = data["episode"]
+                shot = int(data["shot"])
+                from shared.tracking import get_line_data, load_tracking, save_tracking
+                tracking = load_tracking(project)
+                line = get_line_data(tracking, episode, shot - 1)
+                # Wipe selection-related fields; verdicts on individual channels
+                # stay untouched (user can re-confirm without re-validating each).
+                for key in ("selected_image", "selected_image_file",
+                            "selected_image_source", "selected_image_asset_id",
+                            "selected_image_license"):
+                    line.pop(key, None)
+                save_tracking(project, tracking)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": True}).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode())
+        elif parsed.path == "/api/calibrate_preview":
+            self._handle_calibrate_preview(body)
+        elif parsed.path == "/api/calibrate_save":
+            self._handle_calibrate_save(body)
         elif parsed.path == "/api/pending_fixes":
             try:
                 data = json.loads(body)
@@ -4685,7 +4913,14 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                     break
             if not shot_data:
                 raise ValueError(f"shot {shot_id} not in script")
-            shot_text = shot_data.get("text_display") or shot_data.get("text", "")
+            # Same subtitle normalisation as production (generate_scenes.py).
+            # The viewer preview was previously showing trailing periods even
+            # though the rendered MP4 strips them — the preview misled the
+            # user into thinking the render was wrong.
+            from shared.subtitle_normalize import clean_subtitle
+            shot_text = clean_subtitle(
+                shot_data.get("text_display") or shot_data.get("text", "")
+            )
 
             # Resolve voice + shot timings
             from viewer.pages.studio import _selected_voice, _voice_timings  # type: ignore
@@ -4704,7 +4939,32 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             cache_dir = ROOT / "workspace" / ".cache" / "preview"
             cache_dir.mkdir(parents=True, exist_ok=True)
             png_input = cache_dir / f"asset_{asset_id}.png"
-            preview_png = cache_dir / f"scene_{project}_{episode}_s{shot_id}_a{asset_id}.png"
+            # Cache key includes calibration mtime — if user changes calibration
+            # in the Calibrage tab, the preview cache invalidates automatically.
+            cal_path = PROJECTS_DIR / project / "calibration.json"
+            cal_mtime = int(cal_path.stat().st_mtime) if cal_path.exists() else 0
+            preview_png = cache_dir / f"scene_{project}_{episode}_s{shot_id}_a{asset_id}_c{cal_mtime}.png"
+
+            # Fast path : if the preview PNG already exists with this cache
+            # key, return it immediately. This makes Q/D nav essentially free
+            # after the first visit. The cache invalidates automatically on
+            # calibration change (mtime in filename) and when the underlying
+            # SVG is replaced (mtime check below).
+            if preview_png.exists() and preview_png.stat().st_size > 1000:
+                # Check the source SVG/PNG hasn't been replaced since
+                if preview_png.stat().st_mtime >= asset_path.stat().st_mtime:
+                    preview_url = "/" + str(preview_png.relative_to(ROOT))
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Cache-Control", "no-cache")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({
+                        "ok": True, "preview_url": preview_url,
+                        "duration": duration, "settled_t": 0.5,
+                        "asset_path": str(asset_path.relative_to(ROOT)),
+                        "cached": True,
+                    }).encode())
+                    return
 
             # Rasterize SVG → high-res PNG (or copy raster as-is)
             if file_format == "svg":
@@ -4715,24 +4975,30 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 import shutil as _sh
                 _sh.copy2(asset_path, png_input)
 
-            # Build SceneSpec, render the SETTLED frame (post-enter animation)
+            # Build SceneSpec, render the SETTLED frame (post-enter animation).
+            # Apply the project's calibration so the Select-tab preview matches
+            # what the final production scene will look like — same image-zone
+            # size, same text padding, same highlight density. Without this,
+            # the preview was a permanent 100% scale even when the user had
+            # saved 130% in the Calibrage tab.
             from shared.scene_renderer import (
                 SceneSpec, _build_timing_plan, _render_frame
             )
             from PIL import Image as _Image
+            _cal = _load_calibration(project)
+            _cal_kwargs = _spec_kwargs_from_calibration(_cal)
             spec = SceneSpec(
                 text=shot_text,
                 image_path=str(png_input),
                 layout="text_below",
                 duration_s=duration,
                 fps=30,
-                bg_color="#FFFFFF",
-                text_color="#222222",
-                accent_color="#FF6A00",
+                bg_color=_cal.get("bg_color", "#FFFFFF"),
+                text_color=_cal.get("text_color", "#222222"),
+                accent_color=_cal.get("accent_color", "#FF6A00"),
                 enter_transition="fade_slide_up",
                 exit_transition="fade_slide_up",
-                enter_duration_s=0.35,
-                exit_duration_s=0.25,
+                **_cal_kwargs,
             )
             plan = _build_timing_plan(spec)
             # Pick the frame at the midpoint between enter-end and exit-start
@@ -4766,6 +5032,221 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(json.dumps({"ok": False, "error": str(e), "trace": _tb.format_exc()[-500:]}).encode())
 
+    def _handle_calibrate_save(self, body):
+        """POST /api/calibrate_save → write params to projects/<p>/calibration.json."""
+        try:
+            data = json.loads(body)
+            project = data["project"]
+            params = data.get("params") or {}
+            target = ROOT / "projects" / project / "calibration.json"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(params, indent=2), encoding="utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps({"ok": True, "path": str(target.relative_to(ROOT))}).encode())
+        except Exception as e:
+            self.send_response(400)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode())
+
+    def _handle_calibrate_preview(self, body):
+        """POST /api/calibrate_preview → return PNG (image/png) of one settled frame.
+
+        Accepts {project, params}. `params.shot_pick` is either "__pilot__"
+        (renders a 1920×1080 black-bordered placeholder as the image layer)
+        or "<episode>::<shot_id>" (uses real shot text + selected stock asset
+        when available, otherwise a placeholder).
+        """
+        try:
+            from PIL import Image as _Image, ImageDraw as _ImageDraw
+            from shared.scene_renderer import (
+                SceneSpec, _build_timing_plan, _render_frame
+            )
+            data = json.loads(body)
+            project = data["project"]
+            params = data.get("params") or {}
+            shot_pick = params.get("shot_pick") or "__pilot__"
+
+            cache_dir = ROOT / "workspace" / ".cache" / "preview"
+            cache_dir.mkdir(parents=True, exist_ok=True)
+
+            # ── Determine text + image source ──
+            preview_text = ""
+            image_pil: _Image.Image | None = None
+
+            if shot_pick == "__pilot__":
+                preview_text = "Texte de démonstration — **mot orange** pour vérifier le rendu."
+                # Pilot image : 1200×1200 transparent + thick black outline rect
+                pilot = _Image.new("RGBA", (1200, 1200), (0, 0, 0, 0))
+                d = _ImageDraw.Draw(pilot)
+                d.rectangle([(8, 8), (1191, 1191)], outline=(0, 0, 0, 255), width=8)
+                # diagonal cross for visual cue
+                d.line([(8, 8), (1191, 1191)], fill=(0, 0, 0, 80), width=3)
+                d.line([(1191, 8), (8, 1191)], fill=(0, 0, 0, 80), width=3)
+                image_pil = pilot
+            else:
+                try:
+                    episode, sid_str = shot_pick.split("::", 1)
+                    shot_id = int(sid_str)
+                except Exception:
+                    raise ValueError(f"bad shot_pick: {shot_pick}")
+                script_p = ROOT / "projects" / project / "scripts" / f"script_{episode}.json"
+                if not script_p.exists():
+                    raise ValueError(f"script missing: {script_p}")
+                script = json.loads(script_p.read_text())
+                shot_data = next(
+                    (s for s in script.get("shots", [])
+                     if (s.get("id") or s.get("shot_id")) == shot_id), None
+                )
+                if not shot_data:
+                    raise ValueError(f"shot {shot_id} not found")
+                from shared.subtitle_normalize import clean_subtitle
+                preview_text = clean_subtitle(
+                    shot_data.get("text_display") or shot_data.get("text") or ""
+                )
+
+                # Resolve the image source for this shot, in priority order :
+                #   1. `tracking.selected_image_file` (user-confirmed pick)
+                #   2. top stock candidate (channel I or S) from
+                #      `stock_matches.json` — gives a meaningful preview even
+                #      when the shot hasn't been validated yet
+                #   3. pilot frame (visual placeholder)
+                candidate_paths: list[str] = []
+
+                from shared.tracking import get_line_data, load_tracking
+                tracking = load_tracking(project)
+                line = get_line_data(tracking, episode, shot_id - 1)
+                sel_file = line.get("selected_image_file")
+                if sel_file:
+                    candidate_paths.append(sel_file)
+
+                # Look up top stock candidate from stock_matches.json
+                stock_p = ROOT / "projects" / project / "segments" / episode / "stock_matches.json"
+                if stock_p.exists():
+                    try:
+                        sm = json.loads(stock_p.read_text())
+                        shot_match = sm.get("shots", {}).get(str(shot_id), {})
+                        # Prefer S (illustrations) for cohabit layouts ; I as fallback
+                        for ch in ("S", "I", "P"):
+                            for c in (shot_match.get(ch) or [])[:3]:
+                                lp = c.get("local_path")
+                                if lp:
+                                    candidate_paths.append(lp)
+                    except Exception:
+                        pass
+
+                # Try each candidate path in order
+                for lp in candidate_paths:
+                    p = ROOT / lp
+                    if not p.exists():
+                        continue
+                    try:
+                        if p.suffix.lower() == ".svg":
+                            import cairosvg
+                            png_p = cache_dir / f"cal_src_{abs(hash(str(p))) % 10**8}.png"
+                            cairosvg.svg2png(url=str(p), write_to=str(png_p),
+                                             output_width=1200, output_height=1200)
+                            image_pil = _Image.open(str(png_p))
+                        else:
+                            image_pil = _Image.open(str(p))
+                        # Preserve alpha if present
+                        if "A" in image_pil.mode or image_pil.mode == "P":
+                            image_pil = image_pil.convert("RGBA")
+                        break  # got a usable image
+                    except Exception:
+                        image_pil = None
+                        continue
+
+                if image_pil is None:
+                    # Final fallback : pilot frame
+                    pilot = _Image.new("RGBA", (1200, 1200), (0, 0, 0, 0))
+                    d = _ImageDraw.Draw(pilot)
+                    d.rectangle([(8, 8), (1191, 1191)], outline=(0, 0, 0, 255), width=8)
+                    image_pil = pilot
+
+            # Apply highlight_density override on text
+            density = str(params.get("highlight_density", "auto"))
+            if density == "none":
+                preview_text = preview_text.replace("**", "")
+
+            # Resolve layout — whitelist; unknown → text_below.
+            layout = str(params.get("layout", "text_below"))
+            if layout not in {
+                "text_below", "image_below", "text_right", "text_left",
+                "full_image", "text_overlay_bottom", "text_overlay_top"
+            }:
+                layout = "text_below"
+
+            # Sanity-cast numeric params
+            def _f(k, default):
+                try:
+                    return float(params.get(k, default))
+                except Exception:
+                    return default
+            def _i(k, default):
+                try:
+                    return int(float(params.get(k, default)))
+                except Exception:
+                    return default
+
+            spec = SceneSpec(
+                text=preview_text,
+                image_path=None,  # we pass cached_image directly
+                layout=layout,
+                duration_s=3.0,
+                fps=30,
+                bg_color=str(params.get("bg_color", "#FFFFFF")),
+                text_color=str(params.get("text_color", "#0F0F0F")),
+                accent_color=str(params.get("accent_color", "#FF6A00")),
+                enter_transition="fade_slide_up",
+                exit_transition="fade_slide_up",
+                enter_duration_s=_f("enter_duration_s", 0.50),
+                exit_duration_s=_f("exit_duration_s", 0.35),
+                image_enter_offset_s=_f("image_enter_offset_s", 0.0),
+                text_enter_offset_s=_f("text_enter_offset_s", 0.10),
+                slide_distance_px=_i("slide_distance_px", 80),
+                text_padding_px=_i("text_padding_px", 32),
+                text_max_lines=_i("text_max_lines", 4),
+            )
+
+            # image_size_pct is passed directly to SceneSpec — the renderer
+            # resizes the *image slot* in `_layout_slots()` (text slot then
+            # shrinks/grows automatically to fill leftover space). No image
+            # padding hack needed any more.
+            scale_pct = _f("image_scale_pct", 100)
+            spec.image_size_pct = max(60.0, min(150.0, float(scale_pct)))
+
+            # Patch spec.image_path so _render_frame's existence-check passes
+            # — we feed the actual data via cached_image so the path is unused
+            # past that guard. Use a sentinel that exists.
+            spec.image_path = str(ROOT / "shared" / "scene_renderer.py")
+
+            plan = _build_timing_plan(spec)
+            enter_end = max(spec.image_enter_offset_s, spec.text_enter_offset_s) + spec.enter_duration_s
+            settled_t = enter_end + 0.10
+            settled_frame_idx = int(settled_t * spec.fps)
+
+            img = _render_frame(spec, settled_frame_idx, plan=plan, cached_image=image_pil)
+            preview_png = cache_dir / f"calibrate_{project}.png"
+            img.save(preview_png, "PNG", optimize=False)
+
+            payload = preview_png.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+        except Exception as e:
+            import traceback as _tb
+            self.send_response(400)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps({"ok": False, "error": str(e),
+                                          "trace": _tb.format_exc()[-500:]}).encode())
+
     def _send_html(self, html):
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -4783,7 +5264,12 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
 
-    server = HTTPServer(("127.0.0.1", args.port), ViewerHandler)
+    # ThreadingHTTPServer (Python 3.7+) handles each request on a worker
+    # thread so scene-renders + thumb fetches + audio Range requests don't
+    # queue serially. Without this, rapid Q/D nav stacks 5-10 preview
+    # renders behind a single render → 5-15 s of perceived lag.
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), ViewerHandler)
+    server.daemon_threads = True  # don't block on worker threads at shutdown
     print(f"Storyboard Viewer: http://localhost:{args.port}")
     print(
         f"Projects: {', '.join(p.name for p in PROJECTS_DIR.iterdir() if p.is_dir() and (p / 'config.json').exists())}"

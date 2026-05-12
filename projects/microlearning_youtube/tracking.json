@@ -1,6 +1,6 @@
 {
   "project_id": "microlearning_youtube",
-  "last_updated": "2026-04-24T22:32:19.437135",
+  "last_updated": "2026-05-12T02:41:20.451938",
   "voices": {},
   "episodes": {
     "v03_anxiete": {
@@ -324,7 +324,6 @@
           "verdict_A_image_version": "s42",
           "verdict_A_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_24_flux_s42.png",
           "selected_image_version": "s42",
-          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_24_flux_s42.png",
           "zoom_A_image": 1.3
         },
         "4": {
@@ -333,9 +332,12 @@
           "selected_image": "F"
         },
         "9": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:00:01.942644",
-          "selected_image": "F"
+          "selected_image": "E",
+          "displayed_shot": 10,
+          "verdict_E_image": "approved",
+          "verdict_E_image_timestamp": "2026-05-10T22:30:05.225919"
         },
         "12": {
           "verdict_F_image": "approved",
@@ -919,7 +921,14 @@
         "129": {
           "verdict_F_image": "approved",
           "verdict_F_image_timestamp": "2026-04-07T22:49:29.851252",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 130,
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_130_word_R_CAP.png",
+          "verdict_W_image": "approved",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_130_word_R_CAP.png",
+          "verdict_W_image_version": "v1",
+          "verdict_W_image_timestamp": "2026-05-11T11:34:07.000000"
         },
         "130": {
           "verdict_F_image": "rejected",
@@ -1020,12 +1029,10 @@
         "0": {
           "verdict_A_image": null,
           "verdict_A_image_timestamp": "2026-04-06T04:36:53.340179",
-          "selected_image": "F",
           "zoom_B_image": 1.2,
           "verdict_B_image_version": "",
           "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_01_flux_B.png",
           "selected_image_version": "v2",
-          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_01_flux_C.png",
           "verdict_C_image_version": "v2",
           "verdict_C_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_01_flux_C.png",
           "zoom_C_image": 1.15,
@@ -1035,8 +1042,9 @@
           "verdict_D_image_timestamp": "2026-04-07T16:23:09.545477",
           "verdict_C_image": null,
           "verdict_C_image_timestamp": "2026-04-07T14:56:16.020809",
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T18:17:29.629164"
+          "verdict_F_image": null,
+          "verdict_F_image_timestamp": "2026-04-13T18:17:29.629164",
+          "displayed_shot": 1
         },
         "1": {
           "selected_image": "F",
@@ -1069,9 +1077,13 @@
           "verdict_D_image_timestamp": "2026-04-22T22:59:39.710317",
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-22T22:59:39.713709",
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-23T01:32:13.242678",
-          "selected_image": "E"
+          "selected_image": "W",
+          "selected_image_version": "v2",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_04_word_PAS_ENVIE.png",
+          "verdict_W_image": "approved",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_04_word_PAS_ENVIE.png",
+          "verdict_W_image_version": "v2",
+          "verdict_W_image_timestamp": "2026-05-10T22:30:24.838484"
         },
         "4": {
           "displayed_shot": 5,
@@ -1081,15 +1093,19 @@
           "verdict_C_image_timestamp": "2026-04-22T22:59:38.042772",
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-22T22:59:38.048386",
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:16:36.648491",
-          "selected_image": "F"
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-12T02:41:10.260472",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Motivation.svg",
+          "verdict_G_image_source": "manypixels-monochrome",
+          "verdict_G_image_asset_id": 276888,
+          "verdict_G_image_license": "MIT"
         },
         "5": {
           "displayed_shot": 6,
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-22T23:00:09.263582",
-          "selected_image": "F"
+          "verdict_F_image": null,
+          "verdict_F_image_timestamp": "2026-04-22T23:00:09.263582"
         },
         "6": {
           "displayed_shot": 7,
@@ -1109,23 +1125,13 @@
           "displayed_shot": 8,
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-22T23:05:25.134398",
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-23T01:16:52.321045",
-          "selected_image": "F"
+          "verdict_F_image": null,
+          "verdict_F_image_timestamp": "2026-05-10T22:21:46.181623"
         },
         "8": {
           "displayed_shot": 9,
-          "verdict_A_image": "rejected",
-          "verdict_A_image_timestamp": "2026-04-22T23:00:34.221716",
-          "verdict_B_image": "rejected",
-          "verdict_B_image_timestamp": "2026-04-22T23:00:34.225626",
-          "verdict_C_image": "rejected",
-          "verdict_C_image_timestamp": "2026-04-22T23:00:34.231484",
-          "verdict_D_image": "rejected",
-          "verdict_D_image_timestamp": "2026-04-22T23:00:34.235231",
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-23T01:16:55.126849",
-          "selected_image": "F"
+          "selected_image": "F",
+          "verdict_F_image_notes": "haltère hallucinée"
         },
         "9": {
           "verdict_B_image": "rejected",
@@ -1191,14 +1197,21 @@
           "verdict_F_image_timestamp": "2026-04-13T18:18:15.799645"
         },
         "14": {
-          "selected_image": "F",
+          "selected_image": "W",
           "zoom_A_image": 1.3,
           "verdict_A_image": null,
           "verdict_A_image_timestamp": "2026-04-06T23:37:15.631618",
           "verdict_D_image": null,
           "verdict_D_image_timestamp": "2026-04-07T15:41:17.440962",
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T18:18:21.079443"
+          "verdict_F_image": null,
+          "verdict_F_image_timestamp": "2026-04-13T18:18:21.079443",
+          "displayed_shot": 15,
+          "selected_image_version": "v2",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_15_word_DOPAMINE.png",
+          "verdict_W_image": "approved",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_15_word_DOPAMINE.png",
+          "verdict_W_image_version": "v2",
+          "verdict_W_image_timestamp": "2026-05-10T22:30:46.888696"
         },
         "15": {
           "verdict_B_image": null,
@@ -1223,9 +1236,16 @@
         "16": {
           "verdict_D_image": null,
           "verdict_D_image_timestamp": "2026-04-07T15:42:00.452427",
-          "selected_image": "F",
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T18:18:25.067010"
+          "selected_image": "W",
+          "verdict_F_image": null,
+          "verdict_F_image_timestamp": "2026-04-13T18:18:25.067010",
+          "displayed_shot": 17,
+          "selected_image_version": "v2",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_17_word_NEUROSCIENCES.png",
+          "verdict_W_image": "approved",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_17_word_NEUROSCIENCES.png",
+          "verdict_W_image_version": "v2",
+          "verdict_W_image_timestamp": "2026-05-10T22:30:48.910019"
         },
         "17": {
           "selected_image": "F",
@@ -1353,7 +1373,7 @@
           "verdict_F_image_timestamp": "2026-04-13T18:19:15.905549"
         },
         "27": {
-          "selected_image": "F",
+          "selected_image": "E",
           "zoom_B_image": 1.15,
           "verdict_B_image": null,
           "verdict_B_image_timestamp": "2026-04-06T23:37:29.202198",
@@ -1362,8 +1382,11 @@
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-07T18:38:39.581578",
           "verdict_D_image_notes": "Hallucination, deux pouces",
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T18:19:30.497602"
+          "verdict_F_image": null,
+          "verdict_F_image_timestamp": "2026-04-13T18:19:30.497602",
+          "displayed_shot": 28,
+          "verdict_E_image": "approved",
+          "verdict_E_image_timestamp": "2026-05-10T22:31:36.228938"
         },
         "28": {
           "verdict_D_image": null,
@@ -1489,22 +1512,19 @@
           "verdict_A_image_timestamp": "2026-04-06T21:31:26.135228",
           "verdict_B_image": null,
           "verdict_B_image_timestamp": "2026-04-07T17:00:13.591789",
-          "selected_image": "F",
           "verdict_B_image_version": "v3",
           "verdict_B_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_34_flux_B.png",
           "selected_image_version": "v3",
-          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_34_flux_B.png",
           "zoom_B_image": 1.05,
           "displayed_shot": 39,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-22T23:01:39.995071"
         },
         "39": {
           "verdict_D_image": null,
           "verdict_D_image_timestamp": "2026-04-07T16:56:26.362459",
-          "selected_image": "F",
           "displayed_shot": 40,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-22T23:01:56.645414"
         },
         "40": {
@@ -1571,17 +1591,34 @@
           "selected_image": "F"
         },
         "50": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:32:33.787891",
           "displayed_shot": 51,
           "verdict_E_image": "rejected",
           "verdict_E_image_timestamp": "2026-04-22T23:02:15.691276",
-          "selected_image": "F"
+          "selected_image": "S",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-12T02:40:35.732318",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Time.svg",
+          "selected_image_source": "manypixels-monochrome",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Time.svg",
+          "verdict_S_image_source": "manypixels-monochrome",
+          "verdict_S_image_asset_id": 276511,
+          "verdict_S_image_license": "MIT"
         },
         "51": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T19:22:05.746999",
-          "selected_image": "F"
+          "selected_image": "S",
+          "displayed_shot": 52,
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-12T02:40:38.645648",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Calendar.svg",
+          "selected_image_source": "manypixels-monochrome",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Calendar.svg",
+          "verdict_S_image_source": "manypixels-monochrome",
+          "verdict_S_image_asset_id": 277039,
+          "verdict_S_image_license": "MIT"
         },
         "52": {
           "verdict_F_image": "approved",
@@ -1589,9 +1626,18 @@
           "selected_image": "F"
         },
         "53": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T19:22:09.189023",
-          "selected_image": "F"
+          "selected_image": "S",
+          "displayed_shot": 54,
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-12T02:40:55.144201",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "verdict_S_image_source": "storyset-pana",
+          "verdict_S_image_asset_id": 173488,
+          "verdict_S_image_license": "Freepik-Free"
         },
         "54": {
           "verdict_F_image": "approved",
@@ -1604,9 +1650,14 @@
           "selected_image": "F"
         },
         "56": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T19:22:20.131794",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 57,
+          "verdict_E_image": null,
+          "verdict_E_image_timestamp": "2026-05-10T22:31:48.030565",
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-11T01:34:21.704127"
         },
         "57": {
           "verdict_F_image": "approved",
@@ -1634,8 +1685,20 @@
         },
         "61": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T19:54:45.642687",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-11T20:14:34.106706",
+          "selected_image": "F",
+          "displayed_shot": 62,
+          "verdict_S_image": null,
+          "verdict_S_image_timestamp": "2026-05-11T20:14:13.706273",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_62_flux_F.png",
+          "selected_image_source": "legacy-F",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/share.svg",
+          "verdict_S_image_source": "undraw",
+          "verdict_S_image_asset_id": 16235,
+          "verdict_S_image_license": "MIT",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_62_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "62": {
           "verdict_F_image": "approved",
@@ -1703,16 +1766,26 @@
         },
         "73": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T19:55:52.018737",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-11T20:14:42.948928",
+          "selected_image": "F",
+          "displayed_shot": 74,
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_62_flux_F.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_62_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "74": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-13T19:56:02.972947",
           "displayed_shot": 75,
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-22T23:03:22.078487",
-          "selected_image": "E"
+          "selected_image": "W",
+          "selected_image_version": "v2",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_75_word_PI_GE.png",
+          "verdict_W_image": "approved",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_75_word_PI_GE.png",
+          "verdict_W_image_version": "v2",
+          "verdict_W_image_timestamp": "2026-05-10T22:30:35.307730"
         },
         "75": {
           "verdict_F_image": "approved",
@@ -1835,9 +1908,14 @@
           "selected_image": "F"
         },
         "96": {
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T19:57:18.794889",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 97,
+          "selected_image_version": "v2",
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_97_word_R_CAP.png",
+          "verdict_W_image": "approved",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_97_word_R_CAP.png",
+          "verdict_W_image_version": "v2",
+          "verdict_W_image_timestamp": "2026-05-10T22:33:19.149375"
         },
         "97": {
           "verdict_F_image": "rejected",
@@ -1849,13 +1927,12 @@
         },
         "98": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T19:57:24.639533",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-04-13T19:57:24.639533"
         },
         "99": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T19:57:28.532136",
-          "selected_image": "F"
+          "displayed_shot": 100
         },
         "100": {
           "verdict_F_image": "approved",
@@ -1888,9 +1965,9 @@
           "selected_image": "F"
         },
         "105": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T17:27:38.448247",
-          "selected_image": "F"
+          "displayed_shot": 106
         },
         "106": {
           "verdict_F_image": "approved",
@@ -1899,8 +1976,14 @@
         },
         "107": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T17:27:33.021848",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-11T17:45:14.923855",
+          "selected_image": "F",
+          "displayed_shot": 108,
+          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_108_flux_F.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_108_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "108": {
           "verdict_F_image": "approved",
@@ -2530,7 +2613,14 @@
         "101": {
           "verdict_F_image": "approved",
           "verdict_F_image_timestamp": "2026-04-08T01:05:02.178101",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 102,
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_102_word_R_CAP.png",
+          "verdict_W_image": "approved",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_102_word_R_CAP.png",
+          "verdict_W_image_version": "v1",
+          "verdict_W_image_timestamp": "2026-05-11T11:34:07.000000"
         },
         "100": {
           "verdict_F_image": "approved",
@@ -2582,8 +2672,6 @@
           "verdict_F_image_timestamp": "2026-04-13T16:39:48.949097"
         },
         "83": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T15:06:25.124544",
           "verdict_F_image_notes": "texte halluciné"
         },
         "0": {
@@ -2604,8 +2692,14 @@
           "verdict_F_image_notes": "texte halluciné",
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-13T16:43:32.003640",
-          "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-14T02:01:26.380561"
+          "displayed_shot": 4,
+          "selected_image": "W",
+          "selected_image_version": "v2",
+          "selected_image_file": "projects/microlearning_youtube/segments/v05_procrastination/shot_04_word_TU_LE_SAIS.png",
+          "verdict_W_image": "approved",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v05_procrastination/shot_04_word_TU_LE_SAIS.png",
+          "verdict_W_image_version": "v2",
+          "verdict_W_image_timestamp": "2026-05-10T19:20:56.452001"
         },
         "4": {
           "verdict_F_image": "approved",
@@ -2613,14 +2707,15 @@
           "selected_image": "F"
         },
         "2": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T16:37:34.876235",
+          "verdict_F_image": "approved",
+          "verdict_F_image_timestamp": "2026-05-10T19:20:31.059015",
           "verdict_F_image_notes": "horloge hallucinée, ordinateur dans la mauvaise position",
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-13T16:43:33.275661",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-14T02:01:16.173201",
-          "selected_image": "E"
+          "selected_image": "F",
+          "displayed_shot": 3
         },
         "8": {
           "verdict_F_image": "approved",
@@ -2751,7 +2846,14 @@
         "110": {
           "verdict_F_image": "approved",
           "verdict_F_image_timestamp": "2026-04-13T16:47:51.743804",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 111,
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v05_procrastination/shot_111_word_R_CAP.png",
+          "verdict_W_image": "approved",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v05_procrastination/shot_111_word_R_CAP.png",
+          "verdict_W_image_version": "v1",
+          "verdict_W_image_timestamp": "2026-05-11T11:34:07.000000"
         },
         "113": {
           "verdict_F_image": "approved",
@@ -2903,10 +3005,7 @@
           "verdict_F_image_timestamp": "2026-04-13T18:32:22.374841",
           "selected_image": "F"
         },
-        "40": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T18:32:25.934900"
-        },
+        "40": {},
         "41": {
           "verdict_F_image": "approved",
           "verdict_F_image_timestamp": "2026-04-13T18:32:29.829279",
@@ -2932,11 +3031,7 @@
           "selected_image": "E"
         },
         "46": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-23T01:56:32.218958",
-          "displayed_shot": 47,
-          "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-23T01:56:32.197478"
+          "displayed_shot": 47
         },
         "47": {
           "verdict_F_image": "rejected",
@@ -2952,11 +3047,7 @@
           "selected_image": "F"
         },
         "49": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-23T01:56:41.853223",
-          "displayed_shot": 50,
-          "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-23T01:56:41.838803"
+          "displayed_shot": 50
         },
         "50": {
           "verdict_F_image": "approved",
@@ -3083,10 +3174,7 @@
           "verdict_F_image_timestamp": "2026-04-13T18:48:39.829265",
           "selected_image": "F"
         },
-        "78": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T18:48:47.878901"
-        },
+        "78": {},
         "81": {
           "verdict_F_image": "approved",
           "verdict_F_image_timestamp": "2026-04-13T18:49:03.404802",
@@ -3147,10 +3235,7 @@
           "verdict_F_image_timestamp": "2026-04-13T18:50:22.186569",
           "selected_image": "F"
         },
-        "97": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T18:50:30.209338"
-        },
+        "97": {},
         "96": {
           "verdict_F_image": "approved",
           "verdict_F_image_timestamp": "2026-04-13T18:50:39.331491",
@@ -3181,14 +3266,8 @@
           "verdict_F_image_timestamp": "2026-04-13T18:51:02.049761",
           "selected_image": "F"
         },
-        "90": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T18:51:05.665058"
-        },
-        "89": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T18:51:07.724535"
-        },
+        "90": {},
+        "89": {},
         "70": {
           "displayed_shot": 71,
           "verdict_F_image": "approved",
@@ -3240,9 +3319,16 @@
           "selected_image": "F"
         },
         "5": {
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T18:35:04.278051",
-          "selected_image": "F"
+          "verdict_F_image": null,
+          "verdict_F_image_timestamp": "2026-05-10T23:48:43.163124",
+          "selected_image": "W",
+          "displayed_shot": 6,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-10T23:48:47.555195",
+          "verdict_W_image_version": "v1",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_06_word_PUIS_S.png",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_06_word_PUIS_S.png"
         },
         "6": {
           "verdict_F_image": "approved",
@@ -3293,10 +3379,11 @@
         },
         "15": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T21:18:04.545195",
+          "verdict_F_image_timestamp": "2026-05-10T23:49:03.348922",
           "verdict_E_image": null,
-          "verdict_E_image_timestamp": "2026-04-13T21:18:04.529703",
-          "selected_image": "F"
+          "verdict_E_image_timestamp": "2026-05-10T23:48:59.827291",
+          "selected_image": "F",
+          "displayed_shot": 16
         },
         "16": {
           "verdict_F_image": "approved",
@@ -3349,9 +3436,16 @@
           "selected_image": "F"
         },
         "26": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:16.893313",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 27,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-10T23:49:34.205673",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_27_word_AD_NOSINE.png",
+          "verdict_W_image_version": "AD_NOSINE",
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_27_word_AD_NOSINE.png",
+          "selected_image_version": "AD_NOSINE"
         },
         "27": {
           "verdict_F_image": "approved",
@@ -3449,11 +3543,7 @@
           "selected_image": "F"
         },
         "49": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-24T22:28:18.679810",
           "displayed_shot": 50,
-          "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-24T22:28:18.666715",
           "selected_image": "F",
           "zoom_F_image": 1.3
         },
@@ -3517,9 +3607,15 @@
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-24T22:28:19.314728",
           "displayed_shot": 58,
-          "selected_image": "F",
+          "selected_image": "W",
           "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-24T22:28:19.308437"
+          "verdict_E_image_timestamp": "2026-04-24T22:28:19.308437",
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-10T23:50:47.983171",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_58_word_VEIL_-_ENDORS_TON_CYCLE.png",
+          "verdict_W_image_version": "VEIL_-_ENDORS_TON_CYCLE",
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_58_word_VEIL_-_ENDORS_TON_CYCLE.png",
+          "selected_image_version": "VEIL_-_ENDORS_TON_CYCLE"
         },
         "60": {
           "verdict_F_image": "approved",
@@ -3561,7 +3657,14 @@
           "verdict_F_image_timestamp": "2026-04-24T22:27:23.543265",
           "displayed_shot": 67,
           "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-24T22:27:23.531583"
+          "verdict_E_image_timestamp": "2026-04-24T22:27:23.531583",
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-10T23:51:36.457304",
+          "selected_image": "W",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_67_word_BONNE_TEMP_RATURE.png",
+          "verdict_W_image_version": "BONNE_TEMP_RATURE",
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_67_word_BONNE_TEMP_RATURE.png",
+          "selected_image_version": "BONNE_TEMP_RATURE"
         },
         "68": {
           "verdict_F_image": "approved",
@@ -3586,7 +3689,14 @@
           "verdict_F_image_timestamp": "2026-04-24T22:28:13.569633",
           "displayed_shot": 75,
           "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-24T22:28:13.556283"
+          "verdict_E_image_timestamp": "2026-04-24T22:28:13.556283",
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-10T23:51:53.885887",
+          "selected_image": "W",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_75_word_36.png",
+          "verdict_W_image_version": "36",
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_75_word_36.png",
+          "selected_image_version": "36"
         },
         "75": {
           "verdict_F_image": "approved",
@@ -3599,19 +3709,11 @@
           "selected_image": "F"
         },
         "81": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-24T22:28:01.971163",
-          "displayed_shot": 82,
-          "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-24T22:28:01.967453"
+          "displayed_shot": 82
         },
         "80": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-24T22:28:09.295139",
           "displayed_shot": 81,
-          "selected_image": "F",
-          "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-24T22:28:09.284388"
+          "selected_image": "F"
         },
         "83": {
           "verdict_F_image": "approved",
@@ -3729,11 +3831,7 @@
         },
         "77": {
           "displayed_shot": 78,
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-24T22:28:01.955322",
-          "selected_image": "E",
-          "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-24T22:28:01.944161"
+          "selected_image": "E"
         },
         "78": {
           "displayed_shot": 79,
@@ -3749,11 +3847,7 @@
         },
         "82": {
           "displayed_shot": 83,
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-24T22:28:01.963764",
-          "selected_image": "F",
-          "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-24T22:28:01.960009"
+          "selected_image": "F"
         },
         "84": {
           "displayed_shot": 85,
@@ -3858,9 +3952,7 @@
           "selected_image": "E"
         },
         "115": {
-          "displayed_shot": 116,
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-23T01:51:28.738786"
+          "displayed_shot": 116
         },
         "116": {
           "displayed_shot": 117,
@@ -3872,7 +3964,13 @@
           "displayed_shot": 118,
           "verdict_F_image": "approved",
           "verdict_F_image_timestamp": "2026-04-23T01:51:41.207020",
-          "selected_image": "F"
+          "selected_image": "W",
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_118_word_R_CAP.png",
+          "verdict_W_image": "approved",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_118_word_R_CAP.png",
+          "verdict_W_image_version": "v1",
+          "verdict_W_image_timestamp": "2026-05-11T11:34:07.000000"
         },
         "118": {
           "displayed_shot": 119,
@@ -4603,7 +4701,14 @@
         "118": {
           "verdict_F_image": "approved",
           "verdict_F_image_timestamp": "2026-04-13T14:49:32.091423",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 119,
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_119_word_R_CAP.png",
+          "verdict_W_image": "approved",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_119_word_R_CAP.png",
+          "verdict_W_image_version": "v1",
+          "verdict_W_image_timestamp": "2026-05-11T11:34:07.000000"
         },
         "120": {
           "verdict_F_image": "approved",
@@ -4670,6 +4775,128 @@
           "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-24T22:14:19.523041",
           "selected_image": "F"
+        }
+      },
+      "global_status": "in_progress"
+    },
+    "v08_charisme": {
+      "title": "",
+      "lines": {
+        "129": {
+          "displayed_shot": 130,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-11T00:03:25.002343",
+          "selected_image": "W",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_130_word_80_-_20.png",
+          "verdict_W_image_version": "80_-_20",
+          "selected_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_130_word_80_-_20.png",
+          "selected_image_version": "80_-_20"
+        },
+        "113": {
+          "displayed_shot": 114,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-11T00:04:39.015676",
+          "selected_image": "W",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_114_word_1994.png",
+          "verdict_W_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_114_word_1994.png",
+          "selected_image_version": "v1"
+        },
+        "104": {
+          "displayed_shot": 105,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-11T00:05:28.860699",
+          "selected_image": "W",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_105_word_CONFIANCE.png",
+          "verdict_W_image_version": "CONFIANCE",
+          "selected_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_105_word_CONFIANCE.png",
+          "selected_image_version": "CONFIANCE"
+        },
+        "77": {
+          "displayed_shot": 78,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-11T00:06:31.768979",
+          "selected_image": "W",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_78_word_MIROIR.png",
+          "verdict_W_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_78_word_MIROIR.png",
+          "selected_image_version": "v1"
+        },
+        "48": {
+          "displayed_shot": 49,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-11T00:07:20.411950",
+          "selected_image": "W",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_49_word_SILENCE.png",
+          "verdict_W_image_version": "SILENCE",
+          "selected_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_49_word_SILENCE.png",
+          "selected_image_version": "SILENCE"
+        },
+        "35": {
+          "displayed_shot": 36,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-11T00:08:11.815532",
+          "selected_image": "W",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_36_word_HACK.png",
+          "verdict_W_image_version": "HACK",
+          "selected_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_36_word_HACK.png",
+          "selected_image_version": "HACK"
+        },
+        "41": {
+          "displayed_shot": 42,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-11T00:08:59.131332",
+          "selected_image": "W",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_42_word_COMP_TENT.png",
+          "verdict_W_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_42_word_COMP_TENT.png",
+          "selected_image_version": "v1"
+        },
+        "20": {
+          "displayed_shot": 21,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-11T00:10:22.112237",
+          "selected_image": "W",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_21_word_LUI-M_ME.png",
+          "verdict_W_image_version": "LUI-M_ME",
+          "selected_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_21_word_LUI-M_ME.png",
+          "selected_image_version": "LUI-M_ME"
+        },
+        "32": {
+          "displayed_shot": 33,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-11T00:11:02.043797",
+          "selected_image": "W",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_33_word_SON_CERVEAU_D_CIDE.png",
+          "verdict_W_image_version": "SON_CERVEAU_D_CIDE",
+          "selected_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_33_word_SON_CERVEAU_D_CIDE.png",
+          "selected_image_version": "SON_CERVEAU_D_CIDE"
+        },
+        "61": {
+          "displayed_shot": 62,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-11T00:11:29.698461",
+          "selected_image": "W",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_62_word_MARYLAND.png",
+          "verdict_W_image_version": "MARYLAND",
+          "selected_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_62_word_MARYLAND.png",
+          "selected_image_version": "MARYLAND"
+        },
+        "126": {
+          "selected_image": "W",
+          "displayed_shot": 127,
+          "selected_image_version": "v1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_127_word_R_CAP.png",
+          "verdict_W_image": "approved",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v08_charisme/shot_127_word_R_CAP.png",
+          "verdict_W_image_version": "v1",
+          "verdict_W_image_timestamp": "2026-05-11T11:34:07.000000"
+        },
+        "0": {
+          "displayed_shot": 1
+        },
+        "30": {
+          "displayed_shot": 31
         }
       },
       "global_status": "in_progress"
@@ -5240,6 +5467,20 @@
       "date": "2026-04-22",
       "action": "v02_dopamine tracking resync after hook rework",
       "notes": "Shifted old sids 5..104 → new sids 10..109; new sids 3..9 pending; old sids 3,4 verdicts archived."
+    },
+    {
+      "timestamp": "2026-05-11T11:34:07",
+      "action": "propagate_recap_word_image",
+      "episodes": [
+        "v03_anxiete",
+        "v04_confiance",
+        "v05_procrastination",
+        "v06_sommeil",
+        "v07_memoire",
+        "v08_charisme"
+      ],
+      "source": "v02_dopamine/shot_97_word_R_CAP.png"
     }
-  ]
+  ],
+  "_last_resync": "2026-05-11T00:02:26"
 }

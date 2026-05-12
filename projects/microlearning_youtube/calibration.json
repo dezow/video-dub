@@ -1,0 +1,15 @@
+{
+  "image_scale_pct": 120,
+  "image_enter_offset_s": 0,
+  "layout": "text_below",
+  "text_padding_px": 32,
+  "text_max_lines": 4,
+  "text_enter_offset_s": 0.1,
+  "highlight_density": "auto",
+  "enter_duration_s": 0.5,
+  "exit_duration_s": 0.35,
+  "slide_distance_px": 80,
+  "accent_color": "#ff6a00",
+  "text_color": "#0f0f0f",
+  "bg_color": "#ffffff"
+}

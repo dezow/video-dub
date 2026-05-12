@@ -207,6 +207,19 @@ body.has-free-sidebar { margin-right: calc(50vw + 10px); }
 .variant-card video { width: 100%; display: block; }
 .variant-no-asset { width: 100%; height: 100px; background: #21262d; display: flex; align-items: center; justify-content: center; color: #484f58; font-size: 1.2em; font-weight: 700; }
 
+/* ── Stock channels (G=Drawings, H=Pictogrammes, I=Emojis) ─────────────
+   Visual contract : same card chrome as A-F so the grid stays uniform,
+   but a subtle inner ring marks them as "stock" (not Klein/Flux-generated)
+   plus rank/score badges and the source label below the image. */
+.variant-card.stock-channel { background: #0a1622; border-color: rgba(88,166,255,0.25); }
+.variant-card.stock-channel .variant-label { color: #58a6ff; }
+.variant-card.stock-channel img { background: #fff; }
+.variant-card.stock-channel.stock-empty { background: #1a1a1a; opacity: 0.4; }
+.stock-rank-badge { position: absolute; top: 6px; right: 6px; background: rgba(88,166,255,0.85); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; z-index: 3; pointer-events: none; }
+.stock-score-badge { position: absolute; top: 6px; right: 60px; background: rgba(0,0,0,0.75); color: #ffd76a; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; z-index: 3; pointer-events: none; font-family: monospace; }
+.stock-source-label { font-size: 10px; color: #888; padding: 3px 6px; background: #0d1117; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.variant-card.stock-channel .stock-img { cursor: ns-resize; }   /* hint that wheel scroll cycles */
+
 /* ── Episode mode: wider cards, 9:16 aspect ────────────── */
 .episode-card { width: auto; flex: 1; max-width: 33%; }
 .episode-card img, .episode-card video { aspect-ratio: 9/16; object-fit: cover; }

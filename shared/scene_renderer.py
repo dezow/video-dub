@@ -150,6 +150,13 @@ class SceneSpec:
     word_image_bg_fade_s: float = 0.30  # fast bg fade-in for the orange rect
     word_image_text_offset_s: float = 0.18  # text appears AFTER bg is mostly there
 
+    # Layout calibration : scales the image slot around its centre by this
+    # multiplier (100 = default). The text slot is recomputed to fit the
+    # remaining space (vertical layouts: text takes leftover height ;
+    # horizontal layouts: text takes leftover width). No effect on layouts
+    # where image is full-bleed (full_image, text_overlay_*).
+    image_size_pct: float = 100.0
+
     @property
     def n_frames(self) -> int:
         return max(1, int(round(self.duration_s * self.fps)))
@@ -158,33 +165,22 @@ class SceneSpec:
 # ── Layout slots ─────────────────────────────────────────────────────────────
 
 
-def _layout_slots(layout: str, size: tuple[int, int]) -> dict:
+_GAP_BETWEEN_SLOTS_PX = 24  # vertical/horizontal gap when image grows into text zone
+
+
+def _layout_slots(layout: str, size: tuple[int, int],
+                  image_size_pct: float = 100.0) -> dict:
     """Return {'image': (x,y,w,h), 'text': (x,y,w,h)} for the given layout.
 
     Coordinates are clamped to a 5% safe-area inset on each side. Some
     layouts (full_image / text_overlay_*) place layers full-bleed.
+
+    When `image_size_pct != 100`, the image slot is scaled around its centre
+    by that factor and the text slot is recomputed from the remaining space
+    (text never overlaps the image). For full_image / text_overlay_* the
+    parameter is ignored (image is full-bleed by design).
     """
     W, H = size
-    if layout == "text_below":
-        return {
-            "image": (int(W * 0.10), int(H * 0.06), int(W * 0.80), int(H * 0.56)),
-            "text":  (int(W * 0.08), int(H * 0.66), int(W * 0.84), int(H * 0.28)),
-        }
-    if layout == "image_below":
-        return {
-            "text":  (int(W * 0.08), int(H * 0.06), int(W * 0.84), int(H * 0.28)),
-            "image": (int(W * 0.10), int(H * 0.38), int(W * 0.80), int(H * 0.56)),
-        }
-    if layout == "text_right":
-        return {
-            "image": (int(W * 0.05), int(H * 0.10), int(W * 0.45), int(H * 0.80)),
-            "text":  (int(W * 0.55), int(H * 0.20), int(W * 0.40), int(H * 0.60)),
-        }
-    if layout == "text_left":
-        return {
-            "text":  (int(W * 0.05), int(H * 0.20), int(W * 0.40), int(H * 0.60)),
-            "image": (int(W * 0.50), int(H * 0.10), int(W * 0.45), int(H * 0.80)),
-        }
     if layout == "full_image":
         return {
             "image": (int(W * 0.04), int(H * 0.04), int(W * 0.92), int(H * 0.92)),
@@ -199,7 +195,99 @@ def _layout_slots(layout: str, size: tuple[int, int]) -> dict:
             "image": (0, 0, W, H),
             "text":  (int(W * 0.08), int(H * 0.06), int(W * 0.84), int(H * 0.20)),
         }
-    raise ValueError(f"Unknown layout: {layout}")
+
+    # ── Cohabit layouts (image + text adjacent) ──
+    # Default slot dimensions match the original hardcoded geometry exactly so
+    # `image_size_pct=100` is bit-for-bit backwards-compatible.
+    if layout == "text_below":
+        img_x, img_y = int(W * 0.10), int(H * 0.06)
+        img_w, img_h = int(W * 0.80), int(H * 0.56)
+        default_text = (int(W * 0.08), int(H * 0.66), int(W * 0.84), int(H * 0.28))
+        text_outer = (int(W * 0.08), int(H * 0.06),
+                      int(W * 0.84), int(H * 0.88))  # safe area for recompute
+        orientation = "vertical"
+        text_position = "after"
+    elif layout == "image_below":
+        img_x, img_y = int(W * 0.10), int(H * 0.38)
+        img_w, img_h = int(W * 0.80), int(H * 0.56)
+        default_text = (int(W * 0.08), int(H * 0.06), int(W * 0.84), int(H * 0.28))
+        text_outer = (int(W * 0.08), int(H * 0.06),
+                      int(W * 0.84), int(H * 0.88))
+        orientation = "vertical"
+        text_position = "before"
+    elif layout == "text_right":
+        img_x, img_y = int(W * 0.05), int(H * 0.10)
+        img_w, img_h = int(W * 0.45), int(H * 0.80)
+        default_text = (int(W * 0.55), int(H * 0.20), int(W * 0.40), int(H * 0.60))
+        text_outer = (int(W * 0.05), int(H * 0.10),
+                      int(W * 0.90), int(H * 0.80))
+        orientation = "horizontal"
+        text_position = "after"
+    elif layout == "text_left":
+        img_x, img_y = int(W * 0.50), int(H * 0.10)
+        img_w, img_h = int(W * 0.45), int(H * 0.80)
+        default_text = (int(W * 0.05), int(H * 0.20), int(W * 0.40), int(H * 0.60))
+        text_outer = (int(W * 0.05), int(H * 0.10),
+                      int(W * 0.90), int(H * 0.80))
+        orientation = "horizontal"
+        text_position = "before"
+    else:
+        raise ValueError(f"Unknown layout: {layout}")
+
+    # Apply image_size_pct around the image slot centre, clamped to the safe
+    # area of the canvas (4% margin like full_image).
+    k = max(0.4, min(1.6, image_size_pct / 100.0))
+    if abs(k - 1.0) <= 0.005:
+        # No scaling : return the exact original geometry (zero regression).
+        return {"image": (img_x, img_y, img_w, img_h), "text": default_text}
+    if abs(k - 1.0) > 0.005:
+        cx = img_x + img_w / 2
+        cy = img_y + img_h / 2
+        new_w = max(64, int(img_w * k))
+        new_h = max(64, int(img_h * k))
+        new_x = int(cx - new_w / 2)
+        new_y = int(cy - new_h / 2)
+        # Clamp to safe area (4% canvas margin)
+        safe_left, safe_top = int(W * 0.04), int(H * 0.04)
+        safe_right, safe_bottom = W - safe_left, H - safe_top
+        if new_x < safe_left:
+            new_x = safe_left
+        if new_y < safe_top:
+            new_y = safe_top
+        if new_x + new_w > safe_right:
+            new_w = safe_right - new_x
+        if new_y + new_h > safe_bottom:
+            new_h = safe_bottom - new_y
+        img_x, img_y, img_w, img_h = new_x, new_y, new_w, new_h
+
+    # Recompute text slot from leftover space relative to the image.
+    tx, ty, tw, th = text_outer
+    if orientation == "vertical":
+        if text_position == "after":  # text_below
+            text_top = img_y + img_h + _GAP_BETWEEN_SLOTS_PX
+            text_height = max(60, ty + th - text_top)
+            text_slot = (tx, text_top, tw, text_height)
+        else:  # text_position == "before" → image_below
+            text_height = max(60, img_y - _GAP_BETWEEN_SLOTS_PX - ty)
+            text_slot = (tx, ty, tw, text_height)
+    else:  # horizontal
+        if text_position == "after":  # text_right
+            text_left = img_x + img_w + _GAP_BETWEEN_SLOTS_PX
+            text_width = max(120, tx + tw - text_left)
+            text_slot = (text_left, ty, text_width, th)
+        else:  # text_position == "before" → text_left
+            text_width = max(120, img_x - _GAP_BETWEEN_SLOTS_PX - tx)
+            text_slot = (tx, ty, text_width, th)
+
+    return {
+        "image": (img_x, img_y, img_w, img_h),
+        "text":  text_slot,
+    }
+
+
+def layout_supports_image_size(layout: str) -> bool:
+    """True iff `image_size_pct` has an effect on this layout."""
+    return layout in {"text_below", "image_below", "text_left", "text_right"}
 
 
 # ── Transition state ─────────────────────────────────────────────────────────
@@ -372,6 +460,30 @@ def _is_grayscale_image(image: Image.Image, sample_size: int = 32,
             if max(r, g, b) - min(r, g, b) > max_chroma:
                 chromatic += 1
     return (100.0 * chromatic / n_total) < chroma_pixel_pct
+
+
+def _has_real_alpha(image: Image.Image, sample_size: int = 64) -> bool:
+    """True if the RGBA image has actual transparency variations (some pixels
+    fully transparent, others fully opaque). False if all alpha = 255 (i.e.
+    image has an alpha channel by accident but is effectively opaque — e.g.
+    legacy Klein PNGs that are RGB-on-white re-saved as RGBA).
+
+    A real transparent illustration (Storyset, unDraw SVG, etc.) has many
+    alpha=0 pixels around the character. A solid-white-bg image has all
+    alpha=255 even if RGBA mode.
+    """
+    if image.mode != "RGBA":
+        return False
+    try:
+        small = image.copy()
+        small.thumbnail((sample_size, sample_size))
+        alpha = small.split()[3]
+        mn, mx = alpha.getextrema()
+        # Real alpha = at least some pixels are transparent (alpha < 240)
+        # AND it's not just a tiny corner artefact (range > 50)
+        return mn < 200 and (mx - mn) > 50
+    except Exception:
+        return False
 
 
 def _ink_to_alpha(image: Image.Image) -> Image.Image:
@@ -693,7 +805,7 @@ def _render_frame(spec: SceneSpec, frame_idx: int,
 
     t = frame_idx / spec.fps
     canvas = Image.new("RGB", spec.size, _hex(spec.bg_color))
-    slots = _layout_slots(spec.layout, spec.size)
+    slots = _layout_slots(spec.layout, spec.size, image_size_pct=spec.image_size_pct)
     if plan is None:
         plan = _build_timing_plan(spec)
 
@@ -716,10 +828,32 @@ def _render_frame(spec: SceneSpec, frame_idx: int,
                                 max(1, int(fh * img_state.scale)))
                     fitted = fitted.resize(new_size, Image.LANCZOS)
 
-                # 1.5. Convert white-bg ink-art to transparent-bg so the AA
-                # edges blend cleanly on any canvas color (eliminates the
-                # 253-254 RGB halo that Klein/Flux outputs produce on white).
-                fitted_rgba = _ink_to_alpha(fitted)
+                # 1.5. Decide whether to apply `_ink_to_alpha` :
+                #
+                #   Mode A (legacy Klein/Flux + grayscale ink art on white) →
+                #     convert white-bg ink-art to transparent-bg via _ink_to_alpha
+                #     so AA edges blend cleanly on any canvas color.
+                #
+                #   Mode B (colored SVG/PNG with real transparency) → keep as-is.
+                #
+                #   Mode C (colored PNG without alpha — e.g. word-image with orange
+                #     bg + white text, or a colored ManyPixels illustration exported
+                #     to PNG) → keep as-is. `_ink_to_alpha` would treat saturated
+                #     colors as "ink" and inverter-flatten them, producing the
+                #     "negative" look the user reported.
+                #
+                # Heuristic : only apply ink_to_alpha when the image looks like
+                # actual grayscale ink-on-white. `_is_grayscale_image()` already
+                # rasterises a small thumbnail and checks RGB equality + value
+                # spread, so it costs ~ms.
+                if fitted.mode == "RGBA" and _has_real_alpha(fitted):
+                    fitted_rgba = fitted  # already has good alpha, don't touch it
+                elif _is_grayscale_image(fitted):
+                    fitted_rgba = _ink_to_alpha(fitted)
+                else:
+                    # Colored bitmap without alpha → just promote to RGBA, keep all
+                    # pixels opaque. Lets the image render with its native colors.
+                    fitted_rgba = fitted.convert("RGBA") if fitted.mode != "RGBA" else fitted
 
                 # 2. Build slot-sized buffer; centre image in it + apply offset
                 buf = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))

@@ -29,13 +29,30 @@ def _esc(s: str | None) -> str:
     return html.escape(s or "", quote=True)
 
 
+# mtime-aware JSON cache : invalidates when the file on disk is rewritten
+# (e.g. tracking.json after a confirmSelection POST). Keeps per-request reads
+# at O(stat) instead of O(parse) — typical stock_matches.json is 5-10 MB and
+# parses in ~100 ms ; the Select tab page generates 100+ such reads.
+_JSON_CACHE: dict[str, tuple[float, dict]] = {}
+
+
 def _read_json(p: Path) -> dict:
     if not p.exists():
         return {}
+    key = str(p)
     try:
-        return json.loads(p.read_text(encoding="utf-8"))
+        mtime = p.stat().st_mtime
+    except OSError:
+        return {}
+    cached = _JSON_CACHE.get(key)
+    if cached and cached[0] == mtime:
+        return cached[1]
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
     except Exception:
         return {}
+    _JSON_CACHE[key] = (mtime, data)
+    return data
 
 
 def _read_matches(project: str, episode: str) -> dict:
@@ -141,17 +158,37 @@ def _list_card_intro_shot_ids(project: str, episode: str) -> set[int]:
 
 
 def _selected_shots_for(project: str, episode: str) -> set[int]:
-    """Shots that already have a selected_image_file (any channel)."""
-    p = ROOT / "projects" / project / "tracking.json"
-    if not p.exists():
-        return set()
+    """Shots that have a resolvable production image, using the SAME logic
+    as `shared.asset_discovery.AssetDiscovery.selected_image_for_shot` —
+    which is the resolver consumed by `generate_scenes.py` and the legacy
+    /storyboard viewer.
+
+    A shot counts as DONE iff AssetDiscovery returns a non-None Path,
+    i.e. ANY of :
+      1. `selected_image=X` channel with approved/passable verdict.
+      2. Any channel A-F with approved/passable verdict.
+      3. ANY image variant exists on disk for the shot (fallback to
+         "latest of any channel").
+
+    Falling back to step 3 means an episode that has Klein/Flux F renders
+    on disk for every shot will count as 100 % done — matching the
+    production pipeline which uses those F renders by default.
+
+    Before this fix : only `selected_image_file` was checked → 84 todo
+    for a finished episode v02_dopamine. After : 0 todo if every shot
+    has any disk image (= matches /storyboard).
+    """
     try:
-        t = _read_json(p)
+        from shared.asset_discovery import AssetDiscovery
+        disco = AssetDiscovery(project, episode)
+        # disco.get_shots() returns normalized Shot list with id
+        shots = disco.get_shots()
         out: set[int] = set()
-        lines = t.get("episodes", {}).get(episode, {}).get("lines", {})
-        for k, line in lines.items():
-            if line.get("selected_image_file"):
-                out.add(int(k) + 1)  # tracking is 0-indexed, shot id 1-indexed
+        for shot in shots:
+            sid = shot.id
+            path, _channel = disco.selected_image_for_shot(sid)
+            if path is not None:
+                out.add(sid)
         return out
     except Exception:
         return set()
@@ -224,6 +261,7 @@ def _tabs_html(project: str, episode: str, active: str) -> str:
         ("script", "1", "📝 Script"),
         ("audio", "2", "🎙️ Audio"),
         ("select", "3", "🎨 Image Select"),
+        ("calibrate", "⚙", "Calibrage"),
     ]
     return f"""
 <div class="tabs">
@@ -695,36 +733,62 @@ _SELECT_CSS = """
 .shot-audio audio { width: 240px; height: 28px; }
 
 .main-area {
-  flex-grow: 1; display: grid; grid-template-columns: 1fr 380px;
+  flex-grow: 1; display: grid;
+  grid-template-rows: minmax(320px, 1fr) auto;  /* preview top, cats bottom */
+  grid-template-columns: 1fr 320px;            /* preview + side-actions */
   min-height: 0; overflow: hidden;
 }
+/* Preview occupies top row, left column (large central canvas) */
+.preview-area {
+  grid-row: 1; grid-column: 1;
+  background: #fff; display: flex; flex-direction: column;
+  min-height: 0; position: relative;
+}
+/* Side-panel = top-right (actions/info) */
+.side-area {
+  grid-row: 1; grid-column: 2;
+  background: #15151a; border-left: 1px solid #2a2a2a;
+  display: flex; flex-direction: column; min-height: 0; overflow-y: auto;
+}
+/* Categories area = bottom, full width */
 .gallery {
-  background: #0a0a0c; padding: 12px; overflow-y: auto;
-  display: flex; flex-direction: column; gap: 18px;
+  grid-row: 2; grid-column: 1 / 3;
+  background: #0a0a0c; padding: 10px 14px; overflow-y: auto;
+  max-height: 55vh; display: flex; flex-direction: column; gap: 6px;
+  border-top: 1px solid #2a2a2a;
 }
-.cat-section {
-  display: flex; flex-direction: column; gap: 8px;
+.cat-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 10px; align-items: stretch;
+  padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.04);
 }
-.cat-header {
-  font-size: 12px; font-weight: 700; color: #FF6A00;
-  text-transform: uppercase; letter-spacing: 1px;
-  padding: 6px 4px 2px; border-bottom: 1px solid #2a2a2a;
+.cat-row:last-child { border-bottom: none; }
+.cat-row-label {
+  font-size: 11px; font-weight: 700; color: #FF6A00;
+  text-transform: uppercase; letter-spacing: .8px;
+  padding: 6px 4px 0; display: flex; flex-direction: column; gap: 3px;
 }
-.src-section { display: flex; flex-direction: column; gap: 4px; padding-bottom: 4px; }
-.src-header {
-  font-size: 10px; color: #888; font-weight: 600;
-  text-transform: lowercase; padding: 2px 4px;
-  display: flex; align-items: center; gap: 8px;
+.cat-row-label .cat-emoji { font-size: 18px; }
+.cat-row-label .cat-count {
+  font-size: 9px; color: #888; font-weight: 500; text-transform: none;
+  letter-spacing: 0;
 }
-.src-header .src-count {
-  background: rgba(255,106,0,.15); color: #FF6A00;
-  padding: 1px 6px; border-radius: 3px; font-size: 10px;
+.cat-row-cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 6px; align-items: stretch;
 }
-.src-grid {
-  display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px 12px;
+.cat-row-cards.dense {
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 4px;
 }
-@media (min-width: 1600px) { .src-grid { grid-template-columns: repeat(10, 1fr); } }
-@media (min-width: 2000px) { .src-grid { grid-template-columns: repeat(12, 1fr); } }
+.cat-more-toggle {
+  background: transparent; color: #888; border: none; cursor: pointer;
+  font-size: 10px; padding: 2px 6px; font-family: inherit;
+}
+.cat-more-toggle:hover { color: #FF6A00; }
+.cat-more-cards { display: none; margin-top: 6px; }
+.cat-more-cards.expanded { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 4px; }
 .card {
   background: #fafafa; aspect-ratio: 1 / 1;
   display: flex; align-items: center; justify-content: center;
@@ -807,10 +871,17 @@ _SELECT_CSS = """
 .side-actions button:hover { background: #FF6A00; color: #000; border-color: #FF6A00; }
 .preview-stage {
   flex-grow: 1; background: #fff; display: flex; flex-direction: column;
-  min-height: 200px; position: relative;
+  min-height: 200px; position: relative; align-items: center; justify-content: center;
+  padding: 8px;
 }
 .preview-empty { color: #999; padding: 40px; text-align: center; flex-grow: 1; display: flex; align-items: center; justify-content: center; font-size: 13px; }
 .preview-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.preview-stage .preview-thumb-instant {
+  /* Phase 1 of auto-preview : just the thumb, smaller and faded slightly
+     so user knows the full scene-render is still loading. */
+  max-width: 40%; max-height: 70%; opacity: 0.65;
+  filter: blur(0.5px);
+}
 .preview-overlay-text {
   position: absolute; bottom: 0; left: 0; right: 0;
   background: rgba(255,255,255,.95); color: #000;
@@ -964,6 +1035,7 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
                 "src": c.get("source") or c.get("src"),
                 "sg": c.get("slug") or c.get("sg"),
                 "lp": c.get("local_path") or c.get("lp"),
+                "sc": round(float(c.get("score", 0)), 3),
             })
 
         # Append legacy A-F Klein/Flux images (previously generated by our
@@ -991,9 +1063,16 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
             "cands": cands,
         })
 
-    # Filter "todo"
+    # Filter "todo" — use the same `selected_ids` set computed by
+    # AssetDiscovery cascade above, so this count matches the /storyboard
+    # legacy viewer EXACTLY. Previously this checked `d["sp"]` which only
+    # looked at `selected_image_file` and missed all 693 Klein/Flux
+    # verdict-based selections → inflated todo counts.
     nav_ids_full = [d["id"] for d in all_shots_data if not d["lc"]]
-    nav_ids_todo = [d["id"] for d in all_shots_data if not d["lc"] and not d["sp"]]
+    nav_ids_todo = [
+        d["id"] for d in all_shots_data
+        if not d["lc"] and d["id"] not in selected_ids
+    ]
     nav_ids = nav_ids_todo if filter_mode == "todo" else nav_ids_full
 
     if not nav_ids:
@@ -1041,19 +1120,19 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
 </div>
 
 <div class="main-area">
-  <div class="gallery" id="gallery"><div style="grid-column:1/-1;padding:60px;text-align:center;color:#888;">Loading shots…</div></div>
-
-  <aside class="side-panel">
-    <div class="side-section">
-      <h3>Preview</h3>
-      <div class="preview-stage" id="preview">
-        <div class="preview-empty">Click une image pour preview MP4 réel.</div>
-      </div>
-      <div class="preview-caption">
-        <span id="preview-caption-left">—</span>
-        <span id="preview-caption-right"></span>
-      </div>
+  <!-- Top-left : large preview canvas. Auto-loads the top semantic match -->
+  <div class="preview-area">
+    <div class="preview-stage" id="preview">
+      <div class="preview-empty">Loading…</div>
     </div>
+    <div class="preview-caption">
+      <span id="preview-caption-left">—</span>
+      <span id="preview-caption-right"></span>
+    </div>
+  </div>
+
+  <!-- Top-right : actions + confirm -->
+  <aside class="side-area">
     <div class="side-section">
       <h3>Autres options</h3>
       <div class="side-actions">
@@ -1062,20 +1141,27 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
       </div>
     </div>
     <div class="side-section">
-      <h3>Confirm</h3>
-      <p style="color:#aaa;font-size:12px;margin-bottom:10px;">
-        Quand le preview correspond, presse <kbd>Z</kbd> pour confirmer et passer au shot suivant.
+      <h3>Validation</h3>
+      <p style="color:#aaa;font-size:11px;margin-bottom:10px;line-height:1.4;">
+        <kbd>Z</kbd> confirme l'image actuelle.<br>
+        <kbd>S</kbd> annule la sélection.<br>
+        <kbd>Q</kbd>/<kbd>D</kbd> nav prev/next.
       </p>
       <button onclick="confirmSelection()" style="background:#FF6A00;color:#000;border:none;padding:10px 16px;border-radius:4px;cursor:pointer;font-weight:700;width:100%;font-size:13px;">
         ✓ Confirmer (Z)
       </button>
     </div>
   </aside>
+
+  <!-- Bottom : 3 horizontal category rows -->
+  <div class="gallery" id="gallery">
+    <div style="padding:60px;text-align:center;color:#888;">Loading shots…</div>
+  </div>
 </div>
 
 <div class="bottom-bar">
   <div>
-    <kbd>Q</kbd> prev shot · <kbd>D</kbd> next shot · <kbd>Z</kbd> confirm · <kbd>S</kbd> skip
+    <kbd>Q</kbd> prev · <kbd>D</kbd> next · <kbd>Z</kbd> confirmer · <kbd>S</kbd> annuler la sélection
   </div>
   <div id="bottom-bar-info">Loading…</div>
 </div>
@@ -1168,66 +1254,92 @@ function renderShot(sid) {{
         <strong>Aucune image stock requise.</strong> Press <kbd>D</kbd> pour passer.</p>
       </div>`;
   }} else {{
-    // Group candidates by category > source for visual scanning.
-    // Category mapping (display order matters):
+    // ── Strict 3-category mapping ────────────────────────────────────────
+    // D = 🎨 Drawings  (manypixels, undraw, storyset, ira, lukasz, doodles,
+    //     flowbite, healthicons, AND legacy A-F Klein/Flux renders)
+    // P = 📐 Pictogrammes  (phosphor, tabler, carbon, heroicons, public-domain,
+    //     lukasz-adam-icons — line/solid icons)
+    // E = 😀 Emojis  (twemoji, noto, fluent-*, openmoji)
     const CATEGORY_OF_SOURCE = {{
-      'carbon-pictograms':   ['📐 Pictogrammes colorés', 1],
-      'storyset-pana':       ['🎨 Drawings (single character)', 2],
-      'undraw':              ['🎨 Drawings (single character)', 2],
-      'ira-design':          ['🎨 Drawings (single character)', 2],
-      'open-doodles':        ['🎨 Drawings (single character)', 2],
-      'fluent-color':        ['😀 Emojis colorés', 3],
-      'fluent-flat':         ['😀 Emojis flat', 3],
-      'twemoji':             ['😀 Emojis colorés', 3],
-      'noto-emoji':          ['😀 Emojis colorés', 3],
+      // Drawings
+      'manypixels-flatline': 'D', 'manypixels-monochrome': 'D',
+      'manypixels-outline':  'D', 'manypixels-two-color': 'D',
+      'manypixels-isometric':'D',
+      'undraw': 'D', 'storyset-pana': 'D', 'ira-design': 'D',
+      'lukasz-adam': 'D', 'flowbite-3d': 'D', 'mega-doodles': 'D',
+      'open-doodles': 'D', 'open-doodles-stanley': 'D',
+      'healthicons-filled': 'D',
+      // Pictogrammes
+      'phosphor-fill': 'P', 'phosphor-bold': 'P', 'phosphor-duotone': 'P',
+      'tabler-filled': 'P', 'heroicons-solid': 'P',
+      'carbon-pictograms': 'P', 'lukasz-adam-icons': 'P',
+      'public-domain': 'P',
+      // Emojis
+      'twemoji': 'E', 'noto-emoji': 'E',
+      'fluent-flat': 'E', 'fluent-color': 'E',
+      'fluent-animated-png': 'E', 'openmoji-color': 'E',
     }};
-    const LEGACY_CAT = ['🤖 Anciens GenAI Klein/Flux (A-F)', 99];
+    const CATEGORIES = [
+      {{key: 'D', emoji: '🎨', label: 'Drawings'}},
+      {{key: 'P', emoji: '📐', label: 'Pictogrammes'}},
+      {{key: 'E', emoji: '😀', label: 'Emojis'}},
+    ];
 
-    // Bucket: {{ catName: {{ order: N, sources: {{ srcName: [cards] }} }} }}
-    const buckets = new Map();
+    // Bucket candidates by category. Legacy A-F (Klein/Flux) → Drawings.
+    const by_cat = {{D: [], P: [], E: []}};
     for (const c of d.cands) {{
-      let catName, catOrder;
-      if (c.legacy) {{
-        [catName, catOrder] = LEGACY_CAT;
-      }} else {{
-        const entry = CATEGORY_OF_SOURCE[c.src] || ['📁 Autres', 50];
-        [catName, catOrder] = entry;
-      }}
-      if (!buckets.has(catName)) buckets.set(catName, {{order: catOrder, sources: new Map()}});
-      const bucket = buckets.get(catName);
-      const srcKey = c.legacy ? `legacy-${{(c.sg.match(/_([A-F])$/)||['','?'])[1]}}` : c.src;
-      if (!bucket.sources.has(srcKey)) bucket.sources.set(srcKey, []);
-      bucket.sources.get(srcKey).push(c);
+      const cat = c.legacy ? 'D' : (CATEGORY_OF_SOURCE[c.src] || 'D');
+      by_cat[cat].push(c);
     }}
 
-    // Sort buckets by order
-    const sortedBuckets = [...buckets.entries()].sort((a, b) => a[1].order - b[1].order);
+    const TOP_PER_ROW = 12;  // top candidates rendered in the main row
+    const MORE_PER_ROW = 36; // overflow shown inside "More" expansion
+
+    function cardHtml(c) {{
+      const isSel = (c.lp === d.sp);
+      const cls = ['card', isSel ? 'selected' : '', c.legacy ? 'legacy' : ''].filter(Boolean).join(' ');
+      const dataAttrs = `data-asset-id="${{escapeHtml(String(c.id))}}" data-lp="${{escapeHtml(c.lp)}}"${{c.legacy ? ' data-legacy="1"' : ''}}`;
+      const imgSrc = c.legacy ? ('/' + c.lp) : thumbUrl(c.id);
+      return `<div class="${{cls}}" ${{dataAttrs}} title="${{escapeHtml(c.sg)}} · score ${{(c.sc || 0).toFixed(2)}}">
+        <img class="card-img" src="${{imgSrc}}" alt="${{escapeHtml(c.sg)}}" loading="lazy"
+          onerror="this.onerror=null;this.src='/'+this.dataset.lp;">
+      </div>`;
+    }}
 
     let html = '';
-    for (const [catName, bucket] of sortedBuckets) {{
-      html += `<section class="cat-section"><div class="cat-header">${{escapeHtml(catName)}}</div>`;
-      for (const [src, cards] of bucket.sources) {{
-        html += `<div class="src-section">
-          <div class="src-header">${{escapeHtml(src)}} <span class="src-count">${{cards.length}}</span></div>
-          <div class="src-grid">`;
-        for (const c of cards) {{
-          const isSel = (c.lp === d.sp);
-          const cls = ['card', isSel ? 'selected' : '', c.legacy ? 'legacy' : ''].filter(Boolean).join(' ');
-          const dataAttrs = `data-asset-id="${{escapeHtml(String(c.id))}}" data-lp="${{escapeHtml(c.lp)}}"${{c.legacy ? ' data-legacy="1"' : ''}}`;
-          const imgSrc = c.legacy ? ('/' + c.lp) : thumbUrl(c.id);
-          html += `<div class="${{cls}}" ${{dataAttrs}}>
-            <img class="card-img" src="${{imgSrc}}" alt="${{escapeHtml(c.sg)}}" loading="lazy"
-              onerror="this.onerror=null;this.src='/'+this.dataset.lp;">
-            <div class="card-meta">${{escapeHtml(c.sg)}}</div>
-          </div>`;
-        }}
-        html += `</div></div>`;
-      }}
-      html += `</section>`;
+    for (const cat of CATEGORIES) {{
+      const items = by_cat[cat.key];
+      const top = items.slice(0, TOP_PER_ROW);
+      const more = items.slice(TOP_PER_ROW, TOP_PER_ROW + MORE_PER_ROW);
+      html += `<div class="cat-row">
+        <div class="cat-row-label">
+          <span class="cat-emoji">${{cat.emoji}}</span>
+          <span>${{escapeHtml(cat.label)}}</span>
+          <span class="cat-count">${{items.length}} matches</span>
+          ${{more.length ? `<button class="cat-more-toggle" data-cat="${{cat.key}}">+ ${{more.length}} more</button>` : ''}}
+        </div>
+        <div class="cat-row-content">
+          <div class="cat-row-cards">
+            ${{top.map(cardHtml).join('')}}
+            ${{top.length === 0 ? '<div style="color:#666;font-size:11px;padding:8px;">(aucun match)</div>' : ''}}
+          </div>
+          ${{more.length ? `<div class="cat-more-cards" data-cat="${{cat.key}}">${{more.map(cardHtml).join('')}}</div>` : ''}}
+        </div>
+      </div>`;
     }}
     gallery.innerHTML = html;
     gallery.querySelectorAll('.card').forEach(card => {{
       card.addEventListener('click', () => previewCard(card));
+    }});
+    // "+ N more" toggle handlers
+    gallery.querySelectorAll('.cat-more-toggle').forEach(btn => {{
+      btn.addEventListener('click', () => {{
+        const cat = btn.dataset.cat;
+        const target = gallery.querySelector('.cat-more-cards[data-cat="' + cat + '"]');
+        if (!target) return;
+        const open = target.classList.toggle('expanded');
+        btn.textContent = open ? '− hide' : ('+ ' + (target.children.length) + ' more');
+      }});
     }});
   }}
 
@@ -1242,14 +1354,43 @@ function renderShot(sid) {{
     document.getElementById('audio-status').textContent = 'list-card';
   }}
 
-  // Auto-preview the selected card if present
+  // ── Auto-preview cascade ────────────────────────────────────────────
+  // 1. Show instant thumb of the top-1 candidate (or selected if any).
+  //    Zero latency : the user sees something pertinent immediately.
+  // 2. Fire /api/preview_render to get the full scene-render PNG (with
+  //    text overlay + layout + transitions). When it arrives (~300ms),
+  //    swap the thumb for the scene PNG.
+  // 3. If a shot has a validated selection, prefer that over top-1.
   _previewedAssetId = null;
-  document.getElementById('preview').innerHTML = `<div class="preview-empty">Click une image pour preview MP4.</div>`;
-  document.getElementById('preview-caption-left').textContent = '—';
-  document.getElementById('preview-caption-right').textContent = '';
-  const selCard = gallery.querySelector('.card.selected');
-  if (selCard && !d.lc) {{
-    setTimeout(() => previewCard(selCard), 100);
+  _previewedIsLegacy = false;
+  _previewedLp = null;
+  if (d.lc) {{
+    document.getElementById('preview').innerHTML =
+      `<div class="preview-empty">List-card shot — pas de stock image.</div>`;
+    document.getElementById('preview-caption-left').textContent = 'list-card';
+    document.getElementById('preview-caption-right').textContent = '';
+  }} else {{
+    // Find the auto-load target : selected card else first candidate of any cat
+    let target = gallery.querySelector('.card.selected');
+    if (!target) target = gallery.querySelector('.cat-row .card');
+    if (target) {{
+      // Phase 1 : instant thumb in preview stage. Don't wait for render.
+      const lp = target.dataset.lp;
+      const assetId = target.dataset.assetId;
+      const isLegacy = target.dataset.legacy === '1';
+      const thumbSrc = isLegacy ? ('/' + lp) : thumbUrl(assetId);
+      document.getElementById('preview').innerHTML =
+        `<img class="preview-thumb-instant" src="${{thumbSrc}}" alt="instant preview">`;
+      document.getElementById('preview-caption-left').textContent = '⏳ rendering full…';
+      document.getElementById('preview-caption-right').textContent = '';
+      // Phase 2 : kick off full scene render (async)
+      setTimeout(() => previewCard(target), 50);
+    }} else {{
+      document.getElementById('preview').innerHTML =
+        `<div class="preview-empty">Pas de match. Utilise Word image ou GenAI.</div>`;
+      document.getElementById('preview-caption-left').textContent = '—';
+      document.getElementById('preview-caption-right').textContent = '';
+    }}
   }}
 
   // Update URL without reload
@@ -1297,7 +1438,20 @@ function prevShot() {{
 let _previewedIsLegacy = false;
 let _previewedLp = null;
 
+// Holds the AbortController of the inflight previewCard fetch. When the
+// user nav Q/D before a render finishes, we cancel the old request so it
+// doesn't pile up on the server side (the network-error symptom).
+let _previewAbortCtrl = null;
+
 async function previewCard(cardEl) {{
+  // Abort any inflight previewCard before starting a new one.
+  if (_previewAbortCtrl) {{
+    try {{ _previewAbortCtrl.abort(); }} catch (e) {{}}
+  }}
+  _previewAbortCtrl = new AbortController();
+  const localCtrl = _previewAbortCtrl;
+  const shotAtStart = currentShot;
+
   const assetIdRaw = cardEl.dataset.assetId;
   const isLegacy = cardEl.dataset.legacy === '1';
   const lp = cardEl.dataset.lp;
@@ -1310,33 +1464,42 @@ async function previewCard(cardEl) {{
 
   const cacheKey = `${{currentShot}}_${{isLegacy ? 'leg_' + lp : assetIdRaw}}`;
   const stage = document.getElementById('preview');
+  const captionText = (cardEl.getAttribute('title') || cardEl.dataset.lp || '').split('·')[0].trim();
 
   if (_previewCache.has(cacheKey)) {{
     const url = _previewCache.get(cacheKey);
-    stage.innerHTML = `<img src="${{url}}" alt="preview" style="max-width:100%;max-height:100%;object-fit:contain;">`;
-    document.getElementById('preview-caption-left').textContent = cardEl.querySelector('.card-meta').textContent;
+    stage.innerHTML = `<img src="${{url}}" alt="preview">`;
+    document.getElementById('preview-caption-left').textContent = captionText;
+    document.getElementById('preview-caption-right').textContent = 'cache';
     return;
   }}
 
-  stage.innerHTML = `<div class="preview-empty">⏳ Rendering preview...</div>`;
+  // Keep the thumb-instant in place ; we just label it as rendering.
+  document.getElementById('preview-caption-left').textContent = '⏳ ' + captionText;
+
   try {{
     const apiUrl = isLegacy
       ? `/api/preview_render?project=${{encodeURIComponent(project)}}&episode=${{encodeURIComponent(episode)}}&shot=${{currentShot}}&legacy_path=${{encodeURIComponent(lp)}}`
       : `/api/preview_render?project=${{encodeURIComponent(project)}}&episode=${{encodeURIComponent(episode)}}&shot=${{currentShot}}&asset_id=${{_previewedAssetId}}`;
-    const r = await fetch(apiUrl);
+    const r = await fetch(apiUrl, {{signal: localCtrl.signal}});
     const j = await r.json();
+    // Stale response : user has navigated away. Drop silently.
+    if (currentShot !== shotAtStart) return;
     if (j.ok) {{
       const cacheBust = `${{j.preview_url}}?t=${{Date.now()}}`;
       _previewCache.set(cacheKey, cacheBust);
-      // Static PNG preview = settled frame, no video compression artifacts
-      stage.innerHTML = `<img src="${{cacheBust}}" alt="preview" style="max-width:100%;max-height:100%;object-fit:contain;">`;
-      document.getElementById('preview-caption-left').textContent = cardEl.querySelector('.card-meta').textContent;
-      document.getElementById('preview-caption-right').textContent = j.settled_t ? `t=${{j.settled_t.toFixed(2)}}s (settled)` : '';
+      stage.innerHTML = `<img src="${{cacheBust}}" alt="preview">`;
+      document.getElementById('preview-caption-left').textContent = captionText;
+      document.getElementById('preview-caption-right').textContent =
+        j.cached ? 'cache' : (j.settled_t ? `t=${{j.settled_t.toFixed(2)}}s` : '');
     }} else {{
       stage.innerHTML = `<div class="preview-empty">Erreur : ${{j.error || '?'}}</div>`;
     }}
   }} catch (e) {{
-    stage.innerHTML = `<div class="preview-empty">Network error</div>`;
+    if (e.name === 'AbortError') return;  // expected on nav
+    if (currentShot === shotAtStart) {{
+      stage.innerHTML = `<div class="preview-empty">Network error</div>`;
+    }}
   }}
 }}
 
@@ -1363,7 +1526,25 @@ async function confirmSelection() {{
   }} catch (e) {{ toast('✗ network', '#f55'); }}
 }}
 
-function skipShot() {{ navShot(nextShot()); }}
+async function undoSelection() {{
+  // Clear the current shot's stock selection (revert to no validated image).
+  // Useful when Z was pressed by accident — no need to leave the keyboard.
+  try {{
+    const r = await fetch('/api/stock_unselect', {{
+      method: 'POST', headers: {{'Content-Type': 'application/json'}},
+      body: JSON.stringify({{project, episode, shot: currentShot}})
+    }});
+    const j = await r.json();
+    if (j.ok) {{
+      toast('↩ Sélection annulée');
+      const d = SHOT_BY_ID[currentShot];
+      if (d) d.sp = "";
+      renderShot(currentShot);  // refresh badges (gold border removed)
+    }} else {{
+      toast('✗ ' + (j.error || 'erreur'), '#f55');
+    }}
+  }} catch (e) {{ toast('✗ network', '#f55'); }}
+}}
 
 // Audio : single element, seek only on shot change
 const audio = document.getElementById('audio');
@@ -1435,7 +1616,7 @@ document.addEventListener('keydown', e => {{
   if (k === 'z') {{ e.preventDefault(); confirmSelection(); return; }}
   if (k === 'q' || e.key === 'ArrowLeft') {{ e.preventDefault(); navShot(prevShot()); return; }}
   if (k === 'd' || e.key === 'ArrowRight') {{ e.preventDefault(); navShot(nextShot()); return; }}
-  if (k === 's') {{ skipShot(); return; }}
+  if (k === 's') {{ e.preventDefault(); undoSelection(); return; }}
 }});
 
 // Initial render
@@ -1446,6 +1627,387 @@ setTimeout(() => {{
     renderShot(currentShot);
   }}
 }}, 300);
+</script>
+"""
+
+
+# ────────────────────────────── TAB: calibrate ──────────────────────────────
+_CALIBRATE_CSS = """
+.cal-shell {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+.cal-side {
+  background: #18181b;
+  padding: 18px 20px;
+  border-right: 1px solid #2a2a2a;
+  overflow-y: auto;
+}
+.cal-side h3 {
+  font-size: 11px; text-transform: uppercase; letter-spacing: .8px;
+  color: #FF6A00; margin: 18px 0 8px 0; font-weight: 700;
+}
+.cal-side h3:first-child { margin-top: 0; }
+.cal-side .ctrl {
+  margin-bottom: 12px;
+}
+.cal-side label {
+  display: block; font-size: 12px; color: #ccc;
+  margin-bottom: 4px; font-weight: 500;
+}
+.cal-side .row {
+  display: flex; align-items: center; gap: 10px;
+}
+.cal-side input[type=range] {
+  flex: 1; accent-color: #FF6A00;
+}
+.cal-side .val {
+  width: 56px; text-align: right; font-family: monospace;
+  font-size: 12px; color: #FF6A00; font-weight: 700;
+}
+.cal-side input[type=text], .cal-side select {
+  width: 100%; background: #0e0e10; color: #eee;
+  border: 1px solid #2a2a2a; border-radius: 4px;
+  padding: 6px 8px; font-size: 12px; font-family: inherit;
+}
+.cal-side .btn-row {
+  display: flex; gap: 8px; margin-top: 16px;
+}
+.cal-side .btn {
+  flex: 1; background: #2a2a2a; color: #eee; border: none;
+  padding: 8px 12px; border-radius: 4px; font-size: 12px;
+  font-weight: 600; cursor: pointer;
+}
+.cal-side .btn:hover { background: #3a3a3a; }
+.cal-side .btn.primary { background: #FF6A00; color: #000; }
+.cal-side .btn.primary:hover { background: #FF8520; }
+
+.cal-stage {
+  background: #0a0a0c;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.cal-preview {
+  max-width: 100%; max-height: 100%;
+  border: 1px solid #2a2a2a; border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 4px 30px rgba(0,0,0,.4);
+}
+.cal-empty {
+  color: #555; font-size: 14px; text-align: center;
+}
+.cal-loading {
+  position: absolute; top: 12px; right: 12px;
+  background: #FF6A00; color: #000; padding: 4px 10px;
+  border-radius: 4px; font-size: 11px; font-weight: 700;
+  opacity: 0; transition: opacity .15s;
+}
+.cal-loading.on { opacity: 1; }
+.cal-stage-info {
+  position: absolute; bottom: 10px; left: 14px;
+  color: #555; font-size: 11px; font-family: monospace;
+}
+"""
+
+
+# Source-of-truth defaults — must mirror shared/scene_renderer.py SceneSpec.
+_CALIBRATE_DEFAULTS: dict[str, float | int | str] = {
+    "image_scale_pct": 100,        # multiplier on layout image slot (UI only)
+    "text_padding_px": 32,
+    "text_max_lines": 4,
+    "enter_duration_s": 0.50,
+    "exit_duration_s": 0.35,
+    "image_enter_offset_s": 0.00,
+    "text_enter_offset_s": 0.10,
+    "slide_distance_px": 80,
+    "highlight_density": "auto",   # auto | none | low | medium | high
+    "accent_color": "#FF6A00",
+    "text_color": "#0F0F0F",
+    "bg_color": "#FFFFFF",
+    "layout": "text_below",        # most common cohabit layout — good default for tuning
+}
+
+
+def _load_calibration(project: str) -> dict:
+    """Load saved calibration overrides for this project (or defaults)."""
+    p = ROOT / "projects" / project / "calibration.json"
+    if not p.exists():
+        return dict(_CALIBRATE_DEFAULTS)
+    saved = _read_json(p)
+    merged = dict(_CALIBRATE_DEFAULTS)
+    merged.update({k: v for k, v in saved.items() if k in _CALIBRATE_DEFAULTS})
+    return merged
+
+
+def _generate_calibrate_tab(project: str, episode: str, eps: list[str]) -> str:
+    cal = _load_calibration(project)
+
+    # Build shot dropdown across ALL episodes (sorted by episode then shot id)
+    shot_opts: list[str] = [
+        '<option value="__pilot__">— Pilote (cadre noir vide) —</option>'
+    ]
+    for ep in eps:
+        script = _read_script(project, ep)
+        for shot in script.get("shots", []):
+            sid = int(shot.get("id", 0))
+            txt = (shot.get("text_display") or shot.get("text") or "")[:60]
+            shot_opts.append(
+                f'<option value="{_esc(ep)}::{sid}">{_esc(ep)} · #{sid:03d} — {_esc(txt)}</option>'
+            )
+
+    # Helper for one slider control
+    def slider(key: str, label: str, lo: float, hi: float, step: float, suffix: str = "") -> str:
+        v = cal[key]
+        return f"""
+<div class="ctrl">
+  <label for="cal-{key}">{label}</label>
+  <div class="row">
+    <input type="range" id="cal-{key}" data-cal="{key}" min="{lo}" max="{hi}" step="{step}" value="{v}">
+    <span class="val" id="cal-{key}-val">{v}{suffix}</span>
+  </div>
+</div>"""
+
+    def select_ctrl(key: str, label: str, options: list[tuple[str, str]]) -> str:
+        v = cal[key]
+        opts = "".join(
+            f'<option value="{_esc(o[0])}"{" selected" if o[0] == str(v) else ""}>{_esc(o[1])}</option>'
+            for o in options
+        )
+        return f"""
+<div class="ctrl">
+  <label for="cal-{key}">{label}</label>
+  <select id="cal-{key}" data-cal="{key}">{opts}</select>
+</div>"""
+
+    def color_ctrl(key: str, label: str) -> str:
+        v = cal[key]
+        return f"""
+<div class="ctrl">
+  <label for="cal-{key}">{label}</label>
+  <div class="row">
+    <input type="color" id="cal-{key}" data-cal="{key}" value="{v}" style="width:48px;height:30px;border:1px solid #2a2a2a;background:transparent;cursor:pointer;">
+    <span class="val" id="cal-{key}-val">{v}</span>
+  </div>
+</div>"""
+
+    sliders_image = (
+        slider("image_scale_pct", "Taille zone image (%)", 60, 150, 1, "%")
+        + slider("image_enter_offset_s", "Décalage entrée image (s)", 0, 1.0, 0.05, "s")
+    )
+    sliders_text = (
+        slider("text_padding_px", "Padding texte (px)", 8, 64, 1, "px")
+        + slider("text_max_lines", "Max lignes", 1, 6, 1)
+        + slider("text_enter_offset_s", "Décalage entrée texte (s)", 0, 1.0, 0.05, "s")
+    )
+    sliders_trans = (
+        slider("enter_duration_s", "Durée entrée (s)", 0.10, 1.2, 0.05, "s")
+        + slider("exit_duration_s", "Durée sortie (s)", 0.10, 1.2, 0.05, "s")
+        + slider("slide_distance_px", "Distance slide (px)", 0, 200, 4, "px")
+    )
+
+    highlight_ctrl = select_ctrl(
+        "highlight_density", "Fréquence mots orange",
+        [("auto", "Auto (script)"), ("none", "Aucun (override)"),
+         ("low", "Faible (1/scene)"), ("medium", "Moyenne"), ("high", "Élevée")]
+    )
+    # Layout picker — used to PREVIEW the result on each layout variant.
+    # The slider "Taille zone image" only applies to cohabitation layouts
+    # (text_below / image_below / text_left / text_right) ; for full_image
+    # and the overlay variants the image is full-bleed by design.
+    layout_ctrl = select_ctrl(
+        "layout", "Layout testé",
+        [("text_below", "Texte dessous (par défaut)"),
+         ("image_below", "Image dessous"),
+         ("text_right", "Texte à droite"),
+         ("text_left", "Texte à gauche"),
+         ("full_image", "Image plein écran (slider sans effet)"),
+         ("text_overlay_bottom", "Overlay bas (slider sans effet)"),
+         ("text_overlay_top", "Overlay haut (slider sans effet)")]
+    )
+    colors = (
+        color_ctrl("accent_color", "Couleur accent (highlights)")
+        + color_ctrl("text_color", "Couleur texte")
+        + color_ctrl("bg_color", "Couleur fond")
+    )
+
+    return f"""
+{_topbar_html(project, episode, eps)}
+{_tabs_html(project, episode, "calibrate")}
+<div class="cal-shell">
+  <aside class="cal-side">
+    <h3>Shot de test</h3>
+    <div class="ctrl">
+      <select id="cal-shot-picker">{"".join(shot_opts)}</select>
+    </div>
+
+    <h3>Image</h3>
+    {sliders_image}
+    {layout_ctrl}
+
+    <h3>Texte</h3>
+    {sliders_text}
+
+    <h3>Highlights orange</h3>
+    {highlight_ctrl}
+
+    <h3>Transitions</h3>
+    {sliders_trans}
+
+    <h3>Couleurs</h3>
+    {colors}
+
+    <div class="btn-row">
+      <button class="btn" id="cal-reset">Reset défauts</button>
+      <button class="btn primary" id="cal-save">Sauvegarder</button>
+    </div>
+    <div style="color:#666;font-size:11px;margin-top:10px;">
+      Les paramètres sont stockés dans <code style="color:#888;">projects/{_esc(project)}/calibration.json</code> et lus par <code style="color:#888;">render_scenes.py</code>.
+    </div>
+  </aside>
+
+  <div class="cal-stage">
+    <img class="cal-preview" id="cal-preview" alt="preview">
+    <div class="cal-loading" id="cal-loading">RENDU…</div>
+    <div class="cal-stage-info" id="cal-info">pilote</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PROJECT = {json.dumps(project)};
+let renderInFlight = false;
+let pendingRender = false;
+let debounceTimer = null;
+
+function toast(msg, color) {{
+  const el = document.getElementById('toast');
+  if (color) el.style.background = color; else el.style.background = '#00d56a';
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1600);
+}}
+
+function gatherParams() {{
+  const out = {{}};
+  document.querySelectorAll('[data-cal]').forEach(el => {{
+    const k = el.dataset.cal;
+    let v = el.value;
+    if (el.type === 'range' || el.type === 'number') v = parseFloat(v);
+    out[k] = v;
+  }});
+  out.shot_pick = document.getElementById('cal-shot-picker').value;
+  return out;
+}}
+
+async function rerender() {{
+  if (renderInFlight) {{ pendingRender = true; return; }}
+  renderInFlight = true;
+  document.getElementById('cal-loading').classList.add('on');
+  const params = gatherParams();
+  try {{
+    const r = await fetch('/api/calibrate_preview', {{
+      method: 'POST', headers: {{'Content-Type': 'application/json'}},
+      body: JSON.stringify({{project: PROJECT, params}})
+    }});
+    if (r.ok) {{
+      const blob = await r.blob();
+      const url = URL.createObjectURL(blob);
+      document.getElementById('cal-preview').src = url;
+      const info = (params.shot_pick === '__pilot__')
+        ? 'pilote 1920×1080'
+        : params.shot_pick.replace('::', ' · shot #');
+      document.getElementById('cal-info').textContent = info;
+    }} else {{
+      const j = await r.json().catch(() => ({{}}));
+      toast('✗ ' + (j.error || 'render error'), '#f55');
+    }}
+  }} catch (e) {{
+    toast('✗ network', '#f55');
+  }} finally {{
+    renderInFlight = false;
+    document.getElementById('cal-loading').classList.remove('on');
+    if (pendingRender) {{ pendingRender = false; rerender(); }}
+  }}
+}}
+
+function scheduleRender() {{
+  if (debounceTimer) clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(rerender, 180);
+}}
+
+// Layouts where image_size_pct has no effect (image is full-bleed).
+const _FULL_BLEED_LAYOUTS = new Set([
+  'full_image', 'text_overlay_bottom', 'text_overlay_top'
+]);
+
+function _refreshImageSizeAvailability() {{
+  const layout = document.querySelector('[data-cal="layout"]').value;
+  const slider = document.getElementById('cal-image_scale_pct');
+  const valEl = document.getElementById('cal-image_scale_pct-val');
+  const disabled = _FULL_BLEED_LAYOUTS.has(layout);
+  slider.disabled = disabled;
+  slider.style.opacity = disabled ? '0.4' : '1';
+  if (valEl) valEl.style.opacity = disabled ? '0.4' : '1';
+  // Label hint
+  const label = slider.parentElement.parentElement.querySelector('label');
+  if (label) {{
+    label.textContent = disabled
+      ? 'Taille zone image (%) — N/A pour ce layout'
+      : 'Taille zone image (%)';
+  }}
+}}
+
+document.querySelectorAll('[data-cal]').forEach(el => {{
+  el.addEventListener('input', () => {{
+    const valEl = document.getElementById(el.id + '-val');
+    if (valEl) {{
+      let suffix = valEl.textContent.replace(/^[\\-\\d.]+/, '');
+      valEl.textContent = el.value + suffix;
+    }}
+    if (el.dataset.cal === 'layout') _refreshImageSizeAvailability();
+    scheduleRender();
+  }});
+}});
+document.getElementById('cal-shot-picker').addEventListener('change', scheduleRender);
+_refreshImageSizeAvailability();
+
+document.getElementById('cal-save').addEventListener('click', async () => {{
+  const params = gatherParams();
+  delete params.shot_pick;
+  try {{
+    const r = await fetch('/api/calibrate_save', {{
+      method: 'POST', headers: {{'Content-Type': 'application/json'}},
+      body: JSON.stringify({{project: PROJECT, params}})
+    }});
+    const j = await r.json();
+    toast(j.ok ? '✓ Sauvegardé' : ('✗ ' + (j.error || 'erreur')), j.ok ? null : '#f55');
+  }} catch (e) {{ toast('✗ network', '#f55'); }}
+}});
+
+document.getElementById('cal-reset').addEventListener('click', () => {{
+  const D = {json.dumps(_CALIBRATE_DEFAULTS)};
+  Object.entries(D).forEach(([k, v]) => {{
+    const el = document.querySelector('[data-cal="' + k + '"]');
+    if (!el) return;
+    el.value = v;
+    const valEl = document.getElementById('cal-' + k + '-val');
+    if (valEl) {{
+      let suffix = valEl.textContent.replace(/^[\\-\\d.#a-fA-F]+/, '');
+      valEl.textContent = v + suffix;
+    }}
+  }});
+  scheduleRender();
+  toast('↺ Reset (non sauvé)');
+}});
+
+// Initial render
+rerender();
 </script>
 """
 
@@ -1471,6 +2033,8 @@ def generate_studio_page(project: str, episode: str | None = None, tab: str = "s
         body = _generate_script_tab(project, episode, eps)
     elif tab == "audio":
         body = _generate_audio_tab(project, episode, eps)
+    elif tab == "calibrate":
+        body = _generate_calibrate_tab(project, episode, eps)
     else:
         body = _generate_select_tab(project, episode, eps, shot, filter_mode)
 
@@ -1479,7 +2043,7 @@ def generate_studio_page(project: str, episode: str | None = None, tab: str = "s
 <head>
 <meta charset="utf-8">
 <title>Studio — {_esc(project)} · {_esc(episode)} · {_esc(tab)}</title>
-<style>{_CSS}{_SCRIPT_CSS}{_AUDIO_CSS}{_SELECT_CSS}</style>
+<style>{_CSS}{_SCRIPT_CSS}{_AUDIO_CSS}{_SELECT_CSS}{_CALIBRATE_CSS}</style>
 </head>
 <body>
 {body}

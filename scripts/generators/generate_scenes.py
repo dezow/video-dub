@@ -42,54 +42,10 @@ PROJECT_ID = "microlearning_youtube"
 # (currently none).
 
 
-def _strip_trailing_period_for_subtitle(text: str) -> str:
-    """Drop the final lone period from displayed subtitle text.
-
-    Rules :
-      - "Hello."     → "Hello"      (single trailing `.` stripped)
-      - "Hello..."   → "Hello..."   (ellipsis kept — 3 dots = pause)
-      - "Hello!"     → "Hello!"     (kept)
-      - "Hello?"     → "Hello?"     (kept)
-      - "Tu... rien." → "Tu... rien" (mid `...` stays, final `.` stripped)
-      - "Hello.."    → "Hello.."    (preserved — unusual, treat as intentional)
-
-    The script's `text` field is never mutated — this only normalises the
-    subtitle layer of the scene render, so TTS lineage (full_text_chars)
-    stays valid.
-    """
-    s = text.rstrip()
-    if not s:
-        return s
-    # Strip a single bare period at the end. A `..` or `...` doesn't match
-    # because the second-to-last char is also `.`.
-    if s[-1] == "." and (len(s) < 2 or s[-2] != "."):
-        return s[:-1].rstrip()
-    return s
-
-
-def _strip_em_dashes_for_subtitle(text: str) -> str:
-    """Replace em-dashes with commas for cleaner subtitle rendering.
-
-    Em-dashes (`—`, U+2014) and en-dashes (`–`, U+2013) are over-used in
-    LLM-generated text and read as a "computer-style" tell on screen.
-    The Petit Malin DA prefers natural French punctuation : commas for
-    parentheticals, periods for sentence breaks.
-
-    Rules :
-      "Tu te réveilles — t'as pas envie" → "Tu te réveilles, t'as pas envie"
-      "3 secondes—c'est tout"            → "3 secondes, c'est tout"
-      "5 fois—  pause—reprise"           → "5 fois, pause, reprise"
-
-    The script's `text` field is never mutated — TTS keeps the original
-    punctuation for diction. Only the subtitle layer is normalised.
-    """
-    import re as _re
-    # Collapse any em/en-dash with surrounding whitespace to ", "
-    s = _re.sub(r"\s*[—–]\s*", ", ", text)
-    # Collapse accidental double commas / double spaces left behind
-    s = _re.sub(r",\s*,", ",", s)
-    s = _re.sub(r"\s{2,}", " ", s)
-    return s.strip()
+# Subtitle text normalisation lives in shared/subtitle_normalize.py so the
+# viewer preview applies the same rules as production scene rendering.
+from shared.subtitle_normalize import strip_em_dashes as _strip_em_dashes_for_subtitle  # noqa: E402
+from shared.subtitle_normalize import strip_trailing_period as _strip_trailing_period_for_subtitle  # noqa: E402
 
 PROJECT_DIR = ROOT / "projects" / "microlearning_youtube"
 SCRIPTS_DIR = PROJECT_DIR / "scripts"
@@ -258,6 +214,34 @@ def main() -> int:
     out_dir = seg_dir / args.output_subdir
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    # Read calibration.json (produced by the Studio Calibrage tab). Any param
+    # present here overrides the SceneSpec defaults. Only `image_size_pct` and
+    # the few text/transition knobs the calibration UI exposes are propagated —
+    # other SceneSpec fields stay under CLI / layout-cycle control so the
+    # calibration file never silently swallows DA changes made in code.
+    calibration_path = PROJECT_DIR / "calibration.json"
+    calibration: dict = {}
+    if calibration_path.exists():
+        try:
+            calibration = json.loads(calibration_path.read_text())
+            print(f"Calibration overrides → {calibration_path.relative_to(ROOT)}")
+            for k in sorted(calibration):
+                print(f"  {k} = {calibration[k]!r}")
+        except Exception as e:
+            print(f"⚠ calibration.json unreadable ({e!r}) — using defaults")
+
+    def _cal_f(key: str, default: float) -> float:
+        try:
+            return float(calibration.get(key, default))
+        except Exception:
+            return default
+
+    def _cal_i(key: str, default: int) -> int:
+        try:
+            return int(float(calibration.get(key, default)))
+        except Exception:
+            return default
+
     script = json.loads(script_path.read_text())
     shots = script.get("shots", [])
 
@@ -316,15 +300,29 @@ def main() -> int:
         else:
             enter_t, exit_t = DEFAULT_TRANSITION_CYCLE[i % len(DEFAULT_TRANSITION_CYCLE)]
         duration = _shot_duration_s(timings_path, sid)
+        # CLI flags > calibration.json > SceneSpec defaults.
+        # (calibration UI does not touch bg/text/accent — those stay CLI-only.)
+        spec_bg = calibration.get("bg_color", args.bg)
+        spec_text_color = calibration.get("text_color", args.text_color)
+        spec_accent = calibration.get("accent_color", args.accent)
         spec = SceneSpec(
             text=text, image_path=str(img_path) if img_path else None,
             layout=layout,
             duration_s=duration, fps=args.fps, size=(w, h),
-            bg_color=args.bg, text_color=args.text_color,
-            accent_color=args.accent,
+            bg_color=spec_bg, text_color=spec_text_color,
+            accent_color=spec_accent,
             enter_transition=enter_t,
             exit_transition=exit_t,
             word_image_text=word_image_text,
+            # ── calibration-driven knobs (default = SceneSpec defaults) ──
+            image_size_pct=_cal_f("image_scale_pct", 100.0),
+            text_padding_px=_cal_i("text_padding_px", 32),
+            text_max_lines=_cal_i("text_max_lines", 4),
+            enter_duration_s=_cal_f("enter_duration_s", 0.5),
+            exit_duration_s=_cal_f("exit_duration_s", 0.35),
+            image_enter_offset_s=_cal_f("image_enter_offset_s", 0.0),
+            text_enter_offset_s=_cal_f("text_enter_offset_s", 0.10),
+            slide_distance_px=_cal_i("slide_distance_px", 80),
         )
         if word_image_text:
             name = f"shot_{sid:03d}_word_image_{enter_t}"
