@@ -735,27 +735,109 @@ _SELECT_CSS = """
 .main-area {
   flex-grow: 1; display: grid;
   grid-template-rows: minmax(320px, 1fr) auto;  /* preview top, cats bottom */
-  grid-template-columns: 1fr 320px;            /* preview + side-actions */
+  grid-template-columns: 140px 1fr 320px;       /* drawings strip + preview + side-actions */
   min-height: 0; overflow: hidden;
 }
-/* Preview occupies top row, left column (large central canvas) */
-.preview-area {
+/* Left strip : top-K Drawings vertically — uses the horizontal space
+   we lose by constraining the preview canvas to 16:9. */
+.drawings-strip {
   grid-row: 1; grid-column: 1;
-  background: #fff; display: flex; flex-direction: column;
-  min-height: 0; position: relative;
+  background: #111114; border-right: 1px solid #2a2a2a;
+  display: flex; flex-direction: column; gap: 4px; padding: 8px 6px;
+  overflow-y: auto; min-height: 0;
 }
+.drawings-strip-header {
+  font-size: 10px; font-weight: 700; color: #FF6A00;
+  text-transform: uppercase; letter-spacing: .5px;
+  padding: 2px 4px 6px; border-bottom: 1px solid #2a2a2a;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.drawings-strip-header .ds-count {
+  font-size: 9px; color: #888; font-weight: 500; text-transform: none;
+}
+.drawings-strip .card {
+  /* Compact thumb in the narrow strip — square aspect, dense layout */
+  background: #fafafa; aspect-ratio: 1 / 1;
+  border: 2px solid transparent; border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; overflow: hidden; position: relative;
+  transition: transform .08s, border-color .1s;
+}
+.drawings-strip .card:hover { transform: scale(1.05); border-color: #FF6A00; z-index: 4; }
+.drawings-strip .card.selected { border-color: #00d56a; }
+.drawings-strip .card-img { max-width: 90%; max-height: 90%; pointer-events: none; }
+
+/* Preview area : grid cell 1×2, content forced to 16:9 inside */
+.preview-area {
+  grid-row: 1; grid-column: 2;
+  background: #0a0a0c;  /* matte around the white 16:9 canvas */
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 0; position: relative;
+  padding: 8px;
+}
+/* The 16:9 canvas itself — production resolution agnostic. CSS aspect-
+   ratio + max-width/max-height ensure the preview always renders with
+   the exact proportions YouTube will display (1920×1080 → 16:9). */
+.preview-canvas {
+  background: #fff; aspect-ratio: 16 / 9;
+  max-width: 100%; max-height: 100%;
+  width: auto; height: auto;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,.3);
+}
+.preview-canvas img { width: 100%; height: 100%; object-fit: contain; }
 /* Side-panel = top-right (actions/info) */
 .side-area {
-  grid-row: 1; grid-column: 2;
+  grid-row: 1; grid-column: 3;
   background: #15151a; border-left: 1px solid #2a2a2a;
   display: flex; flex-direction: column; min-height: 0; overflow-y: auto;
 }
-/* Categories area = bottom, full width */
+/* Categories area = bottom, full width across all 3 columns */
 .gallery {
-  grid-row: 2; grid-column: 1 / 3;
+  grid-row: 2; grid-column: 1 / 4;
   background: #0a0a0c; padding: 10px 14px; overflow-y: auto;
   max-height: 55vh; display: flex; flex-direction: column; gap: 6px;
   border-top: 1px solid #2a2a2a;
+}
+/* Legacy A-F GenAI bar : just below the preview canvas, shows the
+   Klein/Flux variants from the OLD viewer with their verdict colors
+   so the user can see what they validated previously and challenge it. */
+.legacy-bar {
+  display: flex; gap: 6px; padding: 8px;
+  background: #111114; border-top: 1px solid #2a2a2a;
+  overflow-x: auto; flex-shrink: 0;
+}
+.legacy-bar-label {
+  font-size: 10px; font-weight: 700; color: #aaa;
+  text-transform: uppercase; letter-spacing: .5px;
+  padding: 4px 6px; min-width: 60px;
+  display: flex; align-items: center;
+  border-right: 1px solid #2a2a2a;
+}
+.legacy-card {
+  width: 70px; aspect-ratio: 16 / 9;
+  background: #fafafa; flex-shrink: 0;
+  border: 2px solid transparent; border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; overflow: hidden; position: relative;
+  transition: transform .08s, border-color .1s;
+}
+.legacy-card:hover { transform: scale(1.08); z-index: 4; }
+.legacy-card.previewed { box-shadow: 0 0 0 3px #FF6A00 inset; }
+.legacy-card-img { max-width: 100%; max-height: 100%; pointer-events: none; }
+.legacy-card-label {
+  position: absolute; top: 2px; left: 2px;
+  background: rgba(0,0,0,.7); color: #fff;
+  font-size: 9px; font-weight: 700; padding: 1px 4px; border-radius: 2px;
+}
+.legacy-card.verdict-approved { border-color: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,.4); }
+.legacy-card.verdict-passable { border-color: #f59e0b; box-shadow: 0 0 4px rgba(245,158,11,.3); }
+.legacy-card.verdict-rejected { border-color: #ef4444; opacity: 0.5; }
+.legacy-card.verdict-selected::after {
+  content: "✓"; position: absolute; bottom: 2px; right: 2px;
+  background: #00d56a; color: #000; font-size: 11px; font-weight: 800;
+  padding: 0 4px; border-radius: 2px;
 }
 .cat-row {
   display: grid;
@@ -1050,6 +1132,33 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
                 "legacy": True,
             })
 
+        # ── Legacy A-F bar : one card per channel (with verdict color)
+        # The Klein/Flux verdict cascade in tracking.json gives us the
+        # state (approved/passable/rejected) for each channel. We surface
+        # it here so the user sees, at a glance, what the old pipeline
+        # validated and can "challenge" it from /studio.
+        legacy_bar = []
+        legacy_by_channel: dict[str, dict] = {}
+        for leg in legacy_by_shot.get(sid, []):
+            ch_match = re.match(r"shot_\d+_flux_([A-F])", leg["sg"])
+            if not ch_match:
+                continue
+            ch = ch_match.group(1)
+            # Keep the newest variant per channel (sorted glob; last wins)
+            legacy_by_channel[ch] = leg
+        for ch in ("A", "B", "C", "D", "E", "F"):
+            leg = legacy_by_channel.get(ch)
+            if not leg:
+                continue
+            verdict = (tr.get(f"verdict_{ch}_image") or "").lower()
+            is_selected = (tr.get("selected_image") == ch)
+            legacy_bar.append({
+                "ch": ch,
+                "lp": leg["lp"],
+                "v": verdict,           # "approved"|"passable"|"rejected"|""
+                "sel": 1 if is_selected else 0,
+            })
+
         tsh = timings_by_id.get(sid, {})
         all_shots_data.append({
             "id": sid,
@@ -1061,6 +1170,7 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
             "ae": tsh.get("end", 1.0),
             "sp": selected_path,
             "cands": cands,
+            "legbar": legacy_bar,   # ← new : A-F variants for the GenAI bar
         })
 
     # Filter "todo" — use the same `selected_ids` set computed by
@@ -1120,18 +1230,35 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
 </div>
 
 <div class="main-area">
-  <!-- Top-left : large preview canvas. Auto-loads the top semantic match -->
+  <!-- LEFT — vertical strip of top-K Drawings (uses horizontal space
+       freed by 16:9 preview constraint) -->
+  <aside class="drawings-strip" id="drawings-strip">
+    <div class="drawings-strip-header">
+      <span>🎨 Top<br>Drawings</span>
+      <span class="ds-count" id="ds-count">—</span>
+    </div>
+    <!-- thumbs injected by renderShot() — repurpose existing .card class -->
+  </aside>
+
+  <!-- CENTER — 16:9 preview canvas + legacy A-F GenAI bar below it -->
   <div class="preview-area">
-    <div class="preview-stage" id="preview">
+    <div class="preview-canvas" id="preview">
       <div class="preview-empty">Loading…</div>
     </div>
     <div class="preview-caption">
       <span id="preview-caption-left">—</span>
       <span id="preview-caption-right"></span>
     </div>
+    <!-- Legacy A-F bar : Klein/Flux GenAI variants from the OLD pipeline
+         (/storyboard) with their verdict color so the user can challenge
+         previously-validated choices and migrate progressively. -->
+    <div class="legacy-bar" id="legacy-bar">
+      <div class="legacy-bar-label">GenAI<br>A → F</div>
+      <!-- legacy cards injected by renderShot() -->
+    </div>
   </div>
 
-  <!-- Top-right : actions + confirm -->
+  <!-- RIGHT — actions + confirm (unchanged) -->
   <aside class="side-area">
     <div class="side-section">
       <h3>Autres options</h3>
@@ -1153,7 +1280,7 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
     </div>
   </aside>
 
-  <!-- Bottom : 3 horizontal category rows -->
+  <!-- BOTTOM (spans 3 cols) — 3 category rows : Drawings / Pictos / Emojis -->
   <div class="gallery" id="gallery">
     <div style="padding:60px;text-align:center;color:#888;">Loading shots…</div>
   </div>
@@ -1341,6 +1468,69 @@ function renderShot(sid) {{
         btn.textContent = open ? '− hide' : ('+ ' + (target.children.length) + ' more');
       }});
     }});
+
+    // ── Left strip : top-K Drawings (uses the 140 px column we recovered
+    //    by constraining the preview to 16:9). 12-15 thumbs visible
+    //    without scroll on a typical screen.
+    const stripEl = document.getElementById('drawings-strip');
+    const drawingsTop = by_cat['D'].slice(0, 15);
+    const dsHeader = stripEl.querySelector('.drawings-strip-header');
+    stripEl.innerHTML = '';
+    stripEl.appendChild(dsHeader);
+    document.getElementById('ds-count').textContent = by_cat['D'].length + ' matches';
+    for (const c of drawingsTop) {{
+      const isSel = (c.lp === d.sp);
+      const wrap = document.createElement('div');
+      wrap.className = 'card' + (isSel ? ' selected' : '') + (c.legacy ? ' legacy' : '');
+      wrap.dataset.assetId = String(c.id);
+      wrap.dataset.lp = c.lp;
+      if (c.legacy) wrap.dataset.legacy = '1';
+      wrap.title = c.sg + ' · ' + (c.sc || 0).toFixed(2);
+      const im = document.createElement('img');
+      im.className = 'card-img';
+      im.loading = 'lazy';
+      im.src = c.legacy ? ('/' + c.lp) : thumbUrl(c.id);
+      im.setAttribute('onerror', "this.onerror=null;this.src='/'+this.dataset.lp;");
+      wrap.appendChild(im);
+      wrap.addEventListener('click', () => previewCard(wrap));
+      stripEl.appendChild(wrap);
+    }}
+
+    // ── Legacy bar : A-F GenAI variants below the preview, with verdict
+    //    color (approved/passable/rejected) + selected check.
+    const legBar = document.getElementById('legacy-bar');
+    const legLabel = legBar.querySelector('.legacy-bar-label');
+    legBar.innerHTML = '';
+    legBar.appendChild(legLabel);
+    const legList = d.legbar || [];
+    if (legList.length === 0) {{
+      const span = document.createElement('span');
+      span.style.color = '#666';
+      span.style.fontSize = '11px';
+      span.style.padding = '4px 8px';
+      span.style.alignSelf = 'center';
+      span.textContent = 'aucun GenAI Klein/Flux pour ce shot';
+      legBar.appendChild(span);
+    }} else {{
+      for (const leg of legList) {{
+        const cls = ['legacy-card'];
+        if (leg.v === 'approved') cls.push('verdict-approved');
+        else if (leg.v === 'passable') cls.push('verdict-passable');
+        else if (leg.v === 'rejected') cls.push('verdict-rejected');
+        if (leg.sel) cls.push('verdict-selected');
+        const card = document.createElement('div');
+        card.className = cls.join(' ');
+        card.dataset.lp = leg.lp;
+        card.dataset.legacy = '1';
+        card.dataset.channel = leg.ch;
+        card.title = 'Channel ' + leg.ch + ' · ' + (leg.v || 'no verdict') + (leg.sel ? ' · SELECTED' : '');
+        card.innerHTML =
+          '<span class="legacy-card-label">' + leg.ch + '</span>' +
+          '<img class="legacy-card-img" src="/' + leg.lp + '" loading="lazy">';
+        card.addEventListener('click', () => previewCard(card));
+        legBar.appendChild(card);
+      }}
+    }}
   }}
 
   // Audio seek (single element, no reload)
