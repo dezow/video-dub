@@ -155,24 +155,33 @@ def caption_one(asset_id: int, thumb_path: str) -> tuple[int, dict | None, float
             "temperature": 0.1,
             "num_ctx": 1024,
             "num_predict": 350,
+            # num_gpu=49 forces all layers on GPU (sinon GPU 1 PCIe x4 offload 1
+            # layer CPU → 25s/req au lieu de 2-4s). Sans ce param, le dual est
+            # 4× plus lent que single. Voir benchmark 2026-05-13.
+            "num_gpu": 49,
         },
     }
-    url = _next_url()  # round-robin across Ollama endpoints (dual-GPU)
-    try:
-        r = urllib.request.urlopen(
-            url,
-            data=json.dumps(req).encode(),
-            timeout=120,
-        )
-        data = json.loads(r.read().decode())
-        resp_text = data.get("response", "")
-        parsed = json.loads(resp_text)
-        # Validate structure
-        if not isinstance(parsed.get("caption"), str):
-            return (asset_id, None, time.time() - t0)
-        return (asset_id, parsed, time.time() - t0)
-    except Exception:
-        return (asset_id, None, time.time() - t0)
+    # Try up to 2 endpoints — skip dead ones quickly via 30s timeout
+    last_exc = None
+    for attempt in range(len(OLLAMA_URLS)):
+        url = _next_url()
+        try:
+            r = urllib.request.urlopen(
+                url,
+                data=json.dumps(req).encode(),
+                timeout=30,  # was 120 — too long, blocks worker on wedged endpoint
+            )
+            data = json.loads(r.read().decode())
+            resp_text = data.get("response", "")
+            parsed = json.loads(resp_text)
+            if not isinstance(parsed.get("caption"), str):
+                return (asset_id, None, time.time() - t0)
+            return (asset_id, parsed, time.time() - t0)
+        except Exception as e:
+            last_exc = e
+            # try the next endpoint in the cycle
+            continue
+    return (asset_id, None, time.time() - t0)
 
 
 def save_results(results: list[tuple[int, dict]]) -> int:

@@ -47,11 +47,16 @@ def _env_float(name: str, default: float) -> float:
         return default
 
 
-# Thermal floors lowered 2026-05-12 (user directive) — 3090 ageing + physical
-# sandwich (GPU 1 collée à GPU 0, +13°C delta idle). Anything beyond 83°C is
-# considered risky. Throttle/cooldown shifted down accordingly.
-GPU_TEMP_THROTTLE = _env_float("GPU_TEMP_THROTTLE", 75.0)
-GPU_TEMP_COOLDOWN = _env_float("GPU_TEMP_COOLDOWN", 70.0)
+# Thermal floors rebalanced 2026-05-13 — previous 75/70/83 was too strict :
+# the gate oscillated 70-75°C in continu sustained captioning workloads,
+# pausing workers ~50% of wall-clock and dropping throughput from 1.69/s peak
+# to 0.16/s sustained. Observed steady-state under dual-Ollama 240W cap is
+# 78-82°C → throttle 82 gives 1°C headroom to the 83°C abort (user spec
+# "je veux 83° de limite"). Throughput sustained ~0.80/s at these settings
+# (measured 2026-05-13 22:30 with captioning batch).
+# See `memory/tech_ollama_dual.md` for benchmark data.
+GPU_TEMP_THROTTLE = _env_float("GPU_TEMP_THROTTLE", 82.0)
+GPU_TEMP_COOLDOWN = _env_float("GPU_TEMP_COOLDOWN", 78.0)
 GPU_TEMP_ABORT = _env_float("GPU_TEMP_ABORT", 83.0)
 
 

@@ -10,11 +10,18 @@ Multi-project content production pipeline. Four project types: episode-based dia
 
 - **GPU 0** (bottom card, PCIe 4.0 × 16, idle ~47 °C) = primary workhorse for ComfyUI / LTX / heavy image gen.
 - **GPU 1** (top card, PCIe 4.0 × 4, idle ~60 °C — sandwich position runs ~13 °C hotter) = secondary for Qwen3 TTS, Whisper, parallel batch halves.
-- Both power-capped at **260 W** (vs 350/370 W default) — keep this conservative until thermal is observed under sustained load.
+- Both power-capped at **240 W** (vs 350/370 W default, `nvidia-smi -pl 240` applied at boot via `~/Bureau/fix_dual_3090_setup.sh`) — never raise without sustained thermal test.
 - **Use `shared/gpu_config.py` for dispatch** — `pick_gpu_for("comfyui"/"tts"/"whisper")` handles defaults + busy/hot fallback. Override via `GPU_PREFER_FOR_<JOB>` env.
-- **Dual launcher** : `bash launch_comfyui_dual.sh` spawns 2 instances (port 8188 GPU 0, port 8189 GPU 1). Single-GPU still available via `launch_comfyui.sh`.
+- **Dual launchers** :
+  - `bash launch_comfyui_dual.sh` : ComfyUI ×2 (port 8188 GPU 0, port 8189 GPU 1).
+  - `bash launch_ollama_dual.sh` : Ollama ×2 (port 11434 GPU 0 = system service, port 11435 GPU 1 = adam user). Handles full-GPU offload warmup (`num_gpu=49`) automatically.
 - **Coexistence Qwen3 + ComfyUI** : with 2 GPUs the "kill ComfyUI before TTS" rule is relaxed — Qwen3 auto-pins to GPU 1 via `cuda_visible_devices_for("tts")`. Single-GPU setups keep the old exclusion.
-- **Thermal floor** : `GPU_TEMP_THROTTLE=80 °C`, `GPU_TEMP_ABORT=88 °C` (configurable via env). The dispatcher avoids hot GPUs automatically.
+- **Thermal floor** (defaults in `shared/gpu_config.py`, configurable via env) :
+  - `GPU_TEMP_THROTTLE=82 °C` (workers pause)
+  - `GPU_TEMP_COOLDOWN=78 °C` (resume target)
+  - `GPU_TEMP_ABORT=83 °C` (hard limit per user spec — kill job)
+  - Rebalanced 2026-05-13 — old 75/70/83 was too strict, oscillating dropped sustained throughput by 3×. 82/78/83 leaves 1°C headroom to abort under sustained 240W. See `memory/tech_ollama_dual.md`.
+- **Ollama dual** : per-request `options.num_gpu=49` is REQUIRED on Gemma3:12b — without it, GPU 1 (PCIe x4) auto-offloads 1 layer to CPU → 10× slowdown. The `04_vision_caption.py` script enforces this since 2026-05-13.
 - See `BILAN_DUAL_GPU.md` for the full assessment + per-project gain estimates.
 
 ## Key Architecture Principles
