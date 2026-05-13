@@ -1,6 +1,6 @@
 {
   "project_id": "microlearning_youtube",
-  "last_updated": "2026-05-12T15:56:58.797921",
+  "last_updated": "2026-05-13T19:01:23.314176",
   "voices": {},
   "episodes": {
     "v03_anxiete": {
@@ -1094,13 +1094,13 @@
           "verdict_C_image_timestamp": "2026-04-22T23:00:13.378341",
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-22T23:00:13.382442",
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-05-12T13:32:04.457273",
-          "selected_image": "F",
-          "verdict_G_image": null,
-          "verdict_G_image_timestamp": "2026-05-12T13:31:08.394865",
-          "selected_image_file": "projects/microlearning_youtube/segments/v02_dopamine/shot_03_flux_F.png",
-          "selected_image_source": "legacy-F",
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-13T21:00:12.827672",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/early-morning-8227.svg",
+          "selected_image_source": "storyset-pana",
           "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/early-morning-8227.svg",
           "verdict_G_image_source": "storyset-pana",
           "verdict_G_image_asset_id": 173333,
@@ -5538,6 +5538,939 @@
         }
       },
       "global_status": "in_progress"
+    },
+    "v09_intelligence": {
+      "title": "8 signes que t'es plus intelligent que tu crois",
+      "lines": {
+        "0": {
+          "selected_image": "I",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/security--intelligence.svg",
+          "verdict_I_image": "approved",
+          "verdict_I_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_I_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/security--intelligence.svg",
+          "displayed_shot": 1
+        },
+        "1": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Objects/Magnifying Glass Tilted Left.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Objects/Magnifying Glass Tilted Left.png",
+          "displayed_shot": 2
+        },
+        "2": {
+          "selected_image": "I",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/intelligence.svg",
+          "verdict_I_image": "approved",
+          "verdict_I_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_I_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/intelligence.svg",
+          "displayed_shot": 3
+        },
+        "3": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/People with activities/Deaf Person Medium-Light Skin Tone.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/People with activities/Deaf Person Medium-Light Skin Tone.png",
+          "displayed_shot": 4
+        },
+        "4": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Symbols/Exclamation Question Mark.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Symbols/Exclamation Question Mark.png",
+          "displayed_shot": 5
+        },
+        "5": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 6
+        },
+        "6": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 7
+        },
+        "7": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 8
+        },
+        "8": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "displayed_shot": 9
+        },
+        "9": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 10
+        },
+        "10": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Objects/Couch and Lamp.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Objects/Couch and Lamp.png",
+          "displayed_shot": 11
+        },
+        "11": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/calculator-2093.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/calculator-2093.svg",
+          "displayed_shot": 12
+        },
+        "12": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 13
+        },
+        "13": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "displayed_shot": 14
+        },
+        "14": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Plus/Color/plus_color.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Plus/Color/plus_color.svg",
+          "displayed_shot": 15
+        },
+        "15": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Travel and places/Ten O’Clock.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Travel and places/Ten O’Clock.png",
+          "displayed_shot": 16
+        },
+        "16": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/building-blocks-1716.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/building-blocks-1716.svg",
+          "displayed_shot": 17
+        },
+        "17": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "displayed_shot": 18
+        },
+        "18": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Objects/Magnifying Glass Tilted Left.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Objects/Magnifying Glass Tilted Left.png",
+          "displayed_shot": 19
+        },
+        "19": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Symbols/OK Button.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Symbols/OK Button.png",
+          "displayed_shot": 20
+        },
+        "20": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "displayed_shot": 21
+        },
+        "21": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Ok button/Color/ok_button_color.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Ok button/Color/ok_button_color.svg",
+          "displayed_shot": 22
+        },
+        "22": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/men-talking-9992.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/men-talking-9992.svg",
+          "displayed_shot": 23
+        },
+        "23": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/isometric/Calling.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/isometric/Calling.svg",
+          "displayed_shot": 24
+        },
+        "24": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/creative-thinking-3599.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/creative-thinking-3599.svg",
+          "displayed_shot": 25
+        },
+        "25": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "displayed_shot": 26
+        },
+        "26": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Brain/Color/brain_color.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Brain/Color/brain_color.svg",
+          "displayed_shot": 27
+        },
+        "27": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 28
+        },
+        "28": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 29
+        },
+        "29": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/public-talk-9990.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/public-talk-9990.svg",
+          "displayed_shot": 30
+        },
+        "30": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Sunset/Color/sunset_color.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Sunset/Color/sunset_color.svg",
+          "displayed_shot": 31
+        },
+        "31": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Hourglass done/Color/hourglass_done_color.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Hourglass done/Color/hourglass_done_color.svg",
+          "displayed_shot": 32
+        },
+        "32": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Hand gestures/Brain.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Hand gestures/Brain.png",
+          "displayed_shot": 33
+        },
+        "33": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Target.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Target.svg",
+          "displayed_shot": 34
+        },
+        "34": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Couch and lamp/Flat/couch_and_lamp_flat.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Couch and lamp/Flat/couch_and_lamp_flat.svg",
+          "displayed_shot": 35
+        },
+        "35": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "displayed_shot": 36
+        },
+        "36": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/ask-me-anything.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/ask-me-anything.svg",
+          "displayed_shot": 37
+        },
+        "37": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 38
+        },
+        "38": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "displayed_shot": 39
+        },
+        "39": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 40
+        },
+        "40": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 41
+        },
+        "41": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/voice-chat-8670.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/voice-chat-8670.svg",
+          "displayed_shot": 42
+        },
+        "42": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Podcast.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Podcast.svg",
+          "displayed_shot": 43
+        },
+        "43": {
+          "selected_image": "I",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/transport bike cycling bicycle trail bike.svg",
+          "verdict_I_image": "approved",
+          "verdict_I_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_I_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/transport bike cycling bicycle trail bike.svg",
+          "displayed_shot": 44
+        },
+        "44": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "displayed_shot": 45
+        },
+        "45": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "displayed_shot": 46
+        },
+        "46": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/isometric/Calling.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/isometric/Calling.svg",
+          "displayed_shot": 47
+        },
+        "47": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "displayed_shot": 48
+        },
+        "48": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/flatline/Dream.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/flatline/Dream.svg",
+          "displayed_shot": 49
+        },
+        "49": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 50
+        },
+        "50": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 51
+        },
+        "51": {
+          "selected_image": "I",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/intelligence.svg",
+          "verdict_I_image": "approved",
+          "verdict_I_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_I_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/intelligence.svg",
+          "displayed_shot": 52
+        },
+        "52": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/the-world-is-mine.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/the-world-is-mine.svg",
+          "displayed_shot": 53
+        },
+        "53": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/healthicons/public/icons/svg/filled/conditions/intestinal-pain.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/healthicons/public/icons/svg/filled/conditions/intestinal-pain.svg",
+          "displayed_shot": 54
+        },
+        "54": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Target.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Target.svg",
+          "displayed_shot": 55
+        },
+        "55": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/isometric/Calling.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/isometric/Calling.svg",
+          "displayed_shot": 56
+        },
+        "56": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Exclamation question mark/Color/exclamation_question_mark_color.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Exclamation question mark/Color/exclamation_question_mark_color.svg",
+          "displayed_shot": 57
+        },
+        "57": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 58
+        },
+        "58": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 59
+        },
+        "59": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Symbols/Exclamation Question Mark.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Symbols/Exclamation Question Mark.png",
+          "displayed_shot": 60
+        },
+        "60": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/fear-4977.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/fear-4977.svg",
+          "displayed_shot": 61
+        },
+        "61": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Symbols/Exclamation Question Mark.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Symbols/Exclamation Question Mark.png",
+          "displayed_shot": 62
+        },
+        "62": {
+          "selected_image": "I",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/security--intelligence.svg",
+          "verdict_I_image": "approved",
+          "verdict_I_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_I_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/security--intelligence.svg",
+          "displayed_shot": 63
+        },
+        "63": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/task-list.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/task-list.svg",
+          "displayed_shot": 64
+        },
+        "64": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Travel and places/Ten O’Clock.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Travel and places/Ten O’Clock.png",
+          "displayed_shot": 65
+        },
+        "65": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "displayed_shot": 66
+        },
+        "66": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 67
+        },
+        "67": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "displayed_shot": 68
+        },
+        "68": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "displayed_shot": 69
+        },
+        "69": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Hand gestures/Brain.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Hand gestures/Brain.png",
+          "displayed_shot": 70
+        },
+        "70": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 71
+        },
+        "71": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Travel and places/Hourglass Not Done.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Travel and places/Hourglass Not Done.png",
+          "displayed_shot": 72
+        },
+        "72": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-chemistry-11037.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-chemistry-11037.svg",
+          "displayed_shot": 73
+        },
+        "73": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Symbols/Keycap Digit Six.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Symbols/Keycap Digit Six.png",
+          "displayed_shot": 74
+        },
+        "74": {
+          "selected_image": "I",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/intelligence.svg",
+          "verdict_I_image": "approved",
+          "verdict_I_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_I_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/intelligence.svg",
+          "displayed_shot": 75
+        },
+        "75": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Person in steamy room/Default/Flat/person_in_steamy_room_flat_default.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Person in steamy room/Default/Flat/person_in_steamy_room_flat_default.svg",
+          "displayed_shot": 76
+        },
+        "76": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Fleur-de-lis/Flat/fleur-de-lis_flat.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Fleur-de-lis/Flat/fleur-de-lis_flat.svg",
+          "displayed_shot": 77
+        },
+        "77": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/isometric/Calling.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/isometric/Calling.svg",
+          "displayed_shot": 78
+        },
+        "78": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Brain/Color/brain_color.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Brain/Color/brain_color.svg",
+          "displayed_shot": 79
+        },
+        "79": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Hand gestures/Brain.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Hand gestures/Brain.png",
+          "displayed_shot": 80
+        },
+        "80": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/warning-2406.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/warning-2406.svg",
+          "displayed_shot": 81
+        },
+        "81": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/flowbite-illustrations/src/3d/light/employees-working-office.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/flowbite-illustrations/src/3d/light/employees-working-office.svg",
+          "displayed_shot": 82
+        },
+        "82": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 83
+        },
+        "83": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "displayed_shot": 84
+        },
+        "84": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Symbols/Exclamation Question Mark.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Symbols/Exclamation Question Mark.png",
+          "displayed_shot": 85
+        },
+        "85": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/artificial-intelligence.svg",
+          "displayed_shot": 86
+        },
+        "86": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Blue book/Color/blue_book_color.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Blue book/Color/blue_book_color.svg",
+          "displayed_shot": 87
+        },
+        "87": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 88
+        },
+        "88": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/two_color/Thinking.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/two_color/Thinking.svg",
+          "displayed_shot": 89
+        },
+        "89": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/outline/Innovation.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/outline/Innovation.svg",
+          "displayed_shot": 90
+        },
+        "90": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/office-work-10174.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/office-work-10174.svg",
+          "displayed_shot": 91
+        },
+        "91": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/flatline/Dream.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/flatline/Dream.svg",
+          "displayed_shot": 92
+        },
+        "92": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 93
+        },
+        "93": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Exclamation question mark/Color/exclamation_question_mark_color.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Exclamation question mark/Color/exclamation_question_mark_color.svg",
+          "displayed_shot": 94
+        },
+        "94": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 95
+        },
+        "95": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 96
+        },
+        "96": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/post-traumatic-stress-disorder-4563.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/post-traumatic-stress-disorder-4563.svg",
+          "displayed_shot": 97
+        },
+        "97": {
+          "selected_image": "I",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/human social services charity family government human person.svg",
+          "verdict_I_image": "approved",
+          "verdict_I_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_I_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/human social services charity family government human person.svg",
+          "displayed_shot": 98
+        },
+        "98": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Door/Color/door_color.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Door/Color/door_color.svg",
+          "displayed_shot": 99
+        },
+        "99": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/isometric/Calling.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/isometric/Calling.svg",
+          "displayed_shot": 100
+        },
+        "100": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/hight-self-esteem-7252.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/hight-self-esteem-7252.svg",
+          "displayed_shot": 101
+        },
+        "101": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/artificial-intelligence-1713.svg",
+          "displayed_shot": 102
+        },
+        "102": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Brain/Color/brain_color.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Brain/Color/brain_color.svg",
+          "displayed_shot": 103
+        },
+        "103": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/flatline/Dream.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/flatline/Dream.svg",
+          "displayed_shot": 104
+        },
+        "104": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Objects/Key.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Objects/Key.png",
+          "displayed_shot": 105
+        },
+        "105": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Objects/Light Bulb.png",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/Animated-Fluent-Emojis/Emojis/Objects/Light Bulb.png",
+          "displayed_shot": 106
+        },
+        "106": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/add-notes.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/add-notes.svg",
+          "displayed_shot": 107
+        },
+        "107": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/curiosity-brain-11338.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/curiosity-brain-11338.svg",
+          "displayed_shot": 108
+        },
+        "108": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Magnifying glass tilted left/Color/magnifying_glass_tilted_left_color.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Magnifying glass tilted left/Color/magnifying_glass_tilted_left_color.svg",
+          "displayed_shot": 109
+        },
+        "109": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/chore-list.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/chore-list.svg",
+          "displayed_shot": 110
+        },
+        "110": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/chore-list.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/chore-list.svg",
+          "displayed_shot": 111
+        },
+        "111": {
+          "selected_image": "I",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/duotone/list-plus-duotone.svg",
+          "verdict_I_image": "approved",
+          "verdict_I_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_I_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/duotone/list-plus-duotone.svg",
+          "displayed_shot": 112
+        },
+        "112": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Top arrow/Flat/top_arrow_flat.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Top arrow/Flat/top_arrow_flat.svg",
+          "displayed_shot": 113
+        },
+        "113": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Left speech bubble/Flat/left_speech_bubble_flat.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Left speech bubble/Flat/left_speech_bubble_flat.svg",
+          "displayed_shot": 114
+        },
+        "114": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/critical-thinking-9037.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/critical-thinking-9037.svg",
+          "displayed_shot": 115
+        },
+        "115": {
+          "selected_image": "S",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/horror-video-game-8215.svg",
+          "verdict_S_image": "approved",
+          "verdict_S_image_timestamp": "2026-05-13T19:01:23.314176",
+          "verdict_S_image_file": "workspace/.cache/stock/S/storyset_pana_clean/horror-video-game-8215.svg",
+          "displayed_shot": 116
+        }
+      }
     }
   },
   "_archive_legacy_episodes": {

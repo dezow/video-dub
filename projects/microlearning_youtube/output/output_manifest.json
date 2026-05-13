@@ -27,7 +27,8 @@
       "candidates": [
         "v02_dopamine_deep600.mp4",
         "v02_dopamine_youtube500.mp4"
-      ]
+      ],
+      "thumbnail_winner": "/projects/microlearning_youtube/youtube_preview/variants/v4_aggressive/assets/thumbnails/v02_dopamine_klein_09_lightbulb_idea.png"
     },
     "v03_anxiete": {
       "selected": "v03_anxiete_youtube500.mp4",
@@ -110,6 +111,18 @@
       ],
       "thumbnail_candidates": [
         75
+      ]
+    },
+    "v09_intelligence": {
+      "selected": "v09_intelligence_youtube500.mp4",
+      "selected_voice": "youtube500",
+      "decided_at": "2026-05-13",
+      "notes": [
+        "2026-05-13 v09 production : 8 signes intelligence cachée (Psych2Go-inspired identity-flatter). 116 shots, 4:42, 22.1 MB. Stock-first (108 S + 8 I, 0 fallback). Klein bg generated 116 PNG en backup pour user feedback."
+      ],
+      "candidates": [
+        "v09_intelligence_deep600.mp4",
+        "v09_intelligence_deep800.mp4"
       ]
     }
   }

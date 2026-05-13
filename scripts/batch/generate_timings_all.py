@@ -31,6 +31,7 @@ EPISODES = {
     "v06_sommeil": PROJECTS / "scripts" / "script_v06_sommeil.json",
     "v07_memoire": PROJECTS / "scripts" / "script_v07_memoire.json",
     "v08_charisme": PROJECTS / "scripts" / "script_v08_charisme.json",
+    "v09_intelligence": PROJECTS / "scripts" / "script_v09_intelligence.json",
 }
 
 VOICES = ["deep600", "deep800", "youtube500"]

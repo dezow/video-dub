@@ -1,574 +1,664 @@
-# Petit Malin — PLAYBOOK production
+# Petit Malin — PLAYBOOK production E2E
 
-**Le guide unique pour créer une vidéo "Petit Malin" de A à Z**, en
-appliquant tout ce qui a été décidé en DA (couleurs, layouts, transitions,
-biais viraux, anonymat, timing, etc.).
+**Pipeline complet pour créer une vidéo "Petit Malin" from-scratch, sujet original, intervention utilisateur minimale.**
 
-Ce doc est l'**index actionnable**. Chaque phase pointe vers les docs
-détaillés sous `youtube_preview/_shared/` quand il faut creuser.
-
----
-
-## Vue d'ensemble — pipeline en 5 phases
-
-```
-[Phase 0] Chaîne + identité visuelle    (1 fois, déjà fait)
-[Phase 1] Script JSON                    (1-2 h par épisode)
-[Phase 2] Génération assets              (10-30 min par épisode)
-[Phase 3] Composition vidéo              (5 min par épisode)
-[Phase 4] Assemblage final               (2 min par épisode)
-[Phase 5] Anonymisation + upload         (10 min par épisode)
-```
+> Version `v6.1 · 2026-05-13` — refonte E2E post-v02 publication, **passée par critique agent indépendant** (audit 2026-05-13 20:00). Capitalise : DA finale (orange #FF6A00 + Poppins), stock-library 37k assets/28 sources + CLIP semantic, Klein 4B + Flux 2 fallback, adaptive trim TTS, highlights rythme, UPLOAD_<ep>.md auto-pack viraux ultra-positifs.
+>
+> **Sources de vérité** :
+> 1. Ce playbook (premier read obligatoire)
+> 2. `DIRECTION_ARTISTIQUE.md` (DA finale, 490 lignes)
+> 3. `youtube_preview/_shared/viral_titles_biases.md` (10 biais + pattern identity-flatter)
+> 4. Memory `mlearn_guide.md` (état actuel projet)
+> 5. `CLAUDE.md` (règles méta non-négociables)
 
 ---
 
-## Identité Petit Malin — référence rapide
+## 🚨 HONEST GAPS — état réel de l'automation (à lire AVANT exécution)
 
-| Élément | Valeur fixée | Doc détaillé |
+Le pipeline cible est E2E mais 4 scripts d'orchestration ne sont **pas encore écrits**. Tant qu'ils manquent, l'exécution suit le pattern manuel v02 (template). Liste, par ordre d'impact :
+
+| # | Script à écrire | Phase | Workaround actuel |
+|---|---|---|---|
+| 1 | `scripts/generators/generate_upload_pack.py` | E7 auto-pack | Copier `output/v02_dopamine/UPLOAD_v02_dopamine.md` comme template, adapter manuellement (10 min) |
+| 2 | `scripts/preflight_episode.py` | E6 pré-scenes | Lancer manuellement l'audit one-liner §5.5 + checker `voice_timings_*.json` complet (2 min) |
+| 3 | `scripts/generators/_brief_prompts.py` | E1 brief auto | LLM-prompt manuel (ChatGPT/Claude) avec template §4.3 |
+| 4 | Wrapper `auto_match.py` | E4 stock | Lancer `07_match_episode_clip.py` directement (voir §7.2 corrigé) |
+
+**Scripts EXISTANTS qui marchent** (testés v02–v08) :
+- `scripts/batch/clone_icl_all.py` — TTS (⚠ EPISODES dict hardcoded, §6.0)
+- `scripts/batch/generate_timings_all.py` — Whisper timings (⚠ idem)
+- `scripts/batch/generate_images_fe.py` — Klein/Flux (⚠ idem)
+- `scripts/stock/07_match_episode_clip.py` — matcher CLIP (channels **I/S** réels, pas G/H/I dans le viewer historique)
+- `scripts/generators/generate_scenes.py` — scenes
+- `scripts/generators/generate_list_cards.py` — list-cards
+- `scripts/generators/assemble_microlearning.py` — assembly (`--voice` obligatoire, ne lit pas selected_voice manifest)
+- `scripts/_curate_highlights.py` — highlights (signature positionnelle : `python scripts/_curate_highlights.py v09_<topic>`)
+
+### ⚠ REGISTER l'épisode AVANT toute commande batch
+
+Chaque script batch (`clone_icl_all.py`, `generate_timings_all.py`, `generate_images_fe.py`) contient un dict `EPISODES = {...}` hardcoded. **Pour un v09 neuf, éditer chacun et ajouter une ligne** avant de lancer :
+
+```python
+"v09_<topic>": PROJECTS / "scripts/script_v09_<topic>.json",
+```
+
+Sinon `KeyError` immédiat.
+
+---
+
+## 0. TL;DR — flow E2E en 7 étapes
+
+```
+[E1] Subject ideation         5 min user — pick parmi 3 propositions originales
+[E2] Script auto + review    20 min user — LLM-draft puis edit highlights
+[E3] TTS + timings           10 min GPU — Qwen3 Clone + Whisper (auto)
+[E4] Images stock-first      10 min user — accept top-K stock, flag rejects
+[E5] Klein fallback bg       20 min GPU — auto re-gen sur rejects (background)
+[E6] Scenes + assembly       15 min CPU — auto si highlights propres
+[E7] UPLOAD pack auto         5 min user — pick 1 titre + 1 thumb parmi 10
+```
+
+**Total temps user actif** : ~45 min (vs ~2h v01-v08 avant auto-pack).
+**Total temps machine** : ~45 min wall-clock (parallélisable plus loin).
+
+---
+
+## 1. ⚠ User-gate table — où tu interviens, où ça tourne seul
+
+| Phase | User MUST | User MAY (skip OK) | Auto |
+|---|---|---|---|
+| E1 Subject | **Pick 1** parmi 3 propositions | Custom angle | Originality check vs v01-v08 |
+| E2 Script | **Approve overall structure** | Edit highlights via /studio | LLM-draft + audit overlap + highlight auto-picker |
+| E3 TTS | — | Re-trigger si voix rejetée | clone_icl_all + adaptive trim + timings Whisper |
+| E4 Images | **Reject batch** (list shot IDs) | Wheel cycle in /studio for top 50 | Stock matcher G/H/I (CLIP cosine + semantic keywords) |
+| E5 Klein fallback | — | Validate Klein outputs | ComfyUI dual-GPU regen sur rejects |
+| E6 Scenes | — | — | generate_scenes + assemble_microlearning |
+| E7 UPLOAD pack | **Pick title + thumb** | Edit description | 10 viral titres + 10 thumb composites + description + tags + settings |
+
+**Décision : skip une gate "MAY" = OK, le default est éprouvé.**
+**Skip une gate "MUST" = produit cassé.**
+
+---
+
+## 2. Identité Petit Malin — référence
+
+| Élément | Valeur | Note |
 |---|---|---|
-| Nom chaîne | **Petit Malin** (P + M majuscules) | `_shared/da_references.md` |
-| Handle | `@petitmalin` | idem |
-| Couleur fond | Banner / list cards : **`#131312`** noir profond | idem |
-| Couleur accent | **`#FF6A00`** orange brûlé (pairé avec **blanc**) | idem |
-| Police titres + thumbs | **Poppins Bold** (banner, thumbnails, scenes) | idem |
-| Police list-cards | **Poppins Medium** (sans gras, sans point final) | `_shared/list_cards_system.md` |
-| Tagline | "Comprendre ton cerveau en 5 minutes." | `_shared/bio_proposals.md` (angle A) |
-| Description | "🧠 Salut ! Ici Petit Malin — ta dose de neurosciences appliquées..." | idem |
-| Cadence | 1 vidéo / mardi | idem |
+| Couleur accent | `#FF6A00` orange brûlé | **JAMAIS #FF3B00 / red** |
+| Couleur fond scenes | `#FFFFFF` pur (R=G=B=255) | normalize images via `normalize_to_pure_white(thr=235)` |
+| Couleur fond banner / list-cards | `#131312` | seuls 2 endroits où c'est sombre |
+| Police titres / thumbs | Poppins Bold | thumb caption + banner |
+| Police list-cards | Poppins Medium (NON gras) | sans point final |
+| Voice canon | `youtube500` | deep600 backup, deep800 rejected stylistic |
+| Format vidéo | 1920×1080 @ 30fps H.264 + AAC 192k stereo | |
+| Cadence pub | mardi 19h00 FR | régularité = signal algo |
+| Cible durée | 4:00–5:30 (270–330 s) | <4 min = sous-développé, >6 min = retention drop |
+| Cible shots | 100–140 | ~2.5 s par shot moyen |
 
 ---
 
-## PHASE 0 — Setup chaîne (déjà fait, à compléter manuellement)
+## 3. Phase 0 — Setup chaîne (1× déjà fait)
 
-### 0.1 — Créer la chaîne YouTube
-
-1. Compte Google **dédié** (PC séparé pour étanchéité identité)
-2. Première création de chaîne :
-   - Nom : `Petit Malin` (écraser le nom Google pré-rempli)
-   - Identifiant : `@petitmalin` (vérifier ✓ vert)
-   - Si `@petitmalin` est pris : `@petit_malin`, `@petitmalin_fr`,
-     `@ptit_malin` (pas de noms à rallonge)
-3. Pays de résidence : **France** (impact algo)
-
-### 0.2 — Upload identité visuelle
-
-- **Banner** : `youtube_preview/variants/v1_doodle_minimal/assets/banner.png`
-  (2560×1440, orange + "Petit Malin" Poppins Bold + tête/cerveau low-poly à droite)
-- **Profile pic** : `assets/profile_pic.png` (800×800, "Petit / Malin"
-  blanc sur cercle orange)
-- **À propos** : copier-coller le `description_full` du `channel.json` (angle A)
-- **Liens** : Instagram + TikTok + Newsletter Substack
-- **Email pro** : `contact@petitmalin.fr`
-
-### 0.3 — Vérifier le preview viewer
-
-```bash
-python storyboard_viewer.py --port 8765
-# Ouvrir http://localhost:8765/youtube?project=microlearning_youtube
-```
-
-→ valider que la chaîne preview ressemble à ce qu'on veut publier.
+Voir ancien playbook §0. État courant : chaîne créée, banner v2 uploadée, PP v2 orange uploadée, bio « 🧠 Salut ! Ici Petit Malin… » en place. Vérifier via `/youtube?project=microlearning_youtube` que tout match.
 
 ---
 
-## PHASE 1 — Écriture du script
+## 4. E1 — Subject ideation (5 min user)
 
-### 1.1 — Format script JSON
+### 4.1 Originality check vs v01–v08
 
-Fichier : `projects/microlearning_youtube/scripts/script_<ep>.json`
+Sujets déjà produits (auto-extracted from `scripts/script_v0?_*.json titles`) :
 
-Structure :
+| Ep | Sujet | Angle |
+|---|---|---|
+| v02 | Dopamine / motivation panne | "T'as plus envie de rien" |
+| v03 | Anxiété / overthinking | "Tu penses trop" |
+| v04 | Confiance en soi | "T'es plus malin que tu crois" |
+| v05 | Procrastination / scroll | "Préfère scroller que bosser" |
+| v06 | Sommeil | "Tu dors mal et ça détruit tout" |
+| v07 | Mémoire | "Retenir n'importe quoi" |
+| v08 | Charisme | "3 secondes et c'est jugé" |
+
+### 4.2 Topic candidates (refresh à chaque épisode)
+
+Sujets neuro/psy non-couverts à fort potentiel viral :
+
+| Candidat | Originality | CTR potential | Stock coverage |
+|---|---|---|---|
+| **Habitudes** (boucle automatique cerveau) | ✓ neuf | très haut (universel + actionable) | ✓ excellent |
+| Décision fatigue (paradox of choice) | ✓ neuf | moyen-haut (abstrait) | ✓ bon |
+| Empathie / lire les gens | ✓ neuf | haut (social) | ✓ bon |
+| Burn-out (détection précoce) | overlap v02/v03 partiel | haut | moyen |
+| Effet placebo / nocebo | ✓ neuf | moyen (curieux) | faible |
+| Émotions / régulation | overlap v03 partiel | haut | bon |
+| Créativité (débloquer) | ✓ neuf | moyen | bon |
+
+**User reco par défaut** : *Habitudes*. Universel, actionable, stock coverage maxi, zéro overlap.
+
+### 4.3 LLM-prompted subject brief (auto, à valider)
+
+Une fois sujet choisi → générer brief : promesse, public, 4 techniques cibles, 1 metaphore cerveau, 1 stat choc, 1 cliffhanger. Output `scripts/_brief_v0X_<topic>.md`. Voir prompt template `scripts/generators/_brief_prompts.py` (TODO si pas existant).
+
+---
+
+## 5. E2 — Script (~20 min user, foreground)
+
+### 5.1 Format JSON canonique
 
 ```json
 {
-  "title": "Si t'as plus envie de rien, c'est PAS toi : c'est ta dopamine en panne",
-  "description_template": "...",
-  "hashtags": ["#dopamine", "#neurosciences", ...],
-  "thumbnail_concept": "Description du visuel principal de la thumbnail",
+  "title_concepts": ["10 signes que t'as un cerveau de motivé"],
   "shots": [
-    {"id": 1, "section": "hook", "text": "Tu te réveilles. T'as pas envie.",
-     "klein_prompt": "Simple black & white line drawing on white background. ...",
-     "flux_prompt_E": "..."},
-    ...
+    {
+      "id": 1,
+      "section": "hook",
+      "text": "Tu te lèves et y'a rien qui te motive.",
+      "text_display": "Tu te lèves et y'a **rien** qui te motive.",
+      "klein_prompt": "...",
+      "image_query_en": "tired person on bed morning"
+    }
   ]
 }
 ```
 
-### 1.2 — Structure narrative obligatoire (≈ 5 minutes, 100-146 shots)
+`text` = TTS-fed (no `**`, no em-dash). `text_display` = scene_renderer-fed (markdown `**word**` → orange).
+
+### 5.2 Structure narrative obligatoire
 
 | Section | Shots | Rôle |
 |---|---|---|
-| `hook` | 12 | Situation relatable → stat choc → promesse |
-| `explication` | 20-28 | Mécanisme cerveau, études, exemples |
-| `technique_1` | 15-22 | intro → anecdote → science → application → résultat |
-| `technique_2` | 15-22 | idem |
-| `technique_3` | 15-22 | idem |
-| `technique_4` | 15-22 | idem (optionnel `technique_5`) |
-| `recap` | 8-12 | Résumé numéroté |
-| `cta` | 3-5 | Question commentaire + abo + teaser épisode suivant |
+| `hook` | 10–12 | situation relatable → stat choc → promesse |
+| `explication` | 20–28 | mécanisme cerveau + études + exemples |
+| `technique_1` | 15–22 | intro `"Technique numéro un : <titre>."` → anecdote → science → application → résultat |
+| `technique_2` | 15–22 | idem |
+| `technique_3` | 15–22 | idem |
+| `technique_4` | 15–22 | idem (optionnel `technique_5`) |
+| `recap` | 8–12 | numéroté, premier shot dit "On récap." → word-image "RÉCAP" auto |
+| `cta` | 3–5 | question commentaire + abo + teaser next |
 
-### 1.3 — Règles d'écriture (BLOQUANTES)
+### 5.3 Règles d'écriture BLOQUANTES
 
-- **Tutoiement systématique** (`tu`, jamais `vous` ou `on`)
-- Phrases courtes, rythme conversationnel intime
-- Min **4 biais cognitifs** par script (négativité, autorité, ancrage, complétude, rareté, réciprocité)
-- Min **stats chiffrées** dans le hook (% / durée concrète)
-- **Zéro répétition inter-shots** — chaque phrase = info nouvelle
-- **Zéro métaphore réutilisée** entre épisodes (cf `feedback_no_overlap_episodes`)
-- Section `technique_*` : la **1ère shot** doit commencer par
-  `"Technique numéro un : <titre>."` — c'est ce qui devient la
-  list-card "1. <titre>" automatiquement
-- **PAS de em-dashes / en-dashes (`—` / `–`) dans le champ `text`** : le scene_renderer strippe ces caractères au render-time (`_strip_em_dashes_for_subtitle` → remplace par `, `) car ils lisent computer-style LLM à l'écran. **Mais le TTS lit `text` directement** — si tu mets un em-dash dedans, Qwen3 risque de le vocaliser ou de mal phraser. Préfère `,` ou `:` dans `text`. En revanche les `...` (pauses) sont OK pour la diction TTS.
+- **Tutoiement systématique** (`tu`, jamais `vous`)
+- Phrases courtes, rythme intime conversationnel
+- ≥ 4 biais cognitifs (autorité, ancrage, complétude, rareté, réciprocité, négativité)
+- Stat chiffrée précoce (hook ≤ shot 4)
+- ZÉRO répétition inter-shots, ZÉRO métaphore cross-épisode
+- Premier shot section `technique_N` doit commencer par `"Technique numéro N : <titre>."` (auto-list-card)
+- PAS de `—` / `–` dans `text` (TTS lit "tiret"), `,` ou `:` à la place. Les `...` (pause) sont OK.
 
-### 1.3 bis — Éléments orange combinés (OBLIGATOIRE — règle rythme)
+### 5.4 Highlights orange — règle rythme (CRITIQUE)
 
-**Cible globale (2026-05-12 v4)** : règles de rythme, pas de quota.
+⚠ **HARD** : jamais 2 shots classiques consécutifs sans aucun élément orange (HL, W, ou LC). Au moins 1/2.
+⚠ **SOFT** : max 3 HL consécutifs (au-delà, l'orange dilue).
 
-⚠ **HARD CONSTRAINT** : jamais 2 slides consécutives "classiques" (non
-list-card, non word-image) avec texte tout noir. Au moins UN shot sur deux
-doit avoir orange (HL, W, ou LC).
+3 sources contributives :
+1. Text highlights : `text_display` avec `**mot**`
+2. Word-images channel W (orange BG + mot blanc) : `tracking.selected_image=W`
+3. List-cards (intros techniques) : auto-détectées via "Technique numéro N"
 
-⚠ **SOFT CONSTRAINT** : pas plus de 3 HL d'affilée. Au-delà, l'orange
-dilue au lieu de "ressortir du lot".
+Cible empirique : ~55–65% shots classiques avec HL (v02 validé 62%).
 
-Trois sources contribuent au total :
-1. **Text highlights** : champ `text_display` avec `**mot**` markdown
-2. **Word-images (channel W)** : `selected_image=W` dans tracking
-3. **List-cards** : intros `Technique numéro N` (auto, 4-6 par épisode)
+**Auto-picker** : `scripts/_curate_highlights.py v4` (attention-mechanism tier-scoring). Action verbs 2e personne > connecteurs temporels. Topic word de l'épisode bloqué (ex: "habitude" dans v09). Max 2 occurrences par mot par épisode.
 
-**Résultat type** : ~55-65% des shots classiques en HL (l'alternance
-nécessite minimum 50%). C'est plus que l'ancienne cible 30-40% car cette
-dernière laissait des séries de 5+ plain noires d'affilée → sous-rythmé.
+**Workflow** : open `/studio?episode=v09_<topic>&shot=1&filter=all` → sidebar "🎨 Highlights orange" → live preview + Sauver = persiste dans `script_<ep>.json`.
 
-**Avant** de générer les scenes (Phase 3), passer le script en revue
-avec l'éditeur Highlights dans `/studio?...&shot=N&filter=all` (sidebar
-"🎨 Highlights orange"). Live preview + bouton Sauver = persistance
-directe dans `script_<ep>.json`.
+### 5.5 Audit auto avant scene-gen
 
+```bash
+.venv/bin/python -c '
+import json
+script = json.load(open("scripts/script_<ep>.json"))
+tracking = json.load(open("tracking.json"))
+shots = script["shots"]; n = len(shots)
+ep_lines = tracking.get("episodes", {}).get("<ep>", {}).get("lines", {})
+w_set = {int(k)+1 for k, ln in ep_lines.items() if ln.get("selected_image")=="W"}
+lc_set, prev = set(), None
+for s in shots:
+    sec = s.get("section", "")
+    if sec.startswith("technique_") and sec != prev:
+        lc_set.add(s["id"]); prev = sec
+    elif not sec.startswith("technique_"):
+        prev = None
+hl_set = {s["id"] for s in shots if "**" in (s.get("text_display") or "")}
+print(f"orange={len(w_set|lc_set|hl_set)}/{n} = {100*len(w_set|lc_set|hl_set)/n:.1f}%")
+'
+```
+
+Cible ≥ 50%. Sinon refaire passe highlights avant Phase 3.
+
+---
+
+## 6. E3 — TTS + voice timings (~10 min GPU, auto)
+
+### 6.1 Qwen3 Clone ICL (dual-GPU)
+
+```bash
+.venv_qwen_tts/bin/python scripts/batch/clone_icl_all.py --episode v09_<topic>
+```
+
+- 3 voix générées par défaut : `deep600`, `deep800`, `youtube500` (cf `voice_refs/`)
+- Adaptive trim (since 2026-05-09) — `trim_to_speech_onset` sur chaque chunk, plus de trim aveugle constant
+- Manifest auto : `voice_manifest_<voice>.json` (temperature, repetition_penalty, trim_method=adaptive, full_text_chars)
+- Avec dual-GPU : Qwen3 auto-pin GPU 1, pas besoin de kill ComfyUI
+
+### 6.2 Whisper voice timings
+
+```bash
+.venv/bin/python scripts/batch/generate_timings_all.py --episode v09_<topic> --voice youtube500
+```
+
+- Whisper `large-v3` + period-counting matcher
+- Output : `voice_timings_<voice>.json` (start/end per shot)
+- **Last-shot clamp obligatoire** : `last.end = audio_dur - 0.05` (évite `-shortest` qui coupe le tail)
+
+### 6.3 TTS pitfalls connus (lire avant)
+
+| Cas | Fix dans `text` | `text_display` reste |
+|---|---|---|
+| "1 minute" → lu "un minute" (gender FR) | `une minute` | `**1 minute**` |
+| "plus plus" → 2e "plus" → "plu" (sandhi) | `plus +` ou virgule | `**plus**` |
+| Acronyme TRI / ADN | `T.R.I.` / `A.D.N.` | `**TRI**` |
+| Em-dash dans hook | `,` ou `:` | em-dash possible mais déconseillé |
+
+### 6.4 Sélection voix
+
+`output_manifest.json` :
 ```json
-{
-  "id": 1, "section": "hook",
-  "text": "Il est 3 heures du matin.",          // <- INTACT pour le TTS
-  "text_display": "Il est **3 heures** du matin." // <- NOUVEAU pour le scene
-}
+{"episodes": {"v09_<topic>": {"selected_voice": "youtube500"}}}
 ```
-
-**Règles** (révisées 2026-05-12 — règle rythme, plus de quota) :
-- Suivre la HARD CONSTRAINT ci-dessus (jamais 2 plain consécutifs)
-- Suivre la SOFT CONSTRAINT (max 3 HL consécutifs — sinon dilution)
-- Max **1 cluster orange par shot** (`**4 erreurs invisibles**` OK,
-  pas 2 spans `**A** ... **B**` séparés dans le même shot)
-- Privilégier dans cet ordre :
-  1. **Stats chiffrées** : "23%", "5 fois plus", "3 secondes", "1885",
-     "Princeton 2006", "70% des gens"
-  2. **Verdicts brutaux** : "**zéro chance**", "**inévitable**",
-     "**personne ne survit**"
-  3. **Promesses payoff** : "**multiplié par 4**", "**en 7 jours**",
-     "**impact massif**"
-  4. **Cliffhanger / curiosity** : "**Le pire ?**", "**Et là, tout
-     change**"
-  5. **Identité flatterie** : "**les gens intelligents**", "**les 5%**"
-- **NE PAS** mettre le markdown dans `text` direct — TTS lit `text` et
-  les `**` perturbent la diction. Toujours créer un champ
-  `text_display` parallèle.
-- Le champ `text` du script reste **inchangé** → TTS / voice_manifest
-  / lineage tous valides
-- Distribution : étaler les highlights tout au long de l'épisode
-  (hook 2-3, explication 3-4, chaque technique 2-3, recap 2, cta 1)
-- Si tu modifies `text_display` après avoir déjà généré les scenes :
-  relance `python scripts/generators/generate_scenes.py --episode <ep>
-  --shots <ids>` (force regen sur les shots modifiés) puis re-assemble
-
-**Cause d'oubli historique (2026-05-10/11)** : sans cette step
-explicite, on régénère les scenes sans highlights et la feature ne
-s'active pas dans le MP4 final. v04/v05/v06/v07 ont eu 0 highlights
-malgré la directive — user a dû le signaler 4 fois avant correction
-définitive. C'est pour ça que c'est en 1.3 bis **avant** Phase 3.
-
-**Audit auto** : `workspace/.cache/v02_highlight_thin.py` (ou un script
-similaire par épisode) — pass anti-3+ qui retire automatiquement les HL
-"du milieu" tout en respectant la HARD constraint et les highlights
-SACRED (user-validated avant la passe).
-
-### 1.4 — Titre + thumbnail
-
-Voir `_shared/viral_titles_biases.md` (10 biais recensés) puis
-`_shared/viral_proposals_per_episode.md` (3 candidats par épisode A/B/C).
-
-**Formule éprouvée (option A — recommandée par défaut)** :
-
-> `Si <comportement>, c'est PAS <interprétation naïve> : c'est <vraie raison>`
-
-Exemples validés v02-v07 :
-- v02 : *"Si t'as plus envie de rien, c'est PAS toi : c'est ta dopamine en panne"*
-- v03 : *"Si tu penses trop, c'est PAS un défaut : c'est ton cerveau qui te piège"*
-- v04 : *"T'es PAS nul : t'es plus malin que tu crois (les neurosciences le prouvent)"*
-
-**Caveats éthiques** :
-- Ne **jamais mentir** dans le titre (algo + désabonnements)
-- Le titre **provoque**, le contenu **délivre**
-- A/B test après 100 vues si CTR < 4%
-
-### 1.5 — Thumbnail texte (3-liner)
-
-Pattern SMM : 3 lignes, **ligne 2 surlignée orange**, mots-clés en CAPS.
-
-Format : `<contexte> / <PUNCH SURLIGNÉ> / <chute>`
-
-≤ 10 mots total, jamais d'anglicisme dans la ligne 2.
-
-Exemples v02 : `Plus envie ? / DOPAMINE EN PANNE / c'est pas toi`
 
 ---
 
-## PHASE 2 — Génération des assets
+## 7. E4 — Images stock-first (~10 min user)
 
-### 2.1 — Images F (Klein 4B)
+### 7.1 Workflow stock-first (canonical depuis 2026-05-12)
+
+**Avant** : Klein 4B en premier (~ 30 min GPU), puis verdict, puis re-gen sur rejets.
+**Maintenant** : stock matcher en premier (instantané), Klein en fallback background sur rejets.
+
+### 7.2 Stock matcher (instantané, channels I/S)
+
+Le catalog réel a 2 channels stock :
+- **I** = Icônes / pictogrammes (Lucide, FontAwesome, Heroicons, emojis) — SVG/PNG transparent
+- **S** = Storyset / drawings / illustrations (Undraw, Storyset, Manypixels) — line-art line/color
+
+(Le viewer historique parle de G/H/I pour des raisons UI — sous le capot c'est I + S.)
+
+Score = α=0.7 · CLIP cosine(image_embedding, shot_text_EN_embedding) + 0.3 · keyword overlap.
 
 ```bash
-# Dual-GPU (depuis 2026-05-07, 2× RTX 3090) :
+.venv_comfyui/bin/python scripts/stock/07_match_episode_clip.py --episode v09_<topic> --top-k 200
+```
+
+Output : `projects/microlearning_youtube/segments/v09_<topic>/stock_matches.json` avec top-K candidats par shot par channel.
+
+Pré-requis : embeddings CLIP de l'asset déjà encodés (37k done, vérifier avec `sqlite3 workspace/.cache/stock/_index.sqlite "SELECT COUNT(*) FROM assets WHERE clip_embedding IS NOT NULL"`).
+
+### 7.3 User review in /studio
+
+```
+http://localhost:8765/studio?project=microlearning_youtube&episode=v09_<topic>&tab=select
+```
+
+Pour chaque shot : preview top-1 (S+I cyclables) → user keystroke Z/S/Q/D pour cycler dans le top-50, **Confirm** pour valider. Sélection écrite via `POST /api/stock_select` → tracking : `selected_image=<channel I or S>`, `verdict_<channel>_image=approved`.
+
+**Shots non-validés** : pas de marqueur formalisé pour l'instant — user note les shot IDs à régénérer Klein. (Future : automatiser via marqueur `selected_image=null` queryable.)
+
+### 7.4 Klein fallback en BACKGROUND (parallèle)
+
+Pendant que user review G/H/I, on lance Klein 4B sur TOUS les shots (insurance). Si user rejette stock → on a déjà l'alternative Klein.
+
+```bash
 bash launch_comfyui_dual.sh
-python scripts/batch/generate_images_fe.py --episode v02_dopamine --channel F
+nohup .venv/bin/python scripts/batch/generate_images_fe.py --episode v09_<topic> --channel F > workspace/logs/klein_v09.log 2>&1 &
 ```
 
-- Tous les shots → 1 image `shot_NN_flux_F.png`
-- Modèle : `flux-2-klein-4b-fp8`, 4 steps, CFG 1.0, seed 900, 1024×576
-- Si Klein hallucine : régen channel E (Flux Dev) sur le shot
+- Klein 4B FP8, 4 steps, CFG 1.0, seed=900, 1024×576
+- Dual-GPU pool (port 8188 GPU 0, 8189 GPU 1), round-robin
+- ~ 25 s/shot × 110 shots × 0.5 (parallèle) = ~ 23 min total
 
-### 2.2 — Voix TTS
+Après user feedback : si rejected_stock shots > 0, propose les Klein F pour ces shots dans /studio. User pick.
 
-```bash
-# Single-GPU : kill ComfyUI d'abord
-# Dual-GPU : Qwen3 auto-pin GPU 1
-python scripts/batch/clone_icl_all.py --episode v02_dopamine
+### 7.5 Klein F prompt template
+
+```
+DA Petit Malin (PROMPT_PREFIX) :
+"cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background,
+minimalist hand-drawn flat style, isolated subject centered, plenty of white space,
+{scene_description}, no text, no labels, no clock, no shading, no gradient,
+bold outline only"
 ```
 
-- 3 voix : `deep600`, `deep800`, `youtube500` (validées 2026-05-09)
-- Adaptive trim depuis 2026-05-09 (`shared.audio_utils.trim_to_speech_onset`)
-  → **JAMAIS** de trim aveugle constant
-- Manifest auto avec `trim_method=adaptive` + per-chunk timings
-- Choisir la voix finale dans `output/output_manifest.json`
+- **JAMAIS** de texte dans le prompt (Flux/Klein hallucinent)
+- **JAMAIS** d'horloges (mains toujours hallucinées) — préférer hourglass ou calendrier
+- Digits OK (1, 2, 3)
 
-### 2.3 — Voice timings (Whisper segmentation)
+Post-process : `normalize_to_pure_white(threshold=235)` pour forcer pixels near-white → 255,255,255 pur (match fond gauche thumb).
 
-```bash
-python scripts/batch/generate_timings_all.py --episode v02_dopamine --voice youtube500
-```
+### 7.6 Word-images (channel W)
 
-- Whisper `large-v3`, segmentation chunked (period-counting matcher)
-- Output : `voice_timings_<voice>.json` avec start/end par shot
-- **Cohérence** : doit utiliser le même `trim_method` que clone_icl_all
-
-### 2.4 — Thumbnail (1 par épisode)
-
-```bash
-python scripts/generators/generate_youtube_thumbnails.py --episode v02_dopamine
-```
-
-- Pattern SMM : texte gauche 52% + image droite 48%
-- 3 lignes Poppins Bold sur fond blanc, ligne 2 surlignée orange
-- Image source : un shot existant (auto-sélection ou manuel via `--shot N`)
-
-### 2.5 — List cards (intros de section)
-
-```bash
-python scripts/generators/generate_list_cards.py --episode v02_dopamine
-```
-
-- Pattern par défaut : **`grid`** (validé 2026-05-10)
-- Police : **Poppins Medium** (NON-bold, NON-gras)
-- Texte normalisé "Technique numéro un : le jeûne…" → **"1. Le jeûne dopaminergique réaliste"** (sans point)
-- Slide animation 8 s loop seamless
-- 6 patterns dispo si test : `grid` (default), `drift_dots`, `concentric_rings`,
-  `constellation`, `topo_contours`, `soft_grid_dots`
-- Doc : `_shared/list_cards_system.md`
+Pour shots `recap` premier ou keyword fort isolé → user clique "Generate Word-Image" dans /studio. Backend : `_render_word_image_frame(word="RÉCAP", bg=#FF6A00, fg=#FFFFFF, font=Poppins Bold)`. Écrit `shot_NN_word_<slug>.png` + tracking `selected_image=W`.
 
 ---
 
-## PHASE 3 — Composition scenes
+## 8. E6 — Scenes + Assembly (~15 min CPU, auto)
 
-### 3.0 — ⚠ AVANT scene gen : audit éléments orange (Phase 1.3 bis)
-
-**Checklist OBLIGATOIRE** avant `generate_scenes.py` :
-- [ ] **30-40% des shots** ont un élément orange combiné (highlights
-      texte + word-images W + list-cards techniques), conforme à la
-      règle révisée v3 (cf. `feedback_scenes_highlight_word_image.md`)
-- [ ] **Curation manuelle highlights via `scripts/_curate_highlights.py`** (révisé v4 2026-05-11) — auto-picker tier-scoring qui imite l'attention transformer. Action verbs 2ème personne (tu termines, tu scrolles) battent les connecteurs temporels. Topic word de l'épisode bloqué pour éviter overlap (ex: "dopamine" dans v02). Max 2 occurrences par mot par épisode (penalty 5pt par usage prior). Voir `feedback_scenes_highlight_word_image.md` § "How to apply (révisé v4 — attention mechanism)".
-- [ ] **Word-image "Récap" canonique** sur le premier shot de la section recap (texte "On récap." / "Récap rapide."). Source à cloner : `segments/v02_dopamine/shot_97_word_RECAP.png`. Tracking : verdict_W_image=approved, selected_image=shot_{NN}_word_RECAP.png. Cohérence visuelle inter-épisodes pour signaler "transition synthèse".
-- [ ] Audit auto multi-source :
-      ```python
-      python -c '
-      import json
-      script = json.load(open("scripts/script_<ep>.json"))
-      tracking = json.load(open("tracking.json"))
-      shots = script["shots"]; n = len(shots)
-      ep_lines = tracking.get("episodes", {}).get("<ep>", {}).get("lines", {})
-      w_set = {int(k)+1 for k, ln in ep_lines.items() if ln.get("selected_image")=="W"}
-      lc_set, prev = set(), None
-      for s in shots:
-          sec = s.get("section", "")
-          if sec.startswith("technique_") and sec != prev:
-              lc_set.add(s["id"]); prev = sec
-          elif not sec.startswith("technique_"):
-              prev = None
-      hl_set = {s["id"] for s in shots if "**" in (s.get("text_display") or "")}
-      total = w_set | lc_set | hl_set
-      print(f"{len(total)}/{n} = {100*len(total)/n:.1f}%  W={len(w_set)} LC={len(lc_set)} HL={len(hl_set)}")
-      '
-      ```
-      → résultat doit afficher ≥ 30%
-- [ ] Mots highlight = stats chiffrées (priorité 1), verdicts brutaux,
-      promesses payoff, cliffhanger, identité-flatterie
-- [ ] Max 1 highlight par shot (clarté visuelle)
-- [ ] Distribution équilibrée : hook 2-3, explication 3-4, chaque
-      technique 2-3, recap 2, cta 1
-- [ ] Field `text` reste **intact** (TTS-safe — pas de `**` dedans)
-
-Sans cette step, les scenes seront générées en noir-uniquement et la
-feature highlight orange ne s'activera pas dans le MP4 final.
-v04/v05/v06/v07 ont oublié cette step jusqu'au 2026-05-11 (résultat :
-0 highlight → vidéos plates → user reprise 4 fois). Ne pas répéter.
-
-### 3.1 — Génération frames image+texte
+### 8.1 Pre-flight check (auto)
 
 ```bash
-python scripts/generators/generate_scenes.py --episode v02_dopamine
+.venv/bin/python scripts/preflight_episode.py --episode v09_<topic>
+```
+
+Vérifie :
+- Tous shots ont `selected_image` (G/H/I/F/W) dans tracking
+- Tous shots ont `voice_timings_<voice>` entry
+- Highlights audit ≥ 50% orange
+- TTS manifest `full_text_chars == script chars`
+
+(TODO si pas existant — script de quelques lignes à écrire).
+
+### 8.2 Generate scenes
+
+```bash
+.venv/bin/python scripts/generators/generate_scenes.py --episode v09_<topic>
 ```
 
 Pour chaque shot :
-- 1 layout pioché dans `DEFAULT_LAYOUT_CYCLE` (8 patterns, dominante `text_below`)
-- 1 transition pioché dans `DEFAULT_TRANSITION_CYCLE` (8 pairs, dominante `fade_slide_up`)
-- Durée = audio shot via `voice_timings_<voice>.json`
-- Fond blanc fixe, image + texte sur calques **clippés à leur slot** (zéro overlap possible)
-- Timing piloté par `shared.scene_timing.SceneTimingPlan` (auto-fit si trop court)
-- **Si `text_display` existe** (cf 1.3 bis) → mots `**markdown**` rendus en orange `#FF6A00`
-- Trailing `.` final strippé automatiquement (`?`, `!`, `...` préservés)
+- Layout pioché dans `DEFAULT_LAYOUT_CYCLE` (dominante `text_below`)
+- Transition dans `DEFAULT_TRANSITION_CYCLE` (dominante `fade_slide_up`)
+- Durée = audio shot via voice_timings
+- `text_display` markdown `**` → orange `#FF6A00`
+- Trailing `.` strippé, `?` `!` `...` préservés
+- Ink-to-alpha auto sur Klein/Flux (halo blanc → transparent)
 
-### 3.2 — Layouts disponibles (7)
-
-| Key | Image | Texte | Usage |
-|---|---|---|---|
-| `text_below` (default) | top 56% | bottom 28% | image héro + caption |
-| `image_below` | bottom 56% | top 28% | intro texte → illustration |
-| `text_left` | right 45% | left 40% | concept + texte guide |
-| `text_right` | left 45% | right 40% | concept + image guide |
-| `full_image` | plein cadre | — | shot où l'image parle seule |
-| `text_overlay_top` | plein cadre | bandeau haut | sous-titre style |
-| `text_overlay_bottom` | plein cadre | bandeau bas | idem |
-
-### 3.3 — Transitions disponibles (7)
-
-| Key | Effet |
-|---|---|
-| `fade_slide_up` (default) | opacité 0→1 + monte de +80px → 0 (signature SMM) |
-| `fade_slide_down` | descend de -80px → 0 |
-| `fade` | opacité seule |
-| `scale` | zoom 0.92 → 1.0 + opacité |
-| `slide_left` | glisse de la droite |
-| `slide_right` | glisse de la gauche |
-| `none` | apparition instantanée |
-
-Easing par défaut : **enter ease-out** (atterrissage doux), **exit ease-in**
-(accélération de sortie). Doc : `_shared/scenes_system.md`.
-
-### 3.4 — Règles inviolables
-
-- **Zones image / texte** doivent rester découplées (clipping garantit l'étanchéité)
-- **Alterner les transitions** entre shots successifs (50% fade_slide_up,
-  50% variations) — anti-monotonie
-- **Texte arrive 100 ms après l'image** (`text_enter_offset_s = 0.10`) —
-  l'image est l'ancre visuelle, le texte la précise
-
----
-
-## PHASE 4 — Assemblage final
-
-### 4.1 — Concat scènes + voix + list cards
+### 8.3 List-cards
 
 ```bash
-python scripts/generators/assemble_microlearning.py \
-  --project microlearning_youtube --episode v02_dopamine --voice youtube500
+.venv/bin/python scripts/generators/generate_list_cards.py --episode v09_<topic>
 ```
 
-Sortie : `projects/microlearning_youtube/output/v02_dopamine_<voice>.mp4`
-(1920×1080, H.264, ~12-17 MB)
+Auto-détect "Technique numéro N : <titre>" via `list_card_intro_detect`. Pattern `grid` default, Poppins Medium, slide 8s loop.
 
-### 4.2 — Sélection finale
-
-Dans `output/output_manifest.json` : marquer la voix retenue dans
-`episodes.<ep>.selected`. Les autres voix MP4 restent versionnées
-(`do_not_delete: true`).
-
----
-
-## PHASE 5 — Anonymisation + upload
-
-### 5.1 — Strip metadata avant upload
-
-Sur le Mac dédié (jamais le PC dev) :
+### 8.4 Final assembly
 
 ```bash
-cp scripts/clean_metadata.sh ~/Downloads/petitmalin_upload/
-cd ~/Downloads/petitmalin_upload/
-chmod +x clean_metadata.sh
-./clean_metadata.sh
+.venv/bin/python scripts/generators/assemble_microlearning.py \
+  --project microlearning_youtube --episode v09_<topic> --voice youtube500
 ```
 
-Couches nettoyées :
-1. EXIF / IPTC / XMP / ICC (exiftool)
-2. Container metadata MP4 / MOV (ffmpeg `-map_metadata -1` zero re-encode)
-3. macOS xattrs (Quarantine, kMDItemWhereFroms, Spotlight)
+Sortie : `output/v09_<topic>_youtube500.mp4` (~12–17 MB, 1920×1080@30).
 
-Le script demande confirmation, backup auto dans `_originals_backup_<TS>/`.
-
-### 5.2 — Upload YouTube
-
-- **Titre** : copier `overrides.json[<ep>].title` (formule virale option A)
-- **Description** : `description_template` du script, augmenté de hashtags
-- **Tags** : 10-15 tags pertinents (psychologie, neurosciences, productivité,
-  + sujet spécifique)
-- **Thumbnail** : `youtube_preview/variants/v1_doodle_minimal/assets/thumbnails/<ep>.png`
-- **Visibilité** : Privé puis Public quand validé
-- **Programmation** : tous les **mardis** à heure régulière (algo récompense la régularité)
-- **Cards / End screens** : ajouter end screen avec teaser épisode suivant
-- **Pinned comment** : question d'engagement liée au sujet
+Sélection finale → `output_manifest.json` :
+```json
+{"episodes": {"v09_<topic>": {"selected": "v09_<topic>_youtube500.mp4", "selected_voice": "youtube500"}}}
+```
 
 ---
 
-## Best practices CROSS-PIPELINE
+## 9. E7 — Auto-pack publication (UPLOAD_<ep>.md)
 
-### Lineage (CRITIQUE)
-- Tout asset généré = manifest JSON avec model + seed + prompt + params
-- `output_manifest.json` au niveau projet liste tous les MP4 finaux
-  avec voix sélectionnée et raison de rejet pour les autres
+### 9.1 Génération auto-pack
 
-### Versionning
-- **JAMAIS** écraser un asset validé : `_v2`, `_v3`, `_pretrim_v1`
+```bash
+.venv/bin/python scripts/generators/generate_upload_pack.py --episode v09_<topic>
+```
+
+Produit `output/v09_<topic>/UPLOAD_v09_<topic>.md` avec :
+
+1. **10 titres viraux ULTRA-POSITIFS** (pattern identity-flatter canon "10 signes que tu es un génie sans le savoir") :
+   - Listicle + identity flatter + reveal caché
+   - Tous postulent le viewer est **déjà** capable → la vidéo lui montre la preuve
+   - Biais : listicle, identity-flatter, conditional, social-proof, transformation, surprise-reframe, destiny, autorité, curiosity-gap
+   - **ÉVITER** : counter-intuitive accusatoire ("T'es pas X"), "On t'a menti", "personne te dira", "foutu", "détruit"
+
+2. **10 thumbnails composites** :
+   - 1280×720, DA `#FF6A00` (JAMAIS #FF3B00)
+   - Texte gauche 52% (3 lignes Poppins Bold, ligne 2 surlignée orange)
+   - Image droite 48% (cover-crop d'un visuel doodle Klein/stock — ratio 614:720 ~ 0.853)
+   - Naming : `v09_<topic>_<suffix>.png` dans `youtube_preview/variants/v4_aggressive/assets/thumbnails/`
+   - Browser : `/thumbnails/compare?project=microlearning_youtube`
+   - Pick winner via UI → écrit `episodes.<ep>.thumbnail_winner` dans output_manifest
+
+3. **Description YouTube** (copy-paste pure, séparée des notes internes) :
+   - Hook 3 lignes percutantes
+   - Promesse claire (sans spoiler)
+   - Chapitres timecodes (auto-extraits des sections script)
+   - Sources scientifiques 3-4 (livres + papers)
+   - Question d'engagement
+   - CTA abo + cadence
+   - 6 hashtags topic-spécifiques
+
+4. **Tags** : 25–30 tags FR (auto-extraits des keywords script + topic-générique + chaîne)
+
+5. **Settings YouTube Studio table** (toutes valeurs) :
+   - Visibilité : Programmé mardi 19h00 FR
+   - Catégorie : Éducation
+   - Audience : Pas pour enfants
+   - Playlist : Petit Malin — Saison 1
+   - **Premiere mode : NON** (chaîne <500 subs → "live to 0" pollue heure algo)
+   - Commentaires : Activés, tri "Top"
+
+6. **Comment à épingler** (copy-paste)
+
+7. **NOTES INTERNES** (clairement séparées avec `# 📝 NOTES INTERNES — ne PAS uploader`) :
+   - Take éditorial (pourquoi positif vs négatif)
+   - Stratégie publication J-1 / J0 / J+1-7
+   - Métriques cibles
+   - A/B test plan
+   - Métadonnées techniques + lineage
+
+### 9.2 Pattern titres viraux ultra-positifs (canon)
+
+```
+[NUMBER] [SIGNES/HABITUDES/PREUVES] [POSITIVE IDENTITY] [HIDDEN/SECRET]
+
+Exemples :
+- "10 signes que t'es plus motivé que t'imagines"
+- "8 trucs que font les hyper-productifs (tu en fais déjà 3)"
+- "Si tu fais ça, t'es plus discipliné que 95% des gens"
+- "4 preuves que ton cerveau a un potentiel énorme"
+- "Tu fais déjà 80% du chemin — voilà les 20% restants"
+```
+
+Anti-pattern (sur chaîne neuve < 1k subs) :
+```
+"5 erreurs qui détruisent ta motivation" → high CTR, low retention, low LTV subs
+```
+
+### 9.3 Workflow user
+
+1. Lance auto-pack
+2. Ouvre `output/v09_<topic>/UPLOAD_v09_<topic>.md` (rendu dans panel description /storyboard)
+3. Pick titre dans `📋 TITRES`
+4. Pick thumb dans `/thumbnails/compare` → marque winner via UI (POST `/api/thumbnail_pick_winner`)
+5. Copy-paste sections `⚙ COPY-PASTE` vers YouTube Studio
+6. Run `scripts/clean_metadata.sh` sur Mac dédié AVANT upload
+
+---
+
+## 10. E8 — Upload YouTube (Mac dédié)
+
+```bash
+# Sur Mac (PC dev jamais)
+scp output/v09_<topic>/final_*.mp4 mac:~/Downloads/petitmalin_upload/
+scp youtube_preview/variants/v4_aggressive/assets/thumbnails/v09_<topic>_<winner>.png mac:~/Downloads/petitmalin_upload/
+ssh mac '
+  cd ~/Downloads/petitmalin_upload/
+  ./clean_metadata.sh    # exiftool + ffmpeg -map_metadata -1 + xattr strip
+'
+```
+
+Puis YouTube Studio :
+- Upload MP4 → Programmé mardi 19h00 FR
+- Champs : copy-paste depuis UPLOAD_<ep>.md sections `⚙`
+- Thumb upload : winner file
+- End screen : 1× vidéo suggérée + 1× abo (15 dernières sec)
+- Pin commentaire dans les 5 min après publication
+- Post Community tab veille (J-1) — teaser
+
+---
+
+## 11. Best practices cross-pipeline
+
+### 11.1 Lineage (intransigeant)
+
+- Tout asset = manifest JSON (model + seed + prompt + params + date)
+- `output_manifest.json` au niveau projet liste tous MP4 finaux avec voice retenue + raison rejet des autres
+- `verdict_<channel>_image` dans tracking → audit-trail des sélections
+- `do_not_delete: true` sur tout asset rejeté (versionner, jamais supprimer)
+
+### 11.2 Versioning
+
+- `_v2`, `_v3`, `_pretrim_v1` plutôt qu'écraser
 - Backup avant retraitement (cf `retrim_episode_voice.py`)
-- `INTERDICTION ABSOLUE de supprimer des assets` (cf `CLAUDE.md`)
+- `INTERDICTION ABSOLUE` de `rm`/`unlink` sur assets validés (cf CLAUDE.md)
 
-### Reproductibilité
-- Tout générateur écrit son manifest avec **tous** les params
-- Tout module timing passe par `shared.scene_timing.SceneTimingPlan`
-- Renderers ne refont jamais d'arithmétique de timing inline
+### 11.3 GPU dispatch
 
-### Anti-pattern à éviter (post-mortem v02 deep800)
-- **Jamais** de trim aveugle constant sur chunks TTS
-  → toujours `trim_to_speech_onset` adaptive
-- **Jamais** de pad/depad asymétrique sur LTX
-  → toujours `pad_audio` + `depad_video` matched
+- **Dual 3090 depuis 2026-05-07** : `shared.gpu_config.pick_gpu_for(job)` → GPU 0 ComfyUI, GPU 1 TTS/Whisper/Ollama
+- Power cap 260 W chacun, thermal abort 83 °C
+- Coexistence Qwen3 + ComfyUI = OK (vs single-GPU mutex avant)
+- ThermalLogger CSV + watchdog inline `_wait_if_hot()` dans workers
 
-### Configuration GPU (depuis 2026-05-07)
-- **Dual 3090** : `pick_gpu_for("comfyui")` → GPU 0, `pick_gpu_for("tts")` → GPU 1
-- Coexistence Qwen3 + ComfyUI possible (vs single-GPU mutex avant)
-- Power cap 260 W, monitor thermal via `gpu_thermal_log.py`
+### 11.4 Anti-patterns à NE PAS reproduire (incluant les règles CLAUDE.md)
+
+| Anti-pattern | Correctif | Origine |
+|---|---|---|
+| **`rm`/`unlink` sur assets validés** | versionner v2/v3, JAMAIS supprimer (CLAUDE.md règle absolue) | INTERDICTION ABSOLUE projet |
+| **Écrire hors `/media/adam/ssd1to/`** | tout reste sur SSD (logs, temp, outputs) | CLAUDE.md critical |
+| **Lancer GPU sans dry-run** | toujours valider prompts + shot mapping AVANT batch (coût zéro vs heures de gâchis) | CLAUDE.md règle |
+| **Générer hors pipeline** (direct ComfyUI / TTS subprocess) | TOUT par `generate_images_fe.py` / `clone_icl_all.py` (sinon casse lineage) | CLAUDE.md règle |
+| **Manifest pas re-sync après gen** | `n_shots` = file count on disk (glob), pas batch counter | lineage break v02-v06 |
+| Trim TTS aveugle 0.4s | `trim_to_speech_onset` adaptive | v02 deep800 décapité 2026-05-09 |
+| Pad/depad LTX asymétrique | `pad_audio` + `depad_video` matched | v02 final coupé tail |
+| Em-dash dans `text` TTS | `,` ou `:` à la place | Qwen3 mal-phrase |
+| ThermalLogger sans gate | `_wait_if_hot()` inline dans workers | observer-only ne throttle pas |
+| `pgrep -f` self-match | check exact PID via `kill -0 $PID` | infinite loop monitor |
+| Highlights regen sans curated v4 | passe `_curate_highlights.py` AVANT scene gen | v04-v07 0 highlights 4× signaler |
+| Title clickbait négatif sur chaîne neuve | identity-flatter ultra-positif (post-v02 pivot 2026-05-13) | v02 avait clickbait négatif → user demande positif après publication |
+| Thumb non-conforme #FF3B00 | toujours `#FF6A00` DA | rouge ≠ orange brûlé |
+| Annoncer "auto" pour scripts inexistants | dire honnêtement ce qui marche + ce qu'il reste à écrire | critique agent 2026-05-13 |
 
 ---
 
-## Workflow type — création v08 from scratch
+## 12. Fixes critiques toujours actifs (ne pas casser)
+
+1. **Ink-to-alpha transparency** (`shared/scene_renderer.py::_ink_to_alpha`) — Klein/Flux PNG line-art → fond imparfait 253-254 transparenté, halo rectangulaire éliminé.
+
+2. **W channel priority** (`generate_scenes.py::_selected_word_image_for_shot`) — `selected_image=W` → lit le mot depuis manifest et render orange BG + mot blanc dynamique.
+
+3. **Stale per-episode timestamps** (`storyboard_viewer.py`) — fraîcheur MP4 compare contre `verdict_*_image_timestamp` de l'épisode SPÉCIFIQUE, pas mtime tracking.json global.
+
+4. **Highlights règle rythme** (`scripts/_curate_highlights.py v4`) — attention-mechanism tier-scoring, topic word bloqué, max 2 occurrences/mot.
+
+5. **Voice timings v04 fix** — period-counting matcher (vs LCS legacy), `--force` si shot 1 > 5s pour texte court.
+
+6. **Thumbs compare grid padding** — `n_variants` = max thumbs across eps, paddé `tc-thumb empty`.
+
+7. **`update_verdict` line en int** (`shared/tracking.py`) — TypeError silencieux sur `line + 1` si str.
+
+8. **SVG raster cairosvg + mtime-keyed cache** (channels G/H/I).
+
+9. **Scene auto-archive prior** (`_archive_prior_scene_variants` on re-render).
+
+10. **TextSplitter v2 OR-merge** (`_tokenize_highlights`) — apostrophes `t'**word**` matchent correctement.
+
+11. **Description panel /storyboard** lit `output/<ep>/UPLOAD_<ep>.md` markdown rendu live.
+
+12. **Thumbs regex acceptante** (`r"(v\d+_[a-z]+)(?:_(.+))?$"`) — accepte tout suffix sans casser le grid.
+
+---
+
+## 13. Workflow type — v09 from scratch (single-session)
 
 ```bash
-# 1. Écrire le script
-# Éditer projects/microlearning_youtube/scripts/script_v08_xxx.json
+EP=v09_habitudes  # à choisir en E1
 
-# 2. Générer images F (5-15 min GPU)
-python scripts/batch/generate_images_fe.py --episode v08_xxx --channel F
+# === E0 — Register l'épisode dans les 3 dicts EPISODES (5 min) ===
+# Éditer scripts/batch/clone_icl_all.py + generate_timings_all.py + generate_images_fe.py
+# Ajouter : "v09_habitudes": PROJECTS / "scripts/script_v09_habitudes.json"
 
-# 3. Générer voix (3 voix × 4 min = 12 min GPU)
-python scripts/batch/clone_icl_all.py --episode v08_xxx
+# === E1 — Subject (5 min user) ===
+# Pick topic + draft brief manuel (LLM Claude/ChatGPT avec template §4.3)
 
-# 4. Voice timings Whisper (1 min GPU)
-python scripts/batch/generate_timings_all.py --episode v08_xxx --voice youtube500
+# === E2 — Script (20 min user) ===
+# Édite scripts/script_$EP.json (modèle : scripts/script_v02_dopamine.json)
+# Open /studio?episode=$EP&shot=1 pour highlights edit live
+.venv/bin/python scripts/_curate_highlights.py $EP    # signature positionnelle
 
-# 5. Thumbnail (instant)
-python scripts/generators/generate_youtube_thumbnails.py --episode v08_xxx
+# === E3 — TTS + timings (auto, 10 min GPU) ===
+.venv_qwen_tts/bin/python scripts/batch/clone_icl_all.py --episode $EP
+.venv/bin/python scripts/batch/generate_timings_all.py --episode $EP --voice youtube500
 
-# 6. List cards (intros techniques) (~30 sec)
-python scripts/generators/generate_list_cards.py --episode v08_xxx
+# === E4 — Images stock-first (10 min user) ===
+.venv_comfyui/bin/python scripts/stock/07_match_episode_clip.py --episode $EP --top-k 200
+# Lit script → écrit segments/$EP/stock_matches.json (channels I + S)
+# User review /studio → POST /api/stock_select → tracking.json
 
-# 7. Scenes (10-15 min CPU pour 100+ shots)
-python scripts/generators/generate_scenes.py --episode v08_xxx
+# === E5 — Klein fallback EN PARALLÈLE de E4 ===
+bash launch_comfyui_dual.sh
+mkdir -p workspace/logs
+nohup .venv/bin/python scripts/batch/generate_images_fe.py --episode $EP --channel F \
+  > workspace/logs/klein_$EP.log 2>&1 &
+# ⚠ Régénère TOUS les shots Klein F — du gâchis si stock-pick suffit pour 90%.
+#    Future optim : lancer Klein seulement sur shots où stock top-1 score < seuil.
 
-# 8. Assembler la vidéo finale (2 min)
-python scripts/generators/assemble_microlearning.py \
-  --project microlearning_youtube --episode v08_xxx --voice youtube500
+# === E6 — Scenes + assembly (auto, 15 min CPU) ===
+.venv/bin/python scripts/generators/generate_scenes.py --episode $EP
+.venv/bin/python scripts/generators/generate_list_cards.py --episode $EP
+.venv/bin/python scripts/generators/assemble_microlearning.py \
+  --project microlearning_youtube --episode $EP --voice youtube500
+# ⚠ --voice est obligatoire CLI — assemble ne lit PAS output_manifest.selected_voice
 
-# 9. Marquer dans output_manifest
-# Éditer output/output_manifest.json : episodes.v08_xxx.selected = "v08_xxx_youtube500.mp4"
+# === E7 — UPLOAD pack (5 min user) ===
+# Pas de script générique encore — copier output/v02_dopamine/UPLOAD_v02_dopamine.md
+# comme template et adapter (titres viraux ultra-positifs + thumbs 10 variants)
+cp output/v02_dopamine/UPLOAD_v02_dopamine.md output/$EP/UPLOAD_$EP.md
+# Éditer manuellement § TITRES, § THUMBNAILS, § DESCRIPTION
 
-# 10. Anonymiser sur Mac + upload
-# scp output/v08_xxx_youtube500.mp4 + thumbnails/v08_xxx.png mac:~/Downloads/petitmalin_upload/
-# Run clean_metadata.sh sur le Mac, puis upload Studio YouTube
+# === E8 — Upload (Mac dédié, scripts/clean_metadata.sh doit déjà être sur Mac) ===
+scp output/$EP/final_*.mp4 mac:~/Downloads/petitmalin_upload/
+scp youtube_preview/variants/v4_aggressive/assets/thumbnails/${EP}_<winner>.png mac:~/Downloads/petitmalin_upload/
+ssh mac 'cd ~/Downloads/petitmalin_upload/ && ./clean_metadata.sh'
+# → Upload via YouTube Studio web UI (copy-paste depuis UPLOAD_$EP.md)
 ```
 
-Total temps homme : ~2 h (écriture) + ~30 min (validation visuelle viewer)
-Total temps machine : ~30 min GPU + ~15 min CPU.
+**Total temps user actif (E1+E2+E4+E7) : ~45 min.**
+**Total temps machine wall-clock : ~45 min (parallélisé E4+E5).**
 
 ---
 
-## Index des docs détaillés
+## 14. Scripts à écrire (gaps actuels)
 
-- **DA visuelle** : `_shared/da_references.md` (banner + PP + couleurs)
-- **Bio + identité** : `_shared/bio_proposals.md` (3 angles)
-- **Titres viraux + biais** : `_shared/viral_titles_biases.md`
-- **Titres par épisode v02-v08** : `_shared/viral_proposals_per_episode.md`
-- **List cards (transitions section)** : `_shared/list_cards_system.md`
-- **Scenes (image + texte composé)** : `_shared/scenes_system.md`
-- **Anonymat upload** : `scripts/clean_metadata.sh`
-- **DA legacy (channels A-F)** : `DIRECTION_ARTISTIQUE.md` (pré-DA refonte mai 2026)
+État honnête : certains automatismes décrits ci-dessus ne sont pas encore packagés. Liste à combler :
 
-## Fixes critiques 2026-05-11 (à NE PAS oublier en cas de reprise neuve)
+- [ ] `scripts/generators/_brief_prompts.py` — LLM-prompted brief generation depuis subject
+- [ ] `scripts/preflight_episode.py` — single-command audit avant scenes
+- [ ] `scripts/generators/generate_upload_pack.py` — auto UPLOAD_<ep>.md (titres + thumbs + description)
+- [ ] `scripts/stock/05_match_episode.py` — confirmer signature (déjà `_episode` matcher quelque part ?)
 
-Ces fixes sont déjà intégrés au code mais documentés ici pour un agent
-qui prendrait le projet en main sans contexte :
-
-1. **Ink-to-alpha transparency** (`shared/scene_renderer.py::_ink_to_alpha`) :
-   chaque PNG Klein/Flux line-art passe par cette helper avant compositing.
-   Convertit le fond 253-254 blanc imparfait → transparent + RGB noir pur.
-   Élimine le halo rectangulaire visible sur n'importe quel canvas color.
-
-2. **W channel priority** (`scripts/generators/generate_scenes.py::_selected_word_image_for_shot`) :
-   quand un shot a `selected_image=W` dans `tracking.json` (utilisateur a
-   généré un word-image via le viewer), le generator lit le mot depuis le
-   `*.manifest.json` du PNG W et passe `word_image_text=<mot>` à SceneSpec
-   au lieu de l'image flux. La scene est rendue en mode orange BG + mot
-   blanc dynamique. **Sans ce fix**, l'assembly utilise l'ancienne image
-   flux malgré la sélection W.
-
-3. **Stale detection per-episode verdict timestamps**
-   (`storyboard_viewer.py` lignes 248 & 836) : la fraîcheur d'un MP4
-   compare contre les `verdict_*_image_timestamp` de l'épisode SPÉCIFIQUE
-   dans `tracking.json`, NOT le mtime du fichier tracking.json (qui change
-   pour any verdict any episode → false-positive stale). Le viewer dit
-   "ready" quand le MP4 est plus récent que tous les inputs *vraiment*
-   pertinents.
-
-4. **Highlights orange — 30-40% combiné** (révision v3 2026-05-11) :
-   compter les 3 sources (text_display + W + list-cards) ensemble, pas
-   les highlights texte seuls. Voir Phase 1.3 bis ci-dessus.
-
-5. **Voice timings v04 fix** : si shot 1 > 5s pour un texte court,
-   c'est l'ancien matcher LCS qui a échoué — régénérer avec
-   `generate_timings_all.py --episode <ep> --voice <v> --force`. Le
-   period-counting matcher actuel devrait corriger.
-
-6. **Thumbnails compare grid padding** (`viewer/pages/thumbnails_compare.py`) :
-   `n_variants` = max thumbs across eps, chaque row paddée avec
-   `tc-thumb empty` jusqu'à n_variants. Sans ça, un épisode avec plus de
-   thumbnails que les autres décale toutes les rows suivantes.
-
-7. **`update_verdict` exige `line` en int** (`shared/tracking.py`) : passer
-   un str cause TypeError silencieux sur `line + 1` au sein de la
-   fonction. Tous les sites d'appel doivent convertir explicitement.
+Tant que ces 4 scripts ne sont pas écrits, exécuter manuellement (cf v02 manual cycle 2026-05-12 → 13). Les générateurs viraux pour `UPLOAD_<ep>.md` peuvent partir du modèle `v02_dopamine/UPLOAD_v02_dopamine.md` qui est canonique.
 
 ---
 
-## À itérer (idées non encore livrées)
+## 15. À itérer (future)
 
-- [ ] Auto-pick layout selon `shot.section` (hook = full_image, technique = text_left, etc.)
-- [ ] Auto-detect mots-clés dans le texte → highlight orange dans les scenes
-- [ ] Mode vertical 1080×1920 pour Shorts
-- [ ] Génération automatique de la description YouTube depuis script + hashtags
-- [ ] Newsletter Substack auto-générée par épisode
-- [ ] A/B test thumbnail (2 variants par épisode → choisir après 100 vues)
+- [ ] Auto-pick layout selon `shot.section` (hook=full_image, technique=text_left)
+- [ ] Auto-detect mots-clés → highlight orange (proposition LLM pré-curation)
+- [ ] Mode vertical 1080×1920 pour Shorts (variants/v5_shorts/)
+- [ ] Newsletter Substack auto par épisode
+- [ ] A/B title YouTube après 100 vues si CTR < 4%
 - [ ] PsyMinute-style channel (calme, public + âgé) — Projet 2 séparé
+
+---
+
+## Index docs détaillés
+
+- DA visuelle : `_shared/da_references.md` (banner + PP + couleurs)
+- Bio + angles : `_shared/bio_proposals.md`
+- Titres viraux + biais : `_shared/viral_titles_biases.md`
+- List cards : `_shared/list_cards_system.md`
+- Scenes : `_shared/scenes_system.md`
+- Anonymat upload : `scripts/clean_metadata.sh`
+- DA legacy (channels A-F historique) : `DIRECTION_ARTISTIQUE.md`
+- Modèle UPLOAD : `output/v02_dopamine/UPLOAD_v02_dopamine.md`
