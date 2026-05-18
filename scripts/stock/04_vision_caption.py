@@ -184,8 +184,46 @@ def caption_one(asset_id: int, thumb_path: str) -> tuple[int, dict | None, float
     return (asset_id, None, time.time() - t0)
 
 
+def _encode_caption_payload(parsed: dict) -> bytes | None:
+    """Build the CLIP text embedding for caption + lexical_field_en (P11c fix
+    2026-05-18). The matcher uses this as a second cosine signal in addition
+    to the visual `clip_embedding`. Returns the float32 little-endian blob
+    suitable for sqlite, or None if CLIP isn't available (no GPU/no torch).
+
+    Why caption + lexical_field_en : the caption is one sentence (canonical
+    description), the lexical field is 8-15 synonyms/related terms — combined
+    they form a richer text signal than caption alone. We don't include
+    lexical_field_fr because the matcher queries are EN-normalised at the
+    `query_gen.py` step.
+    """
+    try:
+        from shared.stock.clip_search import encode_text  # lazy : avoid CLIP load if save_results never called
+    except Exception as e:
+        print(f"  CLIP unavailable, skipping caption_embedding: {e}", flush=True)
+        return None
+    caption = parsed.get("caption", "") or ""
+    lex_en = parsed.get("lexical_field_en", []) or []
+    if not isinstance(lex_en, list):
+        lex_en = []
+    payload = caption + (" " + " ".join(str(w) for w in lex_en) if lex_en else "")
+    if not payload.strip():
+        return None
+    try:
+        emb = encode_text(payload)  # (768,) float32, L2-normalised
+        return emb.tobytes()
+    except Exception as e:
+        print(f"  encode_text failed: {e}", flush=True)
+        return None
+
+
 def save_results(results: list[tuple[int, dict]]) -> int:
-    """Write captions to sqlite. Returns count written."""
+    """Write captions to sqlite. Returns count written.
+
+    P11c fix (2026-05-18) : ALSO compute caption_embedding (CLIP text encoding
+    of caption + lexical_field_en) and persist it. Without this, the matcher
+    can't use captions as a similarity signal — the column was previously NULL
+    for every captioned asset, making the captioning job effectively write-only.
+    """
     if not results:
         return 0
     with db() as conn:
@@ -198,13 +236,68 @@ def save_results(results: list[tuple[int, dict]]) -> int:
                 actions = json.dumps(parsed.get("actions", []), ensure_ascii=False)
                 emotions = json.dumps(parsed.get("emotions", []), ensure_ascii=False)
                 setting = parsed.get("setting", "") or ""
-                conn.execute(
-                    "UPDATE assets SET vision_caption=?, subjects=?, actions=?, emotions=?, setting=? WHERE id=?",
-                    (vc, subjects, actions, emotions, setting, aid),
-                )
+                # P11c : compute CLIP embedding of caption text (may return None
+                # if CLIP unavailable — we still save the JSON fields).
+                cap_emb_blob = _encode_caption_payload(parsed)
+                if cap_emb_blob is not None:
+                    conn.execute(
+                        "UPDATE assets SET vision_caption=?, subjects=?, actions=?, "
+                        "emotions=?, setting=?, caption_embedding=? WHERE id=?",
+                        (vc, subjects, actions, emotions, setting, cap_emb_blob, aid),
+                    )
+                else:
+                    conn.execute(
+                        "UPDATE assets SET vision_caption=?, subjects=?, actions=?, "
+                        "emotions=?, setting=? WHERE id=?",
+                        (vc, subjects, actions, emotions, setting, aid),
+                    )
             except Exception as e:
                 print(f"  save error asset {aid}: {e}", flush=True)
     return len(results)
+
+
+def backfill_caption_embeddings(batch_size: int = 100) -> int:
+    """One-shot pass : compute caption_embedding for every asset that has
+    vision_caption but NULL caption_embedding (i.e. assets captioned before
+    the P11c fix). Returns count written.
+
+    Run via : `python scripts/stock/04_vision_caption.py --backfill-embeddings`
+    """
+    n_done = 0
+    with db() as conn:
+        rows = conn.execute(
+            "SELECT id, vision_caption FROM assets "
+            "WHERE vision_caption IS NOT NULL "
+            "AND vision_caption != '' "
+            "AND caption_embedding IS NULL"
+        ).fetchall()
+    if not rows:
+        print("No assets to backfill — caption_embedding fully populated.", flush=True)
+        return 0
+    print(f"Backfilling caption_embedding for {len(rows)} assets…", flush=True)
+    pending: list[tuple[bytes, int]] = []
+    for r in rows:
+        try:
+            parsed = json.loads(r["vision_caption"])
+        except (TypeError, json.JSONDecodeError):
+            continue
+        blob = _encode_caption_payload(parsed)
+        if blob is None:
+            continue
+        pending.append((blob, r["id"]))
+        if len(pending) >= batch_size:
+            with db() as conn:
+                conn.executemany("UPDATE assets SET caption_embedding=? WHERE id=?", pending)
+            n_done += len(pending)
+            pending = []
+            if n_done % 500 == 0:
+                print(f"  backfilled {n_done}/{len(rows)}", flush=True)
+    if pending:
+        with db() as conn:
+            conn.executemany("UPDATE assets SET caption_embedding=? WHERE id=?", pending)
+        n_done += len(pending)
+    print(f"Backfilled {n_done} caption_embedding values.", flush=True)
+    return n_done
 
 
 def main():
@@ -221,7 +314,15 @@ def main():
                    help="Process emoji sources too (overrides --skip-emojis)")
     p.add_argument("--save-every", type=int, default=50,
                    help="Commit batch every N captions (default 50)")
+    p.add_argument("--backfill-embeddings", action="store_true",
+                   help="Skip the captioning loop ; just compute caption_embedding "
+                        "for assets that already have vision_caption (P11c fix retro).")
     args = p.parse_args()
+
+    # P11c retro-fix path : assets captioned before the embedding step was wired.
+    if args.backfill_embeddings:
+        backfill_caption_embeddings()
+        return
 
     skip_emojis = args.skip_emojis and not args.include_emojis
 

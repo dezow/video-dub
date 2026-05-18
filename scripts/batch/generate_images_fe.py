@@ -70,10 +70,15 @@ def log(msg):
 
 
 def image_exists(seg_dir, shot_id, channel):
-    """Check if a channel image already exists for this shot."""
-    for f in seg_dir.glob(f"shot_{shot_id:02d}_flux_{channel}*.png"):
-        return True
-    return False
+    """Check if a channel image already exists for this shot.
+
+    Drift #8 fix (2026-05-18) : accept BOTH legacy 2-digit (`shot_NN_...`,
+    used in v02-v09 production) AND new 3-digit (`shot_NNN_...`, canonical
+    going forward). Glob `shot_*_flux_X*.png` then filter on the numeric
+    prefix matching the requested shot_id."""
+    pat_legacy = f"shot_{shot_id:02d}_flux_{channel}*.png"
+    pat_new = f"shot_{shot_id:03d}_flux_{channel}*.png"
+    return any(seg_dir.glob(pat_legacy)) or any(seg_dir.glob(pat_new))
 
 
 def save_manifest(seg_dir, episode, channel, n_shots, conf):
@@ -195,7 +200,10 @@ def main():
             if not args.force and image_exists(seg_dir, sid, args.channel):
                 total_skip += 1
                 continue
-            out_name = f"shot_{sid:02d}_flux_{args.channel}"
+            # Drift #8 fix (2026-05-18) : 3-digit shot ID. Existing v02-v09
+            # episodes keep their 2-digit assets (never deleted) ; new regens
+            # and new episodes use 3-digit going forward.
+            out_name = f"shot_{sid:03d}_flux_{args.channel}"
             if args.dry_run:
                 log(f"  Shot {sid:03d}: [DRY] {args.channel} ({len(prompt)} chars)")
                 total_gen += 1

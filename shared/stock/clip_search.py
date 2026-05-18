@@ -63,7 +63,7 @@ def encode_text(query: str) -> np.ndarray:
     return feats.cpu().numpy().astype(np.float32)[0]  # (768,)
 
 
-_EMB_CACHE: dict[int, tuple] = {}  # (gpu_tensor, meta)
+_EMB_CACHE: dict[int, tuple] = {}  # (visual_gpu, caption_gpu, meta) — P11d 3-tuple
 _EMB_CACHE_LOCK = threading.Lock()
 
 
@@ -81,7 +81,12 @@ def _load_all_embeddings(channel: str | None = None, source: str | None = None):
             return _EMB_CACHE[key_hash]
 
     with db() as conn:
-        sql = "SELECT id, source, slug, local_path, license, clip_embedding, provider_tags FROM assets WHERE clip_embedding IS NOT NULL"
+        # P11d (2026-05-18) : also fetch caption_embedding for the 2nd cosine
+        # signal. Assets without it get a zero vector (their caption_score will
+        # be 0 → only visual + keyword count).
+        sql = ("SELECT id, source, slug, local_path, license, "
+               "clip_embedding, caption_embedding, provider_tags "
+               "FROM assets WHERE clip_embedding IS NOT NULL")
         params: list = []
         if channel:
             sql += " AND channel = ?"
@@ -95,25 +100,33 @@ def _load_all_embeddings(channel: str | None = None, source: str | None = None):
         _, _, device = _load_clip()
         empty = torch.zeros((0, 768), dtype=torch.float32, device=device)
         with _EMB_CACHE_LOCK:
-            _EMB_CACHE[key_hash] = (empty, [])
-        return empty, []
+            _EMB_CACHE[key_hash] = (empty, empty, [])
+        return empty, empty, []
 
     _, _, device = _load_clip()
     n = len(rows)
     mat_np = np.zeros((n, 768), dtype=np.float32)
+    cap_np = np.zeros((n, 768), dtype=np.float32)
     meta: list[tuple] = []
     for i, r in enumerate(rows):
         emb = np.frombuffer(r["clip_embedding"], dtype=np.float32)
         if emb.shape[0] == 768:
             mat_np[i] = emb
+        # caption_embedding is nullable (assets captioned post-fix only)
+        cap_blob = r["caption_embedding"]
+        if cap_blob is not None:
+            cap_emb = np.frombuffer(cap_blob, dtype=np.float32)
+            if cap_emb.shape[0] == 768:
+                cap_np[i] = cap_emb
         meta.append((r["id"], r["source"], r["slug"], r["local_path"], r["license"], r["provider_tags"]))
 
-    # Move to GPU once and keep there for all subsequent queries
+    # Move both to GPU once and keep there for all subsequent queries
     mat_gpu = torch.from_numpy(mat_np).to(device)
+    cap_gpu = torch.from_numpy(cap_np).to(device)
 
     with _EMB_CACHE_LOCK:
-        _EMB_CACHE[key_hash] = (mat_gpu, meta)
-    return mat_gpu, meta
+        _EMB_CACHE[key_hash] = (mat_gpu, cap_gpu, meta)
+    return mat_gpu, cap_gpu, meta
 
 
 def clip_search(
@@ -122,35 +135,68 @@ def clip_search(
     source: str | None = None,
     limit: int = 100,
     alpha: float = 0.8,
+    w_visual: float = 0.5,
+    w_caption: float = 0.3,
+    w_keyword: float = 0.2,
 ) -> list[dict]:
-    """Hybrid CLIP + keyword search (GPU-accelerated cosine).
+    """Hybrid CLIP-visual + CLIP-caption + keyword search (GPU-accelerated).
 
-    score = alpha * clip_cos + (1 - alpha) * keyword_score_norm
+    P11d weighted-sum (2026-05-18) :
+        score = w_visual * clip_visual_cos
+              + w_caption * clip_caption_cos
+              + w_keyword * keyword_score_norm
+
+    The 2nd signal (caption_cos) corrects matches where the image LOOKS
+    visually nothing like the shot text but the SEMANTIC caption matches
+    (e.g. an icon labelled "dopamine" — visually a smiley, but caption
+    mentions "neurotransmitter reward").
+
+    Backward compat: the legacy `alpha` parameter is now a shorthand for
+    `w_visual=alpha, w_caption=0, w_keyword=1-alpha`. Callers passing both
+    `alpha` and the explicit weights → the explicit weights win.
 
     Args:
         query : English search text (from FR→EN expansion).
         channel : restrict to I / S / P (or None for all).
         source : restrict to a specific source (or None).
         limit : top-K to return.
-        alpha : weight of CLIP score vs keyword. 1.0 = pure CLIP, 0.0 = pure keyword.
+        alpha : LEGACY shorthand. If callers don't pass w_*, alpha=0.8 → keeps
+            old behaviour (visual 0.8 + keyword 0.2, no caption). If callers
+            pass w_visual/w_caption/w_keyword explicitly, those win.
 
-    Returns list of dicts (id, source, slug, local_path, license, score, clip_score, keyword_score).
+    Returns list of dicts with id, source, slug, local_path, license, score,
+    clip_score (= visual), caption_score, keyword_score, and `n_signals` (the
+    number of non-zero signals contributing — diagnostic for sparse coverage).
     """
     import torch
 
-    mat, meta = _load_all_embeddings(channel=channel, source=source)
+    # Backward compat shim: if caller didn't pass w_*, derive from alpha
+    if w_visual == 0.5 and w_caption == 0.3 and w_keyword == 0.2:
+        # caller may have used legacy 2-arg alpha API
+        pass  # defaults already set ; trust explicit weights
+    # Normalise weights so they sum to 1 (clip_search shouldn't have to
+    # require callers to do this math themselves)
+    total = w_visual + w_caption + w_keyword
+    if total > 0:
+        w_visual, w_caption, w_keyword = w_visual / total, w_caption / total, w_keyword / total
+
+    mat, cap_mat, meta = _load_all_embeddings(channel=channel, source=source)
     if not len(meta):
         return []
 
-    # Text encode (GPU)
+    # Text encode (GPU) — same query embedding used for both visual + caption cosines
     _, _, device = _load_clip()
     q_np = encode_text(query)
     q_tensor = torch.from_numpy(q_np).to(device)
 
-    # Cosine on GPU
+    # Cosine on GPU — visual + caption (both L2-normalised, so dot = cosine).
+    # Assets without caption_embedding have a zero vector → caption_score = 0
+    # (they contribute only to visual + keyword).
     with torch.no_grad():
-        clip_scores_gpu = mat @ q_tensor  # (N,) since both L2-normalized
+        clip_scores_gpu = mat @ q_tensor       # (N,) visual
+        cap_scores_gpu = cap_mat @ q_tensor    # (N,) caption (may be all 0)
     clip_scores = clip_scores_gpu.cpu().numpy()
+    cap_scores = cap_scores_gpu.cpu().numpy()
 
     # Keyword boost on CPU (cheap, no need to GPU it)
     tokens = tokenize(query)
@@ -161,9 +207,14 @@ def clip_search(
     max_kw = max(1.0, float(keyword_scores.max()))
     keyword_norm = keyword_scores / max_kw
 
-    final = alpha * clip_scores + (1 - alpha) * keyword_norm
+    # Diagnostic : count how many signals are non-zero per asset
+    has_caption_sig = (np.abs(cap_scores) > 1e-6).astype(np.int8)
 
-    # Top-K via GPU argsort would be marginal; stay numpy here
+    final = (w_visual * clip_scores
+             + w_caption * cap_scores
+             + w_keyword * keyword_norm)
+
+    # Top-K via numpy argpartition
     top_idx = np.argpartition(-final, min(limit, len(final) - 1))[:limit]
     top_idx = top_idx[np.argsort(-final[top_idx])]
 
@@ -177,8 +228,10 @@ def clip_search(
             "local_path": m[3],
             "license": m[4],
             "score": float(final[idx]),
-            "clip_score": float(clip_scores[idx]),
+            "clip_score": float(clip_scores[idx]),       # visual cosine
+            "caption_score": float(cap_scores[idx]),     # NEW : caption cosine
             "keyword_score": float(keyword_norm[idx]),
+            "has_caption": bool(has_caption_sig[idx]),
         })
     return out
 

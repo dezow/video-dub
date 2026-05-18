@@ -196,11 +196,14 @@ def _selected_word_image_for_shot(project: str, episode: str, shot_id: int) -> s
         p = ROOT / rel
         if p.exists():
             manifest_path = p.with_suffix(".manifest.json")
-    # Fallback : glob the segments dir for any matching word-image manifest
+    # Fallback : glob the segments dir for any matching word-image manifest.
+    # Drift #8 fix (2026-05-18) : accept BOTH legacy 2-digit (v02-v09
+    # production) and new 3-digit (post-fix epoch) naming schemes.
     if not manifest_path or not manifest_path.exists():
         seg = ROOT / "projects" / project / "segments" / episode
-        manifests = sorted(seg.glob(f"shot_{shot_id:02d}_word_*.manifest.json"),
-                           key=lambda x: x.stat().st_mtime, reverse=True)
+        candidates = list(seg.glob(f"shot_{shot_id:02d}_word_*.manifest.json"))
+        candidates += list(seg.glob(f"shot_{shot_id:03d}_word_*.manifest.json"))
+        manifests = sorted(candidates, key=lambda x: x.stat().st_mtime, reverse=True)
         if manifests:
             manifest_path = manifests[0]
     if not manifest_path or not manifest_path.exists():
