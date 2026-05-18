@@ -147,6 +147,15 @@ SCORED_PATTERNS = [
     )),
 ]
 
+# NOTE 2026-05-18 (reverted) : a rule-based DENSITY_FALLBACK_PATTERNS approach
+# was attempted but discarded — the user's canon explicitly requires LLM
+# reasoning for highlight picks ("c'est toi qui prend le relais tant qu'on
+# a pas de tel LLM fiable en local"). Density improvement is now handled
+# upstream by the agent-as-vendor pipeline that authors `text_display`
+# per shot with reasoning (see scripts/agent_curate_highlights.py).
+# This regex curator REMAINS available as a fast baseline for cases where
+# LLM-authored picks aren't yet available, but is NOT the canonical path.
+
 # Connector blocker : even if matched by a regex above, skip when the
 # entire matched span IS (or starts with) a connector. Applied AFTER
 # scoring so high-tier matches like "5 fois plus" are preserved.
@@ -208,11 +217,25 @@ def apply_highlight(text: str, match: re.Match) -> str:
     return text[:s] + "**" + text[s:e] + "**" + text[e:]
 
 
+# Canon density target on classical shots (excl. list-card intros).
+# HARD : no 2 consecutive plain shots ; SOFT : ≥50 % HL ; aspirational 55-65 %.
+# Reaching this target requires LLM-authored picks (see agent_curate_highlights.py),
+# not the rule-based fallback that was attempted + discarded 2026-05-18.
+TARGET_DENSITY_MIN_PCT = 50.0
+
+
 # ─────────────────────────────────────────────────────────────────────────
 # Per-episode driver
 # ─────────────────────────────────────────────────────────────────────────
-def curate_episode(ep_name: str, *, dry_run: bool = False) -> dict:
-    """Re-curate text_display for one episode. Returns stats dict."""
+def curate_episode(ep_name: str, *, dry_run: bool = False,
+                   force: bool = False) -> dict:
+    """Re-curate text_display for one episode. Returns stats dict.
+
+    DEFENSIVE DEFAULT (2026-05-18) : `force=False` PRESERVES existing
+    text_display (manual user picks are sacred). Only plain shots (without
+    `**`) get new highlights. `force=True` wipes and re-curates from scratch
+    — use only when explicitly asked.
+    """
     p = SCRIPTS_DIR / f"script_{ep_name}.json"
     if not p.exists():
         raise FileNotFoundError(p)
@@ -233,22 +256,33 @@ def curate_episode(ep_name: str, *, dry_run: bool = False) -> dict:
         elif not sec.startswith("technique_"):
             prev_section = None
 
-    # 2. CLEAR existing text_display so we can re-curate from scratch.
+    # 2. Clear existing text_display ONLY if --force. Default preserves
+    #    user's manual picks (canon rule : never overwrite validated work).
     cleared = 0
+    if force:
+        for s in shots:
+            if "text_display" in s:
+                del s["text_display"]
+                cleared += 1
+    # Pre-populate used_counts with words already present in existing
+    # text_display so they count against the 2-reuse cap.
+    preserved_counts: Counter[str] = Counter()
     for s in shots:
-        if "text_display" in s:
-            del s["text_display"]
-            cleared += 1
+        td = s.get("text_display") or ""
+        for span in re.findall(r"\*\*([^*]+)\*\*", td):
+            preserved_counts[span.strip().lower()] += 1
 
-    # 3. Iterate shots, picking highlights with attention-mechanism logic.
+    # 3. Pass 1 : pick high-tier (SCORED_PATTERNS) highlights.
     used_counts: Counter[str] = Counter()
     picks: list[dict] = []
+    classical_shots: list[dict] = []  # shots eligible for HL (not LC intros)
     for s in shots:
         if s["id"] in lc_intros:
-            continue  # list-card intro — leave alone
+            continue
         text = (s.get("text") or "").strip()
         if not text:
             continue
+        classical_shots.append(s)
         result = pick_highlight(text, topic, used_counts)
         if result is None:
             continue
@@ -262,7 +296,13 @@ def curate_episode(ep_name: str, *, dry_run: bool = False) -> dict:
             "text": text[:60],
             "highlight": match.group(),
             "score": score,
+            "tier": "scored",
         })
+
+    # NOTE 2026-05-18 : a rule-based "density fallback" pass was here
+    # but DROPPED per user feedback. Highlight density on under-curated
+    # episodes is reached via LLM-authored picks (agent-as-vendor), NOT
+    # by stacking more regex patterns. See `scripts/agent_curate_highlights.py`.
 
     # 4. Save (unless dry-run)
     if not dry_run:
@@ -272,8 +312,6 @@ def curate_episode(ep_name: str, *, dry_run: bool = False) -> dict:
     n_total = len(shots)
     n_picks = len(picks)
     n_lc = len(lc_intros)
-    # Combined orange = picks + list-cards + W approved (we don't count W
-    # here ; the live audit script handles that).
     return {
         "episode": ep_name,
         "n_total": n_total,
@@ -281,6 +319,7 @@ def curate_episode(ep_name: str, *, dry_run: bool = False) -> dict:
         "n_picks": n_picks,
         "n_lc": n_lc,
         "pct_text_only": round(100 * n_picks / n_total, 1) if n_total else 0,
+        "pct_classical": round(100 * n_picks / max(1, len(classical_shots)), 1),
         "picks": picks,
         "used_counts": dict(used_counts),
     }
