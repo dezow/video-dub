@@ -25,6 +25,23 @@ ROOT = Path(__file__).resolve().parent
 PROJECTS_DIR = ROOT / "projects"
 
 
+# T-09 audit 2026-05-18 : sanitize project/episode names avant filesystem op.
+# Toutes les API endpoints qui lisent ces valeurs depuis request body doivent
+# passer par cette helper. Le bind 127.0.0.1 (L5489) mitige remote, mais un
+# tab browser local peut faire R/W arbitrary path sans ce guard.
+_SAFE_ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_\-]*$")
+
+
+def _safe_id(value: object, *, field: str = "project/episode") -> str:
+    """Return value as str if it matches `[a-zA-Z0-9_\\-]+` (no path
+    traversal). Raise ValueError otherwise — caller should 400 the request."""
+    if not isinstance(value, str) or not _SAFE_ID_RE.match(value):
+        raise ValueError(
+            f"invalid {field}: must match [a-zA-Z0-9_-]+ (got {value!r})"
+        )
+    return value
+
+
 def _load_calibration(project: str) -> dict:
     """Read projects/<p>/calibration.json (saved by the Studio Calibrage tab).
 
@@ -609,11 +626,35 @@ def _pipeline_overview_html(*, project_id: str, episode: str,
         ' · <span style="color:#fbbf24">⚠ stale (script ou audio plus récent)</span>'
         if final_status == "stale" else ""
     )
+    # Cache-bust the final URL with mtime so browser fetches latest build
+    # after re-render/re-assembly (CLAUDE.md §VIEWER FIRST + §SCENE STALENESS).
+    cache_busted_final = final_url
+    if final_url and final_mp4.exists():
+        cache_busted_final = f"{final_url}?t={int(final_mp4.stat().st_mtime)}"
+
+    # Thumbnail winner (from /thumbnails/compare Pick button) — shown next to
+    # the final.mp4 player so the user sees the publish-ready bundle.
+    thumb_winner_path = _thumbnail_winner_path(project_id, episode)
+    thumb_block = ""
+    if thumb_winner_path:
+        abs_thumb = ROOT / thumb_winner_path.lstrip("/")
+        if abs_thumb.exists():
+            thumb_busted = f"{thumb_winner_path}?t={int(abs_thumb.stat().st_mtime)}"
+            thumb_name = abs_thumb.name
+            thumb_block = (
+                f'<div style="margin-top:12px">'
+                f'<div class="po-final-meta">🏆 Thumbnail picked: <code>{thumb_name}</code></div>'
+                f'<img src="{thumb_busted}" alt="thumbnail winner" '
+                f'style="max-width:480px;width:100%;border-radius:8px;border:2px solid #FF6A00;display:block;margin-top:4px"/>'
+                f'</div>'
+            )
+
     final_player = (
-        f'<video src="{final_url}" controls preload="metadata" '
+        f'<video src="{cache_busted_final}" controls preload="metadata" '
         f'style="max-width:720px;width:100%;border-radius:8px;background:#000;"></video>'
         f'<div class="po-final-meta">{final_size_mb}M · {episode}_{selected_voice}.mp4'
         f'{final_stale_note}</div>'
+        f'{thumb_block}'
     ) if final_url else final_empty
     # Collapse logic : when a final MP4 EXISTS (ready OR stale), the user
     # mainly wants to SEE THE FINAL → collapse PREVIEW/SCENES/LIST-CARDS,
@@ -701,11 +742,48 @@ def _thumbnail_candidates(project_id: str, episode: str) -> list[int]:
 
 
 def _thumbnail_winner(project_id: str, episode: str) -> int | None:
-    """Return shot_id picked as thumbnail winner (or None)."""
+    """Return shot_id picked as thumbnail winner (or None).
+
+    Backward-compat : `thumbnail_winner` may be EITHER an int (legacy
+    shot_id) OR a string path (modern `/projects/.../variants/<V>/...png`
+    written by /thumbnails/compare Pick button). We only return shot_id
+    here (callers that decorate shot cards). For the full path, use
+    `_thumbnail_winner_path` instead.
+    """
     mf, _ = _read_output_manifest(project_id)
     ep = mf.get("episodes", {}).get(episode, {})
     w = ep.get("thumbnail_winner")
-    return int(w) if w is not None else None
+    if w is None:
+        return None
+    if isinstance(w, int):
+        return w
+    # If it's a string but looks like an int, parse
+    try:
+        return int(w)
+    except (ValueError, TypeError):
+        # It's a path string from /thumbnails/compare Pick — no shot_id
+        # (the winner is a composed thumbnail, not a per-shot image).
+        return None
+
+
+def _thumbnail_winner_path(project_id: str, episode: str) -> str | None:
+    """Return the full URL/path of the thumbnail winner, regardless of format.
+
+    Modern format (from /thumbnails/compare Pick) : returns the full path
+    like `/projects/.../variants/v6_postaudit/assets/thumbnails/v06_sommeil_elite_05_minorite_lucide_v3.png`.
+
+    Legacy format (int shot_id) : returns None (caller should fall back to
+    per-shot image resolution via AssetDiscovery).
+    """
+    mf, _ = _read_output_manifest(project_id)
+    ep = mf.get("episodes", {}).get(episode, {})
+    w = ep.get("thumbnail_winner")
+    if w is None or isinstance(w, int):
+        return None
+    s = str(w)
+    if s.startswith("/") and s.endswith((".png", ".jpg", ".jpeg")):
+        return s
+    return None
 
 
 def _resolve_default_voice(project_id: str, episode: str) -> str | None:
@@ -3981,7 +4059,6 @@ def generate_status_html() -> str:
 </head><body>
 <div class="nav">
   <a href="/">📋 Index</a>
-  <a href="/status" style="font-weight:bold">📊 Status</a>
   <span style="color:#475569;margin:0 4px;">·</span>
   <span style="font-size:0.7em;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;margin-right:6px;">Petit Malin</span>
   <a href="/youtube?project=microlearning_youtube">📺 chaîne</a>
@@ -4214,30 +4291,45 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 line_data = ep_lines.get(str(sid - 1), {})
                 img_rel = ""
 
-                # 1. Find any approved (green) image — highest priority
-                for ch in fallback_channels:
-                    verdict = line_data.get(f"verdict_{ch}_image", "")
-                    if verdict == "approved":
-                        candidate = seg_dir / f"shot_{sid:02d}_flux_{ch}.png"
-                        if candidate.exists():
-                            img_rel = os.path.relpath(candidate, ROOT)
-                            break
+                # Pick the most recently approved channel (by verdict timestamp).
+                # Bug fix 2026-05-14 : was hardcoded priority A-F first, which let
+                # a stale Klein approval (e.g. verdict_E_image=approved from April)
+                # override a more recent word-image (W) or stock pick (G/H/I) made
+                # in May. Rule : the last user action wins, regardless of channel.
+                approved_candidates: list[tuple[str, str, str]] = []  # (ts, channel, file)
+                for ch_key, verdict_val in line_data.items():
+                    if not (ch_key.startswith("verdict_") and ch_key.endswith("_image")):
+                        continue
+                    if verdict_val != "approved":
+                        continue
+                    ch = ch_key[len("verdict_"):-len("_image")]
+                    ts = line_data.get(f"verdict_{ch}_image_timestamp", "") or ""
+                    file_path = line_data.get(f"verdict_{ch}_image_file", "")
+                    # Legacy A-F : if no explicit file in tracking, resolve to flux_<ch>.png
+                    if not file_path and ch in fallback_channels:
+                        cand = seg_dir / f"shot_{sid:02d}_flux_{ch}.png"
+                        if cand.exists():
+                            file_path = os.path.relpath(cand, ROOT)
+                    if file_path:
+                        approved_candidates.append((ts, ch, file_path))
 
-                # 2. tracking selected_image_file (explicit user selection)
+                if approved_candidates:
+                    # ISO-8601 timestamps compare lexicographically → most recent wins.
+                    approved_candidates.sort(reverse=True)
+                    _, _, candidate_file = approved_candidates[0]
+                    p = ROOT / candidate_file
+                    if p.exists():
+                        img_rel = os.path.relpath(p, ROOT)
+
+                # Fallback : explicit selected_image_file (covers the case where user
+                # selected an image without approving it via verdict, or where the
+                # most-recent approved file is missing on disk).
                 if not img_rel:
                     sel_file = line_data.get("selected_image_file", "")
                     if sel_file:
                         p = ROOT / sel_file
                         if p.exists():
                             img_rel = os.path.relpath(p, ROOT)
-
-                # 3. tracking selected_image channel
-                if not img_rel:
-                    sel_ch = line_data.get("selected_image", "")
-                    if sel_ch:
-                        candidate = seg_dir / f"shot_{sid:02d}_flux_{sel_ch}.png"
-                        if candidate.exists():
-                            img_rel = os.path.relpath(candidate, ROOT)
 
                 # 4. Fallback: E > F > D > B > A > C
                 if not img_rel:
@@ -4357,8 +4449,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/verdict":
             try:
                 data = json.loads(body)
-                project = data["project"]
-                episode = data["episode"]
+                project = _safe_id(data["project"], field="project")
+                episode = _safe_id(data["episode"], field="episode")
                 line = data["line"]
                 variant = data["variant"]
                 verdict = data.get("verdict")
@@ -4429,8 +4521,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         elif parsed.path == "/api/assign-free-image":
             try:
                 data = json.loads(body)
-                project = data["project"]
-                episode = data["episode"]
+                project = _safe_id(data["project"], field="project")
+                episode = _safe_id(data["episode"], field="episode")
                 line = data["line"]
                 image_rel = data["image_rel"]
                 # Sanitize: strip URL prefix if accidentally sent
@@ -4472,8 +4564,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         elif parsed.path == "/api/unassign-image":
             try:
                 data = json.loads(body)
-                project = data["project"]
-                episode = data["episode"]
+                project = _safe_id(data["project"], field="project")
+                episode = _safe_id(data["episode"], field="episode")
                 line = data["line"]
 
                 from shared.tracking import get_line_data, load_tracking, save_tracking
@@ -4502,8 +4594,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         elif parsed.path == "/api/deprecate-image":
             try:
                 data = json.loads(body)
-                project = data["project"]
-                episode = data["episode"]
+                project = _safe_id(data["project"], field="project")
+                episode = _safe_id(data["episode"], field="episode")
                 image_rel = data["image_rel"]
 
                 from shared.tracking import ensure_episode, load_tracking, save_tracking
@@ -4532,8 +4624,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             # Body: {project, episode, shot, action: "add"|"remove"}
             try:
                 data = json.loads(body)
-                project = data["project"]
-                episode = data["episode"]
+                project = _safe_id(data["project"], field="project")
+                episode = _safe_id(data["episode"], field="episode")
                 shot = int(data["shot"])
                 action = data.get("action", "toggle")  # add | remove | toggle
 
@@ -4580,8 +4672,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             # legacy single-thumbnail-per-episode files.
             try:
                 data = json.loads(body)
-                project = data["project"]
-                episode = data["episode"]
+                project = _safe_id(data["project"], field="project")
+                episode = _safe_id(data["episode"], field="episode")
                 winner = data.get("path")
                 mf, mf_path = _read_output_manifest(project)
                 episodes = mf.setdefault("episodes", {})
@@ -4604,8 +4696,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             # so AssetDiscovery can pick it up. Returns the relative URL.
             try:
                 data = json.loads(body)
-                project = data["project"]
-                episode = data["episode"]
+                project = _safe_id(data["project"], field="project")
+                episode = _safe_id(data["episode"], field="episode")
                 shot_id = int(data["shot"])
                 word = (data.get("word") or "").strip()
                 if not word:
@@ -4711,7 +4803,7 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         elif parsed.path == "/api/set_voice":
             try:
                 data = json.loads(body)
-                project = data["project"]; episode = data["episode"]; voice = data["voice"]
+                project = _safe_id(data["project"], field="project"); episode = _safe_id(data["episode"], field="episode"); voice = _safe_id(data["voice"], field="voice")
                 # Update output_manifest.episodes.<ep>.selected_voice
                 om_path = ROOT / "projects" / project / "output" / "output_manifest.json"
                 om = json.loads(om_path.read_text()) if om_path.exists() else {"project": project, "episodes": {}}
@@ -4730,7 +4822,7 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         elif parsed.path == "/api/genai_request":
             try:
                 data = json.loads(body)
-                project = data["project"]; episode = data["episode"]
+                project = _safe_id(data["project"], field="project"); episode = _safe_id(data["episode"], field="episode")
                 shot = int(data["shot"])
                 # Auto-generate a Flux/Klein prompt tailored to this shot
                 # using the shot text + section + episode topic.
@@ -4751,17 +4843,28 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                     topic=topic,
                 )
                 concepts = expanded.get("matched_concepts", [])[:6]
-
-                # Build a Klein/Flux prompt following the project conventions
-                # (single character, flat illustration, transparent bg, brand orange palette)
                 base = ", ".join(concepts) if concepts else "abstract concept"
-                generated_prompt = (
-                    f"Flat vector illustration, single character, transparent background, "
-                    f"orange and white palette (#FF6A00 #FFFFFF), microlearning Petit Malin style. "
-                    f"Subject : {base}. "
-                    f"Context : FR microlearning shot '{shot_data.get('text', '')[:120]}'. "
-                    f"No text in image. Bold simple shapes."
-                )
+                scene_body = f"{base}, related to: {shot_data.get('text', '')[:120]}"
+
+                # T-16 audit 2026-05-19 : utilise le canonical `build_prompt()`
+                # de petitmalin_auto au lieu de réécrire un Klein prompt en
+                # parallèle (drift cross-stack). Le canon JSON est la source
+                # de vérité — édits sur klein_canon.json propagent ici aussi.
+                try:
+                    import sys as _sys
+                    _AUTO_ROOT = Path("/media/adam/ssd1to/petitmalin_auto")
+                    if str(_AUTO_ROOT) not in _sys.path:
+                        _sys.path.insert(0, str(_AUTO_ROOT))
+                    from pipeline.klein_prompt_template import build_prompt as _kpt_build, load_canon as _kpt_load
+                    canon = _kpt_load(_AUTO_ROOT / "tools")
+                    generated_prompt = _kpt_build(scene_body, canon=canon)
+                except Exception as _e:
+                    # Hard fallback : minimal local prompt (legacy behaviour)
+                    generated_prompt = (
+                        f"Klein pictogram doodle, single subject, flat outline, "
+                        f"orange/white palette, no text. Subject : {base}. "
+                        f"(canon import failed : {_e})"
+                    )
 
                 user_prompt = data.get("prompt", "").strip()
                 # Dry-run : __preview_only__ returns the generated prompt without queueing
@@ -4800,8 +4903,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         elif parsed.path == "/api/stock_select":
             try:
                 data = json.loads(body)
-                project = data["project"]
-                episode = data["episode"]
+                project = _safe_id(data["project"], field="project")
+                episode = _safe_id(data["episode"], field="episode")
                 shot = int(data["shot"])
                 channel = data["channel"]  # I | S | P (or legacy channel A-F when legacy_path used)
                 raw_asset_id = data.get("asset_id")
@@ -4891,8 +4994,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         elif parsed.path == "/api/stock_unselect":
             try:
                 data = json.loads(body)
-                project = data["project"]
-                episode = data["episode"]
+                project = _safe_id(data["project"], field="project")
+                episode = _safe_id(data["episode"], field="episode")
                 shot = int(data["shot"])
                 from shared.tracking import get_line_data, load_tracking, save_tracking
                 tracking = load_tracking(project)
@@ -4922,8 +5025,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         elif parsed.path == "/api/pending_fixes":
             try:
                 data = json.loads(body)
-                project = data.get("project", "")
-                episode = data.get("episode", "")
+                project = _safe_id(data.get("project", ""), field="project") if data.get("project") else ""
+                episode = _safe_id(data.get("episode", ""), field="episode") if data.get("episode") else ""
 
                 from shared.tracking import get_pending_fixes, load_tracking
 
@@ -5176,7 +5279,7 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         """POST /api/calibrate_save → write params to projects/<p>/calibration.json."""
         try:
             data = json.loads(body)
-            project = data["project"]
+            project = _safe_id(data["project"], field="project")
             params = data.get("params") or {}
             target = ROOT / "projects" / project / "calibration.json"
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -5205,8 +5308,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         """
         try:
             data = json.loads(body)
-            project = data["project"]
-            episode = data["episode"]
+            project = _safe_id(data["project"], field="project")
+            episode = _safe_id(data["episode"], field="episode")
             shot_id = int(data["shot"])
             text_display = data.get("text_display", "") or ""
 
@@ -5268,7 +5371,7 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 SceneSpec, _build_timing_plan, _render_frame
             )
             data = json.loads(body)
-            project = data["project"]
+            project = _safe_id(data["project"], field="project")
             params = data.get("params") or {}
             shot_pick = params.get("shot_pick") or "__pilot__"
 
