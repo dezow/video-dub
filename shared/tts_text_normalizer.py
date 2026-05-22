@@ -157,6 +157,12 @@ def normalize_symbols_for_tts(text: str, *, keep_percent_attached: bool = True) 
     # Strip markdown bold/italic markers — they're for the visual layer, not TTS.
     out = text.replace("**", "").replace("__", "")
 
+    # Replace em-dash / en-dash by comma+space — Qwen3 FR reads them "tiret".
+    # In the middle of a sentence "X — Y" becomes "X, Y" (preserves rhythm).
+    # At start "— X" becomes ", X" (then stripped by leading-punct rule below).
+    out = re.sub(r"\s*[—–]\s*", ", ", out)
+    out = re.sub(r"^,\s*", "", out)  # drop leading comma left by start-dash
+
     # Symbols handled in priority order. Note `%` is contextual (digit-attached).
     for sym, word in SYMBOL_FR_MAP.items():
         if sym == "%":
