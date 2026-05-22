@@ -1,8 +1,8 @@
 {
   "name": "shot_007_full_image_slide_left",
   "spec": {
-    "text": "Le problème c'est pas combien tu dors",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v06_sommeil/shot_07_flux_F.png",
+    "text": "Le problème c'est pas **combien** tu dors",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/high--performance_41780925_m1778501026.png",
     "layout": "full_image",
     "duration_s": 1.9800000000000022,
     "fps": 30,
@@ -10,8 +10,8 @@
       1920,
       1080
     ],
-    "bg_color": "#FFFFFF",
-    "text_color": "#0F0F0F",
+    "bg_color": "#ffffff",
+    "text_color": "#0f0f0f",
     "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "slide_left",
@@ -30,7 +30,8 @@
     "text_letter_spacing_pct": 0.0,
     "word_image_text": null,
     "word_image_bg_fade_s": 0.3,
-    "word_image_text_offset_s": 0.18
+    "word_image_text_offset_s": 0.18,
+    "image_size_pct": 124.0
   },
   "timing_plan": {
     "duration_s": 1.9800000000000022,

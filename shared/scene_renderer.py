@@ -1054,5 +1054,42 @@ def render_scene(spec: SceneSpec, output_dir: Path, name: str,
         "outputs": {"poster": poster_path.name, "video": video_path.name},
         "renderer_version": 2,
     }
+    # ── Tracking signature (CLAUDE.md §SCENE STALENESS DETECTION) ────────────
+    # Embed the resolved image path used for this render + tracking.json mtime
+    # so consumers (viewer, audits) can detect if user changed selections
+    # AFTER this scene was rendered (mtime mismatch → scene is stale).
+    try:
+        manifest["render_signature"] = {
+            "image_path": str(spec.image_path) if getattr(spec, "image_path", None) else None,
+            "image_mtime": _image_mtime(spec),
+            "tracking_mtime": _tracking_mtime_for_scene(output_dir),
+        }
+    except Exception:
+        # never fail render because signature failed — but log it
+        manifest["render_signature"] = {"error": "could not compute signature"}
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
     return {"poster": poster_path, "video": video_path, "manifest": manifest_path}
+
+
+def _image_mtime(spec) -> float | None:
+    """Best-effort image mtime so consumers know if the source image moved."""
+    try:
+        p = Path(spec.image_path) if getattr(spec, "image_path", None) else None
+        return p.stat().st_mtime if p and p.exists() else None
+    except Exception:
+        return None
+
+
+def _tracking_mtime_for_scene(scenes_dir: Path) -> float | None:
+    """Resolve tracking.json mtime from the scenes/ dir position.
+
+    scenes/ is `projects/<project>/segments/<episode>/scenes/`. The
+    tracking.json is at `projects/<project>/tracking.json` (2 levels up).
+    """
+    try:
+        # scenes_dir = .../projects/<P>/segments/<ep>/scenes
+        project_dir = scenes_dir.parent.parent.parent  # /projects/<P>/
+        tp = project_dir / "tracking.json"
+        return tp.stat().st_mtime if tp.exists() else None
+    except Exception:
+        return None

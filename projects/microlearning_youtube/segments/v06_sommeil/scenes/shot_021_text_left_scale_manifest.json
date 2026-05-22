@@ -1,8 +1,8 @@
 {
   "name": "shot_021_text_left_scale",
   "spec": {
-    "text": "Ton cerveau rêve. Il traite les émotions. Il résout des problèmes",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v06_sommeil/shot_21_flux_F.png",
+    "text": "Ton cerveau rêve. Il traite les émotions. Il **résout** des problèmes",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/brain-chemistry-11037_79624115_m1778511067.png",
     "layout": "text_left",
     "duration_s": 3.719999999999999,
     "fps": 30,
@@ -10,8 +10,8 @@
       1920,
       1080
     ],
-    "bg_color": "#FFFFFF",
-    "text_color": "#0F0F0F",
+    "bg_color": "#ffffff",
+    "text_color": "#0f0f0f",
     "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "scale",
@@ -30,7 +30,8 @@
     "text_letter_spacing_pct": 0.0,
     "word_image_text": null,
     "word_image_bg_fade_s": 0.3,
-    "word_image_text_offset_s": 0.18
+    "word_image_text_offset_s": 0.18,
+    "image_size_pct": 124.0
   },
   "timing_plan": {
     "duration_s": 3.719999999999999,

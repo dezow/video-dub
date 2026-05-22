@@ -1,8 +1,8 @@
 {
   "name": "shot_023_full_image_slide_left",
   "spec": {
-    "text": "Si ton alarme te réveille en plein sommeil profond",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v06_sommeil/shot_23_flux_F.png",
+    "text": "Si ton **alarme** te réveille en plein sommeil profond",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/alarm_clock_flat_17366443_m1778501509.png",
     "layout": "full_image",
     "duration_s": 2.6600000000000037,
     "fps": 30,
@@ -10,8 +10,8 @@
       1920,
       1080
     ],
-    "bg_color": "#FFFFFF",
-    "text_color": "#0F0F0F",
+    "bg_color": "#ffffff",
+    "text_color": "#0f0f0f",
     "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "slide_left",
@@ -30,7 +30,8 @@
     "text_letter_spacing_pct": 0.0,
     "word_image_text": null,
     "word_image_bg_fade_s": 0.3,
-    "word_image_text_offset_s": 0.18
+    "word_image_text_offset_s": 0.18,
+    "image_size_pct": 124.0
   },
   "timing_plan": {
     "duration_s": 2.6600000000000037,

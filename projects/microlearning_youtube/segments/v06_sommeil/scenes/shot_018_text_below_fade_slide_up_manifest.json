@@ -1,8 +1,8 @@
 {
   "name": "shot_018_text_below_fade_slide_up",
   "spec": {
-    "text": "Phase 3 : sommeil profond. C'est là que tout se répare",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v06_sommeil/shot_18_flux_F.png",
+    "text": "Phase 3 : sommeil profond. C'est là que **tout se répare**",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/stars_82940567_m1778499681.png",
     "layout": "text_below",
     "duration_s": 3.8000000000000043,
     "fps": 30,
@@ -10,8 +10,8 @@
       1920,
       1080
     ],
-    "bg_color": "#FFFFFF",
-    "text_color": "#0F0F0F",
+    "bg_color": "#ffffff",
+    "text_color": "#0f0f0f",
     "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_up",
@@ -30,7 +30,8 @@
     "text_letter_spacing_pct": 0.0,
     "word_image_text": null,
     "word_image_bg_fade_s": 0.3,
-    "word_image_text_offset_s": 0.18
+    "word_image_text_offset_s": 0.18,
+    "image_size_pct": 124.0
   },
   "timing_plan": {
     "duration_s": 3.8000000000000043,

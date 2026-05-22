@@ -1,8 +1,8 @@
 {
   "name": "shot_009_text_below_fade_slide_up",
   "spec": {
-    "text": "Et presque tout ce qu'on t'a dit sur le sommeil est faux",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v06_sommeil/shot_09_flux_F.png",
+    "text": "Et presque tout ce qu'on t'a dit sur le sommeil est **faux**",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/sleeping-baby-9192_41856633_m1778511067.png",
     "layout": "text_below",
     "duration_s": 2.5599999999999987,
     "fps": 30,
@@ -10,8 +10,8 @@
       1920,
       1080
     ],
-    "bg_color": "#FFFFFF",
-    "text_color": "#0F0F0F",
+    "bg_color": "#ffffff",
+    "text_color": "#0f0f0f",
     "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_up",
@@ -30,7 +30,8 @@
     "text_letter_spacing_pct": 0.0,
     "word_image_text": null,
     "word_image_bg_fade_s": 0.3,
-    "word_image_text_offset_s": 0.18
+    "word_image_text_offset_s": 0.18,
+    "image_size_pct": 124.0
   },
   "timing_plan": {
     "duration_s": 2.5599999999999987,

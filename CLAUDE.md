@@ -126,6 +126,45 @@ python scripts/generators/generate_linkedin.py --project julien_song
 
 **Critical:** ALL file writes MUST go to `/media/adam/ssd1to/` (the project SSD). NEVER write to the OS disk (`/tmp`, `/home`, or anywhere outside the SSD). Temp files, logs, test outputs — everything stays on `ssd1to`.
 
+## ⚠️ RÈGLE ABSOLUE — SCENE STALENESS DETECTION (2026-05-22)
+
+**Tout changement de sélection dans `/studio` (qui modifie `tracking.json`)
+DOIT être détecté comme rendant les scene MP4 stale. La pipeline ne peut
+pas silencieusement servir une vieille scene MP4 avec l'ancienne image
+quand le user a sélectionné autre chose.**
+
+> *"La vidéo final output n'est pas composée des images que j'ai sélectionné
+> dans le nouveau viewer — trouver pourquoi, fix en profondeur" — user
+> 2026-05-22.*
+
+Incident origin : v06 — tracking.json mtime 22/05 18:19 (sélections récentes),
+mais scene MP4 datés 18/05 (4 jours plus tôt). Le code `_pick_image`
+lisait bien `tracking.json` à scene-render-time, mais une fois les MP4
+écrits ils sont servis tels quels sans validation.
+
+Protocole NON-NÉGOCIABLE :
+
+1. **`render_scene()` (shared/scene_renderer.py)** : embed
+   `render_signature.tracking_mtime` + `image_path` + `image_mtime` dans
+   chaque scene manifest JSON au moment du write.
+
+2. **`shared/scene_staleness.py`** : `find_stale_scenes(project, episode)`
+   compare `render_signature.tracking_mtime` vs current `tracking.json`
+   mtime. Renvoie la liste des shots stale.
+
+3. **Viewer storyboard** : à chaque load de `/storyboard?project=...
+   &script=<ep>`, appeler `find_stale_scenes()` et décorer les shots stale
+   d'un badge "⚠ tracking changed since render" + lien CTA "re-render".
+
+4. **Generators** : `generate_scenes.py` peut optionnellement faire un
+   pré-check staleness et ne re-render que les shots affectés (mode
+   `--only-stale`).
+
+5. **CLI debug** : `python -m shared.scene_staleness <project> <episode>`
+   liste les scenes stale (exit 1 si stale > 0).
+
+Cf `gen_rules.md §scene-staleness` (memory) pour l'historique.
+
 ## ⚠️ RÈGLE ABSOLUE — IMAGE BG NORMALIZE (2026-05-22)
 
 **Toute image GenAI (Klein 4B, Flux 2, …) utilisée dans un composite à côté
