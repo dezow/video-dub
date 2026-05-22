@@ -62,7 +62,7 @@
     {
       "id": 6,
       "section": "hook",
-      "text": "Si t'as un problème.",
+      "text": "T'as un problème ?",
       "image_prompt": "question mark over head",
       "duration_est": 2.5,
       "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, question mark over head, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
@@ -110,7 +110,7 @@
       "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, number 8 with stars around, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "number 8 with stars around, doodle, black ink on white, isolated",
       "image_query_en": "number 8 with stars around",
-      "text_display": "8 signes que t'es **plus intelligent** que tu crois."
+      "text_display": "**8 signes** que t'es plus intelligent que tu crois."
     },
     {
       "id": 11,
@@ -1082,13 +1082,13 @@
     {
       "id": 103,
       "section": "technique_8",
-      "text": "Empathie + intelligence — même circuit cérébral.",
+      "text": "Empathie et intelligence : même circuit cérébral.",
       "image_prompt": "two brain regions connected lines",
       "duration_est": 2.5,
       "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two brain regions connected lines, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "two brain regions connected lines, doodle, black ink on white, isolated",
       "image_query_en": "two brain regions connected lines",
-      "text_display": "Empathie + intelligence — **même circuit cérébral**."
+      "text_display": "Empathie et intelligence : **même circuit cérébral**."
     },
     {
       "id": 104,
