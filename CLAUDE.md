@@ -126,6 +126,45 @@ python scripts/generators/generate_linkedin.py --project julien_song
 
 **Critical:** ALL file writes MUST go to `/media/adam/ssd1to/` (the project SSD). NEVER write to the OS disk (`/tmp`, `/home`, or anywhere outside the SSD). Temp files, logs, test outputs — everything stays on `ssd1to`.
 
+## ⚠️ RÈGLE ABSOLUE — IMAGE BG NORMALIZE (2026-05-22)
+
+**Toute image GenAI (Klein 4B, Flux 2, …) utilisée dans un composite à côté
+d'un panneau pur blanc DOIT passer par `normalize_to_pure_white()` AVANT
+le paste. Sinon, le fond crème/gris (R,G,B ≈ 240-254) crée un seam visible
+contre le pur 255,255,255.**
+
+> *"Le fond des images GenAI est plus foncé que le fond blanc — on a déjà
+> un traitement pour ça, que tu n'as pas utilisé" — user 2026-05-22.*
+
+Incident origin : v06 thumbnails composés en utilisant Klein production
+existants (`shot_02_flux_F.png`, `shot_94_flux_F.png`) sans appliquer la
+normalisation. Le helper existait depuis des mois (dupliqué 5 fois dans le
+codebase) mais n'était appliqué que sur les NEW gens, pas sur les anciens
+PNG réutilisés en thumbnail.
+
+Protocole NON-NÉGOCIABLE :
+
+1. **Helper canonique** : `shared/image_bg_normalize.py`. Deux APIs :
+   - `normalize_to_pure_white(path, threshold=235)` — in-place sur PNG (use
+     dans les générateurs au moment du save).
+   - `normalize_image(pil_image, threshold=235)` → returns NEW PIL Image
+     (use dans les compositors juste avant le paste).
+2. **HARDCODING INTERDIT** : ne pas réimplémenter `normalize_to_pure_white`
+   dans tes scripts. Toujours importer depuis `shared.image_bg_normalize`.
+3. **Composite pipelines** (`generate_youtube_thumbnails.py`, custom
+   thumbnail scripts, list-card compositors, n'importe quel
+   `paste(GenAI_img, ...)` à côté d'un fond blanc) DOIVENT normalize le
+   bras droit avant `paste()`.
+4. **Validation possible** : `assert_pure_white_bg(img)` raise si les 4
+   coins ne sont pas à ≥95% pure white. À utiliser comme guard de
+   composite-result.
+5. **Generators d'images** (klein_images, fresh Klein/Flux gen) doivent
+   appeler `normalize_to_pure_white(out_path)` immédiatement après le save
+   ComfyUI — pour que tous les consumers downstream reçoivent un asset
+   déjà propre.
+
+Cf `gen_rules.md §image-bg-normalize` (memory) pour l'historique.
+
 ## ⚠️ RÈGLE ABSOLUE — DA COLOR CANON (2026-05-22)
 
 **La couleur DA Petit Malin est `#FF6A00` (orange brûlé) UNIQUEMENT. JAMAIS

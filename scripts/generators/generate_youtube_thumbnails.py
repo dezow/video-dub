@@ -110,7 +110,10 @@ def render(ep: str, scene_shot: str, lines: list[str],
     # ── Right half : scene image ─────────────────────────────────────────
     scene_path = SEGMENTS / ep / scene_shot
     if scene_path.exists():
-        scene = Image.open(scene_path).convert("RGB")
+        # MANDATORY (CLAUDE.md §IMAGE BG NORMALIZE) : push near-white BG to
+        # pure 255,255,255 so the seam with the left white panel is invisible.
+        from shared.image_bg_normalize import normalize_image
+        scene = normalize_image(Image.open(scene_path), threshold=235)
         # Right half occupies 48% width, full height. Cover crop.
         right_w = int(W * 0.48)
         right_h = H
