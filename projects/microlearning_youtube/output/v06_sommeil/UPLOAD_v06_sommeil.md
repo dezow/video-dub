@@ -61,13 +61,13 @@ matin. Juste de la biologie qui se respecte.
 
 ⏱ Chapitres
 00:00  Tu dors 7h et t'es claqué : pourquoi
-00:33  Ce qui se passe vraiment quand tu fermes les yeux
-01:56  Technique 1 — La règle des 90 minutes
-02:47  Technique 2 — Le hack de la température
-03:35  Technique 3 — La fenêtre de caféine
-04:49  Technique 4 — Le reset circadien (Huberman)
-05:33  Récap des 4 outils
-05:55  À toi de jouer
+00:28  Ce qui se passe vraiment quand tu fermes les yeux
+01:42  Technique 1 — La règle des 90 minutes
+02:31  Technique 2 — Le hack de la température
+03:12  Technique 3 — La fenêtre de caféine
+04:21  Technique 4 — Le reset circadien (Huberman)
+05:04  Récap des 4 outils
+05:24  À toi de jouer
 
 🔬 Sources
 - Andrew Huberman — Huberman Lab Podcast (Stanford School of Medicine)
@@ -126,7 +126,7 @@ sommeil, comment bien dormir, hacks sommeil, neurosciences sommeil, cycles 90 mi
 
 ## 📋 FICHIERS À UPLOADER
 
-- **Vidéo** : `projects/microlearning_youtube/output/v06_sommeil_youtube500.mp4` (372.7s, 24.5 MB, 1920×1080@30, h264+AAC)
+- **Vidéo** : `projects/microlearning_youtube/output/v06_sommeil_youtube500.mp4` (336.7s = 05:36, 24 MB, 1920×1080@30, h264+AAC, **x1.10 + audio splicé sans shot 102 parasite**)
 - **Thumbnail** : `projects/microlearning_youtube/youtube_preview/variants/v4_aggressive/assets/thumbnails/v06_sommeil_<choix>.png` (1280×720)
 - **Alt voices** dispo (non publiées par défaut) : `v06_sommeil_deep600.mp4` (360.2s), `v06_sommeil_deep800.mp4` (340.3s)
 

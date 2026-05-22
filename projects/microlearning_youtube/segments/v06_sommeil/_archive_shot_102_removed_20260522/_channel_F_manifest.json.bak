@@ -1,0 +1,16 @@
+{
+  "channel": "F",
+  "model": "flux-2-klein-4b-fp8.safetensors",
+  "text_encoder": "qwen_3_4b.safetensors",
+  "vae": "flux2-vae.safetensors",
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "seed": 900,
+  "resolution": "1024x576",
+  "prompt_field": "klein_prompt",
+  "episode": "v06_sommeil",
+  "n_shots": 130,
+  "generated_at": "2026-05-18T19:57:41.195200"
+}

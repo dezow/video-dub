@@ -3,8 +3,8 @@
   "voice_name": "youtube500",
   "language": "fr",
   "method": "chunked_whisper_punctuation_v2",
-  "n_shots": 130,
-  "total_duration": 372.64,
+  "n_shots": 129,
+  "total_duration": 370.29999999999995,
   "shots": [
     {
       "id": 1,
@@ -815,236 +815,233 @@
       "output_file": ""
     },
     {
-      "id": 102,
-      "start": 287.96,
-      "end": 290.3,
-      "text": "Tu dors, mais tu récupères pas.",
-      "n_words_matched": 6,
-      "output_file": ""
-    },
-    {
       "id": 103,
-      "start": 290.3,
-      "end": 293.02,
+      "start": 287.96,
+      "end": 290.67999999999995,
       "text": "Technique numéro quatre : le reset circadien.",
       "n_words_matched": 5,
       "output_file": ""
     },
     {
       "id": 104,
-      "start": 293.02,
-      "end": 294.96,
+      "start": 290.67999999999995,
+      "end": 292.61999999999995,
       "text": "Ton corps a une horloge interne.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 105,
-      "start": 294.96,
-      "end": 297.64,
+      "start": 292.61999999999995,
+      "end": 295.29999999999995,
       "text": "Elle contrôle quand tu as sommeil et quand tu es alerte.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 106,
-      "start": 297.64,
-      "end": 300.22,
+      "start": 295.29999999999995,
+      "end": 297.88,
       "text": "Et elle se synchronise avec la lumière.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 107,
-      "start": 300.22,
-      "end": 304.44,
+      "start": 297.88,
+      "end": 302.09999999999997,
       "text": "Le matin, 10 minutes de lumière naturelle dans les 30 minutes après le réveil.",
       "n_words_matched": 14,
       "output_file": ""
     },
     {
       "id": 108,
-      "start": 304.44,
-      "end": 306.78,
+      "start": 302.09999999999997,
+      "end": 304.43999999999994,
       "text": "Pas à travers une vitre. Dehors.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 109,
-      "start": 306.78,
-      "end": 311.26,
+      "start": 304.43999999999994,
+      "end": 308.91999999999996,
       "text": "Ça synchronise ton horloge et lance le compte à rebours vers la mélatonine.",
       "n_words_matched": 13,
       "output_file": ""
     },
     {
       "id": 110,
-      "start": 311.26,
-      "end": 316.12,
+      "start": 308.91999999999996,
+      "end": 313.78,
       "text": "14 heures après ton exposition à la lumière, ton cerveau commence à produire la mélatonine.",
       "n_words_matched": 15,
       "output_file": ""
     },
     {
       "id": 111,
-      "start": 316.12,
-      "end": 317.94,
+      "start": 313.78,
+      "end": 315.59999999999997,
       "text": "C'est l'hormone du sommeil.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 112,
-      "start": 317.94,
-      "end": 319.76,
+      "start": 315.59999999999997,
+      "end": 317.41999999999996,
       "text": "Le soir, inverse.",
       "n_words_matched": 3,
       "output_file": ""
     },
     {
       "id": 113,
-      "start": 319.76,
-      "end": 322.16,
+      "start": 317.41999999999996,
+      "end": 319.82,
       "text": "Lumière tamisée 2 heures avant de dormir.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 114,
-      "start": 322.16,
-      "end": 324.58,
+      "start": 319.82,
+      "end": 322.23999999999995,
       "text": "Ton cerveau produit la mélatonine dans le noir.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 115,
-      "start": 324.58,
-      "end": 328.86,
+      "start": 322.23999999999995,
+      "end": 326.52,
       "text": "Si ta chambre est éclairée comme un stade, ton cerveau croit qu'il est midi.",
       "n_words_matched": 15,
       "output_file": ""
     },
     {
       "id": 116,
-      "start": 328.86,
-      "end": 332.96,
+      "start": 326.52,
+      "end": 330.61999999999995,
       "text": "Résultat : zéro mélatonine. Et tu mets 45 minutes à t'endormir.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 117,
-      "start": 332.96,
-      "end": 337.54,
+      "start": 330.61999999999995,
+      "end": 335.2,
       "text": "La lumière du matin et l'obscurité du soir. C'est le combo le plus puissant.",
       "n_words_matched": 16,
       "output_file": ""
     },
     {
       "id": 118,
-      "start": 337.54,
-      "end": 338.36,
+      "start": 335.2,
+      "end": 336.02,
       "text": "On récap.",
       "n_words_matched": 1,
       "output_file": ""
     },
     {
       "id": 119,
-      "start": 338.36,
-      "end": 341.58,
+      "start": 336.02,
+      "end": 339.23999999999995,
       "text": "4 hacks pour transformer ton sommeil.",
       "n_words_matched": 6,
       "output_file": ""
     },
     {
       "id": 120,
-      "start": 341.58,
-      "end": 344.54,
+      "start": 339.23999999999995,
+      "end": 342.2,
       "text": "Un : cale ton réveil sur des cycles de 90 minutes.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 121,
-      "start": 344.54,
-      "end": 348.66,
+      "start": 342.2,
+      "end": 346.32,
       "text": "Deux : refroidis ton corps avec une douche chaude et une chambre à 18 degrés.",
       "n_words_matched": 13,
       "output_file": ""
     },
     {
       "id": 122,
-      "start": 348.66,
-      "end": 352.7,
+      "start": 346.32,
+      "end": 350.35999999999996,
       "text": "Trois : zéro café après 14h et pas dans les 90 premières minutes.",
       "n_words_matched": 10,
       "output_file": ""
     },
     {
       "id": 123,
-      "start": 352.7,
-      "end": 355.1,
+      "start": 350.35999999999996,
+      "end": 352.76,
       "text": "Quatre : lumière naturelle le matin, obscurité le soir.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 124,
-      "start": 355.1,
-      "end": 357.5,
+      "start": 352.76,
+      "end": 355.15999999999997,
       "text": "C'est pas compliqué. C'est de la biologie.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 125,
-      "start": 357.5,
-      "end": 359.76,
+      "start": 355.15999999999997,
+      "end": 357.41999999999996,
       "text": "Répare ton sommeil et tout le reste suit.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 126,
-      "start": 359.76,
-      "end": 362.18,
+      "start": 357.41999999999996,
+      "end": 359.84,
       "text": "Ton sommeil, c'est le fondement de tout.",
       "n_words_matched": 8,
       "output_file": ""
     },
     {
       "id": 127,
-      "start": 362.18,
-      "end": 366.14,
+      "start": 359.84,
+      "end": 363.79999999999995,
       "text": "Mémoire, humeur, énergie, créativité. Tout repose dessus.",
       "n_words_matched": 7,
       "output_file": ""
     },
     {
       "id": 128,
-      "start": 366.14,
-      "end": 368.38,
+      "start": 363.79999999999995,
+      "end": 366.03999999999996,
       "text": "Dis-moi en commentaire à quelle heure tu te couches vraiment.",
       "n_words_matched": 11,
       "output_file": ""
     },
     {
       "id": 129,
-      "start": 368.38,
-      "end": 371.0,
+      "start": 366.03999999999996,
+      "end": 368.65999999999997,
       "text": "Et abonne-toi pour hacker ton cerveau chaque semaine.",
       "n_words_matched": 9,
       "output_file": ""
     },
     {
       "id": 130,
-      "start": 371.0,
-      "end": 372.64,
+      "start": 368.65999999999997,
+      "end": 370.29999999999995,
       "text": "Tes nuits ne seront plus jamais les mêmes.",
       "n_words_matched": 8,
       "output_file": ""
     }
-  ]
+  ],
+  "_spliced_shot_102": {
+    "original_start": 287.96,
+    "original_end": 290.3,
+    "removed_at": "2026-05-22"
+  }
 }
