@@ -185,6 +185,13 @@ Une fois sujet choisi → générer brief : promesse, public, 4 techniques cible
 - ZÉRO répétition inter-shots, ZÉRO métaphore cross-épisode
 - Premier shot section `technique_N` doit commencer par `"Technique numéro N : <titre>."` (auto-list-card)
 - PAS de `—` / `–` dans `text` (TTS lit "tiret"), `,` ou `:` à la place. Les `...` (pause) sont OK.
+- **PAS de symboles ASCII/math** dans `text` : `=` `&` `@` `#` `*` `<` `>` `→` `←` `^` `+`. Qwen3 TTS les lit en anglais (`=` → "eq", `&` → "ampersand", etc.). Écrire le mot français : "égal", "et", "arobase", "fois", "inférieur/supérieur à", "plus", "vers", "puissance". Acceptable : `%` collé au digit ("23%"). Filet auto : `shared.tts_text_normalizer.normalize_for_tts` appliqué dans `clone_icl_all.py` avant Qwen3. **Incident historique** : v09 shot 27 "ok = ok" → "ok eq ok" (2026-05-19).
+
+> 📘 **Bible script canon** : voir `petitmalin_auto/SCRIPT_RECIPE.md` — recette
+> consolidée de v02/v03 publiés + v04-v09 refactorés (structure 5-act, ton,
+> 10 biais cognitifs, 16 sources scientifiques pool, checklist quality_gate,
+> anti-patterns identifiés). Source canonique pour rédiger automatiquement
+> à la même qualité.
 
 ### 5.4 Highlights orange — règle rythme (CRITIQUE)
 
