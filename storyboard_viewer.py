@@ -4819,6 +4819,129 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 self.send_response(400)
                 self.end_headers()
                 self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode())
+        elif parsed.path == "/api/finalize_episode":
+            # Publish-ready gate. Runs the same checks that almost let the
+            # v06 broken video ship :
+            #   1. script ↔ voice_timings drift (shared.audio_validator)
+            #   2. scene MP4s vs tracking.json (shared.scene_staleness)
+            #   3. final mp4 exists + duration sane (≥80% of audio total)
+            #   4. UPLOAD_<ep>.md exists + has chapter block
+            # On success, marks `output_manifest.episodes.<ep>.ready_to_upload`.
+            # On failure, returns the list of blockers so /studio can show them.
+            try:
+                data = json.loads(body)
+                project = _safe_id(data["project"], field="project")
+                episode = _safe_id(data["episode"], field="episode")
+                voice = _safe_id(data["voice"], field="voice")
+                blockers: list[dict] = []
+                warnings_: list[dict] = []
+
+                # 1. script ↔ audio drift
+                try:
+                    from shared.audio_validator import audit_script_audio_drift
+                    rep = audit_script_audio_drift(project, episode, voice)
+                    if rep.severity == "error":
+                        blockers.append({
+                            "kind": "script_audio_drift",
+                            "severity": "error",
+                            "summary": f"{len(rep.entries)} shot(s) diverge entre script et voice_timings",
+                            "details": rep.to_dict(),
+                        })
+                    elif rep.severity == "warning":
+                        warnings_.append({
+                            "kind": "script_audio_drift",
+                            "severity": "warning",
+                            "summary": f"{len(rep.entries)} shot(s) avec texte modifié dans le script post-TTS",
+                            "details": rep.to_dict(),
+                        })
+                except Exception as e:
+                    warnings_.append({"kind": "drift_check_failed", "details": str(e)})
+
+                # 2. scene staleness vs tracking
+                try:
+                    from shared.scene_staleness import find_stale_scenes
+                    stale = find_stale_scenes(project, episode)
+                    if stale:
+                        blockers.append({
+                            "kind": "stale_scenes",
+                            "severity": "error",
+                            "summary": f"{len(stale)} scene(s) MP4 plus anciens que tracking.json",
+                            "details": [s.to_dict() if hasattr(s, "to_dict") else s for s in stale],
+                        })
+                except Exception as e:
+                    warnings_.append({"kind": "staleness_check_failed", "details": str(e)})
+
+                # 3. final.mp4 sanity
+                final_mp4 = ROOT / "projects" / project / "output" / f"{episode}_{voice}.mp4"
+                if not final_mp4.exists():
+                    blockers.append({
+                        "kind": "final_mp4_missing",
+                        "severity": "error",
+                        "summary": f"Vidéo finale absente : {final_mp4.name}",
+                    })
+                else:
+                    import subprocess as _sp
+                    try:
+                        mp4_dur = float(_sp.check_output([
+                            "ffprobe","-v","error","-show_entries","format=duration",
+                            "-of","csv=p=0",str(final_mp4)
+                        ]).decode().strip())
+                        timings_path = ROOT / "projects" / project / "segments" / episode / f"voice_timings_{voice}.json"
+                        if timings_path.exists():
+                            tt = json.loads(timings_path.read_text()).get("total_duration", 0)
+                            speed = float(json.loads(
+                                (ROOT / "projects" / project / "output" / "output_manifest.json").read_text()
+                            ).get("episodes", {}).get(episode, {}).get("speed_factor", 1.0)) if (ROOT / "projects" / project / "output" / "output_manifest.json").exists() else 1.0
+                            expected = tt / max(speed, 1e-6)
+                            if mp4_dur < 0.8 * expected:
+                                blockers.append({
+                                    "kind": "final_mp4_truncated",
+                                    "severity": "error",
+                                    "summary": f"Durée mp4 {mp4_dur:.1f}s < 80%% de l'attendu {expected:.1f}s (speed={speed})",
+                                })
+                    except Exception as e:
+                        warnings_.append({"kind": "mp4_probe_failed", "details": str(e)})
+
+                # 4. UPLOAD pack + chapters
+                upload_md = ROOT / "projects" / project / "output" / episode / f"UPLOAD_{episode}.md"
+                if not upload_md.exists():
+                    blockers.append({
+                        "kind": "upload_pack_missing",
+                        "severity": "error",
+                        "summary": f"UPLOAD_{episode}.md manquant",
+                    })
+                else:
+                    content = upload_md.read_text()
+                    if "⏱ Chapitres" not in content:
+                        warnings_.append({
+                            "kind": "no_chapters",
+                            "summary": "Bloc 'Chapitres' absent de UPLOAD pack",
+                        })
+
+                ready = not blockers
+                om_path = ROOT / "projects" / project / "output" / "output_manifest.json"
+                om = json.loads(om_path.read_text()) if om_path.exists() else {"project": project, "episodes": {}}
+                om.setdefault("episodes", {}).setdefault(episode, {})
+                om["episodes"][episode]["ready_to_upload"] = ready
+                om["episodes"][episode]["last_finalize_check"] = datetime.now().isoformat(timespec="seconds")
+                om["episodes"][episode]["finalize_blockers"] = [b["kind"] for b in blockers]
+                om["episodes"][episode]["finalize_warnings"] = [w["kind"] for w in warnings_]
+                om_path.parent.mkdir(parents=True, exist_ok=True)
+                om_path.write_text(json.dumps(om, indent=2, ensure_ascii=False))
+
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    "ok": ready,
+                    "ready_to_upload": ready,
+                    "blockers": blockers,
+                    "warnings": warnings_,
+                }, ensure_ascii=False).encode())
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode())
         elif parsed.path == "/api/genai_request":
             try:
                 data = json.loads(body)

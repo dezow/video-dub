@@ -126,6 +126,60 @@ python scripts/generators/generate_linkedin.py --project julien_song
 
 **Critical:** ALL file writes MUST go to `/media/adam/ssd1to/` (the project SSD). NEVER write to the OS disk (`/tmp`, `/home`, or anywhere outside the SSD). Temp files, logs, test outputs — everything stays on `ssd1to`.
 
+## ⚠️ RÈGLE ABSOLUE — SCRIPT↔AUDIO DRIFT (2026-05-22)
+
+**Toute édition du `script_<ep>.json` (ajout, suppression, retouche texte d'un
+shot) DOIT marquer `voice_timings_<voice>.json` + `full_voice_<voice>.wav`
+comme stale. L'assembler DOIT refuser de muxer un audio désaligné du script.**
+
+> *"Speech parasite 'tu dors mais tu récupères pas' au moment de Technique 4
+> → desync de toute la suite. J'ai failli publier l'erreur." — user
+> 2026-05-22 (v06_sommeil shot 102).*
+
+Incident origin : shot 102 archivé de `script_v06_sommeil.json` après TTS.
+`full_voice_youtube500.wav` contenait toujours la ligne. Assembler skip la
+vidéo (NO IMAGE FOUND) mais mux l'audio brut → 2.34 s de desync à partir
+de Technique 4.
+
+Protocole NON-NÉGOCIABLE :
+
+1. **`shared/audio_validator.py`** : `audit_script_audio_drift(project,
+   episode, voice)` compare ids+text de `script.shots[]` vs
+   `voice_timings.shots[]`. Sévérité :
+   - `error` : id manquant d'un côté → assembler raise via `assert_no_drift()`.
+   - `warning` : `text_mismatch` (ratio < 0.85) → assembler continue, audit
+     persisté dans `_audio_drift_audit.json`.
+
+2. **`scripts/generators/assemble_microlearning.py`** appelle
+   `assert_no_drift(project, episode, voice)` AVANT de charger les
+   timings. Flag `--skip-drift-check` existe pour forensique uniquement,
+   JAMAIS pour publication.
+
+3. **Concurrent assembly = LOCKÉ** : `_assembly_lock(project, episode)`
+   pose `workspace/.locks/assemble_<project>_<episode>.lock` non-bloquant.
+   Évite la corruption de `_assembly_tmp/seg_NNN.mp4` par 2 runs parallèles
+   (incident v06 : MP4 158 s + 342 s tronqués).
+
+4. **Speed-up natif** : `assemble_microlearning.py --speed 1.10` applique
+   `atempo+setpts` en deuxième pass + écrit `speed_factor` dans
+   `output_manifest.episodes.<ep>`. Plus de scripts ad-hoc dans
+   `workspace/v0X_assemble_with_speedup.sh`.
+
+5. **Chapter generation** : `python -m shared.youtube_chapters --episode
+   <ep> --voice <v> --speed <s> --write` ré-écrit le bloc `⏱ Chapitres`
+   entre les sentinels `<!-- AUTO-CHAPTERS:BEGIN/END -->` dans
+   `UPLOAD_<ep>.md`. Détecte automatiquement les "Technique numéro N"
+   list-card intros + section changes.
+
+6. **Pré-publish gate** : `POST /api/finalize_episode` exécute drift +
+   staleness + mp4 sanity + UPLOAD pack et flag
+   `output_manifest.episodes.<ep>.ready_to_upload`.
+
+7. **Fix-it pattern post-incident** : si shot retiré post-TTS, soit (a)
+   regen complet du TTS, soit (b) splice audio via le pattern dans
+   `segments/<ep>/_archive_shot_102_removed_20260522/` (atrim+concat
+   ffmpeg + rewrite voice_timings start/end).
+
 ## ⚠️ RÈGLE ABSOLUE — SCENE STALENESS DETECTION (2026-05-22)
 
 **Tout changement de sélection dans `/studio` (qui modifie `tracking.json`)

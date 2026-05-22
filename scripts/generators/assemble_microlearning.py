@@ -16,7 +16,11 @@ Usage:
 """
 
 import argparse
+import contextlib
+import datetime as _dt
+import fcntl
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -25,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
+from shared.audio_validator import assert_no_drift
 from shared.ffmpeg_utils import get_assembly_image
 
 
@@ -34,6 +39,36 @@ def _run(cmd: list, desc: str = "") -> subprocess.CompletedProcess:
     if r.returncode != 0:
         raise RuntimeError(f"{desc or cmd[0]} failed: {r.stderr[-500:]}")
     return r
+
+
+@contextlib.contextmanager
+def _assembly_lock(project: str, episode: str):
+    """Per-episode exclusive lock — prevents concurrent assemblies from
+    racing on `_assembly_tmp/seg_NNN.mp4` (v06_sommeil 2026-05-22 incident
+    where 2 concurrent runs produced truncated 158 s and 342 s MP4s).
+
+    Non-blocking : if the lock is held, abort immediately with a clear
+    error. The caller can retry after the in-flight run finishes.
+    """
+    lock_dir = ROOT / "workspace" / ".locks"
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    lock_path = lock_dir / f"assemble_{project}_{episode}.lock"
+    fh = open(lock_path, "w")
+    try:
+        try:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError(
+                f"Another assembly is already running for {project}/{episode} "
+                f"(lock: {lock_path}). Wait for it to finish, or remove the "
+                f"lock file if you are sure no process holds it."
+            ) from None
+        fh.write(f"pid={os.getpid()} started={_dt.datetime.now().isoformat()}\n")
+        fh.flush()
+        yield
+    finally:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+        fh.close()
 
 
 def _resolve_shot_image(disco, sid: int, line_data: dict | None = None):
@@ -85,6 +120,33 @@ def _resolve_shot_video_asset(seg_dir: Path, sid: int,
     return None, ""
 
 
+def _update_output_manifest(
+    project: str, episode: str, voice: str, output: Path, speed: float
+) -> None:
+    """Track speed_factor + render lineage in output_manifest.json.
+
+    The viewer / `/api/finalize_episode` reads this to know which mp4 is
+    canonical and what speed was applied. Never raises — manifest is best-
+    effort metadata, not load-bearing.
+    """
+    try:
+        manifest_path = ROOT / f"projects/{project}/output/output_manifest.json"
+        manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+        manifest.setdefault("episodes", {}).setdefault(episode, {})
+        entry = manifest["episodes"][episode]
+        entry["last_assembled"] = _dt.datetime.now().isoformat(timespec="seconds")
+        entry["speed_factor"] = speed
+        entry["voice"] = voice
+        entry["output_path"] = str(output.relative_to(ROOT))
+        if output.exists():
+            entry["output_size"] = output.stat().st_size
+        manifest_path.write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2)
+        )
+    except Exception as e:  # noqa: BLE001
+        print(f"[assemble] WARN : manifest update failed: {e}")
+
+
 def assemble(
     project: str,
     episode: str,
@@ -94,6 +156,8 @@ def assemble(
     fps: int = 30,
     *,
     use_animated: bool = True,
+    speed: float = 1.0,
+    skip_drift_check: bool = False,
 ) -> Path:
     """Assemble a microlearning video from continuous audio + timed images.
 
@@ -121,6 +185,14 @@ def assemble(
     disco = AssetDiscovery(project, episode)
     seg_dir = disco.assets_dir
     tmp_dir = seg_dir / "_assembly_tmp"
+
+    # ── 0. Script ↔ audio drift pre-check ──
+    # Catches the v06 2026-05-22 class of bugs : shot removed/edited in
+    # script but voice_timings + WAV still contain the old line → 2.34 s
+    # desync from that point on. Skip only when caller is doing a forensic
+    # / partial test run.
+    if not skip_drift_check:
+        assert_no_drift(project, episode, voice)
 
     # ── 1. Load timings ──
     timings_path = seg_dir / f"voice_timings_{voice}.json"
@@ -292,6 +364,11 @@ def assemble(
     # last shot's end is clamped to (full_audio_dur - 0.05). Verify there
     # if you see audio truncation again.
     print("[assemble] Muxing audio...")
+    # If speed != 1.0, mux at base speed first to a temp file, then apply
+    # the global atempo+setpts in a second pass. Two-pass keeps the
+    # speedup encoder settings (CRF 18, libx264 medium) consistent with
+    # what we used manually in workspace/v06_assemble_with_speedup.sh.
+    mux_target = (tmp_dir / "_muxed_base.mp4") if speed != 1.0 else output
     _run(
         [
             "ffmpeg",
@@ -307,10 +384,33 @@ def assemble(
             "-b:a",
             "192k",
             "-shortest",
-            str(output),
+            str(mux_target),
         ],
         "Mux audio",
     )
+
+    if speed != 1.0:
+        if not (0.5 <= speed <= 2.0):
+            raise ValueError(f"speed must be in [0.5, 2.0] (got {speed})")
+        print(f"[assemble] Applying global speed-up x{speed:.2f}...")
+        inv = 1.0 / speed
+        _run(
+            [
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-i", str(mux_target),
+                "-filter_complex",
+                f"[0:v]setpts={inv:.6f}*PTS[v];[0:a]atempo={speed:.6f}[a]",
+                "-map", "[v]", "-map", "[a]",
+                "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+                "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "192k",
+                str(output),
+            ],
+            "Speed-up mux",
+        )
+
+    # ── 6b. Update output_manifest.json with speed_factor + drift status ──
+    _update_output_manifest(project, episode, voice, output, speed)
 
     # ── 7. Cleanup ──
     shutil.rmtree(tmp_dir, ignore_errors=True)
@@ -352,6 +452,13 @@ def main():
     parser.add_argument("--no-animated", action="store_true",
                         help="Disable scene/list-card MP4 use, fall back to "
                              "static images only (legacy behaviour).")
+    parser.add_argument("--speed", type=float, default=1.0,
+                        help="Global playback speed factor in [0.5, 2.0]. "
+                             "1.10 = 10%% faster (atempo + setpts).")
+    parser.add_argument("--skip-drift-check", action="store_true",
+                        help="DEBUG ONLY : skip script↔audio drift validation. "
+                             "Use when forensically reassembling a known-stale "
+                             "state. Never use for publication outputs.")
     args = parser.parse_args()
 
     if args.output:
@@ -361,8 +468,12 @@ def main():
         out_dir.mkdir(exist_ok=True)
         out = out_dir / f"{args.episode}_{args.voice}.mp4"
 
-    assemble(args.project, args.episode, args.voice, out, args.resolution, args.fps,
-             use_animated=not args.no_animated)
+    with _assembly_lock(args.project, args.episode):
+        assemble(args.project, args.episode, args.voice, out,
+                 args.resolution, args.fps,
+                 use_animated=not args.no_animated,
+                 speed=args.speed,
+                 skip_drift_check=args.skip_drift_check)
 
 
 if __name__ == "__main__":
