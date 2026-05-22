@@ -126,6 +126,50 @@ python scripts/generators/generate_linkedin.py --project julien_song
 
 **Critical:** ALL file writes MUST go to `/media/adam/ssd1to/` (the project SSD). NEVER write to the OS disk (`/tmp`, `/home`, or anywhere outside the SSD). Temp files, logs, test outputs — everything stays on `ssd1to`.
 
+## ⚠️ RÈGLE ABSOLUE — DA COLOR CANON (2026-05-22)
+
+**La couleur DA Petit Malin est `#FF6A00` (orange brûlé) UNIQUEMENT. JAMAIS
+`#FF3B00` ni aucune autre. PLAYBOOK §DA : "JAMAIS #FF3B00 / red".**
+
+> *"La couleur utilisée n'est pas celle de la DA — ça aussi je l'ai dit
+> de nombreuses fois" — user 2026-05-22.*
+
+Incident origin : v06 thumbnails négatifs produits avec `#FF3B00` (variante
+"alert" inventée). Violation directe du PLAYBOOK + frustration cumulée du
+user. Aucun "alert variant" autorisé — le ton négatif est porté par le
+TEXTE, pas par la couleur.
+
+Protocole NON-NÉGOCIABLE :
+
+1. **Source unique** : `shared/da_canon.py::da_accent_hex()`. Lit
+   `projects/microlearning_youtube/calibration.json` (canon production)
+   + `petitmalin_auto/tools/da.json` (canon auto). Cross-check les deux
+   matchent → raise `DAColorMismatchError` si divergence.
+
+2. **HARDCODING INTERDIT** : aucun `"#FF6A00"`, `(255, 106, 0)`, ou
+   variant orange dans un script Python. Toujours :
+   ```python
+   from shared.da_canon import da_accent_hex, da_accent_rgb
+   ORANGE = da_accent_hex()       # "#FF6A00"
+   ORANGE_RGB = da_accent_rgb()   # (255, 106, 0)
+   ```
+
+3. **Pour des variantes (hover, dark mode)** : utiliser
+   `da_accent_hex_modulated(brightness=0.85)` — ne JAMAIS changer la teinte,
+   seulement la luminosité.
+
+4. **Validation possible** : `assert_color_is_da(hex_color)` raise si la
+   couleur fournie n'est pas le canon. À utiliser dans les setters des
+   paramètres qui acceptent une couleur (calibration tab, viewer accent
+   override, etc.).
+
+5. **CSS frontend reste exceptionnellement hardcoded** (`viewer/ui/css.py`,
+   `viewer/pages/*.py`) car CSS lui-même n'a pas accès à Python. Mais
+   un test devrait vérifier que ces CSS hex matchent `da_accent_hex()` au
+   démarrage du viewer (TODO ticket).
+
+Cf `gen_rules.md §DA color canon` (memory) pour l'historique.
+
 ## ⚠️ RÈGLE ABSOLUE — VIEWER FIRST (2026-05-22)
 
 **Le user reviewe TOUT dans le viewer (`storyboard_viewer.py`), pas sur le filesystem.**

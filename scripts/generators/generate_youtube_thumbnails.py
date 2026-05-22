@@ -37,8 +37,9 @@ W, H = 1280, 720
 # identity flattery) — orange `#FF6A00`, ton mesuré, brand canon Petit Malin.
 #
 # v3_alert         : option "alarmant léger" — negative-identity listicle +
-# brutal-honesty signal calibré modéré (pas Dr Berg). Couleur orange-rouge
-# `#FF3B00` pour signaler l'alerte sans casser le brand. Inspiré des top
+# brutal-honesty signal calibré modéré (pas Dr Berg). NOTE 2026-05-22 : la
+# couleur reste #FF6A00 canon DA (PLAYBOOK §DA forbids #FF3B00). Le ton
+# négatif est porté par le texte, pas par la couleur. Inspiré des top
 # performers SMM (468k+ vues) : "Habits That Are Signs Of Low Intelligence",
 # "5 Brutal Signs That Make You Look Stupid".
 EPISODES_V1 = {
@@ -60,12 +61,15 @@ EPISODES_V3 = {
     "v08_charisme":         ("shot_94_flux_F.png",  ["4 erreurs invisibles","EN 3 SECONDES",      "(95% les font)"]),
 }
 EPISODES = EPISODES_V1
+# DA color = canon (shared.da_canon) — NEVER hardcode #FF6A00 (CLAUDE.md §DA COLOR CANON)
+from shared.da_canon import da_accent_hex as _da_hex, da_accent_rgb as _da_rgb
+_ACCENT_HEX = _da_hex()
 VARIANT_DEFAULTS = {
-    "v1_doodle_minimal": {"episodes": EPISODES_V1, "accent": "#FF6A00"},
-    "v3_alert":          {"episodes": EPISODES_V3, "accent": "#FF6A00"},  # canon DA
+    "v1_doodle_minimal": {"episodes": EPISODES_V1, "accent": _ACCENT_HEX},
+    "v3_alert":          {"episodes": EPISODES_V3, "accent": _ACCENT_HEX},
 }
 
-ORANGE = (255, 106, 0)
+ORANGE = _da_rgb()
 BLACK = (15, 15, 15)
 WHITE = (255, 255, 255)
 
