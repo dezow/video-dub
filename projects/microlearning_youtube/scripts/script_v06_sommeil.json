@@ -11,21 +11,24 @@
     {
       "id": 1,
       "section": "hook",
-      "text": "Tu dors 7 heures.",
+      "text": "Sept heures de sommeil.",
       "image_prompt": "Stick figure in bed, clock showing 7 hours, eyes closed",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head lies in a rectangular bed under a blanket. An hourglass above with the number 7 next to it indicating 7 hours of sleep. The figure's eyes are closed curved lines. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person sleeping in bed, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "Stick figure in bed, hourglass showing 7 hours, eyes closed, black ink on white",
-      "text_display": "Tu dors **7 heures**."
+      "text_display": "Sept heures de sommeil.",
+      "image_concept": "a person sleeping in bed"
     },
     {
       "id": 2,
       "section": "hook",
-      "text": "Tu ouvres les yeux après sept heures de sommeil.",
+      "text": "Et tu te réveilles aussi vidé que la veille.",
       "image_prompt": "Same stick figure sitting up in bed, groggy expression, alarm buzzing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure now sitting upright in the bed. Eyes are half-open droopy lines. Mouth is a wavy tired line. A small rectangle on the nightstand with zigzag buzz lines radiating outward. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same stick figure sitting up in bed, groggy expression, buzzing rectangle on nightstand, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person yawning, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Same stick figure sitting up in bed, groggy expression, buzzing rectangle on nightstand, black ink on white",
+      "image_concept": "a person yawning",
+      "text_display": "Et tu te réveilles aussi vidé que la veille."
     },
     {
       "id": 3,
@@ -33,8 +36,10 @@
       "text": "Et t'es aussi fatigué que la veille.",
       "image_prompt": "Stick figure standing with empty battery icon above, slouched posture, dark circles under eyes",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands slouched with drooped shoulders. Above the head a rectangle battery icon showing completely empty. Small curved lines under the eyes represent dark circles. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure standing with empty battery icon above, slouched posture, dark circles under eyes, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person holding an empty battery, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Stick figure standing with empty battery icon above, slouched posture, dark circles under eyes, black ink on white",
+      "text_display": "Et t'es aussi **fatigué** qu'la veille.",
+      "image_concept": "a person holding an empty battery"
     },
     {
       "id": 4,
@@ -42,8 +47,9 @@
       "text": "T'as pourtant fait ce qu'on t'a dit. Pas d'écran. Couché tôt.",
       "image_prompt": "Stick figure in bed without phone, lights off, still exhausted expression",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure lies in bed. No phone on the nightstand. The room is dark indicated by thick edges. The figure has done everything right. But the expression is still exhausted with furrowed frustrated brows. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure in bed without phone, lights off, still exhausted expression, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person lying in dark room, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Stick figure in bed without phone, lights off, still exhausted expression, black ink on white",
+      "image_concept": "a person lying in dark room"
     },
     {
       "id": 5,
@@ -51,9 +57,10 @@
       "text": "35% des adultes dorment moins de 6 heures par nuit.",
       "image_prompt": "A crowd of stick figures, about a third highlighted looking exhausted with droopy eyes",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Twenty stick figures in rows. Seven of them are drawn with slouched posture and droopy half-closed eyes, visibly exhausted. The other thirteen stand normally. About a third are sleep-deprived. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a tired crowd, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A crowd of stick figures, about a third highlighted looking exhausted with droopy eyes, black ink on white",
-      "text_display": "**35% des adultes** dorment moins de 6 heures par nuit."
+      "text_display": "**35% des adultes** dorment moins de 6 heures par nuit.",
+      "image_concept": "a tired crowd"
     },
     {
       "id": 6,
@@ -61,8 +68,9 @@
       "text": "Et même ceux qui dorment assez se réveillent épuisés.",
       "image_prompt": "Two stick figures: one with 8h clock proud, but both equally tired faces",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures side by side. Left figure has a circle with the number 8 above and a checkmark. Right figure has a circle with the number 5 above. Both figures have identical exhausted faces with droopy eyes and frown. Same result despite different hours. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two stick figures: one with 8h circle proud, but both equally tired faces, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, two exhausted faces, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Two stick figures: one with 8h circle proud, but both equally tired faces, black ink on white",
+      "image_concept": "two exhausted faces"
     },
     {
       "id": 7,
@@ -70,8 +78,10 @@
       "text": "Le problème c'est pas combien tu dors.",
       "image_prompt": "A clock with hours crossed out, not the issue",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large hourglass in the center with a bold X drawn through it. The number of hours is not the real problem. Below the hourglass a question mark suggests something else is going on. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "An hourglass with hours crossed out, not the issue, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a crossed-out hourglass, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "An hourglass with hours crossed out, not the issue, black ink on white",
+      "text_display": "Le problème c'est pas **combien** tu dors.",
+      "image_concept": "a crossed-out hourglass"
     },
     {
       "id": 8,
@@ -79,8 +89,9 @@
       "text": "C'est comment tu dors.",
       "image_prompt": "A brain during sleep shown from the side, some areas active some not, quality matters",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in cross-section. Some areas have gentle wave lines showing good sleep. Other areas have jagged zigzag lines showing disrupted sleep. The brain sleeps unevenly. Quality not quantity. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain during sleep shown from the side, some areas active some not, quality matters, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain with wave lines, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain during sleep shown from the side, some areas active some not, quality matters, black ink on white",
+      "image_concept": "a brain with wave lines"
     },
     {
       "id": 9,
@@ -88,8 +99,10 @@
       "text": "Et presque tout ce qu'on t'a dit sur le sommeil est faux.",
       "image_prompt": "A list of sleep myths with X marks through each one",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A vertical list of five horizontal lines representing common beliefs. Each line has a bold X drawn through it. All conventional wisdom crossed out. A bold exclamation mark at the top. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A list of sleep myths with X marks through each one, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a list with crossed-out lines, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A list of sleep myths with X marks through each one, black ink on white",
+      "text_display": "Et presque tout ce qu'on t'a dit sur le sommeil est **faux**.",
+      "image_concept": "a list with crossed-out lines"
     },
     {
       "id": 10,
@@ -97,8 +110,9 @@
       "text": "La lumière bleue ? C'est un détail.",
       "image_prompt": "A phone with blue light, but a small 'minor' label, not the real enemy",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle phone shape emitting small wavy lines representing blue light. But the phone and light are drawn small and to the side, not prominent. A tiny arrow pointing to it with a shrinking diminishing shape. The real enemy is elsewhere. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A phone with blue light drawn small to the side, a tiny arrow pointing at it, not the real enemy, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a tiny phone with faint glow, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A phone with blue light drawn small to the side, a tiny arrow pointing at it, not the real enemy, black ink on white",
+      "image_concept": "a tiny phone with faint glow"
     },
     {
       "id": 11,
@@ -106,8 +120,10 @@
       "text": "Le vrai ennemi, c'est dans ta chimie.",
       "image_prompt": "A brain with molecule shapes floating inside, the real battlefield",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. Inside small circle and triangle molecule shapes float at different positions. The brain's internal chemistry is where the battle happens. Small emphasis lines around the molecules. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with molecule shapes floating inside, the real battlefield, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain full of molecules, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain with molecule shapes floating inside, the real battlefield, black ink on white",
+      "text_display": "Le vrai ennemi, c'est dans ta **chimie**.",
+      "image_concept": "a brain full of molecules"
     },
     {
       "id": 12,
@@ -115,8 +131,9 @@
       "text": "Dans cette vidéo, 4 hacks basés sur les neurosciences. Pour enfin te réveiller en forme.",
       "image_prompt": "Four tool icons in a row, a refreshed stick figure with full battery beside them",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Four simple tool icons in a horizontal row on the left: an hourglass with arrows, a thermometer, a coffee cup with X, and a sun shape. On the right a stick figure stands tall with a full battery icon above and a bright smile. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Four tool icons in a row, a refreshed stick figure with full battery beside them, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a refreshed person stretching, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Four tool icons in a row, a refreshed stick figure with full battery beside them, black ink on white",
+      "image_concept": "a refreshed person stretching"
     },
     {
       "id": 13,
@@ -124,8 +141,10 @@
       "text": "Voilà ce qui se passe vraiment quand tu fermes les yeux.",
       "image_prompt": "A magnifying glass over a sleeping brain, revealing internal activity",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A magnifying glass on the right with its lens over a sleeping brain on the left. The brain has closed peaceful eyes. Through the lens internal wave patterns and activity lines are visible. Sleep is not passive. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A magnifying glass over a sleeping brain, revealing internal activity, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a magnifying glass on a brain, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A magnifying glass over a sleeping brain, revealing internal activity, black ink on white",
+      "text_display": "Voilà ce qui se passe **vraiment** quand tu fermes les yeux.",
+      "image_concept": "a magnifying glass on a brain"
     },
     {
       "id": 14,
@@ -133,8 +152,9 @@
       "text": "Ton sommeil fonctionne par cycles.",
       "image_prompt": "A wave diagram showing repeating 90-minute cycles, going up and down",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal wave line across the frame showing regular peaks and valleys repeating four to five times. Each complete wave represents one 90-minute cycle. The waves are smooth and regular. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A wave diagram showing repeating 90-minute cycles, going up and down, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a wave pattern, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A wave diagram showing repeating 90-minute cycles, going up and down, black ink on white",
+      "image_concept": "a wave pattern"
     },
     {
       "id": 15,
@@ -142,9 +162,10 @@
       "text": "Chaque cycle dure environ 90 minutes.",
       "image_prompt": "A single wave cycle with '90 min' label, showing the 4 phases inside",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. One complete wave cycle taking up the full frame width. The wave descends from left through four distinct depth levels then rises back up. Each level is a horizontal section of different depth. The number 90 shown above in a small circle. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a single wave cycle, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A single wave cycle with the number 90 in a circle above, showing the 4 phases inside, black ink on white",
-      "text_display": "Chaque cycle dure environ **90 minutes**."
+      "text_display": "Chaque cycle dure environ **90 minutes**.",
+      "image_concept": "a single wave cycle"
     },
     {
       "id": 16,
@@ -152,8 +173,10 @@
       "text": "Phase 1 : endormissement. Tu glisses.",
       "image_prompt": "A stick figure with eyes closing, body tilting slightly, drifting off",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head tilting to the side. Eyes transitioning from open to half-closed shown by one eye open one closing. The body leans to the right. Small downward drift lines. Falling asleep. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure with eyes closing, body tilting slightly, drifting off, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person drifting asleep, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure with eyes closing, body tilting slightly, drifting off, black ink on white",
+      "text_display": "Phase 1 : endormissement. Tu **glisses**.",
+      "image_concept": "a person drifting asleep"
     },
     {
       "id": 17,
@@ -161,9 +184,9 @@
       "text": "Phase 2 : sommeil léger. Le cerveau ralentit.",
       "image_prompt": "A brain with slower wave patterns, calmer but still somewhat active",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with medium-frequency wave lines inside. The waves are slower and wider than awake state but still present. The brain has half-closed relaxed eyes. Slowing down but not yet deep. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain with slow waves, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A brain with slower wave patterns, calmer but still somewhat active, black ink on white",
-      "text_display": "Phase 2 : sommeil léger. Le **cerveau** ralentit."
+      "image_concept": "a brain with slow waves"
     },
     {
       "id": 18,
@@ -171,8 +194,10 @@
       "text": "Phase 3 : sommeil profond. C'est là que tout se répare.",
       "image_prompt": "A brain with very slow deep waves, surrounded by repair tool icons, construction happening",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with very slow wide wave lines inside. Around the brain small tool icons: a wrench, a cell regeneration icon as a dividing circle, a shield for immune system. The brain is under construction and repair. Deep important work happening. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with very slow deep waves, surrounded by repair tool icons, construction happening, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain with repair tools, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain with very slow deep waves, surrounded by repair tool icons, construction happening, black ink on white",
+      "text_display": "Phase 3 : sommeil profond. C'est là que **tout se répare**.",
+      "image_concept": "a brain with repair tools"
     },
     {
       "id": 19,
@@ -180,8 +205,10 @@
       "text": "Tes muscles se reconstruisent. Ton système immunitaire se renforce. Tes souvenirs se consolident.",
       "image_prompt": "Three icons in a row: muscle arm, shield with plus, filing cabinet with memories being sorted",
       "duration_est": 3,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three simple icons in a row. Left: a flexing arm shape with small growth arrows. Center: a shield shape with a plus sign getting stronger. Right: a rectangle filing cabinet with small rectangles being sorted into drawers. Three repair processes during deep sleep. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Three icons in a row: muscle arm, shield with plus, filing cabinet with memories being sorted, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a flexing arm, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Three icons in a row: muscle arm, shield with plus, filing cabinet with memories being sorted, black ink on white",
+      "text_display": "Tes muscles se reconstruisent. Ton système immunitaire se renforce. Tes **souvenirs** se consolident.",
+      "image_concept": "a flexing arm"
     },
     {
       "id": 20,
@@ -189,8 +216,9 @@
       "text": "Phase 4 : le sommeil paradoxal. Le R.E.M.",
       "image_prompt": "A brain with rapid eye movement lines, dreaming, very active despite body sleeping",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with rapid zigzag activity lines inside showing high activity. Below the brain closed eyelids with rapid left-right movement lines underneath. The brain is as active as being awake but the body sleeps. Paradoxical. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with rapid eye movement lines, dreaming, very active despite body sleeping, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a dreaming brain, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain with rapid eye movement lines, dreaming, very active despite body sleeping, black ink on white",
+      "image_concept": "a dreaming brain"
     },
     {
       "id": 21,
@@ -198,8 +226,10 @@
       "text": "Ton cerveau rêve. Il traite les émotions. Il résout des problèmes.",
       "image_prompt": "A brain during REM with dream bubbles containing scenes, creative problem solving",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with three small thought bubbles emerging from it. Each bubble contains a simple scene: a lightbulb for problem solving, a heart for emotions, a small abstract shape for dreams. The brain processes overnight. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain during REM with dream bubbles containing scenes, creative problem solving, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain with thought bubbles, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain during REM with dream bubbles containing scenes, creative problem solving, black ink on white",
+      "text_display": "Ton cerveau rêve. Il traite les émotions. Il **résout** des problèmes.",
+      "image_concept": "a brain with thought bubbles"
     },
     {
       "id": 22,
@@ -207,8 +237,9 @@
       "text": "Et voilà le vrai problème.",
       "image_prompt": "A magnifying glass revealing a hidden issue under the surface",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A magnifying glass shape in the center revealing a hidden problem shape underneath a smooth surface. The surface looks fine but the lens shows trouble below. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Magnifying glass revealing hidden problem under smooth surface, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a magnifying glass over hidden trouble, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Magnifying glass revealing hidden problem under smooth surface, black ink on white",
+      "image_concept": "a magnifying glass over hidden trouble"
     },
     {
       "id": 23,
@@ -216,8 +247,10 @@
       "text": "Si ton alarme te réveille en plein sommeil profond.",
       "image_prompt": "An alarm clock blasting at a brain deep in slow waves, brutal interruption",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the right a rectangle with bold zigzag blast lines and a small bell shape on top vibrating. On the left a brain outline deep in slow wide waves of phase 3. The blast cuts through the deep waves. A jagged tear line between the buzzing rectangle and the brain shows the brutal interruption. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A buzzing rectangle with bell on top blasting at a brain deep in slow waves, brutal interruption, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, an alarm bell shattering a wave, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A buzzing rectangle with bell on top blasting at a brain deep in slow waves, brutal interruption, black ink on white",
+      "text_display": "Si ton **alarme** te réveille en plein sommeil profond.",
+      "image_concept": "an alarm bell shattering a wave"
     },
     {
       "id": 24,
@@ -225,8 +258,9 @@
       "text": "T'es dans le brouillard pendant des heures.",
       "image_prompt": "A stick figure stumbling through fog, confused expression, walking into walls",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head walks forward unsteadily with wobbly motion lines. Around the figure wavy fog lines obscure everything. The expression is confused: spiral eyes, open mouth. The figure bumps into a simple wall shape. Hours of grogginess. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure stumbling through fog, confused expression, walking into walls, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person stumbling in fog, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure stumbling through fog, confused expression, walking into walls, black ink on white",
+      "image_concept": "a person stumbling in fog"
     },
     {
       "id": 25,
@@ -234,8 +268,10 @@
       "text": "C'est l'inertie du sommeil.",
       "image_prompt": "A brain with heavy chains dragging it down, trying to wake up but being pulled back to sleep",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline trying to rise upward with small upward arrows. But heavy chain shapes connected to the bottom pull it back down with downward arrows. The brain struggles between waking and sleeping. Sleep inertia. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with heavy chains dragging it down, trying to wake up but being pulled back to sleep, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain in chains, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain with heavy chains dragging it down, trying to wake up but being pulled back to sleep, black ink on white",
+      "text_display": "C'est l'**inertie** du sommeil.",
+      "image_concept": "a brain in chains"
     },
     {
       "id": 26,
@@ -243,8 +279,9 @@
       "text": "Et ça arrive à des millions de gens chaque matin.",
       "image_prompt": "Massive crowd of stick figures all stumbling and groggy, universal problem",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Many small stick figures in rows all stumbling with wobbly lines and confused spiral eyes. Every figure is groggy. A universal morning experience. The crowd fills the frame showing how common this is. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Massive crowd of stick figures all stumbling and groggy, universal problem, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a crowd of groggy people, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Massive crowd of stick figures all stumbling and groggy, universal problem, black ink on white",
+      "image_concept": "a crowd of groggy people"
     },
     {
       "id": 27,
@@ -252,9 +289,10 @@
       "text": "Maintenant, l'adénosine.",
       "image_prompt": "A small molecule shape next to a bold label arrow, introducing the key character",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A small triangle molecule shape in the center with three circles connected. A bold arrow points to it from the left highlighting its importance. Small emphasis radiating lines. The key chemical character of the story. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a molecule with a spotlight arrow, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A small molecule shape next to a bold pointing arrow with emphasis lines, introducing the key character, black ink on white",
-      "text_display": "Maintenant, l'**adénosine**."
+      "text_display": "Maintenant, l'**adénosine**.",
+      "image_concept": "a molecule with a spotlight arrow"
     },
     {
       "id": 28,
@@ -262,8 +300,9 @@
       "text": "C'est la molécule de la fatigue.",
       "image_prompt": "The adenosine molecule with sleepy droopy eyes, making everything tired",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. The same triangle molecule shape but now with small droopy sleepy eyes and a yawn mouth drawn on it. Small Z letters float above. This molecule makes you tired. It is the physical embodiment of fatigue. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The adenosine molecule with sleepy droopy eyes, making everything tired, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a sleepy molecule, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "The adenosine molecule with sleepy droopy eyes, making everything tired, black ink on white",
+      "image_concept": "a sleepy molecule"
     },
     {
       "id": 29,
@@ -271,8 +310,10 @@
       "text": "Elle s'accumule dans ton cerveau toute la journée.",
       "image_prompt": "A brain with adenosine molecules slowly piling up inside throughout the day",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with a timeline arrow from left (morning sun) to right (evening moon). Inside the brain small triangle molecules increase in number from left to right. Morning: few molecules. Evening: brain packed full. Gradual buildup. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with adenosine molecules slowly piling up inside throughout the day, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain filling with molecules, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain with adenosine molecules slowly piling up inside throughout the day, black ink on white",
+      "text_display": "Elle s'**accumule** dans ton cerveau toute la journée.",
+      "image_concept": "a brain filling with molecules"
     },
     {
       "id": 30,
@@ -280,8 +321,10 @@
       "text": "Plus tu restes éveillé, plus elle monte.",
       "image_prompt": "A rising graph of adenosine levels from morning to night",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple line graph. The line starts low on the left at sunrise and rises steadily to high on the right at moonrise. The upward slope is constant and relentless. Adenosine builds all day. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A rising graph of adenosine levels from morning to night, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a rising line graph, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A rising graph of adenosine levels from morning to night, black ink on white",
+      "text_display": "Plus tu restes éveillé, plus elle **monte**.",
+      "image_concept": "a rising line graph"
     },
     {
       "id": 31,
@@ -289,8 +332,9 @@
       "text": "C'est la pression de sommeil.",
       "image_prompt": "A brain being pressed down by a heavy weight labeled with adenosine molecules",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. Above it a heavy flat rectangle weight presses down on the brain with a downward arrow. Small triangle molecules cover the weight surface. The brain is compressed under the pressure. This is sleep pressure. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain being pressed down by a heavy weight covered with small triangle adenosine molecules, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain crushed by a weight, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain being pressed down by a heavy weight covered with small triangle adenosine molecules, black ink on white",
+      "image_concept": "a brain crushed by a weight"
     },
     {
       "id": 32,
@@ -298,9 +342,10 @@
       "text": "Et la caféine ? Elle ne te donne pas d'énergie.",
       "image_prompt": "A coffee cup with a crossed-out energy bolt, myth busted",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple coffee cup shape in the center with a small lightning bolt shape next to it. A bold X is drawn through the lightning bolt. Coffee does NOT give energy. This is a myth. The X is prominent. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a coffee cup with a crossed-out bolt, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A coffee cup with a crossed-out energy bolt, myth busted, black ink on white",
-      "text_display": "Et la **caféine** ? Elle ne te donne pas d'énergie."
+      "text_display": "Et la **caféine** ? Elle ne te donne pas d'énergie.",
+      "image_concept": "a coffee cup with a crossed-out bolt"
     },
     {
       "id": 33,
@@ -308,8 +353,10 @@
       "text": "Elle bloque les récepteurs d'adénosine.",
       "image_prompt": "A caffeine molecule plugging into brain receptors, blocking adenosine from connecting",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Inside a brain outline a simple receptor shape like a small socket. A circle caffeine molecule plugs into the socket blocking it. Behind the caffeine a triangle adenosine molecule waits unable to connect. The socket is occupied. Adenosine blocked. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A caffeine molecule plugging into brain receptors, blocking adenosine from connecting, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a molecule plugging a receptor, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A caffeine molecule plugging into brain receptors, blocking adenosine from connecting, black ink on white",
+      "text_display": "Elle bloque les **récepteurs** d'adénosine.",
+      "image_concept": "a molecule plugging a receptor"
     },
     {
       "id": 34,
@@ -317,8 +364,9 @@
       "text": "Elle cache la fatigue. Comme un pansement sur une fracture.",
       "image_prompt": "A small bandage on a clearly broken bone, superficial fix, problem still there",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple arm shape with a visible zigzag crack line in the middle representing a break. A tiny rectangle bandage is placed over the crack. The bandage is comically small compared to the real problem underneath. Superficial fix. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A small bandage on a clearly broken bone, superficial fix, problem still there, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a bandage on a broken bone, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A small bandage on a clearly broken bone, superficial fix, problem still there, black ink on white",
+      "image_concept": "a bandage on a broken bone"
     },
     {
       "id": 35,
@@ -326,9 +374,10 @@
       "text": "La demi-vie de la caféine, c'est 6 heures.",
       "image_prompt": "A coffee cup at 4 PM, half a cup remaining at 10 PM shown by timeline",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline from left to right. At the left end marked 4 PM a full coffee cup shape. At the right end marked 10 PM the same cup shape but only half full. A dotted line connects them showing the slow decrease. Half still in your blood 6 hours later. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a half-empty coffee cup, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A coffee cup at 4 PM, half a cup remaining at 10 PM shown by timeline, black ink on white",
-      "text_display": "La demi-vie de la caféine, c'est **6 heures**."
+      "text_display": "La demi-vie de la caféine, c'est **6 heures**.",
+      "image_concept": "a half-empty coffee cup"
     },
     {
       "id": 36,
@@ -336,8 +385,9 @@
       "text": "Ton café de 16h, à 22h t'en as encore la moitié dans le sang.",
       "image_prompt": "A bed at 10 PM with half a coffee cup floating above it, impossible to sleep deeply",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple bed shape at the bottom. Above the bed a half-full coffee cup floats. A stick figure lies in bed with open frustrated eyes staring at the floating cup. The caffeine prevents deep sleep even 6 hours later. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A bed at 10 PM with half a coffee cup floating above it, impossible to sleep deeply, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a coffee cup floating over a bed, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A bed at 10 PM with half a coffee cup floating above it, impossible to sleep deeply, black ink on white",
+      "image_concept": "a coffee cup floating over a bed"
     },
     {
       "id": 37,
@@ -345,8 +395,10 @@
       "text": "Ton cerveau ne peut pas entrer en sommeil profond.",
       "image_prompt": "A brain trying to descend into deep sleep waves but being blocked by a caffeine barrier",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline at the top trying to descend downward into deep slow waves at the bottom. Between them a horizontal barrier line made of small caffeine circle molecules blocks the descent. The brain cannot reach deep sleep. Stuck in light sleep above the barrier. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain trying to descend into deep sleep waves but being blocked by a caffeine barrier, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain blocked by a barrier, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain trying to descend into deep sleep waves but being blocked by a caffeine barrier, black ink on white",
+      "text_display": "Ton **cerveau** ne peut pas entrer en sommeil profond.",
+      "image_concept": "a brain blocked by a barrier"
     },
     {
       "id": 38,
@@ -354,8 +406,10 @@
       "text": "Résultat : un cerveau qui ne récupère pas.",
       "image_prompt": "A tired broken-down brain with missing pieces, not repaired, running on fumes",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with visible cracks and missing chunk shapes. Small pieces have chipped off and fallen below. The brain looks damaged and unrepaired. Dark circles under the brain's eyes. Running on empty without proper recovery. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A tired broken-down brain with missing pieces, not repaired, running on fumes, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a cracked brain, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A tired broken-down brain with missing pieces, not repaired, running on fumes, black ink on white",
+      "text_display": "Résultat : un cerveau qui ne **récupère** pas.",
+      "image_concept": "a cracked brain"
     },
     {
       "id": 39,
@@ -363,8 +417,9 @@
       "text": "Mémoire en baisse. Humeur instable. Système immunitaire affaibli.",
       "image_prompt": "Three icons declining: a filing cabinet losing files, a mood meter swinging wildly, a cracked shield",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three icons in a row each showing decline. Left: a filing cabinet with rectangles falling out the bottom losing memories. Center: a meter needle swinging wildly left and right for unstable mood. Right: a shield shape with crack lines weakening. All three systems failing. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Three icons declining: a filing cabinet losing files, a mood meter swinging wildly, a cracked shield, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a falling filing cabinet, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Three icons declining: a filing cabinet losing files, a mood meter swinging wildly, a cracked shield, black ink on white",
+      "image_concept": "a falling filing cabinet"
     },
     {
       "id": 40,
@@ -372,9 +427,10 @@
       "text": "Après une seule nuit de mauvais sommeil, tes performances chutent de 40%.",
       "image_prompt": "A dramatic bar chart dropping by 40 percent, from one night",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A bar chart with two vertical bars. The left bar is tall and full. The right bar is dramatically shorter about 60 percent height. A bold downward arrow between them. The number 40 next to the drop. Just one bad night. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a falling bar chart, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A dramatic bar chart dropping by 40 percent, from one night, black ink on white",
-      "text_display": "Après une seule nuit de mauvais sommeil, tes performances chutent de **40%**."
+      "text_display": "Après une seule nuit de mauvais sommeil, tes performances chutent de **40%**.",
+      "image_concept": "a falling bar chart"
     },
     {
       "id": 41,
@@ -382,8 +438,10 @@
       "text": "C'est comme travailler en étant à moitié bourré.",
       "image_prompt": "Split scene: a stick figure with droopy eyes from no sleep looking identical to one holding a beer",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures side by side with identical expressions: droopy eyes wobbly posture. The left figure has a small moon icon above representing sleep deprivation. The right figure holds a small bottle shape. They look and perform identically. Same impairment. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Split scene: a stick figure with droopy eyes from no sleep looking identical to one holding a beer, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a wobbling person with a bottle, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Split scene: a stick figure with droopy eyes from no sleep looking identical to one holding a beer, black ink on white",
+      "text_display": "C'est comme travailler en étant **à moitié bourré**.",
+      "image_concept": "a wobbling person with a bottle"
     },
     {
       "id": 42,
@@ -391,8 +449,9 @@
       "text": "Technique numéro un : la règle des 90 minutes.",
       "image_prompt": "Bold number 1 next to a clock with 90-minute cycle arrows",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle with number 1. On the right an hourglass with two curved arrows showing a 90-minute cycle around it. The arrows form a loop from one position back to the start after 90 minutes. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bold number 1 next to an hourglass with 90-minute cycle arrows, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person holding an hourglass, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Bold number 1 next to an hourglass with 90-minute cycle arrows, black ink on white",
+      "image_concept": "a person holding an hourglass"
     },
     {
       "id": 43,
@@ -400,9 +459,10 @@
       "text": "Ton sommeil fonctionne par blocs de 90 minutes.",
       "image_prompt": "Four to five wave cycles in a row, each a complete 90-minute block",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal row of five complete wave shapes side by side. Each wave is one smooth up-down cycle. They are evenly spaced and identical representing 5 sleep cycles of 90 minutes each. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a row of waves, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "Four to five wave cycles in a row, each a complete 90-minute block, black ink on white",
-      "text_display": "Ton sommeil fonctionne par blocs de **90 minutes**."
+      "text_display": "Ton sommeil fonctionne par **blocs** de 90 minutes.",
+      "image_concept": "a row of waves"
     },
     {
       "id": 44,
@@ -410,9 +470,10 @@
       "text": "Si ton réveil coupe un cycle au milieu, t'es détruit.",
       "image_prompt": "An alarm cutting through a deep wave with scissors, brutal interruption",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A smooth deep wave in the center. A buzzing rectangle above holds simple scissor shapes that cut through the wave at its deepest point. The wave is severed. Below the cut a stick figure stumbles with spiral eyes. Brutal mid-cycle wake. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, scissors cutting a wave, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A buzzing rectangle cutting through a deep wave with scissors, brutal interruption, black ink on white",
-      "text_display": "Si ton réveil coupe un cycle au milieu, t'es **détruit**."
+      "text_display": "Si ton réveil coupe un cycle au milieu, t'es **détruit**.",
+      "image_concept": "scissors cutting a wave"
     },
     {
       "id": 45,
@@ -420,8 +481,9 @@
       "text": "Mais si tu te réveilles entre deux cycles, c'est magique.",
       "image_prompt": "A stick figure waking up perfectly at the boundary between two waves, refreshed and happy",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two wave shapes side by side with a clear gap between them at the surface level. At this boundary gap a stick figure sits up in bed with wide awake circle eyes and a huge smile. Arms stretched in a morning stretch. Perfectly timed wake-up. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure waking up perfectly at the boundary between two waves, refreshed and happy, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person waking with arms stretched, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure waking up perfectly at the boundary between two waves, refreshed and happy, black ink on white",
+      "image_concept": "a person waking with arms stretched"
     },
     {
       "id": 46,
@@ -429,8 +491,10 @@
       "text": "Le hack : compte en arrière depuis ton heure de lever.",
       "image_prompt": "A clock counting backwards in 90-minute steps from 7 AM: 5h30, 4h00, 2h30, 1h00, 11h30 PM",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline running from right to left going backwards. On the far right 7 AM with a sun icon. Going left in equal steps: 5h30 4h00 2h30 1h00 and finally 11h30 PM with a moon icon. Each step is 90 minutes. Count backwards to find bedtime. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A timeline counting backwards in 90-minute steps from 7 AM: 5h30, 4h00, 2h30, 1h00, 11h30 PM, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a counting-backwards timeline, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A timeline counting backwards in 90-minute steps from 7 AM: 5h30, 4h00, 2h30, 1h00, 11h30 PM, black ink on white",
+      "text_display": "Le hack : **compte en arrière** depuis ton heure de lever.",
+      "image_concept": "a counting-backwards timeline"
     },
     {
       "id": 47,
@@ -438,8 +502,9 @@
       "text": "Si tu te lèves à 7h, endors-toi à 23h30.",
       "image_prompt": "Two clocks: bedtime at 11:30 PM and wake at 7 AM, connected by 5 wave cycles",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Left: a circle with 11:30 and a moon. Right: a circle with 7 and a sun. Between them five small wave shapes in a row connecting the two times. Five complete cycles equals perfect timing. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two circles: bedtime at 11:30 PM with moon and wake at 7 AM with sun, connected by 5 wave cycles, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a moon and a sun connected, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Two circles: bedtime at 11:30 PM with moon and wake at 7 AM with sun, connected by 5 wave cycles, black ink on white",
+      "image_concept": "a moon and a sun connected"
     },
     {
       "id": 48,
@@ -447,8 +512,10 @@
       "text": "Pas à minuit. Pas à 23h.",
       "image_prompt": "Two clocks crossed out at midnight and 11 PM, wrong timing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two circles side by side. Left circle shows 12 with an X through it. Right circle shows 11 with an X through it. Both wrong times. They would cut through a deep sleep cycle at the wrong moment. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two circles crossed out showing 12 and 11, wrong timing, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, two crossed-out moons, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Two circles crossed out showing 12 and 11, wrong timing, black ink on white",
+      "text_display": "**Pas à minuit.** Pas à 23h.",
+      "image_concept": "two crossed-out moons"
     },
     {
       "id": 49,
@@ -456,8 +523,9 @@
       "text": "Tu te réveilles en sommeil léger.",
       "image_prompt": "A brain in light sleep waves, easily waking up, gentle transition",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with gentle small waves inside representing light sleep. A dotted arrow points upward from the brain toward an awake state. The transition is gentle and natural. No jarring interruption. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain in light sleep waves, easily waking up, gentle transition, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain with gentle waves, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain in light sleep waves, easily waking up, gentle transition, black ink on white",
+      "image_concept": "a brain with gentle waves"
     },
     {
       "id": 50,
@@ -465,9 +533,10 @@
       "text": "Et tu te sens 3 fois plus reposé.",
       "image_prompt": "Before-after: left zombie stick figure with wrong timing, right refreshed stick figure with right timing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A single stick figure standing tall with both arms raised triumphantly above the head, wide smile, three small sparkle stars floating around the head. Energetic. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person beaming with stars, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A stick figure standing with arms raised triumphantly, smiling, three sparkle stars around the head, black ink on white",
-      "text_display": "Et tu te sens **3 fois plus** reposé."
+      "text_display": "Et tu te sens **3 fois plus** reposé.",
+      "image_concept": "a person beaming with stars"
     },
     {
       "id": 51,
@@ -475,9 +544,9 @@
       "text": "6 heures bien calées valent mieux que 8 heures mal coupées.",
       "image_prompt": "Two beds: left with 6h and happy face, right with 8h and sad face, counterintuitive",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two beds side by side. Left bed: a small number 6 above and a happy stick figure sitting up refreshed. Right bed: a larger number 8 above but a miserable stick figure slouching exhausted. Less sleep but better timing wins. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, two beds side by side, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "Two beds: left with 6h and happy face, right with 8h and sad face, counterintuitive, black ink on white",
-      "text_display": "6 heures bien calées valent mieux que **8 heures** mal coupées."
+      "image_concept": "two beds side by side"
     },
     {
       "id": 52,
@@ -485,8 +554,10 @@
       "text": "Utilise un calculateur de cycles. Y'en a plein en ligne.",
       "image_prompt": "A stick figure looking at a phone screen showing a simple sleep calculator",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure holds a rectangle phone. On the phone screen a simple diagram: bedtime moon and wake sun connected by wave shapes. A checkmark next to the calculated time. Simple tool available to everyone. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure looking at a phone screen showing a simple sleep calculator, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person holding a phone, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure looking at a phone screen showing a simple sleep calculator, black ink on white",
+      "text_display": "Utilise un **calculateur** de cycles. Y'en a plein en ligne.",
+      "image_concept": "a person holding a phone"
     },
     {
       "id": 53,
@@ -494,9 +565,9 @@
       "text": "Ou fais le calcul toi-même. 5 fois 90, c'est 7h30.",
       "image_prompt": "Simple math: 5 x 90 = 7h30, written clearly",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Simple bold math shown as icons: five small wave shapes in a row with a multiplication cross and the number 90 in a circle. An equals sign then an hourglass with 7h30 next to it. Visual math no words needed. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a hand writing math symbols, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "Simple math: 5 x 90 = 7h30, shown as visual equation with icons, black ink on white",
-      "text_display": "Ou fais le calcul toi-même. **5 fois** 90, c'est 7h30."
+      "image_concept": "a hand writing math symbols"
     },
     {
       "id": 54,
@@ -504,9 +575,10 @@
       "text": "Un truc que personne te dit : les cycles varient d'une personne à l'autre.",
       "image_prompt": "Two brains side by side with different cycle lengths: one 85 min, one 95 min",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two brain outlines side by side. Under the left brain a wave cycle shape slightly shorter than the one under the right brain. Each person's cycle length varies slightly. Not everyone is exactly 90 minutes. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, two different brains, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "Two brains side by side with different cycle lengths: one 85 min, one 95 min, black ink on white",
-      "text_display": "Un truc que **personne te** dit : les cycles varient d'une personne à l'autre."
+      "text_display": "Un truc que **personne te dit** : les cycles varient d'une personne à l'autre.",
+      "image_concept": "two different brains"
     },
     {
       "id": 55,
@@ -514,9 +586,9 @@
       "text": "Certains ont des cycles de 80 minutes, d'autres de 100.",
       "image_prompt": "A range bar from 80 to 100 with 90 in the middle, showing variation",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal bar from left to right. Left end marked 80, center marked 90, right end marked 100. A bold bracket spans the range. Most people fall somewhere in this range. Individual variation is normal. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a measuring range bar, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A range bar from 80 to 100 with 90 in the middle, showing variation, black ink on white",
-      "text_display": "Certains ont des cycles de **80 minutes**, d'autres de 100."
+      "image_concept": "a measuring range bar"
     },
     {
       "id": 56,
@@ -524,9 +596,10 @@
       "text": "Comment trouver le tien ? Pendant une semaine, note l'heure où tu t'endors naturellement.",
       "image_prompt": "A stick figure writing sleep times in a notebook for 7 days, a week of data",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure at a desk writing in a rectangle notebook. On the notebook seven rows representing seven days each with a small moon and sun icon. The figure collects personal sleep data over a week. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person writing in a notebook, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A stick figure writing sleep times in a notebook for 7 days, a week of data, black ink on white",
-      "text_display": "Comment trouver le tien ? Pendant une semaine, note l'heure où **tu t'endors** naturellement."
+      "text_display": "Pendant une semaine, **note l'heure** où tu t'endors naturellement.",
+      "image_concept": "a person writing in a notebook"
     },
     {
       "id": 57,
@@ -534,8 +607,10 @@
       "text": "Et l'heure où tu te réveilles sans alarme.",
       "image_prompt": "A stick figure waking up naturally without alarm, peaceful, noting the time",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure sitting up in bed peacefully with no buzzing rectangle nearby. Eyes open naturally with a calm expression. One hand reaches for a notebook on the nightstand to note the time. Natural wake-up. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure waking up naturally and peacefully, noting the time in a notebook, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person waking peacefully, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure waking up naturally and peacefully, noting the time in a notebook, black ink on white",
+      "text_display": "Et l'heure où tu te réveilles **sans alarme**.",
+      "image_concept": "a person waking peacefully"
     },
     {
       "id": 58,
@@ -543,8 +618,9 @@
       "text": "La différence te donne ta durée de cycle personnelle.",
       "image_prompt": "A simple subtraction: wake time minus sleep time divided by number of cycles equals personal cycle",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple visual equation from left to right. A sun circle minus a moon circle, divided by a number of wave shapes, equals one single wave with a question mark revealing the personal cycle length. Visual math. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A simple subtraction: wake time minus sleep time divided by number of cycles equals personal cycle, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a math equation with shapes, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A simple subtraction: wake time minus sleep time divided by number of cycles equals personal cycle, black ink on white",
+      "image_concept": "a math equation with shapes"
     },
     {
       "id": 59,
@@ -552,8 +628,10 @@
       "text": "Et une fois que tu connais ton cycle, tu deviens inarrêtable.",
       "image_prompt": "A confident stick figure with a personalized sleep schedule, bright and energetic every morning",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing tall and confident with a bright smile. Above the head a personalized hourglass with cycle arrows fitted perfectly. A full battery icon above. Small radiating energy lines. Optimized sleep. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A confident stick figure with a personalized sleep schedule, bright and energetic every morning, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a confident person flexing, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A confident stick figure with a personalized sleep schedule, bright and energetic every morning, black ink on white",
+      "text_display": "Et une fois que tu connais ton cycle, tu deviens **inarrêtable**.",
+      "image_concept": "a confident person flexing"
     },
     {
       "id": 60,
@@ -561,8 +639,9 @@
       "text": "Technique numéro deux : le hack de la température.",
       "image_prompt": "Bold number 2 next to a thermometer going down",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle with number 2. On the right a simple vertical thermometer shape with the mercury level dropping from high to low shown by a downward arrow alongside. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bold number 2 next to a thermometer going down, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a thermometer dropping, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Bold number 2 next to a thermometer going down, black ink on white",
+      "image_concept": "a thermometer dropping"
     },
     {
       "id": 61,
@@ -570,8 +649,10 @@
       "text": "Pour t'endormir, ton corps doit baisser de 1 à 2 degrés.",
       "image_prompt": "A body outline with a thermometer showing a slight temperature drop, downward arrow",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple stick figure body outline in the center. Next to it a vertical thermometer. The mercury drops slightly by a small amount. A downward arrow emphasizes the decrease. Small cold wave lines around the body. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A body outline with a thermometer showing a slight temperature drop, downward arrow, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a body with a thermometer, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A body outline with a thermometer showing a slight temperature drop, downward arrow, black ink on white",
+      "text_display": "Pour t'endormir, ton corps doit baisser de **1 à 2 degrés**.",
+      "image_concept": "a body with a thermometer"
     },
     {
       "id": 62,
@@ -579,8 +660,9 @@
       "text": "C'est non négociable. C'est biologique.",
       "image_prompt": "A brain with a temperature dial that must go down, no override possible",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with a simple circle dial on its surface. The dial has a pointer that points downward toward cold. A bold lock icon next to the dial shows it cannot be overridden. Non-negotiable biological requirement. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with a temperature dial that must go down, no override possible, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain with a locked dial, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain with a temperature dial that must go down, no override possible, black ink on white",
+      "image_concept": "a brain with a locked dial"
     },
     {
       "id": 63,
@@ -588,8 +670,10 @@
       "text": "Chambre à 18-19 degrés.",
       "image_prompt": "A bedroom with a thermometer on the wall showing 18 degrees, window slightly open",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple rectangle room with a bed inside. On the wall a small thermometer shape shows a low reading. A rectangle window is slightly open with small breeze lines coming in. Cool comfortable sleeping environment. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A bedroom with a thermometer on the wall showing 18 degrees, window slightly open, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a cool bedroom with open window, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A bedroom with a thermometer on the wall showing 18 degrees, window slightly open, black ink on white",
+      "text_display": "Chambre à **18-19 degrés**.",
+      "image_concept": "a cool bedroom with open window"
     },
     {
       "id": 64,
@@ -597,8 +681,9 @@
       "text": "Pieds hors de la couette si t'as trop chaud.",
       "image_prompt": "A stick figure in bed with feet sticking out from under the blanket, cooling trick",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure lies in bed under a triangle blanket. Both feet stick out from the bottom end of the blanket. Small heat radiation lines rise from the exposed feet. A simple and effective cooling trick. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure in bed with feet sticking out from under the blanket, cooling trick, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, feet sticking out of a blanket, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure in bed with feet sticking out from under the blanket, cooling trick, black ink on white",
+      "image_concept": "feet sticking out of a blanket"
     },
     {
       "id": 65,
@@ -606,8 +691,10 @@
       "text": "Mais le vrai hack, c'est la douche chaude.",
       "image_prompt": "A stick figure in a shower with hot water, counterintuitive lightbulb moment",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands under a simple shower head with water lines coming down. Small heat wave lines around the figure show hot water. A lightbulb icon next to the scene shows this is a counterintuitive insight. Hot shower to get cold. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure in a shower with hot water, counterintuitive lightbulb moment, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person in a hot shower, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure in a shower with hot water, counterintuitive lightbulb moment, black ink on white",
+      "text_display": "Mais le vrai hack, c'est la **douche chaude**.",
+      "image_concept": "a person in a hot shower"
     },
     {
       "id": 66,
@@ -615,9 +702,10 @@
       "text": "Le timing idéal : 1 à 2 heures avant de te coucher.",
       "image_prompt": "A timeline showing shower at 9 PM, bedtime at 11 PM, with optimal window marked",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline. A shower icon at the left end marked 9 PM. A bed icon at the right end marked 11 PM. Between them a bold bracket marks the optimal 1-2 hour window. The timing matters more than the temperature. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a shower and a bed, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A timeline showing shower at 9 PM, bedtime at 11 PM, with optimal window marked, black ink on white",
-      "text_display": "Le timing idéal : 1 à **2 heures** avant de te coucher."
+      "text_display": "Le timing idéal : 1 à **2 heures** avant de te coucher.",
+      "image_concept": "a shower and a bed"
     },
     {
       "id": 67,
@@ -625,8 +713,9 @@
       "text": "Trop tôt et l'effet se dissipe. Trop tard et t'as pas le temps de refroidir.",
       "image_prompt": "Two crossed-out scenarios: shower 4 hours before and shower right before bed, both wrong",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two shower scenarios side by side both with X marks. Left: shower at 7 PM four hours too early, effect faded. Right: shower at 10:55 PM five minutes before bed, no cooling time. Both wrong. The middle timing is key. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two crossed-out scenarios: shower 4 hours before and shower right before bed, both wrong, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, two crossed-out showers, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Two crossed-out scenarios: shower 4 hours before and shower right before bed, both wrong, black ink on white",
+      "image_concept": "two crossed-out showers"
     },
     {
       "id": 68,
@@ -634,8 +723,10 @@
       "text": "Si t'as pas le temps pour une douche, trempe juste tes pieds dans l'eau chaude.",
       "image_prompt": "A stick figure soaking feet in a basin of warm water, simple hack",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure sitting in a chair with both feet in a simple rectangle basin shape below. Small heat wave lines rise from the water. The figure reads a book peacefully. A quick easy alternative to a full shower. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure soaking feet in a basin of warm water, simple hack, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, feet in a basin of water, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure soaking feet in a basin of warm water, simple hack, black ink on white",
+      "text_display": "Si t'as pas le temps, trempe juste tes pieds dans **l'eau chaude**.",
+      "image_concept": "feet in a basin of water"
     },
     {
       "id": 69,
@@ -643,9 +734,9 @@
       "text": "Ça suffit pour déclencher la vasodilatation et le refroidissement.",
       "image_prompt": "Blood vessels in feet dilating, heat escaping through feet, body cooling",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two simple foot outlines at the bottom. Inside the feet tube shapes representing blood vessels expand wider. Heat arrow lines rise upward and outward from the feet. The body cools through the extremities. Same mechanism simpler method. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a foot with rising heat, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "Blood vessels in feet dilating, heat escaping through feet, body cooling, black ink on white",
-      "text_display": "Ça suffit pour **déclencher** la vasodilatation et le refroidissement."
+      "image_concept": "a foot with rising heat"
     },
     {
       "id": 70,
@@ -653,8 +744,10 @@
       "text": "Et évite les chaussettes au lit. Tes pieds sont des radiateurs naturels.",
       "image_prompt": "Feet sticking out from blanket acting as heat radiators, small heat waves rising from them",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A bed with a stick figure under a blanket. Both feet stick out from the bottom of the blanket. Small upward heat wave lines rise from each foot. The feet act as natural cooling radiators. A crossed-out sock shape nearby. No socks in bed. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Feet sticking out from blanket acting as heat radiators, small heat waves rising from them, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, feet radiating heat, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Feet sticking out from blanket acting as heat radiators, small heat waves rising from them, black ink on white",
+      "text_display": "Et évite les **chaussettes** au lit. Tes pieds sont des radiateurs naturels.",
+      "image_concept": "feet radiating heat"
     },
     {
       "id": 71,
@@ -662,8 +755,10 @@
       "text": "Oui, chaude. Pas froide.",
       "image_prompt": "A hot water droplet with a checkmark next to it, cold droplet with an X",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two water drop shapes side by side. The left drop has small heat waves rising from it and a bold checkmark. The right drop has small cold lines and a bold X. Hot is correct. Cold is wrong. Counterintuitive but true. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A hot water droplet with a checkmark next to it, cold droplet with an X, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a water drop with a checkmark, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A hot water droplet with a checkmark next to it, cold droplet with an X, black ink on white",
+      "text_display": "Oui, **chaude**. Pas froide.",
+      "image_concept": "a water drop with a checkmark"
     },
     {
       "id": 72,
@@ -671,8 +766,9 @@
       "text": "La douche chaude dilate tes vaisseaux sanguins.",
       "image_prompt": "A cross-section of a blood vessel expanding wider from heat",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple tube shape representing a blood vessel shown in cross-section. On the left the tube is narrow. On the right the same tube is wider expanded. An arrow shows the expansion direction. Heat causes dilation. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A cross-section of a blood vessel expanding wider from heat, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a widening blood vessel, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A cross-section of a blood vessel expanding wider from heat, black ink on white",
+      "image_concept": "a widening blood vessel"
     },
     {
       "id": 73,
@@ -680,8 +776,10 @@
       "text": "En sortant, ta chaleur corporelle s'évacue d'un coup.",
       "image_prompt": "A stick figure stepping out of shower, heat radiating outward from body rapidly, body cooling",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stepping out from a shower area to the right. Bold outward arrows radiate from the body in all directions showing heat leaving rapidly. The figure cools down fast. Small cold wave lines replace the heat lines. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure stepping out of shower, heat radiating outward from body rapidly, body cooling, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person leaving the shower, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure stepping out of shower, heat radiating outward from body rapidly, body cooling, black ink on white",
+      "text_display": "En sortant, ta **chaleur** corporelle s'évacue d'un coup.",
+      "image_concept": "a person leaving the shower"
     },
     {
       "id": 74,
@@ -689,8 +787,9 @@
       "text": "Ton cerveau reçoit le signal : on dort.",
       "image_prompt": "A brain receiving a sleep signal, eyes closing, melatonin releasing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline receiving an incoming arrow signal from the cooled body below. The brain's eyes transition to closed peaceful lines. Small Z letters begin to appear. The temperature drop triggers the sleep signal. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain receiving a sleep signal, eyes closing, melatonin releasing, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain receiving a signal, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain receiving a sleep signal, eyes closing, melatonin releasing, black ink on white",
+      "image_concept": "a brain receiving a signal"
     },
     {
       "id": 75,
@@ -698,9 +797,10 @@
       "text": "Résultat : tu t'endors 36% plus vite.",
       "image_prompt": "A bar chart showing faster sleep onset, dramatic improvement",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two horizontal bars representing time to fall asleep. Top bar is long representing without shower. Bottom bar is notably shorter about two-thirds length. A bold percentage number 36 next to the improvement. Faster onset. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a shorter bar chart, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A bar chart showing faster sleep onset, dramatic improvement, black ink on white",
-      "text_display": "Résultat : tu t'endors **36% plus** vite."
+      "text_display": "Résultat : tu t'endors **36% plus vite**.",
+      "image_concept": "a shorter bar chart"
     },
     {
       "id": 76,
@@ -708,9 +808,10 @@
       "text": "Une étude de 2019 le confirme sur 5000 participants.",
       "image_prompt": "A simple document with a large checkmark and '5000' number, validated science",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle document shape with a large bold checkmark on it. The number 5000 shown prominently representing the study size. Small university building shape at the bottom. Validated by large-scale research. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a document with a checkmark, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A simple document with a large checkmark and '5000' number, validated science, black ink on white",
-      "text_display": "Une étude de **2019** le confirme sur 5000 participants."
+      "text_display": "Une étude de **2019** le confirme sur 5000 participants.",
+      "image_concept": "a document with a checkmark"
     },
     {
       "id": 77,
@@ -718,8 +819,9 @@
       "text": "Technique numéro trois : la fenêtre de caféine.",
       "image_prompt": "Bold number 3 next to a coffee cup with a clock, timing is everything",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle with number 3. On the right a simple coffee cup shape with a small hourglass next to it. The hourglass and cup together show that timing matters. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bold number 3 next to a coffee cup with an hourglass, timing is everything, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a coffee cup with an hourglass, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Bold number 3 next to a coffee cup with an hourglass, timing is everything, black ink on white",
+      "image_concept": "a coffee cup with an hourglass"
     },
     {
       "id": 78,
@@ -727,9 +829,10 @@
       "text": "Le matin, ton cortisol est au maximum naturellement.",
       "image_prompt": "A graph showing cortisol peaking at wake-up time, natural energy",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A sun shape with eight radiating beams in the upper half of the frame. Below the sun a single stick figure standing with arms slightly raised, eyes open, alert posture. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a sun rising over a person, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A sun with radiating beams above a stick figure with arms slightly raised and alert posture, black ink on white",
-      "text_display": "Le matin, ton **cortisol** est au maximum naturellement."
+      "text_display": "Le matin, ton **cortisol** est au maximum naturellement.",
+      "image_concept": "a sun rising over a person"
     },
     {
       "id": 79,
@@ -737,8 +840,10 @@
       "text": "Si tu bois du café à ce moment-là, tu gaspilles l'effet.",
       "image_prompt": "A coffee cup being poured at the peak of the cortisol curve, wasted on top of existing energy",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same cortisol curve with the high peak on the left. A coffee cup tips and pours into the peak. But the peak is already at maximum. The coffee adds nothing. Wasted on top of what you already have naturally. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A coffee cup being poured at the peak of the cortisol curve, wasted on top of existing energy, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a coffee cup pouring on a peak, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A coffee cup being poured at the peak of the cortisol curve, wasted on top of existing energy, black ink on white",
+      "text_display": "Si tu bois du café à ce moment-là, tu **gaspilles** l'effet.",
+      "image_concept": "a coffee cup pouring on a peak"
     },
     {
       "id": 80,
@@ -746,8 +851,9 @@
       "text": "Et c'est pas que le café. Le thé, le chocolat, certains sodas contiennent de la caféine.",
       "image_prompt": "Four items in a row with caffeine molecule: coffee cup, tea cup, chocolate bar, soda can",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Four items in a horizontal row each with a small triangle caffeine molecule icon above. Left to right: coffee cup, tea cup, rectangle chocolate bar, cylinder soda can. All contain caffeine. Not just coffee. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Four items in a row with caffeine molecule: coffee cup, tea cup, chocolate bar, soda can, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a row of caffeinated drinks, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Four items in a row with caffeine molecule: coffee cup, tea cup, chocolate bar, soda can, black ink on white",
+      "image_concept": "a row of caffeinated drinks"
     },
     {
       "id": 81,
@@ -755,8 +861,10 @@
       "text": "Un thé vert à 17h, c'est l'équivalent d'un demi-café à 23h.",
       "image_prompt": "A tea cup at 5 PM equals half a coffee cup at 11 PM, timeline showing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a tea cup with a small sun shape floating above it. A bold equals sign in the center. On the right a coffee cup with a small crescent moon shape floating above it. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A tea cup with a sun above equals a coffee cup with a crescent moon above, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a tea cup and a coffee cup, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A tea cup with a sun above equals a coffee cup with a crescent moon above, black ink on white",
+      "text_display": "Un thé vert à **17h**, c'est l'équivalent d'un demi-café à 23h.",
+      "image_concept": "a tea cup and a coffee cup"
     },
     {
       "id": 82,
@@ -764,9 +872,10 @@
       "text": "Le décaféiné ? Il contient encore 15 à 30% de caféine.",
       "image_prompt": "A decaf coffee cup with a small but visible caffeine amount remaining inside, not zero",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A single coffee cup outline in the center. A tiny leaf shape with a bold X crossed through it on the side of the cup. Inside the cup a single drop visible. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a decaf coffee cup, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A coffee cup with a crossed-out leaf icon on the side and a single drop visible inside, black ink on white",
-      "text_display": "Le décaféiné ? Il contient encore 15 à **30% de caféine**."
+      "text_display": "Le décaféiné ? Il contient encore 15 à **30% de caféine**.",
+      "image_concept": "a decaf coffee cup"
     },
     {
       "id": 83,
@@ -774,8 +883,9 @@
       "text": "Si tu es sensible, coupe tout à midi.",
       "image_prompt": "A bold boundary line at noon, all caffeine sources crossed out after it",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A pair of open scissors in the center, blades crossed mid-cut. Above the scissors a sun shape. Below the scissors a coffee cup outline with a bold X drawn across it. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Open scissors in the middle with a sun above and a crossed-out coffee cup below, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, scissors cutting at noon, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Open scissors in the middle with a sun above and a crossed-out coffee cup below, black ink on white",
+      "image_concept": "scissors cutting at noon"
     },
     {
       "id": 84,
@@ -783,8 +893,10 @@
       "text": "Remplace par de la tisane, de l'eau, ou du rooibos.",
       "image_prompt": "Three alternative drinks with checkmarks: herbal tea, water glass, rooibos cup",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three drink shapes in a row each with a bold checkmark above. Left: a teacup with a leaf shape for herbal tea. Center: a simple glass of water. Right: a cup with a small plant sprig icon. Caffeine-free alternatives. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Three alternative drinks with checkmarks: herbal tea, water glass, rooibos cup, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, three healthy drinks, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Three alternative drinks with checkmarks: herbal tea, water glass, rooibos cup, black ink on white",
+      "text_display": "Remplace par de la **tisane**, de l'eau, ou du rooibos.",
+      "image_concept": "three healthy drinks"
     },
     {
       "id": 85,
@@ -792,8 +904,9 @@
       "text": "Et tu crées de la tolérance.",
       "image_prompt": "A brain with caffeine receptors getting used to it, needing more and more",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with several receptor socket shapes. Coffee cup shapes plug into each socket. But the sockets grow larger needing bigger cups each time. Tolerance builds. More needed for same effect. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with caffeine receptors getting used to it, needing more and more, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain with growing receptors, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain with caffeine receptors getting used to it, needing more and more, black ink on white",
+      "image_concept": "a brain with growing receptors"
     },
     {
       "id": 86,
@@ -801,8 +914,10 @@
       "text": "Attends 90 minutes après le réveil pour ton premier café.",
       "image_prompt": "A timeline: wake up, wait 90 minutes, then coffee, with checkmark",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline. Left end: a sun icon for wake-up. A 90-minute gap shown by dotted line. Right end: a coffee cup with a bold checkmark. The gap between waking and coffee is the key. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A timeline: wake up, wait 90 minutes, then coffee, with checkmark, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a sun and a coffee cup, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A timeline: wake up, wait 90 minutes, then coffee, with checkmark, black ink on white",
+      "text_display": "Attends **90 minutes** après le réveil pour ton premier café.",
+      "image_concept": "a sun and a coffee cup"
     },
     {
       "id": 87,
@@ -810,8 +925,10 @@
       "text": "Ton cortisol descend naturellement. Et là, le café prend le relais.",
       "image_prompt": "The cortisol curve descending, coffee kicks in right where it dips, perfect timing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. The cortisol curve descending from its morning peak. At the point where it dips below a threshold line a coffee cup arrives from the right with an arrow. The coffee fills the gap perfectly. Optimal timing. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The cortisol curve descending, coffee kicks in right where it dips, perfect timing, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a curve meeting a coffee cup, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "The cortisol curve descending, coffee kicks in right where it dips, perfect timing, black ink on white",
+      "text_display": "Ton cortisol descend naturellement. Et là, le café **prend le relais**.",
+      "image_concept": "a curve meeting a coffee cup"
     },
     {
       "id": 88,
@@ -819,8 +936,9 @@
       "text": "Tu as le même boost avec moins de café.",
       "image_prompt": "Two coffee cups: big cup with X, small cup with checkmark, same energy",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Left: a large coffee cup shape with an X through it representing excessive consumption. Right: a small coffee cup with a bold checkmark representing efficient use. Both give the same energy level shown by equal lightning bolt icons above each. Less is more. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two coffee cups: big cup with X, small cup with checkmark, same energy, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a small coffee cup with energy, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Two coffee cups: big cup with X, small cup with checkmark, same energy, black ink on white",
+      "image_concept": "a small coffee cup with energy"
     },
     {
       "id": 89,
@@ -828,8 +946,10 @@
       "text": "Et le soir, c'est simple.",
       "image_prompt": "A bold boundary line at 2 PM, coffee on left allowed, coffee on right forbidden",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline with a bold vertical boundary line in the center. On the left side marked with a sun for afternoon a coffee cup has a checkmark. On the right side marked with a moon for evening a coffee cup has a bold X. Clear boundary. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A bold boundary line at 2 PM, coffee on left allowed, coffee on right forbidden, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a coffee cup and a moon, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A bold boundary line at 2 PM, coffee on left allowed, coffee on right forbidden, black ink on white",
+      "text_display": "Et le soir, **c'est simple**.",
+      "image_concept": "a coffee cup and a moon"
     },
     {
       "id": 90,
@@ -837,9 +957,10 @@
       "text": "Zéro caféine après 14h.",
       "image_prompt": "A coffee cup with a bold X, a clock showing 2 PM, simple rule",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A coffee cup shape in the center with a bold X through it. A circle next to it with the number 2 inside representing 2 PM. Simple clear non-negotiable rule. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a crossed-out coffee cup, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A coffee cup with a bold X, a circle showing the number 2 for 2 PM, simple rule, black ink on white",
-      "text_display": "**Zéro caféine** après 14h."
+      "text_display": "**Zéro caféine** après 14h.",
+      "image_concept": "a crossed-out coffee cup"
     },
     {
       "id": 91,
@@ -847,9 +968,9 @@
       "text": "La demi-vie c'est 6 heures.",
       "image_prompt": "A coffee cup slowly shrinking over 6 hours to half its size",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three coffee cup shapes in a horizontal row from left to right. Left: full cup at 4 PM. Center: three-quarter cup at 7 PM. Right: half cup at 10 PM. Each progressively smaller. The caffeine halves every 6 hours but doesn't disappear. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a shrinking coffee cup, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A coffee cup slowly shrinking over 6 hours to half its size, black ink on white",
-      "text_display": "La demi-vie c'est **6 heures**."
+      "image_concept": "a shrinking coffee cup"
     },
     {
       "id": 92,
@@ -857,9 +978,10 @@
       "text": "Cette demi-vie de la caféine, c'est un piège invisible.",
       "image_prompt": "A bed with half a coffee cup hovering above, preventing deep sleep",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A bed shape at the bottom with a stick figure lying in it. Above the bed floating in the air a half-full coffee cup. The figure's eyes are open and frustrated looking up at the cup. The remaining caffeine blocks deep sleep. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a coffee cup over a bed, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A bed with half a coffee cup hovering above, preventing deep sleep, black ink on white",
-      "text_display": "Cette demi-vie de la caféine, c'est un **piège** invisible."
+      "text_display": "Cette demi-vie de la caféine, c'est un **piège** invisible.",
+      "image_concept": "a coffee cup over a bed"
     },
     {
       "id": 93,
@@ -867,8 +989,9 @@
       "text": "Et ton cerveau ne peut pas entrer en sommeil profond.",
       "image_prompt": "A brain trying to descend into deep waves but blocked by a caffeine barrier",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline at the top trying to descend downward shown by a downward arrow. Below a horizontal line made of small coffee cup shapes blocks the descent. The brain is stuck above the barrier in light sleep only. Deep sleep is unreachable. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain trying to descend into deep waves but blocked by a caffeine barrier, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain hitting a barrier, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain trying to descend into deep waves but blocked by a caffeine barrier, black ink on white",
+      "image_concept": "a brain hitting a barrier"
     },
     {
       "id": 94,
@@ -876,8 +999,10 @@
       "text": "C'est la cause numéro un d'insomnie invisible.",
       "image_prompt": "A stick figure sleeping but poorly, brain stuck in light waves, not truly resting",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure lies in bed with closed eyes appearing to sleep. But inside a small brain outline above only shallow tiny waves appear. No deep waves. The figure sleeps but doesn't truly rest. Invisible insomnia. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure sleeping but poorly, brain stuck in light waves, not truly resting, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a restless sleeping person, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure sleeping but poorly, brain stuck in light waves, not truly resting, black ink on white",
+      "text_display": "C'est la cause numéro un d'**insomnie** invisible.",
+      "image_concept": "a restless sleeping person"
     },
     {
       "id": 95,
@@ -885,8 +1010,10 @@
       "text": "Andrew Huberman, neuroscientifique à Stanford, fait ça tous les matins.",
       "image_prompt": "A stick figure scientist walking outside in morning light, simple credible authority",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head walks outside in morning light from a low sun on the left. The figure wears a simple rectangle coat. A small university building shape in the background. Credible authority figure practices what he preaches. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure scientist walking outside in morning light, simple credible authority, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a scientist walking in sunlight, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure scientist walking outside in morning light, simple credible authority, black ink on white",
+      "text_display": "**Andrew Huberman**, neuroscientifique à Stanford, fait ça tous les matins.",
+      "image_concept": "a scientist walking in sunlight"
     },
     {
       "id": 96,
@@ -894,8 +1021,9 @@
       "text": "Il dit que c'est le hack numéro un pour le sommeil.",
       "image_prompt": "A podium with number 1, a sun on top, crowned as the most important sleep hack",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple podium shape with the number 1 on it. On top of the podium a sun shape with a small crown. The most important sleep hack sits on the first-place podium. Radiating emphasis lines. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A podium with number 1, a sun on top, crowned as the most important sleep hack, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a podium with a sun on top, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A podium with number 1, a sun on top, crowned as the most important sleep hack, black ink on white",
+      "image_concept": "a podium with a sun on top"
     },
     {
       "id": 97,
@@ -903,9 +1031,10 @@
       "text": "Les jours nuageux ? Ça marche quand même. La lumière naturelle est 50 fois plus forte que la lumière intérieure.",
       "image_prompt": "Split: outdoor cloudy day still bright versus indoor lamp looking dim by comparison",
       "duration_est": 3,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two scenes side by side. Left: outdoors with cloud shapes but still many light ray lines filling the space representing strong natural light. Right: indoors with a small lamp giving tiny weak light lines. Bold numbers show 50x difference. Even cloudy days win. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a sun behind clouds, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "Split: outdoor cloudy day still bright versus indoor lamp looking dim by comparison, black ink on white",
-      "text_display": "Les jours nuageux ? Ça marche quand même. La lumière naturelle est **50 fois plus** forte que la lumière intérieure."
+      "text_display": "La lumière naturelle est **50 fois plus** forte que la lumière intérieure.",
+      "image_concept": "a sun behind clouds"
     },
     {
       "id": 98,
@@ -913,8 +1042,10 @@
       "text": "Le soir, les lunettes anti-lumière bleue aident un peu.",
       "image_prompt": "A stick figure wearing simple glasses in the evening, minor help",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head wearing simple rectangle glasses shape in the evening indicated by a moon. A small checkmark but small suggesting minor help. Better than nothing but not the main solution. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure wearing simple glasses in the evening, minor help, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person wearing glasses, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure wearing simple glasses in the evening, minor help, black ink on white",
+      "text_display": "Le soir, les lunettes anti-lumière bleue aident **un peu**.",
+      "image_concept": "a person wearing glasses"
     },
     {
       "id": 99,
@@ -922,8 +1053,9 @@
       "text": "Mais le mieux, c'est le mode nuit sur tous tes écrans.",
       "image_prompt": "A phone and laptop both with warm orange screens, night mode activated",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle phone and a rectangle laptop side by side. Both screens have a warm tint shown by a small sun-setting icon on each. Night mode activated. Small checkmarks above both. Easy to do every evening. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A phone and laptop both with warm orange screens, night mode activated, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a phone and laptop with warm glow, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A phone and laptop both with warm orange screens, night mode activated, black ink on white",
+      "image_concept": "a phone and laptop with warm glow"
     },
     {
       "id": 100,
@@ -931,8 +1063,10 @@
       "text": "Et si possible, pas d'écran du tout dans la dernière heure.",
       "image_prompt": "A phone placed in a drawer, a book in hand instead, peaceful evening routine",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a rectangle phone being placed inside a simple drawer which closes. On the right a stick figure sitting comfortably holding a rectangle book. Peaceful relaxed expression. The best option: no screen at all in the last hour. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A phone placed in a drawer, a book in hand instead, peaceful evening routine, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a phone inside a drawer, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A phone placed in a drawer, a book in hand instead, peaceful evening routine, black ink on white",
+      "text_display": "Et si possible, **pas d'écran** du tout dans la dernière heure.",
+      "image_concept": "a phone inside a drawer"
     },
     {
       "id": 101,
@@ -940,8 +1074,9 @@
       "text": "Lis un livre. Médite. Étire-toi. Ton cerveau te remerciera.",
       "image_prompt": "A stick figure doing three calm evening activities: reading, stretching, meditating, brain happy above",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three small scenes in a row. Left: stick figure reading a book. Center: stick figure stretching with arms up. Right: stick figure sitting cross-legged meditating. Above all three a happy brain with closed peaceful eyes and a smile. The brain appreciates the calm evening routine. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure doing three calm evening activities: reading, stretching, meditating, brain happy above, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person meditating, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A stick figure doing three calm evening activities: reading, stretching, meditating, brain happy above, black ink on white",
+      "image_concept": "a person meditating"
     },
     {
       "id": 102,
@@ -949,8 +1084,10 @@
       "text": "Tu dors, mais tu récupères pas.",
       "image_prompt": "Same stick figure waking up exhausted despite having slept, the caffeine trap",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure now sitting up in bed in the morning looking just as exhausted as when they went to sleep. Dark eye circles, slouch, empty battery. They slept the hours but got no recovery. The caffeine trap. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same stick figure waking up exhausted despite having slept, the caffeine trap, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, an exhausted person sitting up in bed, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Same stick figure waking up exhausted despite having slept, the caffeine trap, black ink on white",
+      "text_display": "Tu dors, mais tu **récupères pas**.",
+      "image_concept": "an exhausted person sitting up in bed"
     },
     {
       "id": 103,
@@ -958,8 +1095,9 @@
       "text": "Technique numéro quatre : le reset circadien.",
       "image_prompt": "Bold number 4 next to a sun and moon cycle icon",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle with number 4. On the right a simple circle divided in half: left half has a sun shape, right half has a moon shape. Day and night cycle. Circadian rhythm. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bold number 4 next to a sun and moon cycle icon, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a sun-moon cycle, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Bold number 4 next to a sun and moon cycle icon, black ink on white",
+      "image_concept": "a sun-moon cycle"
     },
     {
       "id": 104,
@@ -967,8 +1105,10 @@
       "text": "Ton corps a une horloge interne.",
       "image_prompt": "A brain with a small clock embedded in it, ticking on its own rhythm",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. Embedded inside the brain a small hourglass with ticking motion lines. The hourglass runs independently on its own biological rhythm. Small radiating lines show it is active and ticking. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with a small hourglass embedded in it, ticking on its own rhythm, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain with an inner hourglass, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain with a small hourglass embedded in it, ticking on its own rhythm, black ink on white",
+      "text_display": "Ton corps a une **horloge interne**.",
+      "image_concept": "a brain with an inner hourglass"
     },
     {
       "id": 105,
@@ -976,8 +1116,9 @@
       "text": "Elle contrôle quand tu as sommeil et quand tu es alerte.",
       "image_prompt": "A 24-hour cycle: energy peaks during day, sleepiness at night, natural rhythm",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal wave line spanning the full frame. The left half under a sun icon rides high showing alertness. The right half under a moon icon dips low showing sleepiness. A natural 24-hour rhythm curve. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A 24-hour cycle: energy peaks during day, sleepiness at night, natural rhythm, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a wave across day and night, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A 24-hour cycle: energy peaks during day, sleepiness at night, natural rhythm, black ink on white",
+      "image_concept": "a wave across day and night"
     },
     {
       "id": 106,
@@ -985,8 +1126,10 @@
       "text": "Et elle se synchronise avec la lumière.",
       "image_prompt": "An eye receiving light rays from the sun, signal traveling to the brain clock",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a sun shape emitting straight ray lines. The rays enter a simple eye shape in the center. From the eye a dotted arrow line travels to a brain with a small hourglass inside on the right. Light sets the rhythm. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "An eye receiving light rays from the sun, signal traveling to the brain hourglass, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, an eye receiving sun rays, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "An eye receiving light rays from the sun, signal traveling to the brain hourglass, black ink on white",
+      "text_display": "Et elle se synchronise avec la **lumière**.",
+      "image_concept": "an eye receiving sun rays"
     },
     {
       "id": 107,
@@ -994,9 +1137,10 @@
       "text": "Le matin, 10 minutes de lumière naturelle dans les 30 minutes après le réveil.",
       "image_prompt": "A stick figure standing outside in morning sunlight, sun low on horizon, face turned to light",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands outside with face turned upward toward a low sun shape on the left horizon. Simple ground line below. Small light ray lines from the sun reach the figure's face. A tiny sun on the horizon shows early morning. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a person facing morning sun, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A stick figure standing outside in morning sunlight, sun low on horizon, face turned to light, black ink on white",
-      "text_display": "Le matin, **10 minutes** de lumière naturelle dans les 30 minutes après le réveil."
+      "text_display": "Le matin, **10 minutes** de lumière naturelle dans les 30 minutes après le réveil.",
+      "image_concept": "a person facing morning sun"
     },
     {
       "id": 108,
@@ -1004,8 +1148,9 @@
       "text": "Pas à travers une vitre. Dehors.",
       "image_prompt": "Two scenes: left stick figure behind window with X, right same figure outside with checkmark",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two scenes side by side. Left: stick figure behind a rectangle window shape with sun rays blocked by the glass, an X above. Right: same figure outside directly in sun rays with a checkmark above. The glass filters out the key wavelengths. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two scenes: left stick figure behind window with X, right same figure outside with checkmark, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person outside a window, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Two scenes: left stick figure behind window with X, right same figure outside with checkmark, black ink on white",
+      "image_concept": "a person outside a window"
     },
     {
       "id": 109,
@@ -1013,9 +1158,10 @@
       "text": "Ça synchronise ton horloge et lance le compte à rebours vers la mélatonine.",
       "image_prompt": "A brain clock being set by morning light, a 14-hour countdown timer starting",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with its internal hourglass. Incoming light ray arrows from a sun set the rhythm. From the hourglass a dotted countdown line extends to the right toward a moon shape 14 hours away. The morning light starts the evening sleep timer. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain with a countdown arrow, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A brain hourglass being set by morning light, a 14-hour countdown timer starting, black ink on white",
-      "text_display": "Ça synchronise ton horloge et lance le compte à rebours vers la **mélatonine**."
+      "text_display": "Ça synchronise ton horloge et lance le compte à rebours vers la **mélatonine**.",
+      "image_concept": "a brain with a countdown arrow"
     },
     {
       "id": 110,
@@ -1023,9 +1169,10 @@
       "text": "14 heures après ton exposition à la lumière, ton cerveau commence à produire la mélatonine.",
       "image_prompt": "A timeline from morning sun to evening moon, melatonin molecules appearing at the 14-hour mark",
       "duration_est": 3,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline from left sun to right moon. At the 14-hour mark small sleep molecule shapes begin appearing and increasing. A vertical dotted line marks the transition point. Melatonin production starts exactly 14 hours after light exposure. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a timeline with sleep molecules, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A timeline from morning sun to evening moon, melatonin molecules appearing at the 14-hour mark, black ink on white",
-      "text_display": "**14 heures** après ton exposition à la lumière, ton cerveau commence à produire la mélatonine."
+      "text_display": "**14 heures** après ton exposition à la lumière, ton cerveau commence à produire la mélatonine.",
+      "image_concept": "a timeline with sleep molecules"
     },
     {
       "id": 111,
@@ -1033,8 +1180,9 @@
       "text": "C'est l'hormone du sommeil.",
       "image_prompt": "A melatonin molecule with sleepy peaceful expression, gentle calming waves around it",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple circle molecule shape in the center with closed peaceful curved eyes and a gentle smile. Small calm wave lines radiate outward gently. This molecule brings sleep naturally. Soft and calming presence. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A melatonin molecule with sleepy peaceful expression, gentle calming waves around it, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a calm molecule, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A melatonin molecule with sleepy peaceful expression, gentle calming waves around it, black ink on white",
+      "image_concept": "a calm molecule"
     },
     {
       "id": 112,
@@ -1042,8 +1190,10 @@
       "text": "Le soir, inverse.",
       "image_prompt": "A toggle switch flipping from sun to moon position",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple rectangle with a lever that slides from left to right. On the left position a sun icon. On the right position a moon icon. The lever moves from sun to moon. The evening strategy is the opposite of morning. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A lever sliding from sun position to moon position, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a lever between sun and moon, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A lever sliding from sun position to moon position, black ink on white",
+      "text_display": "Le soir, **inverse**.",
+      "image_concept": "a lever between sun and moon"
     },
     {
       "id": 113,
@@ -1051,9 +1201,9 @@
       "text": "Lumière tamisée 2 heures avant de dormir.",
       "image_prompt": "A room with dim warm light, stick figure relaxing, harsh lights off",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple room with a stick figure relaxing on a couch. Overhead a bright ceiling light shape is OFF with an X. Instead a small warm side lamp gives gentle dim lines. The room is softly lit. Two hours before bed. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a dimly lit room, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "A room with dim warm light, stick figure relaxing, harsh lights off, black ink on white",
-      "text_display": "Lumière tamisée **2 heures** avant de dormir."
+      "image_concept": "a dimly lit room"
     },
     {
       "id": 114,
@@ -1061,8 +1211,10 @@
       "text": "Ton cerveau produit la mélatonine dans le noir.",
       "image_prompt": "A brain in a dark environment with melatonin molecules being produced and released",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline surrounded by dark thick border lines indicating darkness. Inside the brain small circle melatonin molecules are being produced shown by them multiplying. Small outward arrows show the molecules being released. Darkness triggers production. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain in a dark environment with melatonin molecules being produced and released, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain in darkness, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain in a dark environment with melatonin molecules being produced and released, black ink on white",
+      "text_display": "Ton cerveau produit la mélatonine dans le **noir**.",
+      "image_concept": "a brain in darkness"
     },
     {
       "id": 115,
@@ -1070,8 +1222,10 @@
       "text": "Si ta chambre est éclairée comme un stade, ton cerveau croit qu'il est midi.",
       "image_prompt": "A bedroom with harsh bright lights, brain confused with question marks, thinking it's daytime",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A bedroom with very bold thick light ray lines filling the entire space from ceiling lights. A brain in the bed has confused eyes and question marks above. A small sun icon in the brain's thought bubble. The brain thinks it is daytime due to the bright light. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A bedroom with harsh bright lights, brain confused with question marks, thinking it's daytime, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain confused under bright lights, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A bedroom with harsh bright lights, brain confused with question marks, thinking it's daytime, black ink on white",
+      "text_display": "Si ta chambre est éclairée comme un **stade**, ton cerveau croit qu'il est midi.",
+      "image_concept": "a brain confused under bright lights"
     },
     {
       "id": 116,
@@ -1079,9 +1233,9 @@
       "text": "Résultat : zéro mélatonine. Et tu mets 45 minutes à t'endormir.",
       "image_prompt": "A melatonin meter at zero, a clock showing 45 minutes of tossing and turning",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left an empty pill capsule outline with a bold zero inside. On the right a stick figure lying flat on a simple bed, eyes wide open, several squiggle lines above the head showing restless thoughts. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person lying awake, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "An empty pill capsule with a zero inside beside a stick figure lying awake in bed with restless squiggle lines, black ink on white",
-      "text_display": "Résultat : zéro mélatonine. Et tu mets **45 minutes** à t'endormir."
+      "image_concept": "a person lying awake"
     },
     {
       "id": 117,
@@ -1089,8 +1243,10 @@
       "text": "La lumière du matin et l'obscurité du soir. C'est le combo le plus puissant.",
       "image_prompt": "Split scene: left morning sun hitting face, right dark bedroom with moon, both with checkmarks",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Frame split vertically. Left half: morning sun with rays hitting a happy stick figure face, bold checkmark. Right half: dark room with moon and stars, peaceful sleeping figure, bold checkmark. The two together form the most powerful sleep hack. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Split scene: left morning sun hitting face, right dark bedroom with moon, both with checkmarks, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a sun and a moon together, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Split scene: left morning sun hitting face, right dark bedroom with moon, both with checkmarks, black ink on white",
+      "text_display": "La lumière du matin et l'obscurité du soir. C'est le combo le plus **puissant**.",
+      "image_concept": "a sun and a moon together"
     },
     {
       "id": 118,
@@ -1098,8 +1254,9 @@
       "text": "On récap.",
       "image_prompt": "Notebook opening to summary page",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle notebook in the center slightly open with cover lifted. Five horizontal lines on the visible page each with a small icon at the left end. A hand from the right opens it. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Notebook opening to summary page, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, an opening notebook, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Notebook opening to summary page, black ink on white",
+      "image_concept": "an opening notebook"
     },
     {
       "id": 119,
@@ -1107,8 +1264,10 @@
       "text": "4 hacks pour transformer ton sommeil.",
       "image_prompt": "Four tool icons glowing in a row",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Four simple icons in a horizontal row each with small radiating lines: hourglass with cycle arrows, thermometer dropping, coffee cup with X, sun-moon cycle. All active and glowing. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Four tool icons glowing in a row, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, four icons glowing, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Four tool icons glowing in a row, black ink on white",
+      "text_display": "**4 hacks** pour transformer ton sommeil.",
+      "image_concept": "four icons glowing"
     },
     {
       "id": 120,
@@ -1116,8 +1275,9 @@
       "text": "Un : cale ton réveil sur des cycles de 90 minutes.",
       "image_prompt": "Number 1 and a clock with cycle wave arrows",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 1 in circle on left. On right an hourglass with small wave cycle arrows around it. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 1 and an hourglass with cycle wave arrows, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, an hourglass with cycle arrows, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Number 1 and an hourglass with cycle wave arrows, black ink on white",
+      "image_concept": "an hourglass with cycle arrows"
     },
     {
       "id": 121,
@@ -1125,8 +1285,10 @@
       "text": "Deux : refroidis ton corps avec une douche chaude et une chambre à 18 degrés.",
       "image_prompt": "Number 2 and a thermometer going down next to a shower",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 2 in circle on left. On right a thermometer dropping and a shower head with water lines. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 2 and a thermometer going down next to a shower, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a thermometer and a shower, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Number 2 and a thermometer going down next to a shower, black ink on white",
+      "text_display": "Deux : refroidis ton corps avec une douche chaude et une chambre à **18 degrés**.",
+      "image_concept": "a thermometer and a shower"
     },
     {
       "id": 122,
@@ -1134,9 +1296,9 @@
       "text": "Trois : zéro café après 14h et pas dans les 90 premières minutes.",
       "image_prompt": "Number 3 and a coffee cup with clock timing markers",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 3 in circle on left. On right a coffee cup with an X and an hourglass showing timing boundaries. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a coffee cup and an hourglass, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "Number 3 and a coffee cup with hourglass timing markers, black ink on white",
-      "text_display": "Trois : **zéro café** après 14h et pas dans les 90 premières minutes."
+      "image_concept": "a coffee cup and an hourglass"
     },
     {
       "id": 123,
@@ -1144,8 +1306,10 @@
       "text": "Quatre : lumière naturelle le matin, obscurité le soir.",
       "image_prompt": "Number 4 and a sun-moon split icon",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 4 in circle on left. On right a circle split in half: sun on left half, moon on right half. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 4 and a sun-moon split icon, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, any symbolic accent object in the scene (lightbulb, star, sun, flame, sparkle, halo) is filled with a SOLID bright yellow color, a sun and moon split circle, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Number 4 and a sun-moon split icon, black ink on white",
+      "text_display": "Quatre : lumière naturelle le matin, **obscurité** le soir.",
+      "image_concept": "a sun and moon split circle"
     },
     {
       "id": 124,
@@ -1153,8 +1317,9 @@
       "text": "C'est pas compliqué. C'est de la biologie.",
       "image_prompt": "A brain with a simple operating manual being read, straightforward",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline next to a small open rectangle manual or book. The manual has simple diagrams inside. A stick figure reads the manual with a calm understanding expression. The brain comes with instructions. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with a simple operating manual being read, straightforward, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a brain with a manual, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A brain with a simple operating manual being read, straightforward, black ink on white",
+      "image_concept": "a brain with a manual"
     },
     {
       "id": 125,
@@ -1162,8 +1327,10 @@
       "text": "Répare ton sommeil et tout le reste suit.",
       "image_prompt": "A domino effect: sleep domino knocking over energy, mood, memory, creativity dominoes",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Five rectangle domino shapes standing in a row. The leftmost one marked with a moon icon tips and hits the next. Each subsequent domino is about to fall: energy, mood, memory, creativity. Sleep fixes everything else in a chain reaction. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A domino effect: sleep domino knocking over energy, mood, memory, creativity dominoes, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a row of dominoes falling, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A domino effect: sleep domino knocking over energy, mood, memory, creativity dominoes, black ink on white",
+      "text_display": "**Répare** ton sommeil et tout le reste suit.",
+      "image_concept": "a row of dominoes falling"
     },
     {
       "id": 126,
@@ -1171,8 +1338,10 @@
       "text": "Ton sommeil, c'est le fondement de tout.",
       "image_prompt": "A pyramid with sleep as the base supporting energy, mood, memory, creativity stacked above",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple pyramid made of stacked rectangle blocks. The wide base block at the bottom has a moon and sleep icon. Above it progressively smaller blocks stack up: energy lightning bolt, mood heart, memory brain, creativity lightbulb. Sleep supports everything. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A pyramid with sleep as the base supporting energy, mood, memory, creativity stacked above, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a pyramid with a moon base, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "A pyramid with sleep as the base supporting energy, mood, memory, creativity stacked above, black ink on white",
+      "text_display": "Ton sommeil, c'est le **fondement** de tout.",
+      "image_concept": "a pyramid with a moon base"
     },
     {
       "id": 127,
@@ -1180,8 +1349,9 @@
       "text": "Mémoire, humeur, énergie, créativité. Tout repose dessus.",
       "image_prompt": "Same pyramid emphasized, the base glowing with importance",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same pyramid but the base block now has bold radiating emphasis lines around it. The base glows showing its critical importance. Remove the base and everything above collapses. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same pyramid emphasized, the base glowing with importance, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a glowing pyramid base, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Same pyramid emphasized, the base glowing with importance, black ink on white",
+      "image_concept": "a glowing pyramid base"
     },
     {
       "id": 128,
@@ -1189,8 +1359,10 @@
       "text": "Dis-moi en commentaire à quelle heure tu te couches vraiment.",
       "image_prompt": "Thought bubble with question mark, inviting engagement",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large oval thought bubble with a bold question mark inside. Below a stick figure looks up curious with tilted head and hand on chin. Inviting and open. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Thought bubble with question mark, inviting engagement, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a thought bubble with a question mark, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Thought bubble with question mark, inviting engagement, black ink on white",
+      "text_display": "Dis-moi en commentaire à quelle heure tu te couches **vraiment**.",
+      "image_concept": "a thought bubble with a question mark"
     },
     {
       "id": 129,
@@ -1198,8 +1370,9 @@
       "text": "Et abonne-toi pour hacker ton cerveau chaque semaine.",
       "image_prompt": "Bell ringing next to thumbs up, warm inviting",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Bell shape on left with motion lines ringing. Bold thumbs-up hand on right pointing up. Both large simple centered. Warm inviting final shot. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bell ringing next to thumbs up, warm inviting, black ink on white"
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a bell and a thumbs up, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
+      "flux_prompt_E": "Bell ringing next to thumbs up, warm inviting, black ink on white",
+      "image_concept": "a bell and a thumbs up"
     },
     {
       "id": 130,
@@ -1207,9 +1380,10 @@
       "text": "Tes nuits ne seront plus jamais les mêmes.",
       "image_prompt": "Stick figure sleeping peacefully in bed with a crescent moon and three small sparkles above",
       "duration_est": 4,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure lying peacefully in a rectangular bed with blanket pulled up. Eyes closed in relaxed curves. Above the bed a crescent moon shape with three small sparkle stars around it. Peaceful transformation. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person sleeping peacefully under the moon, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "Stick figure sleeping peacefully in bed with blanket, crescent moon and three sparkle stars above, black ink on white",
-      "text_display": "Tes nuits ne seront plus **jamais les** mêmes."
+      "text_display": "Tes nuits ne seront plus **jamais** les mêmes.",
+      "image_concept": "a person sleeping peacefully under the moon"
     }
   ],
   "image_style_prefix": "doodle, doodleredm, ",

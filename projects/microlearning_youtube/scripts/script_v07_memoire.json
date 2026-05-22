@@ -14,8 +14,9 @@
       "text": "Tu lis un chapitre entier.",
       "image_prompt": "Stick figure reading a thick book, focused expression, turning pages",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head holds a thick rectangle book shape open. Eyes focused on the page. One hand turns a page corner. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure reading a thick book, focused expression, turning pages, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure seated at a small wooden desk holding an open book in both hands, head tilted slightly down, reading with focused attention. Lines depict a single visible chapter heading bar at the top of the page. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure reading a thick book, focused expression, turning pages, black ink on white",
+      "image_concept": "A stick figure seated at a small wooden desk holding an open book in both hands, head tilted slightly down, reading with focused attention. Lines depict a single visible chapter heading bar at the top of the page"
     },
     {
       "id": 2,
@@ -23,8 +24,10 @@
       "text": "Tu le comprends parfaitement. Tout est clair.",
       "image_prompt": "Same stick figure with lightbulb above head, satisfied confident expression",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure with book. Above the head a lightbulb shape glows with radiating lines. The expression is satisfied: slight smile, calm eyes. Everything makes sense. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same stick figure with lightbulb above head, satisfied confident expression, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. The same stick figure leaning back in the chair, eyes closed, a small thought bubble above the head containing a checkmark. The open book lies flat on the desk in front. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Same stick figure with lightbulb above head, satisfied confident expression, black ink on white",
+      "text_display": "Tu le **comprends parfaitement**. Tout est clair.",
+      "image_concept": "The same stick figure leaning back in the chair, eyes closed, a small thought bubble above the head containing a checkmark. The open book lies flat on the desk in front"
     },
     {
       "id": 3,
@@ -32,9 +35,10 @@
       "text": "Et 3 jours plus tard, t'as tout oublié.",
       "image_prompt": "Same stick figure staring at an empty thought bubble, confused, book closed on the side",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure but the book is closed on the side. Above the head a large thought bubble is completely empty inside. The expression is confused: furrowed brows, open mouth, question marks near the head. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small wall calendar on the left showing three small filled boxes in a row. To the right the same stick figure stands looking confused, both arms raised palms-up, the thought bubble above the head completely empty. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Same stick figure staring at an empty thought bubble, confused, book closed on the side, black ink on white",
-      "text_display": "Et **3 jours** plus tard, t'as tout oublié."
+      "text_display": "Et **3 jours** plus tard, t'as tout oublié.",
+      "image_concept": "A small wall calendar on the left showing three small filled boxes in a row. To the right the same stick figure stands looking confused, both arms raised palms-up, the thought bubble above the head completely empty"
     },
     {
       "id": 4,
@@ -42,9 +46,9 @@
       "text": "Comme si t'avais jamais lu.",
       "image_prompt": "A brain shaped like a sieve with information falling through and out the bottom",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline shaped like a sieve or colander with small holes at the bottom. Small shapes representing information fall through the holes and scatter below. The brain cannot hold anything. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A closed book lying flat on a desk, a thin layer of dust drawn as small short lines floating just above the cover. No figure visible. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A brain shaped like a sieve with information falling through and out the bottom, black ink on white",
-      "text_display": "Comme si t'avais **jamais lu**."
+      "image_concept": "A closed book lying flat on a desk, a thin layer of dust drawn as small short lines floating just above the cover. No figure visible"
     },
     {
       "id": 5,
@@ -52,8 +56,10 @@
       "text": "C'est pas ta mémoire qui est nulle.",
       "image_prompt": "A brain with a crossed-out triangle warning sign, the brain itself is fine",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center with a triangle warning sign on it. The sign has a bold X through it. The brain is not defective. An arrow points away from the warning. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with a crossed-out triangle warning sign, the brain itself is fine, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple human brain shape in profile, drawn whole and intact. A bold X strike-through symbol is crossed over a separate ribbon below it. The brain itself is not damaged. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain with a crossed-out triangle warning sign, the brain itself is fine, black ink on white",
+      "text_display": "C'est pas ta mémoire qui est **nulle**.",
+      "image_concept": "A simple human brain shape in profile, drawn whole and intact. A bold X strike-through symbol is crossed over a separate ribbon below it. The brain itself is not damaged"
     },
     {
       "id": 6,
@@ -61,8 +67,9 @@
       "text": "C'est ta méthode.",
       "image_prompt": "A broken wrench next to a perfectly good brain, the tool is the problem",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a brain outline in perfect condition with a checkmark. On the right a broken wrench shape snapped in two pieces. The tool is the problem not the brain. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A broken wrench next to a perfectly good brain, the tool is the problem, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple folder labeled with a blank rectangular tab, lying torn into two unequal pieces side by side. A thin arrow points from one piece to the other suggesting the method, not the contents, is broken. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A broken wrench next to a perfectly good brain, the tool is the problem, black ink on white",
+      "image_concept": "A simple folder labeled with a blank rectangular tab, lying torn into two unequal pieces side by side. A thin arrow points from one piece to the other suggesting the method, not the contents, is broken"
     },
     {
       "id": 7,
@@ -70,9 +77,10 @@
       "text": "80% de ce que tu apprends disparaît en 48 heures.",
       "image_prompt": "Brain with many small shapes flowing out as arrows, only a few remain inside",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. Most of its contents drawn as many small shapes flow outward through arrow lines going in several directions. Only two or three small shapes remain inside the brain. Content escaping fast. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple curve drawn on a graph axis, starting high on the left and dropping steeply down to the right. The curve hits a small filled dot near the bottom labeled with two short tick marks suggesting 48 hours. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A brain outline with many small shapes flowing out as arrows in several directions, only two or three remain inside, escaping content, black ink on white",
-      "text_display": "**80% de ce** que tu apprends disparaît en 48 heures."
+      "text_display": "**80%** de ce que tu apprends disparaît en 48 heures.",
+      "image_concept": "A simple curve drawn on a graph axis, starting high on the left and dropping steeply down to the right. The curve hits a small filled dot near the bottom labeled with two short tick marks suggesting 48 hours"
     },
     {
       "id": 8,
@@ -80,9 +88,9 @@
       "text": "C'est la courbe de l'oubli d'Ebbinghaus. Découverte en 1885.",
       "image_prompt": "The same declining curve with the year 1885 below it, old but still true",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same steep declining curve. Below the curve the year 1885 in bold. A small portrait silhouette of a researcher. This discovery is 140 years old but still ruthlessly accurate. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. An open vintage book on the left page showing a small portrait of Hermann Ebbinghaus, beard and round glasses suggested by simple curves. The right page shows the descending forgetting curve graph drawn small. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "The same declining curve with the year 1885 below it, old but still true, black ink on white",
-      "text_display": "C'est la courbe de l'oubli d'**Ebbinghaus**. Découverte en 1885."
+      "image_concept": "An open vintage book on the left page showing a small portrait of Hermann Ebbinghaus, beard and round glasses suggested by simple curves. The right page shows the descending forgetting curve graph drawn small"
     },
     {
       "id": 9,
@@ -90,27 +98,32 @@
       "text": "Et elle est toujours aussi brutale.",
       "image_prompt": "A stick figure watching the curve drop, horrified expression as knowledge vanishes",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands next to the steep curve watching it plummet. The expression is horrified: wide open eyes, hands on head. Knowledge drops away in real time. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Same descending forgetting curve, but with two thick bold reinforcement strokes drawn over the steepest part of the descent. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A stick figure watching the curve drop, horrified expression as knowledge vanishes, black ink on white",
-      "text_display": "Et elle est toujours aussi **brutale**."
+      "text_display": "Et elle est toujours aussi **brutale**.",
+      "image_concept": "Same descending forgetting curve, but with two thick bold reinforcement strokes drawn over the steepest part of the descent"
     },
     {
       "id": 10,
       "section": "hook",
-      "text": "Mais attends. Ce qui va suivre va complètement changer ta façon d'apprendre.",
+      "text": "Sauf qu'il y a un moyen de la casser. Et il est plus simple que tu crois.",
       "image_prompt": "A stick figure leaning forward with wide eyes, finger pointing forward, 'wait for it' expression",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head leaning forward eagerly. One finger points forward. Wide excited eyes. A bold forward arrow next to the figure. Anticipation and promise of something game-changing coming. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure leaning forward with wide eyes, finger pointing forward, 'wait for it' expression, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in profile leaning slightly forward with both hands cupped behind both ears as if listening intently. A small spotlight cone shape shines from above onto the figure. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure leaning forward with wide eyes, finger pointing forward, 'wait for it' expression, black ink on white",
+      "image_concept": "A stick figure in profile leaning slightly forward with both hands cupped behind both ears as if listening intently. A small spotlight cone shape shines from above onto the figure",
+      "text_display": "Sauf qu'il y a un moyen de la casser. Et il est plus simple que tu crois."
     },
     {
       "id": 11,
       "section": "hook",
-      "text": "Mais il y a un moyen de la casser.",
+      "text": "Le truc — c'est que personne ne te l'apprend à l'école.",
       "image_prompt": "The same curve but now with intervention points pushing it back up, refusing to drop",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same declining curve but now at several points along the drop upward arrows push the line back toward the top. Each intervention prevents the full decline. The curve flattens and stays high. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The same curve but now with intervention points pushing it back up, refusing to drop, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. The same descending forgetting curve, with a pair of scissors hovering above it about to cut the curve in half. The scissor blades are open, mid-action. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "The same curve but now with intervention points pushing it back up, refusing to drop, black ink on white",
+      "text_display": "Le truc — c'est que personne ne te l'apprend à l'école.",
+      "image_concept": "The same descending forgetting curve, with a pair of scissors hovering above it about to cut the curve in half. The scissor blades are open, mid-action"
     },
     {
       "id": 12,
@@ -118,8 +131,9 @@
       "text": "4 techniques. Basées sur les neurosciences.",
       "image_prompt": "Four tool icons in a row: a quiz card, a calendar with spaced marks, grouped blocks, a house with rooms",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Four simple icons in a horizontal row evenly spaced. Left to right: a rectangle card with a question mark (quiz), a rectangle calendar with spaced dot marks, four small grouped squares (chunking), a simple house outline with rooms inside (memory palace). Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Four tool icons in a row: a quiz card, a calendar with spaced marks, grouped blocks, a house with rooms, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Four stacked horizontal banners arranged like a list, each banner blank except for a small filled circle at its left edge. To the right a small brain icon. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Four tool icons in a row: a quiz card, a calendar with spaced marks, grouped blocks, a house with rooms, black ink on white",
+      "image_concept": "Four stacked horizontal banners arranged like a list, each banner blank except for a small filled circle at its left edge. To the right a small brain icon"
     },
     {
       "id": 13,
@@ -127,8 +141,10 @@
       "text": "Pour retenir n'importe quoi. Pour de vrai.",
       "image_prompt": "A confident stick figure with a brain that glows, holding all the information securely",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing tall and confident. Above the head a brain outline with bold radiating glow lines. Inside the brain small shapes are neatly organized and stored. The brain holds everything securely. Full battery. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A confident stick figure with a brain that glows, holding all the information securely, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing tall with arms slightly raised in confidence, one foot stepping forward. A thought bubble above shows a small flag planted firmly. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A confident stick figure with a brain that glows, holding all the information securely, black ink on white",
+      "text_display": "Pour retenir n'importe quoi. **Pour de vrai**.",
+      "image_concept": "A stick figure standing tall with arms slightly raised in confidence, one foot stepping forward. A thought bubble above shows a small flag planted firmly"
     },
     {
       "id": 14,
@@ -136,8 +152,9 @@
       "text": "D'abord, comprends comment ta mémoire fonctionne.",
       "image_prompt": "Magnifying glass zooming into brain revealing neural connections",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A magnifying glass on the right with its lens over a brain on the left. Through the lens small neuron shapes connected by lines are visible. The internal wiring of memory. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Magnifying glass zooming into brain revealing neural connections, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A human brain shape in profile, the inside drawn with a maze of intersecting lines. A small arrow points from outside the brain to one of the maze paths. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Magnifying glass zooming into brain revealing neural connections, black ink on white",
+      "image_concept": "A human brain shape in profile, the inside drawn with a maze of intersecting lines. A small arrow points from outside the brain to one of the maze paths"
     },
     {
       "id": 15,
@@ -145,9 +162,10 @@
       "text": "Ton cerveau stocke les souvenirs en renforçant les connexions entre neurones.",
       "image_prompt": "Two neuron shapes connected by a line that gets thicker with each use",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two simple neuron shapes: circles with small branching lines. Between them a connecting line. Three stages left to right show the line getting thicker and bolder with each activation. Stronger connection means stronger memory. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two small neuron cell shapes, each with long branching dendrites. A bold thick line stretches between them connecting their tips. Small electrical zigzag marks float along the connection. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Two neuron shapes connected by a line that gets thicker with each use, black ink on white",
-      "text_display": "Ton **cerveau** stocke les souvenirs en renforçant les connexions entre neurones."
+      "text_display": "Ton cerveau stocke les souvenirs en renforçant les **connexions** entre neurones.",
+      "image_concept": "Two small neuron cell shapes, each with long branching dendrites. A bold thick line stretches between them connecting their tips. Small electrical zigzag marks float along the connection"
     },
     {
       "id": 16,
@@ -155,8 +173,9 @@
       "text": "Plus une connexion est activée, plus elle devient solide.",
       "image_prompt": "A path getting wider and more defined with each footstep, like a trail in a forest",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A path through simple tree shapes. Left end: the path is thin faint and overgrown. Right end: the same path is wide bold and clear. Footprint marks along the path show repeated use. Each walk makes the trail stronger. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A path getting wider and more defined with each footstep, like a trail in a forest, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. The same two neurons, but the connecting line is now drawn three times thicker and bolder. A small upward arrow points to it indicating reinforcement. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A path getting wider and more defined with each footstep, like a trail in a forest, black ink on white",
+      "image_concept": "The same two neurons, but the connecting line is now drawn three times thicker and bolder. A small upward arrow points to it indicating reinforcement"
     },
     {
       "id": 17,
@@ -164,8 +183,10 @@
       "text": "C'est la potentialisation à long terme.",
       "image_prompt": "A synapse junction getting stronger with bold emphasis lines, scientific diagram",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple synapse diagram: two circles with a gap between them. In the gap small dots travel from left to right. Around the junction bold emphasis radiating lines show it getting stronger. Scientific but simple. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A synapse junction getting stronger with bold emphasis lines, scientific diagram, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A larger brain shape with a single thick reinforced connection drawn inside. Below the brain a short scientific label ribbon is left blank, no text. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A synapse junction getting stronger with bold emphasis lines, scientific diagram, black ink on white",
+      "text_display": "C'est la **potentialisation à long terme**.",
+      "image_concept": "A larger brain shape with a single thick reinforced connection drawn inside. Below the brain a short scientific label ribbon is left blank, no text"
     },
     {
       "id": 18,
@@ -173,9 +194,9 @@
       "text": "Mais voilà ce que personne te dit.",
       "image_prompt": "A stick figure leaning in to share a secret, conspiratorial expression",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head leaning forward conspiratorially. One hand cupped near the mouth as if sharing a secret. Raised eyebrow and knowing half-smile. About to reveal hidden truth. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure looking sideways at a brick wall with a small door drawn closed in the middle of the wall. A faint dotted line suggests something hidden beyond. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Stick figure leaning in sharing a secret, conspiratorial expression, black ink on white",
-      "text_display": "Mais voilà ce que **personne te** dit."
+      "image_concept": "A stick figure looking sideways at a brick wall with a small door drawn closed in the middle of the wall. A faint dotted line suggests something hidden beyond"
     },
     {
       "id": 19,
@@ -183,8 +204,10 @@
       "text": "Relire tes notes ne renforce presque rien.",
       "image_prompt": "A stick figure passively reading notes, brain flat and inactive, no connections forming",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stares at a rectangle notepad with wavy lines. Above the head a brain outline is flat and dormant with no activity lines. No connections form. Passive reading does nothing for memory. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure passively reading notes, brain flat and inactive, no connections forming, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure seated at a desk reading the same page of notes for the second time. A small repeat-arrow loop is drawn next to the book, going in a circle. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure passively reading notes, brain flat and inactive, no connections forming, black ink on white",
+      "text_display": "Relire tes notes **ne renforce presque rien**.",
+      "image_concept": "A stick figure seated at a desk reading the same page of notes for the second time. A small repeat-arrow loop is drawn next to the book, going in a circle"
     },
     {
       "id": 20,
@@ -192,8 +215,9 @@
       "text": "Ton cerveau reconnaît l'info. Mais il ne la rappelle pas.",
       "image_prompt": "A brain seeing familiar information and nodding, but unable to produce it when asked",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two scenes. Left: a brain sees information shapes and nods with a small recognition checkmark. Right: same brain asked to produce the information has an empty thought bubble and confused expression. Recognition is not recall. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain seeing familiar information and nodding, but unable to produce it when asked, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A profile of a brain with a small magnifying glass hovering over its surface. Inside the magnifier circle the connection between two neurons is shown thin and pale, not reinforced. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain seeing familiar information and nodding, but unable to produce it when asked, black ink on white",
+      "image_concept": "A profile of a brain with a small magnifying glass hovering over its surface. Inside the magnifier circle the connection between two neurons is shown thin and pale, not reinforced"
     },
     {
       "id": 21,
@@ -201,8 +225,10 @@
       "text": "C'est l'illusion de compétence.",
       "image_prompt": "A stick figure confidently reading, thought bubble says 'I know this', but a quiz reveals empty knowledge",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Left: stick figure reading with confident smile and a thought bubble with a bold checkmark. Right: same figure at a quiz desk with a blank paper and panicked wide eyes. The confidence was an illusion. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure confidently reading, thought bubble says 'I know this', but a quiz reveals empty knowledge, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing with a thought bubble showing a brain wearing a champion's medal. Below the figure a tiny crack splits the ground beneath the feet. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure confidently reading, thought bubble says 'I know this', but a quiz reveals empty knowledge, black ink on white",
+      "text_display": "C'est l'**illusion de compétence**.",
+      "image_concept": "A stick figure standing with a thought bubble showing a brain wearing a champion's medal. Below the figure a tiny crack splits the ground beneath the feet"
     },
     {
       "id": 22,
@@ -210,9 +236,9 @@
       "text": "Les meilleurs étudiants de Harvard utilisent ces techniques. Les autres relisent leurs notes.",
       "image_prompt": "Split: left Harvard student testing themselves with A+ result, right student rereading with C result",
       "duration_est": 3,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures at desks. Left figure uses quiz cards and gets a large A with a bold circle. Right figure reads notes passively and gets a small C with a sad face. Same university different methods. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures side by side. The left one holds a flashcard up and pointing to it. The right one passively turns the page of an open book. A small arrow points from left to right indicating contrast. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Split: left Harvard student testing themselves with A+ result, right student rereading with C result, black ink on white",
-      "text_display": "Les meilleurs étudiants de **Harvard** utilisent ces techniques. Les autres relisent leurs notes."
+      "image_concept": "Two stick figures side by side. The left one holds a flashcard up and pointing to it. The right one passively turns the page of an open book. A small arrow points from left to right indicating contrast"
     },
     {
       "id": 23,
@@ -220,8 +246,10 @@
       "text": "La différence, c'est pas l'intelligence. C'est la méthode.",
       "image_prompt": "Two identical brains, one with good tools succeeds, one without fails, same hardware different software",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two identical brain outlines side by side. Left brain has tool icons above and a checkmark. Right brain has nothing above and an X. Same brain hardware different learning software. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two identical brains, one with good tools succeeds, one without fails, same hardware different software, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with one hand on the head as if thinking, the other hand holding a key. A short staircase rises ahead of the figure. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two identical brains, one with good tools succeeds, one without fails, same hardware different software, black ink on white",
+      "text_display": "La différence, c'est pas l'intelligence. C'est **la méthode**.",
+      "image_concept": "A stick figure with one hand on the head as if thinking, the other hand holding a key. A short staircase rises ahead of the figure"
     },
     {
       "id": 24,
@@ -229,8 +257,9 @@
       "text": "Tu crois savoir parce que ça te semble familier.",
       "image_prompt": "A brain wearing confidence sunglasses but behind them the eyes are empty",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline wearing simple rectangle sunglasses. The sunglasses look confident. But behind them the brain's eyes are empty circles with nothing inside. False confidence masks empty knowledge. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain wearing confidence sunglasses but behind them the eyes are empty, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure squinting at a small open book with a thought bubble showing a question mark followed by a checkmark, suggesting false confidence. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain wearing confidence sunglasses but behind them the eyes are empty, black ink on white",
+      "image_concept": "A stick figure squinting at a small open book with a thought bubble showing a question mark followed by a checkmark, suggesting false confidence"
     },
     {
       "id": 25,
@@ -238,9 +267,10 @@
       "text": "Les étudiants qui relisent 5 fois retiennent moins que ceux qui se testent 1 fois.",
       "image_prompt": "Split comparison: left 5 reading icons with low retention bar, right 1 quiz icon with high retention bar",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Frame split. Left: five small book icons stacked with a short retention bar below. Right: one single quiz card icon with a much taller retention bar below. Testing once beats reading five times. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures. The left one sits with a tall stack of five books beside the chair, holding one open. The right one stands alone with a single closed book and a question mark above the head. A small arrow comparison between them. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Split comparison: left 5 reading icons with low retention bar, right 1 quiz icon with high retention bar, black ink on white",
-      "text_display": "Les étudiants qui relisent **5 fois** retiennent moins que ceux qui se testent 1 fois."
+      "text_display": "Les étudiants qui relisent **5 fois** retiennent moins que ceux qui se testent 1 fois.",
+      "image_concept": "Two stick figures. The left one sits with a tall stack of five books beside the chair, holding one open. The right one stands alone with a single closed book and a question mark above the head. A small arrow comparison between them"
     },
     {
       "id": 26,
@@ -248,9 +278,9 @@
       "text": "C'est le testing effect. Prouvé par des centaines d'études.",
       "image_prompt": "A stack of research papers with checkmarks, overwhelming evidence",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A tall stack of rectangle paper shapes. Each paper has a small checkmark. The stack is very tall showing hundreds of studies. A bold validation checkmark above the entire stack. Overwhelming scientific evidence. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in profile sitting at a desk, eyes closed, hand pressed to the forehead in effort. A small light bulb floats above the head with a brain shape inside the bulb. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A stack of research papers with checkmarks, overwhelming evidence, black ink on white",
-      "text_display": "C'est le testing effect. **Prouvé** par des centaines d'études."
+      "image_concept": "A stick figure in profile sitting at a desk, eyes closed, hand pressed to the forehead in effort. A small light bulb floats above the head with a brain shape inside the bulb"
     },
     {
       "id": 27,
@@ -258,8 +288,10 @@
       "text": "Pourquoi ? Parce que ton cerveau apprend quand il galère.",
       "image_prompt": "A brain straining to lift a heavy memory weight, effort lines, muscles forming",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with small stick arms straining to lift a heavy circle weight above its head. Effort lines near the arms. Small muscle bumps forming on the brain's arms. The struggle IS the learning. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain straining to lift a heavy memory weight, effort lines, muscles forming, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure climbing a steep slope, weight visible in posture, arms pushing forward. A flag waits at the top of the slope. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain straining to lift a heavy memory weight, effort lines, muscles forming, black ink on white",
+      "text_display": "Pourquoi ? Parce que ton cerveau apprend **quand il galère**.",
+      "image_concept": "A stick figure climbing a steep slope, weight visible in posture, arms pushing forward. A flag waits at the top of the slope"
     },
     {
       "id": 28,
@@ -267,9 +299,9 @@
       "text": "Le rappel difficile renforce la connexion 3 fois plus que la relecture passive.",
       "image_prompt": "A bar chart: passive reading = 1x, active recall = 3x, dramatic difference",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two vertical bars. Left bar short representing 1x with a book icon below. Right bar three times taller representing 3x with a quiz icon below. Bold emphasis on the difference. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two parallel paths drawn side by side. The left is wide and smooth. The right is narrow and rough with small rocks. A small brain stands at the fork, leaning toward the rough path. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A bar chart: passive reading = 1x, active recall = 3x, dramatic difference, black ink on white",
-      "text_display": "Le rappel difficile renforce la connexion **3 fois plus** que la relecture passive."
+      "image_concept": "Two parallel paths drawn side by side. The left is wide and smooth. The right is narrow and rough with small rocks. A small brain stands at the fork, leaning toward the rough path"
     },
     {
       "id": 29,
@@ -277,9 +309,10 @@
       "text": "Ton hippocampe, c'est le disque dur temporaire.",
       "image_prompt": "A brain with the hippocampus highlighted as a small USB drive shape, temporary storage",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in cross-section. In the center a small rectangle highlighted area shaped like a USB drive. This is the temporary storage. Small arrows show data going in during the day. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple brain shape with one zone highlighted by a dashed outline. A small label ribbon points to the highlighted zone with the word kept blank. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "A brain with the hippocampus highlighted as a small USB drive shape, temporary storage, black ink on white",
-      "text_display": "Ton **hippocampe**, c'est le disque dur temporaire."
+      "text_display": "Ton **hippocampe**, c'est le disque dur temporaire.",
+      "image_concept": "A simple brain shape with one zone highlighted by a dashed outline. A small label ribbon points to the highlighted zone with the word kept blank"
     },
     {
       "id": 30,
@@ -287,9 +320,9 @@
       "text": "Pendant la nuit, il transfère les souvenirs vers le cortex.",
       "image_prompt": "Crescent moon upper corner, brain below with three curved arrows from center to outer edges",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A crescent moon shape in the upper right corner. Below it a brain outline. Inside the brain: from a small oval at the center three curved arrows flow outward to the outer edge of the brain. Nighttime memory flow. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A nighttime scene. A stick figure asleep in a small rectangular bed, eyes closed. Above the bed floats a brain with three small arrows transferring boxes from one side to the other. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Crescent moon in upper right, brain below with three curved arrows flowing from center oval to outer edges, nighttime transfer, black ink on white",
-      "text_display": "Pendant la nuit, il transfère les souvenirs vers le **cortex**."
+      "image_concept": "A nighttime scene. A stick figure asleep in a small rectangular bed, eyes closed. Above the bed floats a brain with three small arrows transferring boxes from one side to the other"
     },
     {
       "id": 31,
@@ -297,8 +330,10 @@
       "text": "C'est pour ça que le sommeil est crucial pour la mémoire.",
       "image_prompt": "A sleeping brain with data transfer arrows active, moon and stars, productive sleep",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain with closed peaceful eyes. Small data arrows actively move from center to edges. Moon and dot stars above. The brain works hard during sleep consolidating memories. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A sleeping brain with data transfer arrows active, moon and stars, productive sleep, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A crescent moon top right of the frame. Below it a brain with arrows flowing from a temporary storage box on the left to a larger long-term storage box on the right. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A sleeping brain with data transfer arrows active, moon and stars, productive sleep, black ink on white",
+      "text_display": "C'est pour ça que le **sommeil** est crucial pour la mémoire.",
+      "image_concept": "A crescent moon top right of the frame. Below it a brain with arrows flowing from a temporary storage box on the left to a larger long-term storage box on the right"
     },
     {
       "id": 32,
@@ -306,8 +341,9 @@
       "text": "Un étudiant en médecine a testé ça pendant un semestre.",
       "image_prompt": "A stick figure medical student switching from rereading to active recall mid-semester",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure at a desk with a stethoscope shape around the neck. On the left side of the desk old highlighted notes with X. On the right side quiz cards with checkmark. The student switches methods mid-semester. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure medical student switching from rereading to active recall mid-semester, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in a white coat with a stethoscope around the neck, standing in front of a desk piled with anatomy books. A small calendar on the wall shows several months crossed out. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure medical student switching from rereading to active recall mid-semester, black ink on white",
+      "image_concept": "A stick figure in a white coat with a stethoscope around the neck, standing in front of a desk piled with anatomy books. A small calendar on the wall shows several months crossed out"
     },
     {
       "id": 33,
@@ -315,8 +351,10 @@
       "text": "Ses notes sont passées de 12 à 17 sur 20.",
       "image_prompt": "Stick figure with arm raised in triumph, paper with three stars flying above",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing with one arm raised high in a triumphant fist pump. Above the figure's head a simple rectangular paper shape floats with three bold star shapes drawn on it. Academic success celebration. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure with one arm raised in triumphant fist pump, a paper with three stars flying above the head, academic success, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A graph showing a single line rising from a low number on the left to a higher number on the right. Two small horizontal tick lines mark the start and end values. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure with one arm raised in triumphant fist pump, a paper with three stars flying above the head, academic success, black ink on white",
+      "text_display": "Ses notes sont passées de **12 à 17** sur 20.",
+      "image_concept": "A graph showing a single line rising from a low number on the left to a higher number on the right. Two small horizontal tick lines mark the start and end values"
     },
     {
       "id": 34,
@@ -324,8 +362,9 @@
       "text": "Même cours. Même prof. Même cerveau. Juste une meilleure méthode.",
       "image_prompt": "Four identical icons: same book, same teacher, same brain, but different method tool, result changes",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Four icons in a row each with an equals sign between them: a book, a stick teacher figure, a brain, all identical with equal signs. But the last icon shows a different tool and the result jumps dramatically. Only the method changed. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Four identical icons: same book, same teacher, same brain, but different method tool, result changes, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two identical brain shapes side by side. The left brain has thin pale connections inside. The right brain has thick bold connections. Both labeled blank below. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Four identical icons: same book, same teacher, same brain, but different method tool, result changes, black ink on white",
+      "image_concept": "Two identical brain shapes side by side. The left brain has thin pale connections inside. The right brain has thick bold connections. Both labeled blank below"
     },
     {
       "id": 35,
@@ -333,8 +372,10 @@
       "text": "Si tu dors mal, le transfert échoue.",
       "image_prompt": "Same brain but with disrupted transfer arrows, data packets falling and breaking",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same brain but with jagged disrupted arrows. Data packet shapes fall off the arrows and break on the ground below. The transfer fails. Some memories are lost. A sad exhausted brain expression. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same brain but with disrupted transfer arrows, data packets falling and breaking, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure tossing in a small bed, blanket twisted, eyes wide open. Above the bed a brain with arrows pointing backward instead of forward. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Same brain but with disrupted transfer arrows, data packets falling and breaking, black ink on white",
+      "text_display": "Si tu **dors mal**, le transfert échoue.",
+      "image_concept": "A stick figure tossing in a small bed, blanket twisted, eyes wide open. Above the bed a brain with arrows pointing backward instead of forward"
     },
     {
       "id": 36,
@@ -342,8 +383,9 @@
       "text": "Et tout ce que t'as appris la veille disparaît.",
       "image_prompt": "A stick figure waking up with empty thought bubble, yesterday's knowledge gone",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure sitting up in bed in the morning. Above the head a thought bubble is empty. Small faded ghost shapes of yesterday's knowledge drift away and vanish. All gone. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure waking up with empty thought bubble, yesterday's knowledge gone, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing in the morning light with both hands raised to the head in dismay. A thought bubble above shows a brain with empty boxes inside. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure waking up with empty thought bubble, yesterday's knowledge gone, black ink on white",
+      "image_concept": "A stick figure standing in the morning light with both hands raised to the head in dismay. A thought bubble above shows a brain with empty boxes inside"
     },
     {
       "id": 37,
@@ -351,8 +393,10 @@
       "text": "Bonne nouvelle : les bonnes techniques peuvent multiplier ta rétention par 5.",
       "image_prompt": "The declining curve transformed into an almost flat line staying near 100, dramatic improvement",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two curves overlaid. The original steep declining curve drops from 100 to 20 as before. A new bold curve stays nearly flat close to 90 throughout. The difference between no technique and good technique. 5x improvement. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The declining curve transformed into an almost flat line staying near 100, dramatic improvement, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small upward staircase with each step labeled by a tiny filled circle. A stick figure stands at the bottom step ready to climb, looking up confidently. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "The declining curve transformed into an almost flat line staying near 100, dramatic improvement, black ink on white",
+      "text_display": "Bonne nouvelle : les bonnes techniques peuvent **multiplier ta rétention**.",
+      "image_concept": "A small upward staircase with each step labeled by a tiny filled circle. A stick figure stands at the bottom step ready to climb, looking up confidently"
     },
     {
       "id": 38,
@@ -360,8 +404,9 @@
       "text": "Et le plus fou : plus c'est dur, mieux tu retiens.",
       "image_prompt": "Stick figure lifting a heavy barbell overhead, brain shape with sparkles above head",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in a wide stance lifting a large horizontal barbell shape directly over the head. Above the figure's head a round brain-like circle with three small sparkle marks around it showing activation. Effort creates activation. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure in wide stance lifting a heavy barbell overhead, round brain circle above head with three sparkle marks, effort activates brain, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A heavy dumbbell on the floor and beside it a stick figure mid-pushup, the body fully in the lifted position. A small bold arrow points up showing growth. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure in wide stance lifting a heavy barbell overhead, round brain circle above head with three sparkle marks, effort activates brain, black ink on white",
+      "image_concept": "A heavy dumbbell on the floor and beside it a stick figure mid-pushup, the body fully in the lifted position. A small bold arrow points up showing growth"
     },
     {
       "id": 39,
@@ -369,8 +414,10 @@
       "text": "Les chercheurs appellent ça la 'difficulté désirable'.",
       "image_prompt": "A brain lifting a heavy barbell with a checkmark on it, transforming struggle into strength",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain with stick arms lifts a heavy barbell above its head. The barbell has a checkmark on it. The effort is desirable. Small star shapes around the brain show the struggle creating strength. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain lifting a heavy barbell with a checkmark on it, transforming struggle into strength, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure scientist in a lab coat holding up a small flask with bold liquid inside. A thought bubble shows the word category as a tilted ribbon. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain lifting a heavy barbell with a checkmark on it, transforming struggle into strength, black ink on white",
+      "text_display": "Les chercheurs appellent ça la **difficulté désirable**.",
+      "image_concept": "A stick figure scientist in a lab coat holding up a small flask with bold liquid inside. A thought bubble shows the word category as a tilted ribbon"
     },
     {
       "id": 40,
@@ -378,8 +425,9 @@
       "text": "Voici comment.",
       "image_prompt": "A hand opening a toolbox revealing four tools ready to use",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle toolbox shape being opened. Inside four tool shapes stand upright ready: quiz card, calendar, grouped blocks, house. A hand lifts the lid from the right. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A hand opening a toolbox revealing four tools ready to use, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple compass with a clear bold needle pointing forward, drawn flat on a piece of paper. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A hand opening a toolbox revealing four tools ready to use, black ink on white",
+      "image_concept": "A simple compass with a clear bold needle pointing forward, drawn flat on a piece of paper"
     },
     {
       "id": 41,
@@ -387,8 +435,9 @@
       "text": "Technique numéro un : l'active recall.",
       "image_prompt": "Bold number 1 next to a quiz card with a question mark",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle with number 1. On the right a rectangle card shape with a bold question mark on it. Active questioning. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bold number 1 next to a quiz card with a question mark, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large numeral 1 inside a circle, with a small ribbon banner curving below. To the right a small filled square indicating this is the first of four. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold number 1 next to a quiz card with a question mark, black ink on white",
+      "image_concept": "A large numeral 1 inside a circle, with a small ribbon banner curving below. To the right a small filled square indicating this is the first of four"
     },
     {
       "id": 42,
@@ -396,8 +445,10 @@
       "text": "Le principe : au lieu de relire, tu te testes.",
       "image_prompt": "A crossed-out book being replaced by a quiz card, swap",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a book shape with an X through it. An arrow points right to a rectangle quiz card with a question mark. The swap from passive to active. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A crossed-out book being replaced by a quiz card, swap, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with arms folded across the chest, looking at a closed book lying on a desk. A thought bubble shows three question marks in a row. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A crossed-out book being replaced by a quiz card, swap, black ink on white",
+      "text_display": "Le principe : au lieu de relire, **tu te testes**.",
+      "image_concept": "A stick figure with arms folded across the chest, looking at a closed book lying on a desk. A thought bubble shows three question marks in a row"
     },
     {
       "id": 43,
@@ -405,8 +456,9 @@
       "text": "Tu fermes ton livre.",
       "image_prompt": "A hand closing a book firmly, decisive action",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick hand firmly closing a rectangle book. The book snaps shut shown by small impact lines at the edges. Decisive action. No more reading. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A hand closing a book firmly, decisive action, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure now firmly closing a hardcover book with both hands, the book mid-action of being shut tight. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A hand closing a book firmly, decisive action, black ink on white",
+      "image_concept": "Same stick figure now firmly closing a hardcover book with both hands, the book mid-action of being shut tight"
     },
     {
       "id": 44,
@@ -414,8 +466,10 @@
       "text": "Et tu essaies de te rappeler ce que tu viens de lire.",
       "image_prompt": "A stick figure with closed eyes concentrating hard, trying to recall, effort lines near head",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with closed eyes and furrowed concentration brows. Both hands press against the temples. Small effort lines radiate from the head. The figure strains to recall. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure with closed eyes concentrating hard, trying to recall, effort lines near head, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure seated at a desk, eyes closed in concentration, holding a blank notepad open. A small pencil rests on the desk untouched. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure with closed eyes concentrating hard, trying to recall, effort lines near head, black ink on white",
+      "text_display": "Et tu **essaies de te rappeler** ce que tu viens de lire.",
+      "image_concept": "A stick figure seated at a desk, eyes closed in concentration, holding a blank notepad open. A small pencil rests on the desk untouched"
     },
     {
       "id": 45,
@@ -423,8 +477,10 @@
       "text": "Tu écris de mémoire. Sans regarder tes notes.",
       "image_prompt": "A stick figure writing on blank paper from memory, notebook closed and pushed aside",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure at a desk writes on a blank rectangle paper. A closed notebook is pushed to the far side of the desk out of reach. The figure writes from pure memory. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure writing on blank paper from memory, notebook closed and pushed aside, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure writing into an open notebook, head focused down on the page. The book it might have copied from lies face-down beside it. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure writing on blank paper from memory, notebook closed and pushed aside, black ink on white",
+      "text_display": "Tu écris de mémoire. **Sans regarder** tes notes.",
+      "image_concept": "A stick figure writing into an open notebook, head focused down on the page. The book it might have copied from lies face-down beside it"
     },
     {
       "id": 46,
@@ -432,8 +488,9 @@
       "text": "C'est dur. C'est inconfortable.",
       "image_prompt": "Same stick figure struggling, sweat drops, pen pausing, frowning with effort",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same stick figure at desk but now struggling. Sweat drop shapes near the head. The pen hovers above paper not writing. Furrowed frustrated brows. The recall effort is genuinely hard. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same stick figure struggling, sweat drops, pen pausing, frowning with effort, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with a slightly grimacing expression, sweat drop drawn near the forehead, sitting at a desk facing a blank page. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Same stick figure struggling, sweat drops, pen pausing, frowning with effort, black ink on white",
+      "image_concept": "A stick figure with a slightly grimacing expression, sweat drop drawn near the forehead, sitting at a desk facing a blank page"
     },
     {
       "id": 47,
@@ -441,8 +498,10 @@
       "text": "Et c'est exactement pour ça que ça marche.",
       "image_prompt": "A brain lifting weights, struggling but muscles growing, the effort IS the training",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain with stick arms lifting a heavy barbell shape above its head. Effort lines near the arms. Small muscle bumps forming. The struggle builds strength. The difficulty is the feature not the bug. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain lifting weights, struggling but muscles growing, the effort IS the training, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A short upward arrow drawn next to a small brain shape with one thick bold connection inside. The arrow points to the connection. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain lifting weights, struggling but muscles growing, the effort IS the training, black ink on white",
+      "text_display": "Et c'est **exactement pour ça** que ça marche.",
+      "image_concept": "A short upward arrow drawn next to a small brain shape with one thick bold connection inside. The arrow points to the connection"
     },
     {
       "id": 48,
@@ -450,9 +509,9 @@
       "text": "L'effort de rappel renforce la connexion neuronale 3 fois plus.",
       "image_prompt": "Two neural pathways: one thin from reading, one thick bold from recall testing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two neuron connection lines side by side. Top line is thin faint from passive reading with a small book icon. Bottom line is thick bold from active recall with a quiz icon. The bottom connection is 3x stronger. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two side-by-side bar graphs of identical size. The left bar is short. The right bar is three times taller, with a small numeral 3 above it. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Two neural pathways: one thin from reading, one thick bold from recall testing, black ink on white",
-      "text_display": "L'effort de rappel renforce la connexion neuronale **3 fois** plus."
+      "image_concept": "Two side-by-side bar graphs of identical size. The left bar is short. The right bar is three times taller, with a small numeral 3 above it"
     },
     {
       "id": 49,
@@ -460,8 +519,10 @@
       "text": "Pose-toi des questions.",
       "image_prompt": "A stick figure holding up quiz cards, testing itself actively",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure holds up rectangle quiz cards in both hands. One card faces the figure with a question mark. The figure looks at it with focused thinking expression. Self-testing in action. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure holding up quiz cards, testing itself actively, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small bell on a desk and beside it a stick figure with the index finger raised as if asking a question. A thought bubble above shows a single question mark. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure holding up quiz cards, testing itself actively, black ink on white",
+      "text_display": "**Pose-toi** des questions.",
+      "image_concept": "A small bell on a desk and beside it a stick figure with the index finger raised as if asking a question. A thought bubble above shows a single question mark"
     },
     {
       "id": 50,
@@ -469,8 +530,9 @@
       "text": "Fais-toi des flashcards.",
       "image_prompt": "Simple flashcard with front showing question mark, back showing answer checkmark",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle card shape shown from two angles. Left: the front with a bold question mark. Right: the back flipped over with a checkmark representing the answer. Simple effective tool. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Simple flashcard with front showing question mark, back showing answer checkmark, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small stack of three rectangular flashcards held in one hand, the top card showing a blank front face. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Simple flashcard with front showing question mark, back showing answer checkmark, black ink on white",
+      "image_concept": "A small stack of three rectangular flashcards held in one hand, the top card showing a blank front face"
     },
     {
       "id": 51,
@@ -478,8 +540,10 @@
       "text": "Explique le concept à voix haute.",
       "image_prompt": "A stick figure standing up explaining something with hand gestures, teaching an empty chair",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands with one arm extended gesturing while speaking shown by small speech wave lines. In front of the figure an empty simple chair. The figure teaches to an imaginary audience. Teaching reinforces learning. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure standing up explaining something with hand gestures, teaching an empty chair, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing with mouth open, one hand raised in explanation. A speech bubble emerges showing flowing line marks suggesting words. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure standing up explaining something with hand gestures, teaching an empty chair, black ink on white",
+      "text_display": "**Explique** le concept à voix haute.",
+      "image_concept": "A stick figure standing with mouth open, one hand raised in explanation. A speech bubble emerges showing flowing line marks suggesting words"
     },
     {
       "id": 52,
@@ -487,8 +551,9 @@
       "text": "Comme si tu l'enseignais à quelqu'un.",
       "image_prompt": "Same stick figure explaining to a confused stick figure friend, the teacher learns more",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures. The left one gestures and speaks with speech lines. The right one listens with a tilted head. Above the teaching figure a brain with growing bold connections. Teaching someone else makes YOUR brain stronger. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same stick figure explaining to a confused stick figure friend, the teacher learns more, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures facing each other. The left one is the teacher with arm extended toward a small board. The right one sits attentively with eyes wide. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Same stick figure explaining to a confused stick figure friend, the teacher learns more, black ink on white",
+      "image_concept": "Two stick figures facing each other. The left one is the teacher with arm extended toward a small board. The right one sits attentively with eyes wide"
     },
     {
       "id": 53,
@@ -496,8 +561,10 @@
       "text": "Y'a une communauté de millions de personnes qui utilisent Anki pour tout apprendre.",
       "image_prompt": "A globe with many stick figures connected to a central Anki card icon, massive community",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A circle globe in the center. Around it many small stick figures each holding a small card shape. Lines connect them all to the globe. A massive worldwide community all using the same technique. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A globe with many stick figures connected to a central Anki card icon, massive community, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple smartphone shape held in one hand. The screen shows a flashcard with a blank front. Around the phone a small circle suggesting a community. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A globe with many stick figures connected to a central Anki card icon, massive community, black ink on white",
+      "text_display": "Y'a une communauté de **millions de personnes** qui utilisent Anki pour tout apprendre.",
+      "image_concept": "A simple smartphone shape held in one hand. The screen shows a flashcard with a blank front. Around the phone a small circle suggesting a community"
     },
     {
       "id": 54,
@@ -505,8 +572,9 @@
       "text": "Des langues, de la médecine, du droit, de la programmation.",
       "image_prompt": "Four icons representing different fields: a speech bubble for languages, a stethoscope, a gavel, a code bracket",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Four simple icons in a row. A speech bubble with foreign characters for languages. A stethoscope for medicine. A gavel for law. Angle brackets for code. All fields benefit from spaced repetition. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Four icons representing different fields: a speech bubble for languages, a stethoscope, a gavel, a code bracket, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A globe on the left with simple latitude lines. To the right four small icons stacked: an open book, a stethoscope, a scale of justice, and a code bracket. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Four icons representing different fields: a speech bubble for languages, a stethoscope, a gavel, a code bracket, black ink on white",
+      "image_concept": "A globe on the left with simple latitude lines. To the right four small icons stacked: an open book, a stethoscope, a scale of justice, and a code bracket"
     },
     {
       "id": 55,
@@ -514,8 +582,10 @@
       "text": "Si tu devais retenir une technique de cette vidéo, c'est celle-là.",
       "image_prompt": "The spaced repetition icon glowing brighter than the other 3 technique icons, the most important one",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Four technique icons in a row. The second one the spaced calendar is much larger and brighter with bold radiating emphasis lines. The other three are smaller and dimmer by comparison. The most important technique highlighted. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The spaced repetition icon glowing brighter than the other 3 technique icons, the most important one, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure holding up a single bold trophy with both hands in triumph. A small spotlight beam shines down on the trophy. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "The spaced repetition icon glowing brighter than the other 3 technique icons, the most important one, black ink on white",
+      "text_display": "Si tu devais retenir une technique de cette vidéo, **c'est celle-là**.",
+      "image_concept": "A stick figure holding up a single bold trophy with both hands in triumph. A small spotlight beam shines down on the trophy"
     },
     {
       "id": 56,
@@ -523,8 +593,10 @@
       "text": "C'est la technique Feynman.",
       "image_prompt": "A lightbulb with a portrait silhouette, simple genius technique",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A lightbulb shape with a simple stick figure silhouette inside it. Radiating glow lines. A simple genius technique named after a famous physicist. The lightbulb represents the insight. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A lightbulb with a portrait silhouette, simple genius technique, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with a thoughtful expression holding a chalk in one hand and a small chalkboard in the other, eyes glancing at the chalkboard. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A lightbulb with a portrait silhouette, simple genius technique, black ink on white",
+      "text_display": "C'est la technique **Feynman**.",
+      "image_concept": "A stick figure with a thoughtful expression holding a chalk in one hand and a small chalkboard in the other, eyes glancing at the chalkboard"
     },
     {
       "id": 57,
@@ -532,8 +604,9 @@
       "text": "Si tu peux expliquer simplement, c'est que tu comprends.",
       "image_prompt": "A stick figure explaining a complex web simplified into one clean line, mastery",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Left: a messy tangled web of lines representing complex knowledge. Right: the same knowledge as one clean simple line. A stick figure between them gestures transforming complexity into simplicity. True understanding. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure explaining a complex web simplified into one clean line, mastery, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing in front of a small audience of three seated stick figures. The standing figure gestures at a simple diagram on a portable board. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure explaining a complex web simplified into one clean line, mastery, black ink on white",
+      "image_concept": "A stick figure standing in front of a small audience of three seated stick figures. The standing figure gestures at a simple diagram on a portable board"
     },
     {
       "id": 58,
@@ -541,8 +614,10 @@
       "text": "Si tu galères à expliquer, c'est que t'as trouvé ta lacune.",
       "image_prompt": "A stick figure pausing mid-explanation, finding a gap in the chain, useful discovery",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure speaking but suddenly stopping. A chain of connected links runs horizontally but one link is missing with a visible gap. The figure points at the gap with a lightbulb appearing. The gap shows where to study more. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure pausing mid-explanation, finding a gap in the chain, useful discovery, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure pointing at a small gap in a paper, the gap drawn as a roughly torn hole. The expression on the figure is curious. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure pausing mid-explanation, finding a gap in the chain, useful discovery, black ink on white",
+      "text_display": "Si tu galères à expliquer, c'est que t'as trouvé **ta lacune**.",
+      "image_concept": "A stick figure pointing at a small gap in a paper, the gap drawn as a roughly torn hole. The expression on the figure is curious"
     },
     {
       "id": 59,
@@ -550,8 +625,10 @@
       "text": "Et les lacunes, c'est de l'or. C'est là que t'apprends le plus.",
       "image_prompt": "The missing chain link being replaced by a glowing golden link, stronger than before",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same chain with the gap from before. Now a new link is being placed into the gap. The new link has bold radiating glow lines showing it is even stronger than the others. The weak spot becomes the strongest point. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The missing chain link being replaced by a glowing golden link, stronger than before, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small open chest with bright lines suggesting brightness shining out of it. Above the chest a single gold-style nugget floats. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "The missing chain link being replaced by a glowing golden link, stronger than before, black ink on white",
+      "text_display": "Et les lacunes, **c'est de l'or**. C'est là que t'apprends le plus.",
+      "image_concept": "A small open chest with bright lines suggesting brightness shining out of it. Above the chest a single gold-style nugget floats"
     },
     {
       "id": 60,
@@ -559,8 +636,9 @@
       "text": "Même les mots que tu lis maintenant sont chunkés.",
       "image_prompt": "A row of small dots broken into bracketed groupings, demonstrating that reading itself uses chunking",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal line of small circle dots in a row. Below the line bold bracket shapes group the dots into meaningful chunks of three to four. The eye reads in chunks not individual letters. Chunking is everywhere. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A row of small dots broken into bracketed groupings, demonstrating that reading itself uses chunking, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure reading a book with a magnifying glass over the page. The visible text on the page is drawn as small grouped marks, not individual letters. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A row of small dots broken into bracketed groupings, demonstrating that reading itself uses chunking, black ink on white",
+      "image_concept": "A stick figure reading a book with a magnifying glass over the page. The visible text on the page is drawn as small grouped marks, not individual letters"
     },
     {
       "id": 61,
@@ -568,8 +646,10 @@
       "text": "Ton cerveau lit par groupes de mots, pas lettre par lettre.",
       "image_prompt": "An eye scanning wavy lines in jumps, not smoothly, saccade reading pattern",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. An eye shape on the left. Dotted lines extend from the eye in three distinct jumps landing on three dot cluster positions. The eye jumps from chunk to chunk. It never reads letter by letter. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "An eye scanning wavy lines in jumps, not smoothly, saccade reading pattern, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with one hand near the side of the head, finger tapping. A thought bubble above shows a brain with rectangular blocks of grouped letters. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "An eye scanning wavy lines in jumps, not smoothly, saccade reading pattern, black ink on white",
+      "text_display": "Ton cerveau lit par **groupes de mots**, pas lettre par lettre.",
+      "image_concept": "A stick figure with one hand near the side of the head, finger tapping. A thought bubble above shows a brain with rectangular blocks of grouped letters"
     },
     {
       "id": 62,
@@ -577,8 +657,9 @@
       "text": "Après chaque cours, chaque chapitre, chaque vidéo : ferme et rappelle.",
       "image_prompt": "Stick figure seated with closed book on lap, hand on forehead, wavy lines above head",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure seated on a simple stool. A closed rectangular book rests on the lap. One hand placed flat against the forehead. Eyes closed as flat lines. Three small wavy lines float above the head indicating active mental recall. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure seated on stool with closed book on lap, one hand on forehead, eyes closed, three wavy lines above head showing active recall, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small clock face on the left showing a closed book lying nearby. A bold arrow points from the clock to a thought bubble containing a brain. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure seated on stool with closed book on lap, one hand on forehead, eyes closed, three wavy lines above head showing active recall, black ink on white",
+      "image_concept": "A small clock face on the left showing a closed book lying nearby. A bold arrow points from the clock to a thought bubble containing a brain"
     },
     {
       "id": 63,
@@ -586,8 +667,9 @@
       "text": "Technique numéro deux : la répétition espacée.",
       "image_prompt": "Bold number 2 next to a calendar with spaced marks getting further apart",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle with number 2. On the right a rectangle calendar shape with dot marks at increasing intervals: day 1 close together then day 3 further then day 7 even further then day 21 far apart. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bold number 2 next to a calendar with spaced marks getting further apart, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large numeral 2 inside a circle, with a small ribbon banner curving below. To the right a small filled square indicating this is the second of four. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold number 2 next to a calendar with spaced marks getting further apart, black ink on white",
+      "image_concept": "A large numeral 2 inside a circle, with a small ribbon banner curving below. To the right a small filled square indicating this is the second of four"
     },
     {
       "id": 64,
@@ -595,8 +677,10 @@
       "text": "Au lieu de tout bachoter la veille.",
       "image_prompt": "A stick figure cramming at a desk at night with massive stack of books, stressed and panicked",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure at a desk at night with moon icon. The desk is covered with towering stacks of book shapes. The figure has panicked wide eyes and sweat drops. Arms flail trying to read everything. Last minute cramming. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure cramming at a desk at night with massive stack of books, stressed and panicked, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure pulling an all-nighter, slumped at a desk with a tall pile of books beside, eyes drawn with tired droopy lines. A small moon in the corner. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure cramming at a desk at night with massive stack of books, stressed and panicked, black ink on white",
+      "text_display": "Au lieu de tout **bachoter la veille**.",
+      "image_concept": "A stick figure pulling an all-nighter, slumped at a desk with a tall pile of books beside, eyes drawn with tired droopy lines. A small moon in the corner"
     },
     {
       "id": 65,
@@ -604,8 +688,9 @@
       "text": "Tu révises un peu, souvent, en espaçant de plus en plus.",
       "image_prompt": "A calm stick figure reviewing a single card at spaced intervals: day 1, day 3, day 7, day 21",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Four small scenes in a horizontal row. Each shows a stick figure calmly holding one quiz card. Below each scene a number: 1, 3, 7, 21 representing days. The figure is calm each time. Small doses spread over time. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A calm stick figure reviewing a single card at spaced intervals: day 1, day 3, day 7, day 21, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline with four small markers at increasing distances apart. Above each marker a tiny stick figure stands briefly. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A calm stick figure reviewing a single card at spaced intervals: day 1, day 3, day 7, day 21, black ink on white",
+      "image_concept": "A horizontal timeline with four small markers at increasing distances apart. Above each marker a tiny stick figure stands briefly"
     },
     {
       "id": 66,
@@ -613,8 +698,10 @@
       "text": "Jour 1 : tu apprends.",
       "image_prompt": "A stick figure reading with lightbulb appearing, new knowledge entering",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure reading a book with a lightbulb appearing above the head. Small arrow shapes flow from the book into the brain. Fresh new knowledge entering for the first time. Day 1. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure reading with lightbulb appearing, new knowledge entering, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A wall calendar with the number 1 circled boldly on one day. Beside the calendar a stick figure with raised index finger as if first contact. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure reading with lightbulb appearing, new knowledge entering, black ink on white",
+      "text_display": "**Jour 1** : tu apprends.",
+      "image_concept": "A wall calendar with the number 1 circled boldly on one day. Beside the calendar a stick figure with raised index finger as if first contact"
     },
     {
       "id": 67,
@@ -622,8 +709,9 @@
       "text": "Jour 3 : tu commences à oublier. Et tu révises.",
       "image_prompt": "Pile of sand leaning and about to collapse, stick figure pushes it back upright",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A pile of sand leaning heavily to one side about to collapse. A stick figure crouches beside the pile with both hands firmly pressed against it pushing it back upright. Two small arrows drawn at the hands showing the push direction. Catching forgetfulness before it happens. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Pile of sand leaning heavily about to collapse, stick figure crouched beside pushing it back upright with both hands, two small arrows showing push, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. The same calendar with the number 3 circled. Beside it a small forgetting curve graph in miniature dropping. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Pile of sand leaning heavily about to collapse, stick figure crouched beside pushing it back upright with both hands, two small arrows showing push, black ink on white",
+      "image_concept": "The same calendar with the number 3 circled. Beside it a small forgetting curve graph in miniature dropping"
     },
     {
       "id": 68,
@@ -631,8 +719,10 @@
       "text": "Jour 7 : ça revient plus facilement. Tu solidifies.",
       "image_prompt": "Same curve, second dip caught again, the curve stays higher this time",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. The memory curve dips again at day 7 but less steeply than before. The stick figure pushes it back up again. This time the curve bounces back higher and faster. The memory is getting more resilient. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same curve, second dip caught again, the curve stays higher this time, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. The calendar with the number 7 circled. The forgetting curve graph beside it is now flatter, less steep. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Same curve, second dip caught again, the curve stays higher this time, black ink on white",
+      "text_display": "Jour 7 : ça revient **plus facilement**. Tu solidifies.",
+      "image_concept": "The calendar with the number 7 circled. The forgetting curve graph beside it is now flatter, less steep"
     },
     {
       "id": 69,
@@ -640,8 +730,9 @@
       "text": "Les meilleurs cuisiniers organisent leur plan de travail avant de cuisiner.",
       "image_prompt": "A chef stick figure with an organized prep station, everything in its place",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure in a simple chef hat stands at a rectangle counter. On the counter ingredients are neatly grouped into four areas. Each area is a chunk. The chef works efficiently because everything is organized and chunked. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A chef stick figure with an organized prep station, everything in its place, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple kitchen counter with four small cooking ingredients arranged neatly in a row. A chef's hat floats above suggesting organization. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A chef stick figure with an organized prep station, everything in its place, black ink on white",
+      "image_concept": "A simple kitchen counter with four small cooking ingredients arranged neatly in a row. A chef's hat floats above suggesting organization"
     },
     {
       "id": 70,
@@ -649,8 +740,10 @@
       "text": "Les meilleurs développeurs organisent leur code en modules.",
       "image_prompt": "A code structure with organized blocks and modules, clean architecture",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple diagram showing four rectangle module blocks connected by clean lines. Each module contains smaller organized elements inside. Clean structured architecture. The same chunking principle in code. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A code structure with organized blocks and modules, clean architecture, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small computer monitor with three code blocks drawn as nested rectangles inside, each containing simple horizontal line marks. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A code structure with organized blocks and modules, clean architecture, black ink on white",
+      "text_display": "Les meilleurs développeurs organisent leur code **en modules**.",
+      "image_concept": "A small computer monitor with three code blocks drawn as nested rectangles inside, each containing simple horizontal line marks"
     },
     {
       "id": 71,
@@ -658,8 +751,10 @@
       "text": "Jour 21 : c'est presque permanent.",
       "image_prompt": "The curve now nearly flat, barely dipping, memory solidified",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. The memory curve at day 21 barely dips at all. It stays nearly flat close to 100 percent. The stick figure barely needs to push. The memory is almost permanent now. Solid and stable. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The curve now nearly flat, barely dipping, memory solidified, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. The calendar with the number 21 circled. The forgetting curve is now nearly horizontal, only a tiny dip visible. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "The curve now nearly flat, barely dipping, memory solidified, black ink on white",
+      "text_display": "Jour 21 : c'est **presque permanent**.",
+      "image_concept": "The calendar with the number 21 circled. The forgetting curve is now nearly horizontal, only a tiny dip visible"
     },
     {
       "id": 72,
@@ -667,8 +762,9 @@
       "text": "Chaque rappel au moment où tu commences à oublier cimente le souvenir.",
       "image_prompt": "A brick wall being built: each recall session adds another layer of bricks, getting stronger",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A wall being built from left to right. Each brick layer represents a recall session. The wall gets taller and more solid with each layer. The bricks at the bottom are now firmly cemented. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brick wall being built: each recall session adds another layer of bricks, getting stronger, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brick wall being slowly built. Each brick represents a recall moment, with the topmost brick being placed by a small hand from above. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brick wall being built: each recall session adds another layer of bricks, getting stronger, black ink on white",
+      "image_concept": "A brick wall being slowly built. Each brick represents a recall moment, with the topmost brick being placed by a small hand from above"
     },
     {
       "id": 73,
@@ -676,8 +772,10 @@
       "text": "C'est comme vacciner ta mémoire contre l'oubli.",
       "image_prompt": "A brain getting a small injection that makes it stronger, immunity against forgetting",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with a small syringe shape injecting from the right. After the injection the brain has a small shield icon appear. Immunized against forgetting. Each spaced recall is a booster shot. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain getting a small injection that makes it stronger, immunity against forgetting, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small medical vial labeled with a blank tag and a syringe positioned next to a brain shape. A short arrow suggests the syringe injecting into the brain. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain getting a small injection that makes it stronger, immunity against forgetting, black ink on white",
+      "text_display": "C'est comme **vacciner** ta mémoire contre l'oubli.",
+      "image_concept": "A small medical vial labeled with a blank tag and a syringe positioned next to a brain shape. A short arrow suggests the syringe injecting into the brain"
     },
     {
       "id": 74,
@@ -685,8 +783,9 @@
       "text": "Des applis comme Anki font ça automatiquement.",
       "image_prompt": "A phone screen showing a flashcard app with algorithm-scheduled cards",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle phone screen showing a simple card with a question mark. Below the card a simple calendar strip with marked review dates calculated automatically. The algorithm schedules the perfect review time. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A phone screen showing a flashcard app with algorithm-scheduled cards, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple smartphone held in one hand, the screen showing a small grid of flashcards arranged in rows. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A phone screen showing a flashcard app with algorithm-scheduled cards, black ink on white",
+      "image_concept": "A simple smartphone held in one hand, the screen showing a small grid of flashcards arranged in rows"
     },
     {
       "id": 75,
@@ -694,8 +793,10 @@
       "text": "Tu crées des cartes.",
       "image_prompt": "A hand writing a question on the front of a card and the answer on the back",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle card. On the left the front side shows a hand writing a question mark. On the right the back side shows a hand writing a checkmark answer. Simple two-sided flashcard creation. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A hand writing a question on the front of a card and the answer on the back, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stack of small index cards drawn in perspective, each card showing a blank front. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A hand writing a question on the front of a card and the answer on the back, black ink on white",
+      "text_display": "Tu crées **des cartes**.",
+      "image_concept": "A stack of small index cards drawn in perspective, each card showing a blank front"
     },
     {
       "id": 76,
@@ -703,8 +804,10 @@
       "text": "L'algorithme te les montre pile quand tu vas les oublier.",
       "image_prompt": "A timeline with a card appearing at exactly the right moment before the memory fades",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal timeline with the memory curve declining. At the exact point where the curve is about to cross a threshold a quiz card pops up from below. Perfect timing. The algorithm knows when you need to review. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A timeline with a card appearing at exactly the right moment before the memory fades, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. An hourglass with sand in motion, set beside a small flashcard. A short arrow from the hourglass to the flashcard suggests timing. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A timeline with a card appearing at exactly the right moment before the memory fades, black ink on white",
+      "text_display": "L'algorithme te les montre **pile quand tu vas les oublier**.",
+      "image_concept": "An hourglass with sand in motion, set beside a small flashcard. A short arrow from the hourglass to the flashcard suggests timing"
     },
     {
       "id": 77,
@@ -712,8 +815,9 @@
       "text": "C'est un coach personnel pour ta mémoire.",
       "image_prompt": "A small trainer stick figure coaching a brain, pointing at scheduled review sessions",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A small stick figure wearing a whistle like a coach stands next to a brain. The coach points at a calendar schedule. The brain looks attentive and ready. Personal training for memory. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A small trainer stick figure coaching a brain, pointing at scheduled review sessions, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure jogging alongside a smaller stick figure that holds a small whistle, the larger figure looking ahead with determination. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A small trainer stick figure coaching a brain, pointing at scheduled review sessions, black ink on white",
+      "image_concept": "A stick figure jogging alongside a smaller stick figure that holds a small whistle, the larger figure looking ahead with determination"
     },
     {
       "id": 78,
@@ -721,9 +825,10 @@
       "text": "20 minutes par jour suffisent.",
       "image_prompt": "An hourglass showing 20 minutes, a stick figure casually reviewing cards, easy daily habit",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. An hourglass shape with sand halfway through representing 20 minutes. Next to it a stick figure casually sitting and flipping through quiz cards with a relaxed expression. A daily habit no more demanding than brushing teeth. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small clock face showing twenty minutes. Below it a stick figure seated calmly at a desk reading from a single open book. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "An hourglass showing 20 minutes, a stick figure casually reviewing cards, easy daily habit, black ink on white",
-      "text_display": "**20 minutes** par jour suffisent."
+      "text_display": "**20 minutes** par jour suffisent.",
+      "image_concept": "A small clock face showing twenty minutes. Below it a stick figure seated calmly at a desk reading from a single open book"
     },
     {
       "id": 79,
@@ -731,9 +836,10 @@
       "text": "Et tu retiens 90% au lieu de 10%.",
       "image_prompt": "Two bars: without spaced repetition 10 percent, with spaced repetition 90 percent, dramatic",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two vertical bars. Left bar tiny at about 10 percent height with a cross mark. Right bar tall at about 90 percent height with a bold checkmark. The difference between no technique and spaced repetition. Life-changing improvement. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A two-bar graph: a tall bar labeled with a small dot and a tiny bar labeled with a single dot, the tall one nine times the height of the tiny one. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Two bars: without spaced repetition 10 percent, with spaced repetition 90 percent, dramatic, black ink on white",
-      "text_display": "Et tu retiens **90% au** lieu de 10%."
+      "text_display": "Et tu retiens **90%** au lieu de 10%.",
+      "image_concept": "A two-bar graph: a tall bar labeled with a small dot and a tiny bar labeled with a single dot, the tall one nine times the height of the tiny one"
     },
     {
       "id": 80,
@@ -741,8 +847,9 @@
       "text": "Technique numéro trois : le chunking.",
       "image_prompt": "Bold number 3 next to four grouped squares",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle with number 3. On the right four small square shapes grouped tightly together as one unit. Chunking: grouping information. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bold number 3 next to four grouped squares, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large numeral 3 inside a circle, with a small ribbon banner curving below. To the right a small filled square indicating this is the third of four. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold number 3 next to four grouped squares, black ink on white",
+      "image_concept": "A large numeral 3 inside a circle, with a small ribbon banner curving below. To the right a small filled square indicating this is the third of four"
     },
     {
       "id": 81,
@@ -750,8 +857,9 @@
       "text": "Ta mémoire de travail peut retenir 4 éléments.",
       "image_prompt": "A brain juggling exactly 4 balls, managing fine",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with small stick arms juggling exactly four circle balls. The balls are in a stable pattern. The brain manages with a calm expression. Four is the limit and it handles it. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain juggling exactly 4 balls, managing fine, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small brain shape with four small numbered squares visible inside, arranged in a horizontal row. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain juggling exactly 4 balls, managing fine, black ink on white",
+      "image_concept": "A small brain shape with four small numbered squares visible inside, arranged in a horizontal row"
     },
     {
       "id": 82,
@@ -759,8 +867,10 @@
       "text": "Pas 7 comme on croyait. Pas 10. Quatre.",
       "image_prompt": "The number 7 crossed out, the number 4 bold and circled",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. The number 7 with a bold X through it. Next to it the number 4 in a bold circle with emphasis lines. The old belief was wrong. Four is the real limit. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The number 7 crossed out, the number 4 bold and circled, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three small brain shapes side by side: the first labeled 7 with a question mark, the second labeled 10 with an X, the third labeled 4 with a checkmark. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "The number 7 crossed out, the number 4 bold and circled, black ink on white",
+      "text_display": "Pas 7 comme on croyait. Pas 10. **Quatre**.",
+      "image_concept": "Three small brain shapes side by side: the first labeled 7 with a question mark, the second labeled 10 with an X, the third labeled 4 with a checkmark"
     },
     {
       "id": 83,
@@ -768,8 +878,10 @@
       "text": "Si t'essaies d'en retenir plus, tout s'effondre.",
       "image_prompt": "A brain trying to juggle 8 balls, all falling and crashing, overwhelmed",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain with stick arms trying to juggle eight circle balls. The balls scatter and fall in all directions. The brain has panicked X eyes. Everything crashes when you exceed the limit. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain trying to juggle 8 balls, all falling and crashing, overwhelmed, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A tall stack of books toppling over, the books mid-fall in disarray. A small ground-line catches them. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain trying to juggle 8 balls, all falling and crashing, overwhelmed, black ink on white",
+      "text_display": "Si t'essaies d'en retenir plus, **tout s'effondre**.",
+      "image_concept": "A tall stack of books toppling over, the books mid-fall in disarray. A small ground-line catches them"
     },
     {
       "id": 84,
@@ -777,8 +889,9 @@
       "text": "Mais tu peux tricher.",
       "image_prompt": "A stick figure with a sly clever smile, one finger raised, a secret trick",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head. A sly clever half-smile. One finger raised as if revealing a secret. The other hand behind the back. There is a trick to beat the limit. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure with a sly clever smile, one finger raised, a secret trick, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with one finger raised cleverly to the side of the head, a sly upturned smile drawn on the face. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure with a sly clever smile, one finger raised, a secret trick, black ink on white",
+      "image_concept": "A stick figure with one finger raised cleverly to the side of the head, a sly upturned smile drawn on the face"
     },
     {
       "id": 85,
@@ -786,8 +899,10 @@
       "text": "En regroupant les infos en blocs.",
       "image_prompt": "Ten scattered circles reorganized into three neat groups of three plus one",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Left side: ten small circles scattered randomly looking chaotic. Right side: the same ten circles organized into three neat groups of three with lines around each group plus one remaining. An arrow shows the transformation from chaos to order. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Ten scattered circles reorganized into three neat groups of three plus one, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Four small cubes arranged in a single larger group with a dashed bordering line around the whole group. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Ten scattered circles reorganized into three neat groups of three plus one, black ink on white",
+      "text_display": "En regroupant les infos **en blocs**.",
+      "image_concept": "Four small cubes arranged in a single larger group with a dashed bordering line around the whole group"
     },
     {
       "id": 86,
@@ -795,8 +910,9 @@
       "text": "Commence ce soir. Choisis 5 infos que tu veux retenir.",
       "image_prompt": "Stick figure with arms outstretched, five distinct shapes floating in an arc around",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing centered with both arms outstretched open. Around the figure in an arc five distinct simple small shapes float: a star, a circle, a triangle, a square, and a heart. The figure intently chooses each one. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Stick figure standing with both arms outstretched, five distinct simple shapes floating in an arc around — star, circle, triangle, square, heart, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small evening scene with a moon outside a window. Inside on a desk five small flashcards are arranged in a fan. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure standing with both arms outstretched, five distinct simple shapes floating in an arc around — star, circle, triangle, square, heart, black ink on white",
+      "image_concept": "A small evening scene with a moon outside a window. Inside on a desk five small flashcards are arranged in a fan"
     },
     {
       "id": 87,
@@ -804,8 +920,10 @@
       "text": "Construis ton premier palais. Et tu seras accro.",
       "image_prompt": "A stick figure admiring their completed memory palace, proud and excited expression",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands back and admires a complete house memory palace. Each room glows with its stored memory. The figure has a proud excited expression with arms slightly spread. Achievement and excitement. The addiction begins. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure admiring their completed memory palace, proud and excited expression, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A tall ancient palace with three vertical columns and an arched doorway. A stick figure stands at the entrance looking up at the structure. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure admiring their completed memory palace, proud and excited expression, black ink on white",
+      "text_display": "Construis ton premier palais. Et **tu seras accro**.",
+      "image_concept": "A tall ancient palace with three vertical columns and an arched doorway. A stick figure stands at the entrance looking up at the structure"
     },
     {
       "id": 88,
@@ -813,8 +931,9 @@
       "text": "Et rappelle-toi : ce que tu viens d'apprendre dans cette vidéo va commencer à s'effacer.",
       "image_prompt": "The declining curve starting again, but now the viewer has the tools to fight it",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. The declining memory curve starting to drop. But at the bottom a stick figure stands ready with the four tool icons. This time the viewer is armed. A bold stop hand gesture blocks the decline. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The declining curve starting again, but now the viewer has the tools to fight it, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. An hourglass turned on its side, time stopped. Beside it a forgetting curve graph mid-descent. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "The declining curve starting again, but now the viewer has the tools to fight it, black ink on white",
+      "image_concept": "An hourglass turned on its side, time stopped. Beside it a forgetting curve graph mid-descent"
     },
     {
       "id": 89,
@@ -822,8 +941,10 @@
       "text": "Sauf si tu l'appliques. Ce soir.",
       "image_prompt": "A stick figure standing up from watching, ready to act, bold determination, tonight",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands up from a chair in front of a screen. The figure faces forward with determined posture. A bold forward arrow. A moon icon indicating tonight. The theory becomes practice now. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure standing up from watching, ready to act, bold determination, tonight, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure pointing at a wall calendar with one fingertip touching today's date, mouth open in announcement. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure standing up from watching, ready to act, bold determination, tonight, black ink on white",
+      "text_display": "Sauf si tu l'appliques. **Ce soir**.",
+      "image_concept": "A stick figure pointing at a wall calendar with one fingertip touching today's date, mouth open in announcement"
     },
     {
       "id": 90,
@@ -831,8 +952,10 @@
       "text": "Chaque bloc ne compte que pour un seul élément.",
       "image_prompt": "A brain holding 4 groups, each group containing multiple items, total capacity multiplied",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain with stick arms holds four rectangle group blocks. Inside each block three to four small circles are packed. The brain holds four blocks but each contains multiple items. Total capacity multiplied. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain holding 4 groups, each group containing multiple items, total capacity multiplied, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A single block standing on its own, no count marker visible. Around the block four smaller dots collected inside indicating the elements grouped into one. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain holding 4 groups, each group containing multiple items, total capacity multiplied, black ink on white",
+      "text_display": "Chaque bloc ne compte que **pour un seul élément**.",
+      "image_concept": "A single block standing on its own, no count marker visible. Around the block four smaller dots collected inside indicating the elements grouped into one"
     },
     {
       "id": 91,
@@ -840,9 +963,9 @@
       "text": "Un numéro de téléphone à 10 chiffres, c'est impossible.",
       "image_prompt": "Ten individual digit circles scattered, impossible to remember",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Ten small individual circles spread randomly across the frame. Each circle contains a single digit number. They are scattered and disorganized. Impossible to hold all ten individually. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. Ten small digits drawn in a long row, all bunched together with no separators. Above the row a confused stick figure looks at them. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Ten individual digit circles scattered, impossible to remember, black ink on white",
-      "text_display": "Un numéro de téléphone à 10 chiffres, c'est **impossible**."
+      "image_concept": "Ten small digits drawn in a long row, all bunched together with no separators. Above the row a confused stick figure looks at them"
     },
     {
       "id": 92,
@@ -850,8 +973,10 @@
       "text": "Mais en 5 paires, c'est facile.",
       "image_prompt": "Same 10 digits now grouped into 5 neat pairs with separators, easy to read",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Same ten circles now organized into five pairs. Each pair is grouped together with a small dash between pairs. Five groups instead of ten individuals. Clear organized readable. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Same 10 digits now grouped into 5 neat pairs with separators, easy to read, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. The same ten digits but separated into five clear pairs with small gaps between each pair. The confused stick figure now smiles. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Same 10 digits now grouped into 5 neat pairs with separators, easy to read, black ink on white",
+      "text_display": "Mais en 5 paires, **c'est facile**.",
+      "image_concept": "The same ten digits but separated into five clear pairs with small gaps between each pair. The confused stick figure now smiles"
     },
     {
       "id": 93,
@@ -859,8 +984,9 @@
       "text": "C'est pour ça que les numéros de téléphone sont découpés comme ça.",
       "image_prompt": "Phone in center with screen showing three groups of dots separated by dashes",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangular phone shape centered in the frame seen face-on. On the phone screen: three separate groups of two small dots each, with short horizontal dash lines between the groups forming a dot-dot dash dot-dot dash dot-dot visual pattern. Chunking pattern. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Rectangular phone seen face-on, screen shows three groups of two dots each separated by short dashes, chunking pattern, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple telephone handset receiver shape with a single dial pattern indicating grouped numbers. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Rectangular phone seen face-on, screen shows three groups of two dots each separated by short dashes, chunking pattern, black ink on white",
+      "image_concept": "A simple telephone handset receiver shape with a single dial pattern indicating grouped numbers"
     },
     {
       "id": 94,
@@ -868,8 +994,10 @@
       "text": "Fais pareil avec tout ce que tu apprends.",
       "image_prompt": "A stick figure organizing scattered notes into neat categories and groups",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure at a desk. On the left scattered rectangle note shapes in disarray. On the right the same notes organized into four neat stack groups with bold bracket lines around each group. The figure sorts from chaos to order. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure organizing scattered notes into neat categories and groups, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A blank notebook with four small grouped paragraph marks drawn on the visible page, each cluster boxed lightly. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure organizing scattered notes into neat categories and groups, black ink on white",
+      "text_display": "Fais pareil avec **tout ce que tu apprends**.",
+      "image_concept": "A blank notebook with four small grouped paragraph marks drawn on the visible page, each cluster boxed lightly"
     },
     {
       "id": 95,
@@ -877,8 +1005,10 @@
       "text": "Un joueur d'échecs ne voit pas 32 pièces individuelles.",
       "image_prompt": "Chessboard grid with several pieces, three large dashed circles grouping pieces",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangular chessboard grid shown from above with several simple piece silhouettes placed on some squares. Drawn on top three large dashed-line circles each loosely grouping three or four pieces together into strategic clusters. Vision of patterns not individuals. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Chessboard grid from above with several simple piece silhouettes, three large dashed circles on top each grouping three or four pieces into clusters, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A chessboard viewed from above with eight by eight squares. Pieces are not drawn individually but as a few clustered shapes. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Chessboard grid from above with several simple piece silhouettes, three large dashed circles on top each grouping three or four pieces into clusters, black ink on white",
+      "text_display": "Un joueur d'échecs **ne voit pas** 32 pièces individuelles.",
+      "image_concept": "A chessboard viewed from above with eight by eight squares. Pieces are not drawn individually but as a few clustered shapes"
     },
     {
       "id": 96,
@@ -886,8 +1016,10 @@
       "text": "Il voit 5 ou 6 patterns. C'est ça le chunking.",
       "image_prompt": "The chess patterns highlighted as simple grouped shapes, expert vision",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Five bold circle outlines on a grid each containing a group of small piece shapes. Each circle is a chunk. The expert sees five manageable units instead of thirty-two overwhelming pieces. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The chess patterns highlighted as simple grouped shapes, expert vision, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small brain shape with five flat geometric pattern shapes overlaid on top, suggesting recognition of structure. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "The chess patterns highlighted as simple grouped shapes, expert vision, black ink on white",
+      "text_display": "Il voit **5 ou 6 patterns**. C'est ça le chunking.",
+      "image_concept": "A small brain shape with five flat geometric pattern shapes overlaid on top, suggesting recognition of structure"
     },
     {
       "id": 97,
@@ -895,8 +1027,9 @@
       "text": "Regroupe. Catégorise. Structure.",
       "image_prompt": "Triangular pyramid with scattered shapes at base, grouped in middle, structured at top",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large triangular pyramid outline. At the base six scattered small shapes. In the middle row the shapes are grouped into two small piles. At the top of the pyramid a single organized tidy structure of the shapes. A vertical arrow on the left side of the pyramid points upward showing progression. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Triangular pyramid with six scattered shapes at base, grouped into two piles in middle, a single organized structure at top, upward arrow on left side, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three small icons arranged in a row: a folder, a stack of categorized cards, and a labeled box. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Triangular pyramid with six scattered shapes at base, grouped into two piles in middle, a single organized structure at top, upward arrow on left side, black ink on white",
+      "image_concept": "Three small icons arranged in a row: a folder, a stack of categorized cards, and a labeled box"
     },
     {
       "id": 98,
@@ -904,8 +1037,10 @@
       "text": "Ton cerveau retient les structures, pas les détails isolés.",
       "image_prompt": "A brain easily holding a simple tree structure versus struggling with random scattered dots",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two scenes. Left: a brain calmly holding a simple tree structure shape with a relaxed expression. Right: same brain struggling with many random scattered dots with stressed expression. Structure wins. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain easily holding a simple tree structure versus struggling with random scattered dots, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple architectural blueprint shape with three rooms outlined, no figures inside. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain easily holding a simple tree structure versus struggling with random scattered dots, black ink on white",
+      "text_display": "Ton cerveau retient **les structures**, pas les détails isolés.",
+      "image_concept": "A simple architectural blueprint shape with three rooms outlined, no figures inside"
     },
     {
       "id": 99,
@@ -913,8 +1048,9 @@
       "text": "Technique numéro quatre : le palais de la mémoire.",
       "image_prompt": "Bold number 4 next to a simple house with rooms visible inside",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold circle with number 4. On the right a simple house outline with a triangle roof. Inside the house four rectangle rooms are visible through a cutaway view. Each room can store a memory. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bold number 4 next to a simple house with rooms visible inside, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large numeral 4 inside a circle, with a small ribbon banner curving below. To the right a small filled square indicating this is the fourth of four. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold number 4 next to a simple house with rooms visible inside, black ink on white",
+      "image_concept": "A large numeral 4 inside a circle, with a small ribbon banner curving below. To the right a small filled square indicating this is the fourth of four"
     },
     {
       "id": 100,
@@ -922,8 +1058,10 @@
       "text": "C'est la technique des champions du monde de mémorisation.",
       "image_prompt": "A podium with a trophy, a brain wearing a crown, champion status",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple podium with a trophy cup on the first place position. Next to the trophy a brain outline wearing a small crown shape. Champion of memory. Small radiating emphasis lines. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A podium with a trophy, a brain wearing a crown, champion status, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A tall ancient temple with multiple columns and a triangular pediment, viewed from the front. A small bold crown sits above the temple. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A podium with a trophy, a brain wearing a crown, champion status, black ink on white",
+      "text_display": "C'est la technique des **champions du monde** de mémorisation.",
+      "image_concept": "A tall ancient temple with multiple columns and a triangular pediment, viewed from the front. A small bold crown sits above the temple"
     },
     {
       "id": 101,
@@ -931,9 +1069,10 @@
       "text": "Elle a 2500 ans.",
       "image_prompt": "An ancient Greek column next to the house memory palace, timeless technique",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a simple Greek column shape with a decorative top. On the right the house memory palace. Between them a dotted line connecting ancient to modern. 2500 years old and still the best. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple Roman bust on a pedestal with laurel leaves around its head, eyes closed in thought. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "An ancient Greek column next to the house memory palace, timeless technique, black ink on white",
-      "text_display": "Elle a **2500 ans**."
+      "text_display": "Elle a **2500 ans**.",
+      "image_concept": "A simple Roman bust on a pedestal with laurel leaves around its head, eyes closed in thought"
     },
     {
       "id": 102,
@@ -941,8 +1080,9 @@
       "text": "Le principe : tu choisis un lieu que tu connais par coeur.",
       "image_prompt": "A stick figure standing in front of their own house, familiar and comfortable",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands in front of a simple house outline. The figure looks comfortable and at ease with a calm smile. This is a place they know intimately. Every room every corner. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure standing in front of their own house, familiar and comfortable, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple house drawn in 2D from outside with a door, a window, and a triangular roof. A stick figure stands at the door looking at the house. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure standing in front of their own house, familiar and comfortable, black ink on white",
+      "image_concept": "A simple house drawn in 2D from outside with a door, a window, and a triangular roof. A stick figure stands at the door looking at the house"
     },
     {
       "id": 103,
@@ -950,8 +1090,10 @@
       "text": "Ta maison. Ton école. Ton trajet quotidien.",
       "image_prompt": "Three location options: house, school building, walking path with landmarks",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three simple location icons in a row. Left: a house with triangle roof. Center: a rectangle school building with flag. Right: a winding path with landmark shapes along it. Any familiar place works. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Three location options: house, school building, walking path with landmarks, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three small icons stacked vertically: a house outline, a school building with a flag, and a small footprint trail. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Three location options: house, school building, walking path with landmarks, black ink on white",
+      "text_display": "**Ta maison**. Ton école. Ton trajet quotidien.",
+      "image_concept": "Three small icons stacked vertically: a house outline, a school building with a flag, and a small footprint trail"
     },
     {
       "id": 104,
@@ -959,8 +1101,10 @@
       "text": "Et tu places chaque info que tu veux retenir dans une pièce.",
       "image_prompt": "A cutaway house with different rooms, each containing one distinct object representing a memory",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A house cutaway showing four rooms. Each room contains one simple distinct object: a star shape in the kitchen, a book shape in the living room, a key shape in the bedroom, a trophy in the hallway. One memory per room. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A cutaway house with different rooms, each containing one distinct object representing a memory, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple house viewed in cutaway showing three rooms. In each room a different abstract symbol is placed. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A cutaway house with different rooms, each containing one distinct object representing a memory, black ink on white",
+      "text_display": "Et tu places chaque info que tu veux retenir **dans une pièce**.",
+      "image_concept": "A simple house viewed in cutaway showing three rooms. In each room a different abstract symbol is placed"
     },
     {
       "id": 105,
@@ -968,8 +1112,9 @@
       "text": "Plus l'image est bizarre, mieux tu retiens.",
       "image_prompt": "A room with a giant elephant dancing on the table, absurd and unforgettable",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple room with a rectangle table in the center. On the table a giant four-legged elephant shape dances with motion lines around its legs. The elephant is comically large for the small room. Absurd and impossible to forget. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A room with a giant elephant dancing on the table, absurd and unforgettable, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple drawing of a curious, oversized object: a giant teapot wearing a hat in the middle of a small room. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A room with a giant elephant dancing on the table, absurd and unforgettable, black ink on white",
+      "image_concept": "A simple drawing of a curious, oversized object: a giant teapot wearing a hat in the middle of a small room"
     },
     {
       "id": 106,
@@ -977,8 +1122,10 @@
       "text": "Ton cerveau est câblé pour l'inhabituel.",
       "image_prompt": "A brain with radar dishes that perk up at weird things but ignore normal things",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain with small antenna shapes. On the left a normal boring rectangle passes by and the antenna stays flat. On the right a bizarre star-elephant shape passes and the antenna perks up alert with exclamation lines. The brain notices the unusual. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with radar dishes that perk up at weird things but ignore normal things, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure walking in profile with one eyebrow raised in surprise, looking at something unusual ahead. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain with radar dishes that perk up at weird things but ignore normal things, black ink on white",
+      "text_display": "Ton cerveau est **câblé pour l'inhabituel**.",
+      "image_concept": "A stick figure walking in profile with one eyebrow raised in surprise, looking at something unusual ahead"
     },
     {
       "id": 107,
@@ -986,8 +1133,9 @@
       "text": "L'émotionnel.",
       "image_prompt": "A brain reacting strongly to a heart shape, forming instant strong connections",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with a heart shape approaching from the right. The brain reacts with wide eyes and instant bold connection lines forming inside. Emotional content creates strong memories automatically. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain reacting strongly to a heart shape, forming instant strong connections, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small heart shape in the center, slightly tilted, with motion lines suggesting beating. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain reacting strongly to a heart shape, forming instant strong connections, black ink on white",
+      "image_concept": "A small heart shape in the center, slightly tilted, with motion lines suggesting beating"
     },
     {
       "id": 108,
@@ -995,8 +1143,10 @@
       "text": "Et le spatial.",
       "image_prompt": "A brain inside a 3D room outline, mapping memories to physical locations, GPS for knowledge",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline sitting inside a simple 3D room shape with corner lines showing depth. The brain has small dot markers at different room locations like a GPS map. Spatial memory is powerful and ancient. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain inside a 3D room outline, mapping memories to physical locations, GPS for knowledge, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small floor plan rectangle outline with three small dots placed at distinct positions inside, suggesting spatial anchors. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain inside a 3D room outline, mapping memories to physical locations, GPS for knowledge, black ink on white",
+      "text_display": "Et le **spatial**.",
+      "image_concept": "A small floor plan rectangle outline with three small dots placed at distinct positions inside, suggesting spatial anchors"
     },
     {
       "id": 109,
@@ -1004,9 +1154,10 @@
       "text": "Le palais de la mémoire active les trois en même temps.",
       "image_prompt": "Three icons merging into one: bizarre star, heart, room outline, triple power",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Three shapes converging toward the center: a bizarre star shape from the left, a heart shape from above, a room outline from the right. They merge into one combined powerful icon in the center with bold radiating lines. Triple activation. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing in the middle of a simple room, all three small dot anchors visible around the figure. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Three icons merging into one: bizarre star, heart, room outline, triple power, black ink on white",
-      "text_display": "Le palais de la mémoire **active** les trois en même temps."
+      "text_display": "Le palais de la mémoire **active les trois** en même temps.",
+      "image_concept": "A stick figure standing in the middle of a simple room, all three small dot anchors visible around the figure"
     },
     {
       "id": 110,
@@ -1014,8 +1165,9 @@
       "text": "Tu marches mentalement dans ta maison.",
       "image_prompt": "A stick figure walking through rooms in sequence, dotted path connecting rooms",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure walks through a sequence of simple rooms from left to right connected by a dotted path. The figure moves through kitchen to living room to bedroom to bathroom. A mental walk through familiar spaces. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure walking through rooms in sequence, dotted path connecting rooms, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure walking from left to right inside a house cross-section, passing through three rooms. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure walking through rooms in sequence, dotted path connecting rooms, black ink on white",
+      "image_concept": "A stick figure walking from left to right inside a house cross-section, passing through three rooms"
     },
     {
       "id": 111,
@@ -1023,8 +1175,10 @@
       "text": "Entrée : un éléphant rose qui danse.",
       "image_prompt": "First room of the palace with the dancing elephant, vivid and absurd",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple doorway rectangle. Inside the entrance a large elephant shape dances on its hind legs with motion lines. The scene is vivid and absurd. First stop on the memory walk. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "First room of the palace with the dancing elephant, vivid and absurd, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. An entrance door of a house, with a small pink elephant drawn dancing on its hind legs just outside. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "First room of the palace with the dancing elephant, vivid and absurd, black ink on white",
+      "text_display": "Entrée : un **éléphant rose** qui danse.",
+      "image_concept": "An entrance door of a house, with a small pink elephant drawn dancing on its hind legs just outside"
     },
     {
       "id": 112,
@@ -1032,9 +1186,10 @@
       "text": "Salon : un gâteau géant qui explose.",
       "image_prompt": "Second room with an enormous exploding cake, frosting everywhere",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple room outline. In the center a massive multi-layer cake shape. The cake explodes with frosting chunks flying in all directions. Small burst lines everywhere. Absurd dramatic unforgettable. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A living room sofa with a giant birthday cake on it, the cake exploding with little curved shape marks of motion. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Second room with an enormous exploding cake, frosting everywhere, black ink on white",
-      "text_display": "Salon : un gâteau géant qui **explose**."
+      "text_display": "Salon : un gâteau géant qui **explose**.",
+      "image_concept": "A living room sofa with a giant birthday cake on it, the cake exploding with little curved shape marks of motion"
     },
     {
       "id": 113,
@@ -1042,8 +1197,10 @@
       "text": "Cuisine : un poisson qui joue du piano.",
       "image_prompt": "Third room with a fish playing a piano, completely bizarre",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A simple room outline. A fish shape sits at a rectangle piano shape pressing keys with its fins. Small music note shapes float above. Completely bizarre impossible and therefore unforgettable. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Third room with a fish playing a piano, completely bizarre, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A kitchen counter with a fish sitting at a small upright piano playing keys. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Third room with a fish playing a piano, completely bizarre, black ink on white",
+      "text_display": "Cuisine : un poisson qui **joue du piano**.",
+      "image_concept": "A kitchen counter with a fish sitting at a small upright piano playing keys"
     },
     {
       "id": 114,
@@ -1051,8 +1208,9 @@
       "text": "Chaque pièce, une info. Chaque image, un ancrage.",
       "image_prompt": "The house with all rooms visible, each containing its absurd scene, complete palace",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. The full house cutaway showing all rooms each with its distinct bizarre scene. The elephant in the entrance. The exploding cake in the salon. The piano fish in the kitchen. A complete memory palace. Every room anchors one memory. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The house with all rooms visible, each containing its absurd scene, complete palace, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A cross-section house with three rooms, each room containing a single distinctive small icon (a star, a triangle, a square). Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "The house with all rooms visible, each containing its absurd scene, complete palace, black ink on white",
+      "image_concept": "A cross-section house with three rooms, each room containing a single distinctive small icon (a star, a triangle, a square)"
     },
     {
       "id": 115,
@@ -1060,9 +1218,10 @@
       "text": "Des champions retiennent 52 cartes en moins de 30 secondes.",
       "image_prompt": "Stick figure holding fanned deck of cards, speed motion lines to a brain circle at head",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing and holding a fanned-out deck of rectangular card shapes in one outstretched hand. From the cards toward the figure's head several bold straight motion speed lines are drawn. At the figure's head a large circular brain shape is outlined. Rapid absorption. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A pile of fifty-two playing cards drawn as a stylized fan. A stopwatch hovers above with the hand near thirty seconds. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Stick figure holding a fanned deck of rectangular cards in one outstretched hand, bold motion speed lines from cards to a large brain circle at the head, black ink on white",
-      "text_display": "Des champions retiennent 52 cartes en moins de **30 secondes**."
+      "text_display": "Des champions retiennent **52 cartes** en moins de 30 secondes.",
+      "image_concept": "A pile of fifty-two playing cards drawn as a stylized fan. A stopwatch hovers above with the hand near thirty seconds"
     },
     {
       "id": 116,
@@ -1070,8 +1229,10 @@
       "text": "Avec un cerveau normal.",
       "image_prompt": "A normal brain with a checkmark, no special powers, just technique",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A plain normal brain outline in the center with a bold checkmark next to it. No special features no superpowers. A completely normal brain. The technique makes the difference not talent. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A normal brain with a checkmark, no special powers, just technique, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple human brain shape with the word normal as a blank ribbon below. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A normal brain with a checkmark, no special powers, just technique, black ink on white",
+      "text_display": "Avec un cerveau **normal**.",
+      "image_concept": "A simple human brain shape with the word normal as a blank ribbon below"
     },
     {
       "id": 117,
@@ -1079,8 +1240,9 @@
       "text": "C'est la méthode qui fait la différence. Pas le talent.",
       "image_prompt": "Two brains identical, one using the palace method succeeds, one without fails",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Two identical brain outlines side by side. The left brain has a small house icon above it and a bold checkmark: success. The right brain has nothing above and an X: failure. Same brains different methods. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Two brains identical, one using the palace method succeeds, one without fails, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A pedestal with two small ribbon shapes side by side: one labeled with a blank star, the other blank. A small arrow points from the blank to the star. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two brains identical, one using the palace method succeeds, one without fails, black ink on white",
+      "image_concept": "A pedestal with two small ribbon shapes side by side: one labeled with a blank star, the other blank. A small arrow points from the blank to the star"
     },
     {
       "id": 118,
@@ -1088,8 +1250,10 @@
       "text": "Et toi aussi, tu peux l'apprendre.",
       "image_prompt": "A stick figure building their own memory palace, placing the first memory, beginning the journey",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing at the entrance of a simple house. One hand places a small object shape into the first room. The journey begins. A path stretches ahead through more empty rooms waiting to be filled. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A stick figure building their own memory palace, placing the first memory, beginning the journey, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with arms raised in triumph, mouth open in a victorious smile. A small staircase rises behind the figure. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure building their own memory palace, placing the first memory, beginning the journey, black ink on white",
+      "text_display": "Et **toi aussi**, tu peux l'apprendre.",
+      "image_concept": "A stick figure with arms raised in triumph, mouth open in a victorious smile. A small staircase rises behind the figure"
     },
     {
       "id": 119,
@@ -1097,8 +1261,9 @@
       "text": "On récap.",
       "image_prompt": "Notebook opening to summary page",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A rectangle notebook in the center slightly open with cover lifted. Four horizontal lines with icons on the visible page. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Notebook opening to summary page, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small notepad lying open, with four short lines of text-marks drawn as horizontal dashes. A pencil rests on top. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Notebook opening to summary page, black ink on white",
+      "image_concept": "A small notepad lying open, with four short lines of text-marks drawn as horizontal dashes. A pencil rests on top"
     },
     {
       "id": 120,
@@ -1106,8 +1271,9 @@
       "text": "4 armes pour tout retenir.",
       "image_prompt": "Four tool icons glowing in a row",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Four simple icons in a row each with radiating glow lines: quiz card, spaced calendar, grouped blocks, house with rooms. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Four tool icons glowing in a row, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Four small swords or arrows arranged radially outward from a central brain shape, suggesting four weapons. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Four tool icons glowing in a row, black ink on white",
+      "image_concept": "Four small swords or arrows arranged radially outward from a central brain shape, suggesting four weapons"
     },
     {
       "id": 121,
@@ -1115,9 +1281,9 @@
       "text": "Un : l'active recall. Teste-toi au lieu de relire.",
       "image_prompt": "Number 1 and quiz card replacing book",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 1 in circle on left. On right a book with X replaced by quiz card with checkmark. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A flashcard held in one hand, blank front facing forward. A stick figure beside it points to the card with the other hand. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Number 1 and quiz card replacing book, black ink on white",
-      "text_display": "Un : l'**active** recall. Teste-toi au lieu de relire."
+      "image_concept": "A flashcard held in one hand, blank front facing forward. A stick figure beside it points to the card with the other hand"
     },
     {
       "id": 122,
@@ -1125,8 +1291,9 @@
       "text": "Deux : la répétition espacée. Jour 1, 3, 7, 21.",
       "image_prompt": "Large bold 2 on left, four dots arranged with progressively increasing spacing",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A large bold numeral 2 on the left side of the frame. To the right of the 2 four small filled dots arranged in a single horizontal line with progressively increasing spacing between each dot — very close very close, then close, then medium, then wide. Spaced repetition. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Large bold number 2 on left side, four filled dots arranged in a horizontal line to the right with progressively increasing spacing between each dot, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Four small calendar pages stacked, each with a different day number visible on its front. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Large bold number 2 on left side, four filled dots arranged in a horizontal line to the right with progressively increasing spacing between each dot, black ink on white",
+      "image_concept": "Four small calendar pages stacked, each with a different day number visible on its front"
     },
     {
       "id": 123,
@@ -1134,8 +1301,9 @@
       "text": "Trois : le chunking. Regroupe en blocs de 4.",
       "image_prompt": "Number 3 and grouped squares",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 3 in circle on left. On right four small squares grouped together as one unit. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 3 and grouped squares, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. Four small filled blocks stacked in a single column, surrounded by a dashed border. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Number 3 and grouped squares, black ink on white",
+      "image_concept": "Four small filled blocks stacked in a single column, surrounded by a dashed border"
     },
     {
       "id": 124,
@@ -1143,8 +1311,9 @@
       "text": "Quatre : le palais de la mémoire. Ancre tes souvenirs dans l'espace.",
       "image_prompt": "Number 4 and house with rooms containing objects",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Bold number 4 in circle on left. On right simple house cutaway with rooms each containing a distinct object. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Number 4 and house with rooms containing objects, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small palace shape silhouette with three windows lit from inside, and a stick figure beside it pointing up. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Number 4 and house with rooms containing objects, black ink on white",
+      "image_concept": "A small palace shape silhouette with three windows lit from inside, and a stick figure beside it pointing up"
     },
     {
       "id": 125,
@@ -1152,8 +1321,10 @@
       "text": "Ta mémoire est pas nulle.",
       "image_prompt": "A brain with checkmark, healthy and capable",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline with a bold checkmark next to it. The brain is healthy and perfectly capable. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A brain with checkmark, healthy and capable, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple human brain shape drawn whole and large in the center, neither marked nor crossed out. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain with checkmark, healthy and capable, black ink on white",
+      "text_display": "Ta mémoire **est pas nulle**.",
+      "image_concept": "A simple human brain shape drawn whole and large in the center, neither marked nor crossed out"
     },
     {
       "id": 126,
@@ -1161,8 +1332,10 @@
       "text": "Elle est juste mal utilisée.",
       "image_prompt": "The broken wrench being replaced by a proper toolkit",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a broken wrench with X. On the right a proper toolkit opening with four tools inside. Replace bad methods with good ones. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "The broken wrench being replaced by a proper toolkit, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small tool box open with one wrench taken out beside it, the wrench held loosely. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "The broken wrench being replaced by a proper toolkit, black ink on white",
+      "text_display": "Elle est juste **mal utilisée**.",
+      "image_concept": "A small tool box open with one wrench taken out beside it, the wrench held loosely"
     },
     {
       "id": 127,
@@ -1170,8 +1343,9 @@
       "text": "Et maintenant, tu as les bons outils.",
       "image_prompt": "A confident stick figure holding the toolkit, ready",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing tall confidently. One hand holds a rectangle toolkit. Other hand on hip. Chin raised slight smile. Ready to learn and remember everything. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "A confident stick figure holding the toolkit, ready, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure standing tall with both hands holding a small open toolbox full of distinct tool shapes. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A confident stick figure holding the toolkit, ready, black ink on white",
+      "image_concept": "A stick figure standing tall with both hands holding a small open toolbox full of distinct tool shapes"
     },
     {
       "id": 128,
@@ -1179,9 +1353,10 @@
       "text": "Avec les bonnes techniques, tu retiens 5 fois plus en étudiant moins longtemps.",
       "image_prompt": "Stick figure with small book, large brain circle above head, confident smile",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure centered holding a small rectangular book shape in one hand. Directly above the figure's head a large bold circle outline representing a filled brain. The figure is drawn with a confident small smile curve and upright posture. Less input bigger result. Clean minimal black ink lines only, no shading, no color.",
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small graph chart showing a curve rising steeply upward, with a bold arrow pointing along the steep climb. Clean minimal black ink lines only, no shading, no color.",
       "flux_prompt_E": "Stick figure centered holding a small rectangular book in one hand, a large bold brain circle above the head, confident smile, upright posture, black ink on white",
-      "text_display": "Avec les bonnes techniques, tu retiens **5 fois plus** en étudiant moins longtemps."
+      "text_display": "Avec les bonnes techniques, tu retiens **5 fois plus** en étudiant moins longtemps.",
+      "image_concept": "A small graph chart showing a curve rising steeply upward, with a bold arrow pointing along the steep climb"
     },
     {
       "id": 129,
@@ -1189,8 +1364,10 @@
       "text": "Dis-moi en commentaire : par laquelle tu commences ce soir.",
       "image_prompt": "Thought bubble with question mark, inviting",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Large oval thought bubble with bold question mark. Below stick figure looks up curious hand on chin. Inviting. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Thought bubble with question mark, inviting, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure speaking into a small handheld microphone, mouth open mid-sentence. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Thought bubble with question mark, inviting, black ink on white",
+      "text_display": "Dis-moi en commentaire : **par laquelle tu commences ce soir**.",
+      "image_concept": "A stick figure speaking into a small handheld microphone, mouth open mid-sentence"
     },
     {
       "id": 130,
@@ -1198,8 +1375,9 @@
       "text": "Abonne-toi et active la cloche pour ne rien manquer.",
       "image_prompt": "Bell ringing next to thumbs up",
       "duration_est": 2,
-      "klein_prompt": "Simple black and white line drawing on pure white background. Bell shape on left with motion lines. Bold thumbs-up on right. Warm inviting final shot. Clean minimal black ink lines only, no shading, no color.",
-      "flux_prompt_E": "Bell ringing next to thumbs up, black ink on white"
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small bell icon with motion lines around it indicating it has been rung, beside a simple round profile silhouette. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bell ringing next to thumbs up, black ink on white",
+      "image_concept": "A small bell icon with motion lines around it indicating it has been rung, beside a simple round profile silhouette"
     }
   ],
   "image_style_prefix": "doodle, doodleredm, ",

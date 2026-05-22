@@ -166,12 +166,13 @@
     {
       "id": 16,
       "section": "explication",
-      "text": "Plus de connexions neuronales par seconde.",
+      "text": "Plus de connexions actives. Plus de signaux traités par seconde.",
       "image_prompt": "neural network nodes connecting",
       "duration_est": 2.5,
       "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, neural network nodes connecting, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "neural network nodes connecting, doodle, black ink on white, isolated",
-      "image_query_en": "neural network nodes connecting"
+      "image_query_en": "neural network nodes connecting",
+      "text_display": "Plus de connexions actives. Plus de signaux traités par seconde."
     },
     {
       "id": 17,
@@ -280,12 +281,13 @@
     {
       "id": 27,
       "section": "technique_1",
-      "text": "Un cerveau lent verrait juste \"ok = ok\".",
+      "text": "Un cerveau qui ne sur-analyse pas verrait juste ok égal ok.",
       "image_prompt": "simple person shrugging",
       "duration_est": 2.5,
       "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, simple person shrugging, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "simple person shrugging, doodle, black ink on white, isolated",
-      "image_query_en": "simple person shrugging"
+      "image_query_en": "simple person shrugging",
+      "text_display": "Un cerveau qui ne sur-analyse pas verrait juste ok égal ok."
     },
     {
       "id": 28,
@@ -623,23 +625,24 @@
     {
       "id": 60,
       "section": "technique_4",
-      "text": "Les bêtes sont sûrs d'eux. Les intelligents doutent.",
+      "text": "Les esprits moins formés sont sûrs d'eux. Les esprits aiguisés doutent.",
       "image_prompt": "two stick figures one confident one thoughtful",
       "duration_est": 2.5,
       "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two stick figures one confident one thoughtful, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "two stick figures one confident one thoughtful, doodle, black ink on white, isolated",
-      "image_query_en": "two stick figures one confident one thoughtful"
+      "image_query_en": "two stick figures one confident one thoughtful",
+      "text_display": "Les esprits moins formés sont sûrs d'eux. Les esprits aiguisés doutent."
     },
     {
       "id": 61,
       "section": "technique_4",
-      "text": "Si t'as peur de pas être à la hauteur — c'est souvent que t'y es déjà.",
+      "text": "Si t'as peur de pas être à la hauteur — c'est souvent que t'y es déjà arrivé.",
       "image_prompt": "person climbing ladder looking up",
       "duration_est": 2.5,
       "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person climbing ladder looking up, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "person climbing ladder looking up, doodle, black ink on white, isolated",
       "image_query_en": "person climbing ladder looking up",
-      "text_display": "Si t'as **peur de pas être à la hauteur** — c'est souvent que t'y es déjà."
+      "text_display": "Si t'as peur de pas être à la hauteur — c'est souvent que t'y es déjà arrivé."
     },
     {
       "id": 62,
@@ -824,7 +827,7 @@
     {
       "id": 79,
       "section": "technique_6",
-      "text": "Cerveau ordinaire = ok ça passe.",
+      "text": "Cerveau ordinaire : ok, ça passe.",
       "image_prompt": "thumbs up casual stick figure",
       "duration_est": 2.5,
       "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, thumbs up casual stick figure, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
@@ -834,13 +837,13 @@
     {
       "id": 80,
       "section": "technique_6",
-      "text": "Ton cerveau = non, ça peut être 10% meilleur.",
+      "text": "Ton cerveau dit non. Ça peut être dix pour cent meilleur.",
       "image_prompt": "graph going up arrow",
       "duration_est": 2.5,
       "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, graph going up arrow, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "graph going up arrow, doodle, black ink on white, isolated",
       "image_query_en": "graph going up arrow",
-      "text_display": "Ton cerveau = **non, ça peut être 10% meilleur**."
+      "text_display": "Ton cerveau dit non. Ça peut être **dix pour cent meilleur**."
     },
     {
       "id": 81,
@@ -1184,13 +1187,13 @@
     {
       "id": 113,
       "section": "cta",
-      "text": "Si t'as fait plus de 5 — t'es dans le top 10%.",
+      "text": "Si t'as reconnu plus de 5 signes — ton cerveau fait partie d'une minorité brillante.",
       "image_prompt": "podium top 10 percent",
       "duration_est": 2.5,
       "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, podium top 10 percent, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
       "flux_prompt_E": "podium top 10 percent, doodle, black ink on white, isolated",
       "image_query_en": "podium top 10 percent",
-      "text_display": "Si t'as fait plus de 5 — t'es dans **le top 10%**."
+      "text_display": "Si t'as reconnu plus de 5 signes — ton cerveau fait partie d'une minorité brillante."
     },
     {
       "id": 114,
