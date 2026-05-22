@@ -126,6 +126,53 @@ python scripts/generators/generate_linkedin.py --project julien_song
 
 **Critical:** ALL file writes MUST go to `/media/adam/ssd1to/` (the project SSD). NEVER write to the OS disk (`/tmp`, `/home`, or anywhere outside the SSD). Temp files, logs, test outputs — everything stays on `ssd1to`.
 
+## ⚠️ RÈGLE ABSOLUE — VIEWER FIRST (2026-05-22)
+
+**Le user reviewe TOUT dans le viewer (`storyboard_viewer.py`), pas sur le filesystem.**
+
+> *"Je ne vois pas tes modifications dans le viewer" — répété des centaines de fois.*
+
+Toute production de fichier visible par l'user (thumbnails, scenes, klein PNG,
+list-cards, composites…) suit ce protocole **NON-NÉGOCIABLE** :
+
+1. **Écrire dans un emplacement servi par le viewer** — JAMAIS dans
+   `workspace/` ou `/tmp/` comme état final. Si workspace est utilisé comme
+   staging temporaire, le résultat **DOIT** ensuite être copié vers le path
+   canon que le viewer scanne.
+
+2. **Respecter le naming canon attendu par la route du viewer** — la regex
+   de scan refuse les fichiers hors-format. Ex :
+   - Thumbnails : `youtube_preview/variants/<variant>/assets/thumbnails/<ep_full>_<candidate>.png`
+     où `<ep_full>` = `v\d+_[a-z]+` (ex: `v06_sommeil`, pas `v06`). Voir
+     `viewer/pages/thumbnails_compare.py::_list_all_thumbnails_per_episode`.
+   - Klein per-shot : `segments/<episode>/shot_{NN}_flux_{CH}.png`
+     ou `shot_{NN}_flux_{CH}_v{N}.png` (versionning).
+   - Scenes : `segments/<episode>/scenes/shot_{NN}_<transition>.mp4`.
+
+3. **VÉRIFIER soi-même que le viewer surface le fichier** — avant de dire
+   "c'est prêt" :
+
+   ```bash
+   curl -s "http://localhost:8765/<route>?project=...&episode=..." > /tmp/check.html
+   for f in <expected_filenames>; do
+       grep -q "$f" /tmp/check.html && echo "✓ $f" || echo "✗ $f MISSING"
+   done
+   ```
+
+   Si ✗ → la production n'est PAS finie. Renommer/déplacer/patcher la route
+   jusqu'à ce que ✓.
+
+4. **Si une route attendue n'existe pas** (ex: page que l'user pointe →
+   404), c'est un bug pipeline à fixer côté code du viewer, pas un workaround
+   "voici les chemins fichier, ouvre-les". L'user ne lira jamais un chemin
+   absolu.
+
+5. **Tout script de génération asset DOIT terminer par un health-check
+   automatique** qui curl-grep les URLs de viewer correspondantes. Si ko, le
+   script doit retourner exit=1 avec message d'erreur clair sur ce qui manque.
+
+Cf `gen_rules.md §viewer-always-up` (memory) pour l'historique des incidents.
+
 ## Script Formats (4 types, all JSON)
 
 ```python
