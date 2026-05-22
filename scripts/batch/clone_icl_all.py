@@ -27,6 +27,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
+from shared.tts_text_normalizer import normalize_for_tts  # noqa: E402
+
 PROJECTS = ROOT / "projects/microlearning_youtube"
 VENV_QWEN = str(ROOT / ".venv_qwen_tts/bin/python")
 CLONE_SCRIPT = str(ROOT / "04_tts/tts_qwen_clone.py")
@@ -47,16 +49,9 @@ VOICES = {
     },
 }
 
-EPISODES = {
-    "v02_dopamine": PROJECTS / "scripts/script_v02_dopamine.json",
-    "v03_anxiete": PROJECTS / "scripts/script_v03_anxiete.json",
-    "v04_confiance": PROJECTS / "scripts/script_v04_confiance.json",
-    "v05_procrastination": PROJECTS / "scripts/script_v05_procrastination.json",
-    "v06_sommeil": PROJECTS / "scripts/script_v06_sommeil.json",
-    "v07_memoire": PROJECTS / "scripts/script_v07_memoire.json",
-    "v08_charisme": PROJECTS / "scripts/script_v08_charisme.json",
-    "v09_intelligence": PROJECTS / "scripts/script_v09_intelligence.json",
-}
+# T-13 audit 2026-05-19 : auto-discover (shared/microlearning_episodes.py).
+from shared.microlearning_episodes import episodes_dict
+EPISODES = episodes_dict()
 
 
 logging.basicConfig(
@@ -91,6 +86,7 @@ def split_into_chunks(shots, n_chunks=4):
         start = i * chunk_size
         end = (i + 1) * chunk_size if i < n_chunks - 1 else len(shots)
         text = " ".join(s["text"] for s in shots[start:end])
+        text = normalize_for_tts(text)  # acronyms (TRI→T.R.I.) + symbols (=→égal, %→pour cent)
         chunks.append({"text": text, "from": start + 1, "to": end})
     return chunks
 
@@ -315,6 +311,10 @@ def process_episode(episode_name, script_path, force=False):
         # No per-shot segmentation — viewer uses full audio only
         # Timings are derived from the voice_timings JSON for assembly
 
+        # T-22 audit 2026-05-19 : hash sha256 du texte concaténé pour drift
+        # detector robuste. Char count rate des same-length swaps ; hash non.
+        import hashlib as _hashlib
+        _script_sha = _hashlib.sha256(full_text.encode("utf-8")).hexdigest()
         # Manifest
         manifest = {
             "source_method": "qwen3_clone_icl_chunked",
@@ -326,6 +326,7 @@ def process_episode(episode_name, script_path, force=False):
             "n_shots": len(shots),
             "n_chunks": n_chunks,
             "full_text_chars": len(full_text),
+            "script_sha256": _script_sha,
             "max_tokens_per_chunk": MAX_TOKENS,
             "temperature": 0.9,
             "repetition_penalty": 1.05,
