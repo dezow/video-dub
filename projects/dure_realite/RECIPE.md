@@ -49,6 +49,47 @@
 
 ---
 
+## Framework 3 channels (verrouillé 2026-05-23)
+
+L'user a clarifié sa nomenclature en 3 channels distincts (terme qui prime
+sur "méthode" pour les futures discussions) :
+
+### Channel 1 — Seamless atmospheric (= méthode A)
+Réfs validées : **Marc Aurèle (v5), Nietzsche (v6), Freud (v7)** + Sun Tzu /
+Lao Tseu (refine — moyennement connus FR).
+Caractère : fondu doux du bg sur fond atmosphérique sombre, perso droite
+chest-up 3/4, négatif gauche en dégradé. **Toujours sur figures FR-canon**.
+
+### Channel 2 — Split fondu (= méthode B)
+Réfs validées : **Greek philosopher (v3), Platon (v13), Aristote v2 (v24),
+Carl Jung v2 (v25)**.
+**Deux sous-variantes coexistent et sont toutes deux OK** :
+- **Channel 2A — Vide** : partie gauche = parchemin atmosphérique nu
+  (greek_philosopher style)
+- **Channel 2B — Décor rempli** : partie gauche = scène thématique fondue
+  dans la couleur du parchemin, cohérente avec le personnage (Platon →
+  temple grec, Aristote → Lycée Athènes, Jung → Bollingen vitrail mandala)
+
+**Critère absolu** : la JOINTURE doit être bien fondue, en **nuage
+irrégulier** (pas une ligne verticale brute comme v14 Aristote v1 ou v15
+Jung v1, ces v1 sont rejetés).
+
+### Channel 3 — Torn parchment edges (= méthode C, potentiel)
+Réf validée : **African sage blue (v2)**.
+Caractère : bord parchemin déchiré LÉGER + DISCRET (~5% canvas aux bords),
+peinture occupe 90% intérieur, perso droite 25-30% strictement, palette
+saturée derrière.
+**ATTENTION** : tentatives v16 Sénèque + v17 Spinoza échouées (bord
+parchemin énorme, perso centré au lieu de droite). Le canon n'est pas
+encore reproductible — sera retesté avec v26-v27 (template C refactoré
+2026-05-23).
+
+### Channel D (parchment-dominant, = méthode D)
+Réf validée v0_s100 (canon initial). **Pas priorisé v0** par l'user — focus
+v1 sur Channel 2.
+
+---
+
 ## Les 4 méthodes
 
 Toutes les 4 sont implémentées dans `shared/shorts/flux2_dure_realite.py` :
