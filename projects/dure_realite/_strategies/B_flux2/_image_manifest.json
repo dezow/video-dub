@@ -215,7 +215,9 @@
       "height": 1792,
       "endpoint": "http://127.0.0.1:8189",
       "generated_at": "2026-05-23T17:16:17",
-      "verdict": "pending"
+      "verdict": "rejected",
+      "verdict_at": "2026-05-23T17:31:53",
+      "user_note": "Pas un humain réel — n'est pas un argument d'autorité crédible pour public FR. EXCLU du roster."
     },
     {
       "id": "v10_schopenhauer",
@@ -247,7 +249,9 @@
       "height": 1792,
       "endpoint": "http://127.0.0.1:8188",
       "generated_at": "2026-05-23T17:24:28",
-      "verdict": "pending"
+      "verdict": "refine",
+      "verdict_at": "2026-05-23T17:31:53",
+      "user_note": "Jointure parchemin/couleur trop brute, pas fondue — refine prompt"
     },
     {
       "id": "v13_platon",
@@ -263,6 +267,40 @@
       "height": 1792,
       "endpoint": "http://127.0.0.1:8189",
       "generated_at": "2026-05-23T17:24:37",
+      "verdict": "approved",
+      "verdict_at": "2026-05-23T17:31:53",
+      "user_note": "REF canon méthode B (2e ex) — figure noble, bonne jointure"
+    },
+    {
+      "id": "v15_carl_jung",
+      "file": "bg_v15_carl_jung.png",
+      "method": "B_split_franc",
+      "subject": "Carl Jung, the Swiss psychoanalyst, older man with white hair receding, round glasses, kind but penetrating gaze, dark 20th century three-piece suit with bow tie, recognizable likeness, academic painted portrait style",
+      "model": "flux2_dev_fp8mixed",
+      "prompt": "Vintage cinematic oil painting masterpiece. On the RIGHT half of the frame: Carl Jung, the Swiss psychoanalyst, older man with white hair receding, round glasses, kind but penetrating gaze, dark 20th century three-piece suit with bow tie, recognizable likeness, academic painted portrait style. The figure is MAGNIFIED, TALL, IMPOSING — a magnified figure of authority filling the right portion vertically, chest-up framing in three-quarter view. The LEFT half of the frame is a contrasting void: an aged parchment-coloured background with subtle mandala patterns, alchemy symbols faded. A SOFT VERTICAL BLEND zone between the two halves — sharp visual division but smoothly painted, no harsh cutout, no torn edge. Deep forest green and parchment cream with subtle gold accents. Tall vertical 9:16 portrait. Dignified figure of authority on the right, atmospheric parchment void on the left.",
+      "seed": 2800,
+      "steps": 18,
+      "cfg": 4.5,
+      "width": 1024,
+      "height": 1792,
+      "endpoint": "http://127.0.0.1:8189",
+      "generated_at": "2026-05-23T17:32:27",
+      "verdict": "pending"
+    },
+    {
+      "id": "v14_aristote",
+      "file": "bg_v14_aristote.png",
+      "method": "B_split_franc",
+      "subject": "Aristotle, the ancient Greek philosopher, mature man with full short brown beard and curly hair, intelligent inquiring gaze, wearing reddish-brown Greek robes, recognizable classical likeness from Renaissance paintings",
+      "model": "flux2_dev_fp8mixed",
+      "prompt": "Vintage cinematic oil painting masterpiece. On the RIGHT half of the frame: Aristotle, the ancient Greek philosopher, mature man with full short brown beard and curly hair, intelligent inquiring gaze, wearing reddish-brown Greek robes, recognizable classical likeness from Renaissance paintings. The figure is MAGNIFIED, TALL, IMPOSING — a magnified figure of authority filling the right portion vertically, chest-up framing in three-quarter view. The LEFT half of the frame is a contrasting void: an aged parchment-coloured background with ancient scroll texture, geometrical schematics faint. A SOFT VERTICAL BLEND zone between the two halves — sharp visual division but smoothly painted, no harsh cutout, no torn edge. Burnt sienna and burgundy red with cream parchment void. Tall vertical 9:16 portrait. Dignified figure of authority on the right, atmospheric parchment void on the left.",
+      "seed": 2700,
+      "steps": 18,
+      "cfg": 4.5,
+      "width": 1024,
+      "height": 1792,
+      "endpoint": "http://127.0.0.1:8188",
+      "generated_at": "2026-05-23T17:32:36",
       "verdict": "pending"
     }
   ]

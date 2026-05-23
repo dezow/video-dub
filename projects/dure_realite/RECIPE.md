@@ -1,12 +1,18 @@
 # Dure Réalité — RECETTE (reproductible)
 
+> **Cible audience** : 🇫🇷 **francophone**. Toutes les figures utilisées
+> doivent être instantanément reconnues par un Français moyen (philosophes
+> canon lycée, littéraires classiques, héros nationaux : Napoléon,
+> De Gaulle, Pasteur…). Pas de personnalités politiques actuelles, pas
+> d'icônes religieuses non-humaines.
+>
 > **Objectif** : permettre la reproduction EXACTE et SYSTÉMATIQUE des
 > visuels canon approuvés (Marc Aurèle, Nietzsche, Freud, Greek philosopher,
-> African sage blue, v0_s100 monk) ET la production de nouveaux visuels
-> respectant les 4 méthodes verrouillées.
+> African sage blue, v0_s100 monk, Platon) ET la production de nouveaux
+> visuels respectant les 4 méthodes verrouillées.
 >
 > **Si tu n'as qu'à faire 1 chose** : lance
-> `python scripts/dure_realite_reproduce_canon.py` — ça re-génère les 6
+> `python scripts/dure_realite_reproduce_canon.py` — ça re-génère les 7
 > images approuvées depuis zéro en utilisant les prompts + seeds exacts
 > stockés dans `_image_manifest.json`.
 
@@ -214,40 +220,213 @@ manuscript.
 
 ---
 
-## Nouveau personnage
+## Nouveau personnage — critère PUBLIC FRANÇAIS
 
-Pour ajouter une figure historique (mort > 70 ans = domaine public),
-suivre le pattern de description SUBJECT :
+**Cible** : public francophone, sensibilité française. L'argument d'autorité
+ne fonctionne QUE si la figure est **connue par un Français** sans
+explication.
+
+### ✓ Figures éligibles (mort > 70 ans = domaine public)
+
+**Philosophes** (grands noms enseignés au lycée FR) :
+Marc Aurèle, Sénèque, Épictète, Socrate, Platon, Aristote, Diogène,
+Cicéron, Lao Tseu, Confucius, Sun Tzu, Schopenhauer, Spinoza, Kant,
+Nietzsche, Pascal, Descartes, Rousseau, Voltaire, Montaigne, Sartre
+(†1980 — limite), Camus (†1960), Bergson, Foucault (†1984 — limite).
+
+**Littéraires** (auteurs canon FR) :
+Victor Hugo, Molière, Racine, Corneille, Baudelaire, Rimbaud, Verlaine,
+Balzac, Zola, Maupassant, Flaubert, Proust, Dumas, Beaumarchais, Stendhal,
+La Fontaine, Saint-Exupéry, La Bruyère, La Rochefoucauld.
+
+**Scientifiques / penseurs** (héros nationaux) :
+Pasteur, Marie Curie, Lavoisier, Buffon, Cuvier.
+
+**Historiques / politiques (anciens, neutres)** :
+Napoléon Bonaparte, Charles de Gaulle, Louis XIV, Henri IV, Charlemagne,
+Jeanne d'Arc, Jaurès, Clemenceau.
+
+**Psychologues/sociologues** (audience cultivée) :
+Freud, Carl Jung, Lacan, Durkheim.
+
+### ✗ Figures EXCLUES
+
+- **Personnalités vivantes** ou récentes (politique actuelle, célébrités
+  contemporaines)
+- **Figures non-humaines** (Bouddha = représentations idéalisées non-
+  individuelles → moins de poids "réel" pour public FR)
+- **Figures controversées politiquement actuelles** (Mitterrand, Chirac,
+  Macron, Sarkozy, Le Pen…)
+- **Figures inconnues du grand public FR** même si historiquement majeures
+  ailleurs (Sun Yat-sen, Gandhi reste OK car connu)
+
+### Pattern de description SUBJECT
 
 ```
 {NOM COMPLET}, {RÔLE HISTORIQUE} ({ANNÉES OPTIONNELLES}),
 {ATTRIBUTS PHYSIQUES ICONIQUES — 2-4 items},
 {VÊTEMENT ICONIQUE},
 {EXPRESSION OU POSE TYPIQUE},
-recognizable {ICONIQUE LIKENESS / classical likeness / etc.}
+recognizable {iconic likeness / classical likeness from portraits / etc.}
 ```
 
-**Exemples du roster v0** :
+**Règle d'or** : la **première chose** que le viewer FR doit reconnaître est
+l'attribut iconique qui PROUVE la figure. Pour Napoléon = bicorne + main
+dans gilet. Pour De Gaulle = képi + képi croix Lorraine. Pour Pasteur =
+barbe + blouse blanche + microscope.
+
+**Exemples d'attributs canoniques** pour figures FR à tester :
 
 | Figure | Attributs iconiques |
 |---|---|
-| Marc Aurèle | toga, couronne laurier, profil classique, court curly hair and beard |
-| Nietzsche | moustache walrus iconique, costume 19e, intense piercing eyes |
-| Freud | barbe blanche + lunettes rondes + cigare, costume sombre |
-| Lao Tseu | longue barbe blanche fine, calvitie partielle, robes Chinese grey-cream |
-| Sun Tzu | armure ornée Chinese, petite barbe, regard stratège |
-| Schopenhauer | wild white sideburns, disheveled white hair, scowling, cravat |
-| Socrate | balding, snub nose, intense penetrating eyes, draped grey-white Greek tunic |
-| Carl Jung | older white hair receding, round glasses, three-piece suit + bow tie |
-| Sénèque | elderly bald, weathered features, short beard, white Roman toga |
-| Spinoza | dark wavy long hair, fine moustache, 17th century black coat + white collar |
-| Voltaire | powdered white wig, ironic smile, holding quill pen |
-| Confucius | long thin white beard + long mustaches, scholar robes with hat |
+| **Napoléon Bonaparte** | Bicorne noir, uniforme militaire vert/blanc avec étoile Légion d'honneur, main droite glissée dans gilet, figure courte mais imposante |
+| **Charles de Gaulle** | Uniforme militaire avec képi 2-étoiles, croix de Lorraine, grande taille, regard sévère, moustache fine |
+| **Victor Hugo** | Crinière blanche épaisse barbe blanche fournie, costume noir formel 19e, regard intense visionnaire |
+| **Molière** | Perruque longue bouclée noire/châtain, costume 17e dentelle blanche, expression espiègle, plume à main |
+| **René Descartes** | Costume noir 17e avec col blanc, cheveux mi-longs bruns, expression analytique calme |
+| **Voltaire** | Perruque blanche poudrée volumineuse, sourire ironique fin, costume 18e ornementé |
+| **Jean-Jacques Rousseau** | Cheveux longs mi-blancs, expression mélancolique, costume 18e simple, tenue d'un fasciné de Genève |
+| **Blaise Pascal** | Jeune homme pâle, cheveux longs châtains, mélancolique, costume noir simple 17e |
+| **Louis Pasteur** | Barbe poivre-et-sel taillée, blouse blanche de labo, regard scientifique, microscope au fond |
+| **Marie Curie** | Robe sombre 1900, expression sérieuse, cheveux remontés en chignon, tubes de verre/cornues au fond |
+| **Sigmund Freud** | Barbe blanche taillée + lunettes rondes + cigare, costume sombre 1900-1930 |
+| **Carl Jung** | Lunettes rondes, calvitie partielle, costume 3-pièces + nœud papillon, expression bienveillante |
+| **Friedrich Nietzsche** | Moustache walrus iconique, costume sombre 19e, regard intense perçant |
+| **Marc Aurèle** | Toga romaine blanche/pourpre, couronne de laurier, barbe courte bouclée, profil classique |
+| **Sénèque** | Toga, calvitie, courte barbe sage, expression résignée |
+| **Platon** | Toge grecque blanche + mantle bleu profond, longue barbe grise bouclée, expression dignifiée |
+| **Socrate** | Calvitie, nez camus, regard pénétrant, toge grise grecque drapée |
+| **Confucius** | Longue barbe blanche + longues moustaches, robe traditionnelle chinoise avec coiffe d'érudit |
+| **Sun Tzu** | Armure chinoise antique ornée, casque, regard stratège, petite barbe |
+| **Lao Tseu** | Longue barbe blanche fine, calvitie partielle, robe traditionnelle chinoise grise-crème |
+| **Schopenhauer** | Wild white sideburns, disheveled white hair, scowling expression, cravat 19e |
+| **Spinoza** | Cheveux longs noirs ondulés, fine moustache et barbe, costume noir 17e avec col blanc |
+| **Kant** | Petit homme svelte, perruque blanche poudrée fine, costume 18e formel, regard précis |
+| **Épictète** | Vieillard chauve, courte barbe grise bouclée, simple toge grise grecque, appuyé sur un bâton |
+| **Diogène** | Vieillard aux cheveux gris longs et barbe broussailleuse, simple robe en lambeaux, lampe à huile |
 
-**Règle d'or** : la **première chose** que le viewer doit voir est l'attribut
-iconique qui PROUVE la figure. Pour Nietzsche c'est la moustache walrus.
-Pour Freud c'est lunettes rondes + cigare. Pour Marc Aurèle c'est la toga +
-couronne de laurier.
+---
+
+## Tableau analytique des prompts approuvés
+
+Chaque prompt approuvé décomposé en **7 sections fonctionnelles** pour
+permettre l'analyse comparative et la reproduction systématique.
+
+Légende :
+- **🎨 STYLE** = style général de l'œuvre (oil painting, chiaroscuro, etc.)
+- **🖼️ CADRE** = composition / cadrage / framing (right edge 25%, chest-up…)
+- **👤 PERSO** = description SUBJECT (figure + attributs iconiques)
+- **🧭 ANGLE** = vue / pose / direction du regard
+- **🌫️ FOND** = description du fond (côté texte, atmosphère)
+- **🪶 CONTOUR** = bord/contour de l'image (parchemin torn / seamless / split blendé)
+- **🎨 PALETTE** = palette de couleurs
+
+### v5_marc_aurele — Méthode A (seamless atmospheric) — seed 1100
+
+| Section | Contenu |
+|---|---|
+| 🎨 STYLE | `Vintage cinematic oil painting in the style of a classical 17th century masterpiece. Painted brushwork visible, museum quality fine art.` |
+| 🖼️ CADRE | `On the FAR RIGHT EDGE of the frame ... The figure is SMALL, occupying only the right 25% of the canvas (tight chest-up framing, not full body).` |
+| 👤 PERSO | `Marcus Aurelius, the Roman Emperor philosopher, wearing a draped toga, classical Roman features, calm stoic expression, short curly hair and beard, ancient Roman painted portrait style` |
+| 🧭 ANGLE | `Three-quarter view, face turned 30 degrees toward camera with light catching the cheek.` |
+| 🌫️ FOND | `The LEFT 75% of the frame is intentionally empty negative space: soft atmospheric darkness with subtle gradient, deep warm shadows, no other subjects.` |
+| 🪶 CONTOUR | `SEAMLESS atmospheric background, NO torn paper edge, NO parchment cutout boundary. The subject blends naturally into the dark atmospheric space.` |
+| 🎨 PALETTE | (implicite — chiaroscuro warm sépia/amber, voir STYLE) |
+| **Trailer** | `Deep dramatic chiaroscuro shadows in the style of Rembrandt and Caravaggio. Tall vertical 9:16 portrait composition. The figure is far right, small, dignified, recognizable, charismatic.` |
+
+### v6_nietzsche — Méthode A — seed 1200
+
+Identique à v5 sauf 👤 PERSO :
+`Friedrich Nietzsche the German philosopher, his iconic thick walrus moustache, dark formal 19th century jacket, intense piercing eyes, recognizable likeness, academic painted portrait style`
+
+### v7_freud — Méthode A — seed 1300
+
+Identique à v5 sauf 👤 PERSO :
+`Sigmund Freud the Austrian neurologist, his iconic white beard and round spectacles, dark formal suit, holding a cigar in his hand, recognizable likeness, classical European painted portrait style`
+
+### v13_platon — Méthode B (split franc + blend) — seed 2600
+
+| Section | Contenu |
+|---|---|
+| 🎨 STYLE | `Vintage cinematic oil painting masterpiece.` |
+| 🖼️ CADRE | `On the RIGHT half of the frame ... The figure is MAGNIFIED, TALL, IMPOSING — a magnified figure of authority filling the right portion vertically, chest-up framing in three-quarter view.` |
+| 👤 PERSO | `Plato, the ancient Greek philosopher, mature man with full grey beard and wavy long hair, dignified noble expression, wearing white Greek tunic with deep blue mantle, recognizable classical likeness` |
+| 🧭 ANGLE | `chest-up framing in three-quarter view` (inclus dans CADRE) |
+| 🌫️ FOND | `The LEFT half of the frame is a contrasting void: an aged parchment-coloured background with ancient Athenian academy hints, marble texture.` |
+| 🪶 CONTOUR | `A SOFT VERTICAL BLEND zone between the two halves — sharp visual division but smoothly painted, no harsh cutout, no torn edge.` |
+| 🎨 PALETTE | `Deep cerulean blue and parchment cream with stone highlights.` |
+| **Trailer** | `Tall vertical 9:16 portrait. Dignified figure of authority on the right, atmospheric parchment void on the left.` |
+
+### v3_greek_philosopher_turq — Méthode B — seed 700
+
+Identique à v13 sauf :
+- 👤 PERSO : `A bearded Greek philosopher in his fifties wearing a draped tunic, looking thoughtful`
+- 🌫️ FOND BG_DETAIL : `Sepia parchment background on the left, faded mythological mural hints.`
+- 🎨 PALETTE : `Mixed turquoise and aged sepia, warm cream highlights.`
+
+### v2_african_sage_blue — Méthode C (torn parchment edges) — seed 600
+
+| Section | Contenu |
+|---|---|
+| 🎨 STYLE | (implicite) Vintage cinematic painting |
+| 🖼️ CADRE | (figure intégrée — pas de cadrage strict 25%) |
+| 👤 PERSO | `An elderly African wise man with grey beard, simple dark tunic, calm pensive expression` |
+| 🧭 ANGLE | (implicite — 3/4 face) |
+| 🌫️ FOND | `Indigo and midnight blue mystical atmosphere on the left, soft purple haze.` |
+| 🪶 CONTOUR | (torn parchment edges — implicite via base_compo) |
+| 🎨 PALETTE | `Cool indigo, deep blue and violet with gold accents.` |
+
+> Note : prompt v0 utilisait un template (`BASE_COMPO`) plus simple que les
+> méthodes A/B/C/D formalisées ensuite. Le nouveau template C (dans
+> `flux2_dure_realite.py`) est plus explicite sur les torn edges. **Pour
+> reproduire v2 exactement** : utiliser le prompt verbatim stocké dans
+> `_image_manifest.json`.
+
+### v0_s100 — Méthode D (parchment-dominant) — seed 100
+
+| Section | Contenu |
+|---|---|
+| 🎨 STYLE | `Vintage cinematic oil painting in baroque chiaroscuro style.` |
+| 🖼️ CADRE | `ON THE FAR RIGHT SIDE OF THE FRAME ... He occupies ONLY the right 25-30% of the canvas, positioned at the right margin. His head and torso visible in profile, looking down to the LEFT.` |
+| 👤 PERSO | `an elderly bearded wise man in a dark hooded robe` (anonyme — à remplacer par figure FR si refait) |
+| 🧭 ANGLE | `profile, looking down to the LEFT` ⚠ user préfère 3/4 face, à corriger v2 |
+| 🌫️ FOND | `The LEFT 70% of the frame is intentionally empty and dark, with soft golden glow, atmospheric mist, parchment texture (negative space for text overlay).` |
+| 🪶 CONTOUR | (implicite via "parchment texture" — pas de torn edges explicites) |
+| 🎨 PALETTE | `Warm sepia and amber tones.` |
+| **Trailer** | `Deep dramatic shadows like Rembrandt and Caravaggio. Painted brushwork visible. Vertical 9:16 portrait composition. Wide negative space on the left, subject confined to the right edge.` |
+
+### 🌟 Tableau cross-méthodes — vue synthétique des 7 réfs approuvées
+
+| ID | Méthode | 🎨 STYLE | 🖼️ CADRE | 👤 PERSO (clé) | 🧭 ANGLE | 🌫️ FOND | 🪶 CONTOUR | 🎨 PALETTE | seed |
+|---|---|---|---|---|---|---|---|---|---|
+| `v5_marc_aurele` | A seamless | 17th c. masterpiece, brushwork | right 25%, chest-up, small | Marc Aurèle, toga + couronne laurier + barbe courte | 3/4 view, light on cheek | LEFT 75% atmospheric darkness + gradient | SEAMLESS, NO torn edge, NO cutout | warm sepia/amber implicite | 1100 |
+| `v6_nietzsche` | A seamless | idem | idem | Nietzsche, moustache walrus + costume 19e | idem | idem | idem | implicite | 1200 |
+| `v7_freud` | A seamless | idem | idem | Freud, lunettes + barbe + cigare | idem | idem | idem | implicite | 1300 |
+| `v3_greek_philo` | B split franc | cinematic oil masterpiece | right half, MAGNIFIED, IMPOSING | bearded philosopher Greek + tunic | 3/4 view | LEFT half parchment + faded mural | SOFT VERTICAL BLEND, no harsh cutout | turquoise + sépia | 700 |
+| `v13_platon` | B split franc | idem | idem | Platon, longue barbe + cheveux ondulés + toge bleue | 3/4 dignifié | LEFT parchment + Athenian academy hints | SOFT BLEND | cerulean blue + cream | 2600 |
+| `v2_african_sage` | C torn parchemin | (template ancien BASE_COMPO) | (sans 25%) | African sage barbe grise + tunic sombre | 3/4 implicite | indigo + midnight blue mystical haze | torn parchment vignette (template) | indigo + violet + gold | 600 |
+| `v0_s100` | D parchemin-dominant | baroque chiaroscuro | right 25-30%, head and torso | hooded monk barbu (anonyme) | profile ⚠ | LEFT 70% golden glow + parchemin texture | parchemin uniform (no explicit torn) | warm sepia + amber | 100 |
+
+### Pattern dominant (extrait des 7 approuvés)
+
+| Élément | Constante observée |
+|---|---|
+| **STYLE** | Toujours `Vintage cinematic oil painting` + référence (`17th century masterpiece`, `chiaroscuro baroque`) + `painted brushwork` + `museum quality` |
+| **CADRE** | Toujours mention `right 25-30%` ou `right half`, `chest-up` ou `head and torso`, jamais `full body` |
+| **ANGLE** | `three-quarter view` (préféré), `looking down` ou `cheek catching light` |
+| **FOND** | `LEFT XX% ... negative space ... atmospheric darkness/gradient/haze` |
+| **CONTOUR** | Méthode A `SEAMLESS, NO torn edge`. Méthode B `SOFT VERTICAL BLEND, no harsh cutout`. Méthode C `torn parchment vignette ... integrated softly`. Méthode D `parchment texture, irregular ragged edges` |
+| **PALETTE** | Choisie pour matcher la figure (Marc Aurèle = sépia/amber, Platon = cerulean/cream, African sage = indigo/violet) |
+| **Trailer** | `Tall vertical 9:16 portrait` toujours + adjectifs autorité (`dignified, recognizable, charismatic, imposing`) |
+
+### Recettes corrigeables (problèmes connus)
+
+| Problème observé | Cause | Solution |
+|---|---|---|
+| **Jointure trop brute** (v12_socrate) | Méthode B pas assez explicite sur le BLEND | Renforcer prompt : `EXTREMELY SOFT VERTICAL BLEND, gradient zone 100-200 pixels wide, no hard edge, painterly transition` |
+| **Personnage 70% width** (v1_elder_woman) | Prompt formule `right 25-30%` ignoré quand pas de figure connue célèbre | Combiner avec adjectifs `TINY, SMALL, far right corner, dominant left negative space` |
+| **Figure non-réelle/idéalisée** (v11_bouddha) | Sujet trop abstrait — Flux 2 produit représentation idéalisée pas historique | **Restreindre roster aux humains historiques réels** (mort > 70 ans) |
+| **Profile pur ÉVITÉ** (v0_s100 a profil) | Prompt méthode D ne précise pas l'angle | Ajouter `three-quarter view, NOT profile` dans tous les prompts |
 
 ---
 
