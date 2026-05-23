@@ -454,6 +454,40 @@
       "verdict": "rejected",
       "verdict_at": "2026-05-23T18:19:43",
       "user_note": "Idem v28. Le `IRREGULAR CLOUDLIKE blend` ajouté au prompt a dispersé l'attention de Flux 2."
+    },
+    {
+      "id": "v30_hugo",
+      "file": "bg_v30_hugo.png",
+      "method": "A_seamless",
+      "subject": "Victor Hugo, the great French writer, elderly man with full thick white beard and wild white hair, intense visionary gaze, dark formal 19th century coat, recognizable iconic likeness from Bonnat portraits",
+      "model": "flux2_dev_fp8mixed",
+      "prompt": "Vintage cinematic oil painting in the style of a classical 17th century masterpiece. Painted brushwork visible, museum quality fine art. On the FAR RIGHT EDGE of the frame: Victor Hugo, the great French writer, elderly man with full thick white beard and wild white hair, intense visionary gaze, dark formal 19th century coat, recognizable iconic likeness from Bonnat portraits. The figure is SMALL, occupying only the right 25% of the canvas (tight chest-up framing, not full body). Three-quarter view, face turned 30 degrees toward camera with light catching the cheek. The LEFT 75% of the frame is intentionally empty negative space: soft atmospheric darkness with subtle gradient, deep warm shadows, no other subjects. SEAMLESS atmospheric background, NO torn paper edge, NO parchment cutout boundary. The subject blends naturally into the dark atmospheric space. Deep dramatic chiaroscuro shadows in the style of Rembrandt and Caravaggio. Cool grey and ivory with dim warm highlights. Tall vertical 9:16 portrait composition. The figure is far right, small, dignified, recognizable, charismatic.",
+      "seed": 4700,
+      "steps": 18,
+      "cfg": 4.5,
+      "width": 1024,
+      "height": 1792,
+      "endpoint": "http://127.0.0.1:8188",
+      "generated_at": "2026-05-23T18:20:00",
+      "verdict": "pending",
+      "note": "Backfilled 2026-05-23 18:30 after orchestrator killed pre-v32. Image was produced by v1_refine batch before kill."
+    },
+    {
+      "id": "v31_napoleon",
+      "file": "bg_v31_napoleon.png",
+      "method": "A_seamless",
+      "subject": "Napoleon Bonaparte, the French Emperor, stern slim man in his early thirties, dark hair, wearing his iconic black bicorne hat and a green-and-white military uniform with Légion d'honneur star, right hand tucked inside his waistcoat, recognizable likeness from David and Ingres paintings",
+      "model": "flux2_dev_fp8mixed",
+      "prompt": "Vintage cinematic oil painting in the style of a classical 17th century masterpiece. Painted brushwork visible, museum quality fine art. On the FAR RIGHT EDGE of the frame: Napoleon Bonaparte, the French Emperor, stern slim man in his early thirties, dark hair, wearing his iconic black bicorne hat and a green-and-white military uniform with Légion d'honneur star, right hand tucked inside his waistcoat, recognizable likeness from David and Ingres paintings. The figure is SMALL, occupying only the right 25% of the canvas (tight chest-up framing, not full body). Three-quarter view, face turned 30 degrees toward camera with light catching the cheek. The LEFT 75% of the frame is intentionally empty negative space: soft atmospheric darkness with subtle gradient, deep warm shadows, no other subjects. SEAMLESS atmospheric background, NO torn paper edge, NO parchment cutout boundary. The subject blends naturally into the dark atmospheric space. Deep dramatic chiaroscuro shadows in the style of Rembrandt and Caravaggio. Deep navy blue and gold with cream highlights. Tall vertical 9:16 portrait composition. The figure is far right, small, dignified, recognizable, charismatic.",
+      "seed": 4800,
+      "steps": 18,
+      "cfg": 4.5,
+      "width": 1024,
+      "height": 1792,
+      "endpoint": "http://127.0.0.1:8189",
+      "generated_at": "2026-05-23T18:20:00",
+      "verdict": "pending",
+      "note": "Backfilled 2026-05-23 18:30 after orchestrator killed pre-v32. Image was produced by v1_refine batch before kill."
     }
   ]
 }
