@@ -397,7 +397,9 @@
       "height": 1792,
       "endpoint": "http://127.0.0.1:8188",
       "generated_at": "2026-05-23T18:04:29",
-      "verdict": "pending"
+      "verdict": "rejected",
+      "verdict_at": "2026-05-23T18:19:43",
+      "user_note": "Méthode C : bordure parchemin rectangulaire (effet carte postale, le 5% torn border crée un cadre carré au lieu d'une vignette organique)."
     },
     {
       "id": "v27_spinoza_v2",
@@ -413,7 +415,9 @@
       "height": 1792,
       "endpoint": "http://127.0.0.1:8189",
       "generated_at": "2026-05-23T18:04:38",
-      "verdict": "pending"
+      "verdict": "rejected",
+      "verdict_at": "2026-05-23T18:19:43",
+      "user_note": "Méthode C : features OK seuls mais ensemble raté. Bord parchemin trop précis = effet artificiel."
     },
     {
       "id": "v28_voltaire_v2",
@@ -429,7 +433,9 @@
       "height": 1792,
       "endpoint": "http://127.0.0.1:8188",
       "generated_at": "2026-05-23T18:12:23",
-      "verdict": "pending"
+      "verdict": "rejected",
+      "verdict_at": "2026-05-23T18:19:43",
+      "user_note": "Méthode B verbose : nuages aléatoires partout, séparation plus verticale, perso prend toute la place. Composition perdue malgré beau perso + fond."
     },
     {
       "id": "v29_descartes_v2",
@@ -445,7 +451,9 @@
       "height": 1792,
       "endpoint": "http://127.0.0.1:8189",
       "generated_at": "2026-05-23T18:12:33",
-      "verdict": "pending"
+      "verdict": "rejected",
+      "verdict_at": "2026-05-23T18:19:43",
+      "user_note": "Idem v28. Le `IRREGULAR CLOUDLIKE blend` ajouté au prompt a dispersé l'attention de Flux 2."
     }
   ]
 }

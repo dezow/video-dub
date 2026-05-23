@@ -49,6 +49,53 @@
 
 ---
 
+## ⚠ Principe prompt-stability (2026-05-23 soir)
+
+**Quand un prompt produit une image validée → le SCAFFOLD est SACRÉ.**
+
+User directive verbatim :
+> "Lorsque je te dis que j'aime bien une image, plutôt que de renforcer le
+> prompt sur les traits dont je parle, essaye simplement de reproduire ce
+> type d'image avec le même genre de prompt et des variations simples de
+> personnages / fond. Etre trop précis est mauvais parfois."
+
+### Règle d'or
+
+Pour produire une nouvelle figure validable, **NE TOUCHE JAMAIS à la
+structure compositionnelle**. Varie UNIQUEMENT :
+- `{subject}` — description du personnage iconique
+- `{bg_detail}` — décor léger gauche (1 phrase courte)
+- `{palette}` — couleurs harmoniques
+
+### Anti-patterns prouvés
+
+Ces ajouts DÉGRADENT Flux 2 (testés v1 refactor) :
+- ❌ Négations multiples (`NOT vertical line, NOT torn edge, NOT full body`)
+  → l'effet "white bear" : le modèle renforce ce qu'on lui dit de NE PAS faire
+- ❌ Intensifs accumulés (`EXTREMELY SOFT`, `wide painterly gradient`,
+  `IRREGULAR CLOUDLIKE`)
+  → l'attention budget se disperse, l'effet visé devient diffus partout
+- ❌ Sur-spécification de bord parchemin (`5% light torn border at edges`)
+  → crée des bords rectangulaires artificiels au lieu d'une vignette
+  organique
+- ❌ Spécifications redondantes (3 mentions du même concept en mots
+  différents)
+  → conflict resolution interne du modèle, perte de cohérence
+
+### Exemples (v1 refactor → v2 simple revert)
+
+| Image v1 (verbose) | Verdict | Image v2 (simple) | Status |
+|---|---|---|---|
+| v28_voltaire_v2 | rejected (nuages partout) | v34_voltaire_v3 | en gen |
+| v29_descartes_v2 | rejected (composition perdue) | v35_descartes_v3 | en gen |
+| v26_seneque_v2 | rejected (bordure rectangulaire) | v32_seneque_v3 | en gen |
+| v27_spinoza_v2 | rejected (perso centré) | v33_spinoza_v3 | en gen |
+
+**Verdict architectural** : reverted to Platon-simple template
+(template_B = ~430 chars, identique à seed 2600 qui a produit Platon).
+
+---
+
 ## Framework 3 channels (verrouillé 2026-05-23)
 
 L'user a clarifié sa nomenclature en 3 channels distincts (terme qui prime

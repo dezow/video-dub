@@ -58,24 +58,24 @@ _TEMPLATE_A = (
     "The figure is far right, small, dignified, recognizable, charismatic."
 )
 
+# IMPORTANT — TEMPLATE B IS SACRED.
+# This is the verbatim prompt that produced Plato (v13_platon, seed 2600).
+# DO NOT add `EXTREMELY SOFT`, `IRREGULAR CLOUDLIKE`, `NOT vertical line`,
+# `SERIOUS THEMATIC SCENE`, or other intensifiers — they degrade Flux 2
+# output (negations get reinforced, attention budget gets dispersed).
+# To produce a NEW figure : vary ONLY {subject}, {bg_detail}, {palette}.
+# Never touch the compositional scaffold. See RECIPE.md §Prompt-stability.
 _TEMPLATE_B = (
-    "Vintage cinematic oil painting masterpiece in the style of a classical "
-    "Renaissance composition (reference: Plato bg_v13 canon). "
+    "Vintage cinematic oil painting masterpiece. "
     "On the RIGHT half of the frame: {subject}. "
     "The figure is MAGNIFIED, TALL, IMPOSING — a magnified figure of authority "
-    "filling the right portion vertically, chest-up framing in three-quarter view "
-    "(NOT profile, NOT full body). "
-    "The LEFT half of the frame is a SERIOUS THEMATIC SCENE depicting {bg_detail}, "
-    "rendered as a real painted environment (NOT a blank parchment, NOT scrolls "
-    "with glyphs, NOT abstract symbols) — it must look like a coherent visual context "
-    "for the figure, with depth, lighting, and atmospheric haze. "
-    "The TRANSITION between the two halves is an IRREGULAR CLOUDLIKE blend, like "
-    "weathered fresco fading into mist, with soft organic patches where the aged "
-    "parchment texture peeks through (NOT a vertical line, NOT a sharp split, NOT "
-    "a torn paper edge), the blend zone is wide and atmospheric. "
-    "{palette} Tall vertical 9:16 portrait composition. "
-    "Dignified figure of authority on the right, thematic painted scene on the left, "
-    "irregular cloudlike fade between them."
+    "filling the right portion vertically, chest-up framing in three-quarter view. "
+    "The LEFT half of the frame is a contrasting void: an aged parchment-coloured "
+    "background with {bg_detail}. "
+    "A SOFT VERTICAL BLEND zone between the two halves — sharp visual division "
+    "but smoothly painted, no harsh cutout, no torn edge. "
+    "{palette} Tall vertical 9:16 portrait. "
+    "Dignified figure of authority on the right, atmospheric parchment void on the left."
 )
 
 _TEMPLATE_C = (
