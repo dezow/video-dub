@@ -1,0 +1,38 @@
+{
+  "id": "demo_de_gaulle",
+  "template": "composite_list",
+  "topic": "Ce que nos grands-parents savaient",
+  "title": [
+    "CE QUE NOS",
+    "GRANDS-PARENTS",
+    "SAVAIENT DÉJÀ"
+  ],
+  "title_accent_words": ["SAVAIENT"],
+  "items": [
+    {
+      "polarity": "positive",
+      "head": "Ta parole, c'est ton honneur.",
+      "body": "Pas besoin de contrat. Un homme qui tient sa parole vaut plus qu'un papier signé."
+    },
+    {
+      "polarity": "positive",
+      "head": "Le travail ne ment jamais.",
+      "body": "Pas de raccourci, pas de hack. La sueur est le seul investissement sans risque."
+    },
+    {
+      "polarity": "negative",
+      "head": "Tout le monde n'est pas ton ami.",
+      "body": "Ceux qui sourient devant toi et parlent dans ton dos, ils ont toujours existé."
+    },
+    {
+      "polarity": "positive",
+      "head": "On juge un homme à ses actes.",
+      "body": "Pas à ses promesses. Pas à ses excuses. À ce qu'il fait quand personne ne regarde."
+    }
+  ],
+  "conclusion": "— De Gaulle n'aurait pas dit mieux.",
+  "watermark": "Dure Réalité",
+  "focus": "right",
+  "music_tag": "melancolic_piano",
+  "duration_s": 8
+}

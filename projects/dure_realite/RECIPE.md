@@ -550,10 +550,48 @@ dans le script JSON :
 
 ---
 
+## Content DA (2026-05-24)
+
+**Approche** : boomer-séduction — tap-in conservateur malin. Des vérités
+avec lesquelles on est "forcément d'accord", portées par l'argument
+d'autorité d'une figure historique reconnaissable.
+
+**Le content doit matcher la figure** :
+- De Gaulle → valeurs conservatrices/patriotiques
+- Platon → allégorie de la caverne, monde des idées, courage de douter
+- Nietzsche → volonté de puissance, surhomme, auto-dépassement
+- Marc Aurèle → stoïcisme, contrôle de soi, acceptation
+- Freud → inconscient, mécanismes de défense, vérité intérieure
+
+**Authenticité des citations** : valeur ajoutée mais SECONDAIRE. Tant que
+la DA et les idées globales de la figure sont respectées, on peut
+adapter/paraphraser.
+
+**Script JSON format** : voir `scripts/demo_de_gaulle.json` ou
+`scripts/demo_platon.json` pour le format canon.
+
+---
+
+## Effet film vintage (2026-05-24)
+
+**Module** : `shared/shorts/film_effects.py`
+- Presets : `light` / `medium` / `heavy`
+- Composants : grain (noise), curves vintage, vignette, scratches verticales
+- 100% FFmpeg natif, zéro dépendance externe
+- Bitrate cap 6 Mbps (le grain détruit la compression)
+
+**A/B test montage** (pending review dans `demos/`) :
+- **Approche A** : composite texte → film effect (grain SUR texte = plus
+  immersif/authentique, 2.1 MB)
+- **Approche B** : film effect → composite texte (texte net SUR grain =
+  plus lisible/pro, 0.5 MB)
+
+---
+
 ## MP4 final
 
-**Assembler** : `scripts/dure_realite_v0_assemble_mp4.py::assemble_one()`
-ou `shared/shorts/assemble_shorts.py`.
+**Assembler** : `scripts/dure_realite_demo_assembly.py` (nouveau, A/B
+test) ou `shared/shorts/assemble_shorts.py` (basique).
 
 **Params canon** :
 - Durée : **8.0 s** (configurable par script `duration_s`)

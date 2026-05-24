@@ -1,0 +1,38 @@
+{
+  "id": "demo_platon",
+  "template": "composite_list",
+  "topic": "La caverne de Platon appliquée à ta vie",
+  "title": [
+    "TU VIS DANS",
+    "UNE CAVERNE",
+    "SANS LE SAVOIR"
+  ],
+  "title_accent_words": ["CAVERNE"],
+  "items": [
+    {
+      "polarity": "negative",
+      "head": "Tu confonds l'ombre et la réalité.",
+      "body": "Les réseaux sociaux, les infos, les opinions des autres : ce ne sont que des reflets sur un mur."
+    },
+    {
+      "polarity": "negative",
+      "head": "Le confort te rend prisonnier.",
+      "body": "Plus tu restes assis dans le noir, plus la lumière te fait peur."
+    },
+    {
+      "polarity": "positive",
+      "head": "Celui qui sort de la caverne souffre d'abord.",
+      "body": "La vérité éblouit. Mais une fois que tes yeux s'adaptent, tu ne veux plus revenir."
+    },
+    {
+      "polarity": "positive",
+      "head": "Le savoir vrai exige le courage de douter.",
+      "body": "Remets en question ce que tout le monde accepte. C'est là que commence la philosophie."
+    }
+  ],
+  "conclusion": "— L'allégorie de la caverne, Platon",
+  "watermark": "Dure Réalité",
+  "focus": "right",
+  "music_tag": "melancolic_piano",
+  "duration_s": 8
+}

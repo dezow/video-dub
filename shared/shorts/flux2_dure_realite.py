@@ -109,11 +109,37 @@ _TEMPLATE_D = (
     "The figure feels like a portrait emerging from an ancient illuminated manuscript."
 )
 
+# TEMPLATE E — THE REAL CANON.
+# Verbatim scaffold from v3_greek_philosopher_turq (seed 700, approved) and
+# v2_african_sage_blue (seed 600, approved). Both share this identical
+# structure. The blend between figure and background is ORGANIC — no
+# "SOFT VERTICAL BLEND zone", no "contrasting void", no "RIGHT half".
+# The figure is SMALL (25-30%), the bg is described naturally, and the
+# transition happens implicitly. This is what the user validated as the
+# best composition across all iterations.
+# Vary ONLY {subject}, {bg_detail}, {palette}. Never touch the scaffold.
+_TEMPLATE_E = (
+    "Vintage cinematic oil painting in baroque chiaroscuro style. "
+    "Painted brushwork visible, masterful renaissance fine art. "
+    "{subject} positioned at the FAR RIGHT EDGE of the frame, "
+    "occupying only the right 20% of the canvas (right margin). "
+    "Chest-up framing (American shot / waist-up). "
+    "Three-quarter view, the subject's face turned toward camera "
+    "with light catching the cheek. "
+    "The figure gradually emerges from the atmospheric background. "
+    "{bg_detail}. "
+    "The LEFT 80% of the frame is intentionally empty negative space "
+    "(textured atmospheric background, no other subjects). "
+    "Painted parchment texture on the edges. "
+    "{palette} Tall vertical 9:16 portrait composition. Deep dramatic shadows."
+)
+
 _TEMPLATES = {
     "A": _TEMPLATE_A,
     "B": _TEMPLATE_B,
     "C": _TEMPLATE_C,
     "D": _TEMPLATE_D,
+    "E": _TEMPLATE_E,
 }
 
 _METHOD_FULL_NAME = {
@@ -121,6 +147,7 @@ _METHOD_FULL_NAME = {
     "B": "B_split_franc",
     "C": "C_torn_parchment",
     "D": "D_parchment_dominant",
+    "E": "E_organic_blend",
 }
 
 
@@ -129,7 +156,7 @@ def build_prompt(method: str, subject: str, palette: str = "",
     """Build the Flux 2 prompt for the given method."""
     method = method.upper()
     if method not in _TEMPLATES:
-        raise ValueError(f"Unknown method {method!r}, must be A/B/C/D")
+        raise ValueError(f"Unknown method {method!r}, must be A/B/C/D/E")
     tpl = _TEMPLATES[method]
     return tpl.format(subject=subject, palette=palette, bg_detail=bg_detail)
 
