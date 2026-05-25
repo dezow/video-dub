@@ -556,16 +556,92 @@ dans le script JSON :
 avec lesquelles on est "forcément d'accord", portées par l'argument
 d'autorité d'une figure historique reconnaissable.
 
-**Le content doit matcher la figure** :
-- De Gaulle → valeurs conservatrices/patriotiques
-- Platon → allégorie de la caverne, monde des idées, courage de douter
-- Nietzsche → volonté de puissance, surhomme, auto-dépassement
-- Marc Aurèle → stoïcisme, contrôle de soi, acceptation
-- Freud → inconscient, mécanismes de défense, vérité intérieure
+**Fil rouge** : TON CONSERVATEUR, VALEURS DES ANCIENS, TRADITIONNEL,
+PASSÉ FANTASMÉ. Chaque bullet point = un contraste "AVANT nos anciens
+savaient / AUJOURD'HUI on a perdu ça". Le viewer se sent du bon côté
+(celui qui sait), les AUTRES sont pointés (la foule, les gens, etc.).
+JAMAIS de "TU" accusateur envers le viewer.
+
+### Roster figures — ordre de priorité
+
+**Priorité 1 : Figures FRANÇAISES** (connues, respectées, vieilles) :
+De Gaulle, Napoléon, Victor Hugo, Pasteur, Molière, Jeanne d'Arc,
+Marie Curie, Clemenceau, Voltaire, Pascal, Descartes.
+
+**Priorité 2 : Figures non-FR très connues des français** (lycée, culture) :
+Marc Aurèle, Platon, Aristote, Sénèque, Socrate, Nietzsche, Freud, Spinoza.
+
+Quand le roster P1 est épuisé, on passe à P2.
+
+**Le content doit matcher la figure** mais le TON reste le même :
+- De Gaulle → honneur, parole, travail, patriotisme
+- Platon → sagesse, penser par soi-même, vérité vs apparence
+- Nietzsche → force, adversité, discipline
+- Marc Aurèle → silence, stoïcisme, ne pas se plaindre
+- Freud → honnêteté envers soi-même, affronter la réalité
+- Voltaire → penser avant de parler, doute, lecture
+- Sénèque → valeur du temps, simplicité, patience
+- Aristote → habitudes, excellence, éducation
+- Pascal → silence, intériorité, réflexion
+- Pasteur → préparation, travail, science
 
 **Authenticité des citations** : valeur ajoutée mais SECONDAIRE. Tant que
 la DA et les idées globales de la figure sont respectées, on peut
 adapter/paraphraser.
+
+### Catalogue de titres (30+, varier !)
+
+Règle : 2-3 lignes, 3-4 mots par ligne, GÉNÉRIQUES (marchent sans
+connaître la figure), DIRECTS, CASH. Max 1 sur 5 commence par "Avant".
+
+**Structures validées** :
+- "CE QUE NOS GRANDS-PARENTS SAVAIENT DÉJÀ"
+- "LES ANCIENS AVAIENT TOUT COMPRIS"
+- "NOS ANCÊTRES NE SE PLAIGNAIENT PAS"
+- "LES HABITUDES FAISAIENT LES GRANDS HOMMES"
+- "LA CHANCE NE SOURIT QU'AUX PRÉPARÉS"
+
+**Catalogue (piocher + adapter)** :
+
+Nostalgie directe :
+- "ON A PERDU L'ESSENTIEL"
+- "CE QU'ON NE DIT PLUS AUX JEUNES"
+- "NOS GRANDS-PÈRES AVAIENT RAISON"
+- "ON SAVAIT VIVRE AVEC PEU"
+- "ILS AVAIENT COMPRIS CE QU'ON A OUBLIÉ"
+
+Constat cash :
+- "PERSONNE NE VEUT L'ENTENDRE"
+- "LA VÉRITÉ QU'ON CACHE"
+- "CE QUE TOUT LE MONDE SAIT MAIS PERSONNE NE DIT"
+- "5 VÉRITÉS QUI DÉRANGENT"
+- "LE PROBLÈME, C'EST SIMPLE"
+
+Valeurs perdues :
+- "L'HONNEUR A DISPARU"
+- "LA PAROLE NE VAUT PLUS RIEN"
+- "LE SILENCE ÉTAIT UNE FORCE"
+- "LE TRAVAIL AVAIT UN SENS"
+- "LE RESPECT SE MÉRITAIT"
+
+Opposition ancien/moderne :
+- "ON A ÉLEVÉ UNE GÉNÉRATION DE FAIBLES"
+- "ON PARLAIT MOINS, ON FAISAIT PLUS"
+- "LE BRUIT A REMPLACÉ LA SAGESSE"
+- "ON A CONFONDU CONFORT ET BONHEUR"
+- "LE MONDE TOURNE À L'ENVERS"
+
+Autorité / sagesse :
+- "LES SAGES PARLAIENT PEU"
+- "LES ANCIENS NE SE TROMPAIENT PAS"
+- "LA SAGESSE A UN PRIX"
+- "LES FORTS NE DEMANDAIENT RIEN"
+- "L'EXPÉRIENCE VAUT PLUS QUE L'OPINION"
+
+Questions rhétoriques :
+- "ET SI NOS ANCÊTRES AVAIENT RAISON ?"
+- "POURQUOI ON N'ÉCOUTE PLUS LES ANCIENS ?"
+- "QU'EST-CE QU'ON A PERDU EN ROUTE ?"
 
 **Script JSON format** : voir `scripts/demo_de_gaulle.json` ou
 `scripts/demo_platon.json` pour le format canon.

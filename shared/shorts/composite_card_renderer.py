@@ -175,15 +175,11 @@ def render_composite(
         or da.get("text_zone_right_fraction", 0.62)
     )
 
-    # Darken left zone (where text goes) for legibility
-    if apply_darken:
-        text_zone = (
-            0,
-            0,
-            int(W * text_zone_frac),
-            int(H * 0.95),
-        )
-        bg = _darken_zone(bg, text_zone, alpha=da.get("text_zone_alpha", 0.35))
+    # Darken left zone (where text goes) for legibility — full height
+    darken_alpha = da.get("text_zone_alpha", 0.35)
+    if apply_darken and darken_alpha > 0:
+        text_zone = (0, 0, int(W * text_zone_frac), H)
+        bg = _darken_zone(bg, text_zone, alpha=darken_alpha)
 
     img = bg
     draw = ImageDraw.Draw(img)
@@ -218,91 +214,129 @@ def render_composite(
     head_font = _load_font(fonts["body_emphasis"], base)
     body_font = _load_font(fonts["body"], base)
     marker_size = 38
-    marker_indent = marker_size + 24  # pixels between marker right-edge and text start
-    # FIX: body_max_w must account for the marker indent — same on every
-    # wrapped line (line 2+ aligns to text_x, not to margin_x, so the
-    # available width is reduced).
-    body_max_w = int(W * text_zone_frac) - 2 * layout["margin_x"] - marker_indent
+    marker_style = pal.get("marker_positive", "none")
+    use_numbered = marker_style == "numbered"
+    use_markers = marker_style not in ("none", "numbered")
+    marker_indent = (marker_size + 18) if (use_numbered or use_markers) else 0
+    overflow_frac = 0.20
+    body_max_w = int(W * (text_zone_frac + overflow_frac * (1 - text_zone_frac))) - 2 * layout["margin_x"] - marker_indent
 
-    for item in items:
-        polarity = item.get("polarity", "neutral")
-        marker_color = (
-            pal.get("marker_positive", "#3FA757") if polarity == "positive"
-            else pal.get("marker_negative", "#C73E2E") if polarity == "negative"
-            else pal.get("title_accent", "#A0211D")
-        )
-        marker_text = "✓" if polarity == "positive" else "✗" if polarity == "negative" else "■"
-        # Filled square marker with white symbol inside
+    # Auto-fit: measure total content height, shrink fonts if overflow
+    max_y = H - layout.get("margin_bottom", 200)
+    available_h = max_y - y
+    scale = 1.0
+    for attempt in range(5):
+        test_y = 0
+        h_font_sz = int(fonts["body_emphasis"]["size_px"] * scale)
+        b_font_sz = int(fonts["body"]["size_px"] * scale)
+        t_head = _load_font(fonts["body_emphasis"], base, size_override=h_font_sz)
+        t_body = _load_font(fonts["body"], base, size_override=b_font_sz)
+        t_bmw = int(W * (text_zone_frac + overflow_frac * (1 - text_zone_frac))) - 2 * layout["margin_x"] - marker_indent
+        for item in items:
+            for ln in _wrap(item.get("head", ""), t_head, t_bmw):
+                test_y += _measure(t_head, ln)[1] + 8
+            test_y += 6
+            for ln in _wrap(item.get("body", ""), t_body, t_bmw):
+                test_y += _measure(t_body, ln)[1] + 6
+            test_y += layout.get("body_line_gap", 20) + 10
+        test_y += 80  # conclusion + margin
+        if test_y <= available_h:
+            break
+        scale *= 0.9
+
+    if scale < 1.0:
+        head_font = _load_font(fonts["body_emphasis"], base,
+                               size_override=int(fonts["body_emphasis"]["size_px"] * scale))
+        body_font = _load_font(fonts["body"], base,
+                               size_override=int(fonts["body"]["size_px"] * scale))
+        body_max_w = int(W * (text_zone_frac + overflow_frac * (1 - text_zone_frac))) - 2 * layout["margin_x"] - marker_indent
+
+    for idx, item in enumerate(items):
         mx = layout["margin_x"]
-        my = y + 8
-        draw.rounded_rectangle([mx, my, mx + marker_size, my + marker_size],
-                               radius=6, fill=marker_color)
-        # FIX: render ✓/✗ centered via PIL's anchor="mm" — cleaner than
-        # manual offset math which was off by font ascender.
-        marker_font_cfg = dict(fonts["title"])
-        marker_font_cfg["size_px"] = 26
-        m_font = _load_font(marker_font_cfg, base)
-        draw.text(
-            (mx + marker_size // 2, my + marker_size // 2),
-            marker_text, fill="#FFFFFF", font=m_font, anchor="mm",
-        )
+        if use_numbered:
+            my = y + 10
+            s = int(marker_size * 0.5)
+            sx, sy = mx, my
+            draw.rectangle([sx, sy, sx + s * 2, sy + s * 2],
+                           outline="#F4ECD7", width=3)
+            num_font = _load_font(fonts["title"], base, size_override=int(s * 1.4))
+            draw.text((sx + s, sy + s), str(idx + 1),
+                      fill="#F4ECD7", font=num_font, anchor="mm")
 
-        # Head text (bold bordeaux)
-        text_x = mx + marker_size + 24
+        text_x = mx + marker_indent
         head = item.get("head", "")
+        if fonts.get("body_emphasis", {}).get("uppercase"):
+            head = head.upper()
         head_lines = _wrap(head, head_font, body_max_w)
         for ln in head_lines:
             _text_with_shadow(draw, (text_x, y), ln, head_font, pal["title_accent"])
-            y += _measure(head_font, ln)[1] + 4
+            y += _measure(head_font, ln)[1] + 8
 
-        # Body description (regular dark/light)
+        y += 6
         body = item.get("body", "")
         if body:
             body_lines = _wrap(body, body_font, body_max_w)
             for ln in body_lines:
                 _text_with_shadow(draw, (text_x, y), ln, body_font,
                                   pal.get("body_on_dark", "#F4ECD7"))
-                y += _measure(body_font, ln)[1] + 4
-        y += layout.get("body_line_gap", 20)
+                y += _measure(body_font, ln)[1] + 6
+        y += layout.get("body_line_gap", 20) + 10
 
     # ── Conclusion (centered, bordeaux bold) ──
     conclusion = script.get("conclusion")
     if conclusion:
-        y += 20
+        y += 40
         concl_font_cfg = dict(fonts["body_emphasis"])
-        concl_font_cfg["size_px"] = fonts["body_emphasis"]["size_px"] + 6
+        concl_font_cfg["size_px"] = fonts["body_emphasis"]["size_px"] + 8
         concl_font = _load_font(concl_font_cfg, base)
         concl_lines = _wrap(conclusion, concl_font, body_max_w + 70)
         for ln in concl_lines:
-            w, h = _measure(concl_font, ln)
+            tw, th = _measure(concl_font, ln)
             cx = layout["margin_x"]
             _text_with_shadow(draw, (cx, y), ln, concl_font, pal["title_accent"])
-            y += h + 8
+            y += th + 8
+        line_x = cx + 15
+        line_w = min(tw + 20, body_max_w)
+        draw.line([(line_x, y + 24), (line_x + line_w, y + 24)],
+                  fill="#F4ECD7", width=8)
+        y += 12
 
-    # ── Watermark "Abonnez-vous à notre chaîne" en script doré jaune en bas ──
-    watermark = script.get("watermark") or "Abonnez-vous à notre chaîne"
+    watermark = da.get("signature_text", "@DureRéalité")
     sig_font = _load_font(fonts["signature"], base)
-    # FIX: shrink the font if the watermark is too wide for canvas (avoid
-    # horizontal clipping). Cap at width = 90% canvas.
-    wm_max_w = int(W * 0.9)
-    while True:
-        wm_w, wm_h = _measure(sig_font, watermark)
-        if wm_w <= wm_max_w or sig_font.size <= 40:
-            break
-        sig_font = _load_font(fonts["signature"], base,
-                              size_override=int(sig_font.size * 0.9))
-    # FIX: keep watermark inside bottom 50px safe-zone (mobile UI overlay).
-    wm_y = min(H - 130, H - wm_h - 60)
+    wm_w, wm_h = _measure(sig_font, watermark)
+    wm_y = H - wm_h - 50
     wm_x = (W - wm_w) // 2
-    # Bright background bar for watermark legibility (slight)
-    pad = 18
-    bar = Image.new("RGBA", (wm_w + pad * 2, wm_h + pad), (0, 0, 0, 100))
-    bar = bar.filter(ImageFilter.GaussianBlur(6))
-    img.paste(bar, (wm_x - pad, wm_y - pad // 2), bar)
-    draw = ImageDraw.Draw(img)
     _text_with_shadow(draw, (wm_x, wm_y), watermark, sig_font,
                       pal.get("watermark_yellow", "#FFD83A"),
-                      shadow_color=(80, 50, 0))
+                      shadow_color=(40, 30, 0))
+
+    # White border frame
+    fw = da.get("frame_width", 0)
+    if fw > 0:
+        draw.rectangle([0, 0, W - 1, H - 1], outline=(255, 255, 255), width=fw)
+        draw.rectangle([fw + 2, fw + 2, W - fw - 3, H - fw - 3],
+                        outline=(255, 255, 255, 80), width=1)
+
+    # Golden ornate frame overlay
+    frame_path = da.get("frame_image")
+    if frame_path:
+        fp = Path(frame_path)
+        if not fp.is_absolute():
+            fp = (base / fp).resolve()
+        if fp.exists():
+            frame_raw = Image.open(fp).convert("RGBA")
+            fw, fh = frame_raw.size
+            border_l = int(fw * 0.065)
+            border_t = int(fh * 0.055)
+            inner_frame = frame_raw.crop((border_l, border_t, fw - border_l, fh - border_t))
+            frame = inner_frame.resize((W, H), Image.LANCZOS)
+            pad = 36
+            shrunk = img.resize((W - 2 * pad, H - 2 * pad), Image.LANCZOS)
+            canvas = Image.new("RGB", (W, H), (30, 20, 10))
+            canvas.paste(shrunk, (pad, pad))
+            canvas = canvas.convert("RGBA")
+            canvas = Image.alpha_composite(canvas, frame)
+            img = canvas.convert("RGB")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path, "PNG", optimize=True)

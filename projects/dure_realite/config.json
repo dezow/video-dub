@@ -13,15 +13,14 @@
   },
   "da": {
     "name": "Cinematic Painting + Bordeaux on Sepia",
-    "version": "v1",
-    "description": "Fond peinture vintage cinematic (perso intégré côté droit). Texte superposé titre+liste+conclusion sur la moitié gauche assombrie. Highlights mots-clés en rouge bordeaux. Watermark CTA en script jaune doré.",
+    "version": "v2",
     "palette": {
       "title_primary": "#F4ECD7",
       "title_accent": "#C03030",
       "body_on_dark": "#F4ECD7",
       "body_emphasis": "#FFB070",
-      "marker_positive": "#3FA757",
-      "marker_negative": "#C73E2E",
+      "marker_positive": "numbered",
+      "marker_negative": "numbered",
       "watermark_yellow": "#FFD83A",
       "shadow": "#000000"
     },
@@ -32,14 +31,13 @@
         "uppercase": true
       },
       "body": {
-        "file": "fonts/CormorantGaramond-VF.ttf",
-        "wght_axis": 600,
-        "size_px": 40
+        "file": "fonts/Poppins-Bold.ttf",
+        "size_px": 36
       },
       "body_emphasis": {
-        "file": "fonts/CormorantGaramond-VF.ttf",
-        "wght_axis": 800,
-        "size_px": 46
+        "file": "fonts/Poppins-Bold.ttf",
+        "size_px": 44,
+        "uppercase": true
       },
       "body_italic": {
         "file": "fonts/CormorantGaramond-Italic-VF.ttf",
@@ -47,20 +45,22 @@
         "size_px": 40
       },
       "signature": {
-        "file": "fonts/GreatVibes-Regular.ttf",
-        "size_px": 76
+        "file": "fonts/Poppins-Bold.ttf",
+        "size_px": 42
       }
     },
     "layout": {
       "margin_x": 60,
       "margin_top": 90,
-      "margin_bottom": 200,
-      "title_to_body_gap": 50,
-      "body_line_gap": 22
+      "margin_bottom": 140,
+      "title_to_body_gap": 40,
+      "body_line_gap": 18
     },
-    "text_zone_right_fraction": 0.62,
-    "text_zone_alpha": 0.50,
+    "text_zone_right_fraction": 0.50,
+    "text_zone_alpha": 0.40,
     "vignette_strength": 0.55,
-    "signature_text": "Dure Réalité"
+    "frame_image": "",
+    "frame_width": 0,
+    "signature_text": "@DureRéalité"
   }
 }

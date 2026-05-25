@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<title>Dure Réalité — A/B Test v2</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a1a;color:#eee;font-family:system-ui;padding:20px}
+h1{text-align:center;margin-bottom:10px;color:#FFD83A}
+.legend{text-align:center;margin-bottom:30px;font-size:14px;color:#aaa}
+.fig{margin-bottom:50px;border-top:2px solid #333;padding-top:20px}
+.fig-title{font-size:22px;font-weight:bold;margin-bottom:15px;color:#C03030}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{text-align:center}
+.card img{width:100%;border-radius:6px;cursor:pointer;transition:transform .2s}
+.card img:hover{transform:scale(1.03)}
+.label{margin-top:6px;font-size:13px;color:#ccc}
+.sn{font-weight:bold;color:#FFD83A}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.95);z-index:1000;justify-content:center;align-items:center}
+.modal.active{display:flex}
+.modal img{max-height:95vh;max-width:95vw}
+</style></head><body>
+<h1>Dure Réalité — A/B Test v2 (passé fantasmé)</h1>
+<div class="legend">5 stratégies rouge × 10 figures — contenu nostalgique "avant / aujourd'hui"</div>
+<div class="fig"><div class="fig-title">De Gaulle — « AVANT, LES HOMMES AVAIENT »</div><div class="grid">
+<div class="card"><img src="de_gaulle_A.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">A: Sans ombre</span></div></div>
+<div class="card"><img src="de_gaulle_B.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">B: Fond crème</span></div></div>
+<div class="card"><img src="de_gaulle_C.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">C: Outline blanc</span></div></div>
+<div class="card"><img src="de_gaulle_D.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">D: Voile léger</span></div></div>
+<div class="card"><img src="de_gaulle_E.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">E: Ombre crème</span></div></div>
+</div></div>
+<div class="fig"><div class="fig-title">Platon — « LES ANCIENS SAVAIENT DES »</div><div class="grid">
+<div class="card"><img src="platon_A.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">A: Sans ombre</span></div></div>
+<div class="card"><img src="platon_B.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">B: Fond crème</span></div></div>
+<div class="card"><img src="platon_C.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">C: Outline blanc</span></div></div>
+<div class="card"><img src="platon_D.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">D: Voile léger</span></div></div>
+<div class="card"><img src="platon_E.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">E: Ombre crème</span></div></div>
+</div></div>
+<div class="fig"><div class="fig-title">Marc Aurèle — « NOS ANCÊTRES NE SE »</div><div class="grid">
+<div class="card"><img src="marc_aurele_A.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">A: Sans ombre</span></div></div>
+<div class="card"><img src="marc_aurele_B.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">B: Fond crème</span></div></div>
+<div class="card"><img src="marc_aurele_C.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">C: Outline blanc</span></div></div>
+<div class="card"><img src="marc_aurele_D.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">D: Voile léger</span></div></div>
+<div class="card"><img src="marc_aurele_E.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">E: Ombre crème</span></div></div>
+</div></div>
+<div class="fig"><div class="fig-title">Nietzsche — « AVANT, LA DIFFICULTÉ FORGEAIT »</div><div class="grid">
+<div class="card"><img src="nietzsche_A.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">A: Sans ombre</span></div></div>
+<div class="card"><img src="nietzsche_B.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">B: Fond crème</span></div></div>
+<div class="card"><img src="nietzsche_C.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">C: Outline blanc</span></div></div>
+<div class="card"><img src="nietzsche_D.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">D: Voile léger</span></div></div>
+<div class="card"><img src="nietzsche_E.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">E: Ombre crème</span></div></div>
+</div></div>
+<div class="fig"><div class="fig-title">Freud — « AVANT, ON AFFRONTAIT LA »</div><div class="grid">
+<div class="card"><img src="freud_A.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">A: Sans ombre</span></div></div>
+<div class="card"><img src="freud_B.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">B: Fond crème</span></div></div>
+<div class="card"><img src="freud_C.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">C: Outline blanc</span></div></div>
+<div class="card"><img src="freud_D.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">D: Voile léger</span></div></div>
+<div class="card"><img src="freud_E.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">E: Ombre crème</span></div></div>
+</div></div>
+<div class="fig"><div class="fig-title">Voltaire — « AVANT, PARLER VOULAIT DIRE »</div><div class="grid">
+<div class="card"><img src="voltaire_A.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">A: Sans ombre</span></div></div>
+<div class="card"><img src="voltaire_B.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">B: Fond crème</span></div></div>
+<div class="card"><img src="voltaire_C.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">C: Outline blanc</span></div></div>
+<div class="card"><img src="voltaire_D.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">D: Voile léger</span></div></div>
+<div class="card"><img src="voltaire_E.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">E: Ombre crème</span></div></div>
+</div></div>
+<div class="fig"><div class="fig-title">Sénèque — « AVANT, LE TEMPS AVAIT »</div><div class="grid">
+<div class="card"><img src="seneque_A.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">A: Sans ombre</span></div></div>
+<div class="card"><img src="seneque_B.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">B: Fond crème</span></div></div>
+<div class="card"><img src="seneque_C.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">C: Outline blanc</span></div></div>
+<div class="card"><img src="seneque_D.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">D: Voile léger</span></div></div>
+<div class="card"><img src="seneque_E.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">E: Ombre crème</span></div></div>
+</div></div>
+<div class="fig"><div class="fig-title">Aristote — « LES HABITUDES FAISAIENT LES »</div><div class="grid">
+<div class="card"><img src="aristote_A.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">A: Sans ombre</span></div></div>
+<div class="card"><img src="aristote_B.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">B: Fond crème</span></div></div>
+<div class="card"><img src="aristote_C.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">C: Outline blanc</span></div></div>
+<div class="card"><img src="aristote_D.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">D: Voile léger</span></div></div>
+<div class="card"><img src="aristote_E.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">E: Ombre crème</span></div></div>
+</div></div>
+<div class="fig"><div class="fig-title">Pascal — « AVANT, LE SILENCE AVAIT »</div><div class="grid">
+<div class="card"><img src="pascal_A.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">A: Sans ombre</span></div></div>
+<div class="card"><img src="pascal_B.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">B: Fond crème</span></div></div>
+<div class="card"><img src="pascal_C.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">C: Outline blanc</span></div></div>
+<div class="card"><img src="pascal_D.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">D: Voile léger</span></div></div>
+<div class="card"><img src="pascal_E.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">E: Ombre crème</span></div></div>
+</div></div>
+<div class="fig"><div class="fig-title">Pasteur — « AVANT, ON SE PRÉPARAIT AVANT »</div><div class="grid">
+<div class="card"><img src="pasteur_A.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">A: Sans ombre</span></div></div>
+<div class="card"><img src="pasteur_B.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">B: Fond crème</span></div></div>
+<div class="card"><img src="pasteur_C.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">C: Outline blanc</span></div></div>
+<div class="card"><img src="pasteur_D.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">D: Voile léger</span></div></div>
+<div class="card"><img src="pasteur_E.png" onclick="openModal(this.src)"/><div class="label"><span class="sn">E: Ombre crème</span></div></div>
+</div></div>
+<div class="modal" id="m" onclick="this.classList.remove('active')"><img id="mi"/></div>
+<script>function openModal(s){document.getElementById("mi").src=s;document.getElementById("m").classList.add("active")}document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("m").classList.remove("active")})</script></body></html>

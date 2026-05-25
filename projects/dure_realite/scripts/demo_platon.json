@@ -1,36 +1,36 @@
 {
   "id": "demo_platon",
   "template": "composite_list",
-  "topic": "La caverne de Platon appliquée à ta vie",
+  "topic": "Les anciens avaient tout compris",
   "title": [
-    "TU VIS DANS",
-    "UNE CAVERNE",
-    "SANS LE SAVOIR"
+    "LES ANCIENS",
+    "AVAIENT TOUT",
+    "COMPRIS"
   ],
-  "title_accent_words": ["CAVERNE"],
+  "title_accent_words": ["COMPRIS"],
   "items": [
     {
-      "polarity": "negative",
-      "head": "Tu confonds l'ombre et la réalité.",
-      "body": "Les réseaux sociaux, les infos, les opinions des autres : ce ne sont que des reflets sur un mur."
+      "polarity": "neutral",
+      "head": "Les apparences trompent toujours.",
+      "body": "Ceux qui brillent en public sont souvent vides en privé."
     },
     {
-      "polarity": "negative",
-      "head": "Le confort te rend prisonnier.",
-      "body": "Plus tu restes assis dans le noir, plus la lumière te fait peur."
+      "polarity": "neutral",
+      "head": "Un vrai leader pense avant d'agir.",
+      "body": "Aujourd'hui tout le monde parle, personne ne réfléchit."
     },
     {
-      "polarity": "positive",
-      "head": "Celui qui sort de la caverne souffre d'abord.",
-      "body": "La vérité éblouit. Mais une fois que tes yeux s'adaptent, tu ne veux plus revenir."
+      "polarity": "neutral",
+      "head": "La foule a toujours tort.",
+      "body": "Si tout le monde est d'accord, méfie-toi."
     },
     {
-      "polarity": "positive",
-      "head": "Le savoir vrai exige le courage de douter.",
-      "body": "Remets en question ce que tout le monde accepte. C'est là que commence la philosophie."
+      "polarity": "neutral",
+      "head": "Le savoir rend libre, pas riche.",
+      "body": "On a oublié ça. Nos anciens le savaient."
     }
   ],
-  "conclusion": "— L'allégorie de la caverne, Platon",
+  "conclusion": "— Platon",
   "watermark": "Dure Réalité",
   "focus": "right",
   "music_tag": "melancolic_piano",

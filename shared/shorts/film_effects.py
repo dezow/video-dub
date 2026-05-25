@@ -26,37 +26,34 @@ from pathlib import Path
 # Preset intensities. Each preset is a dict of filter params.
 PRESETS = {
     "light": {
-        "noise_strength": 12,      # 0-40 ; 12 = bruit léger
-        "noise_alpha": 0.7,        # opacity du noise
-        "vignette_angle": "PI/5",  # opening angle (PI/4 = strong, PI/3 = subtle)
-        "blur_sigma": 0.0,         # 0 = pas de blur
-        "flicker_amp": 0.04,       # amplitude luminance variation (0-0.15)
-        "scratch_count": 2,        # nombre de scratches sur la durée totale
+        "noise_strength": 8,       # subtle TV snow
+        "vignette_angle": "PI/5",
+        "blur_sigma": 0.0,
+        "scratch_count": 3,
         "scratch_duration_s": 0.08,
-        "use_vintage_curves": True,
-        "fps_target": 0,           # 0 = no change
+        "use_vintage_curves": False,  # NO color alteration
+        "snow_strength": 15,       # white pixel snow overlay
+        "fps_target": 0,
     },
     "medium": {
-        "noise_strength": 20,
-        "noise_alpha": 0.85,
+        "noise_strength": 14,
         "vignette_angle": "PI/4.5",
-        "blur_sigma": 0.3,
-        "flicker_amp": 0.07,
-        "scratch_count": 4,
+        "blur_sigma": 0.0,
+        "scratch_count": 5,
         "scratch_duration_s": 0.1,
-        "use_vintage_curves": True,
+        "use_vintage_curves": False,
+        "snow_strength": 25,
         "fps_target": 0,
     },
     "heavy": {
-        "noise_strength": 32,
-        "noise_alpha": 1.0,
+        "noise_strength": 22,
         "vignette_angle": "PI/4",
-        "blur_sigma": 0.6,
-        "flicker_amp": 0.12,
-        "scratch_count": 7,
+        "blur_sigma": 0.3,
+        "scratch_count": 8,
         "scratch_duration_s": 0.12,
-        "use_vintage_curves": True,
-        "fps_target": 18,          # frame rate stutter
+        "use_vintage_curves": False,
+        "snow_strength": 40,
+        "fps_target": 18,
     },
 }
 
@@ -89,25 +86,12 @@ def _build_filter(duration_s: float, preset: dict, seed: int = 42, width: int = 
     # 4. Vignette (organic darken edges)
     parts.append(f"vignette=angle={preset['vignette_angle']}")
 
-    # 5. Flicker — luminance variation per frame via geq (uses time variable T)
-    # Amplitude defines how much the luminance fluctuates
-    if preset["flicker_amp"] > 0:
-        amp = preset["flicker_amp"]
-        # `eq=brightness=` with `enable='between(...)'` but we want continuous —
-        # use lutrgb-like approach. Simpler : eq=brightness with timeline.
-        # Use 'eq' filter on a sinusoidal variation through 'sendcmd' or just
-        # mod the noise opacity for a simple flicker feel.
-        # Pure ffmpeg solution : `noise` already adds temporal noise. We'll
-        # bias the brightness via a low-amp curves modification.
-        # Simplest : use the `colorbalance` periodic via lavfi expressions
-        # — too complex. Fall back to `noise` strength oscillation.
-        # KEEP IT SIMPLE : skip per-frame brightness flicker, rely on noise.
-        pass
-
-    # 6. Noise — temporal + uniform grain
+    # 5. Noise — temporal grain (subtle background texture)
     if preset["noise_strength"] > 0:
         s = preset["noise_strength"]
         parts.append(f"noise=alls={s}:allf=t+u")
+
+    # 6. TV snow is handled via filter_complex (not simple -vf), see below
 
     # 7. Vertical white scratches — drawbox at random t/x with short enable window
     # We pre-generate the scratch events with the seeded RNG so they're
@@ -155,21 +139,43 @@ def apply_film_effect(
     preset = PRESETS[intensity]
     duration = _ffprobe_duration(input_mp4)
     vf = _build_filter(duration, preset, seed)
-    print(f"[film_effect] {intensity} ({len(vf)} chars filter chain)")
-    # Bitrate cap : the noise filter destroys frame-to-frame redundancy →
-    # libx264 bitrate explodes (100+ Mbps observed without cap). Cap to 6 Mbps
-    # which is more than enough quality for 1080p YouTube Shorts.
-    cmd = [
-        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-        "-i", str(input_mp4),
-        "-vf", vf,
-        "-c:v", "libx264", "-crf", "22", "-preset", "medium", "-pix_fmt", "yuv420p",
-        "-maxrate", "6M", "-bufsize", "3M",
-        "-c:a", "copy",  # audio unchanged
-        "-movflags", "+faststart",
-        str(output_mp4),
-    ]
+    snow = preset.get("snow_strength", 0)
+    print(f"[film_effect] {intensity} (vf={len(vf)} chars, snow={snow})")
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
+
+    if snow > 0:
+        opacity = snow / 255.0
+        fc = (
+            f"[0:v]{vf}[main];"
+            f"nullsrc=s=1080x1920:d={duration}:r=30,"
+            f"geq=lum='random(1)*255':cb=128:cr=128,"
+            f"format=gray[snow];"
+            f"[main][snow]blend=all_mode=screen:all_opacity={opacity:.3f}[out]"
+        )
+        cmd = [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-i", str(input_mp4),
+            "-filter_complex", fc,
+            "-map", "[out]", "-map", "0:a?",
+            "-c:v", "libx264", "-crf", "22", "-preset", "medium",
+            "-pix_fmt", "yuv420p",
+            "-maxrate", "6M", "-bufsize", "3M",
+            "-c:a", "copy",
+            "-movflags", "+faststart",
+            str(output_mp4),
+        ]
+    else:
+        cmd = [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-i", str(input_mp4),
+            "-vf", vf,
+            "-c:v", "libx264", "-crf", "22", "-preset", "medium",
+            "-pix_fmt", "yuv420p",
+            "-maxrate", "6M", "-bufsize", "3M",
+            "-c:a", "copy",
+            "-movflags", "+faststart",
+            str(output_mp4),
+        ]
     subprocess.run(cmd, check=True)
     return output_mp4
 
