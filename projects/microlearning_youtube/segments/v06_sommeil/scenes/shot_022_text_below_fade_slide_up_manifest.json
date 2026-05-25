@@ -2,7 +2,7 @@
   "name": "shot_022_text_below_fade_slide_up",
   "spec": {
     "text": "Et voilà le vrai problème",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/decision-fatigue-9989_90047790_m1778511067.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/decision-fatigue-9989_50699439_m1778511067.png",
     "layout": "text_below",
     "duration_s": 1.5,
     "fps": 30,
@@ -59,5 +59,10 @@
     "poster": "shot_022_text_below_fade_slide_up_poster.png",
     "video": "shot_022_text_below_fade_slide_up.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/decision-fatigue-9989_50699439_m1778511067.png",
+    "image_mtime": 1779471718.2370532,
+    "tracking_mtime": 1779471248.2022705
+  }
 }

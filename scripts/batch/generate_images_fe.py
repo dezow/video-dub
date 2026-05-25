@@ -32,16 +32,11 @@ from shared.workflow_builder import Flux2PromptBuilder, Klein4BPromptBuilder
 
 PROJECTS = ROOT / "projects/microlearning_youtube"
 
-EPISODES = {
-    "v02_dopamine": PROJECTS / "scripts/script_v02_dopamine.json",
-    "v03_anxiete": PROJECTS / "scripts/script_v03_anxiete.json",
-    "v04_confiance": PROJECTS / "scripts/script_v04_confiance.json",
-    "v05_procrastination": PROJECTS / "scripts/script_v05_procrastination.json",
-    "v06_sommeil": PROJECTS / "scripts/script_v06_sommeil.json",
-    "v07_memoire": PROJECTS / "scripts/script_v07_memoire.json",
-    "v08_charisme": PROJECTS / "scripts/script_v08_charisme.json",
-    "v09_intelligence": PROJECTS / "scripts/script_v09_intelligence.json",
-}
+# T-13 audit 2026-05-19 : EPISODES auto-discovered (shared/microlearning_episodes.py).
+# Plus de hardcoded dict éparpillé sur 4 batch scripts — adding v10 = poser le
+# script_v10_*.json, no code edit.
+from shared.microlearning_episodes import episodes_dict
+EPISODES = episodes_dict()
 
 CHANNEL_CONFIG = {
     "F": {
@@ -79,6 +74,32 @@ def image_exists(seg_dir, shot_id, channel):
     pat_legacy = f"shot_{shot_id:02d}_flux_{channel}*.png"
     pat_new = f"shot_{shot_id:03d}_flux_{channel}*.png"
     return any(seg_dir.glob(pat_legacy)) or any(seg_dir.glob(pat_new))
+
+
+def next_version_name(seg_dir, shot_id, channel):
+    """T-V safety fix (2026-05-19) : compute the next available basename
+    `shot_NN_flux_X[_vN]` for this shot+channel WITHOUT overwriting any
+    existing version. Returns the canonical base if no PNG exists, else
+    appends `_v2`, `_v3`, ... per AssetDiscovery's `_v(\\d+)$` regex.
+
+    Why: previous code wrote `shot_NN_flux_X.png` direct → silent overwrite
+    of the previous Klein generation. The 2026-05-19 incident destroyed
+    637 originals of v04-v08 (recovered from _archive but viewer didn't
+    surface archive). Auto-versioning makes overwrite impossible by default.
+    """
+    import re
+    canonical_base = f"shot_{shot_id:02d}_flux_{channel}"
+    canonical_path = seg_dir / f"{canonical_base}.png"
+    if not canonical_path.exists():
+        # No file yet → write canonical
+        return canonical_base
+    # Find highest existing _v<N>, return _v<N+1>
+    max_v = 1  # canonical without suffix counts as v1
+    for f in seg_dir.glob(f"{canonical_base}_v*.png"):
+        m = re.search(r"_v(\d+)\.png$", f.name)
+        if m:
+            max_v = max(max_v, int(m.group(1)))
+    return f"{canonical_base}_v{max_v + 1}"
 
 
 def save_manifest(seg_dir, episode, channel, n_shots, conf):
@@ -132,7 +153,12 @@ def main():
     parser.add_argument("--channel", required=True, choices=["F", "E"], help="Channel to generate")
     parser.add_argument("--shots", help="Comma-separated shot IDs (e.g. 20,25,28)")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--force", action="store_true", help="Regenerate even if image exists")
+    parser.add_argument("--force", action="store_true",
+                        help="Overwrite canonical `shot_NN_flux_X.png` even if it exists. "
+                             "RISKY — destroys previous gen. Default = auto-suffix _v2/v3/...")
+    parser.add_argument("--skip-existing", action="store_true",
+                        help="Skip shot if any version (canonical or _vN) already exists. "
+                             "Default = generate a new _vN alongside.")
     parser.add_argument(
         "--workers", type=int, default=0,
         help="Concurrent workers (0 = match pool size = number of GPUs). "
@@ -197,13 +223,22 @@ def main():
                 log(f"  Shot {sid:03d}: SKIP (no {conf['prompt_field']})")
                 total_skip += 1
                 continue
-            if not args.force and image_exists(seg_dir, sid, args.channel):
+            # T-V safety (2026-05-19) : 3 modes opérateur stricts.
+            #   default                  → si canonical existe, AUTO-SUFFIXE en _v2/v3/...
+            #                              (jamais d'overwrite par accident).
+            #   --skip-existing          → si canonical existe, SKIP (legacy "image_exists" guard).
+            #   --force                  → écrit canonical, OVERWRITE.
+            #                              Réservé aux regens explicites OK pour écraser.
+            if args.skip_existing and image_exists(seg_dir, sid, args.channel):
                 total_skip += 1
                 continue
-            # Drift #8 fix (2026-05-18) : 3-digit shot ID. Existing v02-v09
-            # episodes keep their 2-digit assets (never deleted) ; new regens
-            # and new episodes use 3-digit going forward.
-            out_name = f"shot_{sid:03d}_flux_{args.channel}"
+            if args.force:
+                out_name = f"shot_{sid:02d}_flux_{args.channel}"
+            else:
+                # Default: never overwrite — auto-version. Preserves previous gen
+                # as canonical and writes the new one as _vN. Operator can then
+                # promote (cp) the chosen version to canonical from the viewer.
+                out_name = next_version_name(seg_dir, sid, args.channel)
             if args.dry_run:
                 log(f"  Shot {sid:03d}: [DRY] {args.channel} ({len(prompt)} chars)")
                 total_gen += 1

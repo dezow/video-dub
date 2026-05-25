@@ -2,7 +2,7 @@
   "name": "shot_014_text_below_fade_slide_up",
   "spec": {
     "text": "Ton sommeil fonctionne par cycles",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/human-in-the-loop_24490504_m1778501026.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/human-in-the-loop_34474528_m1778501026.png",
     "layout": "text_below",
     "duration_s": 1.7199999999999989,
     "fps": 30,
@@ -59,5 +59,10 @@
     "poster": "shot_014_text_below_fade_slide_up_poster.png",
     "video": "shot_014_text_below_fade_slide_up.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/human-in-the-loop_34474528_m1778501026.png",
+    "image_mtime": 1779471654.8083477,
+    "tracking_mtime": 1779471248.2022705
+  }
 }

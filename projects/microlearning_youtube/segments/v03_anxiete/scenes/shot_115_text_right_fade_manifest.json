@@ -1,7 +1,7 @@
 {
   "name": "shot_115_text_right_fade",
   "spec": {
-    "text": "Et technique numéro cinq : la respiration physiologique",
+    "text": "Et technique numéro **cinq** : la **respiration physiologique**",
     "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v03_anxiete/shot_115_flux_F.png",
     "layout": "text_right",
     "duration_s": 3.0600000000000023,
@@ -10,9 +10,9 @@
       1920,
       1080
     ],
-    "bg_color": "#FFFFFF",
-    "text_color": "#0F0F0F",
-    "accent_color": "#FF6A00",
+    "bg_color": "#ffffff",
+    "text_color": "#0f0f0f",
+    "accent_color": "#ff6a00",
     "text_font_path": null,
     "enter_transition": "fade",
     "exit_transition": "fade",
@@ -30,7 +30,8 @@
     "text_letter_spacing_pct": 0.0,
     "word_image_text": null,
     "word_image_bg_fade_s": 0.3,
-    "word_image_text_offset_s": 0.18
+    "word_image_text_offset_s": 0.18,
+    "image_size_pct": 124.0
   },
   "timing_plan": {
     "duration_s": 3.0600000000000023,

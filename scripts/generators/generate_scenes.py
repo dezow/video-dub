@@ -107,14 +107,33 @@ def _archive_prior_scene_variants(out_dir: Path, shot_id: int, *, keep_name: str
     """
     archive = out_dir / "_archive"
     archive.mkdir(parents=True, exist_ok=True)
-    prefix = f"shot_{shot_id:03d}_"
+    # T-11 audit 2026-05-18 : matcher EXACT name (mp4 / _poster.png /
+    # _manifest.json) au lieu de `stem.startswith(keep_name + "_")` qui
+    # gardait par erreur n'importe quel layout dont le stem commence par le
+    # keep_name (ex : `text_below_fade` est préfixe de
+    # `text_below_fade_slide_up`, donc le stale slide_up échappait à _archive
+    # et restait servi via le mtime tiebreaker downstream).
+    # On glob 2-digit ET 3-digit en parallèle pour couvrir legacy 1-99 +
+    # nouveau 100+ (Python `:02d` produit "01" pour 1 et "100" pour 100).
+    prefix2 = f"shot_{shot_id:02d}_"
+    prefix3 = f"shot_{shot_id:03d}_"
     ts = time.strftime("%Y%m%d_%H%M%S")
-    for f in out_dir.glob(f"{prefix}*"):
+    keep_basenames = {
+        f"{keep_name}.mp4",
+        f"{keep_name}.png",
+        f"{keep_name}_poster.png",
+        f"{keep_name}_manifest.json",
+    }
+    candidates = []
+    candidates.extend(out_dir.glob(f"{prefix2}*"))
+    if prefix3 != prefix2:
+        candidates.extend(out_dir.glob(f"{prefix3}*"))
+    for f in candidates:
         if f.is_dir():
             continue
-        # The 3 files about to be overwritten by render_scene (same base)
+        # The exact 3-4 files about to be overwritten by render_scene
         # don't need archiving — overwrite is atomic on POSIX.
-        if f.stem == keep_name or f.stem.startswith(keep_name + "_") or f.stem == keep_name + "_poster" or f.stem == keep_name + "_manifest":
+        if f.name in keep_basenames:
             continue
         target = archive / f"{ts}_{f.name}"
         f.rename(target)

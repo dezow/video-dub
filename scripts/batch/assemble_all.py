@@ -22,14 +22,9 @@ PROJECTS = ROOT / "projects" / "microlearning_youtube"
 OUTPUT_DIR = PROJECTS / "output"
 ASSEMBLE_SCRIPT = ROOT / "scripts" / "generators" / "assemble_microlearning.py"
 
-EPISODES = [
-    "v02_dopamine",
-    "v03_anxiete",
-    "v04_confiance",
-    "v05_procrastination",
-    "v06_sommeil",
-    "v07_memoire",
-]
+# T-13 audit 2026-05-19 : auto-discover (était hardcoded + manquait v08+v09).
+from shared.microlearning_episodes import episode_list
+EPISODES = episode_list()
 VOICES = ["deep600", "deep800", "youtube500"]
 
 

@@ -236,14 +236,16 @@ def auto_assign(
         ts = time.strftime("%Y%m%d_%H%M%S")
         backup = TRACKING_PATH.with_name(f"tracking.json.bak_{ts}_pre_auto_assign")
         shutil.copy2(TRACKING_PATH, backup)
-        # Stamp the auto-assign log inside tracking for forensics
+        # T-07 audit 2026-05-18 : `report["channels"]` est list[str] (L123,
+        # `channels` paramètre = ["I", "S"]). L'ancien code appelait `.items()`
+        # dessus → AttributeError crash APRÈS le tracking.json.write_text donc
+        # state corrompu. Le `report["summary"]` agrégé existe déjà (L228).
         tracking.setdefault("_auto_assign_log", []).append({
             "episode": episode,
             "ts": report["generated_at"],
             "channels": channels,
             "score_floor": score_floor,
-            "summary": {ch: {k: v for k, v in r.items() if k != "picks"}
-                         for ch, r in report["channels"].items()},
+            "summary": report.get("summary", {}),
         })
         TRACKING_PATH.write_text(json.dumps(tracking, indent=2, ensure_ascii=False))
         print(f"✓ Wrote {TRACKING_PATH} (backup at {backup.name})")

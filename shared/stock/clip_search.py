@@ -84,8 +84,12 @@ def _load_all_embeddings(channel: str | None = None, source: str | None = None):
         # P11d (2026-05-18) : also fetch caption_embedding for the 2nd cosine
         # signal. Assets without it get a zero vector (their caption_score will
         # be 0 → only visual + keyword count).
+        # T-15 audit 2026-05-19 : également les colonnes Ollama semantic
+        # (subjects/actions/emotions/setting + vision_caption) pour que
+        # `score_asset()` puisse les utiliser dans le keyword scoring.
         sql = ("SELECT id, source, slug, local_path, license, "
-               "clip_embedding, caption_embedding, provider_tags "
+               "clip_embedding, caption_embedding, provider_tags, "
+               "subjects, actions, emotions, setting, vision_caption "
                "FROM assets WHERE clip_embedding IS NOT NULL")
         params: list = []
         if channel:
@@ -118,7 +122,13 @@ def _load_all_embeddings(channel: str | None = None, source: str | None = None):
             cap_emb = np.frombuffer(cap_blob, dtype=np.float32)
             if cap_emb.shape[0] == 768:
                 cap_np[i] = cap_emb
-        meta.append((r["id"], r["source"], r["slug"], r["local_path"], r["license"], r["provider_tags"]))
+        # meta tuple positions : 0=id 1=source 2=slug 3=local_path 4=license
+        # 5=provider_tags 6=subjects 7=actions 8=emotions 9=setting 10=vision_caption
+        meta.append((
+            r["id"], r["source"], r["slug"], r["local_path"], r["license"],
+            r["provider_tags"], r["subjects"], r["actions"], r["emotions"],
+            r["setting"], r["vision_caption"],
+        ))
 
     # Move both to GPU once and keep there for all subsequent queries
     mat_gpu = torch.from_numpy(mat_np).to(device)
@@ -199,11 +209,17 @@ def clip_search(
     cap_scores = cap_scores_gpu.cpu().numpy()
 
     # Keyword boost on CPU (cheap, no need to GPU it)
+    # T-15 audit 2026-05-19 : pass semantic columns to score_asset.
     tokens = tokenize(query)
     keyword_scores = np.zeros(len(meta), dtype=np.float32)
     if tokens:
         for i, m in enumerate(meta):
-            keyword_scores[i] = score_asset(m[2], m[5], tokens)
+            keyword_scores[i] = score_asset(
+                m[2], m[5], tokens,
+                subjects_json=m[6], actions_json=m[7],
+                emotions_json=m[8], setting_json=m[9],
+                vision_caption=m[10],
+            )
     max_kw = max(1.0, float(keyword_scores.max()))
     keyword_norm = keyword_scores / max_kw
 

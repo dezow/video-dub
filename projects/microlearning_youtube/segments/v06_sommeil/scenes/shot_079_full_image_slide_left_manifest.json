@@ -2,7 +2,7 @@
   "name": "shot_079_full_image_slide_left",
   "spec": {
     "text": "Si tu bois du café à ce moment-là, tu **gaspilles** l'effet",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v06_sommeil/shot_79_flux_F.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/human drinking fountain water fountain_67564968_m1778527762.png",
     "layout": "full_image",
     "duration_s": 2.9000000000000057,
     "fps": 30,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "slide_left",
     "exit_transition": "slide_left",
@@ -59,5 +59,10 @@
     "poster": "shot_079_full_image_slide_left_poster.png",
     "video": "shot_079_full_image_slide_left.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/human drinking fountain water fountain_67564968_m1778527762.png",
+    "image_mtime": 1779472058.7044876,
+    "tracking_mtime": 1779471248.2022705
+  }
 }

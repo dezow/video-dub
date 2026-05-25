@@ -2,7 +2,7 @@
   "name": "shot_033_text_below_fade_slide_up",
   "spec": {
     "text": "Elle bloque les **récepteurs** d'adénosine",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/cell-signal-x-bold_40400479_m1778499354.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/cell-signal-x-bold_84012306_m1778499354.png",
     "layout": "text_below",
     "duration_s": 2.0999999999999943,
     "fps": 30,
@@ -59,5 +59,10 @@
     "poster": "shot_033_text_below_fade_slide_up_poster.png",
     "video": "shot_033_text_below_fade_slide_up.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/cell-signal-x-bold_84012306_m1778499354.png",
+    "image_mtime": 1779471775.8707867,
+    "tracking_mtime": 1779471248.2022705
+  }
 }

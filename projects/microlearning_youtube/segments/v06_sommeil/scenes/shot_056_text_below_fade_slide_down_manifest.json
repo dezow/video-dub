@@ -2,7 +2,7 @@
   "name": "shot_056_text_below_fade_slide_down",
   "spec": {
     "text": "Pendant une semaine, **note l'heure** où tu t'endors naturellement",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v06_sommeil/shot_56_flux_F.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/calendar-check-fill_89309150_m1778499354.png",
     "layout": "text_below",
     "duration_s": 4.700000000000017,
     "fps": 30,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_down",
     "exit_transition": "fade_slide_down",
@@ -59,5 +59,10 @@
     "poster": "shot_056_text_below_fade_slide_down_poster.png",
     "video": "shot_056_text_below_fade_slide_down.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/calendar-check-fill_89309150_m1778499354.png",
+    "image_mtime": 1779471923.7721055,
+    "tracking_mtime": 1779471248.2022705
+  }
 }

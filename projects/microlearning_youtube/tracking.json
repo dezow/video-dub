@@ -1,13 +1,13 @@
 {
   "project_id": "microlearning_youtube",
-  "last_updated": "2026-05-13T19:01:23.314176",
+  "last_updated": "2026-05-24T20:38:03.767540",
   "voices": {},
   "episodes": {
     "v03_anxiete": {
       "title": "",
       "lines": {
         "0": {
-          "selected_image": "E",
+          "selected_image": "G",
           "verdict_B_image": null,
           "verdict_B_image_timestamp": "2026-04-07T10:56:50.030115",
           "verdict_F_image": "rejected",
@@ -15,15 +15,33 @@
           "verdict_A_image": null,
           "verdict_A_image_timestamp": "2026-04-13T16:36:42.809702",
           "verdict_F_image_notes": "pas la bonne heure sur l'horloge",
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-13T18:45:51.566171"
+          "verdict_E_image": null,
+          "verdict_E_image_timestamp": "2026-04-13T18:45:51.566171",
+          "displayed_shot": 1,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T16:05:01.600576",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Time.svg",
+          "selected_image_source": "manypixels-monochrome",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Time.svg",
+          "verdict_G_image_source": "manypixels-monochrome",
+          "verdict_G_image_asset_id": 276511,
+          "verdict_G_image_license": "MIT"
         },
         "1": {
-          "selected_image": "F",
+          "selected_image": "G",
           "verdict_D_image": null,
           "verdict_D_image_timestamp": "2026-04-07T10:57:01.496325",
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-07T21:59:40.872094"
+          "verdict_F_image": null,
+          "verdict_F_image_timestamp": "2026-04-07T21:59:40.872094",
+          "displayed_shot": 2,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T16:05:11.277345",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sun-and-moon-7031.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sun-and-moon-7031.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 174129,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "2": {
           "verdict_B_image": null,
@@ -32,16 +50,24 @@
           "verdict_C_image_timestamp": "2026-04-06T04:19:57.189074",
           "verdict_E_image": "rejected",
           "verdict_E_image_timestamp": "2026-04-06T04:19:57.190775",
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T21:59:44.912521",
-          "selected_image": "F",
+          "selected_image": "G",
           "zoom_A_image": 1.35,
           "verdict_A_image": null,
           "verdict_A_image_timestamp": "2026-04-07T11:01:39.684112",
           "verdict_B_image_version": "v3",
           "verdict_B_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_03_flux_B.png",
           "selected_image_version": "v3",
-          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_03_flux_B.png"
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/decision-fatigue-9989.svg",
+          "displayed_shot": 3,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T16:04:47.855185",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/decision-fatigue-9989.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 171932,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "3": {
           "verdict_D_image": null,
@@ -61,9 +87,18 @@
           "verdict_D_image_timestamp": "2026-04-07T10:57:17.555666",
           "verdict_E_image": "rejected",
           "verdict_E_image_timestamp": "2026-04-06T04:20:19.721389",
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T21:59:52.589260",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 6,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T16:05:52.662201",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/thinking-face-9039.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/thinking-face-9039.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172986,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "6": {
           "verdict_A_image": "rejected",
@@ -74,9 +109,24 @@
           "verdict_D_image_timestamp": "2026-04-07T10:57:54.459788",
           "verdict_E_image": "rejected",
           "verdict_E_image_timestamp": "2026-04-06T04:20:20.606478",
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T21:59:55.771377",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 7,
+          "verdict_H_image": null,
+          "verdict_H_image_timestamp": "2026-05-14T19:10:15.252400",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/city-on-fire-10674.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/duotone/fire-extinguisher-duotone.svg",
+          "verdict_H_image_source": "phosphor-duotone",
+          "verdict_H_image_asset_id": 177649,
+          "verdict_H_image_license": "MIT",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T19:10:24.905314",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/city-on-fire-10674.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173546,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "7": {
           "verdict_D_image": null,
@@ -90,14 +140,23 @@
         "8": {
           "verdict_B_image": null,
           "verdict_B_image_timestamp": "2026-04-06T04:21:05.234825",
-          "selected_image": "F",
+          "selected_image": "G",
           "verdict_D_image": null,
           "verdict_D_image_timestamp": "2026-04-06T04:22:53.922203",
           "zoom_A_image": 1.2,
           "verdict_A_image": null,
           "verdict_A_image_timestamp": "2026-04-07T16:26:20.691113",
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-07T21:59:59.625757"
+          "verdict_F_image": null,
+          "verdict_F_image_timestamp": "2026-04-07T21:59:59.625757",
+          "displayed_shot": 9,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T16:07:19.511859",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/curiosity-brain-11338.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/curiosity-brain-11338.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173474,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "10": {
           "verdict_A_image": "rejected",
@@ -106,14 +165,24 @@
           "verdict_B_image_timestamp": "2026-04-06T04:21:18.873783",
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-06T04:21:18.879009",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-08T00:24:41.387770",
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-06T04:21:18.879570",
-          "selected_image": "E",
+          "selected_image": "W",
           "zoom_C_image": 1.25,
           "verdict_C_image": "rejected",
-          "verdict_C_image_timestamp": "2026-04-08T00:24:37.189021"
+          "verdict_C_image_timestamp": "2026-04-08T00:24:37.189021",
+          "displayed_shot": 11,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-14T18:54:30.312684",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_11_word_5_TECHNIQUES.png",
+          "verdict_W_image_version": "5_TECHNIQUES",
+          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_11_word_5_TECHNIQUES.png",
+          "selected_image_version": "5_TECHNIQUES",
+          "selected_image_source": "legacy-W",
+          "verdict_W_image_source": "legacy-W",
+          "verdict_W_image_license": "internal"
         },
         "11": {
           "verdict_A_image": "rejected",
@@ -192,11 +261,20 @@
           "verdict_C_image_timestamp": "2026-04-06T04:23:22.638244",
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-07T22:43:12.992783",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-07T23:45:13.546020",
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:01:12.485547",
-          "selected_image": "E"
+          "selected_image": "H",
+          "displayed_shot": 21,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-14T16:08:57.951181",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/git-diff-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/git-diff-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 175594,
+          "verdict_H_image_license": "MIT"
         },
         "21": {
           "selected_image": "F",
@@ -242,9 +320,18 @@
           "verdict_D_image_timestamp": "2026-04-07T11:04:36.257572",
           "verdict_E_image": "rejected",
           "verdict_E_image_timestamp": "2026-04-06T04:25:42.138058",
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:01:32.337412",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 27,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-14T16:09:44.980597",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/bold/shield-warning-bold.svg",
+          "selected_image_source": "phosphor-bold",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/bold/shield-warning-bold.svg",
+          "verdict_H_image_source": "phosphor-bold",
+          "verdict_H_image_asset_id": 177049,
+          "verdict_H_image_license": "MIT"
         },
         "27": {
           "verdict_A_image": "rejected",
@@ -255,11 +342,20 @@
           "verdict_C_image_timestamp": "2026-04-06T04:24:15.525779",
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-06T04:24:15.526208",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-07T23:45:18.832446",
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-06T04:24:15.527043",
-          "selected_image": "E"
+          "selected_image": "G",
+          "displayed_shot": 28,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T16:10:09.046606",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/scientist.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/scientist.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16062,
+          "verdict_G_image_license": "MIT"
         },
         "29": {
           "verdict_A_image": "rejected",
@@ -272,9 +368,18 @@
           "verdict_D_image_timestamp": "2026-04-06T04:24:24.566547",
           "verdict_E_image": "rejected",
           "verdict_E_image_timestamp": "2026-04-06T04:24:24.567231",
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:01:55.437090",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 30,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T16:10:15.645316",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/schizophrenia-4566.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/schizophrenia-4566.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172613,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "31": {
           "verdict_A_image": "rejected",
@@ -294,17 +399,24 @@
         "33": {
           "verdict_A_image": "rejected",
           "verdict_A_image_timestamp": "2026-04-06T04:25:26.544784",
-          "selected_image": "F",
+          "selected_image": "W",
           "verdict_B_image": "rejected",
           "verdict_B_image_timestamp": "2026-04-06T04:25:26.545356",
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-06T04:25:26.550603",
           "verdict_E_image": "rejected",
           "verdict_E_image_timestamp": "2026-04-06T04:25:26.550975",
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:02:02.127688",
           "verdict_C_image": null,
-          "verdict_C_image_timestamp": "2026-04-07T11:01:19.629096"
+          "verdict_C_image_timestamp": "2026-04-07T11:01:19.629096",
+          "displayed_shot": 34,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-14T16:11:11.395734",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_34_word_40.png",
+          "verdict_W_image_version": "40",
+          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_34_word_40.png",
+          "selected_image_version": "40"
         },
         "35": {
           "verdict_A_image": null,
@@ -333,11 +445,27 @@
         },
         "9": {
           "verdict_F_image": null,
-          "verdict_F_image_timestamp": "2026-04-07T22:00:01.942644",
-          "selected_image": "E",
+          "verdict_F_image_timestamp": "2026-05-14T18:54:28.056455",
+          "selected_image": "G",
           "displayed_shot": 10,
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-05-10T22:30:05.225919"
+          "verdict_E_image": null,
+          "verdict_E_image_timestamp": "2026-05-10T22:30:05.225919",
+          "verdict_W_image": null,
+          "verdict_W_image_timestamp": "2026-05-14T16:33:44.880267",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/monitor-3437.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_10_word_R_PARER.png",
+          "verdict_W_image_source": "legacy-W",
+          "verdict_W_image_license": "internal",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_10_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T19:10:38.733694",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/monitor-3437.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173404,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "12": {
           "verdict_F_image": "approved",
@@ -350,9 +478,18 @@
           "selected_image": "F"
         },
         "19": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:00:57.901552",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 20,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T16:07:58.595086",
+          "selected_image_file": "workspace/.cache/stock/S/ira_design/Outline/Objects/calendar.svg",
+          "selected_image_source": "ira-design",
+          "verdict_G_image_file": "workspace/.cache/stock/S/ira_design/Outline/Objects/calendar.svg",
+          "verdict_G_image_source": "ira-design",
+          "verdict_G_image_asset_id": 67769,
+          "verdict_G_image_license": "MIT"
         },
         "22": {
           "verdict_F_image": "approved",
@@ -378,14 +515,32 @@
           "selected_image": "F"
         },
         "32": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:02:00.247804",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 33,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T16:10:55.077055",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/researchers-9176.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/researchers-9176.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172051,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "34": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:02:04.245441",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 35,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T16:35:46.896522",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/scared-4489.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/scared-4489.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173283,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "36": {
           "verdict_F_image": "approved",
@@ -410,9 +565,19 @@
         "40": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:02:20.453329",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-07T23:45:30.064251",
-          "selected_image": "E"
+          "selected_image": "W",
+          "displayed_shot": 41,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-14T18:37:58.081176",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_41_word_5_4_3_2_1.png",
+          "verdict_W_image_version": "5_4_3_2_1",
+          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_41_word_5_4_3_2_1.png",
+          "selected_image_version": "5_4_3_2_1",
+          "selected_image_source": "legacy-W",
+          "verdict_W_image_source": "legacy-W",
+          "verdict_W_image_license": "internal"
         },
         "41": {
           "verdict_F_image": "approved",
@@ -420,24 +585,51 @@
           "selected_image": "F"
         },
         "43": {
-          "selected_image": "F",
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-07T22:44:33.625505"
+          "selected_image": "G",
+          "verdict_F_image": null,
+          "verdict_F_image_timestamp": "2026-04-07T22:44:33.625505",
+          "displayed_shot": 44,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:08:16.464334",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/magic-trick-5086.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/magic-trick-5086.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173841,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "42": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:44:31.280636",
-          "selected_image": "E",
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-07T23:45:32.747824"
+          "selected_image": "G",
+          "verdict_E_image": null,
+          "verdict_E_image_timestamp": "2026-04-07T23:45:32.747824",
+          "displayed_shot": 43,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T16:36:41.259150",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/code-typing.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/code-typing.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 15984,
+          "verdict_G_image_license": "MIT"
         },
         "44": {
-          "selected_image": "E",
+          "selected_image": "G",
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:44:52.381868",
           "verdict_F_image_notes": "Il y en a 4 sur cette image alors qu'il en faut 5 ",
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-07T23:45:39.058195"
+          "verdict_E_image": null,
+          "verdict_E_image_timestamp": "2026-04-07T23:45:39.058195",
+          "displayed_shot": 45,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:09:04.087818",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/work-in-progress.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/work-in-progress.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16220,
+          "verdict_G_image_license": "MIT"
         },
         "47": {
           "verdict_F_image": "approved",
@@ -465,17 +657,35 @@
           "selected_image": "F"
         },
         "52": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:08:12.209918",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 53,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-14T18:10:48.008896",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/head-circuit-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/head-circuit-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174746,
+          "verdict_H_image_license": "MIT"
         },
         "46": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:45:18.862966",
           "verdict_F_image_notes": "moche",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-07T23:45:43.182589",
-          "selected_image": "E"
+          "selected_image": "G",
+          "displayed_shot": 47,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:10:08.066041",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/healthicons/public/icons/svg/filled/devices/hearing-aid.svg",
+          "selected_image_source": "healthicons-filled",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/healthicons/public/icons/svg/filled/devices/hearing-aid.svg",
+          "verdict_G_image_source": "healthicons-filled",
+          "verdict_G_image_asset_id": 355100,
+          "verdict_G_image_license": "CC0"
         },
         "48": {
           "verdict_F_image": "rejected",
@@ -486,9 +696,18 @@
           "selected_image": "E"
         },
         "53": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:45:45.031303",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 54,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:11:24.281654",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/surveillance.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/surveillance.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 15673,
+          "verdict_G_image_license": "MIT"
         },
         "54": {
           "verdict_F_image": "approved",
@@ -496,9 +715,18 @@
           "selected_image": "F"
         },
         "55": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:45:48.141289",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 56,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:12:19.495780",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/new-year-2023.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/new-year-2023.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16432,
+          "verdict_G_image_license": "MIT"
         },
         "56": {
           "verdict_F_image": "approved",
@@ -506,9 +734,18 @@
           "selected_image": "F"
         },
         "57": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:45:53.990643",
-          "selected_image": "F"
+          "selected_image": "I",
+          "displayed_shot": 58,
+          "verdict_I_image": "approved",
+          "verdict_I_image_timestamp": "2026-05-14T18:12:31.721463",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/openmoji/color/svg/1F36D.svg",
+          "selected_image_source": "openmoji-color",
+          "verdict_I_image_file": "workspace/.cache/stock/S/_raw_clones/openmoji/color/svg/1F36D.svg",
+          "verdict_I_image_source": "openmoji-color",
+          "verdict_I_image_asset_id": 280799,
+          "verdict_I_image_license": "CC-BY-SA-4.0"
         },
         "58": {
           "verdict_F_image": "approved",
@@ -518,9 +755,18 @@
         "59": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:46:05.847893",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-07T23:45:51.796163",
-          "selected_image": "E"
+          "selected_image": "G",
+          "displayed_shot": 60,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:12:55.446638",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/time-management.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/time-management.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16595,
+          "verdict_G_image_license": "MIT"
         },
         "60": {
           "verdict_F_image": "approved",
@@ -540,9 +786,18 @@
           "selected_image": "E"
         },
         "63": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:46:22.862459",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 64,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-14T18:13:13.247155",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/duotone/timer-duotone.svg",
+          "selected_image_source": "phosphor-duotone",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/duotone/timer-duotone.svg",
+          "verdict_H_image_source": "phosphor-duotone",
+          "verdict_H_image_asset_id": 178100,
+          "verdict_H_image_license": "MIT"
         },
         "64": {
           "verdict_F_image": "approved",
@@ -565,26 +820,68 @@
           "selected_image": "F"
         },
         "68": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:46:30.448467",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 69,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:13:44.227103",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/critical-thinking-9037.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/critical-thinking-9037.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172676,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "69": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T23:36:45.516152",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 70,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:13:32.901964",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/design-sprint.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/design-sprint.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16340,
+          "verdict_G_image_license": "MIT"
         },
         "70": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:46:44.910884",
-          "selected_image": "E",
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-07T23:46:03.175695"
+          "selected_image": "G",
+          "verdict_E_image": null,
+          "verdict_E_image_timestamp": "2026-04-07T23:46:03.175695",
+          "displayed_shot": 71,
+          "verdict_H_image": null,
+          "verdict_H_image_timestamp": "2026-05-14T18:13:50.357659",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/add-document.svg",
+          "selected_image_source": "undraw",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/paper.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 39718,
+          "verdict_H_image_license": "Apache-2.0",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:13:52.934475",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/add-document.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 15642,
+          "verdict_G_image_license": "MIT"
         },
         "71": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:46:48.074450",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 72,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:14:07.233977",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/trendy-interface.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/trendy-interface.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 15927,
+          "verdict_G_image_license": "MIT"
         },
         "72": {
           "verdict_F_image": "approved",
@@ -592,9 +889,18 @@
           "selected_image": "F"
         },
         "73": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:46:53.658484",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 74,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:14:15.982288",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/phone-call.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/phone-call.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 15740,
+          "verdict_G_image_license": "MIT"
         },
         "74": {
           "verdict_F_image": "approved",
@@ -602,9 +908,18 @@
           "selected_image": "F"
         },
         "75": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:46:57.465604",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 76,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:14:21.445974",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sleeping-baby-9192.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sleeping-baby-9192.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173681,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "76": {
           "verdict_F_image": "approved",
@@ -617,9 +932,18 @@
           "selected_image": "F"
         },
         "78": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:47:02.204524",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 79,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:14:29.088684",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/woman-thinking-8970.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/woman-thinking-8970.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173056,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "79": {
           "verdict_F_image": "approved",
@@ -632,34 +956,69 @@
           "selected_image": "F"
         },
         "81": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:47:05.776293",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 82,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-14T18:14:39.446026",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/eyes-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/eyes-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 175078,
+          "verdict_H_image_license": "MIT"
         },
         "82": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:47:12.883852",
-          "selected_image": "E",
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-07T23:36:34.408636"
+          "selected_image": "H",
+          "verdict_E_image": null,
+          "verdict_E_image_timestamp": "2026-04-07T23:36:34.408636",
+          "displayed_shot": 83,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-14T18:14:52.644838",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/tabler/icons/filled/bubble-text.svg",
+          "selected_image_source": "tabler-filled",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/tabler/icons/filled/bubble-text.svg",
+          "verdict_H_image_source": "tabler-filled",
+          "verdict_H_image_asset_id": 179132,
+          "verdict_H_image_license": "MIT"
         },
         "83": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:47:19.020201",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-07T23:36:35.440934",
-          "selected_image": "E"
+          "selected_image": "G",
+          "displayed_shot": 84,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:14:58.129159",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/outline/Thinking.svg",
+          "selected_image_source": "manypixels-outline",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/outline/Thinking.svg",
+          "verdict_G_image_source": "manypixels-outline",
+          "verdict_G_image_asset_id": 312620,
+          "verdict_G_image_license": "MIT"
         },
         "84": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:47:21.809462",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-08T00:22:08.938540",
-          "selected_image": "E",
+          "selected_image": "G",
           "verdict_E_image_version": "v3",
           "verdict_E_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_85_flux_E.png",
           "selected_image_version": "v3",
-          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_85_flux_E.png"
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/hair-pulling-disorder-4558.svg",
+          "displayed_shot": 85,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:15:28.728138",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/hair-pulling-disorder-4558.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172074,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "85": {
           "verdict_F_image": "approved",
@@ -692,14 +1051,33 @@
           "selected_image": "F"
         },
         "91": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:47:35.214716",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 92,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:15:46.109604",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/world-2149.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/world-2149.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172697,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "92": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:47:36.487777",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 93,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-14T18:16:06.432510",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_93_word_58.png",
+          "verdict_W_image_version": "58",
+          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_93_word_58.png",
+          "selected_image_version": "58",
+          "selected_image_source": "legacy-W",
+          "verdict_W_image_source": "legacy-W",
+          "verdict_W_image_license": "internal"
         },
         "93": {
           "verdict_F_image": "rejected",
@@ -715,13 +1093,21 @@
         "94": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:47:57.429652",
-          "selected_image": "E",
-          "verdict_E_image": "approved",
+          "selected_image": "H",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-08T00:21:13.101935",
           "verdict_E_image_version": "v2",
           "verdict_E_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_95_flux_E_v2.png",
           "selected_image_version": "v2",
-          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_95_flux_E_v2.png"
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/control-panel.svg",
+          "displayed_shot": 95,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-14T18:16:12.736161",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/control-panel.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 40584,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "95": {
           "verdict_F_image": "approved",
@@ -736,9 +1122,24 @@
         "97": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:48:12.916833",
-          "selected_image": "E",
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-07T23:35:31.584751"
+          "selected_image": "H",
+          "verdict_E_image": null,
+          "verdict_E_image_timestamp": "2026-04-07T23:35:31.584751",
+          "displayed_shot": 98,
+          "verdict_I_image": null,
+          "verdict_I_image_timestamp": "2026-05-14T18:16:45.015915",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/duotone/brain-duotone.svg",
+          "selected_image_source": "phosphor-duotone",
+          "verdict_I_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Thinking face/Color/thinking_face_color.svg",
+          "verdict_I_image_source": "fluent-color",
+          "verdict_I_image_asset_id": 73520,
+          "verdict_I_image_license": "MIT",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-14T18:16:52.230532",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/duotone/brain-duotone.svg",
+          "verdict_H_image_source": "phosphor-duotone",
+          "verdict_H_image_asset_id": 178643,
+          "verdict_H_image_license": "MIT"
         },
         "98": {
           "verdict_F_image": "approved",
@@ -751,9 +1152,18 @@
           "selected_image": "F"
         },
         "100": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:48:18.236774",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 101,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:17:08.862210",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/powerful.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/powerful.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16426,
+          "verdict_G_image_license": "MIT"
         },
         "101": {
           "verdict_F_image": "approved",
@@ -766,34 +1176,101 @@
           "selected_image": "F"
         },
         "103": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:48:25.207676",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 104,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-14T18:19:07.344251",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/enterprise--design--thinking--01.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/enterprise--design--thinking--01.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 39739,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "104": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:48:28.405486",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 105,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:17:31.507859",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/bug-fixing.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/bug-fixing.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16081,
+          "verdict_G_image_license": "MIT"
         },
         "105": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:48:32.159749",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 106,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:17:45.018718",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/notify.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/notify.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16411,
+          "verdict_G_image_license": "MIT"
         },
         "106": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:48:34.031034",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 107,
+          "verdict_H_image": null,
+          "verdict_H_image_timestamp": "2026-05-14T18:17:49.466161",
+          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_107_word_ACCEPTE.png",
+          "selected_image_source": "legacy-W",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/duotone/boxing-glove-duotone.svg",
+          "verdict_H_image_source": "phosphor-duotone",
+          "verdict_H_image_asset_id": 178489,
+          "verdict_H_image_license": "MIT",
+          "verdict_G_image": null,
+          "verdict_G_image_timestamp": "2026-05-14T18:18:29.614327",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/design-thinking.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16434,
+          "verdict_G_image_license": "MIT",
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-14T18:19:36.071026",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_107_word_ACCEPTE.png",
+          "verdict_W_image_version": "ACCEPTE",
+          "selected_image_version": "ACCEPTE",
+          "verdict_W_image_source": "legacy-W",
+          "verdict_W_image_license": "internal"
         },
         "107": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:48:36.055396",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 108,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:18:12.560504",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Thinking.svg",
+          "selected_image_source": "manypixels-monochrome",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Thinking.svg",
+          "verdict_G_image_source": "manypixels-monochrome",
+          "verdict_G_image_asset_id": 276912,
+          "verdict_G_image_license": "MIT"
         },
         "108": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:48:37.435881",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 109,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:18:16.562951",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/notebook-1234.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/notebook-1234.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173747,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "109": {
           "verdict_F_image": "rejected",
@@ -812,14 +1289,39 @@
           "selected_image": "F"
         },
         "111": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:48:45.695807",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 112,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-14T18:33:19.450443",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_112_word_ELLE_PART.png",
+          "verdict_W_image_version": "ELLE_PART",
+          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_112_word_ELLE_PART.png",
+          "selected_image_version": "ELLE_PART",
+          "selected_image_source": "legacy-W",
+          "verdict_W_image_source": "legacy-W",
+          "verdict_W_image_license": "internal",
+          "verdict_G_image": null,
+          "verdict_G_image_timestamp": "2026-05-14T18:21:10.278006",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/synchronize.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16701,
+          "verdict_G_image_license": "MIT"
         },
         "112": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:48:47.477308",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 113,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:20:04.682143",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/drink-coffee.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/drink-coffee.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16466,
+          "verdict_G_image_license": "MIT"
         },
         "113": {
           "verdict_F_image": "approved",
@@ -844,13 +1346,21 @@
         "117": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:49:00.710983",
-          "selected_image": "E",
-          "verdict_E_image": "approved",
+          "selected_image": "H",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-08T00:21:43.998578",
           "verdict_E_image_version": "v2",
           "verdict_E_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_118_flux_E_v2.png",
           "selected_image_version": "v2",
-          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_118_flux_E_v2.png"
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/heroicons/optimized/24/solid/chevron-double-up.svg",
+          "displayed_shot": 118,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-14T19:06:57.931314",
+          "selected_image_source": "heroicons-solid",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/heroicons/optimized/24/solid/chevron-double-up.svg",
+          "verdict_H_image_source": "heroicons-solid",
+          "verdict_H_image_asset_id": 179768,
+          "verdict_H_image_license": "MIT"
         },
         "118": {
           "verdict_F_image": "rejected",
@@ -860,14 +1370,39 @@
           "selected_image": "E"
         },
         "119": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:49:05.271709",
-          "selected_image": "F"
+          "selected_image": "I",
+          "displayed_shot": 120,
+          "verdict_I_image": "approved",
+          "verdict_I_image_timestamp": "2026-05-14T18:23:58.550767",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Double curly loop/Color/double_curly_loop_color.svg",
+          "selected_image_source": "fluent-color",
+          "verdict_I_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Double curly loop/Color/double_curly_loop_color.svg",
+          "verdict_I_image_source": "fluent-color",
+          "verdict_I_image_asset_id": 72778,
+          "verdict_I_image_license": "MIT"
         },
         "120": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:49:08.431784",
-          "selected_image": "F"
+          "displayed_shot": 121,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-14T18:33:05.219747",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_121_word_30s.png",
+          "verdict_W_image_version": "30s",
+          "selected_image_version": "30s",
+          "verdict_W_image_source": "legacy-W",
+          "verdict_W_image_license": "internal",
+          "verdict_G_image": null,
+          "verdict_G_image_timestamp": "2026-05-14T18:23:04.040125",
+          "selected_image": "W",
+          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_121_word_30s.png",
+          "selected_image_source": "legacy-W",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Time.svg",
+          "verdict_G_image_source": "manypixels-monochrome",
+          "verdict_G_image_asset_id": 276511,
+          "verdict_G_image_license": "MIT"
         },
         "121": {
           "verdict_F_image": "approved",
@@ -875,9 +1410,18 @@
           "selected_image": "F"
         },
         "122": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:49:10.987978",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 123,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:23:22.102784",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-organ-12074.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-organ-12074.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172879,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "123": {
           "verdict_F_image": "approved",
@@ -887,26 +1431,52 @@
         "124": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:49:15.064971",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-08T00:42:29.622693",
           "verdict_E_image_notes": "texte bugué et pas en français",
-          "selected_image": "E",
+          "selected_image": "G",
           "verdict_E_image_version": "v3",
           "verdict_E_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_125_flux_E_v3.png",
           "selected_image_version": "v3",
-          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_125_flux_E_v3.png"
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/creative-thinking-3599.svg",
+          "displayed_shot": 125,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:24:24.198226",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/creative-thinking-3599.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173915,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "125": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:49:17.242310",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 126,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-14T18:25:09.009628",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/human happy person.svg",
+          "selected_image_source": "public-domain",
+          "verdict_H_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/human happy person.svg",
+          "verdict_H_image_source": "public-domain",
+          "verdict_H_image_asset_id": 328686,
+          "verdict_H_image_license": "CC0"
         },
         "126": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:49:23.672721",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-08T00:27:04.742626",
-          "selected_image": "E"
+          "selected_image": "G",
+          "displayed_shot": 127,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:24:56.752590",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/body-anatomy-7093.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/body-anatomy-7093.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173383,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "127": {
           "verdict_F_image": "approved",
@@ -914,28 +1484,63 @@
           "selected_image": "F"
         },
         "128": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:49:28.833688",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 129,
+          "verdict_H_image": null,
+          "verdict_H_image_timestamp": "2026-05-14T18:25:44.566232",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/moving-forward.svg",
+          "selected_image_source": "undraw",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/caret-circle-double-up-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174210,
+          "verdict_H_image_license": "MIT",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:30:43.608741",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/moving-forward.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16775,
+          "verdict_G_image_license": "MIT"
         },
         "129": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-07T22:49:29.851252",
-          "selected_image": "W",
+          "verdict_F_image_timestamp": "2026-05-14T18:26:25.216564",
+          "selected_image": "F",
           "displayed_shot": 130,
           "selected_image_version": "v1",
-          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_130_word_R_CAP.png",
-          "verdict_W_image": "approved",
+          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_130_flux_F.png",
+          "verdict_W_image": null,
           "verdict_W_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_130_word_R_CAP.png",
           "verdict_W_image_version": "v1",
-          "verdict_W_image_timestamp": "2026-05-11T11:34:07.000000"
+          "verdict_W_image_timestamp": "2026-05-11T11:34:07.000000",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_130_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "130": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-07T22:49:33.499318",
-          "selected_image": "E",
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-08T00:27:07.999624"
+          "selected_image": "G",
+          "verdict_E_image": null,
+          "verdict_E_image_timestamp": "2026-04-08T00:27:07.999624",
+          "displayed_shot": 131,
+          "verdict_W_image": null,
+          "verdict_W_image_timestamp": "2026-05-14T18:26:29.683144",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_131_word_ANTI_ANXI_T.png",
+          "verdict_W_image_version": "ANTI_ANXI_T",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/student-stress-9988.svg",
+          "selected_image_version": "ANTI_ANXI_T",
+          "selected_image_source": "storyset-pana",
+          "verdict_W_image_source": "legacy-W",
+          "verdict_W_image_license": "internal",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:30:30.751966",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/student-stress-9988.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 171890,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "131": {
           "verdict_F_image": "approved",
@@ -968,14 +1573,32 @@
           "selected_image": "F"
         },
         "137": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:49:46.840175",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 138,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:31:24.611329",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/time-management.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/time-management.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16595,
+          "verdict_G_image_license": "MIT"
         },
         "138": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:49:48.283687",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 139,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:31:34.697574",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-chemistry-11037.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-chemistry-11037.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 174115,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "139": {
           "verdict_F_image": "rejected",
@@ -990,9 +1613,18 @@
           "selected_image": "F"
         },
         "141": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:49:54.427782",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 142,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T18:59:09.202603",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/share.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/share.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16235,
+          "verdict_G_image_license": "MIT"
         },
         "142": {
           "verdict_F_image": "approved",
@@ -1000,14 +1632,33 @@
           "selected_image": "F"
         },
         "143": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:49:56.344894",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 144,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-14T18:32:50.451581",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_144_word_TU_PEUX_L_CHER.png",
+          "verdict_W_image_version": "TU_PEUX_L_CHER",
+          "selected_image_file": "projects/microlearning_youtube/segments/v03_anxiete/shot_144_word_TU_PEUX_L_CHER.png",
+          "selected_image_version": "TU_PEUX_L_CHER",
+          "selected_image_source": "legacy-W",
+          "verdict_W_image_source": "legacy-W",
+          "verdict_W_image_license": "internal"
         },
         "144": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-07T22:49:57.202305",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 145,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-14T19:00:00.414911",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/group-chat.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/group-chat.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16084,
+          "verdict_G_image_license": "MIT"
         },
         "145": {
           "verdict_F_image": "approved",
@@ -1015,11 +1666,20 @@
           "selected_image": "F"
         },
         "14": {
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-13T18:46:23.351460",
-          "selected_image": "E",
+          "selected_image": "H",
           "verdict_F_image": null,
-          "verdict_F_image_timestamp": "2026-04-13T18:46:10.711862"
+          "verdict_F_image_timestamp": "2026-04-13T18:46:10.711862",
+          "displayed_shot": 15,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-14T16:08:33.691349",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/symbol alert.svg",
+          "selected_image_source": "public-domain",
+          "verdict_H_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/symbol alert.svg",
+          "verdict_H_image_source": "public-domain",
+          "verdict_H_image_asset_id": 328816,
+          "verdict_H_image_license": "CC0"
         }
       }
     },
@@ -2678,19 +3338,49 @@
           "selected_image": "F"
         },
         "0": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:35:24.660624",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 1,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:50:57.939911",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/achievement-6877.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/achievement-6877.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172170,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "1": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:35:26.747719",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 2,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:51:03.973610",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/college-entrance-exam-11059.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/college-entrance-exam-11059.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172496,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "2": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-08T00:35:28.690340",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-18T17:52:08.776424",
+          "selected_image": "F",
+          "displayed_shot": 3,
+          "verdict_G_image": null,
+          "verdict_G_image_timestamp": "2026-05-18T17:51:12.854989",
+          "selected_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_03_flux_F.png",
+          "selected_image_source": "legacy-F",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/feeling-proud-6030.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172545,
+          "verdict_G_image_license": "Freepik-Free",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_03_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "3": {
           "verdict_F_image": "approved",
@@ -2703,9 +3393,18 @@
           "selected_image": "F"
         },
         "5": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:35:35.668812",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 6,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:52:27.784524",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/kitsune-mask-10179.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/kitsune-mask-10179.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173813,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "6": {
           "verdict_F_image": "approved",
@@ -2723,34 +3422,90 @@
           "selected_image": "F"
         },
         "9": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:35:49.346503",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 10,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:52:50.425892",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/flowbite-illustrations/src/3d/light/man-working-question-mark.svg",
+          "selected_image_source": "flowbite-3d",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/flowbite-illustrations/src/3d/light/man-working-question-mark.svg",
+          "verdict_G_image_source": "flowbite-3d",
+          "verdict_G_image_asset_id": 250657,
+          "verdict_G_image_license": "MIT"
         },
         "10": {
-          "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-08T00:35:51.212521",
-          "selected_image": "F"
+          "verdict_F_image": null,
+          "verdict_F_image_timestamp": "2026-05-18T17:53:08.483317",
+          "selected_image": "W",
+          "displayed_shot": 11,
+          "selected_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_11_word_PARADOXE.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_11_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal",
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-18T17:53:44.118286",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_11_word_PARADOXE.png",
+          "verdict_W_image_version": "PARADOXE",
+          "selected_image_version": "PARADOXE"
         },
         "11": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:35:54.788941",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 12,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:54:10.871344",
+          "selected_image_file": "workspace/.cache/stock/S/ira_design/Outline/Objects/tools.svg",
+          "selected_image_source": "ira-design",
+          "verdict_G_image_file": "workspace/.cache/stock/S/ira_design/Outline/Objects/tools.svg",
+          "verdict_G_image_source": "ira-design",
+          "verdict_G_image_asset_id": 67751,
+          "verdict_G_image_license": "MIT"
         },
         "12": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:35:56.309423",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 13,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:54:25.921254",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/broken-light-bulb-9113.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/broken-light-bulb-9113.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173845,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "13": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-08T00:35:58.000723",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-18T17:56:15.078405",
+          "selected_image": "F",
+          "displayed_shot": 14,
+          "verdict_W_image": null,
+          "verdict_W_image_timestamp": "2026-05-18T17:56:05.371576",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_14_word_5_FOIS_PLUS.png",
+          "verdict_W_image_version": "5_FOIS_PLUS",
+          "selected_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_14_flux_F.png",
+          "selected_image_version": "5_FOIS_PLUS",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_14_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "14": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:36:01.216238",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 15,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-18T17:56:26.830961",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_15_word_5_FOIS_PLUS.png",
+          "verdict_W_image_version": "5_FOIS_PLUS",
+          "selected_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_15_word_5_FOIS_PLUS.png",
+          "selected_image_version": "5_FOIS_PLUS"
         },
         "15": {
           "verdict_F_image": "approved",
@@ -2758,19 +3513,52 @@
           "selected_image": "F"
         },
         "16": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:36:08.759778",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 17,
+          "verdict_H_image": null,
+          "verdict_H_image_timestamp": "2026-05-18T17:56:57.193112",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/creative-thinking-3599.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/bold/rows-plus-top-bold.svg",
+          "verdict_H_image_source": "phosphor-bold",
+          "verdict_H_image_asset_id": 176969,
+          "verdict_H_image_license": "MIT",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:57:19.419505",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/creative-thinking-3599.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173915,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "17": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:36:10.557202",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 18,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-18T17:57:32.421397",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/enterprise--design--thinking--02.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/enterprise--design--thinking--02.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 39616,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "18": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:36:13.624273",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 19,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:57:41.813078",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/flatline/Success.svg",
+          "selected_image_source": "manypixels-flatline",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/flatline/Success.svg",
+          "verdict_G_image_source": "manypixels-flatline",
+          "verdict_G_image_asset_id": 311339,
+          "verdict_G_image_license": "MIT"
         },
         "19": {
           "verdict_F_image": "approved",
@@ -2795,19 +3583,45 @@
           "displayed_shot": 21
         },
         "21": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:36:25.964463",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 22,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:57:53.878983",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/filter-1243.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/filter-1243.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173457,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "22": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:36:28.843492",
-          "selected_image": "F"
+          "selected_image": "D",
+          "displayed_shot": 23,
+          "verdict_D_image": "approved",
+          "verdict_D_image_timestamp": "2026-05-18T17:58:02.854489",
+          "selected_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_23_flux_D.png",
+          "selected_image_source": "legacy-D",
+          "verdict_D_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_23_flux_D.png",
+          "verdict_D_image_source": "legacy-D",
+          "verdict_D_image_license": "internal"
         },
         "23": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:36:38.137320",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 24,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:58:29.167099",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/critical-thinking-9037.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/critical-thinking-9037.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172676,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "24": {
           "verdict_F_image": "approved",
@@ -2832,9 +3646,18 @@
           "selected_image": "E"
         },
         "26": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:37:15.670458",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 27,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:58:53.215164",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/phone-call.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/phone-call.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 15740,
+          "verdict_G_image_license": "MIT"
         },
         "27": {
           "verdict_F_image": "approved",
@@ -2850,24 +3673,60 @@
           "selected_image": "E"
         },
         "30": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:37:30.563066",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 31,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:59:21.940792",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/app-installation-1771.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/app-installation-1771.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173025,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "31": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:37:31.734558",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 32,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:59:34.627115",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/design-thinking-4258.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/design-thinking-4258.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 171990,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "32": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T00:37:34.224223",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 33,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-18T17:59:42.538323",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/arrows-split-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/arrows-split-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 175432,
+          "verdict_H_image_license": "MIT"
         },
         "33": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:11.158792",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 34,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-18T17:59:49.525500",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/heroicons/optimized/24/solid/question-mark-circle.svg",
+          "selected_image_source": "heroicons-solid",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/heroicons/optimized/24/solid/question-mark-circle.svg",
+          "verdict_H_image_source": "heroicons-solid",
+          "verdict_H_image_asset_id": 179810,
+          "verdict_H_image_license": "MIT"
         },
         "34": {
           "verdict_F_image": "approved",
@@ -2875,14 +3734,32 @@
           "selected_image": "F"
         },
         "35": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:13.975650",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 36,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T17:59:59.496905",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/search-app.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/search-app.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 15901,
+          "verdict_G_image_license": "MIT"
         },
         "36": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:15.607329",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 37,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-18T18:00:06.521584",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/art--tools--01.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/art--tools--01.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 39546,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "37": {
           "verdict_F_image": "approved",
@@ -2890,19 +3767,46 @@
           "selected_image": "F"
         },
         "38": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:19.294335",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 39,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T18:00:14.805240",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/lightbulb-moment.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/lightbulb-moment.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16579,
+          "verdict_G_image_license": "MIT"
         },
         "39": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:20.474669",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 40,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T18:00:42.426274",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/taking-notes.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/taking-notes.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16512,
+          "verdict_G_image_license": "MIT"
         },
         "40": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:21.657665",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 41,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-18T18:00:48.643357",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/bold/list-magnifying-glass-bold.svg",
+          "selected_image_source": "phosphor-bold",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/bold/list-magnifying-glass-bold.svg",
+          "verdict_H_image_source": "phosphor-bold",
+          "verdict_H_image_asset_id": 177001,
+          "verdict_H_image_license": "MIT"
         },
         "41": {
           "verdict_F_image": "approved",
@@ -2910,9 +3814,18 @@
           "selected_image": "F"
         },
         "42": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:35.053946",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 43,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T18:00:54.922600",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/taking-notes-2045.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/taking-notes-2045.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172830,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "43": {
           "verdict_F_image": "approved",
@@ -2920,24 +3833,60 @@
           "selected_image": "F"
         },
         "44": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:40.771815",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 45,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-18T18:01:20.659216",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/memory.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/memory.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 40451,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "45": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:43.521824",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 46,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T18:01:43.664156",
+          "selected_image_file": "workspace/.cache/stock/S/ira_design/Outline/Objects/calendar.svg",
+          "selected_image_source": "ira-design",
+          "verdict_G_image_file": "workspace/.cache/stock/S/ira_design/Outline/Objects/calendar.svg",
+          "verdict_G_image_source": "ira-design",
+          "verdict_G_image_asset_id": 67769,
+          "verdict_G_image_license": "MIT"
         },
         "46": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:44.652578",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 47,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T18:02:02.119083",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/isometric/Calendar.svg",
+          "selected_image_source": "manypixels-isometric",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/isometric/Calendar.svg",
+          "verdict_G_image_source": "manypixels-isometric",
+          "verdict_G_image_asset_id": 313324,
+          "verdict_G_image_license": "MIT"
         },
         "47": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:46.498155",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 48,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-18T18:02:13.466075",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/user-sound-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/user-sound-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174604,
+          "verdict_H_image_license": "MIT"
         },
         "48": {
           "verdict_F_image": "approved",
@@ -2950,14 +3899,37 @@
           "selected_image": "F"
         },
         "50": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:51.282204",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 51,
+          "verdict_G_image": null,
+          "verdict_G_image_timestamp": "2026-05-18T18:02:47.180096",
+          "selected_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_51_word_-45.png",
+          "selected_image_source": "manypixels-two-color",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/two_color/Calendar.svg",
+          "verdict_G_image_source": "manypixels-two-color",
+          "verdict_G_image_asset_id": 312169,
+          "verdict_G_image_license": "MIT",
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-18T18:03:03.663548",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v04_confiance/shot_51_word_-45.png",
+          "verdict_W_image_version": "-45",
+          "selected_image_version": "-45"
         },
         "51": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-08T01:00:52.441286",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 52,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T18:03:10.523037",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/work-in-progress.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/work-in-progress.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16220,
+          "verdict_G_image_license": "MIT"
         },
         "52": {
           "verdict_F_image": "approved",
@@ -3320,9 +4292,18 @@
           "verdict_D_image_timestamp": "2026-04-13T16:43:35.142271"
         },
         "1": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T16:36:55.612167",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 2,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-24T20:38:03.767498",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/designer-life-2109.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/designer-life-2109.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 171894,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "3": {
           "verdict_F_image": "rejected",
@@ -3345,15 +4326,23 @@
           "selected_image": "F"
         },
         "2": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-05-10T19:20:31.059015",
           "verdict_F_image_notes": "horloge hallucinée, ordinateur dans la mauvaise position",
           "verdict_D_image": "rejected",
           "verdict_D_image_timestamp": "2026-04-13T16:43:33.275661",
           "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-14T02:01:16.173201",
-          "selected_image": "F",
-          "displayed_shot": 3
+          "selected_image": "G",
+          "displayed_shot": 3,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-24T20:37:37.073736",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/video-streaming.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/video-streaming.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16337,
+          "verdict_G_image_license": "MIT"
         },
         "8": {
           "verdict_F_image": "approved",
@@ -3932,19 +4921,46 @@
       "title": "",
       "lines": {
         "0": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T18:34:47.610996",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 1,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T19:33:48.554472",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sleeping-baby-9192.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sleeping-baby-9192.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173681,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "1": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T18:34:48.427486",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 2,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T19:33:31.764888",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/eyes-3590.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/eyes-3590.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172040,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "2": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T18:34:50.103070",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 3,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T19:33:26.616587",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/hair-pulling-disorder-4558.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/hair-pulling-disorder-4558.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172074,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "3": {
           "verdict_F_image": "approved",
@@ -3969,44 +4985,122 @@
           "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_06_word_PUIS_S.png"
         },
         "6": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T18:35:06.859101",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 7,
+          "verdict_G_image": null,
+          "verdict_G_image_timestamp": "2026-05-22T17:55:09.007698",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/high--performance.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sleeping-baby-9192.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173681,
+          "verdict_G_image_license": "Freepik-Free",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:55:20.490555",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/high--performance.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 40219,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "7": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T18:35:08.038951",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 8,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T19:10:37.283334",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/insomnia-4565.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/insomnia-4565.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173807,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "8": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T18:35:12.131345",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 9,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T19:34:08.190546",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/earth-and-moon-9546.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/earth-and-moon-9546.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172812,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "9": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T18:35:14.323596",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 10,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T19:08:37.610656",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Idea.svg",
+          "selected_image_source": "manypixels-monochrome",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/manypixels-illustrations/packages/svg/src/monochromatic/Idea.svg",
+          "verdict_G_image_source": "manypixels-monochrome",
+          "verdict_G_image_asset_id": 276701,
+          "verdict_G_image_license": "MIT"
         },
         "10": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T18:35:16.098706",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 11,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T19:08:30.390396",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/laboratory-3588.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/laboratory-3588.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172618,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "11": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T18:35:22.763236",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 12,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:54:52.356733",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/video-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/video-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174155,
+          "verdict_H_image_license": "MIT"
         },
         "12": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T18:35:26.815562",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 13,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:54:48.102025",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/monitor.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/monitor.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 40736,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "13": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T18:45:05.530452",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 14,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-18T19:11:13.992548",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/human-in-the-loop.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/human-in-the-loop.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 39654,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "14": {
           "verdict_F_image": "rejected",
@@ -4016,12 +5110,20 @@
           "selected_image": "E"
         },
         "15": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-05-10T23:49:03.348922",
           "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-05-10T23:48:59.827291",
-          "selected_image": "F",
-          "displayed_shot": 16
+          "selected_image": "H",
+          "displayed_shot": 16,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-18T19:11:26.285953",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/human falling person.svg",
+          "selected_image_source": "public-domain",
+          "verdict_H_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/human falling person.svg",
+          "verdict_H_image_source": "public-domain",
+          "verdict_H_image_asset_id": 328690,
+          "verdict_H_image_license": "CC0"
         },
         "16": {
           "verdict_F_image": "approved",
@@ -4029,34 +5131,100 @@
           "selected_image": "F"
         },
         "17": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:04.542130",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 18,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T18:02:06.047384",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/stars.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/stars.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 15804,
+          "verdict_G_image_license": "MIT",
+          "verdict_H_image": null,
+          "verdict_H_image_timestamp": "2026-05-22T17:54:31.673619",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/moon-stars-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174228,
+          "verdict_H_image_license": "MIT"
         },
         "19": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:04.548160",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 20,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:54:24.366011",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/moon--full.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/moon--full.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 39633,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "18": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:04.551096",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 19,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T19:12:05.757706",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/boost-your-inmune-system-3801.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/boost-your-inmune-system-3801.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172468,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "21": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:04.554045",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 22,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T19:12:27.606593",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/decision-fatigue-9989.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/decision-fatigue-9989.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 171932,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "20": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:04.557051",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 21,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:54:19.994586",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-chemistry-11037.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-chemistry-11037.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 174115,
+          "verdict_G_image_license": "Freepik-Free",
+          "verdict_H_image": null,
+          "verdict_H_image_timestamp": "2026-05-22T17:54:14.880146",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/connected--nodes--to--the--cloud.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 40986,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "22": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:07.575615",
-          "selected_image": "F"
+          "selected_image": "I",
+          "displayed_shot": 23,
+          "verdict_I_image": "approved",
+          "verdict_I_image_timestamp": "2026-05-18T19:12:34.706857",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Alarm clock/Flat/alarm_clock_flat.svg",
+          "selected_image_source": "fluent-flat",
+          "verdict_I_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Alarm clock/Flat/alarm_clock_flat.svg",
+          "verdict_I_image_source": "fluent-flat",
+          "verdict_I_image_asset_id": 69578,
+          "verdict_I_image_license": "MIT"
         },
         "23": {
           "verdict_F_image": "approved",
@@ -4064,9 +5232,18 @@
           "selected_image": "F"
         },
         "24": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:11.095704",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 25,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:59:54.599107",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/to-the-stars-1494.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/to-the-stars-1494.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 174008,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "25": {
           "verdict_F_image": "approved",
@@ -4086,19 +5263,46 @@
           "selected_image_version": "AD_NOSINE"
         },
         "27": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:18.929120",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 28,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T18:00:23.856298",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/epilepsy-9445.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/epilepsy-9445.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172480,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "28": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:22.004768",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 29,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-18T19:12:57.893564",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/happy-sun-9600.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/happy-sun-9600.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172113,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "29": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:27.168859",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 30,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T18:02:11.331277",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/rows-plus-top-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/rows-plus-top-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174323,
+          "verdict_H_image_license": "MIT"
         },
         "30": {
           "verdict_F_image": "approved",
@@ -4106,14 +5310,35 @@
           "selected_image": "F"
         },
         "31": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:30.814442",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 32,
+          "verdict_H_image": null,
+          "verdict_H_image_timestamp": "2026-05-22T17:26:20.910123",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/iced-coffee-10762.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_H_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/object cup coffee tea drink coffeeshop alt.svg",
+          "verdict_H_image_source": "public-domain",
+          "verdict_H_image_asset_id": 328827,
+          "verdict_H_image_license": "CC0",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T18:15:10.026767",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/iced-coffee-10762.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172706,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "33": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T21:18:36.501673",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-22T17:26:39.134436",
+          "selected_image": "F",
+          "displayed_shot": 34,
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_34_flux_F_v2.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_34_flux_F_v2.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "34": {
           "verdict_F_image": "approved",
@@ -4126,9 +5351,18 @@
           "selected_image": "F"
         },
         "36": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:50.314001",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 37,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:26:53.942978",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/health health education doctor health care hospital human medicine person teacher.svg",
+          "selected_image_source": "public-domain",
+          "verdict_H_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/health health education doctor health care hospital human medicine person teacher.svg",
+          "verdict_H_image_source": "public-domain",
+          "verdict_H_image_asset_id": 328620,
+          "verdict_H_image_license": "CC0"
         },
         "37": {
           "verdict_F_image": "approved",
@@ -4136,9 +5370,18 @@
           "selected_image": "F"
         },
         "38": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:18:55.329916",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 39,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:27:24.238809",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/circulatory-system-7263.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/circulatory-system-7263.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173756,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "39": {
           "verdict_F_image": "approved",
@@ -4156,29 +5399,74 @@
           "selected_image": "F"
         },
         "42": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:19:09.649761",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 43,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:27:46.589514",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/moon-stars-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/moon-stars-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174228,
+          "verdict_H_image_license": "MIT"
         },
         "43": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:19:13.405808",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 44,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:27:53.427385",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/time-flies-10818.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/time-flies-10818.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 171897,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "44": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:19:16.250124",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 45,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:27:59.288323",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/arrows-in-line-horizontal-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/arrows-in-line-horizontal-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174283,
+          "verdict_H_image_license": "MIT"
         },
         "45": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:19:21.256745",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 46,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:28:03.637597",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/real-time.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/real-time.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 40466,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "50": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:19:39.818796",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 51,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:28:31.015095",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/time-management.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/time-management.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16595,
+          "verdict_G_image_license": "MIT"
         },
         "49": {
           "displayed_shot": 50,
@@ -4194,42 +5482,101 @@
           "verdict_E_image_timestamp": "2026-04-24T22:26:42.589030"
         },
         "46": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:20:01.459918",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 47,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:28:12.397660",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/getting-coffee-2404.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/getting-coffee-2404.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173263,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "48": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-13T21:20:11.800909",
           "displayed_shot": 49,
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-24T22:26:45.670360",
-          "selected_image": "E"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T18:03:08.979301",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/early-morning-8227.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/early-morning-8227.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173333,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "51": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:20:16.221953",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 52,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:29:01.200663",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/devops--loop--01.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/devops--loop--01.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 40819,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "52": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T21:20:18.730010",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-22T17:29:05.504262",
+          "selected_image": "F",
+          "displayed_shot": 53,
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_53_flux_F.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_53_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "53": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:20:22.435242",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 54,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:29:14.076510",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/hidden-person-9894.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/hidden-person-9894.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173279,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "54": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:20:26.027495",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 55,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:29:27.111931",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/holding-the-arrow-9648.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/holding-the-arrow-9648.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173511,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "55": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:20:31.496781",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 56,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:29:31.575398",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/calendar-check-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/calendar-check-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174466,
+          "verdict_H_image_license": "MIT"
         },
         "56": {
           "verdict_F_image": "approved",
@@ -4238,27 +5585,49 @@
         },
         "58": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T21:20:45.070608",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-22T18:03:57.311283",
+          "selected_image": "F",
+          "displayed_shot": 59,
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_59_flux_F_v2.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_59_flux_F_v2.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "57": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-24T22:28:19.314728",
           "displayed_shot": 58,
-          "selected_image": "W",
+          "selected_image": "H",
           "verdict_E_image": "rejected",
           "verdict_E_image_timestamp": "2026-04-24T22:28:19.308437",
-          "verdict_W_image": "approved",
+          "verdict_W_image": null,
           "verdict_W_image_timestamp": "2026-05-10T23:50:47.983171",
           "verdict_W_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_58_word_VEIL_-_ENDORS_TON_CYCLE.png",
           "verdict_W_image_version": "VEIL_-_ENDORS_TON_CYCLE",
-          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_58_word_VEIL_-_ENDORS_TON_CYCLE.png",
-          "selected_image_version": "VEIL_-_ENDORS_TON_CYCLE"
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/arrow-clockwise-fill.svg",
+          "selected_image_version": "VEIL_-_ENDORS_TON_CYCLE",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T18:18:31.957110",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/arrow-clockwise-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174266,
+          "verdict_H_image_license": "MIT"
         },
         "60": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:21:02.979218",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 61,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:30:54.958186",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/lungs-7757.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/lungs-7757.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173829,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "59": {
           "verdict_F_image": "approved",
@@ -4266,24 +5635,60 @@
           "selected_image": "F"
         },
         "61": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:21:02.985773",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 62,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:31:08.898333",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/govern--users--and--identities.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/govern--users--and--identities.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 40486,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "62": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:21:05.457418",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 63,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:31:18.248601",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/living-room-7982.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/living-room-7982.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172428,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "63": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:21:07.151443",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 64,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:31:40.705666",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/insomnia-4565.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/insomnia-4565.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173807,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "64": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:21:09.912617",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 65,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T18:18:40.245452",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/human shower.svg",
+          "selected_image_source": "public-domain",
+          "verdict_H_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/human shower.svg",
+          "verdict_H_image_source": "public-domain",
+          "verdict_H_image_asset_id": 328746,
+          "verdict_H_image_license": "CC0"
         },
         "65": {
           "verdict_F_image": "approved",
@@ -4310,9 +5715,18 @@
           "selected_image": "F"
         },
         "67": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:21:28.000005",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 68,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T18:04:31.439614",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/duotone/thermometer-hot-duotone.svg",
+          "selected_image_source": "phosphor-duotone",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/duotone/thermometer-hot-duotone.svg",
+          "verdict_H_image_source": "phosphor-duotone",
+          "verdict_H_image_asset_id": 178142,
+          "verdict_H_image_license": "MIT"
         },
         "69": {
           "verdict_F_image": "rejected",
@@ -4337,9 +5751,18 @@
           "selected_image_version": "36"
         },
         "75": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:21:50.830479",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 76,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:35:02.582120",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/happy-2019.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/happy-2019.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16234,
+          "verdict_G_image_license": "MIT"
         },
         "76": {
           "verdict_F_image": "approved",
@@ -4347,39 +5770,106 @@
           "selected_image": "F"
         },
         "81": {
-          "displayed_shot": 82
+          "displayed_shot": 82,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:33:51.483415",
+          "selected_image": "H",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/energy--crisis.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/energy--crisis.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 40056,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "80": {
           "displayed_shot": 81,
-          "selected_image": "F"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:34:26.660850",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/coffee-bean-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/coffee-bean-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174351,
+          "verdict_H_image_license": "MIT"
         },
         "83": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:22:17.053040",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 84,
+          "verdict_I_image": null,
+          "verdict_I_image_timestamp": "2026-05-22T17:34:05.293987",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/cherry-drink-11295.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_I_image_file": "workspace/.cache/stock/S/_raw_clones/fluent_emoji/assets/Tropical drink/Flat/tropical_drink_flat.svg",
+          "verdict_I_image_source": "fluent-flat",
+          "verdict_I_image_asset_id": 68733,
+          "verdict_I_image_license": "MIT",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:34:19.503460",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/cherry-drink-11295.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173040,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "85": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:22:21.493085",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 86,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:35:39.639971",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/drinking-coffee-10821.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/drinking-coffee-10821.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173622,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "86": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:22:25.017827",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 87,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:35:45.194318",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/agile.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/agile.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 39461,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "89": {
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-23T01:50:08.848875",
-          "selected_image": "E",
+          "selected_image": "G",
           "displayed_shot": 90,
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-24T22:27:36.819569"
+          "verdict_E_image": null,
+          "verdict_E_image_timestamp": "2026-04-24T22:27:36.819569",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:36:36.151011",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/coffee-with-friends.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/coffee-with-friends.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 16967,
+          "verdict_G_image_license": "MIT"
         },
         "88": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:22:43.166245",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 89,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:35:53.305528",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sunset-9601.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sunset-9601.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172649,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "90": {
           "verdict_F_image": "approved",
@@ -4388,29 +5878,72 @@
           "selected_image": "F"
         },
         "94": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:23:13.058661",
-          "selected_image": "F"
+          "selected_image": "W",
+          "displayed_shot": 95,
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-22T17:37:47.557768",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_95_word_ANDREW_HUBERMAN.png",
+          "verdict_W_image_version": "ANDREW_HUBERMAN",
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_95_word_ANDREW_HUBERMAN.png",
+          "selected_image_version": "ANDREW_HUBERMAN"
         },
         "93": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:23:15.232427",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 94,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:37:07.959841",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/stress-2946.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/stress-2946.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173906,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "92": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:23:17.200854",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 93,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:36:58.235219",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/critical-thinking-9037.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/critical-thinking-9037.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172676,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "91": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:23:19.315440",
-          "selected_image": "F"
+          "selected_image": "H",
+          "displayed_shot": 92,
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:36:45.165263",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/warning-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/warning-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174232,
+          "verdict_H_image_license": "MIT"
         },
         "95": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:23:25.351536",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 96,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:38:06.752830",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/magic-trick-5086.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/magic-trick-5086.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173841,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "97": {
           "verdict_F_image": "approved",
@@ -4428,9 +5961,18 @@
           "selected_image": "F"
         },
         "100": {
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-13T21:23:41.284962",
-          "selected_image": "F"
+          "selected_image": "G",
+          "displayed_shot": 101,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:39:00.188842",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/man-reading-9609.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/man-reading-9609.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172930,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "101": {
           "verdict_F_image": "approved",
@@ -4439,73 +5981,172 @@
         },
         "32": {
           "displayed_shot": 33,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:48:55.017135",
-          "selected_image": "F"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:26:25.072350",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/bold/cell-signal-x-bold.svg",
+          "selected_image_source": "phosphor-bold",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/bold/cell-signal-x-bold.svg",
+          "verdict_H_image_source": "phosphor-bold",
+          "verdict_H_image_asset_id": 176054,
+          "verdict_H_image_license": "MIT"
         },
         "70": {
           "displayed_shot": 71,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:49:26.949056",
-          "selected_image": "F"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T18:19:04.030615",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/temperature--low.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/temperature--low.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 40067,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "71": {
           "displayed_shot": 72,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:49:26.963407",
-          "selected_image": "F"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T18:19:26.447232",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/healthicons/public/icons/svg/filled/symbols/water-treatment.svg",
+          "selected_image_source": "healthicons-filled",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/healthicons/public/icons/svg/filled/symbols/water-treatment.svg",
+          "verdict_G_image_source": "healthicons-filled",
+          "verdict_G_image_asset_id": 354857,
+          "verdict_G_image_license": "CC0"
         },
         "72": {
           "displayed_shot": 73,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:49:27.413568",
-          "selected_image": "F"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:32:41.319983",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sunburn-7327.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sunburn-7327.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172923,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "73": {
           "displayed_shot": 74,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:49:30.110352",
-          "selected_image": "F"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:32:50.730594",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/brain-sides-12075.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173488,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "77": {
           "displayed_shot": 78,
-          "selected_image": "E"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:33:33.941484",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/saas--integration.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/saas--integration.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 40971,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "78": {
           "displayed_shot": 79,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:49:39.977881",
-          "selected_image": "F"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:33:26.961933",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/human drinking fountain water fountain.svg",
+          "selected_image_source": "public-domain",
+          "verdict_H_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/human drinking fountain water fountain.svg",
+          "verdict_H_image_source": "public-domain",
+          "verdict_H_image_asset_id": 328626,
+          "verdict_H_image_license": "CC0"
         },
         "79": {
           "displayed_shot": 80,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:49:42.621808",
-          "selected_image": "F"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:34:37.000052",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/coffee-cup-10819.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/coffee-cup-10819.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172679,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "82": {
           "displayed_shot": 83,
-          "selected_image": "F"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:34:49.865327",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sun-rise-9602.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sun-rise-9602.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172435,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "84": {
           "displayed_shot": 85,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:50:02.331954",
-          "selected_image": "F"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T18:05:06.148451",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/building-blocks-1716.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/building-blocks-1716.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172733,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "87": {
           "displayed_shot": 88,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:50:04.633840",
-          "selected_image": "F"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:36:21.042589",
+          "selected_image_file": "workspace/.cache/stock/S/ira_design/Outline/Objects/coffee cup.svg",
+          "selected_image_source": "ira-design",
+          "verdict_G_image_file": "workspace/.cache/stock/S/ira_design/Outline/Objects/coffee cup.svg",
+          "verdict_G_image_source": "ira-design",
+          "verdict_G_image_asset_id": 67761,
+          "verdict_G_image_license": "MIT"
         },
         "96": {
           "displayed_shot": 97,
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-23T01:50:22.452970",
           "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-24T22:29:01.129523",
-          "selected_image": "E"
+          "verdict_E_image_timestamp": "2026-05-22T17:42:40.734393",
+          "selected_image": "E",
+          "verdict_H_image": null,
+          "verdict_H_image_timestamp": "2026-05-22T17:38:50.296478",
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_97_flux_E.png",
+          "selected_image_source": "legacy-E",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/idea.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 39828,
+          "verdict_H_image_license": "Apache-2.0",
+          "verdict_E_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_97_flux_E.png",
+          "verdict_E_image_source": "legacy-E",
+          "verdict_E_image_license": "internal"
         },
         "102": {
           "displayed_shot": 103,
@@ -4521,9 +6162,17 @@
         },
         "104": {
           "displayed_shot": 105,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:50:32.426318",
-          "selected_image": "F"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T18:12:20.866707",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/bell-z-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/bell-z-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174443,
+          "verdict_H_image_license": "MIT"
         },
         "105": {
           "displayed_shot": 106,
@@ -4533,9 +6182,15 @@
         },
         "106": {
           "displayed_shot": 107,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:50:46.637144",
-          "selected_image": "F"
+          "selected_image": "W",
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-22T18:13:09.190940",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_107_word_10_MINUTES_DE_LUMI_RE_NA.png",
+          "verdict_W_image_version": "10_MINUTES_DE_LUMI_RE_NA",
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_107_word_10_MINUTES_DE_LUMI_RE_NA.png",
+          "selected_image_version": "10_MINUTES_DE_LUMI_RE_NA"
         },
         "107": {
           "displayed_shot": 108,
@@ -4545,17 +6200,33 @@
         },
         "108": {
           "displayed_shot": 109,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:50:55.623940",
-          "selected_image": "F"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T18:13:55.559805",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/launching-3559.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/launching-3559.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173691,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "109": {
           "displayed_shot": 110,
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-23T01:50:58.874497",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-24T22:28:56.298261",
-          "selected_image": "E"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:52:18.364276",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/moon-cake.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/moon-cake.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 39595,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "110": {
           "displayed_shot": 111,
@@ -4565,15 +6236,31 @@
         },
         "111": {
           "displayed_shot": 112,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:51:01.870547",
-          "selected_image": "F"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:52:01.623425",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/curve--inverse.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/curve--inverse.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 40489,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "112": {
           "displayed_shot": 113,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-24T22:28:26.104589",
-          "selected_image": "F"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:51:46.199634",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/light-bulb-5764.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/light-bulb-5764.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173064,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "113": {
           "displayed_shot": 114,
@@ -4585,18 +6272,43 @@
           "displayed_shot": 115,
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-23T01:51:27.776787",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-24T22:28:33.661892",
-          "selected_image": "E"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:51:30.743947",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/curiosity-brain-11338.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/curiosity-brain-11338.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 173474,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "115": {
-          "displayed_shot": 116
+          "displayed_shot": 116,
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:51:02.362909",
+          "selected_image": "G",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/time-travel-10816.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/time-travel-10816.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 172827,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "116": {
           "displayed_shot": 117,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:51:31.012865",
-          "selected_image": "F"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:50:52.252645",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/growth--mindset.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/growth--mindset.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 39932,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "117": {
           "displayed_shot": 118,
@@ -4612,53 +6324,115 @@
         },
         "118": {
           "displayed_shot": 119,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:51:43.453338",
-          "selected_image": "F"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:50:43.147384",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/to-do-list.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/to-do-list.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 15795,
+          "verdict_G_image_license": "MIT"
         },
         "119": {
           "displayed_shot": 120,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:51:44.754970",
-          "selected_image": "F"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:50:14.497729",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/human-in-the-loop.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/human-in-the-loop.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 39654,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "120": {
           "displayed_shot": 121,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:51:46.576761",
-          "selected_image": "F"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:50:16.814510",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/shower.svg",
+          "selected_image_source": "carbon-pictograms",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/carbon/packages/pictograms/src/svg/shower.svg",
+          "verdict_H_image_source": "carbon-pictograms",
+          "verdict_H_image_asset_id": 39458,
+          "verdict_H_image_license": "Apache-2.0"
         },
         "121": {
           "displayed_shot": 122,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:51:54.240862",
-          "selected_image": "F"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:50:24.273122",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/object cup coffee tea drink coffeeshop alt.svg",
+          "selected_image_source": "public-domain",
+          "verdict_H_image_file": "workspace/.cache/stock/S/_raw_clones/public-domain-icons/dist/object cup coffee tea drink coffeeshop alt.svg",
+          "verdict_H_image_source": "public-domain",
+          "verdict_H_image_asset_id": 328827,
+          "verdict_H_image_license": "CC0"
         },
         "122": {
           "displayed_shot": 123,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:52:03.582838",
-          "selected_image": "F"
+          "selected_image": "H",
+          "verdict_H_image": "approved",
+          "verdict_H_image_timestamp": "2026-05-22T17:50:30.596554",
+          "selected_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/sun-horizon-fill.svg",
+          "selected_image_source": "phosphor-fill",
+          "verdict_H_image_file": "workspace/.cache/stock/I/_raw_clones/phosphor-core/assets/fill/sun-horizon-fill.svg",
+          "verdict_H_image_source": "phosphor-fill",
+          "verdict_H_image_asset_id": 174252,
+          "verdict_H_image_license": "MIT"
         },
         "123": {
           "displayed_shot": 124,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-24T22:28:45.867930",
-          "selected_image": "F"
+          "selected_image": "W",
+          "verdict_W_image": "approved",
+          "verdict_W_image_timestamp": "2026-05-22T17:49:58.441044",
+          "verdict_W_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_124_word_BIOLOGIE.png",
+          "verdict_W_image_version": "BIOLOGIE",
+          "selected_image_file": "projects/microlearning_youtube/segments/v06_sommeil/shot_124_word_BIOLOGIE.png",
+          "selected_image_version": "BIOLOGIE"
         },
         "124": {
           "displayed_shot": 125,
           "verdict_F_image": "rejected",
           "verdict_F_image_timestamp": "2026-04-23T01:52:10.992896",
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-24T22:28:47.944259",
-          "selected_image": "E"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:49:30.082017",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/reading-list-2036.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/reading-list-2036.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 171950,
+          "verdict_G_image_license": "Freepik-Free"
         },
         "125": {
           "displayed_shot": 126,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:52:13.998977",
-          "selected_image": "F"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:49:20.743400",
+          "selected_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/share-link.svg",
+          "selected_image_source": "undraw",
+          "verdict_G_image_file": "workspace/.cache/stock/S/_raw_clones/undraw/svgs/share-link.svg",
+          "verdict_G_image_source": "undraw",
+          "verdict_G_image_asset_id": 15884,
+          "verdict_G_image_license": "MIT"
         },
         "126": {
           "displayed_shot": 127,
@@ -4680,9 +6454,17 @@
         },
         "129": {
           "displayed_shot": 130,
-          "verdict_F_image": "approved",
+          "verdict_F_image": null,
           "verdict_F_image_timestamp": "2026-04-23T01:52:30.295362",
-          "selected_image": "F"
+          "selected_image": "G",
+          "verdict_G_image": "approved",
+          "verdict_G_image_timestamp": "2026-05-22T17:48:33.241875",
+          "selected_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sun-and-moon-7031.svg",
+          "selected_image_source": "storyset-pana",
+          "verdict_G_image_file": "workspace/.cache/stock/S/storyset_pana_clean/sun-and-moon-7031.svg",
+          "verdict_G_image_source": "storyset-pana",
+          "verdict_G_image_asset_id": 174129,
+          "verdict_G_image_license": "Freepik-Free"
         }
       },
       "global_status": "in_progress"
@@ -4692,55 +6474,99 @@
       "lines": {
         "0": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T14:41:03.286349",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-19T17:27:00.480706",
+          "selected_image": "F",
+          "displayed_shot": 1,
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_01_flux_F_v5.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_01_flux_F_v5.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "1": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T14:41:04.572994",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-19T17:27:07.317429",
+          "selected_image": "F",
+          "displayed_shot": 2,
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_02_flux_F.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_02_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "2": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T20:30:18.996891",
-          "selected_image": "E",
+          "verdict_F_image": "approved",
+          "verdict_F_image_timestamp": "2026-05-19T14:00:51.205858",
+          "selected_image": "F",
           "displayed_shot": 3,
-          "verdict_E_image": "approved",
-          "verdict_E_image_timestamp": "2026-04-23T01:45:49.457284"
+          "verdict_E_image": null,
+          "verdict_E_image_timestamp": "2026-04-23T01:45:49.457284",
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_03_flux_F_v3.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_03_flux_F_v3.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "3": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-23T01:45:54.061807",
+          "verdict_F_image_timestamp": "2026-05-19T14:00:58.013882",
           "selected_image": "F",
-          "displayed_shot": 4
+          "displayed_shot": 4,
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_04_flux_F_v3.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_04_flux_F_v3.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "4": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T14:41:12.560984",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-19T14:01:03.708219",
+          "selected_image": "F",
+          "displayed_shot": 5,
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_05_flux_F.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_05_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "5": {
           "selected_image": "F",
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T14:41:22.902339"
+          "verdict_F_image_timestamp": "2026-05-19T17:27:26.770537",
+          "displayed_shot": 6,
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_06_flux_F_v3.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_06_flux_F_v3.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "6": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-24T22:13:35.343806",
+          "verdict_F_image_timestamp": "2026-05-19T17:26:58.197034",
           "selected_image": "F",
           "verdict_F_image_notes": "texte halluciné",
           "displayed_shot": 7,
           "verdict_E_image": "rejected",
-          "verdict_E_image_timestamp": "2026-04-23T01:46:11.529552"
+          "verdict_E_image_timestamp": "2026-04-23T01:46:11.529552",
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_07_flux_F_v4.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_07_flux_F_v4.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "7": {
-          "verdict_F_image": "rejected",
-          "verdict_F_image_timestamp": "2026-04-13T14:41:51.037849",
+          "verdict_F_image": "approved",
+          "verdict_F_image_timestamp": "2026-05-19T17:27:37.650606",
           "verdict_F_image_notes": "Numéros hallucinés",
           "displayed_shot": 8,
-          "verdict_E_image": "approved",
+          "verdict_E_image": null,
           "verdict_E_image_timestamp": "2026-04-23T01:46:17.688359",
-          "selected_image": "E"
+          "selected_image": "F",
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_08_flux_F_v3.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_08_flux_F_v3.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "8": {
           "verdict_F_image": "approved",
@@ -4749,8 +6575,14 @@
         },
         "9": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T14:41:59.968280",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-19T17:27:43.439068",
+          "selected_image": "F",
+          "displayed_shot": 10,
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_10_flux_F_v4.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_10_flux_F_v4.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "10": {
           "verdict_F_image": "approved",
@@ -4759,8 +6591,14 @@
         },
         "11": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T14:42:07.650027",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-19T14:04:50.212100",
+          "selected_image": "F",
+          "displayed_shot": 12,
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_12_flux_F.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_12_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "12": {
           "verdict_F_image": "approved",
@@ -4769,18 +6607,36 @@
         },
         "13": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T14:42:24.260305",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-19T14:04:56.893128",
+          "selected_image": "F",
+          "displayed_shot": 14,
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_14_flux_F.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_14_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "14": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T14:42:24.266562",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-19T14:04:58.412494",
+          "selected_image": "F",
+          "displayed_shot": 15,
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_15_flux_F.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_15_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "15": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T14:42:27.842789",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-19T14:05:05.598453",
+          "selected_image": "F",
+          "displayed_shot": 16,
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_16_flux_F_v3.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_16_flux_F_v3.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "17": {
           "verdict_F_image": "approved",
@@ -4931,8 +6787,14 @@
         },
         "43": {
           "verdict_F_image": "approved",
-          "verdict_F_image_timestamp": "2026-04-13T14:44:19.898466",
-          "selected_image": "F"
+          "verdict_F_image_timestamp": "2026-05-19T14:00:25.393725",
+          "selected_image": "F",
+          "displayed_shot": 44,
+          "selected_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_44_flux_F.png",
+          "selected_image_source": "legacy-F",
+          "verdict_F_image_file": "projects/microlearning_youtube/segments/v07_memoire/shot_44_flux_F.png",
+          "verdict_F_image_source": "legacy-F",
+          "verdict_F_image_license": "internal"
         },
         "44": {
           "verdict_F_image": "approved",

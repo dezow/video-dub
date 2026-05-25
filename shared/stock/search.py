@@ -28,9 +28,41 @@ def tokenize(text: str) -> list[str]:
     return [t for t in _TOKEN_RE.findall(text.lower()) if len(t) > 1 and t not in _STOPWORDS]
 
 
-def score_asset(asset_slug: str, asset_tags_json: str | None, query_tokens: Iterable[str]) -> int:
-    """Score = sum of weighted matches: full-slug exact (3pt) + tag overlap (1pt each).
+def _tokens_from_json(blob: str | None) -> set[str]:
+    """Parse a JSON-array column into a tokenized set. Safe on null/garbage."""
+    if not blob:
+        return set()
+    try:
+        arr = json.loads(blob)
+        if not isinstance(arr, list):
+            return set()
+        return set(tokenize(" ".join(str(x) for x in arr)))
+    except Exception:
+        return set()
 
+
+def score_asset(asset_slug: str, asset_tags_json: str | None, query_tokens: Iterable[str],
+                *, subjects_json: str | None = None,
+                actions_json: str | None = None,
+                emotions_json: str | None = None,
+                setting_json: str | None = None,
+                vision_caption: str | None = None) -> int:
+    """Score = weighted overlap across slug + provider_tags + Ollama semantic columns.
+
+    Weights :
+      - slug exact-match  : 3 pt per token
+      - provider_tags     : 1 pt per token (legacy)
+      - subjects          : 2 pt per token (semantic concepts, high signal)
+      - actions           : 2 pt per token (semantic verbs)
+      - emotions          : 1 pt per token (mood/affect)
+      - setting           : 1 pt per token (background context)
+      - vision_caption    : 0.5 pt per token (broad semantic prose)
+      - full-query bonus  : +5 if joined query is substring of slug
+
+    T-15 audit 2026-05-19 fix : auparavant les 4 colonnes Ollama
+    (subjects/actions/emotions/setting) + vision_caption étaient stockées
+    par `04_vision_caption.py` mais JAMAIS lues par le matcher → tokens
+    Ollama gaspillés. Now read + scored.
     Returns 0 if no overlap.
     """
     qset = set(query_tokens)
@@ -38,21 +70,28 @@ def score_asset(asset_slug: str, asset_tags_json: str | None, query_tokens: Iter
         return 0
 
     slug_tokens = set(tokenize(asset_slug))
-    tag_tokens: set[str] = set()
-    if asset_tags_json:
-        try:
-            tag_tokens = set(tokenize(" ".join(json.loads(asset_tags_json))))
-        except Exception:
-            pass
+    tag_tokens = _tokens_from_json(asset_tags_json)
+    subj_tokens = _tokens_from_json(subjects_json)
+    act_tokens = _tokens_from_json(actions_json)
+    emo_tokens = _tokens_from_json(emotions_json)
+    setting_tokens = _tokens_from_json(setting_json)
+    caption_tokens = set(tokenize(vision_caption)) if vision_caption else set()
 
-    overlap_slug = qset & slug_tokens
-    overlap_tags = qset & tag_tokens
-
-    # Bonus if the FULL query matches a single asset token (rare but strong signal)
     full_query = "-".join(sorted(qset))
     bonus = 5 if full_query in asset_slug else 0
 
-    return 3 * len(overlap_slug) + 1 * len(overlap_tags) + bonus
+    return (
+        3 * len(qset & slug_tokens)
+        + 1 * len(qset & tag_tokens)
+        + 2 * len(qset & subj_tokens)
+        + 2 * len(qset & act_tokens)
+        + 1 * len(qset & emo_tokens)
+        + 1 * len(qset & setting_tokens)
+        # vision_caption weighted at 0.5 (rounded by len → effectively
+        # 0/1/2... after int division) via halving the overlap count :
+        + max(0, len(qset & caption_tokens) // 2)
+        + bonus
+    )
 
 
 def search(query: str, channel: str = "I", source: str | None = None, limit: int = 30) -> list[dict]:
@@ -76,15 +115,23 @@ def search(query: str, channel: str = "I", source: str | None = None, limit: int
         clauses.append(f"({like_clauses})")
         params.extend(f"%{t}%" for t in tokens)
 
+        # T-15 audit 2026-05-19 : select also Ollama semantic columns +
+        # vision_caption so score_asset can use them.
         sql = (
-            "SELECT id, source, slug, filename, local_path, license, provider_tags "
+            "SELECT id, source, slug, filename, local_path, license, provider_tags, "
+            "subjects, actions, emotions, setting, vision_caption "
             f"FROM assets WHERE {' AND '.join(clauses)} LIMIT 5000"
         )
         rows = conn.execute(sql, params).fetchall()
 
     scored: list[tuple[int, dict]] = []
     for r in rows:
-        s = score_asset(r["slug"], r["provider_tags"], tokens)
+        s = score_asset(
+            r["slug"], r["provider_tags"], tokens,
+            subjects_json=r["subjects"], actions_json=r["actions"],
+            emotions_json=r["emotions"], setting_json=r["setting"],
+            vision_caption=r["vision_caption"],
+        )
         if s > 0:
             scored.append((s, {
                 "id": r["id"],

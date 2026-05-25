@@ -1267,8 +1267,26 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
                 "slug": leg.get("word_slug", ""),  # display tag (e.g. "10_POMPES")
             })
 
-        # 2. A-F Klein/Flux — collapse to newest per channel
-        legacy_by_channel: dict[str, dict] = {}
+        # 2. A-F Klein/Flux — expose ALL versions per channel, newest first.
+        # Fix 2026-05-19 : auparavant seul le dernier variant glob-sorted était
+        # gardé (`legacy_by_channel[ch] = leg`) → user voyait juste _v3 sans
+        # pouvoir comparer avec canonical et _v2. Maintenant chaque variant
+        # `_vN` apparaît comme une carte distincte (newest on top).
+        #
+        # Le verdict (`verdict_F_image`) est per-channel donc partagé entre
+        # tous les variants. La sélection `selected_image=F` reste channel-
+        # level (AssetDiscovery résout au newest via glob pour la prod). Le
+        # `selected_image_file` enregistre la variante exacte si elle a été
+        # cliquée — c'est ce qui permet à un user de figer une variante non-
+        # newest comme prod.
+        from pathlib import Path as _Path
+
+        def _version_key(filename: str) -> int:
+            """canonical (no `_vN`) = 1, `_v2.png` = 2, `_v3.png` = 3, ..."""
+            m = re.search(r"_v(\d+)\.png$", filename)
+            return int(m.group(1)) if m else 1
+
+        legacy_by_channel: dict[str, list[dict]] = {}
         for leg in legacy_by_shot.get(sid, []):
             if leg.get("channel") in (None, "W"):
                 continue
@@ -1276,20 +1294,44 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
             if not ch_match:
                 continue
             ch = ch_match.group(1)
-            # Keep the newest variant per channel (sorted glob; last wins)
-            legacy_by_channel[ch] = leg
-        for ch in ("A", "B", "C", "D", "E", "F"):
-            leg = legacy_by_channel.get(ch)
-            if not leg:
+            legacy_by_channel.setdefault(ch, []).append(leg)
+
+        # Iterate F → A so the most recent pipeline channel (F = Klein 4B)
+        # appears at the top of the legacy strip. Within each channel,
+        # variants are already sorted newest-first below.
+        for ch in ("F", "E", "D", "C", "B", "A"):
+            variants = legacy_by_channel.get(ch, [])
+            if not variants:
                 continue
+            # Sort newest first (highest _vN, canonical=v1 last in list)
+            variants.sort(key=lambda l: -_version_key(_Path(l["lp"]).name))
             verdict = (tr.get(f"verdict_{ch}_image") or "").lower()
-            is_selected = (tr.get("selected_image") == ch)
-            legacy_bar.append({
-                "ch": ch,
-                "lp": leg["lp"],
-                "v": verdict,
-                "sel": 1 if is_selected else 0,
-            })
+            sel_image_file = tr.get("selected_image_file") or ""
+            sel_filename = _Path(sel_image_file).name if sel_image_file else ""
+            ch_is_selected_channel = (tr.get("selected_image") == ch)
+            for idx, leg in enumerate(variants):
+                this_filename = _Path(leg["lp"]).name
+                vnum = _version_key(this_filename)
+                vlabel = "" if vnum == 1 else f"v{vnum}"
+                # A variant is "selected" if its channel matches the verdict
+                # cascade selection AND (no specific file pinned OR this exact
+                # file is pinned). Default channel-selection picks the newest
+                # variant — which is idx=0 after the sort above.
+                if ch_is_selected_channel:
+                    if sel_filename:
+                        is_selected = (this_filename == sel_filename)
+                    else:
+                        is_selected = (idx == 0)
+                else:
+                    is_selected = False
+                legacy_bar.append({
+                    "ch": ch,
+                    "lp": leg["lp"],
+                    "v": verdict if is_selected else verdict,  # verdict shared by all variants of channel
+                    "sel": 1 if is_selected else 0,
+                    "vn": vnum,      # version number (1 = canonical, 2+ = _vN)
+                    "vlab": vlabel,  # display label "v2", "v3", "" for canonical
+                })
 
         # ── Active path resolved by AssetDiscovery cascade ──
         # This is the path the OLD viewer / production pipeline would
@@ -1300,7 +1342,15 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
         try:
             from shared.asset_discovery import AssetDiscovery as _AD
             _disco = _AD(project, episode)
-            _resolved, _resolved_ch = _disco.selected_image_for_shot(sid)
+            # Bug fix 2026-05-14 : pass skip_channels=() so W (word-image) is
+            # honored in the Select tab's "active production choice" preview.
+            # Default skip_channels=("W",) is for production scene_renderer
+            # (which paints W as text-overlay over the Klein image), but the
+            # /studio preview must show whatever the user actually picked —
+            # including W when they generated + selected a word-image.
+            _resolved, _resolved_ch = _disco.selected_image_for_shot(
+                sid, skip_channels=()
+            )
             active_legacy_path = (
                 str(_resolved.relative_to(ROOT)) if _resolved else ""
             )
@@ -1723,10 +1773,23 @@ function renderShot(sid) {{
         card.dataset.lp = leg.lp;
         card.dataset.legacy = '1';
         card.dataset.channel = leg.ch;
+        if (leg.vn) card.dataset.version = leg.vn;
         // Label : "W" channel can have multiple slugged variants (e.g. 10_POMPES,
-        // 1_minute) — show slug for disambiguation. A-F just show the letter.
-        const label = (leg.ch === 'W' && leg.slug) ? leg.slug.replace(/_/g, ' ') : leg.ch;
-        const tooltipLabel = (leg.ch === 'W' && leg.slug) ? ('W · ' + leg.slug) : ('Channel ' + leg.ch);
+        // 1_minute) — show slug for disambiguation. A-F : channel letter + version
+        // suffix (canonical = "F", v2 = "F·v2", v3 = "F·v3" etc). Fix 2026-05-19
+        // expose all Klein/Flux versions, newest on top — user requested.
+        let label;
+        let tooltipLabel;
+        if (leg.ch === 'W' && leg.slug) {{
+          label = leg.slug.replace(/_/g, ' ');
+          tooltipLabel = 'W · ' + leg.slug;
+        }} else if (leg.vlab) {{
+          label = leg.ch + '·' + leg.vlab;
+          tooltipLabel = 'Channel ' + leg.ch + ' (' + leg.vlab + ')';
+        }} else {{
+          label = leg.ch;
+          tooltipLabel = 'Channel ' + leg.ch + ' (canonical)';
+        }}
         card.title = tooltipLabel + ' · ' + (leg.v || 'no verdict') + (leg.sel ? ' · SELECTED' : '');
         card.innerHTML =
           '<span class="legacy-card-label">' + label + '</span>' +

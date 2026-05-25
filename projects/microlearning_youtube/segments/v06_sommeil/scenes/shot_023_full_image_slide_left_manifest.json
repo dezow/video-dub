@@ -2,7 +2,7 @@
   "name": "shot_023_full_image_slide_left",
   "spec": {
     "text": "Si ton **alarme** te réveille en plein sommeil profond",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/alarm_clock_flat_17366443_m1778501509.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/alarm_clock_flat_88372564_m1778501509.png",
     "layout": "full_image",
     "duration_s": 2.6600000000000037,
     "fps": 30,
@@ -59,5 +59,10 @@
     "poster": "shot_023_full_image_slide_left_poster.png",
     "video": "shot_023_full_image_slide_left.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/alarm_clock_flat_88372564_m1778501509.png",
+    "image_mtime": 1779471722.2950344,
+    "tracking_mtime": 1779471248.2022705
+  }
 }

@@ -2,7 +2,7 @@
   "name": "shot_083_text_right_fade",
   "spec": {
     "text": "Si tu es sensible, coupe tout à midi",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v06_sommeil/shot_83_flux_F.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/sun-rise-9602_89328076_m1778511067.png",
     "layout": "text_right",
     "duration_s": 2.4799999999999898,
     "fps": 30,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade",
     "exit_transition": "fade",
@@ -59,5 +59,10 @@
     "poster": "shot_083_text_right_fade_poster.png",
     "video": "shot_083_text_right_fade.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/sun-rise-9602_89328076_m1778511067.png",
+    "image_mtime": 1779472092.5873327,
+    "tracking_mtime": 1779471248.2022705
+  }
 }

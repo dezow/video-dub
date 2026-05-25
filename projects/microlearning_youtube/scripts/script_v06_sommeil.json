@@ -704,7 +704,7 @@
             "duration_est": 2,
             "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, single bold pictogram of the subject, simple geometric shapes, clear silhouette, a shower and a bed, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
             "flux_prompt_E": "A timeline showing shower at 9 PM, bedtime at 11 PM, with optimal window marked, black ink on white",
-            "text_display": "Le timing idéal : 1 à **2 heures** avant de te coucher.",
+            "text_display": "Le timing idéal : **1 à 2 heures** avant de te coucher.",
             "image_concept": "a shower and a bed"
         },
         {
@@ -1140,7 +1140,8 @@
             "duration_est": 2,
             "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, the character has a SOLID rounded body shape (bell-shape or rounded rectangle torso, NOT a thin line), two clean arms attached at the shoulders, two clean legs, a person outside a window, no text, no labels, no clock, no motion arrows, no swoosh, clean pure white background, no shading, no gradient, bold outline only",
             "flux_prompt_E": "Two scenes: left stick figure behind window with X, right same figure outside with checkmark, black ink on white",
-            "image_concept": "a person outside a window"
+            "image_concept": "a person outside a window",
+            "text_display": "Pas à travers une vitre. **Dehors !**."
         },
         {
             "id": 109,

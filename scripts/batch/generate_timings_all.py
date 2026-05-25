@@ -23,16 +23,9 @@ from shared.audio_segmenter import segment_narration_chunked
 
 PROJECTS = ROOT / "projects" / "microlearning_youtube"
 
-EPISODES = {
-    "v02_dopamine": PROJECTS / "scripts" / "script_v02_dopamine.json",
-    "v03_anxiete": PROJECTS / "scripts" / "script_v03_anxiete.json",
-    "v04_confiance": PROJECTS / "scripts" / "script_v04_confiance.json",
-    "v05_procrastination": PROJECTS / "scripts" / "script_v05_procrastination.json",
-    "v06_sommeil": PROJECTS / "scripts" / "script_v06_sommeil.json",
-    "v07_memoire": PROJECTS / "scripts" / "script_v07_memoire.json",
-    "v08_charisme": PROJECTS / "scripts" / "script_v08_charisme.json",
-    "v09_intelligence": PROJECTS / "scripts" / "script_v09_intelligence.json",
-}
+# T-13 audit 2026-05-19 : auto-discover (shared/microlearning_episodes.py).
+from shared.microlearning_episodes import episodes_dict
+EPISODES = episodes_dict()
 
 VOICES = ["deep600", "deep800", "youtube500"]
 

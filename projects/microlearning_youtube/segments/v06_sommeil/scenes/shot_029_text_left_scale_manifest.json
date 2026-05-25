@@ -2,7 +2,7 @@
   "name": "shot_029_text_left_scale",
   "spec": {
     "text": "Elle s'**accumule** dans ton cerveau toute la journée",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/happy-sun-9600_42840908_m1778511067.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/happy-sun-9600_65675777_m1778511067.png",
     "layout": "text_left",
     "duration_s": 2.780000000000001,
     "fps": 30,
@@ -59,5 +59,10 @@
     "poster": "shot_029_text_left_scale_poster.png",
     "video": "shot_029_text_left_scale.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/happy-sun-9600_65675777_m1778511067.png",
+    "image_mtime": 1779471750.4989038,
+    "tracking_mtime": 1779471248.2022705
+  }
 }
