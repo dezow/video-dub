@@ -257,7 +257,7 @@ def render_v16(
                 body_max_w = int(W * 0.60) - TX_NORMAL
                 hf = hf_norm
                 bf = bf_norm
-            head = item.get("head", "")
+            head = item.get("head", "").rstrip(".").rstrip()  # no trailing dot on red heads
             if fonts.get("body_emphasis", {}).get("uppercase"):
                 head = head.upper()
             head_lines = _wrap(head, hf, head_max_w)
@@ -324,7 +324,7 @@ def render_v16(
         )
 
         # Head (red, after marker for item 1, normal column for others)
-        head = item.get("head", "")
+        head = item.get("head", "").rstrip(".").rstrip()  # no trailing dot on red heads (v5)
         if fonts.get("body_emphasis", {}).get("uppercase"):
             head = head.upper()
         head_lines = _wrap(head, hf, head_max_w)
