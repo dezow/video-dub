@@ -369,6 +369,14 @@ def main():
         "--voice", choices=list(VOICES.keys()), default=None,
         help="Restrict regen to this single voice (default = all 3 voices)"
     )
+    parser.add_argument(
+        "--no-validate", action="store_true",
+        help="Skip the post-TTS audio validator (parasite + short-shot detector)",
+    )
+    parser.add_argument(
+        "--auto-fix", action="store_true",
+        help="If validator finds parasites/short shots, auto-splice + pad silence",
+    )
     args = parser.parse_args()
     # Filter VOICES dict if --voice is specified
     if args.voice:
@@ -400,9 +408,41 @@ def main():
             logger.info(f"Unknown episode: {args.episode}. Available: {list(EPISODES.keys())}")
             sys.exit(1)
         process_episode(args.episode, EPISODES[args.episode], force=args.force)
+        eps_done = [args.episode]
     else:
         for ep_name, ep_path in EPISODES.items():
             process_episode(ep_name, ep_path)
+        eps_done = list(EPISODES.keys())
+
+    # Post-TTS validation : catch parasites + too-short shots that the
+    # existing chunk-level "too long" check misses. Lesson learned from v04.
+    if not args.no_validate:
+        from shared.audio_pipeline_validator import validate_and_fix
+        for ep in eps_done:
+            for v in VOICES:
+                logger.info(f"\n[validator] {ep}/{v} ...")
+                try:
+                    r = validate_and_fix(
+                        "microlearning_youtube", ep, v,
+                        auto_fix=args.auto_fix,
+                    )
+                    para = sum(1 for w in r.word_issues if w.kind == "parasite")
+                    short = sum(1 for s in r.shot_issues if s.kind == "too_short")
+                    miss = sum(1 for w in r.word_issues if w.kind == "missing")
+                    logger.info(
+                        f"  → severity={r.severity}  parasites={para}  "
+                        f"short_shots={short}  missing_lines={miss}"
+                    )
+                    if r.auto_fix_applied:
+                        for a in r.auto_fix_actions:
+                            logger.info(f"  → auto_fix : {a}")
+                    if r.severity == "error" and not args.auto_fix:
+                        logger.warning(
+                            f"  ⚠ ERROR severity — inspect "
+                            f"_audio_validation_report.json or re-run with --auto-fix"
+                        )
+                except Exception as e:  # noqa: BLE001
+                    logger.warning(f"  ⚠ validator failed : {e}")
 
     logger.info("\n=== ALL DONE ===")
 
