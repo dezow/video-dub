@@ -1,0 +1,67 @@
+======================================================================
+  CHAÎNE : Belles Années Jadis
+  HANDLE : @BellesAnnéesJadis
+  TAGLINE : Les vérités qu'on n'ose plus te dire.
+======================================================================
+
+DESCRIPTION DE CHAÎNE (à copier dans YouTube About) :
+──────────────────────────────────────────────────────────────────────
+Les vérités qu'on n'ose plus te dire.
+
+Une figure historique. Quatre vérités du passé. Huit secondes pour s'en souvenir.
+
+On t'apprend pas à penser. On te rappelle ce que nos anciens savaient déjà — et qu'on a oublié.
+
+🇫🇷 Nouvelles publications chaque jour.
+🔔 Active la cloche, ça va remuer.
+──────────────────────────────────────────────────────────────────────
+
+LANGUE   : fr
+CATÉGORIE : Education
+
+MOTS-CLÉS DE CHAÎNE (Settings → Channel → Keywords) :
+──────────────────────────────────────────────────────────────────────
+histoire, philosophie, France, citations, sagesse, valeurs traditionnelles, nostalgie, motivation, vérité, anciens, grands hommes, figures historiques, patrimoine, culture française, classique
+──────────────────────────────────────────────────────────────────────
+
+CALENDRIER DE PUBLICATION :
+──────────────────────────────────────────────────────────────────────
+  • Cadence   : 1/jour
+  • Heure     : 19:00 (Europe/Paris)
+  • Plateformes : YouTube Shorts, TikTok (J+1), Facebook Reels (J+2)
+──────────────────────────────────────────────────────────────────────
+
+ORDRE DE PUBLICATION (top 10 validé) :
+──────────────────────────────────────────────────────────────────────
+  #01  Charles de Gaulle               (de_gaulle_ch1)
+  #02  Jeanne d'Arc                    (jeanne_darc)
+  #03  Victor Hugo                     (hugo_ch1)
+  #04  Albert Camus                    (camus_ch1)
+  #05  Marie Curie                     (marie_curie_ch1)
+  #06  Napoléon Bonaparte              (napoleon_ch1)
+  #07  Émile Zola                      (zola_ch1)
+  #08  Louis Pasteur                   (pasteur_ch1)
+  #09  Georges Clemenceau              (clemenceau)
+  #10  Voltaire                        (voltaire_ch1)
+──────────────────────────────────────────────────────────────────────
+
+ASSETS À UPLOADER MANUELLEMENT (user) :
+──────────────────────────────────────────────────────────────────────
+  • Photo de profil (PP) → à fournir
+  • Bannière chaîne     → à fournir
+──────────────────────────────────────────────────────────────────────
+
+STRUCTURE DOSSIER OUTPUT/PUBLICATION/ :
+──────────────────────────────────────────────────────────────────────
+  Chaque short a son sous-dossier NN_slug/ avec :
+    - video.mp4         (final, metadata stripped, ready upload)
+    - thumbnail.png     (composite PNG, recommandé pour thumbnail)
+    - title.txt         (titre YouTube)
+    - description.txt   (description + hashtags)
+    - hashtags.txt      (hashtags 1/ligne)
+    - metadata.json     (machine-readable bundle)
+──────────────────────────────────────────────────────────────────────
+
+REGÉNÉRATION TOTALE (à tout moment) :
+  cd /media/adam/ssd1to/ClaudeCode_video-dub
+  .venv/bin/python scripts/dure_realite_build_publication.py
