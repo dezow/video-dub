@@ -46,14 +46,15 @@ TITLE_TO_ITEMS_GAP = 80
 FIRST_TO_SECOND_EXTRA = 45
 NAME_BANNER_Y = 1685       # 1670 + 15 (v4 drop)
 NAME_BANNER_X_START = 540  # fallback if dynamic-fit fails (half of W=1080)
-NAME_BANNER_PAD_TAB = 1    # banner starts N "spaces" before name text
+NAME_BANNER_PAD_TAB = 4    # banner starts N "spaces" before name text (~1 tab)
 BANNER_FIXED_H = 90
 NAME_FONT_SIZE = 62
-FIRST_ITEM_BONUS = 16       # head size bonus on item 1
-FIRST_ITEM_BODY_BONUS = 12  # body size bonus on item 1 (was 8, +4 v3)
+FIRST_ITEM_BONUS = 18       # head size bonus on item 1 (v8: +2)
+FIRST_ITEM_BODY_BONUS = 14  # body size bonus on item 1 (v8: +2)
 FIRST_ITEM_BODY_DROP = 8    # extra Y drop on item 1 body
-OTHER_ITEM_HEAD_BONUS = 4   # head size bonus on items 2-3-4 (v3)
-OTHER_ITEM_BODY_BONUS = 4   # body size bonus on items 2-3-4 (v3)
+OTHER_ITEM_HEAD_BONUS = 6   # head size bonus on items 2-3-4 (v8: +2)
+OTHER_ITEM_BODY_BONUS = 6   # body size bonus on items 2-3-4 (v8: +2)
+MARKER_NUM_OTHER_BONUS = 2  # marker number bonus on items 2-3-4 only (v8)
 TITLE_SEP_DROP = 15         # lower the title separator line by N px
 NAME_ALIGN = "right"        # "left" or "right" — name banner alignment
 SCALE_FLOOR = 0.85
@@ -317,7 +318,8 @@ def render_v16(
             [margin_x, marker_y, margin_x + ms, marker_y + ms],
             outline=title_color, width=4,
         )
-        num_font = _load_font(fonts["title"], base, size_override=int(ms * 0.6))
+        num_size = int(ms * 0.6) + (0 if is_first else MARKER_NUM_OTHER_BONUS)
+        num_font = _load_font(fonts["title"], base, size_override=num_size)
         draw.text(
             (margin_x + ms / 2, marker_y + ms / 2),
             str(idx + 1),
