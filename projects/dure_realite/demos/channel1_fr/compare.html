@@ -23,6 +23,7 @@ hr{margin:18px 0;border:0;border-top:1px solid #1a1a1a}
 <body>
 <div class="controls">
   <label>Width: <input type="number" id="w" value="180" min="100" max="500" step="20"/>px</label>
+  <label>Show last <input type="range" id="m" min="1" max="30" value="30" step="1"/> <span id="mv">all</span></label>
 </div>
 <h1>Belles Années Jadis — itérations côte à côte</h1>
 <h2 id="info">Loading…</h2>
@@ -72,6 +73,25 @@ document.getElementById('w').addEventListener('input', e => {
   const w = e.target.value + 'px';
   document.querySelectorAll('.col, .col img').forEach(el => el.style.width = w);
 });
+
+// Slider: show only the last M columns (versions tail + LATEST)
+const slider = document.getElementById('m');
+slider.max = total;
+slider.value = total;
+function applyTail() {
+  const m = parseInt(slider.value, 10);
+  document.getElementById('mv').textContent = (m >= total) ? 'all' : m;
+  document.querySelectorAll('.row').forEach(row => {
+    const cols = row.children;
+    const keep = total;
+    for (let i = 0; i < cols.length; i++) {
+      // The last `m` columns visible, others hidden
+      cols[i].style.display = (i >= keep - m) ? '' : 'none';
+    }
+  });
+}
+slider.addEventListener('input', applyTail);
+applyTail();
 </script>
 </body>
 </html>

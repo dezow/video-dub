@@ -45,7 +45,8 @@ TITLE_FONT_SIZE = 90
 TITLE_TO_ITEMS_GAP = 80
 FIRST_TO_SECOND_EXTRA = 45
 NAME_BANNER_Y = 1685       # 1670 + 15 (v4 drop)
-NAME_BANNER_X_START = 540  # banner starts at middle (half of W=1080), not 0
+NAME_BANNER_X_START = 540  # fallback if dynamic-fit fails (half of W=1080)
+NAME_BANNER_PAD_TAB = 4    # banner starts N "spaces" before name text (~1 tab)
 BANNER_FIXED_H = 90
 NAME_FONT_SIZE = 62
 FIRST_ITEM_BONUS = 16       # head size bonus on item 1
@@ -355,26 +356,36 @@ def render_v16(
         else:
             y = end_y + layout.get("body_line_gap", 20) + 10
 
-    # ── Name banner (Y=1670, H=90, full red bordeaux) ─────────────────────
+    # ── Name banner (Y=1670, H=90, red bordeaux, dynamic width) ───────────
     name = script.get("name") or script.get("conclusion", "").lstrip("— ").strip()
     if name:
-        banner_color = accent_color  # red bordeaux
-        # Banner only covers the right half (starts at middle, x=540)
-        draw.rectangle(
-            [NAME_BANNER_X_START, NAME_BANNER_Y, W, NAME_BANNER_Y + BANNER_FIXED_H],
-            fill=banner_color,
-        )
-        # Em-dash quadratin + name
+        banner_color = accent_color
         name_text = f"— {name}"
         name_font = _load_font(fonts["title"], base, size_override=NAME_FONT_SIZE)
-        # Vertical center; left or right aligned per NAME_ALIGN
+        name_w, _ = _measure(name_font, name_text)
+        tab_w = _measure(name_font, " ")[0] * NAME_BANNER_PAD_TAB  # ~1 tab
+
         if NAME_ALIGN == "right":
+            # Name ends at (W - margin_x). Banner spans from (name_x - tab) to W.
+            name_x_left = W - margin_x - name_w
+            banner_x_start = max(0, name_x_left - tab_w)
+            draw.rectangle(
+                [banner_x_start, NAME_BANNER_Y, W, NAME_BANNER_Y + BANNER_FIXED_H],
+                fill=banner_color,
+            )
             draw.text(
                 (W - margin_x, NAME_BANNER_Y + BANNER_FIXED_H / 2),
                 name_text,
                 fill=title_color, font=name_font, anchor="rm",
             )
         else:
+            # Name starts at margin_x. Banner spans 0 → name_x_right + tab.
+            name_x_right = margin_x + name_w
+            banner_x_end = min(W, name_x_right + tab_w)
+            draw.rectangle(
+                [0, NAME_BANNER_Y, banner_x_end, NAME_BANNER_Y + BANNER_FIXED_H],
+                fill=banner_color,
+            )
             draw.text(
                 (margin_x, NAME_BANNER_Y + BANNER_FIXED_H / 2),
                 name_text,
