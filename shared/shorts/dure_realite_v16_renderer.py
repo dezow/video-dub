@@ -54,7 +54,10 @@ FIRST_ITEM_BODY_BONUS = 14  # body size bonus on item 1 (v8: +2)
 FIRST_ITEM_BODY_DROP = 8    # extra Y drop on item 1 body
 OTHER_ITEM_HEAD_BONUS = 6   # head size bonus on items 2-3-4 (v8: +2)
 OTHER_ITEM_BODY_BONUS = 6   # body size bonus on items 2-3-4 (v8: +2)
-MARKER_NUM_OTHER_BONUS = 2  # marker number bonus on items 2-3-4 only (v8)
+MARKER_NUM_OTHER_BONUS = 4  # marker number bonus on items 2-3-4 (v9: +2 cumulative)
+MARKER_NUM_FIRST_BONUS = 4  # marker number bonus on item 1 (v9)
+TITLE_SEP_WIDTH = 8         # trait separator thickness (v9: 4 → 8)
+SIGNATURE_BONUS = 2         # watermark @ font bonus (v9)
 TITLE_SEP_DROP = 15         # lower the title separator line by N px
 NAME_ALIGN = "right"        # "left" or "right" — name banner alignment
 SCALE_FLOOR = 0.85
@@ -220,7 +223,7 @@ def render_v16(
     sep_y = title_bottom + 12 + TITLE_SEP_DROP
     draw.line(
         [(margin_x, sep_y), (margin_x + 180, sep_y)],
-        fill=title_color, width=4,
+        fill=title_color, width=TITLE_SEP_WIDTH,
     )
     y = sep_y + TITLE_TO_ITEMS_GAP
 
@@ -318,7 +321,7 @@ def render_v16(
             [margin_x, marker_y, margin_x + ms, marker_y + ms],
             outline=title_color, width=4,
         )
-        num_size = int(ms * 0.6) + (0 if is_first else MARKER_NUM_OTHER_BONUS)
+        num_size = int(ms * 0.6) + (MARKER_NUM_FIRST_BONUS if is_first else MARKER_NUM_OTHER_BONUS)
         num_font = _load_font(fonts["title"], base, size_override=num_size)
         draw.text(
             (margin_x + ms / 2, marker_y + ms / 2),
@@ -362,7 +365,7 @@ def render_v16(
     name = script.get("name") or script.get("conclusion", "").lstrip("— ").strip()
     if name:
         banner_color = accent_color
-        name_text = f"— {name}"
+        name_text = f"— {name.upper()}"  # v9: full uppercase
         name_font = _load_font(fonts["title"], base, size_override=NAME_FONT_SIZE)
         name_w, _ = _measure(name_font, name_text)
         tab_w = _measure(name_font, " ")[0] * NAME_BANNER_PAD_TAB  # ~1 tab
@@ -396,7 +399,8 @@ def render_v16(
 
     # ── Watermark (signature_text, yellow, Y=H-80, centered) ──────────────
     watermark = da.get("signature_text", "@BellesAnnéesJadis")
-    sig_font = _load_font(fonts["signature"], base)
+    sig_size = fonts["signature"]["size_px"] + SIGNATURE_BONUS
+    sig_font = _load_font(fonts["signature"], base, size_override=sig_size)
     wm_w, wm_h = _measure(sig_font, watermark)
     wm_y = H - 80
     wm_x = (W - wm_w) // 2
