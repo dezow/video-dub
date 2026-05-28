@@ -235,7 +235,13 @@ def _selected_word_image_for_shot(project: str, episode: str, shot_id: int) -> s
 
 
 def _shot_duration_s(timings_path: Path, shot_id: int) -> float:
-    """Read voice_timings JSON to get the audio duration of this shot."""
+    """Read voice_timings JSON to get the audio duration of this shot.
+
+    Returns EXACTLY (end - start) so the scene MP4 matches the speech segment.
+    A previous `max(1.5, …)` floor created cumulative drift (e.g. v04 :
+    +1.86 s of lag after 40 shots because every short shot was inflated to
+    1.5 s while the voice continued normally).
+    """
     if not timings_path.exists():
         return 3.0
     try:
@@ -244,7 +250,7 @@ def _shot_duration_s(timings_path: Path, shot_id: int) -> float:
             if s.get("id") == shot_id:
                 start = s.get("start", 0.0)
                 end = s.get("end", start + 3.0)
-                return max(1.5, end - start)
+                return max(0.1, end - start)  # safety floor only (no inflation)
     except Exception:
         pass
     return 3.0
