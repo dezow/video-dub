@@ -48,6 +48,9 @@ NAME_BANNER_Y = 1670
 BANNER_FIXED_H = 90
 NAME_FONT_SIZE = 62
 FIRST_ITEM_BONUS = 16
+FIRST_ITEM_BODY_BONUS = 8  # body size bonus on item 1
+FIRST_ITEM_BODY_DROP = 8   # extra Y drop on item 1 body
+TITLE_SEP_DROP = 15        # lower the title separator line by N px
 SCALE_FLOOR = 0.85
 MS_FIRST = 110
 MS_NORMAL = 50
@@ -208,7 +211,7 @@ def render_v16(
         y += lh + 8
         title_bottom = y
     # Trait blanc séparateur
-    sep_y = title_bottom + 12
+    sep_y = title_bottom + 12 + TITLE_SEP_DROP
     draw.line(
         [(margin_x, sep_y), (margin_x + 180, sep_y)],
         fill=title_color, width=4,
@@ -224,6 +227,7 @@ def render_v16(
     body_base = fonts["body"]["size_px"]
     head_base = fonts["body_emphasis"]["size_px"]
     head_first_size = head_base + FIRST_ITEM_BONUS
+    body_first_size = body_base + FIRST_ITEM_BODY_BONUS
 
     def measure_total(scale: float) -> int:
         """Compute total height needed for items at given scale."""
@@ -232,17 +236,21 @@ def render_v16(
                               size_override=int(head_first_size * scale))
         hf_norm = _load_font(fonts["body_emphasis"], base,
                              size_override=int(head_base * scale))
-        bf = _load_font(fonts["body"], base,
-                        size_override=int(body_base * scale))
+        bf_first = _load_font(fonts["body"], base,
+                              size_override=int(body_first_size * scale))
+        bf_norm = _load_font(fonts["body"], base,
+                             size_override=int(body_base * scale))
         for idx, item in enumerate(items):
             if idx == 0:
                 head_max_w = W - TX_AFTER_BIG - margin_x
                 body_max_w = W - TX_NORMAL - margin_x
                 hf = hf_first
+                bf = bf_first
             else:
                 head_max_w = int(W * 0.60) - TX_NORMAL
                 body_max_w = int(W * 0.60) - TX_NORMAL
                 hf = hf_norm
+                bf = bf_norm
             head = item.get("head", "")
             if fonts.get("body_emphasis", {}).get("uppercase"):
                 head = head.upper()
@@ -256,7 +264,7 @@ def render_v16(
                     head_lines = [" ".join(words[:mid]), " ".join(words[mid:])]
             for ln in head_lines:
                 total += _measure(hf, ln)[1] + 8
-            total += 10  # gap head/body
+            total += 10 + (FIRST_ITEM_BODY_DROP if idx == 0 else 0)  # gap head/body (+drop on item 1)
             body = item.get("body", "")
             if body:
                 body_lines = _wrap(body, bf, body_max_w)
@@ -281,7 +289,10 @@ def render_v16(
                           size_override=int(head_first_size * scale))
     hf_norm = _load_font(fonts["body_emphasis"], base,
                          size_override=int(head_base * scale))
-    bf = _load_font(fonts["body"], base, size_override=int(body_base * scale))
+    bf_first = _load_font(fonts["body"], base,
+                          size_override=int(body_first_size * scale))
+    bf_norm = _load_font(fonts["body"], base,
+                         size_override=int(body_base * scale))
 
     for idx, item in enumerate(items):
         is_first = (idx == 0)
@@ -291,6 +302,7 @@ def render_v16(
         head_max_w = (W - head_x - margin_x) if is_first else (int(W * 0.60) - TX_NORMAL)
         body_max_w = (W - body_x - margin_x) if is_first else (int(W * 0.60) - TX_NORMAL)
         hf = hf_first if is_first else hf_norm
+        bf = bf_first if is_first else bf_norm
 
         # Marker square (outline + number centered)
         marker_y = y + 6
@@ -320,7 +332,7 @@ def render_v16(
         for ln in head_lines:
             draw.text((head_x, cur_y), ln, fill=accent_color, font=hf)
             cur_y += _measure(hf, ln)[1] + 8
-        cur_y += 10
+        cur_y += 10 + (FIRST_ITEM_BODY_DROP if is_first else 0)
 
         # Body (white, normal column for both item 1 and items 2-3-4)
         body = item.get("body", "")
