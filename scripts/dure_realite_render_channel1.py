@@ -104,10 +104,27 @@ def figure_to_script(fig: dict) -> dict:
     }
 
 
+def snapshot_before(figures: list[dict]) -> None:
+    """Before re-rendering, copy current PNGs to _v_before/ for side-by-side compare.
+
+    Called automatically at the start of every render run. The compare.html page
+    serves _v_before/<id>.png (BEFORE) vs <id>.png (AFTER).
+    """
+    before_dir = CH1_DIR / "_v_before"
+    before_dir.mkdir(parents=True, exist_ok=True)
+    for fig in figures:
+        fig_id = fig.get("id", "")
+        current = CH1_DIR / f"{fig_id}.png"
+        if current.exists():
+            (before_dir / f"{fig_id}.png").write_bytes(current.read_bytes())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="Render a single figure id (e.g. de_gaulle_ch1)")
     ap.add_argument("--no-mp4", action="store_true", help="Only PNG, skip MP4")
+    ap.add_argument("--no-snapshot", action="store_true",
+                    help="Skip BEFORE snapshot (don't auto-copy current PNGs to _v_before/)")
     args = ap.parse_args()
 
     config = json.loads((PROJ / "config.json").read_text())
@@ -120,6 +137,12 @@ def main():
             sys.exit(f"Figure id '{args.only}' not found")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Snapshot current PNGs as BEFORE before overwriting (for compare.html)
+    if not args.no_snapshot:
+        snapshot_before(figures)
+        print(f"  → Snapshot BEFORE → {CH1_DIR / '_v_before/'}\n")
+
     print(f"=== Channel 1 batch — {len(figures)} figure(s) — signature={da.get('signature_text')!r} ===\n")
 
     for fig in figures:

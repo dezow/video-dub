@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Belles Années Jadis — Compare BEFORE / AFTER</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#eee;font-family:system-ui;padding:20px}
+h1{text-align:center;margin-bottom:6px;color:#FFD83A;font-size:24px}
+h2{text-align:center;margin-bottom:30px;color:#aaa;font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:30px auto;padding-bottom:30px;border-bottom:1px solid #222}
+.col{text-align:center}
+.col h3{color:#aaa;font-size:12px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.col h3.after{color:#FFD83A}
+.col img{width:100%;border-radius:6px;display:block}
+.label{margin-top:8px;color:#ccc;font-size:13px;font-weight:bold}
+.figure-name{text-align:center;color:#FF6A00;font-size:16px;font-weight:bold;margin-bottom:16px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<h1>BEFORE (v1) — AFTER (v2)</h1>
+<h2>v2 = trait sep +15px, body item 1 +8px size, body item 1 drop +8px</h2>
+
+<div id="grid"></div>
+
+<script>
+const figures = [
+  ['de_gaulle_ch1', 'De Gaulle'],
+  ['napoleon_ch1', 'Napoléon'],
+  ['hugo_ch1', 'Victor Hugo'],
+  ['pasteur_ch1', 'Pasteur'],
+  ['moliere', 'Molière'],
+  ['jeanne_darc', "Jeanne d'Arc"],
+  ['marie_curie_ch1', 'Marie Curie'],
+  ['clemenceau', 'Clemenceau'],
+  ['marc_aurele', 'Marc Aurèle'],
+  ['freud_ch1', 'Freud'],
+  ['voltaire_ch1', 'Voltaire'],
+  ['camus_ch1', 'Camus'],
+  ['zola_ch1', 'Zola'],
+];
+const grid = document.getElementById('grid');
+figures.forEach(([id, label]) => {
+  const block = document.createElement('div');
+  block.innerHTML = `
+    <div class="figure-name">${label}</div>
+    <div class="row">
+      <div class="col"><h3>BEFORE</h3><img src="_v_before/${id}.png" loading="lazy"/></div>
+      <div class="col"><h3 class="after">AFTER</h3><img src="${id}.png" loading="lazy"/></div>
+    </div>`;
+  grid.appendChild(block);
+});
+</script>
+</body>
+</html>
