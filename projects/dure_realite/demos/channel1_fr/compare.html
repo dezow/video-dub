@@ -2,24 +2,25 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Belles Années Jadis — Compare BEFORE / AFTER</title>
+<title>Belles Années Jadis — versions iteratives</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0a0a0a;color:#eee;font-family:system-ui;padding:20px}
 h1{text-align:center;margin-bottom:6px;color:#FFD83A;font-size:24px}
 h2{text-align:center;margin-bottom:30px;color:#aaa;font-size:13px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:30px auto;padding-bottom:30px;border-bottom:1px solid #222}
+.figure-name{text-align:center;color:#FF6A00;font-size:18px;font-weight:bold;margin:30px 0 14px;letter-spacing:1px}
+.row{display:grid;gap:14px;max-width:1800px;margin:0 auto 20px}
 .col{text-align:center}
-.col h3{color:#aaa;font-size:12px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
-.col h3.after{color:#FFD83A}
-.col img{width:100%;border-radius:6px;display:block}
-.label{margin-top:8px;color:#ccc;font-size:13px;font-weight:bold}
-.figure-name{text-align:center;color:#FF6A00;font-size:16px;font-weight:bold;margin-bottom:16px;letter-spacing:1px}
+.col h3{color:#888;font-size:11px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.col h3.latest{color:#FFD83A}
+.col img{width:100%;border-radius:6px;display:block;border:2px solid #1a1a1a}
+.col h3.latest + img{border-color:#FFD83A}
+hr{margin:40px 0;border:0;border-top:1px solid #222}
 </style>
 </head>
 <body>
-<h1>BEFORE (v1) — AFTER (v2)</h1>
-<h2>v2 = trait sep +15px, body item 1 +8px size, body item 1 drop +8px</h2>
+<h1>Belles Années Jadis — itérations</h1>
+<h2 id="info">Loading versions…</h2>
 
 <div id="grid"></div>
 
@@ -39,17 +40,41 @@ const figures = [
   ['camus_ch1', 'Camus'],
   ['zola_ch1', 'Zola'],
 ];
-const grid = document.getElementById('grid');
-figures.forEach(([id, label]) => {
-  const block = document.createElement('div');
-  block.innerHTML = `
-    <div class="figure-name">${label}</div>
-    <div class="row">
-      <div class="col"><h3>BEFORE</h3><img src="_v_before/${id}.png" loading="lazy"/></div>
-      <div class="col"><h3 class="after">AFTER</h3><img src="${id}.png" loading="lazy"/></div>
-    </div>`;
-  grid.appendChild(block);
-});
+
+// Discover versions by probing _vNN/ folders
+async function discoverVersions() {
+  const versions = [];
+  for (let n = 1; n <= 30; n++) {
+    const tag = `_v${String(n).padStart(2,'0')}`;
+    const resp = await fetch(`${tag}/${figures[0][0]}.png`, {method:'HEAD'}).catch(()=>null);
+    if (resp && resp.ok) versions.push(tag);
+  }
+  return versions;
+}
+
+(async () => {
+  const versions = await discoverVersions();
+  const total = versions.length + 1; // + LATEST
+  document.getElementById('info').textContent =
+    `${total} versions trouvées : ${versions.map(v=>v.slice(1)).join(' → ')} → LATEST`;
+
+  const grid = document.getElementById('grid');
+  const gridTpl = `grid-template-columns: repeat(${total}, 1fr)`;
+
+  figures.forEach(([id, label]) => {
+    const block = document.createElement('div');
+    let cols = '';
+    versions.forEach(v => {
+      cols += `<div class="col"><h3>${v.slice(1)}</h3><img src="${v}/${id}.png" loading="lazy"/></div>`;
+    });
+    cols += `<div class="col"><h3 class="latest">LATEST</h3><img src="${id}.png" loading="lazy"/></div>`;
+    block.innerHTML = `
+      <div class="figure-name">${label}</div>
+      <div class="row" style="${gridTpl}">${cols}</div>
+      <hr>`;
+    grid.appendChild(block);
+  });
+})();
 </script>
 </body>
 </html>

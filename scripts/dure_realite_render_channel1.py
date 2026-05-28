@@ -104,19 +104,30 @@ def figure_to_script(fig: dict) -> dict:
     }
 
 
-def snapshot_before(figures: list[dict]) -> None:
-    """Before re-rendering, copy current PNGs to _v_before/ for side-by-side compare.
+def next_version_dir() -> Path:
+    """Return next _vNN/ folder (one above the highest existing)."""
+    existing = sorted(
+        int(p.name[2:]) for p in CH1_DIR.glob("_v[0-9][0-9]") if p.is_dir()
+    )
+    next_n = (existing[-1] + 1) if existing else 1
+    return CH1_DIR / f"_v{next_n:02d}"
 
-    Called automatically at the start of every render run. The compare.html page
-    serves _v_before/<id>.png (BEFORE) vs <id>.png (AFTER).
+
+def snapshot_current(figures: list[dict]) -> Path:
+    """Snapshot the CURRENT PNGs to _vNN/ before re-rendering them.
+
+    After the snapshot, the freshly-rendered PNGs become the LATEST in the root
+    folder, while _v01/, _v02/, ..., _vNN/ keep the historical versions.
+    The compare.html page renders ALL versions side-by-side.
     """
-    before_dir = CH1_DIR / "_v_before"
-    before_dir.mkdir(parents=True, exist_ok=True)
+    snap_dir = next_version_dir()
+    snap_dir.mkdir(parents=True, exist_ok=True)
     for fig in figures:
         fig_id = fig.get("id", "")
         current = CH1_DIR / f"{fig_id}.png"
         if current.exists():
-            (before_dir / f"{fig_id}.png").write_bytes(current.read_bytes())
+            (snap_dir / f"{fig_id}.png").write_bytes(current.read_bytes())
+    return snap_dir
 
 
 def main():
@@ -138,10 +149,10 @@ def main():
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Snapshot current PNGs as BEFORE before overwriting (for compare.html)
+    # Snapshot current PNGs to _vNN/ before overwriting (for compare.html)
     if not args.no_snapshot:
-        snapshot_before(figures)
-        print(f"  → Snapshot BEFORE → {CH1_DIR / '_v_before/'}\n")
+        snap_dir = snapshot_current(figures)
+        print(f"  → Snapshot → {snap_dir}/\n")
 
     print(f"=== Channel 1 batch — {len(figures)} figure(s) — signature={da.get('signature_text')!r} ===\n")
 
