@@ -74,19 +74,22 @@ document.getElementById('w').addEventListener('input', e => {
   document.querySelectorAll('.col, .col img').forEach(el => el.style.width = w);
 });
 
-// Slider: show only the last M columns (versions tail + LATEST)
+// Slider: show only the last M columns (versions tail + LATEST).
+// v00 (the lost-session reference) is ALWAYS pinned visible on the left.
 const slider = document.getElementById('m');
 slider.max = total;
 slider.value = total;
 function applyTail() {
   const m = parseInt(slider.value, 10);
-  document.getElementById('mv').textContent = (m >= total) ? 'all' : m;
+  document.getElementById('mv').textContent =
+    (m >= total) ? 'all' : `${m} (+ v00 pinned)`;
   document.querySelectorAll('.row').forEach(row => {
     const cols = row.children;
-    const keep = total;
+    const keep = cols.length;
     for (let i = 0; i < cols.length; i++) {
-      // The last `m` columns visible, others hidden
-      cols[i].style.display = (i >= keep - m) ? '' : 'none';
+      const isFirst = (i === 0);              // v00 always pinned
+      const isInTail = (i >= keep - m);
+      cols[i].style.display = (isFirst || isInTail) ? '' : 'none';
     }
   });
 }
