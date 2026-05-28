@@ -46,7 +46,7 @@ TITLE_TO_ITEMS_GAP = 80
 FIRST_TO_SECOND_EXTRA = 45
 NAME_BANNER_Y = 1685       # 1670 + 15 (v4 drop)
 NAME_BANNER_X_START = 540  # fallback if dynamic-fit fails (half of W=1080)
-NAME_BANNER_PAD_TAB = 4    # banner starts N "spaces" before name text (~1 tab)
+NAME_BANNER_PAD_TAB = 1    # banner starts N "spaces" before name text
 BANNER_FIXED_H = 90
 NAME_FONT_SIZE = 62
 FIRST_ITEM_BONUS = 16       # head size bonus on item 1
