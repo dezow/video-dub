@@ -51,9 +51,12 @@ def strip_mp4_metadata(src: Path, dst: Path) -> bool:
 
     Uses ffmpeg -map_metadata -1. Copy streams (no re-encoding).
     """
-    result = subprocess.run([
+    # Step 1 : ffmpeg strip (encoder, chapters, container metadata).
+    subprocess.run([
         "ffmpeg", "-y", "-i", str(src),
         "-map_metadata", "-1",
+        "-map_metadata:s:v", "-1",
+        "-map_metadata:s:a", "-1",
         "-map_chapters", "-1",
         "-c", "copy",
         "-fflags", "+bitexact",
@@ -61,7 +64,23 @@ def strip_mp4_metadata(src: Path, dst: Path) -> bool:
         "-flags:a", "+bitexact",
         str(dst),
     ], capture_output=True)
-    return dst.exists() and dst.stat().st_size > 1000
+    if not (dst.exists() and dst.stat().st_size > 1000):
+        return False
+
+    # Step 2 : binary-overwrite the hdlr box handler_name strings.
+    # ffmpeg can't remove them (they're in the mandatory hdlr atom). We zero
+    # them in-place — file stays structurally valid, handler_name reads empty.
+    data = bytearray(dst.read_bytes())
+    for pat in (b"VideoHandler\x00", b"SoundHandler\x00"):
+        pos = 0
+        while True:
+            idx = data.find(pat, pos)
+            if idx < 0:
+                break
+            data[idx:idx + len(pat)] = b"\x00" * len(pat)
+            pos = idx + 1
+    dst.write_bytes(bytes(data))
+    return True
 
 
 def figure_to_script(fig_id: str, content: dict) -> dict:
