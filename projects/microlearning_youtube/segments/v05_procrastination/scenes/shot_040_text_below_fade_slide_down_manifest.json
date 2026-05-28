@@ -4,7 +4,7 @@
     "text": "Si une tâche te paralyse, dis-toi juste : **2 minutes** et j'arrête",
     "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v05_procrastination/shot_40_flux_F.png",
     "layout": "text_below",
-    "duration_s": 3.8799999999999955,
+    "duration_s": 3.4399999999999977,
     "fps": 30,
     "size": [
       1920,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_down",
     "exit_transition": "fade_slide_down",
@@ -34,7 +34,7 @@
     "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 3.8799999999999955,
+    "duration_s": 3.4399999999999977,
     "was_compressed": false,
     "compression_factor": 1.0,
     "warnings": [],
@@ -42,16 +42,16 @@
       "image": {
         "enter_start_s": 0.0,
         "enter_end_s": 0.5,
-        "exit_start_s": 3.53,
-        "exit_end_s": 3.88,
-        "hold_s": 3.03
+        "exit_start_s": 3.09,
+        "exit_end_s": 3.44,
+        "hold_s": 2.59
       },
       "text": {
         "enter_start_s": 0.1,
         "enter_end_s": 0.6,
-        "exit_start_s": 3.53,
-        "exit_end_s": 3.88,
-        "hold_s": 2.9299999999999997
+        "exit_start_s": 3.09,
+        "exit_end_s": 3.44,
+        "hold_s": 2.4899999999999998
       }
     }
   },
@@ -59,5 +59,10 @@
     "poster": "shot_040_text_below_fade_slide_down_poster.png",
     "video": "shot_040_text_below_fade_slide_down.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v05_procrastination/shot_40_flux_F.png",
+    "image_mtime": 1775603577.0402284,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

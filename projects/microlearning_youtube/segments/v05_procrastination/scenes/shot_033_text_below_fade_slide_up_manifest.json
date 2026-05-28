@@ -2,9 +2,9 @@
   "name": "shot_033_text_below_fade_slide_up",
   "spec": {
     "text": "**Peur de rater.** Peur de pas être à la hauteur. Peur d'être jugé",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v05_procrastination/shot_33_flux_F.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/monster-404-error-2852_59600478_m1778511067.png",
     "layout": "text_below",
-    "duration_s": 3.6400000000000006,
+    "duration_s": 4.540000000000006,
     "fps": 30,
     "size": [
       1920,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_up",
     "exit_transition": "fade_slide_up",
@@ -34,7 +34,7 @@
     "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 3.6400000000000006,
+    "duration_s": 4.540000000000006,
     "was_compressed": false,
     "compression_factor": 1.0,
     "warnings": [],
@@ -42,16 +42,16 @@
       "image": {
         "enter_start_s": 0.0,
         "enter_end_s": 0.5,
-        "exit_start_s": 3.29,
-        "exit_end_s": 3.64,
-        "hold_s": 2.79
+        "exit_start_s": 4.19,
+        "exit_end_s": 4.54,
+        "hold_s": 3.6900000000000004
       },
       "text": {
         "enter_start_s": 0.1,
         "enter_end_s": 0.6,
-        "exit_start_s": 3.29,
-        "exit_end_s": 3.64,
-        "hold_s": 2.69
+        "exit_start_s": 4.19,
+        "exit_end_s": 4.54,
+        "hold_s": 3.5900000000000003
       }
     }
   },
@@ -59,5 +59,10 @@
     "poster": "shot_033_text_below_fade_slide_up_poster.png",
     "video": "shot_033_text_below_fade_slide_up.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/monster-404-error-2852_59600478_m1778511067.png",
+    "image_mtime": 1779990640.7414968,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

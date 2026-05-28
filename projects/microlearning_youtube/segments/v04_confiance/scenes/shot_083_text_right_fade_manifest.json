@@ -4,7 +4,7 @@
     "text": "Certainement pas",
     "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v04_confiance/shot_83_flux_E.png",
     "layout": "text_right",
-    "duration_s": 1.759999999999991,
+    "duration_s": 0.9400000000000261,
     "fps": 30,
     "size": [
       1920,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade",
     "exit_transition": "fade",
@@ -34,24 +34,26 @@
     "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 1.759999999999991,
-    "was_compressed": false,
-    "compression_factor": 1.0,
-    "warnings": [],
+    "duration_s": 0.9400000000000261,
+    "was_compressed": true,
+    "compression_factor": 0.8173913043478489,
+    "warnings": [
+      "Auto-fit : duration_s=0.94s is shorter than the required 1.15s — all timings scaled by 0.817."
+    ],
     "layers": {
       "image": {
         "enter_start_s": 0.0,
-        "enter_end_s": 0.5,
-        "exit_start_s": 1.41,
-        "exit_end_s": 1.76,
-        "hold_s": 0.9099999999999999
+        "enter_end_s": 0.4087,
+        "exit_start_s": 0.6539,
+        "exit_end_s": 0.94,
+        "hold_s": 0.24520000000000003
       },
       "text": {
-        "enter_start_s": 0.1,
-        "enter_end_s": 0.6,
-        "exit_start_s": 1.41,
-        "exit_end_s": 1.76,
-        "hold_s": 0.8099999999999999
+        "enter_start_s": 0.0817,
+        "enter_end_s": 0.4904,
+        "exit_start_s": 0.6539,
+        "exit_end_s": 0.94,
+        "hold_s": 0.16350000000000003
       }
     }
   },
@@ -59,5 +61,10 @@
     "poster": "shot_083_text_right_fade_poster.png",
     "video": "shot_083_text_right_fade.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v04_confiance/shot_83_flux_E.png",
+    "image_mtime": 1775605094.3684213,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

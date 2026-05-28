@@ -4,7 +4,7 @@
     "text": "Ouvrir le site web ? Un clic",
     "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v05_procrastination/shot_98_flux_F.png",
     "layout": "text_below",
-    "duration_s": 2.17999999999995,
+    "duration_s": 2.0600000000000023,
     "fps": 30,
     "size": [
       1920,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_up",
     "exit_transition": "fade_slide_up",
@@ -34,7 +34,7 @@
     "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 2.17999999999995,
+    "duration_s": 2.0600000000000023,
     "was_compressed": false,
     "compression_factor": 1.0,
     "warnings": [],
@@ -42,16 +42,16 @@
       "image": {
         "enter_start_s": 0.0,
         "enter_end_s": 0.5,
-        "exit_start_s": 1.83,
-        "exit_end_s": 2.18,
-        "hold_s": 1.33
+        "exit_start_s": 1.71,
+        "exit_end_s": 2.06,
+        "hold_s": 1.21
       },
       "text": {
         "enter_start_s": 0.1,
         "enter_end_s": 0.6,
-        "exit_start_s": 1.83,
-        "exit_end_s": 2.18,
-        "hold_s": 1.23
+        "exit_start_s": 1.71,
+        "exit_end_s": 2.06,
+        "hold_s": 1.1099999999999999
       }
     }
   },
@@ -59,5 +59,10 @@
     "poster": "shot_098_text_below_fade_slide_up_poster.png",
     "video": "shot_098_text_below_fade_slide_up.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v05_procrastination/shot_98_flux_F.png",
+    "image_mtime": 1778450485.6143196,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

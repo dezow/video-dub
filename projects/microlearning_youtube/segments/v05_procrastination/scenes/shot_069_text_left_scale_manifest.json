@@ -2,9 +2,9 @@
   "name": "shot_069_text_left_scale",
   "spec": {
     "text": "Le principe : tu travailles à côté de quelqu'un. Même en silence",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v05_procrastination/shot_69_flux_F.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/human registration administration desk hospital human person_72827311_m1778527762.png",
     "layout": "text_left",
-    "duration_s": 3.460000000000008,
+    "duration_s": 3.579999999999984,
     "fps": 30,
     "size": [
       1920,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "scale",
     "exit_transition": "scale",
@@ -34,7 +34,7 @@
     "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 3.460000000000008,
+    "duration_s": 3.579999999999984,
     "was_compressed": false,
     "compression_factor": 1.0,
     "warnings": [],
@@ -42,16 +42,16 @@
       "image": {
         "enter_start_s": 0.0,
         "enter_end_s": 0.5,
-        "exit_start_s": 3.11,
-        "exit_end_s": 3.46,
-        "hold_s": 2.61
+        "exit_start_s": 3.23,
+        "exit_end_s": 3.58,
+        "hold_s": 2.73
       },
       "text": {
         "enter_start_s": 0.1,
         "enter_end_s": 0.6,
-        "exit_start_s": 3.11,
-        "exit_end_s": 3.46,
-        "hold_s": 2.51
+        "exit_start_s": 3.23,
+        "exit_end_s": 3.58,
+        "hold_s": 2.63
       }
     }
   },
@@ -59,5 +59,10 @@
     "poster": "shot_069_text_left_scale_poster.png",
     "video": "shot_069_text_left_scale.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/human registration administration desk hospital human person_72827311_m1778527762.png",
+    "image_mtime": 1779990884.561295,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

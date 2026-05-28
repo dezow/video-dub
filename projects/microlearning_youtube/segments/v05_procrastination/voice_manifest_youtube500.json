@@ -7,13 +7,30 @@
   "voice_name": "youtube500",
   "n_shots": 122,
   "n_chunks": 8,
-  "full_text_chars": 5843,
+  "full_text_chars": 5938,
+  "script_sha256": "50e5bae17da13f4913c9ab1f5a954b614d4c74330c2a93205d8fb8c54f96f488",
   "max_tokens_per_chunk": 2048,
   "temperature": 0.9,
   "repetition_penalty": 1.05,
   "language": "French",
-  "trim_per_chunk_s": 0.4,
-  "total_duration": 323.52,
+  "trim_method": "adaptive_silence_onset",
+  "trim_params": {
+    "silence_thresh_db": -40.0,
+    "max_trim_s": 1.5,
+    "lead_first_chunk_s": 0.15,
+    "lead_other_chunk_s": 0.25
+  },
+  "trim_applied_per_chunk_s": [
+    0.6,
+    0.35,
+    0.62,
+    0.71,
+    0.66,
+    0.59,
+    0.71,
+    0.94
+  ],
+  "total_duration": 326.1,
   "sample_rate": 24000,
-  "generated_at": "2026-04-23T14:53:49.133996"
+  "generated_at": "2026-05-28T12:18:33.449458"
 }

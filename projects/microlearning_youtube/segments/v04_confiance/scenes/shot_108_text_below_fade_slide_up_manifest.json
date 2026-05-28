@@ -1,10 +1,10 @@
 {
   "name": "shot_108_text_below_fade_slide_up",
   "spec": {
-    "text": "Cinq : le filtre d'identité",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v04_confiance/shot_108_flux_F.png",
+    "text": "**Cinq** : le filtre d'identité",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/funnel-x-duotone_26856464_m1778499354.png",
     "layout": "text_below",
-    "duration_s": 1.5399999999999636,
+    "duration_s": 1.1000000000000227,
     "fps": 30,
     "size": [
       1920,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_up",
     "exit_transition": "fade_slide_up",
@@ -34,24 +34,26 @@
     "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 1.5399999999999636,
-    "was_compressed": false,
-    "compression_factor": 1.0,
-    "warnings": [],
+    "duration_s": 1.1000000000000227,
+    "was_compressed": true,
+    "compression_factor": 0.9565217391304546,
+    "warnings": [
+      "Auto-fit : duration_s=1.10s is shorter than the required 1.15s — all timings scaled by 0.957."
+    ],
     "layers": {
       "image": {
         "enter_start_s": 0.0,
-        "enter_end_s": 0.5,
-        "exit_start_s": 1.19,
-        "exit_end_s": 1.54,
-        "hold_s": 0.69
+        "enter_end_s": 0.4783,
+        "exit_start_s": 0.7652,
+        "exit_end_s": 1.1,
+        "hold_s": 0.2869
       },
       "text": {
-        "enter_start_s": 0.1,
-        "enter_end_s": 0.6,
-        "exit_start_s": 1.19,
-        "exit_end_s": 1.54,
-        "hold_s": 0.59
+        "enter_start_s": 0.0957,
+        "enter_end_s": 0.5739,
+        "exit_start_s": 0.7652,
+        "exit_end_s": 1.1,
+        "hold_s": 0.19130000000000003
       }
     }
   },
@@ -59,5 +61,10 @@
     "poster": "shot_108_text_below_fade_slide_up_poster.png",
     "video": "shot_108_text_below_fade_slide_up.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/funnel-x-duotone_26856464_m1778499354.png",
+    "image_mtime": 1779989525.0397785,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

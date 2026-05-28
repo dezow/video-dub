@@ -2,9 +2,9 @@
   "name": "shot_022_text_below_fade_slide_up",
   "spec": {
     "text": "Quand ton alarme sonne et que tu prends ton téléphone au lieu de **te lever**",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v05_procrastination/shot_22_flux_E.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/mobile--chat_45510814_m1778501026.png",
     "layout": "text_below",
-    "duration_s": 3.3800000000000026,
+    "duration_s": 3.5,
     "fps": 30,
     "size": [
       1920,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_up",
     "exit_transition": "fade_slide_up",
@@ -34,7 +34,7 @@
     "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 3.3800000000000026,
+    "duration_s": 3.5,
     "was_compressed": false,
     "compression_factor": 1.0,
     "warnings": [],
@@ -42,16 +42,16 @@
       "image": {
         "enter_start_s": 0.0,
         "enter_end_s": 0.5,
-        "exit_start_s": 3.03,
-        "exit_end_s": 3.38,
-        "hold_s": 2.53
+        "exit_start_s": 3.15,
+        "exit_end_s": 3.5,
+        "hold_s": 2.65
       },
       "text": {
         "enter_start_s": 0.1,
         "enter_end_s": 0.6,
-        "exit_start_s": 3.03,
-        "exit_end_s": 3.38,
-        "hold_s": 2.4299999999999997
+        "exit_start_s": 3.15,
+        "exit_end_s": 3.5,
+        "hold_s": 2.55
       }
     }
   },
@@ -59,5 +59,10 @@
     "poster": "shot_022_text_below_fade_slide_up_poster.png",
     "video": "shot_022_text_below_fade_slide_up.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/mobile--chat_45510814_m1778501026.png",
+    "image_mtime": 1779990578.9318056,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

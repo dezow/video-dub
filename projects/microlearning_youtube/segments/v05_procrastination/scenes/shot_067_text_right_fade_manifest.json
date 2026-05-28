@@ -2,9 +2,9 @@
   "name": "shot_067_text_right_fade",
   "spec": {
     "text": "C'est un hack utilisé par les personnes **T.D.A.H.** depuis des années",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v05_procrastination/shot_67_flux_F.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/magic-trick-5086_6834050_m1778511067.png",
     "layout": "text_right",
-    "duration_s": 3.9399999999999977,
+    "duration_s": 3.859999999999985,
     "fps": 30,
     "size": [
       1920,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade",
     "exit_transition": "fade",
@@ -34,7 +34,7 @@
     "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 3.9399999999999977,
+    "duration_s": 3.859999999999985,
     "was_compressed": false,
     "compression_factor": 1.0,
     "warnings": [],
@@ -42,16 +42,16 @@
       "image": {
         "enter_start_s": 0.0,
         "enter_end_s": 0.5,
-        "exit_start_s": 3.59,
-        "exit_end_s": 3.94,
-        "hold_s": 3.09
+        "exit_start_s": 3.51,
+        "exit_end_s": 3.86,
+        "hold_s": 3.01
       },
       "text": {
         "enter_start_s": 0.1,
         "enter_end_s": 0.6,
-        "exit_start_s": 3.59,
-        "exit_end_s": 3.94,
-        "hold_s": 2.9899999999999998
+        "exit_start_s": 3.51,
+        "exit_end_s": 3.86,
+        "hold_s": 2.9099999999999997
       }
     }
   },
@@ -59,5 +59,10 @@
     "poster": "shot_067_text_right_fade_poster.png",
     "video": "shot_067_text_right_fade.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/magic-trick-5086_6834050_m1778511067.png",
+    "image_mtime": 1779990871.4623592,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

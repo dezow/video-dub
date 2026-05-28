@@ -4,7 +4,7 @@
     "text": "Pas avant",
     "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v05_procrastination/shot_108_flux_F.png",
     "layout": "text_below",
-    "duration_s": 1.5,
+    "duration_s": 1.0400000000000205,
     "fps": 30,
     "size": [
       1920,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_up",
     "exit_transition": "fade_slide_up",
@@ -34,24 +34,26 @@
     "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 1.5,
-    "was_compressed": false,
-    "compression_factor": 1.0,
-    "warnings": [],
+    "duration_s": 1.0400000000000205,
+    "was_compressed": true,
+    "compression_factor": 0.9043478260869744,
+    "warnings": [
+      "Auto-fit : duration_s=1.04s is shorter than the required 1.15s — all timings scaled by 0.904."
+    ],
     "layers": {
       "image": {
         "enter_start_s": 0.0,
-        "enter_end_s": 0.5,
-        "exit_start_s": 1.15,
-        "exit_end_s": 1.5,
-        "hold_s": 0.6499999999999999
+        "enter_end_s": 0.4522,
+        "exit_start_s": 0.7235,
+        "exit_end_s": 1.04,
+        "hold_s": 0.27130000000000004
       },
       "text": {
-        "enter_start_s": 0.1,
-        "enter_end_s": 0.6,
-        "exit_start_s": 1.15,
-        "exit_end_s": 1.5,
-        "hold_s": 0.5499999999999999
+        "enter_start_s": 0.0904,
+        "enter_end_s": 0.5426,
+        "exit_start_s": 0.7235,
+        "exit_end_s": 1.04,
+        "hold_s": 0.18090000000000006
       }
     }
   },
@@ -59,5 +61,10 @@
     "poster": "shot_108_text_below_fade_slide_up_poster.png",
     "video": "shot_108_text_below_fade_slide_up.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v05_procrastination/shot_108_flux_F.png",
+    "image_mtime": 1775603782.1319063,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

@@ -2,7 +2,7 @@
   "name": "shot_080_text_below_fade_slide_down",
   "spec": {
     "text": "Mais la vraie astuce, c'est pas le timer",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v05_procrastination/shot_80_flux_F.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/season-change_36222642_m1778499681.png",
     "layout": "text_below",
     "duration_s": 2.460000000000008,
     "fps": 30,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_down",
     "exit_transition": "fade_slide_down",
@@ -59,5 +59,10 @@
     "poster": "shot_080_text_below_fade_slide_down_poster.png",
     "video": "shot_080_text_below_fade_slide_down.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/season-change_36222642_m1778499681.png",
+    "image_mtime": 1779990953.1259608,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

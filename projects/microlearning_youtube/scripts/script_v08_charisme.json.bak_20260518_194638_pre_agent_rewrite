@@ -1,0 +1,1354 @@
+{
+  "episode": "v08",
+  "title": "3 secondes — et ton charisme est déjà jugé",
+  "status": "draft",
+  "format": "shots",
+  "duration_target": "4-5 min",
+  "thumbnail_concept": "Un visage minimaliste avec une horloge de 3 secondes à côté + 5 icônes (pause, voix, miroir, oeil, boucle). Fond contraste fort.",
+  "description_template": "Princeton, 2006.\n\n3 secondes — c'est tout ce que l'autre prend pour décider si t'es intéressant ou pas.\n\nEt 95% des gens font 4 erreurs sur ces 3 secondes. Sans le savoir.\n\nDans cette vidéo, 5 techniques de neurosciences pour les corriger :\n✅ La pause stratégique (2 secondes)\n✅ La descente vocale\n✅ Le mirror match 80-20\n✅ Le triangle du regard 3-2-1\n✅ La boucle ouverte (effet Zeigarnik)\n\n💬 Dis-moi en commentaire : quel scénario tu veux tester en premier ?\n🔔 Abonne-toi pour les techniques que personne ne t'enseigne.",
+  "hashtags": "#charisme #premièreImpression #neurosciences #communication #confiance #magnétisme #développementPersonnel #social #microlearning #psychologie",
+  "cognitive_biases_inventory": {
+    "hook": [
+      "authority (Princeton 2006)",
+      "time anxiety (3 seconds)",
+      "ignorance shaming (95% font sans le savoir)",
+      "vulnerability flex (moi je les faisais toutes)"
+    ],
+    "explication": [
+      "counter-intuitive (automatique, pas conscient)",
+      "neuroscience authority (Rizzolatti, IRM)"
+    ],
+    "technique_1": [
+      "authority (Stanford 2017)",
+      "precision (23%)",
+      "actionable (deux secondes)"
+    ],
+    "technique_2": [
+      "authority (Maryland)",
+      "precision (72 vs 28)",
+      "identity flattery (autoritaire)"
+    ],
+    "technique_3": [
+      "neuroscience anchor (Rizzolatti)",
+      "precision (80/20, 81%)",
+      "biochemistry (ocytocine)"
+    ],
+    "technique_4": [
+      "authority (Hambourg 2018)",
+      "precision (34%, 27%)",
+      "pro insight (la bouche)"
+    ],
+    "technique_5": [
+      "pop culture analogy (Netflix)",
+      "authority (Loewenstein, Carnegie Mellon)",
+      "memorability (Zeigarnik 1927)"
+    ],
+    "recap": [
+      "precision (multiplié par 4, Berkeley 2020)",
+      "promise (7 jours)"
+    ],
+    "cta": [
+      "engagement (question)",
+      "scenario projection"
+    ]
+  },
+  "shots": [
+    {
+      "id": 1,
+      "section": "hook",
+      "text": "Trois secondes.",
+      "image_prompt": "Large bold number 3 with three vertical tally marks beside it, simple icon",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A very large bold digit 3 occupies the center of the frame. Three short vertical tally lines stand stacked beside it. Nothing else. Minimal black ink only, no shading, no color.",
+      "flux_prompt_E": "A very large bold digit 3 with three vertical tally marks beside it, minimal black ink on pure white"
+    },
+    {
+      "id": 2,
+      "section": "hook",
+      "text": "C'est tout ce qu'il faut.",
+      "image_prompt": "An hourglass mostly empty at the top, sand has fallen to the bottom, time is up",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. An hourglass shape stands in the center. The top bulb is nearly empty. The bottom bulb is mostly full. A few sand grains still trickle through the narrow middle. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "An hourglass with the top nearly empty and the bottom full, sand grains falling, black ink on white"
+    },
+    {
+      "id": 3,
+      "section": "hook",
+      "text": "Pour qu'on décide si t'es intéressant.",
+      "image_prompt": "A stick figure faces another stick figure who has a clipboard, evaluating",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a stick figure stands facing forward. On the right another stick figure holds a small clipboard and a short pencil, looking at the first figure. The clipboard has horizontal lines on it. Evaluation in progress. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure facing another holding a clipboard and evaluating, black ink on white"
+    },
+    {
+      "id": 4,
+      "section": "hook",
+      "text": "Avant même que t'ouvres la bouche.",
+      "image_prompt": "A stick figure with mouth closed, hand near mouth, hesitating to speak",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands facing forward. The mouth is a small horizontal line, closed. One hand is raised near the mouth, hesitant. Eyes look slightly down. Silence before speech. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure with closed mouth and hand near face hesitating, black ink on white"
+    },
+    {
+      "id": 5,
+      "section": "hook",
+      "text": "L'autre a déjà classé.",
+      "image_prompt": "Two folders, one labeled with a checkmark and one labeled with an X, sorting box",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two simple folder shapes side by side. The left folder has a checkmark on its tab. The right folder has a bold X on its tab. A small arrow points from a tiny generic figure silhouette toward the folders, indicating sorting. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two folders labeled with a checkmark and an X, sorting indicator, black ink on white"
+    },
+    {
+      "id": 6,
+      "section": "hook",
+      "text": "Princeton, 2006. Willis et Todorov.",
+      "image_prompt": "A diploma scroll with a university column building below it, stamp seal on the scroll",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. In the upper half a rolled diploma scroll with a small ribbon and a round stamp seal on it. Below the scroll a stylized university building facade with two tall columns and a triangular pediment on top. Academic authority. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A diploma scroll above a university column building, academic authority, black ink on white",
+      "text_display": "**Princeton**, 2006. Willis et Todorov."
+    },
+    {
+      "id": 7,
+      "section": "hook",
+      "text": "Étude sur la première impression.",
+      "image_prompt": "Two stick figures meeting, eye contact arrows between them, the first meeting",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures face each other in the center. From the eyes of each figure a dashed arrow line points toward the other figure's eyes, indicating mutual gaze. First contact. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two stick figures with dashed gaze lines connecting their eyes, first meeting, black ink on white"
+    },
+    {
+      "id": 8,
+      "section": "hook",
+      "text": "Compétence, confiance, chaleur. Tout est noté en 3 secondes.",
+      "image_prompt": "A vertical list with three checkboxes, beside each a simple icon (brain, fist, sun)",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A vertical list of three rows. Each row has a checkbox on the left. To the right of the boxes three simple icons stacked: a brain outline, a clenched fist, a sun with rays. Three traits evaluated. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Vertical list with three checkboxes and three icons brain fist sun, black ink on white",
+      "text_display": "Compétence, confiance, chaleur. Tout est noté en **3 secondes**."
+    },
+    {
+      "id": 9,
+      "section": "hook",
+      "text": "Et 95% des gens font 4 erreurs sur ces 3 secondes.",
+      "image_prompt": "A large bold 95% in the center, four small X marks scattered around it",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. The bold digits 95 with a percent sign occupy the center of the frame, very large. Around the number four small bold X marks float in different positions, suggesting errors. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Large bold 95 percent with four small X marks scattered around it, black ink on white",
+      "text_display": "Et **95% des gens** font 4 erreurs sur ces 3 secondes."
+    },
+    {
+      "id": 10,
+      "section": "hook",
+      "text": "Sans le savoir.",
+      "image_prompt": "A stick figure with a blindfold over the eyes, walking unaware",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head walks forward. A horizontal blindfold strip covers the eyes. The arms extend forward feeling the path. Unaware. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure with a blindfold walking forward unaware, black ink on white"
+    },
+    {
+      "id": 11,
+      "section": "hook",
+      "text": "Moi, je les faisais toutes.",
+      "image_prompt": "A stick figure raising hand sheepishly, with a small sweat drop, admitting",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head stands facing forward. One hand is raised in the air at shoulder height, sheepish. A small sweat drop floats near the temple. The mouth is a small awkward curve. Honest admission. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure raising hand sheepishly with a sweat drop, admitting, black ink on white"
+    },
+    {
+      "id": 12,
+      "section": "hook",
+      "text": "Dans cette vidéo, 5 techniques de neurosciences pour les corriger.",
+      "image_prompt": "A large bold number 5 with five small icons arranged around it (pause, voice, mirror, eye, loop)",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A very large bold digit 5 dominates the center. Around it five small simple icons arranged radially: a pause symbol with two bars, a wavy sound wave, two facing arrows of a mirror, an eye, a loop. Five techniques. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Large bold digit 5 with five icons around it pause sound mirror eye loop, black ink on white"
+    },
+    {
+      "id": 13,
+      "section": "explication",
+      "text": "Pour comprendre pourquoi 3 secondes suffisent, faut connaître un mot.",
+      "image_prompt": "An open dictionary book with a magnifying glass over a single word entry",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. An open dictionary book with two pages visible. Several short horizontal lines represent text entries. A magnifying glass hovers over one specific entry, isolating it. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "An open dictionary with a magnifying glass over one entry, black ink on white",
+      "text_display": "Pour comprendre pourquoi **3 secondes** suffisent, faut connaître un mot."
+    },
+    {
+      "id": 14,
+      "section": "explication",
+      "text": "Mirror neurons. Neurones miroirs.",
+      "image_prompt": "Two facing brain outlines with double-arrow synchronization lines between them",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two brain outlines face each other side by side. Between them three short horizontal double-headed arrows connect equivalent regions, indicating synchronization. Mirror neurons. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two brain outlines facing each other with double-headed arrows between them, mirror neurons, black ink on white",
+      "text_display": "Mirror neurons. **Neurones** miroirs."
+    },
+    {
+      "id": 15,
+      "section": "explication",
+      "text": "Découverts par Rizzolatti en 1996.",
+      "image_prompt": "A scientist silhouette with a lab coat next to a labeled brain diagram, year 1996 below",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a scientist silhouette wearing a lab coat outline. On the right a brain diagram with a small arrow pointing to one region. Below the scene the year 1996 in bold digits. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A scientist with lab coat beside a brain diagram, year 1996, black ink on white",
+      "text_display": "Découverts par Rizzolatti en **1996**."
+    },
+    {
+      "id": 16,
+      "section": "explication",
+      "text": "À l'université de Parme.",
+      "image_prompt": "A simplified university building facade with columns and a banner with text-free pennants",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stylized university building facade with four tall columns and a triangular pediment. Two small triangular pennants on top, with no text. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A university facade with columns and pennants without text, black ink on white",
+      "text_display": "À l'université de **Parme**."
+    },
+    {
+      "id": 17,
+      "section": "explication",
+      "text": "L'équipe étudiait des macaques.",
+      "image_prompt": "A simple monkey silhouette sitting, with EEG electrode squiggles on its head",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simplified monkey silhouette sits facing forward. Two short squiggle wires attach to the top of its head, suggesting recording electrodes. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A simple monkey silhouette with electrode wires on its head, black ink on white"
+    },
+    {
+      "id": 18,
+      "section": "explication",
+      "text": "Ils ont remarqué un truc bizarre.",
+      "image_prompt": "A magnifying glass over a question mark, a single eyebrow raised stick face nearby",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A magnifying glass hovers over a bold question mark in the center. To the side a small stick-face with one raised eyebrow watches. Curiosity. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A magnifying glass over a question mark with a curious face nearby, black ink on white"
+    },
+    {
+      "id": 19,
+      "section": "explication",
+      "text": "Quand un singe voyait un autre saisir un objet...",
+      "image_prompt": "One monkey reaching for a banana shape, second monkey watching from the side",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a monkey silhouette reaches its hand toward a simple banana shape. On the right a second monkey silhouette stands watching the first, head turned. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "One monkey reaching for a banana while another watches, black ink on white"
+    },
+    {
+      "id": 20,
+      "section": "explication",
+      "text": "...les mêmes neurones s'activaient chez l'observateur.",
+      "image_prompt": "Two brain outlines side by side, identical small star markers activated in identical zones",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two brain outlines side by side, identical in shape. Each brain has the exact same small five-pointed star marker glowing in the same anatomical region. Synchronous activation. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two brain outlines side by side with identical star markers in matching zones, black ink on white"
+    },
+    {
+      "id": 21,
+      "section": "explication",
+      "text": "Comme s'il faisait l'action lui-même.",
+      "image_prompt": "A stick figure observer with a thought bubble showing themselves doing the same action",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands on the left, just watching. Above its head a thought bubble shows the same stick figure reaching for an object. Mental simulation. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure with thought bubble showing themselves doing an action, mental simulation, black ink on white"
+    },
+    {
+      "id": 22,
+      "section": "explication",
+      "text": "Pareil chez l'humain. Confirmé en 2010.",
+      "image_prompt": "A stick human and a stick monkey side by side, both with brain outlines synced",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a stick figure human standing. On the right a small monkey silhouette. Above each, a brain outline. A short double-headed arrow connects the two brains. Below the scene the year 2010 in bold. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A human stick figure and a monkey with brain outlines synced, year 2010, black ink on white",
+      "text_display": "Pareil chez l'humain. Confirmé en **2010**."
+    },
+    {
+      "id": 23,
+      "section": "explication",
+      "text": "Étude IRM. Université de Californie.",
+      "image_prompt": "A simplified MRI machine tunnel with a head inside, a brain scan image beside it",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a simplified MRI scanner: a cylindrical tunnel with a small head visible inside. On the right a brain scan outline with cross-section lines. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A simplified MRI scanner tunnel with a head inside, brain scan beside, black ink on white"
+    },
+    {
+      "id": 24,
+      "section": "explication",
+      "text": "Tu observes quelqu'un qui sourit, ton cortex active les mêmes zones.",
+      "image_prompt": "A smiling stick figure on left, a brain outline on right with a smile-shape activation zone marked",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a stick figure with a clear upward curved smile. On the right a brain outline with a small curved shape highlighted inside, mirroring the smile shape. Mirror response. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A smiling stick figure beside a brain outline with a curved activation zone, black ink on white",
+      "text_display": "Tu observes quelqu'un qui sourit, ton cortex **active** les mêmes zones."
+    },
+    {
+      "id": 25,
+      "section": "explication",
+      "text": "Sans que tu décides.",
+      "image_prompt": "A brain outline with a small red-style X over a manual switch, automation indicator",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. Below it a small manual lever switch with a bold X crossed through it. Above the brain a small gear symbol indicating automatic operation. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain outline with a crossed-out manual switch and a gear above, automatic, black ink on white"
+    },
+    {
+      "id": 26,
+      "section": "explication",
+      "text": "Automatique.",
+      "image_prompt": "A gear wheel with a small lightning bolt inside it, rotation arrows around",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large gear wheel in the center with a small lightning bolt inside its hub. Two short curved arrows around the gear suggest rotation. Automatic process. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A gear wheel with a lightning bolt inside and rotation arrows, automatic, black ink on white"
+    },
+    {
+      "id": 27,
+      "section": "explication",
+      "text": "Maintenant écoute bien.",
+      "image_prompt": "A large ear shape with sound wave arcs entering it, attention emphasis",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large stylized ear shape on the left of the frame. Three concentric sound wave arcs enter the ear from the right. Attention to incoming information. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A large ear with three sound wave arcs entering it, attention, black ink on white"
+    },
+    {
+      "id": 28,
+      "section": "explication",
+      "text": "Quand l'autre te regarde pour la première fois...",
+      "image_prompt": "An eye in the center with a dashed arrow pointing toward a stick figure being observed",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large eye shape on the left side of the frame. A dashed arrow exits the eye and points toward a small stick figure on the right side. First gaze. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A large eye with a dashed arrow pointing toward a stick figure being observed, black ink on white"
+    },
+    {
+      "id": 29,
+      "section": "explication",
+      "text": "...son système miroir scanne ton corps.",
+      "image_prompt": "A stick figure body with horizontal scanning lines moving across, a brain icon emitting them",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands facing forward on the right. On the left a brain outline emits two long horizontal dashed scan lines that sweep across the stick figure's body from top to bottom. Mirror system scan. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure with horizontal scanning lines moving across the body, brain emitting them, black ink on white"
+    },
+    {
+      "id": 30,
+      "section": "explication",
+      "text": "Posture. Regard. Voix. Souffle.",
+      "image_prompt": "Four small icons stacked: standing figure, eye, mouth with sound waves, lung outline",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Four small icons arranged in a vertical column: at the top a stick figure standing upright, below it a single eye shape, below that a mouth with two short sound wave arcs, at the bottom a simple lung outline. Four signals. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Four stacked icons stick figure eye mouth lung, four signals, black ink on white"
+    },
+    {
+      "id": 31,
+      "section": "explication",
+      "text": "Six informations par seconde.",
+      "image_prompt": "A large bold number 6 with six small dots arranged in a ring around it",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A very large bold digit 6 in the center. Around it six small filled circles arranged evenly in a ring. Six data points. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A large bold digit 6 surrounded by six dots in a ring, black ink on white"
+    },
+    {
+      "id": 32,
+      "section": "explication",
+      "text": "En trois secondes, il a fait 18 lectures.",
+      "image_prompt": "A bold number 18 with several small radial dashes around it suggesting scans",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A very large bold number 18 in the center. Around it eight short radial dashes spread outward in different directions, suggesting multiple readings. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A large bold 18 with radial dashes around it suggesting multiple readings, black ink on white"
+    },
+    {
+      "id": 33,
+      "section": "explication",
+      "text": "Son cerveau a décidé.",
+      "image_prompt": "A brain outline with a small gavel coming down on a flat surface beside it",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline on the left. On the right a small judge's gavel hovers just above a flat horizontal block, mid-strike. Decision rendered. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain outline with a gavel about to strike a flat block, decision, black ink on white",
+      "text_display": "Son **cerveau** a décidé."
+    },
+    {
+      "id": 34,
+      "section": "explication",
+      "text": "Intéressant. Pas intéressant. Menace. Allié.",
+      "image_prompt": "Four small folder labels with simple symbols: star, dash, exclamation, handshake",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Four small folder shapes arranged in a row. Each folder tab has a different symbol: a five-pointed star, a horizontal dash, a bold exclamation mark, a simple handshake. Four categories. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Four folders with symbols star dash exclamation handshake, categories, black ink on white"
+    },
+    {
+      "id": 35,
+      "section": "explication",
+      "text": "Verdict rendu. Sans appel.",
+      "image_prompt": "A judge's gavel with a sealed envelope nearby, final stamp icon below",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A judge's gavel on the left, struck down. On the right a sealed envelope with a small wax-seal-like circle. Below them a square stamp shape with checkmark inside. Final. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A gavel with sealed envelope and a stamp with checkmark, final verdict, black ink on white",
+      "text_display": "**Verdict** rendu. Sans appel."
+    },
+    {
+      "id": 36,
+      "section": "explication",
+      "text": "Sauf si tu sais comment hacker ces 3 secondes.",
+      "image_prompt": "A digital lock shape with a small key turning, 3 seconds dial beside",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A square digital lock shape on the left with a small slot. A short key is inserted, mid-turn. On the right a circular dial with a single index mark at the digit 3 position. Hack the three seconds. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A digital lock with a turning key and a dial pointing at 3, hack, black ink on white"
+    },
+    {
+      "id": 37,
+      "section": "technique_1",
+      "text": "Technique numéro un : la pause stratégique.",
+      "image_prompt": "A bold number 1 next to a pause symbol with two vertical bars",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a very large bold digit 1. On the right a pause symbol made of two thick vertical bars side by side. Technique one. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold digit 1 beside a pause symbol with two vertical bars, black ink on white"
+    },
+    {
+      "id": 38,
+      "section": "technique_1",
+      "text": "On répond trop vite.",
+      "image_prompt": "A stick figure with words coming out of mouth fast like blurred lines",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure on the left. From the mouth a series of short horizontal speed lines burst outward to the right, suggesting rapid speech. No actual words. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure with rapid speed lines bursting from mouth, fast reply, black ink on white"
+    },
+    {
+      "id": 39,
+      "section": "technique_1",
+      "text": "Quelqu'un te pose une question, t'enchaînes direct.",
+      "image_prompt": "Two stick figures, one with a big question mark, the other with overlapping speech bubble bursting",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures face each other. The figure on the left has a large question mark above its head. The figure on the right has a burst-shaped speech bubble overlapping with the question mark, indicating an immediate response. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two stick figures one with question mark the other with overlapping speech burst, instant reply, black ink on white"
+    },
+    {
+      "id": 40,
+      "section": "technique_1",
+      "text": "Mais le cerveau humain perçoit ça comme un signal de panique.",
+      "image_prompt": "A brain outline with a small alarm bell icon next to it, vibration lines indicating alert",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. On the right a small alarm bell shape with two short vibration arcs on each side, indicating ringing. Panic alert. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain outline with a small alarm bell and vibration arcs, panic alert, black ink on white",
+      "text_display": "Mais le cerveau humain perçoit ça comme un signal de **panique**."
+    },
+    {
+      "id": 41,
+      "section": "technique_1",
+      "text": "Une étude de Stanford l'a mesuré en 2017.",
+      "image_prompt": "A university column building with a measuring ruler beside it, year 2017 below",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simplified university column building facade on the left. A vertical measuring ruler with tick marks beside it on the right. Below the scene the year 2017 in bold digits. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A university facade with a measuring ruler beside it, year 2017, black ink on white",
+      "text_display": "Une étude de **Stanford** l'a mesuré en 2017."
+    },
+    {
+      "id": 42,
+      "section": "technique_1",
+      "text": "Les recruteurs jugent les candidats qui pausent plus compétents.",
+      "image_prompt": "A clipboard with a thumbs-up symbol and a small upward arrow, a pause symbol next to it",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A small clipboard with a thumbs-up symbol on it. Beside the clipboard a pause symbol with two vertical bars. Above the clipboard a short upward arrow. Recruiter approval. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A clipboard with thumbs-up symbol beside a pause icon and an upward arrow, recruiter approval, black ink on white"
+    },
+    {
+      "id": 43,
+      "section": "technique_1",
+      "text": "De 23% en moyenne.",
+      "image_prompt": "A bold percentage value 23 with a plus sign and a short upward arrow",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. The bold digits 23 with a percent sign occupy the center, very large. A bold plus sign sits to the left of the number. A short upward arrow rises from the right side of the percent sign. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Large bold plus 23 percent with a small upward arrow, black ink on white",
+      "text_display": "De **23% en** moyenne."
+    },
+    {
+      "id": 44,
+      "section": "technique_1",
+      "text": "Le truc : compter deux secondes avant de répondre.",
+      "image_prompt": "A bold number 2 with the letter s, beside a thinking stick figure with finger on chin",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a stick figure with finger raised to chin in a classic thinking pose. On the right a very large bold digit 2 with a small letter s beside it for seconds. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure thinking with finger on chin beside a large digit 2 and letter s, two seconds, black ink on white"
+    },
+    {
+      "id": 45,
+      "section": "technique_1",
+      "text": "Un... deux...",
+      "image_prompt": "A bold digit 1 then an ellipsis then a bold digit 2, counting beats",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. From left to right: a bold digit 1, three small horizontal dots as an ellipsis, then a bold digit 2. Counting beats. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold digit 1 then ellipsis dots then bold digit 2, counting, black ink on white"
+    },
+    {
+      "id": 46,
+      "section": "technique_1",
+      "text": "Dans ta tête. Pas à voix haute.",
+      "image_prompt": "A stick figure with thought bubble vs speech bubble crossed out",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands facing forward. Above its head a thought bubble with small dots inside, intact. Beside the thought bubble a small speech bubble with a bold X crossing through it. Internal counting. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure with intact thought bubble and crossed-out speech bubble, internal, black ink on white"
+    },
+    {
+      "id": 47,
+      "section": "technique_1",
+      "text": "Ce silence active une zone précise.",
+      "image_prompt": "A brain outline with one specific small region highlighted by a circle, a quiet symbol nearby",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. One specific small region in the front is circled with a thin line. Beside the brain a small symbol of a finger to closed lips, indicating silence. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain outline with one front region circled and a silence symbol beside, black ink on white",
+      "text_display": "Ce silence **active** une zone précise."
+    },
+    {
+      "id": 48,
+      "section": "technique_1",
+      "text": "Le cortex préfrontal de l'observateur.",
+      "image_prompt": "A side-view brain with the frontal lobe area shaded with diagonal lines, simple anatomy",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A side-view brain outline with the frontal lobe area on the left shaded with several thin diagonal hatching lines. A small label arrow points to the shaded region. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A side-view brain with the frontal lobe shaded with diagonal lines, prefrontal cortex, black ink on white",
+      "text_display": "Le **cortex** préfrontal de l'observateur."
+    },
+    {
+      "id": 49,
+      "section": "technique_1",
+      "text": "Il associe : silence avant réponse = réflexion.",
+      "image_prompt": "An equation: pause symbol equals a brain icon, simple visual equation",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. From left to right: a pause symbol with two vertical bars, then a bold equals sign, then a small brain outline. Simple visual equation. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A pause symbol equals a brain outline, simple equation, black ink on white"
+    },
+    {
+      "id": 50,
+      "section": "technique_1",
+      "text": "Réflexion = personne qui pèse ses mots.",
+      "image_prompt": "A stick figure holding a small balance scale weighing words represented as small blocks",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands holding a small balance scale with both pans visible. On each pan a small square block. The stick figure looks at the scale with focused expression. Weighing words. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure holding a balance scale with small blocks on each pan, weighing words, black ink on white",
+      "text_display": "Réflexion = **personne qui** pèse ses mots."
+    },
+    {
+      "id": 51,
+      "section": "technique_1",
+      "text": "Tu passes pour quelqu'un de posé.",
+      "image_prompt": "A stick figure standing serenely with a small halo-like crown of dashes above the head",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands relaxed, arms at sides, slight smile. Above the head a thin circular arc of short radial dashes, like a calm aura. Composed presence. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A relaxed stick figure with a thin halo of dashes above the head, composed, black ink on white"
+    },
+    {
+      "id": 52,
+      "section": "technique_1",
+      "text": "Sans rien dire.",
+      "image_prompt": "A stick figure with finger to closed lips, silence gesture, peaceful",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head faces forward. One finger is raised vertically to closed lips in the classic shhh gesture. Calm eyes. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Stick figure with finger to lips silence gesture, black ink on white"
+    },
+    {
+      "id": 53,
+      "section": "technique_1",
+      "text": "Bonus : ça élimine les heu, les hum, les bah.",
+      "image_prompt": "Three speech bubbles with question marks each crossed out by an X",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three small speech bubbles arranged horizontally. Each contains a question mark inside. Each is crossed out by a bold X. Filler words eliminated. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Three speech bubbles with question marks each crossed out by an X, filler eliminated, black ink on white"
+    },
+    {
+      "id": 54,
+      "section": "technique_1",
+      "text": "Deux secondes. Toutes les questions importantes. Test à faire demain.",
+      "image_prompt": "A bold number 2 above a check-mark calendar square, future test indicator",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. At the top a very large bold digit 2 with a small letter s beside it. Below it a simple square calendar grid with a single checkmark inside one cell. Tomorrow's test. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Large bold digit 2 above a calendar square with a checkmark inside one cell, black ink on white"
+    },
+    {
+      "id": 55,
+      "section": "technique_2",
+      "text": "Technique numéro deux : la descente vocale.",
+      "image_prompt": "A bold number 2 next to a downward-sloping sound wave",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a very large bold digit 2. On the right a wavy sound line that starts high and slopes downward to the bottom right. Descending tone. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold digit 2 beside a downward sloping sound wave, black ink on white"
+    },
+    {
+      "id": 56,
+      "section": "technique_2",
+      "text": "Écoute comment finissent tes phrases.",
+      "image_prompt": "A large ear icon with three short waveform lines entering it, attentive listening",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large stylized ear shape on the left. Three short sound wave segments enter the ear, each one shorter than the next, suggesting attentive listening. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A large ear with three sound wave segments entering, attentive listening, black ink on white"
+    },
+    {
+      "id": 57,
+      "section": "technique_2",
+      "text": "Si elles montent en fin, comme une question...",
+      "image_prompt": "A sound wave that curves upward at the end, a question mark above the rise",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A flat horizontal sound wave line that curves upward at the end, climbing toward the upper right. Above the rising tail a single bold question mark. Upward intonation. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A sound wave curving upward at the end with a question mark above, upspeak, black ink on white"
+    },
+    {
+      "id": 58,
+      "section": "technique_2",
+      "text": "...même si t'affirmes un truc...",
+      "image_prompt": "A bold exclamation mark with a wavy underline indicating a statement",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A very large bold exclamation mark in the center. Below it a wavy underline. A clear statement. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A bold exclamation mark with a wavy underline, statement, black ink on white"
+    },
+    {
+      "id": 59,
+      "section": "technique_2",
+      "text": "...l'autre entend du doute.",
+      "image_prompt": "A stick figure listener with a confused expression and a question mark thought bubble",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with round head looks slightly to the side, eyes squinting in confusion. Above the head a thought bubble contains a single question mark. Doubt perceived. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure with confused expression and question mark thought bubble, doubt, black ink on white"
+    },
+    {
+      "id": 60,
+      "section": "technique_2",
+      "text": "On appelle ça l'upspeak.",
+      "image_prompt": "A label tag with an upward arrow, simple linguistic tag",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple rectangular label tag in the center with a small triangular cutout on the left. Inside the tag a single short upward arrow. A linguistic tag. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A simple label tag with an upward arrow inside, linguistic label, black ink on white"
+    },
+    {
+      "id": 61,
+      "section": "technique_2",
+      "text": "Étudié massivement depuis 2014.",
+      "image_prompt": "A stack of research papers with a date 2014 on the top one",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stack of three rectangular research papers, slightly offset. The top paper has the year 2014 written in bold digits at the top. Several short horizontal lines on each paper represent text. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stack of three research papers with year 2014 on top, black ink on white",
+      "text_display": "Étudié massivement depuis **2014**."
+    },
+    {
+      "id": 62,
+      "section": "technique_2",
+      "text": "Université du Maryland.",
+      "image_prompt": "A university column building with a flag on top, no text on the flag",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simplified university building facade with three tall columns and a triangular pediment. On top of the pediment a single textless triangular flag waves to the right. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A university facade with columns and a small textless flag on top, black ink on white",
+      "text_display": "Université du **Maryland**."
+    },
+    {
+      "id": 63,
+      "section": "technique_2",
+      "text": "Les chercheurs ont fait écouter deux versions du même texte.",
+      "image_prompt": "Two headphone icons side by side with an arrow between them, A B comparison",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two simple headphone shapes side by side. Between them a horizontal double-headed arrow. Above each headphone a single circle, one with a letter A inside, one with a letter B inside. A B audio comparison. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two headphones side by side with A B circles and a double-headed arrow, comparison, black ink on white"
+    },
+    {
+      "id": 64,
+      "section": "technique_2",
+      "text": "Une montante en fin de phrase. Une descendante.",
+      "image_prompt": "Two sound waves stacked, top one curving up at end, bottom one curving down",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two horizontal sound wave lines stacked vertically. The top wave curves upward at its right end. The bottom wave curves downward at its right end. Contrast of intonation. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two stacked sound waves one curving up the other curving down at end, contrast, black ink on white"
+    },
+    {
+      "id": 65,
+      "section": "technique_2",
+      "text": "Verdict des auditeurs : la version descendante semble plus autoritaire.",
+      "image_prompt": "A downward sound wave with a small crown above it, authority visualization",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal sound wave that slopes downward at its right end. Above the wave a small simple three-pointed crown shape. Authority. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A downward sound wave with a small crown above it, authority, black ink on white"
+    },
+    {
+      "id": 66,
+      "section": "technique_2",
+      "text": "Score : 72 versus 28 sur 100.",
+      "image_prompt": "A scoreboard with two bold scores 72 and 28 on opposite sides, separator vs in middle",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple horizontal rectangular scoreboard split in the middle. On the left side the bold digits 72. On the right side the bold digits 28. Between them two short slash marks representing a separator. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A scoreboard split with bold 72 on left and bold 28 on right, comparison, black ink on white"
+    },
+    {
+      "id": 67,
+      "section": "technique_2",
+      "text": "Énorme.",
+      "image_prompt": "A bold three-stroke exclamation mark, oversized for emphasis",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A single very large bold exclamation mark dominates the entire frame. Nothing else. Emphasis. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A single very large bold exclamation mark filling the frame, emphasis, black ink on white",
+      "text_display": "**Énorme**."
+    },
+    {
+      "id": 68,
+      "section": "technique_2",
+      "text": "Le fix : termine chaque phrase importante en BAS.",
+      "image_prompt": "An arrow pointing downward, a sound wave ending at the bottom with a thick dot",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal sound wave that ends with a clear downward slope. At the very end a thick filled dot. Beside the wave a separate downward arrow. End low. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A sound wave ending with a downward slope and a filled dot, plus a downward arrow, black ink on white",
+      "text_display": "Le fix : **termine** chaque phrase importante en BAS."
+    },
+    {
+      "id": 69,
+      "section": "technique_2",
+      "text": "Baisse la voix sur le dernier mot.",
+      "image_prompt": "A speech bubble with the right side dropping low, a small downward arrow inside",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A speech bubble whose top edge slopes downward on the right side, lower than the left. Inside the bubble a small downward arrow on the right. Voice drop. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A speech bubble sloping down on the right with a small downward arrow inside, voice drop, black ink on white"
+    },
+    {
+      "id": 70,
+      "section": "technique_2",
+      "text": "Comme un point posé. Pas un point d'interrogation invisible.",
+      "image_prompt": "A bold period dot on left vs a faded question mark crossed out on right",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a single thick filled circular dot representing a period. On the right a question mark drawn with thin lines, crossed out by a bold X. Contrast. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A bold period dot on left and a thin crossed-out question mark on right, contrast, black ink on white"
+    },
+    {
+      "id": 71,
+      "section": "technique_2",
+      "text": "Exercice : enregistre-toi sur ton téléphone.",
+      "image_prompt": "A smartphone with a microphone icon on its screen and a record dot pulsing",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple smartphone outline standing vertically. On its screen a microphone icon and a single small filled dot to its right. Recording. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A smartphone with a microphone icon and recording dot on screen, black ink on white"
+    },
+    {
+      "id": 72,
+      "section": "technique_2",
+      "text": "Une minute. Réécoute. Tu vas voir.",
+      "image_prompt": "A stopwatch showing one minute and a stick figure with widened eyes listening back",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a circular stopwatch with its single hand pointing straight up, showing one minute. On the right a stick figure with one hand cupping the ear, widened eyes. Listening back. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stopwatch at one minute beside a stick figure cupping the ear listening, black ink on white"
+    },
+    {
+      "id": 73,
+      "section": "technique_3",
+      "text": "Technique numéro trois : le mirror match.",
+      "image_prompt": "A bold number 3 next to two facing arrows like a mirror reflection",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a very large bold digit 3. On the right two facing arrow shapes pointing toward each other with a vertical mirror line between them. Reflection. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold digit 3 beside two facing arrows with a mirror line between them, black ink on white"
+    },
+    {
+      "id": 74,
+      "section": "technique_3",
+      "text": "Reviens aux neurones miroirs.",
+      "image_prompt": "Two brain outlines side by side with double arrows between them, returning concept",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two brain outlines side by side. Between them three short horizontal double-headed arrows. Above the scene a small circular looping arrow indicating a callback. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two brain outlines with double-headed arrows and a small looping callback arrow above, black ink on white"
+    },
+    {
+      "id": 75,
+      "section": "technique_3",
+      "text": "Ils créent du lien quand tu copies l'autre.",
+      "image_prompt": "Two stick figures mirroring each other's pose with linked dashed line between them",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures face each other. Their poses are nearly identical, both with one hand on the hip and one foot slightly forward. A dashed horizontal line connects them at chest level. Bond. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two stick figures in mirrored poses with a dashed connecting line, bond, black ink on white"
+    },
+    {
+      "id": 76,
+      "section": "technique_3",
+      "text": "Mais attention. Pas une imitation singe.",
+      "image_prompt": "A monkey silhouette inside a circle with a diagonal bar across it, prohibition sign",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A circular prohibition sign in the center: a circle outline with a single diagonal bar across it. Inside the circle a small monkey silhouette. Warning. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A circular prohibition sign with a monkey silhouette crossed out by a diagonal bar, black ink on white"
+    },
+    {
+      "id": 77,
+      "section": "technique_3",
+      "text": "Une étude de Princeton en 2009 a chiffré ça.",
+      "image_prompt": "A university column building with a calculator beside it, year 2009 below",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a simplified university column building facade. On the right a small calculator outline with a screen and a grid of buttons, no text. Below the year 2009 in bold digits. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A university facade beside a small calculator, year 2009 below, black ink on white",
+      "text_display": "Une étude de Princeton en **2009** a chiffré ça."
+    },
+    {
+      "id": 78,
+      "section": "technique_3",
+      "text": "Mirroring subtil à 80%. Variation à 20%.",
+      "image_prompt": "A pie chart split 80 percent and 20 percent with two clear sections",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A circular pie chart split into two sections. The larger section, roughly four fifths of the circle, has the bold digits 80 with a percent sign inside. The smaller section, one fifth, has the bold digits 20 with a percent sign inside. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A pie chart split 80 percent and 20 percent with bold numbers in each section, black ink on white",
+      "text_display": "Mirroring subtil à **80%**. Variation à 20%."
+    },
+    {
+      "id": 79,
+      "section": "technique_3",
+      "text": "Les gens trouvent l'interlocuteur plus sympathique dans 81% des cas.",
+      "image_prompt": "A stick figure with a wide smile and a heart icon above the head, 81 percent label nearby",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure with a clear wide upward curved smile. Above the head a small simple heart shape. Beside the figure the bold digits 81 with a percent sign. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A smiling stick figure with a heart above the head and 81 percent label, black ink on white",
+      "text_display": "Les gens trouvent l'interlocuteur plus sympathique dans **81% des cas**."
+    },
+    {
+      "id": 80,
+      "section": "technique_3",
+      "text": "Concrètement : observe la posture de l'autre.",
+      "image_prompt": "A pair of eyes looking at a stick figure with hands on hips, observing posture",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a pair of large eyes facing right. On the right a stick figure standing with hands on hips. A dashed line connects the eyes to the figure. Observing. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A pair of eyes observing a stick figure with hands on hips, black ink on white"
+    },
+    {
+      "id": 81,
+      "section": "technique_3",
+      "text": "Si penchée en avant, penche-toi un peu.",
+      "image_prompt": "Two stick figures both slightly leaning forward toward each other",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures face each other in profile, both clearly leaning their upper body slightly forward toward the other. Subtle posture match. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two stick figures in profile both leaning forward toward each other, posture match, black ink on white"
+    },
+    {
+      "id": 82,
+      "section": "technique_3",
+      "text": "Si bras croisés, ramène les tiens vers le centre.",
+      "image_prompt": "Two stick figures, both with arms folded in front, mirroring closed posture",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two stick figures face each other. Each has both arms clearly folded across the chest in mirrored fashion. Closed posture matched. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two stick figures with arms folded across the chest in mirrored posture, black ink on white"
+    },
+    {
+      "id": 83,
+      "section": "technique_3",
+      "text": "Pas pareil. Juste proche.",
+      "image_prompt": "Two similar but not identical shapes side by side, with a small approximation symbol",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two similar geometric shapes side by side, one a square and one a rounded square, clearly similar but not identical. Between them an approximation symbol made of two short wavy lines stacked. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two similar but not identical shapes with an approximation symbol between, black ink on white"
+    },
+    {
+      "id": 84,
+      "section": "technique_3",
+      "text": "Même chose pour le débit de parole.",
+      "image_prompt": "A horizontal sound wave with regular pulse marks, speech rhythm visualization",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal sound wave line running across the frame. Five regularly spaced vertical tick marks along the wave indicate rhythm pulses. Speech pace. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A horizontal sound wave with regular tick marks along it, speech rhythm, black ink on white"
+    },
+    {
+      "id": 85,
+      "section": "technique_3",
+      "text": "Quelqu'un de lent, ralentis.",
+      "image_prompt": "A turtle silhouette next to a sound wave with widely spaced pulses",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a simplified turtle silhouette walking right. On the right a horizontal sound wave with three widely spaced vertical tick marks. Slow pace. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A simple turtle silhouette beside a slow sound wave with widely spaced ticks, black ink on white"
+    },
+    {
+      "id": 86,
+      "section": "technique_3",
+      "text": "Quelqu'un de rapide, accélère.",
+      "image_prompt": "A rabbit silhouette next to a sound wave with closely spaced pulses",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a simplified rabbit silhouette mid-leap. On the right a horizontal sound wave with seven closely spaced vertical tick marks. Fast pace. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A simple rabbit silhouette beside a fast sound wave with closely spaced ticks, black ink on white"
+    },
+    {
+      "id": 87,
+      "section": "technique_3",
+      "text": "Tu actives sa neurochimie sociale. Ocytocine, dopamine.",
+      "image_prompt": "Two molecule diagrams with simple hexagons and lines, brain outline above",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. At the top a brain outline. Below it two small simple molecule diagrams side by side. Each diagram is made of two or three hexagons connected by short lines. Neurochemistry. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain outline above two simple hexagon molecule diagrams, neurochemistry, black ink on white",
+      "text_display": "**Tu actives** sa neurochimie sociale. Ocytocine, dopamine."
+    },
+    {
+      "id": 88,
+      "section": "technique_3",
+      "text": "Sans qu'il sache pourquoi, il se sent bien avec toi.",
+      "image_prompt": "A stick figure with a question mark and a heart side by side above its head",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands relaxed with a slight smile. Above its head two icons side by side: a small question mark and a small heart shape. Unknowing comfort. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A relaxed stick figure with question mark and heart above the head, unknowing comfort, black ink on white"
+    },
+    {
+      "id": 89,
+      "section": "technique_3",
+      "text": "Délai d'activation : 90 secondes de conversation.",
+      "image_prompt": "A stopwatch with a bold 90 and the letter s in the center",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A circular stopwatch outline with two small top buttons. Inside the dial the bold digits 90 with a small letter s beside them. Activation window. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stopwatch with bold 90 and letter s inside the dial, activation window, black ink on white",
+      "text_display": "Délai d'activation : **90 secondes** de conversation."
+    },
+    {
+      "id": 90,
+      "section": "technique_3",
+      "text": "Confirmé par IRM en 2015.",
+      "image_prompt": "An MRI tunnel with a brain scan image beside it and 2015 below",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a simplified MRI scanner tunnel with a small head visible inside. On the right a circular brain scan outline with cross-section lines. Below the year 2015 in bold digits. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "An MRI tunnel and brain scan with year 2015 below, black ink on white",
+      "text_display": "Confirmé par IRM en **2015**."
+    },
+    {
+      "id": 91,
+      "section": "technique_4",
+      "text": "Technique numéro quatre : le triangle du regard.",
+      "image_prompt": "A bold number 4 next to a triangle shape with an eye at one vertex",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a very large bold digit 4. On the right a triangle outline with a small eye shape at the top vertex. Gaze triangle. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold digit 4 beside a triangle with an eye at the top vertex, gaze triangle, black ink on white"
+    },
+    {
+      "id": 92,
+      "section": "technique_4",
+      "text": "Regarder quelqu'un dans les yeux fixement, c'est intimidant.",
+      "image_prompt": "A pair of wide unblinking eyes with intensity lines radiating outward, threatening stare",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A pair of wide open eyes side by side in the center of the frame. Pupils very small, irises wide. Short straight lines radiate outward from around each eye, indicating intensity. Intimidating stare. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A pair of wide unblinking eyes with radiating intensity lines, intimidating stare, black ink on white"
+    },
+    {
+      "id": 93,
+      "section": "technique_4",
+      "text": "Ne pas le regarder du tout, c'est fuyant.",
+      "image_prompt": "A stick figure with eyes looking sideways, away from the other figure",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a stick figure with round head, eyes looking sharply to the left side, away. On the right a small second stick figure facing the first. Avoiding eye contact. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure looking sideways away from another stick figure, avoiding gaze, black ink on white"
+    },
+    {
+      "id": 94,
+      "section": "technique_4",
+      "text": "Solution scientifique : le triangle 3-2-1.",
+      "image_prompt": "A triangle with three vertices labeled with 3, 2, 1 around it, scientific diagram",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A clear triangle outline in the center. Beside each vertex a bold digit: 3 at top-left vertex, 2 at top-right vertex, 1 at the bottom vertex. Triangle method. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A triangle with vertices labeled 3 2 1, triangle method diagram, black ink on white"
+    },
+    {
+      "id": 95,
+      "section": "technique_4",
+      "text": "Trois secondes : œil droit.",
+      "image_prompt": "A bold 3s label and a single eye on the right side of a face outline",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple oval face outline in the center. Only the right eye is drawn distinctly with iris and pupil. The left eye area is a faint outline. Beside the face the bold characters 3s. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A face outline with only the right eye distinct and a 3s label beside, black ink on white"
+    },
+    {
+      "id": 96,
+      "section": "technique_4",
+      "text": "Deux secondes : œil gauche.",
+      "image_prompt": "A bold 2s label and a single eye on the left side of a face outline",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple oval face outline in the center. Only the left eye is drawn distinctly with iris and pupil. The right eye area is a faint outline. Beside the face the bold characters 2s. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A face outline with only the left eye distinct and a 2s label beside, black ink on white"
+    },
+    {
+      "id": 97,
+      "section": "technique_4",
+      "text": "Une seconde : la bouche.",
+      "image_prompt": "A bold 1s label and a face outline with the mouth distinctly drawn, eyes faded",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple oval face outline. The mouth is drawn distinctly as a small horizontal line at the lower face. The eyes are very faint outlines. Beside the face the bold characters 1s. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A face outline with the mouth distinct and faint eyes plus 1s label, black ink on white"
+    },
+    {
+      "id": 98,
+      "section": "technique_4",
+      "text": "Puis blink reset. Brève fermeture des yeux.",
+      "image_prompt": "A face outline with both eyes drawn as horizontal closed lines, blink moment",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple oval face outline. Both eyes are drawn as short horizontal lines, closed. A small downward arc above each eye represents the eyelid resting position. Blink reset. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A face outline with both eyes closed as horizontal lines, blink, black ink on white"
+    },
+    {
+      "id": 99,
+      "section": "technique_4",
+      "text": "Tu recommences.",
+      "image_prompt": "A circular looping arrow around a small triangle, restart cycle",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A circular looping arrow that completes most of a circle, arrowhead at the right side pointing down to its start. Inside the loop a small triangle outline. Restart cycle. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A circular looping arrow around a small triangle, restart cycle, black ink on white"
+    },
+    {
+      "id": 100,
+      "section": "technique_4",
+      "text": "Pourquoi ça marche ?",
+      "image_prompt": "A bold question mark in front of a small gear, mechanism inquiry",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A very large bold question mark in the center of the frame. Behind it a small gear wheel outline partially visible. Inquiry about mechanism. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A large bold question mark in front of a small gear, mechanism inquiry, black ink on white"
+    },
+    {
+      "id": 101,
+      "section": "technique_4",
+      "text": "Le micro-mouvement entre les deux yeux...",
+      "image_prompt": "Two eyes side by side with a small horizontal arrow between them indicating shift",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Two eye shapes side by side in the center of the frame. Between them a small horizontal double-headed arrow indicating micro-shift between the two eyes. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two eyes side by side with a horizontal double-headed arrow between them, micro-shift, black ink on white"
+    },
+    {
+      "id": 102,
+      "section": "technique_4",
+      "text": "...mime le pattern visuel d'un cerveau en pleine écoute.",
+      "image_prompt": "A brain outline with a large ear icon attached on top, listening posture",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. On top of the brain a large ear shape attached, like the brain is wearing the ear. Below the brain three small concentric sound wave arcs entering it from the right. Brain in deep listening. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain outline with a large ear attached on top and incoming sound wave arcs, deep listening, black ink on white"
+    },
+    {
+      "id": 103,
+      "section": "technique_4",
+      "text": "Étude de l'université de Hambourg, 2018.",
+      "image_prompt": "A university column building with year 2018 below it",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simplified university building facade with three tall columns and a triangular pediment. Below the building the year 2018 in bold digits. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A university facade with year 2018 below it, black ink on white",
+      "text_display": "Étude de l'université de **Hambourg**, 2018."
+    },
+    {
+      "id": 104,
+      "section": "technique_4",
+      "text": "Les sujets pratiquant le triangle paraissent 34% plus attentifs.",
+      "image_prompt": "A stick figure with three small lines like attention rays above, 34 percent label beside",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands facing forward. Above its head three short upward radial dashes like attention rays. Beside the figure the bold digits 34 with a percent sign and a small upward arrow. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure with attention rays above and 34 percent label with upward arrow, black ink on white",
+      "text_display": "Les sujets pratiquant le triangle paraissent **34% plus** attentifs."
+    },
+    {
+      "id": 105,
+      "section": "technique_4",
+      "text": "Et 27% plus dignes de confiance.",
+      "image_prompt": "A handshake icon with 27 percent label and upward arrow",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple handshake icon in the center: two hands gripping each other. Beside the handshake the bold digits 27 with a percent sign and a short upward arrow. Trust score. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A handshake icon with 27 percent label and upward arrow, trust, black ink on white",
+      "text_display": "Et **27% plus** dignes de confiance."
+    },
+    {
+      "id": 106,
+      "section": "technique_4",
+      "text": "Astuce de pro : la bouche, c'est l'arme secrète.",
+      "image_prompt": "A face outline with the mouth highlighted by a small star, secret weapon vibe",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple oval face outline. The mouth is drawn as a short horizontal line with a small five-pointed star just above it on the right, indicating special focus. Pro tip. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A face outline with the mouth highlighted by a small star above it, pro tip, black ink on white"
+    },
+    {
+      "id": 107,
+      "section": "technique_4",
+      "text": "Regarder brièvement la bouche signale l'intérêt sans pression.",
+      "image_prompt": "An eye with a dashed arrow pointing down to a small mouth shape, soft interest",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. At the top of the frame a single eye shape. A dashed arrow line travels from the eye downward to a small mouth shape near the bottom. Soft interest signal. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "An eye with a dashed arrow pointing down to a small mouth, soft interest, black ink on white"
+    },
+    {
+      "id": 108,
+      "section": "technique_4",
+      "text": "Pratique sur un miroir avant d'oser en vrai.",
+      "image_prompt": "A stick figure facing a tall mirror frame practicing eye contact with their reflection",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a stick figure facing right. On the right a tall vertical mirror frame outline containing the mirror reflection of the same stick figure. A short arrow between them shows the practice direction. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure practicing eye contact with their reflection in a tall mirror, black ink on white"
+    },
+    {
+      "id": 109,
+      "section": "technique_5",
+      "text": "Technique numéro cinq : la boucle ouverte.",
+      "image_prompt": "A bold number 5 next to an open loop shape with a small gap at one end",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a very large bold digit 5. On the right a circular loop with a clear gap at one side, the two endpoints not meeting. Open loop. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold digit 5 beside an open loop with a gap, black ink on white"
+    },
+    {
+      "id": 110,
+      "section": "technique_5",
+      "text": "Tu connais les séries Netflix.",
+      "image_prompt": "A simple TV screen outline with a play button in the center",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple rectangular TV screen outline standing on two short legs. In the center of the screen a large play button triangle. No text. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A simple TV screen with a large play button triangle inside, black ink on white"
+    },
+    {
+      "id": 111,
+      "section": "technique_5",
+      "text": "Pourquoi tu cliques sur l'épisode suivant ?",
+      "image_prompt": "A finger clicking on a forward arrow button, the auto-play next icon",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A pointing finger from the left presses on a simple rectangular button with a single forward-pointing triangle inside. Next episode. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A pointing finger pressing a button with a forward triangle inside, next episode, black ink on white"
+    },
+    {
+      "id": 112,
+      "section": "technique_5",
+      "text": "Cliffhanger. Une question sans réponse.",
+      "image_prompt": "A bold question mark dangling off a cliff edge, edge of suspense",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simplified cliff edge: a horizontal line breaking into a vertical drop on the right side. A large bold question mark hangs just past the edge in the empty space below. Suspense. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A cliff edge with a large bold question mark dangling off the edge, suspense, black ink on white"
+    },
+    {
+      "id": 113,
+      "section": "technique_5",
+      "text": "Le cerveau humain déteste les boucles ouvertes.",
+      "image_prompt": "A brain outline with an open loop inside it, frustration squiggles around",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. Inside the brain a small open loop shape with a visible gap. Around the brain three short squiggle lines suggesting irritation. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain outline with an open loop inside and irritation squiggles around, black ink on white"
+    },
+    {
+      "id": 114,
+      "section": "technique_5",
+      "text": "Étude Loewenstein, 1994. Carnegie Mellon.",
+      "image_prompt": "A university column building with year 1994 below it",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simplified university building facade with three tall columns and a triangular pediment. Below the building the year 1994 in bold digits. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A university facade with year 1994 below it, black ink on white",
+      "text_display": "Étude Loewenstein, **1994**. Carnegie Mellon."
+    },
+    {
+      "id": 115,
+      "section": "technique_5",
+      "text": "Le curiosity gap force la mémorisation.",
+      "image_prompt": "An open box with a question mark inside and an arrow into a brain icon",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left an open rectangular box with a bold question mark inside. A short arrow exits the box on the right and points into a small brain outline on the right. Memorization through gap. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "An open box with a question mark and an arrow into a brain outline, memorization, black ink on white"
+    },
+    {
+      "id": 116,
+      "section": "technique_5",
+      "text": "Application en conversation : ne livre pas tout.",
+      "image_prompt": "A speech bubble with an ellipsis inside, partial content cut by a dashed line",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A speech bubble in the center. Inside the bubble three small horizontal dots forming an ellipsis. A vertical dashed line cuts the bubble in half, with the right half intentionally empty. Partial disclosure. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A speech bubble with an ellipsis inside cut in half by a dashed line, partial disclosure, black ink on white"
+    },
+    {
+      "id": 117,
+      "section": "technique_5",
+      "text": "Au lieu de raconter ton histoire jusqu'au bout...",
+      "image_prompt": "A horizontal narrative line with markers and a final destination star",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal line with five small evenly spaced tick marks representing story beats. At the right end of the line a five-pointed star representing the final destination. Full narrative arc. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A horizontal narrative line with five tick marks and a final star at the right end, full story arc, black ink on white"
+    },
+    {
+      "id": 118,
+      "section": "technique_5",
+      "text": "...arrête-toi avant la chute.",
+      "image_prompt": "A horizontal line with tick marks suddenly cut by a vertical bar before the end",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A horizontal line with four small evenly spaced tick marks. A single bold vertical bar cuts the line abruptly before it reaches its end. The far right end is missing. Story stops before climax. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A horizontal line with tick marks cut by a vertical bar before reaching the end, story stops, black ink on white"
+    },
+    {
+      "id": 119,
+      "section": "technique_5",
+      "text": "Exemple. Pas : la fin était folle, je vais te raconter pourquoi.",
+      "image_prompt": "A speech bubble with a long ellipsis and a downward arrow, full reveal antipattern crossed",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large speech bubble in the center. Inside the bubble a long horizontal ellipsis of seven dots, and a downward arrow at the end. A bold X crosses out the entire bubble. Anti-pattern. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A large speech bubble with long ellipsis and downward arrow inside crossed out by X, anti-pattern, black ink on white",
+      "text_display": "Exemple. Pas : la fin était **folle**, je vais te raconter pourquoi."
+    },
+    {
+      "id": 120,
+      "section": "technique_5",
+      "text": "Mais : la fin était folle. Bref. Sinon, et toi ?",
+      "image_prompt": "A small speech bubble with a tail, then a forward arrow handing off to a question icon",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a small speech bubble with a downward tail and three dots inside. In the middle a short forward arrow pointing right. On the right a bold question mark icon. Handoff to the other. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A small speech bubble then a forward arrow to a question mark icon, handoff, black ink on white"
+    },
+    {
+      "id": 121,
+      "section": "technique_5",
+      "text": "L'autre va ramener la conversation sur ton histoire.",
+      "image_prompt": "A stick figure with a curved arrow looping back toward another figure's speech bubble",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a stick figure with a small empty speech bubble above its head. A curved arrow loops from the second stick figure on the right back to the first figure's speech bubble. Conversation returns. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Two stick figures with a curved arrow looping back to the first figure's speech bubble, conversation returns, black ink on white"
+    },
+    {
+      "id": 122,
+      "section": "technique_5",
+      "text": "Mémorisation : tu deviens la personne avec une histoire non finie.",
+      "image_prompt": "A stick figure with an open scroll bookmark on the chest, story half-rolled out",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure faces forward. On the figure's chest a small open scroll shape, half unrolled with visible text lines on the unrolled portion only. The remaining roll is unread. Unfinished story carried. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure with a half-unrolled scroll on the chest, unfinished story carried, black ink on white",
+      "text_display": "Mémorisation : tu deviens la **personne avec** une histoire non finie."
+    },
+    {
+      "id": 123,
+      "section": "technique_5",
+      "text": "Cerveau de l'autre flagué : reviens vers cette personne.",
+      "image_prompt": "A brain outline with a small flag stuck on top, marked for return",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A brain outline in the center. A small triangular flag on a thin pole is planted on top of the brain. Below the brain a short arrow curves back toward a small stick figure outline on the left. Mental bookmark to return. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A brain outline with a small flag on top and curved arrow back to a stick figure, bookmark, black ink on white"
+    },
+    {
+      "id": 124,
+      "section": "technique_5",
+      "text": "Effet Zeigarnik. Démontré dès 1927.",
+      "image_prompt": "A portrait silhouette with the year 1927 below, classic psychology origin",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple silhouette portrait bust outline in the center. Below the portrait the year 1927 in bold digits. Classic origin. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A silhouette portrait bust with year 1927 below, classic origin, black ink on white",
+      "text_display": "Effet Zeigarnik. Démontré dès **1927**."
+    },
+    {
+      "id": 125,
+      "section": "technique_5",
+      "text": "Plus efficace que cinq blagues bien placées.",
+      "image_prompt": "An open loop on left vs five small smile shapes on right with a bold scale tipping left",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A balance scale tipping clearly to the left. On the left pan a small open loop with a gap. On the right pan five small upward curved smile shapes stacked. The left pan is heavier. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A balance scale tipping left with an open loop on left and five smiles on right, black ink on white"
+    },
+    {
+      "id": 126,
+      "section": "technique_5",
+      "text": "Et tu parais mystérieux. Sans rien forcer.",
+      "image_prompt": "A stick figure half wrapped in a flowing cloak partial silhouette, mystery vibe",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A stick figure stands facing forward. A flowing partial cloak silhouette wraps from one shoulder down the side, leaving the other half of the figure clearly visible. Subtle mystery. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A stick figure half wrapped in a flowing partial cloak, subtle mystery, black ink on white"
+    },
+    {
+      "id": 127,
+      "section": "recap",
+      "text": "Récap rapide.",
+      "image_prompt": "A clipboard with five numbered horizontal lines, quick recap layout",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A simple clipboard outline with a clip at the top. On the clipboard five short horizontal lines, each preceded by a small bold digit from 1 to 5. Recap. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A clipboard with five short numbered horizontal lines, recap, black ink on white"
+    },
+    {
+      "id": 128,
+      "section": "recap",
+      "text": "Un : pause deux secondes avant chaque réponse importante.",
+      "image_prompt": "A bold 1 next to a pause symbol with two bars",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A bold digit 1 on the left. To its right a pause symbol made of two thick vertical bars. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold digit 1 beside a pause symbol, recap one, black ink on white"
+    },
+    {
+      "id": 129,
+      "section": "recap",
+      "text": "Deux : descente vocale en fin de phrase.",
+      "image_prompt": "A bold 2 next to a downward sloping sound wave with a final dot",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A bold digit 2 on the left. To its right a horizontal sound wave that slopes downward and ends in a thick filled dot. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold digit 2 beside a downward sound wave ending in a dot, recap two, black ink on white"
+    },
+    {
+      "id": 130,
+      "section": "recap",
+      "text": "Trois : mirror match 80-20 sur posture et débit.",
+      "image_prompt": "A bold 3 next to two facing arrow shapes with a vertical mirror line between",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A bold digit 3 on the left. To its right two facing arrow shapes pointing toward each other separated by a vertical mirror line. Above them the digits 80 and 20 with percent signs in small format. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold digit 3 beside two facing arrows with mirror line and 80 20 percent above, recap three, black ink on white"
+    },
+    {
+      "id": 131,
+      "section": "recap",
+      "text": "Quatre : triangle 3-2-1 du regard.",
+      "image_prompt": "A bold 4 next to a triangle with vertices labeled 3 2 1",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A bold digit 4 on the left. To its right a clear triangle outline with vertices labeled 3 at top-left, 2 at top-right, and 1 at the bottom. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold digit 4 beside a triangle with vertices labeled 3 2 1, recap four, black ink on white"
+    },
+    {
+      "id": 132,
+      "section": "recap",
+      "text": "Cinq : boucle ouverte sur tes histoires.",
+      "image_prompt": "A bold 5 next to a circular loop with a visible gap",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A bold digit 5 on the left. To its right a circular loop with a clear gap on one side, the endpoints not meeting. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold digit 5 beside an open circular loop with a gap, recap five, black ink on white"
+    },
+    {
+      "id": 133,
+      "section": "recap",
+      "text": "Cinq techniques. Zéro talent inné requis.",
+      "image_prompt": "A bold number 5 alongside a 0 with a DNA helix crossed out beside",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a large bold digit 5. In the middle a large bold digit 0. On the right a small DNA double helix outline with a bold X crossing through it. No innate talent required. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Bold 5 then bold 0 then a crossed-out DNA helix, no innate talent, black ink on white",
+      "text_display": "Cinq techniques. **Zéro talent** inné requis."
+    },
+    {
+      "id": 134,
+      "section": "recap",
+      "text": "Appliquées ensemble : impact perçu multiplié par quatre.",
+      "image_prompt": "A small filled square multiplying into four squares arranged in a 2 by 2 grid",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a single small filled square. A short arrow points right. On the right four identical squares arranged in a 2 by 2 grid. Multiplied by four. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "One filled square arrow to four squares in 2 by 2 grid, multiplied by four, black ink on white"
+    },
+    {
+      "id": 135,
+      "section": "recap",
+      "text": "Mesuré par Berkeley en 2020. 1200 sujets.",
+      "image_prompt": "A university column building with year 2020 below and a small group of figures icon",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. On the left a simplified university column building facade with the year 2020 in bold digits beneath. On the right a cluster of six tiny stick figure heads side by side representing a sample group. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A university facade with 2020 below and a small cluster of stick figures, sample, black ink on white",
+      "text_display": "Mesuré par **Berkeley** en 2020. 1200 sujets."
+    },
+    {
+      "id": 136,
+      "section": "recap",
+      "text": "Dans sept jours d'usage quotidien, ton entourage va le sentir.",
+      "image_prompt": "A calendar with 7 days marked by checkmarks, surrounding stick figures smiling",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. In the center a small calendar grid of seven cells in a row, each cell with a checkmark inside. Around the calendar three small stick figures with smile curves visible. People around notice. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A calendar of seven checked cells surrounded by three smiling stick figures, seven days, black ink on white"
+    },
+    {
+      "id": 137,
+      "section": "cta",
+      "text": "Quel scénario tu veux tester en premier ?",
+      "image_prompt": "A speech bubble with a bold question mark, inviting interaction",
+      "duration_est": 3,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A large rectangular speech bubble in the center with a downward tail. Inside the bubble a single bold question mark. Invitation to engage. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A large speech bubble with a single bold question mark inside, invitation, black ink on white"
+    },
+    {
+      "id": 138,
+      "section": "cta",
+      "text": "Réunion ? Rencard ? Présentation pro ?",
+      "image_prompt": "Three small icons in a row: round table, heart, podium with stick figure",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. Three small icons arranged horizontally. On the left a round table with three short stick figure heads around it. In the middle a small heart shape. On the right a small podium with a stick figure standing behind it. Three scenarios. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "Three icons round table, heart, podium with stick figure, three scenarios, black ink on white"
+    },
+    {
+      "id": 139,
+      "section": "cta",
+      "text": "Dis-le en commentaire.",
+      "image_prompt": "A speech bubble with three short horizontal lines inside, commenting icon",
+      "duration_est": 2,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A speech bubble with a downward tail in the center. Inside the bubble three short horizontal lines representing comment text. Below the bubble a small downward arrow. Comment. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A speech bubble with three short horizontal lines inside and downward arrow below, comment, black ink on white"
+    },
+    {
+      "id": 140,
+      "section": "cta",
+      "text": "Et abonne-toi pour les techniques que personne ne t'enseigne.",
+      "image_prompt": "A subscribe bell icon with a small filled dot at the top and a plus sign beside",
+      "duration_est": 4,
+      "klein_prompt": "Simple black and white line drawing on pure white background. A subscribe bell shape in the center. A small filled circular dot sits at the top of the bell, indicating notification. To the right of the bell a bold plus sign. Subscribe. Clean minimal black ink lines only, no shading, no color.",
+      "flux_prompt_E": "A subscribe bell with a small notification dot on top and a plus sign beside, subscribe, black ink on white",
+      "text_display": "Et abonne-toi pour les techniques que **personne ne** t'enseigne."
+    }
+  ]
+}

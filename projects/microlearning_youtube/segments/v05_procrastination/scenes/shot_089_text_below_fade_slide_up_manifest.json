@@ -2,7 +2,7 @@
   "name": "shot_089_text_below_fade_slide_up",
   "spec": {
     "text": "Toi, tu t'arrêtes quand c'est facile. Et ça **change tout**",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v05_procrastination/shot_89_flux_F.png",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/directing-the-arrow-up-9647_40403710_m1778511067.png",
     "layout": "text_below",
     "duration_s": 3.4799999999999898,
     "fps": 30,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_up",
     "exit_transition": "fade_slide_up",
@@ -59,5 +59,10 @@
     "poster": "shot_089_text_below_fade_slide_up_poster.png",
     "video": "shot_089_text_below_fade_slide_up.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/directing-the-arrow-up-9647_40403710_m1778511067.png",
+    "image_mtime": 1779991003.6507154,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

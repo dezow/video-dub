@@ -1,10 +1,10 @@
 {
   "name": "shot_058_text_below_fade_slide_up",
   "spec": {
-    "text": "**Et alors ?**",
-    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v04_confiance/shot_58_flux_F.png",
+    "text": "Et après ?",
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/check-fat-fill_72280249_m1778499354.png",
     "layout": "text_below",
-    "duration_s": 1.5,
+    "duration_s": 0.9000000000000057,
     "fps": 30,
     "size": [
       1920,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_up",
     "exit_transition": "fade_slide_up",
@@ -34,24 +34,26 @@
     "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 1.5,
-    "was_compressed": false,
-    "compression_factor": 1.0,
-    "warnings": [],
+    "duration_s": 0.9000000000000057,
+    "was_compressed": true,
+    "compression_factor": 0.7826086956521789,
+    "warnings": [
+      "Auto-fit : duration_s=0.90s is shorter than the required 1.15s — all timings scaled by 0.783."
+    ],
     "layers": {
       "image": {
         "enter_start_s": 0.0,
-        "enter_end_s": 0.5,
-        "exit_start_s": 1.15,
-        "exit_end_s": 1.5,
-        "hold_s": 0.6499999999999999
+        "enter_end_s": 0.3913,
+        "exit_start_s": 0.6261,
+        "exit_end_s": 0.9,
+        "hold_s": 0.2348
       },
       "text": {
-        "enter_start_s": 0.1,
-        "enter_end_s": 0.6,
-        "exit_start_s": 1.15,
-        "exit_end_s": 1.5,
-        "hold_s": 0.5499999999999999
+        "enter_start_s": 0.0783,
+        "enter_end_s": 0.4696,
+        "exit_start_s": 0.6261,
+        "exit_end_s": 0.9,
+        "hold_s": 0.15649999999999997
       }
     }
   },
@@ -59,5 +61,10 @@
     "poster": "shot_058_text_below_fade_slide_up_poster.png",
     "video": "shot_058_text_below_fade_slide_up.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/workspace/.cache/svg_rasters/check-fat-fill_72280249_m1778499354.png",
+    "image_mtime": 1779989259.1669207,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

@@ -4,7 +4,7 @@
     "text": "On récap",
     "image_path": null,
     "layout": "text_below",
-    "duration_s": 1.5,
+    "duration_s": 1.1400000000000148,
     "fps": 30,
     "size": [
       1920,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_up",
     "exit_transition": "fade_slide_up",
@@ -34,24 +34,26 @@
     "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 1.5,
-    "was_compressed": false,
-    "compression_factor": 1.0,
-    "warnings": [],
+    "duration_s": 1.1400000000000148,
+    "was_compressed": true,
+    "compression_factor": 0.926829268292695,
+    "warnings": [
+      "Auto-fit : duration_s=1.14s is shorter than the required 1.23s — all timings scaled by 0.927."
+    ],
     "layers": {
       "image": {
         "enter_start_s": 0.0,
-        "enter_end_s": 0.3,
-        "exit_start_s": 1.15,
-        "exit_end_s": 1.5,
-        "hold_s": 0.8499999999999999
+        "enter_end_s": 0.278,
+        "exit_start_s": 0.8156,
+        "exit_end_s": 1.14,
+        "hold_s": 0.5376
       },
       "text": {
-        "enter_start_s": 0.18,
-        "enter_end_s": 0.68,
-        "exit_start_s": 1.15,
-        "exit_end_s": 1.5,
-        "hold_s": 0.46999999999999986
+        "enter_start_s": 0.1668,
+        "enter_end_s": 0.6302,
+        "exit_start_s": 0.8156,
+        "exit_end_s": 1.14,
+        "hold_s": 0.1854
       }
     }
   },
@@ -59,5 +61,10 @@
     "poster": "shot_102_word_image_fade_slide_up_poster.png",
     "video": "shot_102_word_image_fade_slide_up.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": null,
+    "image_mtime": null,
+    "tracking_mtime": 1779987735.3732731
+  }
 }

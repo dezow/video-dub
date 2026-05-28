@@ -4,7 +4,7 @@
     "text": "Dis-moi en commentaire : dans quel domaine tu te sens imposteur",
     "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v04_confiance/shot_114_flux_F.png",
     "layout": "text_below",
-    "duration_s": 3.3000000000000114,
+    "duration_s": 2.8600000000000136,
     "fps": 30,
     "size": [
       1920,
@@ -12,7 +12,7 @@
     ],
     "bg_color": "#ffffff",
     "text_color": "#0f0f0f",
-    "accent_color": "#ff6a00",
+    "accent_color": "#FF6A00",
     "text_font_path": null,
     "enter_transition": "fade_slide_up",
     "exit_transition": "fade_slide_up",
@@ -34,7 +34,7 @@
     "image_size_pct": 124.0
   },
   "timing_plan": {
-    "duration_s": 3.3000000000000114,
+    "duration_s": 2.8600000000000136,
     "was_compressed": false,
     "compression_factor": 1.0,
     "warnings": [],
@@ -42,16 +42,16 @@
       "image": {
         "enter_start_s": 0.0,
         "enter_end_s": 0.5,
-        "exit_start_s": 2.95,
-        "exit_end_s": 3.3,
-        "hold_s": 2.45
+        "exit_start_s": 2.51,
+        "exit_end_s": 2.86,
+        "hold_s": 2.01
       },
       "text": {
         "enter_start_s": 0.1,
         "enter_end_s": 0.6,
-        "exit_start_s": 2.95,
-        "exit_end_s": 3.3,
-        "hold_s": 2.35
+        "exit_start_s": 2.51,
+        "exit_end_s": 2.86,
+        "hold_s": 1.9099999999999997
       }
     }
   },
@@ -59,5 +59,10 @@
     "poster": "shot_114_text_below_fade_slide_up_poster.png",
     "video": "shot_114_text_below_fade_slide_up.mp4"
   },
-  "renderer_version": 2
+  "renderer_version": 2,
+  "render_signature": {
+    "image_path": "/media/adam/ssd1to/ClaudeCode_video-dub/projects/microlearning_youtube/segments/v04_confiance/shot_114_flux_F.png",
+    "image_mtime": 1775601590.4868727,
+    "tracking_mtime": 1779987735.3732731
+  }
 }
