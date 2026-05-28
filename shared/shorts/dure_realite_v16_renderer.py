@@ -44,7 +44,8 @@ TITLE_TOP = 65
 TITLE_FONT_SIZE = 90
 TITLE_TO_ITEMS_GAP = 80
 FIRST_TO_SECOND_EXTRA = 45
-NAME_BANNER_Y = 1670
+NAME_BANNER_Y = 1685       # 1670 + 15 (v4 drop)
+NAME_BANNER_X_START = 540  # banner starts at middle (half of W=1080), not 0
 BANNER_FIXED_H = 90
 NAME_FONT_SIZE = 62
 FIRST_ITEM_BONUS = 16       # head size bonus on item 1
@@ -358,8 +359,9 @@ def render_v16(
     name = script.get("name") or script.get("conclusion", "").lstrip("— ").strip()
     if name:
         banner_color = accent_color  # red bordeaux
+        # Banner only covers the right half (starts at middle, x=540)
         draw.rectangle(
-            [0, NAME_BANNER_Y, W, NAME_BANNER_Y + BANNER_FIXED_H],
+            [NAME_BANNER_X_START, NAME_BANNER_Y, W, NAME_BANNER_Y + BANNER_FIXED_H],
             fill=banner_color,
         )
         # Em-dash quadratin + name
