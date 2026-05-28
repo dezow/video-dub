@@ -398,6 +398,7 @@ def _top_frame_html(*, project_id: str, script_name: str, title: str,
         f'<a href="/list_cards?project={project_id}" class="tf-nav-item">🃏 list-cards</a>'
         f'<a href="/thumbnails/compare?project={project_id}" class="tf-nav-item">🖼️ thumbs</a>'
         f'<a href="/youtube?project={project_id}" class="tf-nav-item">📺 chaîne</a>'
+        f'<a href="/studio?project={project_id}" class="tf-nav-item">🎛️ studio</a>'
     )
 
     return (

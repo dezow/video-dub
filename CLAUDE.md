@@ -126,6 +126,51 @@ python scripts/generators/generate_linkedin.py --project julien_song
 
 **Critical:** ALL file writes MUST go to `/media/adam/ssd1to/` (the project SSD). NEVER write to the OS disk (`/tmp`, `/home`, or anywhere outside the SSD). Temp files, logs, test outputs — everything stays on `ssd1to`.
 
+## ⚠️ RÈGLE ABSOLUE — SCENE DURATION ANCHOR (2026-05-28)
+
+**Pour calculer la durée d'une scene à partir de `voice_timings`, utiliser
+`shots[N+1].start - shots[N].start` (delta entre starts) — JAMAIS
+`shots[N].end - shots[N].start`. Pour le dernier shot, fallback sur
+`end - start`.**
+
+> *"V04 a toujours un drift entre audio et shots. A partir de 1min c'est
+> vraiment visible. A partir de 2min, il a y carrément 1 shot de retard
+> par rapport à l'audio." — user 2026-05-28.*
+
+Incident origin : v04 → `_shot_duration_s` faisait `max(0.1, end-start)`.
+Mais `voice_timings` overlapse chaque shot de 50 ms avec le suivant. Donc
+chaque `(end-start)` est 50 ms trop long. Après 115 shots → +5.7 s cumulés
+→ image visible "1 shot de retard à 2 min".
+
+**Sanity check post-render** : `sum(scene_durs[0..N-1]) ≈
+voice_timings.shots[N].start` à ±50 ms près sur TOUT le run. Sinon
+re-rendre les scenes avec l'anchor correct.
+
+Fix : `scripts/generators/generate_scenes.py::_shot_duration_s` lit le
+`shots[i+1]["start"]` pour le delta. Test : drift v04 est passé de +0.082 s
+à shot 105 à -0.114 s max, total final -10 ms.
+
+Cf `feedback_drift_next_start_anchor.md` (memory).
+
+## ⚠️ RÈGLE ABSOLUE — VOICE TIMINGS PATH (2026-05-28)
+
+**Tous les writers / readers de timings DOIVENT utiliser
+`voice_timings_<voice>.json` (voice-scoped). JAMAIS le path générique
+`voice_timings.json`.**
+
+> *Incident origin v05 2026-05-28 : `shared/audio_segmenter.py::
+> segment_narration` écrivait `voice_timings.json` (generic). Re-segmenté
+> v05 youtube500, fichier canon `voice_timings_youtube500.json` est resté
+> daté du 1er mai → assembler aurait lu des timings désync.*
+
+`shared/audio_segmenter.py` écrit maintenant 2 fichiers :
+- `voice_timings_<voice>.json` (canon — assembler lit celui-ci)
+- `voice_timings.json` (legacy mirror — pour callers anciens, à
+  déprécier)
+
+Tous les readers downstream (assembler, scene_renderer, audio_validator)
+DOIVENT lire le voice-scoped. Cf `feedback_voice_timings_path.md` (memory).
+
 ## ⚠️ RÈGLE ABSOLUE — SCRIPT↔AUDIO DRIFT (2026-05-22)
 
 **Toute édition du `script_<ep>.json` (ajout, suppression, retouche texte d'un

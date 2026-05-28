@@ -440,7 +440,11 @@ def segment_narration(
     timings = _cut_audio(audio_path, timings, output_dir, voice_name, padding)
 
     # Step 4: Save timings JSON
-    timings_path = Path(output_dir) / "voice_timings.json"
+    # Voice-scoped filename so episodes with multiple voices (youtube500 /
+    # deep600 / deep800) don't clobber each other. Generic
+    # `voice_timings.json` is also written for legacy callers but the
+    # voice-scoped one is the canonical path used by the assembler.
+    timings_path = Path(output_dir) / f"voice_timings_{voice_name}.json"
     timings_data = {
         "source": Path(audio_path).name,
         "voice_name": voice_name,
@@ -451,7 +455,13 @@ def segment_narration(
     timings_path.write_text(
         json.dumps(timings_data, indent=2, ensure_ascii=False), encoding="utf-8"
     )
-    print(f"  → Saved {timings_path.name}", flush=True)
+    # Legacy mirror — keep the unsuffixed file in sync so older tooling
+    # still finds it. The assembler MUST read the voice-scoped one.
+    legacy_path = Path(output_dir) / "voice_timings.json"
+    legacy_path.write_text(
+        json.dumps(timings_data, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(f"  → Saved {timings_path.name} (+legacy mirror)", flush=True)
 
     # Step 5: Validation
     import soundfile as sf

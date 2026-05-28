@@ -235,22 +235,28 @@ def _selected_word_image_for_shot(project: str, episode: str, shot_id: int) -> s
 
 
 def _shot_duration_s(timings_path: Path, shot_id: int) -> float:
-    """Read voice_timings JSON to get the audio duration of this shot.
+    """Anchor scene duration on the NEXT shot's start (not this shot's end).
 
-    Returns EXACTLY (end - start) so the scene MP4 matches the speech segment.
-    A previous `max(1.5, …)` floor created cumulative drift (e.g. v04 :
-    +1.86 s of lag after 40 shots because every short shot was inflated to
-    1.5 s while the voice continued normally).
+    voice_timings often overlap each shot by ~50 ms (Whisper word-level
+    alignment quirk). Using `end - start` adds those 50 ms to every scene,
+    accumulating into multi-second drift (~1 shot late by 2 min for v04).
+    Using `next.start - current.start` guarantees `sum(scene_durs[0..N-1]) ==
+    voice_timings.shots[N].start` exactly. For the last shot, fall back to
+    `end - start` since no successor exists.
     """
     if not timings_path.exists():
         return 3.0
     try:
         data = json.loads(timings_path.read_text())
-        for s in data.get("shots", []):
+        shots = data.get("shots", [])
+        for i, s in enumerate(shots):
             if s.get("id") == shot_id:
                 start = s.get("start", 0.0)
+                if i + 1 < len(shots):
+                    next_start = shots[i + 1].get("start", start + 3.0)
+                    return max(0.1, next_start - start)
                 end = s.get("end", start + 3.0)
-                return max(0.1, end - start)  # safety floor only (no inflation)
+                return max(0.1, end - start)
     except Exception:
         pass
     return 3.0
