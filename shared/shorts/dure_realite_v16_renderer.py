@@ -54,10 +54,12 @@ FIRST_ITEM_BODY_BONUS = 14  # body size bonus on item 1 (v8: +2)
 FIRST_ITEM_BODY_DROP = 8    # extra Y drop on item 1 body
 OTHER_ITEM_HEAD_BONUS = 6   # head size bonus on items 2-3-4 (v8: +2)
 OTHER_ITEM_BODY_BONUS = 6   # body size bonus on items 2-3-4 (v8: +2)
-MARKER_NUM_OTHER_BONUS = 4  # marker number bonus on items 2-3-4 (v9: +2 cumulative)
-MARKER_NUM_FIRST_BONUS = 4  # marker number bonus on item 1 (v9)
-TITLE_SEP_WIDTH = 8         # trait separator thickness (v9: 4 → 8)
+MARKER_NUM_OTHER_BONUS = 6  # marker number bonus on items 2-3-4 (v10: +2 cumulative)
+MARKER_NUM_FIRST_BONUS = 8  # marker number bonus on item 1 (v10: +4 cumulative)
+TITLE_SEP_WIDTH = 4         # trait separator thickness (v10: back to 4, length doubled instead)
+TITLE_SEP_LENGTH = 360      # trait separator length (v10: 180 → 360, 2× longer)
 SIGNATURE_BONUS = 2         # watermark @ font bonus (v9)
+PURE_WHITE = (255, 255, 255)  # v10: title + name banner use ultra white, not cream
 TITLE_SEP_DROP = 15         # lower the title separator line by N px
 NAME_ALIGN = "right"        # "left" or "right" — name banner alignment
 SCALE_FLOOR = 0.85
@@ -197,7 +199,7 @@ def render_v16(
     img = bg.copy()
     draw = ImageDraw.Draw(img)
 
-    title_color = _hex(pal["title_primary"])
+    title_color = PURE_WHITE                # v10: ultra white instead of cream #F4ECD7
     accent_color = _hex(pal["title_accent"])
     body_color = _hex(pal.get("body_on_dark", "#F4ECD7"))
 
@@ -222,7 +224,7 @@ def render_v16(
     # Trait blanc séparateur
     sep_y = title_bottom + 12 + TITLE_SEP_DROP
     draw.line(
-        [(margin_x, sep_y), (margin_x + 180, sep_y)],
+        [(margin_x, sep_y), (margin_x + TITLE_SEP_LENGTH, sep_y)],
         fill=title_color, width=TITLE_SEP_WIDTH,
     )
     y = sep_y + TITLE_TO_ITEMS_GAP
