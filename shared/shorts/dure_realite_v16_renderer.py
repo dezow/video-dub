@@ -367,7 +367,7 @@ def render_v16(
     name = script.get("name") or script.get("conclusion", "").lstrip("— ").strip()
     if name:
         banner_color = accent_color
-        name_text = f"— {name.upper()}"  # v9: full uppercase
+        name_text = f"— {name}"  # v11: revert to original case
         name_font = _load_font(fonts["title"], base, size_override=NAME_FONT_SIZE)
         name_w, _ = _measure(name_font, name_text)
         tab_w = _measure(name_font, " ")[0] * NAME_BANNER_PAD_TAB  # ~1 tab
