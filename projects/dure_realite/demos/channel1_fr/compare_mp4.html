@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Belles Années Jadis — MP4 v00 vs LATEST (camera effect identique)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#eee;font-family:system-ui;padding:14px}
+h1{text-align:center;margin-bottom:6px;color:#FFD83A;font-size:20px}
+h2{text-align:center;margin-bottom:24px;color:#aaa;font-size:12px}
+.figure-name{text-align:center;color:#FF6A00;font-size:14px;font-weight:bold;margin:18px 0 8px;letter-spacing:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:0 auto 22px}
+.col{text-align:center}
+.col h3{color:#888;font-size:11px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.col h3.latest{color:#FFD83A}
+.col video{width:100%;max-width:380px;border-radius:6px;display:block;background:#111;border:1px solid #222}
+.col h3.latest + video{border-color:#FFD83A}
+hr{margin:18px 0;border:0;border-top:1px solid #1a1a1a}
+.note{max-width:900px;margin:0 auto 20px;background:#1a1a1a;padding:10px 14px;border-radius:6px;font-size:12px;color:#aaa;border-left:3px solid #FF6A00}
+</style>
+</head>
+<body>
+<h1>Belles Années Jadis — MP4 compare</h1>
+<h2>v00 (composite session perdue, code reconstruit applique le camera-effect) vs LATEST (v13)</h2>
+
+<div class="note">
+<strong>Note honnête :</strong> les MP4 originaux de la session perdue n'ont jamais été
+committés. Ce qui est comparé ici : composite v00 (PNG sauvé) + effet caméra
+appliqué <em>par le code actuel</em> vs composite v13 + même effet caméra. Le
+delta est donc purement le rendu composite v00 (perdu) vs v13 (reconstruit + itérations).
+Effet camera = Chopin Nocturne ss=1 + overlay Pexels 4514642 desaturé 10% screen
+blend + 4 scratches verticales blanches drawbox.
+</div>
+
+<div id="grid"></div>
+
+<script>
+const figures = [
+  ['de_gaulle_ch1', 'De Gaulle'],
+  ['napoleon_ch1', 'Napoléon'],
+  ['hugo_ch1', 'Victor Hugo'],
+  ['pasteur_ch1', 'Pasteur'],
+  ['moliere', 'Molière'],
+  ['jeanne_darc', "Jeanne d'Arc"],
+  ['marie_curie_ch1', 'Marie Curie'],
+  ['clemenceau', 'Clemenceau'],
+  ['marc_aurele', 'Marc Aurèle'],
+  ['freud_ch1', 'Freud'],
+  ['voltaire_ch1', 'Voltaire'],
+  ['camus_ch1', 'Camus'],
+  ['zola_ch1', 'Zola'],
+];
+
+const grid = document.getElementById('grid');
+figures.forEach(([id, label]) => {
+  const block = document.createElement('div');
+  block.innerHTML = `
+    <div class="figure-name">${label}</div>
+    <div class="row">
+      <div class="col">
+        <h3>v00 (session perdue)</h3>
+        <video src="_v00_mp4/${id}.mp4" controls preload="metadata" muted></video>
+      </div>
+      <div class="col">
+        <h3 class="latest">LATEST (v13)</h3>
+        <video src="${id}.mp4" controls preload="metadata" muted></video>
+      </div>
+    </div>
+    <hr>`;
+  grid.appendChild(block);
+});
+</script>
+</body>
+</html>
