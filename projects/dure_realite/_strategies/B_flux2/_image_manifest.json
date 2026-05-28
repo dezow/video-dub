@@ -1317,6 +1317,54 @@
       "endpoint": "http://127.0.0.1:8189",
       "generated_at": "2026-05-25T00:14:32",
       "verdict": "pending"
+    },
+    {
+      "id": "v92_voltaire_ch1",
+      "file": "bg_v92_voltaire_ch1.png",
+      "method": "A_seamless",
+      "subject": "Voltaire the French Enlightenment writer, elderly thin man with powdered white wig, sharp ironic smile, dark 18th century coat with lace cravat, recognizable likeness from Houdon sculpture, classical European painted portrait style",
+      "model": "flux2_dev_fp8mixed",
+      "prompt": "Vintage cinematic oil painting in the style of a classical 17th century masterpiece. Painted brushwork visible, museum quality fine art. On the FAR RIGHT EDGE of the frame: Voltaire the French Enlightenment writer, elderly thin man with powdered white wig, sharp ironic smile, dark 18th century coat with lace cravat, recognizable likeness from Houdon sculpture, classical European painted portrait style. The figure is SMALL, occupying only the right 25% of the canvas (tight chest-up framing, not full body). Three-quarter view, face turned 30 degrees toward camera with light catching the cheek. The LEFT 75% of the frame is intentionally empty negative space: soft atmospheric darkness with subtle gradient, deep warm shadows, no other subjects. SEAMLESS atmospheric background, NO torn paper edge, NO parchment cutout boundary. The subject blends naturally into the dark atmospheric space. Deep dramatic chiaroscuro shadows in the style of Rembrandt and Caravaggio.  Tall vertical 9:16 portrait composition. The figure is far right, small, dignified, recognizable, charismatic.",
+      "seed": 1100,
+      "steps": 18,
+      "cfg": 4.5,
+      "width": 1024,
+      "height": 1792,
+      "endpoint": "http://127.0.0.1:8188",
+      "generated_at": "2026-05-25T03:02:06",
+      "verdict": "pending"
+    },
+    {
+      "id": "v93_camus_ch1",
+      "file": "bg_v93_camus_ch1.png",
+      "method": "A_seamless",
+      "subject": "Albert Camus the French author and Nobel laureate, handsome man with slicked-back dark hair, cigarette in hand, trench coat, intense existentialist gaze, recognizable likeness from famous photographs, classical European painted portrait style",
+      "model": "flux2_dev_fp8mixed",
+      "prompt": "Vintage cinematic oil painting in the style of a classical 17th century masterpiece. Painted brushwork visible, museum quality fine art. On the FAR RIGHT EDGE of the frame: Albert Camus the French author and Nobel laureate, handsome man with slicked-back dark hair, cigarette in hand, trench coat, intense existentialist gaze, recognizable likeness from famous photographs, classical European painted portrait style. The figure is SMALL, occupying only the right 25% of the canvas (tight chest-up framing, not full body). Three-quarter view, face turned 30 degrees toward camera with light catching the cheek. The LEFT 75% of the frame is intentionally empty negative space: soft atmospheric darkness with subtle gradient, deep warm shadows, no other subjects. SEAMLESS atmospheric background, NO torn paper edge, NO parchment cutout boundary. The subject blends naturally into the dark atmospheric space. Deep dramatic chiaroscuro shadows in the style of Rembrandt and Caravaggio.  Tall vertical 9:16 portrait composition. The figure is far right, small, dignified, recognizable, charismatic.",
+      "seed": 1200,
+      "steps": 18,
+      "cfg": 4.5,
+      "width": 1024,
+      "height": 1792,
+      "endpoint": "http://127.0.0.1:8189",
+      "generated_at": "2026-05-25T03:02:33",
+      "verdict": "pending"
+    },
+    {
+      "id": "v94_zola_ch1",
+      "file": "bg_v94_zola_ch1.png",
+      "method": "A_seamless",
+      "subject": "Émile Zola the French novelist, mature bearded man with pince-nez spectacles, dark formal coat, determined intellectual expression, recognizable likeness from classical portraits, academic painted portrait style",
+      "model": "flux2_dev_fp8mixed",
+      "prompt": "Vintage cinematic oil painting in the style of a classical 17th century masterpiece. Painted brushwork visible, museum quality fine art. On the FAR RIGHT EDGE of the frame: Émile Zola the French novelist, mature bearded man with pince-nez spectacles, dark formal coat, determined intellectual expression, recognizable likeness from classical portraits, academic painted portrait style. The figure is SMALL, occupying only the right 25% of the canvas (tight chest-up framing, not full body). Three-quarter view, face turned 30 degrees toward camera with light catching the cheek. The LEFT 75% of the frame is intentionally empty negative space: soft atmospheric darkness with subtle gradient, deep warm shadows, no other subjects. SEAMLESS atmospheric background, NO torn paper edge, NO parchment cutout boundary. The subject blends naturally into the dark atmospheric space. Deep dramatic chiaroscuro shadows in the style of Rembrandt and Caravaggio.  Tall vertical 9:16 portrait composition. The figure is far right, small, dignified, recognizable, charismatic.",
+      "seed": 1300,
+      "steps": 18,
+      "cfg": 4.5,
+      "width": 1024,
+      "height": 1792,
+      "endpoint": "http://127.0.0.1:8188",
+      "generated_at": "2026-05-25T03:09:55",
+      "verdict": "pending"
     }
   ]
 }
