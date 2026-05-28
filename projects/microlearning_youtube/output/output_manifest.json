@@ -59,7 +59,12 @@
       "thumbnail_candidates": [
         25
       ],
-      "thumbnail_winner": "/projects/microlearning_youtube/youtube_preview/variants/v3_alert/assets/thumbnails/v04_confiance.png"
+      "thumbnail_winner": "/projects/microlearning_youtube/youtube_preview/variants/v6_postaudit/assets/thumbnails/v04_confiance_p01_hack_confiance.png",
+      "last_assembled": "2026-05-28T19:46:03",
+      "speed_factor": 1.1,
+      "voice": "youtube500",
+      "output_path": "projects/microlearning_youtube/output/v04_confiance_youtube500.mp4",
+      "output_size": 19497749
     },
     "v05_procrastination": {
       "selected": "v05_procrastination_youtube500.mp4",
@@ -72,7 +77,12 @@
       "decided_at": "2026-05-10",
       "notes": [
         "Default applied 2026-05-10 : youtube500 (canon Petit Malin per voice_status)."
-      ]
+      ],
+      "last_assembled": "2026-05-28T20:12:22",
+      "speed_factor": 1.1,
+      "voice": "youtube500",
+      "output_path": "projects/microlearning_youtube/output/v05_procrastination_youtube500.mp4",
+      "output_size": 23363876
     },
     "v06_sommeil": {
       "selected": "v06_sommeil/v06_sommeil_youtube500.mp4",

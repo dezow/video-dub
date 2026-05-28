@@ -15,9 +15,11 @@
       "text": "Tu te dis souvent : pourquoi je galère sur des trucs simples ?",
       "image_prompt": "person scratching head confused thinking",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person scratching head confused thinking, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Person scratching head confused thinking. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "person scratching head confused thinking, doodle, black ink on white, isolated",
-      "image_query_en": "person scratching head confused thinking"
+      "image_query_en": "person scratching head confused thinking",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person scratching head confused thinking, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 2,
@@ -25,9 +27,11 @@
       "text": "Pourquoi je sur-analyse tout, même un message texte ?",
       "image_prompt": "phone screen with text message thought bubble",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, phone screen with text message thought bubble, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Phone screen with text message thought bubble. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "phone screen with text message thought bubble, doodle, black ink on white, isolated",
-      "image_query_en": "phone screen with text message thought bubble"
+      "image_query_en": "phone screen with text message thought bubble",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, phone screen with text message thought bubble, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 3,
@@ -35,9 +39,11 @@
       "text": "Pourquoi je m'ennuie là où les autres s'amusent ?",
       "image_prompt": "bored person at party scene",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, bored person at party scene, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Bored person at party scene. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "bored person at party scene, doodle, black ink on white, isolated",
-      "image_query_en": "bored person at party scene"
+      "image_query_en": "bored person at party scene",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, bored person at party scene, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 4,
@@ -45,9 +51,11 @@
       "text": "Pourquoi je remarque des détails que personne ne voit ?",
       "image_prompt": "magnifying glass over pattern",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, magnifying glass over pattern, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Magnifying glass over pattern. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "magnifying glass over pattern, doodle, black ink on white, isolated",
-      "image_query_en": "magnifying glass over pattern"
+      "image_query_en": "magnifying glass over pattern",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, magnifying glass over pattern, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 5,
@@ -55,9 +63,11 @@
       "text": "Tu te demandes si t'es bizarre.",
       "image_prompt": "single stick figure alone vs crowd",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, single stick figure alone vs crowd, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Single stick figure alone vs crowd. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "single stick figure alone vs crowd, doodle, black ink on white, isolated",
-      "image_query_en": "single stick figure alone vs crowd"
+      "image_query_en": "single stick figure alone vs crowd",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, single stick figure alone vs crowd, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 6,
@@ -65,9 +75,11 @@
       "text": "T'as un problème ?",
       "image_prompt": "question mark over head",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, question mark over head, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Question mark over head. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "question mark over head, doodle, black ink on white, isolated",
-      "image_query_en": "question mark over head"
+      "image_query_en": "question mark over head",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, question mark over head, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 7,
@@ -75,10 +87,12 @@
       "text": "Spoiler : non.",
       "image_prompt": "lightbulb glowing yellow",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, lightbulb glowing yellow, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Lightbulb glowing yellow. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "lightbulb glowing yellow, doodle, black ink on white, isolated",
       "image_query_en": "lightbulb glowing yellow",
-      "text_display": "**Spoiler : non.**"
+      "text_display": "**Spoiler : non.**",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, lightbulb glowing yellow, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 8,
@@ -86,9 +100,11 @@
       "text": "Ces galères — c'est pas un bug.",
       "image_prompt": "brain illustration",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain illustration, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Brain illustration. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "brain illustration, doodle, black ink on white, isolated",
-      "image_query_en": "brain illustration"
+      "image_query_en": "brain illustration",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain illustration, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 9,
@@ -96,10 +112,12 @@
       "text": "C'est ton cerveau qui sur-fonctionne.",
       "image_prompt": "brain with lightning bolts",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with lightning bolts, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Brain with lightning bolts. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "brain with lightning bolts, doodle, black ink on white, isolated",
       "image_query_en": "brain with lightning bolts",
-      "text_display": "**C'est ton cerveau qui sur-fonctionne.**"
+      "text_display": "**C'est ton cerveau qui sur-fonctionne.**",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with lightning bolts, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 10,
@@ -107,10 +125,12 @@
       "text": "8 signes que t'es plus intelligent que tu crois.",
       "image_prompt": "number 8 with stars around",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, number 8 with stars around, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Number 8 with stars around. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "number 8 with stars around, doodle, black ink on white, isolated",
       "image_query_en": "number 8 with stars around",
-      "text_display": "**8 signes** que t'es plus intelligent que tu crois."
+      "text_display": "**8 signes** que t'es plus intelligent que tu crois.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, number 8 with stars around, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 11,
@@ -118,9 +138,11 @@
       "text": "Validés par la psychologie.",
       "image_prompt": "book scientific journal",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, book scientific journal, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Book scientific journal. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "book scientific journal, doodle, black ink on white, isolated",
-      "image_query_en": "book scientific journal"
+      "image_query_en": "book scientific journal",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, book scientific journal, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 12,
@@ -128,9 +150,11 @@
       "text": "Compte combien tu en reconnais.",
       "image_prompt": "checklist with checkmarks",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, checklist with checkmarks, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Checklist with checkmarks. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "checklist with checkmarks, doodle, black ink on white, isolated",
-      "image_query_en": "checklist with checkmarks"
+      "image_query_en": "checklist with checkmarks",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, checklist with checkmarks, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 13,
@@ -138,9 +162,11 @@
       "text": "L'intelligence — c'est pas seulement le QI.",
       "image_prompt": "brain icon with question mark",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain icon with question mark, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Brain icon with question mark. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "brain icon with question mark, doodle, black ink on white, isolated",
-      "image_query_en": "brain icon with question mark"
+      "image_query_en": "brain icon with question mark",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain icon with question mark, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 14,
@@ -148,10 +174,12 @@
       "text": "C'est aussi la façon dont ton cerveau traite l'info.",
       "image_prompt": "brain with gears turning",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with gears turning, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Brain with gears turning. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "brain with gears turning, doodle, black ink on white, isolated",
       "image_query_en": "brain with gears turning",
-      "text_display": "C'est aussi la façon dont ton cerveau **traite l'info**."
+      "text_display": "C'est aussi la façon dont ton cerveau **traite l'info**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with gears turning, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 15,
@@ -159,9 +187,11 @@
       "text": "Plus profondément. Plus densément.",
       "image_prompt": "deep ocean depth meter",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, deep ocean depth meter, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Deep ocean depth meter. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "deep ocean depth meter, doodle, black ink on white, isolated",
-      "image_query_en": "deep ocean depth meter"
+      "image_query_en": "deep ocean depth meter",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, deep ocean depth meter, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 16,
@@ -169,10 +199,12 @@
       "text": "Plus de connexions actives. Plus de signaux traités par seconde.",
       "image_prompt": "neural network nodes connecting",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, neural network nodes connecting, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Neural network nodes connecting. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "neural network nodes connecting, doodle, black ink on white, isolated",
       "image_query_en": "neural network nodes connecting",
-      "text_display": "Plus de connexions actives. Plus de signaux traités par seconde."
+      "text_display": "Plus de connexions actives. Plus de signaux traités par seconde.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, neural network nodes connecting, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 17,
@@ -180,10 +212,12 @@
       "text": "Le problème ? Ça crée des traits qu'on voit comme des défauts.",
       "image_prompt": "stick figure with arrows pointing at flaws",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure with arrows pointing at flaws, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Stick figure with arrows pointing at flaws. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "stick figure with arrows pointing at flaws, doodle, black ink on white, isolated",
       "image_query_en": "stick figure with arrows pointing at flaws",
-      "text_display": "Le problème ? Ça crée des traits qu'on voit comme **des défauts**."
+      "text_display": "Le problème ? Ça crée des traits qu'on voit comme **des défauts**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure with arrows pointing at flaws, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 18,
@@ -191,9 +225,11 @@
       "text": "Alors qu'en vrai — c'est l'inverse.",
       "image_prompt": "thumbs up vs thumbs down switching",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, thumbs up vs thumbs down switching, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Thumbs up vs thumbs down switching. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "thumbs up vs thumbs down switching, doodle, black ink on white, isolated",
-      "image_query_en": "thumbs up vs thumbs down switching"
+      "image_query_en": "thumbs up vs thumbs down switching",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, thumbs up vs thumbs down switching, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 19,
@@ -201,9 +237,11 @@
       "text": "Signe numéro un : tu sur-analyses tout.",
       "image_prompt": "brain with magnifying glass loop",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with magnifying glass loop, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Brain with magnifying glass loop. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "brain with magnifying glass loop, doodle, black ink on white, isolated",
-      "image_query_en": "brain with magnifying glass loop"
+      "image_query_en": "brain with magnifying glass loop",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with magnifying glass loop, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 20,
@@ -211,9 +249,11 @@
       "text": "Tu reçois un message — \"Ok\".",
       "image_prompt": "phone with text bubble Ok",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, phone with text bubble Ok, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Phone with text bubble Ok. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "phone with text bubble Ok, doodle, black ink on white, isolated",
-      "image_query_en": "phone with text bubble Ok"
+      "image_query_en": "phone with text bubble Ok",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, phone with text bubble Ok, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 21,
@@ -221,9 +261,11 @@
       "text": "Et là, ton cerveau part en boucle.",
       "image_prompt": "spiral loop circle infinite",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, spiral loop circle infinite, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Spiral loop circle infinite. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "spiral loop circle infinite, doodle, black ink on white, isolated",
-      "image_query_en": "spiral loop circle infinite"
+      "image_query_en": "spiral loop circle infinite",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, spiral loop circle infinite, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 22,
@@ -231,9 +273,11 @@
       "text": "Ok froid ? Ok énervé ? Ok normal ?",
       "image_prompt": "three question marks faces",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, three question marks faces, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Three question marks faces. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "three question marks faces, doodle, black ink on white, isolated",
-      "image_query_en": "three question marks faces"
+      "image_query_en": "three question marks faces",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, three question marks faces, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 23,
@@ -241,10 +285,12 @@
       "text": "Tu rejoues la conversation dix fois.",
       "image_prompt": "rewind playback button",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, rewind playback button, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Rewind playback button. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "rewind playback button, doodle, black ink on white, isolated",
       "image_query_en": "rewind playback button",
-      "text_display": "Tu rejoues la conversation **dix fois**."
+      "text_display": "Tu rejoues la conversation **dix fois**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, rewind playback button, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 24,
@@ -252,10 +298,12 @@
       "text": "Les psys appellent ça l'analysis paralysis.",
       "image_prompt": "person frozen in thought",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person frozen in thought, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Person frozen in thought. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "person frozen in thought, doodle, black ink on white, isolated",
       "image_query_en": "person frozen in thought",
-      "text_display": "Les psys appellent ça **l'analysis paralysis**."
+      "text_display": "Les psys appellent ça **l'analysis paralysis**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person frozen in thought, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 25,
@@ -263,9 +311,11 @@
       "text": "Trop penser bloque la décision.",
       "image_prompt": "stick figure with arrows in all directions stuck",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure with arrows in all directions stuck, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Stick figure with arrows in all directions stuck. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "stick figure with arrows in all directions stuck, doodle, black ink on white, isolated",
-      "image_query_en": "stick figure with arrows in all directions stuck"
+      "image_query_en": "stick figure with arrows in all directions stuck",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure with arrows in all directions stuck, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 26,
@@ -273,10 +323,12 @@
       "text": "Mais — c'est aussi le signe d'un cerveau qui voit toutes les nuances.",
       "image_prompt": "rainbow gradient nuance",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, rainbow gradient nuance, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Rainbow gradient nuance. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "rainbow gradient nuance, doodle, black ink on white, isolated",
       "image_query_en": "rainbow gradient nuance",
-      "text_display": "Mais — c'est aussi le signe d'un cerveau qui **voit toutes les nuances**."
+      "text_display": "Mais — c'est aussi le signe d'un cerveau qui **voit toutes les nuances**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, rainbow gradient nuance, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 27,
@@ -284,10 +336,12 @@
       "text": "Un cerveau qui ne sur-analyse pas verrait juste ok égal ok.",
       "image_prompt": "simple person shrugging",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, simple person shrugging, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Simple person shrugging. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "simple person shrugging, doodle, black ink on white, isolated",
       "image_query_en": "simple person shrugging",
-      "text_display": "Un cerveau qui ne sur-analyse pas verrait juste ok égal ok."
+      "text_display": "Un cerveau qui ne sur-analyse pas verrait juste ok égal ok.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, simple person shrugging, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 28,
@@ -295,10 +349,12 @@
       "text": "Le tien voit 15 interprétations possibles.",
       "image_prompt": "person with many thought bubbles",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person with many thought bubbles, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Person with many thought bubbles. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "person with many thought bubbles, doodle, black ink on white, isolated",
       "image_query_en": "person with many thought bubbles",
-      "text_display": "Le tien voit **15 interprétations** possibles."
+      "text_display": "Le tien voit **15 interprétations** possibles.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person with many thought bubbles, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 29,
@@ -306,9 +362,11 @@
       "text": "C'est pas un défaut. C'est une bande passante énorme.",
       "image_prompt": "wifi signal full bars brain",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, wifi signal full bars brain, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Wifi signal full bars brain. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "wifi signal full bars brain, doodle, black ink on white, isolated",
-      "image_query_en": "wifi signal full bars brain"
+      "image_query_en": "wifi signal full bars brain",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, wifi signal full bars brain, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 30,
@@ -316,9 +374,11 @@
       "text": "Signe numéro deux : tu détestes le small talk.",
       "image_prompt": "two stick figures talking awkward",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two stick figures talking awkward, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Two stick figures talking awkward. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "two stick figures talking awkward, doodle, black ink on white, isolated",
-      "image_query_en": "two stick figures talking awkward"
+      "image_query_en": "two stick figures talking awkward",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two stick figures talking awkward, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 31,
@@ -326,9 +386,11 @@
       "text": "Tu rentres dans une soirée.",
       "image_prompt": "party scene cocktail",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, party scene cocktail, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Party scene cocktail. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "party scene cocktail, doodle, black ink on white, isolated",
-      "image_query_en": "party scene cocktail"
+      "image_query_en": "party scene cocktail",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, party scene cocktail, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 32,
@@ -336,9 +398,11 @@
       "text": "\"Ça va ? Beau temps hein.\"",
       "image_prompt": "speech bubble cliché",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, speech bubble cliché, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Speech bubble cliché. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "speech bubble cliché, doodle, black ink on white, isolated",
-      "image_query_en": "speech bubble cliché"
+      "image_query_en": "speech bubble cliché",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, speech bubble cliché, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 33,
@@ -346,10 +410,12 @@
       "text": "Ton cerveau hurle intérieurement.",
       "image_prompt": "brain screaming silent",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain screaming silent, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Brain screaming silent. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "brain screaming silent, doodle, black ink on white, isolated",
       "image_query_en": "brain screaming silent",
-      "text_display": "Ton cerveau hurle **intérieurement**."
+      "text_display": "Ton cerveau hurle **intérieurement**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain screaming silent, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 34,
@@ -357,10 +423,12 @@
       "text": "Tu veux du vrai. Du fond. Du sens.",
       "image_prompt": "deep ocean iceberg below surface",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, deep ocean iceberg below surface, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Deep ocean iceberg below surface. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "deep ocean iceberg below surface, doodle, black ink on white, isolated",
       "image_query_en": "deep ocean iceberg below surface",
-      "text_display": "Tu veux du **vrai**. Du fond. Du sens."
+      "text_display": "Tu veux du **vrai**. Du fond. Du sens.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, deep ocean iceberg below surface, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 35,
@@ -368,9 +436,11 @@
       "text": "Philosophie. Psychologie. Pourquoi on est là.",
       "image_prompt": "philosophy book stack",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, philosophy book stack, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Philosophy book stack. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "philosophy book stack, doodle, black ink on white, isolated",
-      "image_query_en": "philosophy book stack"
+      "image_query_en": "philosophy book stack",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, philosophy book stack, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 36,
@@ -378,9 +448,11 @@
       "text": "Sauf qu'à 80% des gens — ça les épuise.",
       "image_prompt": "person tired draining battery",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person tired draining battery, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Person tired draining battery. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "person tired draining battery, doodle, black ink on white, isolated",
-      "image_query_en": "person tired draining battery"
+      "image_query_en": "person tired draining battery",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person tired draining battery, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 37,
@@ -388,10 +460,12 @@
       "text": "Tu te sens isolé même dans la foule.",
       "image_prompt": "single dot among many",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, single dot among many, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Single dot among many. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "single dot among many, doodle, black ink on white, isolated",
       "image_query_en": "single dot among many",
-      "text_display": "Tu te sens **isolé** même dans la foule."
+      "text_display": "Tu te sens **isolé** même dans la foule.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, single dot among many, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 38,
@@ -399,9 +473,11 @@
       "text": "C'est pas que t'es asocial.",
       "image_prompt": "stick figure waving",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure waving, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Stick figure waving. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "stick figure waving, doodle, black ink on white, isolated",
-      "image_query_en": "stick figure waving"
+      "image_query_en": "stick figure waving",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure waving, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 39,
@@ -409,10 +485,12 @@
       "text": "C'est ton cerveau qui a besoin de profondeur pour s'éveiller.",
       "image_prompt": "brain awakening lightbulb",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain awakening lightbulb, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Brain awakening lightbulb. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "brain awakening lightbulb, doodle, black ink on white, isolated",
       "image_query_en": "brain awakening lightbulb",
-      "text_display": "C'est ton cerveau qui **a besoin de profondeur** pour s'éveiller."
+      "text_display": "C'est ton cerveau qui **a besoin de profondeur** pour s'éveiller.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain awakening lightbulb, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 40,
@@ -420,9 +498,11 @@
       "text": "Les esprits brillants — ils ne brillent pas dans le bavardage.",
       "image_prompt": "lightbulb dim vs bright",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, lightbulb dim vs bright, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Lightbulb dim vs bright. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "lightbulb dim vs bright, doodle, black ink on white, isolated",
-      "image_query_en": "lightbulb dim vs bright"
+      "image_query_en": "lightbulb dim vs bright",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, lightbulb dim vs bright, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 41,
@@ -430,10 +510,12 @@
       "text": "Signe numéro trois : tu remarques tout.",
       "image_prompt": "eye observing details",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, eye observing details, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Eye observing details. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "eye observing details, doodle, black ink on white, isolated",
       "image_query_en": "eye observing details",
-      "text_display": "Signe numéro trois : tu remarques **tout**."
+      "text_display": "Signe numéro trois : tu remarques **tout**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, eye observing details, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 42,
@@ -441,9 +523,11 @@
       "text": "Un changement de ton dans une voix.",
       "image_prompt": "sound wave audio",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, sound wave audio, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Sound wave audio. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "sound wave audio, doodle, black ink on white, isolated",
-      "image_query_en": "sound wave audio"
+      "image_query_en": "sound wave audio",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, sound wave audio, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 43,
@@ -451,9 +535,11 @@
       "text": "Un micro-mouvement sur un visage.",
       "image_prompt": "face with subtle expression",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, face with subtle expression, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Face with subtle expression. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "face with subtle expression, doodle, black ink on white, isolated",
-      "image_query_en": "face with subtle expression"
+      "image_query_en": "face with subtle expression",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, face with subtle expression, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 44,
@@ -461,10 +547,12 @@
       "text": "Un pattern qui se répète trois fois.",
       "image_prompt": "three repeating pattern circles",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, three repeating pattern circles, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Three repeating pattern circles. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "three repeating pattern circles, doodle, black ink on white, isolated",
       "image_query_en": "three repeating pattern circles",
-      "text_display": "Un pattern qui se répète **trois fois**."
+      "text_display": "Un pattern qui se répète **trois fois**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, three repeating pattern circles, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 45,
@@ -472,9 +560,11 @@
       "text": "Les autres passent à côté.",
       "image_prompt": "stick figure walking past oblivious",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure walking past oblivious, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Stick figure walking past oblivious. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "stick figure walking past oblivious, doodle, black ink on white, isolated",
-      "image_query_en": "stick figure walking past oblivious"
+      "image_query_en": "stick figure walking past oblivious",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure walking past oblivious, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 46,
@@ -482,9 +572,11 @@
       "text": "Toi — tu vois tout en HD.",
       "image_prompt": "high definition screen icon",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, high definition screen icon, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. High definition screen icon. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "high definition screen icon, doodle, black ink on white, isolated",
-      "image_query_en": "high definition screen icon"
+      "image_query_en": "high definition screen icon",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, high definition screen icon, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 47,
@@ -492,10 +584,12 @@
       "text": "Les psys appellent ça la perception accrue.",
       "image_prompt": "magnifying glass on brain",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, magnifying glass on brain, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Magnifying glass on brain. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "magnifying glass on brain, doodle, black ink on white, isolated",
       "image_query_en": "magnifying glass on brain",
-      "text_display": "Les psys appellent ça **la perception accrue**."
+      "text_display": "Les psys appellent ça **la perception accrue**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, magnifying glass on brain, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 48,
@@ -503,9 +597,11 @@
       "text": "Ton cerveau capte plus de signaux par seconde.",
       "image_prompt": "radar signal scanner",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, radar signal scanner, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Radar signal scanner. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "radar signal scanner, doodle, black ink on white, isolated",
-      "image_query_en": "radar signal scanner"
+      "image_query_en": "radar signal scanner",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, radar signal scanner, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 49,
@@ -513,10 +609,12 @@
       "text": "Le revers ? Tu fatigues plus vite.",
       "image_prompt": "battery draining low",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, battery draining low, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Battery draining low. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "battery draining low, doodle, black ink on white, isolated",
       "image_query_en": "battery draining low",
-      "text_display": "Le revers ? **Tu fatigues** plus vite."
+      "text_display": "Le revers ? **Tu fatigues** plus vite.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, battery draining low, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 50,
@@ -524,9 +622,11 @@
       "text": "Parce que ton processeur — il tourne en plein régime non-stop.",
       "image_prompt": "computer processor CPU fan running",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, computer processor CPU fan running, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Computer processor CPU fan running. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "computer processor CPU fan running, doodle, black ink on white, isolated",
-      "image_query_en": "computer processor CPU fan running"
+      "image_query_en": "computer processor CPU fan running",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, computer processor CPU fan running, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 51,
@@ -534,9 +634,11 @@
       "text": "C'est le prix de la haute résolution mentale.",
       "image_prompt": "high resolution camera lens",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, high resolution camera lens, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. High resolution camera lens. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "high resolution camera lens, doodle, black ink on white, isolated",
-      "image_query_en": "high resolution camera lens"
+      "image_query_en": "high resolution camera lens",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, high resolution camera lens, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 52,
@@ -544,9 +646,11 @@
       "text": "Signe numéro quatre : tu te mets une pression énorme.",
       "image_prompt": "stick figure with weight on shoulders",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure with weight on shoulders, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Stick figure with weight on shoulders. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "stick figure with weight on shoulders, doodle, black ink on white, isolated",
-      "image_query_en": "stick figure with weight on shoulders"
+      "image_query_en": "stick figure with weight on shoulders",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure with weight on shoulders, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 53,
@@ -554,10 +658,12 @@
       "text": "Tout le monde attend de toi que tu sois parfait.",
       "image_prompt": "spotlight on stage",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, spotlight on stage, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Spotlight on stage. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "spotlight on stage, doodle, black ink on white, isolated",
       "image_query_en": "spotlight on stage",
-      "text_display": "Tout le monde attend de toi que tu sois **parfait**."
+      "text_display": "Tout le monde attend de toi que tu sois **parfait**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, spotlight on stage, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 54,
@@ -565,9 +671,11 @@
       "text": "Une erreur — \"ah je pensais que t'étais malin pourtant\".",
       "image_prompt": "speech bubble disappointed",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, speech bubble disappointed, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Speech bubble disappointed. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "speech bubble disappointed, doodle, black ink on white, isolated",
-      "image_query_en": "speech bubble disappointed"
+      "image_query_en": "speech bubble disappointed",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, speech bubble disappointed, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 55,
@@ -575,9 +683,11 @@
       "text": "Tu t'en veux pendant des jours.",
       "image_prompt": "calendar with X marks days",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, calendar with X marks days, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Calendar with X marks days. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "calendar with X marks days, doodle, black ink on white, isolated",
-      "image_query_en": "calendar with X marks days"
+      "image_query_en": "calendar with X marks days",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, calendar with X marks days, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 56,
@@ -585,10 +695,12 @@
       "text": "Les psys appellent ça le syndrome de l'imposteur.",
       "image_prompt": "mask hiding face",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, mask hiding face, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Mask hiding face. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "mask hiding face, doodle, black ink on white, isolated",
       "image_query_en": "mask hiding face",
-      "text_display": "Les psys appellent ça **le syndrome de l'imposteur**."
+      "text_display": "Les psys appellent ça **le syndrome de l'imposteur**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, mask hiding face, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 57,
@@ -596,10 +708,12 @@
       "text": "Cerveau intelligent — niveau de doute proportionnel.",
       "image_prompt": "scale with brain on one side question mark on other",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, scale with brain on one side question mark on other, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Scale with brain on one side question mark on other. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "scale with brain on one side question mark on other, doodle, black ink on white, isolated",
       "image_query_en": "scale with brain on one side question mark on other",
-      "text_display": "Cerveau intelligent — niveau de doute **proportionnel**."
+      "text_display": "Cerveau intelligent — niveau de doute **proportionnel**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, scale with brain on one side question mark on other, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 58,
@@ -607,10 +721,12 @@
       "text": "Plus tu sais — plus tu sais ce que tu sais pas.",
       "image_prompt": "concentric circles knowledge expanding",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, concentric circles knowledge expanding, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Concentric circles knowledge expanding. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "concentric circles knowledge expanding, doodle, black ink on white, isolated",
       "image_query_en": "concentric circles knowledge expanding",
-      "text_display": "Plus tu sais — plus tu sais ce que tu **sais pas**."
+      "text_display": "Plus tu sais — plus tu sais ce que tu **sais pas**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, concentric circles knowledge expanding, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 59,
@@ -618,9 +734,11 @@
       "text": "C'est le paradoxe de Socrate.",
       "image_prompt": "philosopher bust thinking pose",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, philosopher bust thinking pose, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Philosopher bust thinking pose. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "philosopher bust thinking pose, doodle, black ink on white, isolated",
-      "image_query_en": "philosopher bust thinking pose"
+      "image_query_en": "philosopher bust thinking pose",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, philosopher bust thinking pose, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 60,
@@ -628,10 +746,12 @@
       "text": "Les esprits moins formés sont sûrs d'eux. Les esprits aiguisés doutent.",
       "image_prompt": "two stick figures one confident one thoughtful",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two stick figures one confident one thoughtful, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Two stick figures one confident one thoughtful. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "two stick figures one confident one thoughtful, doodle, black ink on white, isolated",
       "image_query_en": "two stick figures one confident one thoughtful",
-      "text_display": "Les esprits moins formés sont sûrs d'eux. Les esprits aiguisés doutent."
+      "text_display": "Les esprits moins formés sont sûrs d'eux. Les esprits aiguisés doutent.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two stick figures one confident one thoughtful, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 61,
@@ -639,10 +759,12 @@
       "text": "Si t'as peur de pas être à la hauteur — c'est souvent que t'y es déjà arrivé.",
       "image_prompt": "person climbing ladder looking up",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person climbing ladder looking up, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Person climbing ladder looking up. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "person climbing ladder looking up, doodle, black ink on white, isolated",
       "image_query_en": "person climbing ladder looking up",
-      "text_display": "Si t'as peur de pas être à la hauteur — c'est souvent que t'y es déjà arrivé."
+      "text_display": "Si t'as peur de pas être à la hauteur — c'est souvent que t'y es déjà arrivé.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person climbing ladder looking up, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 62,
@@ -650,10 +772,12 @@
       "text": "Le doute, c'est ta jauge de qualité.",
       "image_prompt": "quality gauge meter",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, quality gauge meter, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Quality gauge meter. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "quality gauge meter, doodle, black ink on white, isolated",
       "image_query_en": "quality gauge meter",
-      "text_display": "Le doute, c'est **ta jauge de qualité**."
+      "text_display": "Le doute, c'est **ta jauge de qualité**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, quality gauge meter, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 63,
@@ -661,9 +785,11 @@
       "text": "Signe numéro cinq : tu t'ennuies vite.",
       "image_prompt": "yawning stick figure",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, yawning stick figure, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Yawning stick figure. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "yawning stick figure, doodle, black ink on white, isolated",
-      "image_query_en": "yawning stick figure"
+      "image_query_en": "yawning stick figure",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, yawning stick figure, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 64,
@@ -671,9 +797,11 @@
       "text": "Routine. Tâches répétitives. Réunions sans fin.",
       "image_prompt": "clock with hands stuck calendar",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, clock with hands stuck calendar, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Clock with hands stuck calendar. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "clock with hands stuck calendar, doodle, black ink on white, isolated",
-      "image_query_en": "clock with hands stuck calendar"
+      "image_query_en": "clock with hands stuck calendar",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, clock with hands stuck calendar, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 65,
@@ -681,10 +809,12 @@
       "text": "Ton cerveau décroche au bout de 5 minutes.",
       "image_prompt": "broken chain unplugged",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, broken chain unplugged, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Broken chain unplugged. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "broken chain unplugged, doodle, black ink on white, isolated",
       "image_query_en": "broken chain unplugged",
-      "text_display": "Ton cerveau **décroche** au bout de 5 minutes."
+      "text_display": "Ton cerveau **décroche** au bout de 5 minutes.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, broken chain unplugged, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 66,
@@ -692,9 +822,11 @@
       "text": "On t'a dit que t'étais paresseux.",
       "image_prompt": "lazy emoji stick figure on couch",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, lazy emoji stick figure on couch, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Lazy emoji stick figure on couch. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "lazy emoji stick figure on couch, doodle, black ink on white, isolated",
-      "image_query_en": "lazy emoji stick figure on couch"
+      "image_query_en": "lazy emoji stick figure on couch",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, lazy emoji stick figure on couch, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 67,
@@ -702,10 +834,12 @@
       "text": "Faux.",
       "image_prompt": "X mark crossing out",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, X mark crossing out, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. X mark crossing out. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "X mark crossing out, doodle, black ink on white, isolated",
       "image_query_en": "X mark crossing out",
-      "text_display": "**Faux.**"
+      "text_display": "**Faux.**",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, X mark crossing out, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 68,
@@ -713,9 +847,11 @@
       "text": "Ton cerveau cherche de la complexité.",
       "image_prompt": "complex maze puzzle",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, complex maze puzzle, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Complex maze puzzle. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "complex maze puzzle, doodle, black ink on white, isolated",
-      "image_query_en": "complex maze puzzle"
+      "image_query_en": "complex maze puzzle",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, complex maze puzzle, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 69,
@@ -723,10 +859,12 @@
       "text": "Sans stimulation — il se met en veille.",
       "image_prompt": "computer sleep mode moon icon",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, computer sleep mode moon icon, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Computer sleep mode moon icon. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "computer sleep mode moon icon, doodle, black ink on white, isolated",
       "image_query_en": "computer sleep mode moon icon",
-      "text_display": "Sans stimulation — il **se met en veille**."
+      "text_display": "Sans stimulation — il **se met en veille**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, computer sleep mode moon icon, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 70,
@@ -734,9 +872,11 @@
       "text": "Un cerveau moyen tourne en ralenti naturellement.",
       "image_prompt": "low gear shift",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, low gear shift, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Low gear shift. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "low gear shift, doodle, black ink on white, isolated",
-      "image_query_en": "low gear shift"
+      "image_query_en": "low gear shift",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, low gear shift, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 71,
@@ -744,10 +884,12 @@
       "text": "Le tien a besoin de 5e vitesse pour rester éveillé.",
       "image_prompt": "speedometer needle high",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, speedometer needle high, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Speedometer needle high. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "speedometer needle high, doodle, black ink on white, isolated",
       "image_query_en": "speedometer needle high",
-      "text_display": "Le tien a besoin de **5e vitesse** pour rester éveillé."
+      "text_display": "Le tien a besoin de **5e vitesse** pour rester éveillé.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, speedometer needle high, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 72,
@@ -755,10 +897,12 @@
       "text": "Quand tu procrastines — c'est souvent que la tâche est trop simple.",
       "image_prompt": "boring document paper",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, boring document paper, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Boring document paper. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "boring document paper, doodle, black ink on white, isolated",
       "image_query_en": "boring document paper",
-      "text_display": "Quand tu procrastines — c'est souvent que la tâche est **trop simple**."
+      "text_display": "Quand tu procrastines — c'est souvent que la tâche est **trop simple**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, boring document paper, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 73,
@@ -766,10 +910,12 @@
       "text": "Pas parce que t'es nul. Parce que ton cerveau a faim.",
       "image_prompt": "brain with knife and fork dinner",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with knife and fork dinner, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Brain with knife and fork dinner. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "brain with knife and fork dinner, doodle, black ink on white, isolated",
       "image_query_en": "brain with knife and fork dinner",
-      "text_display": "Pas parce que t'es nul. Parce que ton cerveau **a faim**."
+      "text_display": "Pas parce que t'es nul. Parce que ton cerveau **a faim**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with knife and fork dinner, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 74,
@@ -777,9 +923,11 @@
       "text": "Signe numéro six : t'es perfectionniste.",
       "image_prompt": "perfectly aligned objects ruler measuring",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, perfectly aligned objects ruler measuring, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Perfectly aligned objects ruler measuring. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "perfectly aligned objects ruler measuring, doodle, black ink on white, isolated",
-      "image_query_en": "perfectly aligned objects ruler measuring"
+      "image_query_en": "perfectly aligned objects ruler measuring",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, perfectly aligned objects ruler measuring, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 75,
@@ -787,10 +935,12 @@
       "text": "Tu refais la même phrase dix fois.",
       "image_prompt": "pencil eraser scribbling out text",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, pencil eraser scribbling out text, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Pencil eraser scribbling out text. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "pencil eraser scribbling out text, doodle, black ink on white, isolated",
       "image_query_en": "pencil eraser scribbling out text",
-      "text_display": "Tu refais la même phrase **dix fois**."
+      "text_display": "Tu refais la même phrase **dix fois**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, pencil eraser scribbling out text, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 76,
@@ -798,9 +948,11 @@
       "text": "Tu vois tous les détails que personne ne verra.",
       "image_prompt": "zoomed in pixels magnified",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, zoomed in pixels magnified, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Zoomed in pixels magnified. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "zoomed in pixels magnified, doodle, black ink on white, isolated",
-      "image_query_en": "zoomed in pixels magnified"
+      "image_query_en": "zoomed in pixels magnified",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, zoomed in pixels magnified, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 77,
@@ -808,10 +960,12 @@
       "text": "Tu refuses de rendre tant que c'est pas parfait.",
       "image_prompt": "envelope sealed wax stamp",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, envelope sealed wax stamp, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Envelope sealed wax stamp. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "envelope sealed wax stamp, doodle, black ink on white, isolated",
       "image_query_en": "envelope sealed wax stamp",
-      "text_display": "Tu refuses de rendre tant que c'est pas **parfait**."
+      "text_display": "Tu refuses de rendre tant que c'est pas **parfait**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, envelope sealed wax stamp, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 78,
@@ -819,10 +973,12 @@
       "text": "C'est ça qu'on appelle les standards élevés.",
       "image_prompt": "high bar jumping athlete",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, high bar jumping athlete, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. High bar jumping athlete. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "high bar jumping athlete, doodle, black ink on white, isolated",
       "image_query_en": "high bar jumping athlete",
-      "text_display": "C'est ça qu'on appelle **les standards élevés**."
+      "text_display": "C'est ça qu'on appelle **les standards élevés**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, high bar jumping athlete, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 79,
@@ -830,9 +986,11 @@
       "text": "Cerveau ordinaire : ok, ça passe.",
       "image_prompt": "thumbs up casual stick figure",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, thumbs up casual stick figure, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Thumbs up casual stick figure. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "thumbs up casual stick figure, doodle, black ink on white, isolated",
-      "image_query_en": "thumbs up casual stick figure"
+      "image_query_en": "thumbs up casual stick figure",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, thumbs up casual stick figure, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 80,
@@ -840,10 +998,12 @@
       "text": "Ton cerveau dit non. Ça peut être dix pour cent meilleur.",
       "image_prompt": "graph going up arrow",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, graph going up arrow, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Graph going up arrow. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "graph going up arrow, doodle, black ink on white, isolated",
       "image_query_en": "graph going up arrow",
-      "text_display": "Ton cerveau dit non. Ça peut être **dix pour cent meilleur**."
+      "text_display": "Ton cerveau dit non. Ça peut être **dix pour cent meilleur**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, graph going up arrow, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 81,
@@ -851,9 +1011,11 @@
       "text": "Le piège : ça mène à l'épuisement.",
       "image_prompt": "battery empty low",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, battery empty low, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Battery empty low. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "battery empty low, doodle, black ink on white, isolated",
-      "image_query_en": "battery empty low"
+      "image_query_en": "battery empty low",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, battery empty low, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 82,
@@ -861,10 +1023,12 @@
       "text": "Mais c'est aussi pour ça que tu produis du travail rare.",
       "image_prompt": "trophy gold medal",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, trophy gold medal, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Trophy gold medal. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "trophy gold medal, doodle, black ink on white, isolated",
       "image_query_en": "trophy gold medal",
-      "text_display": "Mais c'est aussi pour ça que **tu produis du travail rare**."
+      "text_display": "Mais c'est aussi pour ça que **tu produis du travail rare**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, trophy gold medal, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 83,
@@ -872,9 +1036,11 @@
       "text": "Les meilleurs sont jamais satisfaits.",
       "image_prompt": "olympic medal podium gold",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, olympic medal podium gold, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Olympic medal podium gold. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "olympic medal podium gold, doodle, black ink on white, isolated",
-      "image_query_en": "olympic medal podium gold"
+      "image_query_en": "olympic medal podium gold",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, olympic medal podium gold, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 84,
@@ -882,10 +1048,12 @@
       "text": "Ton perfectionnisme c'est ton moteur.",
       "image_prompt": "rocket engine flame",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, rocket engine flame, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Rocket engine flame. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "rocket engine flame, doodle, black ink on white, isolated",
       "image_query_en": "rocket engine flame",
-      "text_display": "Ton perfectionnisme c'est **ton moteur**."
+      "text_display": "Ton perfectionnisme c'est **ton moteur**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, rocket engine flame, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 85,
@@ -893,10 +1061,12 @@
       "text": "Signe numéro sept : tu remets tout en question.",
       "image_prompt": "stick figure with finger raised question",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure with finger raised question, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Stick figure with finger raised question. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "stick figure with finger raised question, doodle, black ink on white, isolated",
       "image_query_en": "stick figure with finger raised question",
-      "text_display": "Signe numéro sept : tu remets **tout** en question."
+      "text_display": "Signe numéro sept : tu remets **tout** en question.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure with finger raised question, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 86,
@@ -904,9 +1074,11 @@
       "text": "On te dit \"c'est comme ça\". Tu réponds \"pourquoi ?\"",
       "image_prompt": "two speech bubbles arguing",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two speech bubbles arguing, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Two speech bubbles arguing. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "two speech bubbles arguing, doodle, black ink on white, isolated",
-      "image_query_en": "two speech bubbles arguing"
+      "image_query_en": "two speech bubbles arguing",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two speech bubbles arguing, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 87,
@@ -914,10 +1086,12 @@
       "text": "On te donne une règle. Tu cherches l'exception.",
       "image_prompt": "ruler with crack break",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, ruler with crack break, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Ruler with crack break. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "ruler with crack break, doodle, black ink on white, isolated",
       "image_query_en": "ruler with crack break",
-      "text_display": "On te donne une règle. Tu cherches **l'exception**."
+      "text_display": "On te donne une règle. Tu cherches **l'exception**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, ruler with crack break, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 88,
@@ -925,9 +1099,11 @@
       "text": "Tradition, autorité, conformisme — t'achètes rien sans vérifier.",
       "image_prompt": "magnifying glass on contract document",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, magnifying glass on contract document, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Magnifying glass on contract document. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "magnifying glass on contract document, doodle, black ink on white, isolated",
-      "image_query_en": "magnifying glass on contract document"
+      "image_query_en": "magnifying glass on contract document",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, magnifying glass on contract document, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 89,
@@ -935,10 +1111,12 @@
       "text": "Les psys appellent ça la pensée critique.",
       "image_prompt": "brain with checkmark verification",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with checkmark verification, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Brain with checkmark verification. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "brain with checkmark verification, doodle, black ink on white, isolated",
       "image_query_en": "brain with checkmark verification",
-      "text_display": "Les psys appellent ça **la pensée critique**."
+      "text_display": "Les psys appellent ça **la pensée critique**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with checkmark verification, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 90,
@@ -946,10 +1124,12 @@
       "text": "C'est le moteur de toute innovation.",
       "image_prompt": "lightbulb invention idea",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, lightbulb invention idea, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Lightbulb invention idea. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "lightbulb invention idea, doodle, black ink on white, isolated",
       "image_query_en": "lightbulb invention idea",
-      "text_display": "C'est le **moteur de toute innovation**."
+      "text_display": "C'est le **moteur de toute innovation**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, lightbulb invention idea, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 91,
@@ -957,10 +1137,12 @@
       "text": "Steve Jobs. Marie Curie. Einstein. Tous des questionneurs.",
       "image_prompt": "three famous portrait silhouettes",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, three famous portrait silhouettes, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Three famous portrait silhouettes. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "three famous portrait silhouettes, doodle, black ink on white, isolated",
       "image_query_en": "three famous portrait silhouettes",
-      "text_display": "Steve Jobs. Marie Curie. Einstein. **Tous des questionneurs**."
+      "text_display": "Steve Jobs. Marie Curie. Einstein. **Tous des questionneurs**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, three famous portrait silhouettes, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 92,
@@ -968,9 +1150,11 @@
       "text": "Le revers ? Tu fatigues les gens qui veulent juste obéir.",
       "image_prompt": "stick figure with hands on ears blocking",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure with hands on ears blocking, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Stick figure with hands on ears blocking. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "stick figure with hands on ears blocking, doodle, black ink on white, isolated",
-      "image_query_en": "stick figure with hands on ears blocking"
+      "image_query_en": "stick figure with hands on ears blocking",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure with hands on ears blocking, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 93,
@@ -978,9 +1162,11 @@
       "text": "Mais sans toi — rien n'avance.",
       "image_prompt": "stalled gear stuck",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stalled gear stuck, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Stalled gear stuck. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "stalled gear stuck, doodle, black ink on white, isolated",
-      "image_query_en": "stalled gear stuck"
+      "image_query_en": "stalled gear stuck",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stalled gear stuck, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 94,
@@ -988,10 +1174,12 @@
       "text": "Si tu doutes des certitudes — c'est que ton cerveau cherche plus haut.",
       "image_prompt": "ladder going up to clouds",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, ladder going up to clouds, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Ladder going up to clouds. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "ladder going up to clouds, doodle, black ink on white, isolated",
       "image_query_en": "ladder going up to clouds",
-      "text_display": "Si tu **doutes des certitudes** — c'est que ton cerveau cherche **plus haut**."
+      "text_display": "Si tu **doutes des certitudes** — c'est que ton cerveau cherche **plus haut**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, ladder going up to clouds, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 95,
@@ -999,9 +1187,11 @@
       "text": "La curiosité — c'est l'intelligence en action.",
       "image_prompt": "explorer with telescope",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, explorer with telescope, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Explorer with telescope. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "explorer with telescope, doodle, black ink on white, isolated",
-      "image_query_en": "explorer with telescope"
+      "image_query_en": "explorer with telescope",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, explorer with telescope, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 96,
@@ -1009,10 +1199,12 @@
       "text": "Signe numéro huit : t'es une éponge émotionnelle.",
       "image_prompt": "sponge soaking up water emotions",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, sponge soaking up water emotions, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Sponge soaking up water emotions. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "sponge soaking up water emotions, doodle, black ink on white, isolated",
       "image_query_en": "sponge soaking up water emotions",
-      "text_display": "Signe numéro huit : t'es une **éponge émotionnelle**."
+      "text_display": "Signe numéro huit : t'es une **éponge émotionnelle**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, sponge soaking up water emotions, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 97,
@@ -1020,10 +1212,12 @@
       "text": "Quelqu'un entre dans la pièce stressé — tu le sens.",
       "image_prompt": "stick figure with stress lines",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure with stress lines, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Stick figure with stress lines. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "stick figure with stress lines, doodle, black ink on white, isolated",
       "image_query_en": "stick figure with stress lines",
-      "text_display": "Quelqu'un entre dans la pièce **stressé** — tu le sens."
+      "text_display": "Quelqu'un entre dans la pièce **stressé** — tu le sens.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, stick figure with stress lines, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 98,
@@ -1031,10 +1225,12 @@
       "text": "Un ami est triste — tu le ressens dans ton corps.",
       "image_prompt": "two stick figures one sad one absorbing",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two stick figures one sad one absorbing, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Two stick figures one sad one absorbing. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "two stick figures one sad one absorbing, doodle, black ink on white, isolated",
       "image_query_en": "two stick figures one sad one absorbing",
-      "text_display": "Un ami est triste — tu le ressens **dans ton corps**."
+      "text_display": "Un ami est triste — tu le ressens **dans ton corps**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two stick figures one sad one absorbing, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 99,
@@ -1042,10 +1238,12 @@
       "text": "Tu portes les émotions des autres comme les tiennes.",
       "image_prompt": "person carrying heavy backpack emotions",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person carrying heavy backpack emotions, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Person carrying heavy backpack emotions. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "person carrying heavy backpack emotions, doodle, black ink on white, isolated",
       "image_query_en": "person carrying heavy backpack emotions",
-      "text_display": "Tu portes les émotions des autres comme **les tiennes**."
+      "text_display": "Tu portes les émotions des autres comme **les tiennes**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person carrying heavy backpack emotions, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 100,
@@ -1053,10 +1251,12 @@
       "text": "Les psys appellent ça la contagion émotionnelle.",
       "image_prompt": "two faces mirroring each other",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two faces mirroring each other, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Two faces mirroring each other. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "two faces mirroring each other, doodle, black ink on white, isolated",
       "image_query_en": "two faces mirroring each other",
-      "text_display": "Les psys appellent ça **la contagion émotionnelle**."
+      "text_display": "Les psys appellent ça **la contagion émotionnelle**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two faces mirroring each other, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 101,
@@ -1064,9 +1264,11 @@
       "text": "C'est lié aux neurones miroirs.",
       "image_prompt": "brain with mirror reflection neuron",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with mirror reflection neuron, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Brain with mirror reflection neuron. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "brain with mirror reflection neuron, doodle, black ink on white, isolated",
-      "image_query_en": "brain with mirror reflection neuron"
+      "image_query_en": "brain with mirror reflection neuron",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with mirror reflection neuron, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 102,
@@ -1074,10 +1276,12 @@
       "text": "Plus tu es intelligent — plus ils sont actifs.",
       "image_prompt": "neurons firing connections active",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, neurons firing connections active, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Neurons firing connections active. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "neurons firing connections active, doodle, black ink on white, isolated",
       "image_query_en": "neurons firing connections active",
-      "text_display": "Plus tu es intelligent — plus ils sont **actifs**."
+      "text_display": "Plus tu es intelligent — plus ils sont **actifs**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, neurons firing connections active, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 103,
@@ -1085,10 +1289,12 @@
       "text": "Empathie et intelligence : même circuit cérébral.",
       "image_prompt": "two brain regions connected lines",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two brain regions connected lines, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Two brain regions connected lines. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "two brain regions connected lines, doodle, black ink on white, isolated",
       "image_query_en": "two brain regions connected lines",
-      "text_display": "Empathie et intelligence : **même circuit cérébral**."
+      "text_display": "Empathie et intelligence : **même circuit cérébral**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two brain regions connected lines, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 104,
@@ -1096,9 +1302,11 @@
       "text": "Le revers ? Tu absorbes la négativité.",
       "image_prompt": "dark cloud over head",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, dark cloud over head, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Dark cloud over head. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "dark cloud over head, doodle, black ink on white, isolated",
-      "image_query_en": "dark cloud over head"
+      "image_query_en": "dark cloud over head",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, dark cloud over head, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 105,
@@ -1106,10 +1314,12 @@
       "text": "La clé : filtre. Pas mur.",
       "image_prompt": "filter funnel filtering",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, filter funnel filtering, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Filter funnel filtering. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "filter funnel filtering, doodle, black ink on white, isolated",
       "image_query_en": "filter funnel filtering",
-      "text_display": "La clé : **filtre. Pas mur**."
+      "text_display": "La clé : **filtre. Pas mur**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, filter funnel filtering, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 106,
@@ -1117,10 +1327,12 @@
       "text": "Comprendre les autres sans te noyer dedans — c'est ton super-pouvoir.",
       "image_prompt": "superhero cape standing tall",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, superhero cape standing tall, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Superhero cape standing tall. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "superhero cape standing tall, doodle, black ink on white, isolated",
       "image_query_en": "superhero cape standing tall",
-      "text_display": "Comprendre les autres sans **te noyer dedans** — c'est ton super-pouvoir."
+      "text_display": "Comprendre les autres sans **te noyer dedans** — c'est ton super-pouvoir.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, superhero cape standing tall, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 107,
@@ -1128,9 +1340,11 @@
       "text": "On récap.",
       "image_prompt": "checklist clipboard",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, checklist clipboard, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Checklist clipboard. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "checklist clipboard, doodle, black ink on white, isolated",
-      "image_query_en": "checklist clipboard"
+      "image_query_en": "checklist clipboard",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, checklist clipboard, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 108,
@@ -1138,10 +1352,12 @@
       "text": "8 signes que ton cerveau sur-fonctionne.",
       "image_prompt": "brain with 8 stars around",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with 8 stars around, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Brain with 8 stars around. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "brain with 8 stars around, doodle, black ink on white, isolated",
       "image_query_en": "brain with 8 stars around",
-      "text_display": "8 signes que ton cerveau **sur-fonctionne**."
+      "text_display": "8 signes que ton cerveau **sur-fonctionne**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, brain with 8 stars around, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 109,
@@ -1149,9 +1365,11 @@
       "text": "Sur-analyse. Small talk insupportable. Perception accrue.",
       "image_prompt": "three icons brain conversation eye",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, three icons brain conversation eye, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Three icons brain conversation eye. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "three icons brain conversation eye, doodle, black ink on white, isolated",
-      "image_query_en": "three icons brain conversation eye"
+      "image_query_en": "three icons brain conversation eye",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, three icons brain conversation eye, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 110,
@@ -1159,9 +1377,11 @@
       "text": "Pression. Ennui. Perfectionnisme. Questionnement.",
       "image_prompt": "four icons weight yawn ruler question",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, four icons weight yawn ruler question, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Four icons weight yawn ruler question. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "four icons weight yawn ruler question, doodle, black ink on white, isolated",
-      "image_query_en": "four icons weight yawn ruler question"
+      "image_query_en": "four icons weight yawn ruler question",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, four icons weight yawn ruler question, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 111,
@@ -1169,9 +1389,11 @@
       "text": "Et empathie en mode éponge.",
       "image_prompt": "sponge icon emotional",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, sponge icon emotional, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Sponge icon emotional. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "sponge icon emotional, doodle, black ink on white, isolated",
-      "image_query_en": "sponge icon emotional"
+      "image_query_en": "sponge icon emotional",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, sponge icon emotional, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 112,
@@ -1179,10 +1401,12 @@
       "text": "Tu en reconnais combien ?",
       "image_prompt": "number counter ticker",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, number counter ticker, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Number counter ticker. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "number counter ticker, doodle, black ink on white, isolated",
       "image_query_en": "number counter ticker",
-      "text_display": "Tu en reconnais **combien** ?"
+      "text_display": "Tu en reconnais **combien** ?",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, number counter ticker, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 113,
@@ -1190,10 +1414,12 @@
       "text": "Si t'as reconnu plus de 5 signes — ton cerveau fait partie d'une minorité brillante.",
       "image_prompt": "podium top 10 percent",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, podium top 10 percent, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Podium top 10 percent. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "podium top 10 percent, doodle, black ink on white, isolated",
       "image_query_en": "podium top 10 percent",
-      "text_display": "Si t'as reconnu plus de 5 signes — ton cerveau fait partie d'une minorité brillante."
+      "text_display": "Si t'as reconnu plus de 5 signes — ton cerveau fait partie d'une minorité brillante.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, podium top 10 percent, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 114,
@@ -1201,9 +1427,11 @@
       "text": "Dis-moi en commentaire : ton signe le plus fort ?",
       "image_prompt": "comment bubble speech",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, comment bubble speech, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Comment bubble speech. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "comment bubble speech, doodle, black ink on white, isolated",
-      "image_query_en": "comment bubble speech"
+      "image_query_en": "comment bubble speech",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, comment bubble speech, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 115,
@@ -1211,10 +1439,12 @@
       "text": "Et abonne-toi — on hack ton cerveau chaque mardi.",
       "image_prompt": "subscribe bell notification",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, subscribe bell notification, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Subscribe bell notification. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "subscribe bell notification, doodle, black ink on white, isolated",
       "image_query_en": "subscribe bell notification",
-      "text_display": "Et abonne-toi — on hack ton cerveau **chaque mardi**."
+      "text_display": "Et abonne-toi — on hack ton cerveau **chaque mardi**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, subscribe bell notification, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     },
     {
       "id": 116,
@@ -1222,10 +1452,12 @@
       "text": "Prochaine vidéo : pourquoi les gens intelligents dorment moins bien.",
       "image_prompt": "moon and stars sleep teaser",
       "duration_est": 2.5,
-      "klein_prompt": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, moon and stars sleep teaser, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt": "Simple flat illustration, white background. Moon and stars sleep teaser. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "moon and stars sleep teaser, doodle, black ink on white, isolated",
       "image_query_en": "moon and stars sleep teaser",
-      "text_display": "Prochaine vidéo : pourquoi les gens intelligents **dorment moins bien**."
+      "text_display": "Prochaine vidéo : pourquoi les gens intelligents **dorment moins bien**.",
+      "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, moon and stars sleep teaser, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
+      "klein_prompt_version": "v04_simple_2026-05-28"
     }
   ]
 }

@@ -1,0 +1,130 @@
+{
+  "01_power_pose.png": {
+    "file": "01_power_pose.png",
+    "model": "flux2_dev_fp8mixed.safetensors",
+    "positive": "Simple flat illustration, white background. A confident person standing tall with hands on hips in a power pose, chest out, big smile. Orange (#FF6A00) glow radiating from their body. Minimalist clean doodle style, thick outlines, no text.",
+    "seed": 900,
+    "steps": 18,
+    "cfg": 4.5,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "actual_size": [
+      1024,
+      1024
+    ],
+    "width": 1024,
+    "height": 1024
+  },
+  "02_crown_head.png": {
+    "file": "02_crown_head.png",
+    "model": "flux2_dev_fp8mixed.safetensors",
+    "positive": "Simple flat illustration, white background. A smiling person with an orange (#FF6A00) crown floating above their head, arms crossed confidently. Warm orange glow around them. Minimalist clean doodle style, thick outlines, no text.",
+    "seed": 900,
+    "steps": 18,
+    "cfg": 4.5,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "actual_size": [
+      1024,
+      1024
+    ],
+    "width": 1024,
+    "height": 1024
+  },
+  "03_mirror_thumbsup.png": {
+    "file": "03_mirror_thumbsup.png",
+    "model": "flux2_dev_fp8mixed.safetensors",
+    "positive": "Simple flat illustration, white background. A person looking at their reflection in a mirror and giving themselves a thumbs up. The reflection has an orange (#FF6A00) glow. Minimalist clean doodle style, thick outlines, no text.",
+    "seed": 900,
+    "steps": 18,
+    "cfg": 4.5,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "actual_size": [
+      1024,
+      1024
+    ],
+    "width": 1024,
+    "height": 1024
+  },
+  "04_shield_chest.png": {
+    "file": "04_shield_chest.png",
+    "model": "flux2_dev_fp8mixed.safetensors",
+    "positive": "Simple flat illustration, white background. A person holding an orange (#FF6A00) shield in front of their chest, standing strong and confident. Orange energy radiating. Minimalist clean doodle style, thick outlines, no text.",
+    "seed": 900,
+    "steps": 18,
+    "cfg": 4.5,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "actual_size": [
+      1024,
+      1024
+    ],
+    "width": 1024,
+    "height": 1024
+  },
+  "05_stage_spotlight.png": {
+    "file": "05_stage_spotlight.png",
+    "model": "flux2_dev_fp8mixed.safetensors",
+    "positive": "Simple flat illustration, white background. A confident person standing on a stage under an orange (#FF6A00) spotlight, arms open wide embracing the light. Minimalist clean doodle style, thick outlines, no text.",
+    "seed": 900,
+    "steps": 18,
+    "cfg": 4.5,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "actual_size": [
+      1024,
+      1024
+    ],
+    "width": 1024,
+    "height": 1024
+  },
+  "06_fist_pump.png": {
+    "file": "06_fist_pump.png",
+    "model": "flux2_dev_fp8mixed.safetensors",
+    "positive": "Simple flat illustration, white background. A person doing a triumphant fist pump with orange (#FF6A00) energy sparks flying from their raised fist. Big confident smile. Minimalist clean doodle style, thick outlines, no text.",
+    "seed": 900,
+    "steps": 18,
+    "cfg": 4.5,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "actual_size": [
+      1024,
+      1024
+    ],
+    "width": 1024,
+    "height": 1024
+  },
+  "07_mountain_top.png": {
+    "file": "07_mountain_top.png",
+    "model": "flux2_dev_fp8mixed.safetensors",
+    "positive": "Simple flat illustration, white background. A person standing confidently on top of a mountain peak with orange (#FF6A00) sunrise behind them, arms raised in victory. Minimalist clean doodle style, thick outlines, no text.",
+    "seed": 900,
+    "steps": 18,
+    "cfg": 4.5,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "actual_size": [
+      1024,
+      1024
+    ],
+    "width": 1024,
+    "height": 1024
+  },
+  "08_lion_shadow.png": {
+    "file": "08_lion_shadow.png",
+    "model": "flux2_dev_fp8mixed.safetensors",
+    "positive": "Simple flat illustration, white background. A person standing tall casting a large lion shadow behind them in orange (#FF6A00). Confidence metaphor. Minimalist clean doodle style, thick outlines, no text.",
+    "seed": 900,
+    "steps": 18,
+    "cfg": 4.5,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "actual_size": [
+      1024,
+      1024
+    ],
+    "width": 1024,
+    "height": 1024
+  }
+}
