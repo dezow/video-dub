@@ -54,10 +54,11 @@ FIRST_ITEM_BODY_BONUS = 14  # body size bonus on item 1 (v8: +2)
 FIRST_ITEM_BODY_DROP = 8    # extra Y drop on item 1 body
 OTHER_ITEM_HEAD_BONUS = 6   # head size bonus on items 2-3-4 (v8: +2)
 OTHER_ITEM_BODY_BONUS = 6   # body size bonus on items 2-3-4 (v8: +2)
-MARKER_NUM_OTHER_BONUS = 6  # marker number bonus on items 2-3-4 (v10: +2 cumulative)
-MARKER_NUM_FIRST_BONUS = 8  # marker number bonus on item 1 (v10: +4 cumulative)
-TITLE_SEP_WIDTH = 4         # trait separator thickness (v10: back to 4, length doubled instead)
-TITLE_SEP_LENGTH = 360      # trait separator length (v10: 180 → 360, 2× longer)
+MARKER_NUM_OTHER_BONUS = 8   # marker number bonus on items 2-3-4 (v12: +2 cumul)
+MARKER_NUM_FIRST_BONUS = 11  # marker number bonus on item 1 (v12: +3 cumul)
+TITLE_SEP_WIDTH = 2          # trait separator thickness (v12: 4 → 2, half thickness)
+TITLE_SEP_LENGTH = 360       # trait separator length
+TITLE_SEP_EXTRA_DROP = 5     # trait lowered by N px (v12)
 SIGNATURE_BONUS = 2         # watermark @ font bonus (v9)
 PURE_WHITE = (255, 255, 255)  # v10: title + name banner use ultra white, not cream
 TITLE_SEP_DROP = 15         # lower the title separator line by N px
@@ -222,7 +223,7 @@ def render_v16(
         y += lh + 8
         title_bottom = y
     # Trait blanc séparateur
-    sep_y = title_bottom + 12 + TITLE_SEP_DROP
+    sep_y = title_bottom + 12 + TITLE_SEP_DROP + TITLE_SEP_EXTRA_DROP
     draw.line(
         [(margin_x, sep_y), (margin_x + TITLE_SEP_LENGTH, sep_y)],
         fill=title_color, width=TITLE_SEP_WIDTH,
