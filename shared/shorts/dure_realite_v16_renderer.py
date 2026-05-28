@@ -47,10 +47,13 @@ FIRST_TO_SECOND_EXTRA = 45
 NAME_BANNER_Y = 1670
 BANNER_FIXED_H = 90
 NAME_FONT_SIZE = 62
-FIRST_ITEM_BONUS = 16
-FIRST_ITEM_BODY_BONUS = 8  # body size bonus on item 1
-FIRST_ITEM_BODY_DROP = 8   # extra Y drop on item 1 body
-TITLE_SEP_DROP = 15        # lower the title separator line by N px
+FIRST_ITEM_BONUS = 16       # head size bonus on item 1
+FIRST_ITEM_BODY_BONUS = 12  # body size bonus on item 1 (was 8, +4 v3)
+FIRST_ITEM_BODY_DROP = 8    # extra Y drop on item 1 body
+OTHER_ITEM_HEAD_BONUS = 4   # head size bonus on items 2-3-4 (v3)
+OTHER_ITEM_BODY_BONUS = 4   # body size bonus on items 2-3-4 (v3)
+TITLE_SEP_DROP = 15         # lower the title separator line by N px
+NAME_ALIGN = "right"        # "left" or "right" — name banner alignment
 SCALE_FLOOR = 0.85
 MS_FIRST = 110
 MS_NORMAL = 50
@@ -228,6 +231,8 @@ def render_v16(
     head_base = fonts["body_emphasis"]["size_px"]
     head_first_size = head_base + FIRST_ITEM_BONUS
     body_first_size = body_base + FIRST_ITEM_BODY_BONUS
+    head_other_size = head_base + OTHER_ITEM_HEAD_BONUS
+    body_other_size = body_base + OTHER_ITEM_BODY_BONUS
 
     def measure_total(scale: float) -> int:
         """Compute total height needed for items at given scale."""
@@ -235,11 +240,11 @@ def render_v16(
         hf_first = _load_font(fonts["body_emphasis"], base,
                               size_override=int(head_first_size * scale))
         hf_norm = _load_font(fonts["body_emphasis"], base,
-                             size_override=int(head_base * scale))
+                             size_override=int(head_other_size * scale))
         bf_first = _load_font(fonts["body"], base,
                               size_override=int(body_first_size * scale))
         bf_norm = _load_font(fonts["body"], base,
-                             size_override=int(body_base * scale))
+                             size_override=int(body_other_size * scale))
         for idx, item in enumerate(items):
             if idx == 0:
                 head_max_w = W - TX_AFTER_BIG - margin_x
@@ -288,11 +293,11 @@ def render_v16(
     hf_first = _load_font(fonts["body_emphasis"], base,
                           size_override=int(head_first_size * scale))
     hf_norm = _load_font(fonts["body_emphasis"], base,
-                         size_override=int(head_base * scale))
+                         size_override=int(head_other_size * scale))
     bf_first = _load_font(fonts["body"], base,
                           size_override=int(body_first_size * scale))
     bf_norm = _load_font(fonts["body"], base,
-                         size_override=int(body_base * scale))
+                         size_override=int(body_other_size * scale))
 
     for idx, item in enumerate(items):
         is_first = (idx == 0)
@@ -360,12 +365,19 @@ def render_v16(
         # Em-dash quadratin + name
         name_text = f"— {name}"
         name_font = _load_font(fonts["title"], base, size_override=NAME_FONT_SIZE)
-        # Vertical center, left-padded
-        draw.text(
-            (margin_x, NAME_BANNER_Y + BANNER_FIXED_H / 2),
-            name_text,
-            fill=title_color, font=name_font, anchor="lm",
-        )
+        # Vertical center; left or right aligned per NAME_ALIGN
+        if NAME_ALIGN == "right":
+            draw.text(
+                (W - margin_x, NAME_BANNER_Y + BANNER_FIXED_H / 2),
+                name_text,
+                fill=title_color, font=name_font, anchor="rm",
+            )
+        else:
+            draw.text(
+                (margin_x, NAME_BANNER_Y + BANNER_FIXED_H / 2),
+                name_text,
+                fill=title_color, font=name_font, anchor="lm",
+            )
 
     # ── Watermark (signature_text, yellow, Y=H-80, centered) ──────────────
     watermark = da.get("signature_text", "@BellesAnnéesJadis")
