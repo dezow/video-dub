@@ -82,24 +82,103 @@ SCAFFOLD_PREFIX = "Simple flat illustration, white background."
 SCAFFOLD_SUFFIX = "Minimalist clean doodle style, thick outlines, no text."
 ORANGE_TOKEN = "Orange (#FF6A00)"
 
-# Locked generation params (extracted from the 8 validated v04 PNG tEXt
-# chunks — see feedback_comfyui_png_lineage.md).
-MODEL_PARAMS = {
+# ── Dual model profile (2026-05-29 decision) ────────────────────────────
+# Recipe supports BOTH models in the Flux 2 family. Production gen runs
+# on Klein 4B for speed ; Flux Dev params remain available for the rare
+# hero use-case (e.g. final YouTube thumbnail static heroes) and to
+# reproduce the 8 thumb_right canon images that were originally
+# generated in Flux Dev.
+
+# PRODUCTION — the current default, all 3 modes ship through here.
+# Klein 4B FP8, the small/fast member of the Flux 2 family. ~6s/img.
+MODEL_PARAMS_PRODUCTION = {
+    "model": "flux-2-klein-4b-fp8.safetensors",
+    "model_alias": "Klein 4B",
+    "seed": 900,
+    "steps": 4,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "width": 1024,
+    "height": 576,                 # 16:9 production
+    "builder_class": "Klein4BPromptBuilder",
+    "expected_time_s_per_img": 6,
+}
+
+# HERO — kept in reserve, NOT used for any current bulk pipeline.
+# Flux 2 Dev FP8 mixed, the big member. Slower but higher fidelity for
+# hand-picked heroes (the 8 thumb_right_proposals were originally
+# generated with this). ~30s/img.
+MODEL_PARAMS_HERO = {
     "model": "flux2_dev_fp8mixed.safetensors",
+    "model_alias": "Flux Dev",
     "seed": 900,
     "steps": 18,
     "cfg": 4.5,
     "sampler": "euler",
     "scheduler": "simple",
     "width": 1024,
-    "height": 1024,
+    "height": 1024,                # square hero crop
+    "builder_class": "Flux2PromptBuilder",
+    "expected_time_s_per_img": 30,
 }
+
+# Back-compat alias. Older callers (`petitmalin_doodle_prompt`,
+# `generate_petitmalin_doodles`) imported `MODEL_PARAMS` directly.
+# Default = PRODUCTION (Klein) so they pick up the canon Z pipeline.
+MODEL_PARAMS = MODEL_PARAMS_PRODUCTION
 
 
 class Mode(str, Enum):
     HERO = "A"      # Identity / character / emotion → orange central
     ICON = "B"      # Standalone symbol → discreet orange accent
     METAPHOR = "C"  # Physical analogy → optional orange accent
+
+
+def params_for_mode(mode: Mode, *, prefer_hero: bool = False) -> dict:
+    """Resolve the model params for a given mode.
+
+    Default = PRODUCTION (Klein 4B) for ALL modes — current canon.
+    `prefer_hero=True` overrides to MODEL_PARAMS_HERO for Mode.HERO.
+    Used in opt-in workflows (e.g. final YouTube thumbnail static
+    heroes) without affecting bulk channel Z generation.
+    """
+    if prefer_hero and mode == Mode.HERO:
+        return MODEL_PARAMS_HERO
+    return MODEL_PARAMS_PRODUCTION
+
+
+# ── Object-count rule (refined 2026-05-29 — user "MAX 2 OBJECTS") ────────
+# Klein 4B reliably renders 1-2 distinct objects per image. From 3 it
+# starts to hallucinate or muddle the composition. We measure roughly
+# how many "objects" the prompt asks for by counting connector tokens
+# that typically introduce a new object (with, and, alongside, plus,
+# next to, behind, beside). The author of a prompt has already DECIDED
+# how many things they want — the validator just refuses prompts that
+# clearly ask for 3+.
+
+# Connectors that, when not preceded by an adjective/preposition mid-clause,
+# introduce a new object. We accept up to MAX_CONNECTORS occurrences
+# inside the concept slot (= between the scaffold prefix and suffix).
+MAX_CONNECTORS = 2
+_OBJECT_CONNECTORS = re.compile(
+    r"\b(?:with|and|alongside|plus|next\s+to|beside|behind|in\s+front\s+of)\b",
+    re.IGNORECASE,
+)
+
+
+def _count_object_connectors(prompt: str) -> int:
+    """Count connector tokens within the concept slot of `prompt`.
+
+    Strips the canonical scaffold prefix/suffix first so connectors that
+    appear inside the boilerplate don't count.
+    """
+    body = prompt
+    if body.startswith(SCAFFOLD_PREFIX):
+        body = body[len(SCAFFOLD_PREFIX):]
+    if body.endswith(SCAFFOLD_SUFFIX):
+        body = body[:-len(SCAFFOLD_SUFFIX)]
+    return len(_OBJECT_CONNECTORS.findall(body))
 
 
 # ── Anti-patterns (validators raise on these) ─────────────────────────────
@@ -122,7 +201,8 @@ ANTI_PATTERNS: list[tuple[re.Pattern, str]] = [
     (re.compile(r"\brealistic\b|photoreal(?:istic)?|photographic|8K|"
                 r"hyper\s*detailed|cinematic\s+lighting", re.I),
      "this is a doodle, not a photo — drop the realism hints"),
-    (re.compile(r"#(?!FF6A00)[0-9A-Fa-f]{6}\b"),
+    # Case-insensitive negative lookahead — accept #FF6A00 or #ff6a00 etc.
+    (re.compile(r"#(?!(?i:FF6A00))[0-9A-Fa-f]{6}\b"),
      "only #FF6A00 may appear as a hex code — use color words otherwise"),
 ]
 
@@ -138,6 +218,20 @@ def validate(prompt: str) -> list[tuple[str, str]]:
         m = pat.search(prompt)
         if m:
             issues.append((m.group(0), reason))
+    # MAX 2 OBJECTS rule (refined 2026-05-29 per user feedback). Klein
+    # reliably renders 1-2 distinct objects ; from 3 it hallucinates.
+    # The connector heuristic captures "X with Y and Z" chains that add
+    # objects beyond the canonical 2-element budget (subject + orange
+    # accent for Mode A ; icon + maybe accent for Mode B ; metaphor +
+    # maybe accent for Mode C).
+    n = _count_object_connectors(prompt)
+    if n > MAX_CONNECTORS:
+        issues.append((
+            f"{n} object connectors",
+            f"too many objects — Klein hallucinates from 3 elements. "
+            f"Max {MAX_CONNECTORS} 'with/and/alongside/plus/beside/behind' tokens "
+            f"in the concept slot (found {n}). Simplify the description.",
+        ))
     return issues
 
 
@@ -226,9 +320,11 @@ def build_mode_b(
     sent = np[0].upper() + np[1:]
     if orange_accent:
         oa = orange_accent.strip().rstrip(".")
-        # Inject hex in default phrasing
+        # Inject hex in default phrasing. Keep #FF6A00 uppercase so the
+        # anti-pattern validator (case-sensitive on the hex literal)
+        # doesn't trip on lowercase variants.
         if oa == "with subtle orange accent":
-            oa = f"with subtle {ORANGE_TOKEN.lower()} accent"
+            oa = "with subtle orange (#FF6A00) accent"
         sent = f"{sent}, {oa}"
     sent += "."
     return " ".join([SCAFFOLD_PREFIX, sent, SCAFFOLD_SUFFIX])

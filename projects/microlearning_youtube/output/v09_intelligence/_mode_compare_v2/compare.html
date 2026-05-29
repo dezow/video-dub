@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<title>v09 — Mode A / B / C compare</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0;
+         background: #1a1a1a; color: #eee; padding: 16px; }
+  h1 { margin: 0 0 4px 0; }
+  .sub { color: #888; font-size: 13px; margin-bottom: 24px; }
+  .row { display: grid; grid-template-columns: 240px 1fr;
+         gap: 16px; padding: 16px 0;
+         border-bottom: 1px solid #333; }
+  .meta { font-size: 13px; }
+  .meta span { color: #aaa; }
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr);
+           gap: 12px; }
+  .cell { background: #222; border-radius: 8px; overflow: hidden; }
+  .cell img { width: 100%; display: block; background: white; }
+  .cell .prompt { font-size: 10px; color: #888; padding: 6px 8px;
+                  line-height: 1.4; max-height: 90px; overflow: auto; }
+  .cell.empty { display: flex; align-items: center; justify-content: center;
+                color: #555; height: 200px; font-style: italic; }
+  .header-row { display: grid; grid-template-columns: 240px 1fr;
+                gap: 16px; position: sticky; top: 0; background: #1a1a1a;
+                padding: 8px 0; border-bottom: 2px solid #ff6a00;
+                z-index: 5; }
+  .header-row .meta { font-weight: bold; }
+  .header-row .modes { display: grid; grid-template-columns: repeat(3, 1fr);
+                       gap: 12px; font-weight: bold; text-align: center;
+                       color: #ff6a00; }
+</style>
+</head><body>
+<h1>v09 — Mode A vs B vs C side-by-side</h1>
+<div class="sub">
+  Same shot text, 3 different recipe modes (Klein 4B, channel Z).
+  Pick which mode wins per shot to derive the default mode preference order.
+</div>
+<div class="header-row">
+  <div class="meta">Shot / text</div>
+  <div class="modes">
+    <div>Mode A (Hero)</div>
+    <div>Mode B (Icon)</div>
+    <div>Mode C (Metaphor)</div>
+  </div>
+</div>
+<div class="row">
+  <div class="meta"><strong>shot 2</strong><br><span>Pourquoi je sur-analyse tout, même un message texte ?</span></div>
+  <div class="modes"><div class="cell"><img src="shot_02_A.png" alt="A"><div class="prompt">Simple flat illustration, white background. A concerned person staring at their phone screen with a furrowed brow. Orange (#FF6A00) spiral of question marks above their head. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_02_B.png" alt="B"><div class="prompt">Simple flat illustration, white background. A text message bubble filled with question marks, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_02_C.png" alt="C"><div class="prompt">Simple flat illustration, white background. A text message bubble filled with question marks. Small Orange (#FF6A00) glow around the bubble outline. Minimalist clean doodle style, thick outlines, no text.</div></div></div>
+</div><div class="row">
+  <div class="meta"><strong>shot 13</strong><br><span>L'intelligence — c'est pas seulement le QI.</span></div>
+  <div class="modes"><div class="cell"><img src="shot_13_A.png" alt="A"><div class="prompt">Simple flat illustration, white background. A confident person standing tall with a knowing smile. Orange (#FF6A00) halo of glowing icons around their head. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_13_B.png" alt="B"><div class="prompt">Simple flat illustration, white background. A massive iceberg cross-section, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_13_C.png" alt="C"><div class="prompt">Simple flat illustration, white background. A massive iceberg cross-section showing the underwater portion. Minimalist clean doodle style, thick outlines, no text.</div></div></div>
+</div><div class="row">
+  <div class="meta"><strong>shot 19</strong><br><span>Signe numéro un : tu sur-analyses tout.</span></div>
+  <div class="modes"><div class="cell"><img src="shot_19_A.png" alt="A"><div class="prompt">Simple flat illustration, white background. A confident person holding up one finger with a knowing nod. Orange (#FF6A00) glow around the raised finger. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_19_B.png" alt="B"><div class="prompt">Simple flat illustration, white background. A large bold number 1 inside a circle badge, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_19_C.png" alt="C"><div class="prompt">Simple flat illustration, white background. A magnifying glass examining a single small dot. Small Orange (#FF6A00) rim of the magnifying glass. Minimalist clean doodle style, thick outlines, no text.</div></div></div>
+</div><div class="row">
+  <div class="meta"><strong>shot 25</strong><br><span>Trop penser bloque la décision.</span></div>
+  <div class="modes"><div class="cell"><img src="shot_25_A.png" alt="A"><div class="prompt">Simple flat illustration, white background. A person frozen mid-step with a hesitant expression. Orange (#FF6A00) swirling arrows around their head. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_25_B.png" alt="B"><div class="prompt">Simple flat illustration, white background. A frozen pendulum encircled by question marks, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_25_C.png" alt="C"><div class="prompt">Simple flat illustration, white background. A frozen pendulum at the centre of swirling arrows. Small Orange (#FF6A00) arrow trail. Minimalist clean doodle style, thick outlines, no text.</div></div></div>
+</div><div class="row">
+  <div class="meta"><strong>shot 38</strong><br><span>C'est pas que t'es asocial.</span></div>
+  <div class="modes"><div class="cell"><img src="shot_38_A.png" alt="A"><div class="prompt">Simple flat illustration, white background. A smiling person waving hello calmly with a warm expression. Orange (#FF6A00) halo around them. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_38_B.png" alt="B"><div class="prompt">Simple flat illustration, white background. An open door with warm light spilling out, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_38_C.png" alt="C"><div class="prompt">Simple flat illustration, white background. An open door spilling warm light onto the floor. Small Orange (#FF6A00) the warm light. Minimalist clean doodle style, thick outlines, no text.</div></div></div>
+</div><div class="row">
+  <div class="meta"><strong>shot 45</strong><br><span>Les autres passent à côté.</span></div>
+  <div class="modes"><div class="cell"><img src="shot_45_A.png" alt="A"><div class="prompt">Simple flat illustration, white background. A focused person pointing one finger forward with a curious smile. Orange (#FF6A00) glowing gem at their fingertip. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_45_B.png" alt="B"><div class="prompt">Simple flat illustration, white background. A glowing gem hidden on a path, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_45_C.png" alt="C"><div class="prompt">Simple flat illustration, white background. A glowing gem sitting alone on a path. Small Orange (#FF6A00) glow on the gem. Minimalist clean doodle style, thick outlines, no text.</div></div></div>
+</div><div class="row">
+  <div class="meta"><strong>shot 55</strong><br><span>Tu t'en veux pendant des jours.</span></div>
+  <div class="modes"><div class="cell"><img src="shot_55_A.png" alt="A"><div class="prompt">Simple flat illustration, white background. A weary person head buried in their hands with a tired expression. Orange (#FF6A00) small sun rising in the distance. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_55_B.png" alt="B"><div class="prompt">Simple flat illustration, white background. A small dark rain cloud over a calendar, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_55_C.png" alt="C"><div class="prompt">Simple flat illustration, white background. A small dark rain cloud floating low. Minimalist clean doodle style, thick outlines, no text.</div></div></div>
+</div><div class="row">
+  <div class="meta"><strong>shot 68</strong><br><span>Ton cerveau cherche de la complexité.</span></div>
+  <div class="modes"><div class="cell"><img src="shot_68_A.png" alt="A"><div class="prompt">Simple flat illustration, white background. A curious person deep in thought with a fascinated look. Orange (#FF6A00) glowing brain icon above their head. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_68_B.png" alt="B"><div class="prompt">Simple flat illustration, white background. A complex maze viewed from above, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_68_C.png" alt="C"><div class="prompt">Simple flat illustration, white background. A brain shaped like a maze. Small Orange (#FF6A00) small arrow tracing a path. Minimalist clean doodle style, thick outlines, no text.</div></div></div>
+</div><div class="row">
+  <div class="meta"><strong>shot 88</strong><br><span>Tradition, autorité, conformisme — t'achètes rien sans vérifier.</span></div>
+  <div class="modes"><div class="cell"><img src="shot_88_A.png" alt="A"><div class="prompt">Simple flat illustration, white background. A skeptical person raising an eyebrow with a questioning look. Orange (#FF6A00) magnifying glass icon above their head. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_88_B.png" alt="B"><div class="prompt">Simple flat illustration, white background. A magnifying glass focused on a single tag, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_88_C.png" alt="C"><div class="prompt">Simple flat illustration, white background. A magnifying glass examining a small label. Small Orange (#FF6A00) magnifying glass rim. Minimalist clean doodle style, thick outlines, no text.</div></div></div>
+</div><div class="row">
+  <div class="meta"><strong>shot 108</strong><br><span>8 signes que ton cerveau sur-fonctionne.</span></div>
+  <div class="modes"><div class="cell"><img src="shot_108_A.png" alt="A"><div class="prompt">Simple flat illustration, white background. A confident person standing tall with a proud smile. Orange (#FF6A00) eight glowing stars circling above their head. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_108_B.png" alt="B"><div class="prompt">Simple flat illustration, white background. A large bold number 8 with a small brain inside, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text.</div></div><div class="cell"><img src="shot_108_C.png" alt="C"><div class="prompt">Simple flat illustration, white background. A brain shaped like the number 8. Small Orange (#FF6A00) glow around the brain outline. Minimalist clean doodle style, thick outlines, no text.</div></div></div>
+</div>
+</body></html>
