@@ -412,9 +412,9 @@ def _fit_image_to_slot(image: Image.Image, slot: tuple[int, int, int, int]) -> I
 _GRAYSCALE_MODES = ("L", "1", "LA", "I", "I;16", "I;16B", "I;16L", "F")
 
 
-def _is_grayscale_image(image: Image.Image, sample_size: int = 32,
+def _is_grayscale_image(image: Image.Image, sample_size: int = 96,
                         max_chroma: int = 8,
-                        chroma_pixel_pct: float = 5.0) -> bool:
+                        chroma_pixel_pct: float = 1.0) -> bool:
     """Detect whether `image` is effectively grayscale (B&W line-art).
 
     Decision rule :
@@ -428,9 +428,22 @@ def _is_grayscale_image(image: Image.Image, sample_size: int = 32,
     Why the percentile veto (vs the older any() veto) : a single tinted
     pixel from PNG noise or Klein prompt drift would previously flip a
     line-art image into "color mode" → preserved off-white background →
-    halo visible. The 5 % threshold means a stray pixel never derails the
-    classification while a true photo (where every pixel has chroma)
-    still scores well above 5 %.
+    halo visible. The percentile threshold means a stray pixel never
+    derails the classification while a true photo (where every pixel
+    has chroma) still scores well above the percent threshold.
+
+    Thresholds tuned 2026-05-29 (user incident shot 35 v05 yellow eaten) :
+      - sample_size 32→96 : 32 was too aggressive a downscale — small
+        coloured regions blended with white and lost their chroma signal.
+        96² gives ~9× more pixels and preserves modest colour aplats.
+      - max_chroma stays at 8 : confirmed by pixel audit — pure doodles
+        score 0–0.1 % above 8 (clean rejection) while shot 35 v05 yellow
+        scores 2.9 %. Raising max_chroma higher made yellow invisible.
+      - chroma_pixel_pct 5.0→1.0 : critical fix. Shot 35 v1's yellow
+        lightbulb only reached 1.08 % above max_chroma — the v2 was
+        more saturated (2.9 %) but the canonical v1 was the one the
+        user reviewed. Bar lowered to 1.0 % catches v1 and v2 both.
+        Pure doodles still safely below (0–0.1 % above max_chroma).
 
     Safety : if pixel iteration fails (corrupted PNG raises in
     `image.load()` or `resize()`), the caller catches it via the
@@ -440,7 +453,34 @@ def _is_grayscale_image(image: Image.Image, sample_size: int = 32,
         return True
     if image.mode != "RGB":
         image = image.convert("RGB")
+
+    # Tier 1 — sparse sample of the ORIGINAL image (no downscale-blend).
+    # Klein doodle pages with a small coloured element (yellow bulb on
+    # white) lose all their chroma signal under bilinear downsampling
+    # because the colour pixels average with surrounding white. We need
+    # to look at raw pixels. We sample every 8th pixel (≈ 9k samples on
+    # a 1024×576 image — same scale as the 96px tile but without the
+    # blend). If we find ≥ COUNT_THRESHOLD tinted pixels (chroma >
+    # SAT_THRESHOLD), it's a colour image and we skip the percentile
+    # fallback. Tuned for shot 35 v05 (subtle yellow bulb) : sparse
+    # sample at SAT > 20 finds 11 tinted pixels — well above the bar.
+    # Pure doodles have 0 because they're black-on-white only.
+    px_orig = image.load()
     iw, ih = image.size
+    step = 8
+    saturated = 0
+    SAT_THRESHOLD = 20
+    COUNT_THRESHOLD = 10
+    for y in range(0, ih, step):
+        for x in range(0, iw, step):
+            r, g, b = px_orig[x, y]
+            if max(r, g, b) - min(r, g, b) > SAT_THRESHOLD:
+                saturated += 1
+                if saturated >= COUNT_THRESHOLD:
+                    return False  # confirmed colour, skip tier 2
+
+    # Tier 2 — downscale + percentile fallback (catches images with many
+    # mildly tinted pixels that don't individually reach SAT_THRESHOLD).
     if iw <= sample_size or ih <= sample_size:
         small = image
     else:
