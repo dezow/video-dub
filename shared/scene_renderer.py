@@ -502,6 +502,55 @@ def _is_grayscale_image(image: Image.Image, sample_size: int = 96,
     return (100.0 * chromatic / n_total) < chroma_pixel_pct
 
 
+def _has_white_dominant_bg(image: Image.Image, threshold: int = 240,
+                            sample_band: int = 8) -> bool:
+    """True if the image's perimeter is mostly white (i.e. the subject sits
+    on a white background — Klein / Flux doodle with optional colour
+    elements). False if the background is coloured (e.g. word-image with
+    orange backdrop).
+
+    Why this matters : after the white-bg detection in `_is_grayscale_image`
+    correctly flags a Klein PNG with a yellow lightbulb as "colour", the
+    render pipeline must still treat the white background as transparent
+    (otherwise the opaque white covers the subtitle below). This helper
+    lets us call `_ink_to_alpha` for ANY image whose background is white,
+    regardless of whether the foreground content is monochrome or coloured.
+
+    Heuristic : sample a band `sample_band` pixels wide around the perimeter
+    and check the fraction of near-white pixels (R, G, B all ≥ threshold).
+    A real white-bg image scores ≥ 90 %. A word-image with orange
+    backdrop scores near 0 %.
+    """
+    if image.mode != "RGB":
+        try:
+            img = image.convert("RGB")
+        except Exception:
+            return False
+    else:
+        img = image
+    iw, ih = img.size
+    if iw < sample_band * 2 or ih < sample_band * 2:
+        return False
+    px = img.load()
+    near_white = 0
+    total = 0
+    # Top + bottom bands
+    for y in list(range(sample_band)) + list(range(ih - sample_band, ih)):
+        for x in range(iw):
+            r, g, b = px[x, y]
+            if r >= threshold and g >= threshold and b >= threshold:
+                near_white += 1
+            total += 1
+    # Left + right bands (excluding corners already counted)
+    for x in list(range(sample_band)) + list(range(iw - sample_band, iw)):
+        for y in range(sample_band, ih - sample_band):
+            r, g, b = px[x, y]
+            if r >= threshold and g >= threshold and b >= threshold:
+                near_white += 1
+            total += 1
+    return total > 0 and (near_white / total) >= 0.70
+
+
 def _has_real_alpha(image: Image.Image, sample_size: int = 64) -> bool:
     """True if the RGBA image has actual transparency variations (some pixels
     fully transparent, others fully opaque). False if all alpha = 255 (i.e.
@@ -569,9 +618,6 @@ def _ink_to_alpha(image: Image.Image) -> Image.Image:
             image_rgb = image.convert("RGB")
         else:
             image_rgb = image
-        # Luminance per ITU-R BT.601 (Pillow "L" mode default)
-        luma = image_rgb.convert("L")
-        alpha = _ImageOps.invert(luma)  # white→0, black→255
     except (OSError, ValueError) as e:
         import warnings as _warnings
         _warnings.warn(
@@ -582,11 +628,32 @@ def _ink_to_alpha(image: Image.Image) -> Image.Image:
         return Image.new("RGBA", image.size, (0, 0, 0, 0))
 
     if is_gray:
-        # Mode A : B&W line-art — force RGB to pure black for clean AA
+        # Mode A : B&W line-art — force RGB to pure black for clean AA.
+        # alpha = inverse luminance gives smooth black-ink ramps to
+        # transparent on AA edges, which is what we want for fine
+        # pen strokes.
+        luma = image_rgb.convert("L")
+        alpha = _ImageOps.invert(luma)  # white→0, black→255
         out = Image.new("RGBA", image.size, (0, 0, 0, 0))
         out.putalpha(alpha)
         return out
-    # Mode B : color image — preserve RGB, just add the alpha channel
+
+    # Mode B : colour image with a white background. Preserve RGB and
+    # build a near-binary alpha mask : only pixels whose darkest channel
+    # is near-white (min(R,G,B) ≥ 240) become transparent. Everything
+    # else stays fully opaque so coloured content (yellow / orange /
+    # blue) renders at full saturation. Without this, alpha = 255-luma
+    # made yellows (luma ~190) render at ~25 % opacity → user reported
+    # "tout transparent" on shot 35 v05 yellow bulb 2026-05-29.
+    import numpy as _np
+    arr = _np.array(image_rgb)
+    min_channel = arr.min(axis=2)
+    # Smooth ramp 240→255 from full-opaque to full-transparent so AA
+    # edges where the ink touches the white background don't show a
+    # hard rectangular silhouette. 15-pixel wide ramp = imperceptible
+    # but kills sharp aliasing.
+    alpha_arr = _np.clip((255 - min_channel.astype(_np.int16)) * 17, 0, 255).astype(_np.uint8)
+    alpha = Image.fromarray(alpha_arr, mode="L")
     out = image_rgb.convert("RGBA")
     out.putalpha(alpha)
     return out
@@ -880,29 +947,37 @@ def _render_frame(spec: SceneSpec, frame_idx: int,
 
                 # 1.5. Decide whether to apply `_ink_to_alpha` :
                 #
-                #   Mode A (legacy Klein/Flux + grayscale ink art on white) →
-                #     convert white-bg ink-art to transparent-bg via _ink_to_alpha
+                #   Mode A (legacy Klein/Flux ink art on white background) →
+                #     convert white-bg to transparent-bg via _ink_to_alpha
                 #     so AA edges blend cleanly on any canvas color.
+                #     Internally _ink_to_alpha picks between pure-black-ink
+                #     (grayscale) vs colour-preserving alpha (RGB kept) based
+                #     on _is_grayscale_image. Both paths produce alpha =
+                #     255 - luminance so white → transparent uniformly.
                 #
-                #   Mode B (colored SVG/PNG with real transparency) → keep as-is.
+                #   Mode B (SVG/PNG with real transparency) → keep as-is.
                 #
-                #   Mode C (colored PNG without alpha — e.g. word-image with orange
-                #     bg + white text, or a colored ManyPixels illustration exported
-                #     to PNG) → keep as-is. `_ink_to_alpha` would treat saturated
-                #     colors as "ink" and inverter-flatten them, producing the
-                #     "negative" look the user reported.
+                #   Mode C (colored bitmap WITHOUT a white background — e.g.
+                #     word-image with orange backdrop) → keep as-is. Calling
+                #     _ink_to_alpha would over-flatten the orange backdrop.
                 #
-                # Heuristic : only apply ink_to_alpha when the image looks like
-                # actual grayscale ink-on-white. `_is_grayscale_image()` already
-                # rasterises a small thumbnail and checks RGB equality + value
-                # spread, so it costs ~ms.
+                # Triage 2026-05-29 : the decision used to hinge on
+                # `_is_grayscale_image`, which incorrectly routed colour
+                # images sitting on white (Klein with yellow lightbulb)
+                # into Mode C → their opaque white background covered the
+                # subtitle below in the preview. The new gate is
+                # `_has_white_dominant_bg` : ANY image with a near-white
+                # perimeter goes through _ink_to_alpha (handles both pure
+                # doodles and color-element-on-white). Word-images with
+                # coloured backdrops stay in Mode C.
                 if fitted.mode == "RGBA" and _has_real_alpha(fitted):
                     fitted_rgba = fitted  # already has good alpha, don't touch it
-                elif _is_grayscale_image(fitted):
+                elif _has_white_dominant_bg(fitted):
                     fitted_rgba = _ink_to_alpha(fitted)
                 else:
-                    # Colored bitmap without alpha → just promote to RGBA, keep all
-                    # pixels opaque. Lets the image render with its native colors.
+                    # Coloured bitmap without alpha and without a white
+                    # backdrop → promote to RGBA opaque. Word-image
+                    # (orange bg + white text) lands here.
                     fitted_rgba = fitted.convert("RGBA") if fitted.mode != "RGBA" else fitted
 
                 # 2. Build slot-sized buffer; centre image in it + apply offset
