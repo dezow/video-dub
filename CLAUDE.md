@@ -126,6 +126,73 @@ python scripts/generators/generate_linkedin.py --project julien_song
 
 **Critical:** ALL file writes MUST go to `/media/adam/ssd1to/` (the project SSD). NEVER write to the OS disk (`/tmp`, `/home`, or anywhere outside the SSD). Temp files, logs, test outputs — everything stays on `ssd1to`.
 
+## ⚠️ RÈGLE ABSOLUE — CHANNEL Z = DA Z (2026-05-29)
+
+**Le channel `Z` (suffix `_flux_Z` dans les filenames) est la sortie
+CANONIQUE recipe-driven Petit Malin. Il prime sur tous les autres
+channels (A-F legacy). C'est notre "DA ultime / DA Z" — produite par
+la recette parfaite et Claude inline comme LLM.**
+
+- **Naming** : `shot_NN_flux_Z.png` (channel Z) — pas `_v3` suffix
+- **Modèle** : Klein 4B FP8 (production speed, 4 steps, ~6s/img)
+- **Recette** : `shared/klein_prompt_recipe.py` (3 modes + orange #FF6A00)
+- **LLM author** : Claude inline en conversation (PAS Ollama, PAS Gemma)
+- **Apply pipeline** : `scripts/apply_klein_recipe.py --channel Z --gen`
+- **Priorité viewer** : `channel_order = "ZFEDCBA"` — Z surface en premier
+- **Lineage** : `_channel_Z_manifest.json` + `klein_prompt_kwargs` (JSON
+  Claude) + `klein_prompt_version` + backup `klein_prompt_v2_template_only`
+
+User vocabulary :
+- **Klein** = `flux-2-klein-base-4b-fp8.safetensors` (petit, 4 steps)
+- **Flux Dev** = `flux2_dev_fp8mixed.safetensors` (gros, 18 steps)
+- Même famille Flux 2, deux tailles. Channel Z utilise **Klein**.
+
+Cf RECIPE_KLEIN.md + feedback_klein_recipe_canon.md.
+
+## ⚠️ RÈGLE ABSOLUE — KLEIN PROMPT RECIPE (2026-05-29)
+
+**Tout prompt Klein 4B / Flux 2 doodle pour la DA Petit Malin DOIT être
+construit via la recette canon dans `shared/klein_prompt_recipe.py` —
+3 modes (A/B/C) + orange #FF6A00 always-present mais mode-adaptive.
+JAMAIS de prompt ad-hoc hardcodé dans un script one-off.**
+
+> *"Bon prompt, bonne image. On voudra générer des centaines d'images
+> avec toujours un bon résultat, simple, clair, coloré, sans hallucination
+> ou truc bizarre, du premier coup." — user 2026-05-29.*
+
+Doc complète : `projects/microlearning_youtube/RECIPE_KLEIN.md`.
+
+**Les 3 modes** :
+- **Mode A — HERO** (~26% des shots) : personnage + arc émotionnel +
+  orange CENTRAL tissé (crown / glow / shield / spotlight / sunrise /
+  sparks / lion shadow). Phrase longue. Ref : 8 PNGs `output/v04_confiance/
+  thumb_right_proposals/klein/*.png`.
+- **Mode B — ICON** (~14%) : symbole pur, noun phrase courte (8-15 mots),
+  orange = discret accent ou `None` si le contexte appelle d'autres
+  couleurs (bleu eau pour iceberg). Ref : v09 shots 34 + 111.
+- **Mode C — METAPHOR** (~60%, mode dominant) : analogie physique concrète
+  pour un concept abstrait. Orange = accent optionnel (flèche, halo).
+
+**LLM auto-writer** : `agents/klein_prompt_writer.py` prend
+`(shot_text, section, emotion)` et retourne le `klein_prompt` finalisé.
+System prompt versionné dans `agents/klein_prompt_writer_system_v1.md`.
+Backend : Ollama gemma3:12b (free, default) ou Claude API (`--backend claude`).
+
+**Validation gates obligatoires avant scaling 100+ images** :
+1. Step C — `python scripts/generate_petitmalin_doodles.py --demo` →
+   reproduit les 8 canon. User valide visuellement.
+2. Step A — sample 15 shots variés (5/mode) via l'agent → user valide.
+3. Step B — full bulk via l'agent (opt-in après Step A pass).
+
+**Params LOCKED** : Flux 2 Dev FP8, seed=900, steps=18, cfg=4.5,
+euler/simple, 1024×1024 — zéro tuning sans test A/B documenté.
+
+**Anti-patterns** (le validateur raise) : "stick figure", "person
+scratching", "brain illustration", "thought" seul, aiguilles d'horloge,
+texte dans l'image, hex ≠ #FF6A00, "realistic" / "8K photoreal".
+
+Cf `feedback_klein_recipe_canon.md` (memory) pour l'historique.
+
 ## ⚠️ RÈGLE ABSOLUE — SCENE DURATION ANCHOR (2026-05-28)
 
 **Pour calculer la durée d'une scene à partir de `voice_timings`, utiliser

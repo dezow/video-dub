@@ -245,7 +245,7 @@ class AssetDiscovery:
         return result
 
     def selected_image_for_shot(self, shot_id: int, *,
-                                 channel_order: str = "FEDCBA",
+                                 channel_order: str = "ZFEDCBA",
                                  skip_channels: tuple[str, ...] = ("W",)
                                  ) -> tuple[Path | None, str | None]:
         """Resolve the canonical image for a shot via the verdict cascade.
@@ -365,7 +365,12 @@ class AssetDiscovery:
         """
         import re
 
-        # Fixed channel names for Flux variants
+        # Fixed channel names for Flux variants. Channel Z (added
+        # 2026-05-29) is the canonical recipe-driven output produced
+        # by `shared.klein_prompt_recipe` + `agents.klein_prompt_writer`
+        # (or Claude inline) → meant to supersede A-F as the final DA
+        # for the "perfect recipe" workflow. Priority order in
+        # `get_selecting_image()` puts Z above F.
         _FIXED_CHANNELS = {
             "flux_A": "A",
             "flux_B": "B",
@@ -373,6 +378,7 @@ class AssetDiscovery:
             "flux_D": "D",
             "flux_E": "E",
             "flux_F": "F",
+            "flux_Z": "Z",
         }
 
         pattern = f"shot_{shot_id:02d}_*.png"

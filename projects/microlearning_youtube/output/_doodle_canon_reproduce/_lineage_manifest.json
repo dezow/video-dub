@@ -1,0 +1,125 @@
+{
+  "generator": "scripts/generate_petitmalin_doodles.py",
+  "recipe_source": "shared/petitmalin_doodle_prompt.py",
+  "generated_at": "2026-05-29T17:04:25.170469",
+  "model_params": {
+    "model": "flux2_dev_fp8mixed.safetensors",
+    "seed": 900,
+    "steps": 18,
+    "cfg": 4.5,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "width": 1024,
+    "height": 1024
+  },
+  "n_images": 8,
+  "entries": [
+    {
+      "slug": "power_pose",
+      "file": "power_pose.png",
+      "prompt": "Simple flat illustration, white background. A confident person standing tall with hands on hips in a power pose with chest out, big smile. Orange (#FF6A00) glow radiating from their body. Minimalist clean doodle style, thick outlines, no text.",
+      "concept_inputs": {
+        "slug": "power_pose",
+        "subject": "A confident person standing tall",
+        "action": "with hands on hips in a power pose",
+        "emotion": "chest out, big smile",
+        "orange_element": "glow radiating from their body"
+      },
+      "elapsed_s": 411.34,
+      "size_bytes": 596886
+    },
+    {
+      "slug": "crown_head",
+      "file": "crown_head.png",
+      "prompt": "Simple flat illustration, white background. A smiling person with arms crossed confidently. Orange (#FF6A00) crown floating above their head. Warm orange glow around them. Minimalist clean doodle style, thick outlines, no text.",
+      "concept_inputs": {
+        "slug": "crown_head",
+        "subject": "A smiling person",
+        "action": "with arms crossed confidently",
+        "emotion": null,
+        "orange_element": "crown floating above their head",
+        "extra": "Warm orange glow around them"
+      },
+      "elapsed_s": 421.13,
+      "size_bytes": 703520
+    },
+    {
+      "slug": "mirror_thumbsup",
+      "file": "mirror_thumbsup.png",
+      "prompt": "Simple flat illustration, white background. A person looking at their reflection in a mirror and giving themselves a thumbs up. Orange (#FF6A00) glow on the reflection. Minimalist clean doodle style, thick outlines, no text.",
+      "concept_inputs": {
+        "slug": "mirror_thumbsup",
+        "subject": "A person",
+        "action": "looking at their reflection in a mirror and giving themselves a thumbs up",
+        "emotion": null,
+        "orange_element": "glow on the reflection"
+      },
+      "elapsed_s": 304.72,
+      "size_bytes": 710695
+    },
+    {
+      "slug": "shield_chest",
+      "file": "shield_chest.png",
+      "prompt": "Simple flat illustration, white background. A person holding a shield in front of their chest, standing strong and confident. Orange (#FF6A00) shield with energy radiating. Minimalist clean doodle style, thick outlines, no text.",
+      "concept_inputs": {
+        "slug": "shield_chest",
+        "subject": "A person",
+        "action": "holding a shield in front of their chest, standing strong and confident",
+        "emotion": null,
+        "orange_element": "shield with energy radiating"
+      },
+      "elapsed_s": 338.26,
+      "size_bytes": 701453
+    },
+    {
+      "slug": "fist_pump",
+      "prompt": "Simple flat illustration, white background. A person doing a triumphant fist pump with big confident smile. Orange (#FF6A00) energy sparks flying from raised fist. Minimalist clean doodle style, thick outlines, no text.",
+      "concept_inputs": {
+        "slug": "fist_pump",
+        "subject": "A person",
+        "action": "doing a triumphant fist pump",
+        "emotion": "big confident smile",
+        "orange_element": "energy sparks flying from raised fist"
+      },
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=8189): Read timed out. (read timeout=10)"
+    },
+    {
+      "slug": "mountain_top",
+      "prompt": "Simple flat illustration, white background. A person standing confidently on top of a mountain peak with arms raised in victory. Orange (#FF6A00) sunrise behind them. Minimalist clean doodle style, thick outlines, no text.",
+      "concept_inputs": {
+        "slug": "mountain_top",
+        "subject": "A person",
+        "action": "standing confidently on top of a mountain peak with arms raised in victory",
+        "emotion": null,
+        "orange_element": "sunrise behind them"
+      },
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=8189): Read timed out. (read timeout=10)"
+    },
+    {
+      "slug": "stage_spotlight",
+      "file": "stage_spotlight.png",
+      "prompt": "Simple flat illustration, white background. A confident person standing on a stage with arms open wide embracing the light. Orange (#FF6A00) spotlight from above. Minimalist clean doodle style, thick outlines, no text.",
+      "concept_inputs": {
+        "slug": "stage_spotlight",
+        "subject": "A confident person",
+        "action": "standing on a stage with arms open wide embracing the light",
+        "emotion": null,
+        "orange_element": "spotlight from above"
+      },
+      "elapsed_s": 290.06,
+      "size_bytes": 680411
+    },
+    {
+      "slug": "lion_shadow",
+      "prompt": "Simple flat illustration, white background. A person standing tall casting a large lion shadow behind them. Orange (#FF6A00) shadow tinted in this color (confidence metaphor). Minimalist clean doodle style, thick outlines, no text.",
+      "concept_inputs": {
+        "slug": "lion_shadow",
+        "subject": "A person",
+        "action": "standing tall casting a large lion shadow behind them",
+        "emotion": null,
+        "orange_element": "shadow tinted in this color (confidence metaphor)"
+      },
+      "error": "ComfyUI prompt bd987eb2-3b83-4567-bff8-c19fa04a525c timed out after 900.0s"
+    }
+  ]
+}

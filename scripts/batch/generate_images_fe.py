@@ -39,6 +39,22 @@ from shared.microlearning_episodes import episodes_dict
 EPISODES = episodes_dict()
 
 CHANNEL_CONFIG = {
+    # Channel Z (added 2026-05-29) is the canonical "perfect recipe"
+    # output produced by `shared.klein_prompt_recipe` (3 modes + orange
+    # always-present + anti-patterns) + `scripts.apply_klein_recipe`.
+    # Same model + params as F (Klein 4B FP8) for production speed.
+    # Reads from the `klein_prompt` field after `apply_klein_recipe`
+    # rewrites it via the recipe builder. The DA name for this channel
+    # is "DA Z" (or "Recipe Z") — the ultimate Petit Malin doodle style.
+    "Z": {
+        "builder": Klein4BPromptBuilder,
+        "prompt_field": "klein_prompt",
+        "seed": 900,
+        "steps": 4,
+        "cfg": 1.0,
+        "width": 1024,
+        "height": 576,
+    },
     "F": {
         "builder": Klein4BPromptBuilder,
         "prompt_field": "klein_prompt",
@@ -150,7 +166,7 @@ def main():
 
     parser = argparse.ArgumentParser(description="Generate F/E images via ComfyUI")
     parser.add_argument("--episode", help="Single episode (e.g. v02_dopamine)")
-    parser.add_argument("--channel", required=True, choices=["F", "E"], help="Channel to generate")
+    parser.add_argument("--channel", required=True, choices=["F", "E", "Z"], help="Channel to generate")
     parser.add_argument("--shots", help="Comma-separated shot IDs (e.g. 20,25,28)")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true",

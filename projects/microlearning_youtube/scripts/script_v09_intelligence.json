@@ -15,11 +15,22 @@
       "text": "Tu te dis souvent : pourquoi je galère sur des trucs simples ?",
       "image_prompt": "person scratching head confused thinking",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. Person scratching head confused thinking. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. A person staring at a simple sheet of paper with a pencil in hand, frustrated expression, papers crumpled on the floor around them, (simple task feels impossible). Small Orange (#FF6A00) glowing question mark above their head. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "person scratching head confused thinking, doodle, black ink on white, isolated",
       "image_query_en": "person scratching head confused thinking",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, person scratching head confused thinking, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Person scratching head confused thinking. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "C",
+        "kwargs": {
+          "metaphor_scene": "A person staring at a simple sheet of paper with a pencil in hand, frustrated expression, papers crumpled on the floor around them",
+          "narrative_hint": "(simple task feels impossible)",
+          "orange_accent": "glowing question mark above their head"
+        },
+        "rationale": "Hook self-reflection. Mode C — abstract feeling ('je galère sur des trucs simples') made concrete via simple paper + crumpled rejects metaphor. Orange question mark = the 'pourquoi'."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:04:58.284801"
     },
     {
       "id": 2,
@@ -125,12 +136,24 @@
       "text": "8 signes que t'es plus intelligent que tu crois.",
       "image_prompt": "number 8 with stars around",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. Number 8 with stars around. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. A confident person standing tall with eight glowing stars circling above their head with smiling with a knowing expression. Orange (#FF6A00) stars arranged in a halo emitting warm light. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "number 8 with stars around, doodle, black ink on white, isolated",
       "image_query_en": "number 8 with stars around",
       "text_display": "**8 signes** que t'es plus intelligent que tu crois.",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, number 8 with stars around, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Number 8 with stars around. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "A",
+        "kwargs": {
+          "subject": "A confident person standing tall",
+          "action": "with eight glowing stars circling above their head",
+          "emotion": "smiling with a knowing expression",
+          "orange_element": "stars arranged in a halo emitting warm light"
+        },
+        "rationale": "Hook list-card intro 'huit signes' → Mode A hero counts the 8 signals as orange stars around the head, identity flatter (you ARE intelligent)."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:19:27.512190"
     },
     {
       "id": 11,
@@ -249,11 +272,22 @@
       "text": "Tu reçois un message — \"Ok\".",
       "image_prompt": "phone with text bubble Ok",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. Phone with text bubble Ok. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. A speech bubble containing only the letters Ok floating in front of a smartphone screen, (minimal social reply). Small Orange (#FF6A00) thin halo around the bubble. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "phone with text bubble Ok, doodle, black ink on white, isolated",
       "image_query_en": "phone with text bubble Ok",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, phone with text bubble Ok, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Phone with text bubble Ok. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "C",
+        "kwargs": {
+          "metaphor_scene": "A speech bubble containing only the letters Ok floating in front of a smartphone screen",
+          "narrative_hint": "(minimal social reply)",
+          "orange_accent": "thin halo around the bubble"
+        },
+        "rationale": "Concrete shot text quote 'Ok' → Mode C iconographic speech bubble. Subtle orange accent to keep DA signal."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:19:27.512247"
     },
     {
       "id": 21,
@@ -428,7 +462,17 @@
       "image_query_en": "deep ocean iceberg below surface",
       "text_display": "Tu veux du **vrai**. Du fond. Du sens.",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, deep ocean iceberg below surface, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Deep ocean iceberg below surface. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "B",
+        "kwargs": {
+          "noun_phrase": "Deep ocean iceberg below surface",
+          "orange_accent": null
+        },
+        "rationale": "Already user-validated 2026-05-28. Mode B with no orange — Klein paints blue water + light blue ice naturally for 'du fond, du sens'."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:04:58.284843"
     },
     {
       "id": 35,
@@ -498,11 +542,22 @@
       "text": "Les esprits brillants — ils ne brillent pas dans le bavardage.",
       "image_prompt": "lightbulb dim vs bright",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. Lightbulb dim vs bright. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. A bright lightbulb floating quietly above a closed mouth while many small mouths chatter loudly around it, (brilliance vs noise). Small Orange (#FF6A00) glow inside the lightbulb. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "lightbulb dim vs bright, doodle, black ink on white, isolated",
       "image_query_en": "lightbulb dim vs bright",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, lightbulb dim vs bright, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Lightbulb dim vs bright. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "C",
+        "kwargs": {
+          "metaphor_scene": "A bright lightbulb floating quietly above a closed mouth while many small mouths chatter loudly around it",
+          "narrative_hint": "(brilliance vs noise)",
+          "orange_accent": "glow inside the lightbulb"
+        },
+        "rationale": "Theme 'brilliant minds don't shine in chatter' → Mode C contrast metaphor — silent bulb vs chattering noise. Orange = the brilliance signal."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:19:27.512278"
     },
     {
       "id": 41,
@@ -622,11 +677,22 @@
       "text": "Parce que ton processeur — il tourne en plein régime non-stop.",
       "image_prompt": "computer processor CPU fan running",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. Computer processor CPU fan running. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. A vintage computer processor chip with cooling fan spinning at high speed, motion blur on the fan blades, heat waves rising, (overworked CPU metaphor). Small Orange (#FF6A00) heat waves and small flames at the top. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "computer processor CPU fan running, doodle, black ink on white, isolated",
       "image_query_en": "computer processor CPU fan running",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, computer processor CPU fan running, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Computer processor CPU fan running. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "C",
+        "kwargs": {
+          "metaphor_scene": "A vintage computer processor chip with cooling fan spinning at high speed, motion blur on the fan blades, heat waves rising",
+          "narrative_hint": "(overworked CPU metaphor)",
+          "orange_accent": "heat waves and small flames at the top"
+        },
+        "rationale": "Direct CPU metaphor in script text → Mode C concrete tech illustration. Orange flames evoke the overheating brain."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:19:27.512311"
     },
     {
       "id": 51,
@@ -746,12 +812,23 @@
       "text": "Les esprits moins formés sont sûrs d'eux. Les esprits aiguisés doutent.",
       "image_prompt": "two stick figures one confident one thoughtful",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. Two stick figures one confident one thoughtful. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. A balance scale with two figures on each side — one figure standing tall with a confident smirk, the other smaller figure scratching their chin in thoughtful doubt, (Dunning-Kruger visual). Small Orange (#FF6A00) glow under the doubting figure showing they are heavier (smarter). Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "two stick figures one confident one thoughtful, doodle, black ink on white, isolated",
       "image_query_en": "two stick figures one confident one thoughtful",
       "text_display": "Les esprits moins formés sont sûrs d'eux. Les esprits aiguisés doutent.",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two stick figures one confident one thoughtful, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Two stick figures one confident one thoughtful. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "C",
+        "kwargs": {
+          "metaphor_scene": "A balance scale with two figures on each side — one figure standing tall with a confident smirk, the other smaller figure scratching their chin in thoughtful doubt",
+          "narrative_hint": "(Dunning-Kruger visual)",
+          "orange_accent": "glow under the doubting figure showing they are heavier (smarter)"
+        },
+        "rationale": "Dunning-Kruger reference — confident-vs-doubt scale. Orange under the doubter signals THIS is the right side."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:19:27.512355"
     },
     {
       "id": 61,
@@ -834,12 +911,23 @@
       "text": "Faux.",
       "image_prompt": "X mark crossing out",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. X mark crossing out. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. A speech bubble with a large X crossing it out, displayed on a sign held by a single hand, (rejection / debunking). Small Orange (#FF6A00) X mark in this colour. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "X mark crossing out, doodle, black ink on white, isolated",
       "image_query_en": "X mark crossing out",
       "text_display": "**Faux.**",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, X mark crossing out, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. X mark crossing out. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "C",
+        "kwargs": {
+          "metaphor_scene": "A speech bubble with a large X crossing it out, displayed on a sign held by a single hand",
+          "narrative_hint": "(rejection / debunking)",
+          "orange_accent": "X mark in this colour"
+        },
+        "rationale": "Single word 'Faux.' = pure rebuttal. Mode C — visualize the rejection via a crossed-out speech bubble. Orange X for emphasis."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:04:58.284874"
     },
     {
       "id": 68,
@@ -872,11 +960,22 @@
       "text": "Un cerveau moyen tourne en ralenti naturellement.",
       "image_prompt": "low gear shift",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. Low gear shift. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. A car engine running at low idle RPM with a slow turning gear and a single small puff of exhaust, (brain at idle). Small Orange (#FF6A00) thin RPM needle pointing low. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "low gear shift, doodle, black ink on white, isolated",
       "image_query_en": "low gear shift",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, low gear shift, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Low gear shift. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "C",
+        "kwargs": {
+          "metaphor_scene": "A car engine running at low idle RPM with a slow turning gear and a single small puff of exhaust",
+          "narrative_hint": "(brain at idle)",
+          "orange_accent": "thin RPM needle pointing low"
+        },
+        "rationale": "Engine-idle metaphor for average brain → Mode C concrete vehicle imagery. Small orange needle indicates the low state."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:19:27.512383"
     },
     {
       "id": 71,
@@ -998,12 +1097,23 @@
       "text": "Ton cerveau dit non. Ça peut être dix pour cent meilleur.",
       "image_prompt": "graph going up arrow",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. Graph going up arrow. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. A simple progress bar at 90 percent filled with a person pushing the last 10 percent slice forward with both hands, (small gain on top of optimum). Small Orange (#FF6A00) the last 10 percent slice in this colour. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "graph going up arrow, doodle, black ink on white, isolated",
       "image_query_en": "graph going up arrow",
       "text_display": "Ton cerveau dit non. Ça peut être **dix pour cent meilleur**.",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, graph going up arrow, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Graph going up arrow. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "C",
+        "kwargs": {
+          "metaphor_scene": "A simple progress bar at 90 percent filled with a person pushing the last 10 percent slice forward with both hands",
+          "narrative_hint": "(small gain on top of optimum)",
+          "orange_accent": "the last 10 percent slice in this colour"
+        },
+        "rationale": "'10 percent meilleur' literal → Mode C progress bar visual. Orange highlights the marginal gain."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:19:27.512415"
     },
     {
       "id": 81,
@@ -1124,12 +1234,23 @@
       "text": "C'est le moteur de toute innovation.",
       "image_prompt": "lightbulb invention idea",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. Lightbulb invention idea. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. A vintage car engine with gears, pistons and pipes, smoke coming out the top, motion lines, (power and forward motion metaphor). Small Orange (#FF6A00) fire flames flickering from the exhaust. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "lightbulb invention idea, doodle, black ink on white, isolated",
       "image_query_en": "lightbulb invention idea",
       "text_display": "C'est le **moteur de toute innovation**.",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, lightbulb invention idea, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Lightbulb invention idea. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "C",
+        "kwargs": {
+          "metaphor_scene": "A vintage car engine with gears, pistons and pipes, smoke coming out the top, motion lines",
+          "narrative_hint": "(power and forward motion metaphor)",
+          "orange_accent": "fire flames flickering from the exhaust"
+        },
+        "rationale": "'C'est le moteur de toute innovation' — literal metaphor (moteur = engine). Mode C concrete drawable. Orange fire ties the engine power to DA energy."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:04:58.284905"
     },
     {
       "id": 91,
@@ -1251,12 +1372,23 @@
       "text": "Les psys appellent ça la contagion émotionnelle.",
       "image_prompt": "two faces mirroring each other",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. Two faces mirroring each other. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. Two people standing close — one with a sad downturned face passing a glowing heart-shaped emotion to the other whose face is starting to mirror the sadness, (emotion transferring like a virus). Small Orange (#FF6A00) the transferring heart emitting warm light between them. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "two faces mirroring each other, doodle, black ink on white, isolated",
       "image_query_en": "two faces mirroring each other",
       "text_display": "Les psys appellent ça **la contagion émotionnelle**.",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, two faces mirroring each other, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Two faces mirroring each other. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "C",
+        "kwargs": {
+          "metaphor_scene": "Two people standing close — one with a sad downturned face passing a glowing heart-shaped emotion to the other whose face is starting to mirror the sadness",
+          "narrative_hint": "(emotion transferring like a virus)",
+          "orange_accent": "the transferring heart emitting warm light between them"
+        },
+        "rationale": "Fix : replace 'stick figures' + 'thought cloud' with 'people' + 'heart-shaped emotion'. Same psych concept, no anti-patterns."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:20:03.565952"
     },
     {
       "id": 101,
@@ -1314,12 +1446,23 @@
       "text": "La clé : filtre. Pas mur.",
       "image_prompt": "filter funnel filtering",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. Filter funnel filtering. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. A coffee filter funnel with arrows pouring liquid through it, alongside a tall solid brick wall with arrows bouncing off, (filter vs wall — flow vs blockage). Small Orange (#FF6A00) filter funnel handle and arrows passing through. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "filter funnel filtering, doodle, black ink on white, isolated",
       "image_query_en": "filter funnel filtering",
       "text_display": "La clé : **filtre. Pas mur**.",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, filter funnel filtering, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Filter funnel filtering. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "C",
+        "kwargs": {
+          "metaphor_scene": "A coffee filter funnel with arrows pouring liquid through it, alongside a tall solid brick wall with arrows bouncing off",
+          "narrative_hint": "(filter vs wall — flow vs blockage)",
+          "orange_accent": "filter funnel handle and arrows passing through"
+        },
+        "rationale": "Direct contrast 'filtre, pas mur' → Mode C two-element metaphor. Orange marks the GOOD option (filter)."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:19:27.512489"
     },
     {
       "id": 106,
@@ -1393,7 +1536,17 @@
       "flux_prompt_E": "sponge icon emotional, doodle, black ink on white, isolated",
       "image_query_en": "sponge icon emotional",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, sponge icon emotional, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Sponge icon emotional. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "B",
+        "kwargs": {
+          "noun_phrase": "Sponge icon emotional",
+          "orange_accent": null
+        },
+        "rationale": "Already user-validated 2026-05-28. Mode B noun-phrase — Klein paints blue sponge naturally for 'empathie en mode éponge'."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:04:58.284920"
     },
     {
       "id": 112,
@@ -1439,12 +1592,24 @@
       "text": "Et abonne-toi — on hack ton cerveau chaque mardi.",
       "image_prompt": "subscribe bell notification",
       "duration_est": 2.5,
-      "klein_prompt": "Simple flat illustration, white background. Subscribe bell notification. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt": "Simple flat illustration, white background. A confident person extending a hand toward the viewer in invitation, big friendly smile with open posture, ready. Orange (#FF6A00) subscribe icon arrow pulsing above their other hand. Minimalist clean doodle style, thick outlines, no text.",
       "flux_prompt_E": "subscribe bell notification, doodle, black ink on white, isolated",
       "image_query_en": "subscribe bell notification",
       "text_display": "Et abonne-toi — on hack ton cerveau **chaque mardi**.",
       "klein_prompt_v1_verbose": "cute pictogram doodle illustration, thick black ink outlines on PURE WHITE background, minimalist hand-drawn flat style, isolated subject centered, plenty of white space, stick figure character with round head + two small black dot eyes + subtle smile, subscribe bell notification, no text, no labels, no clock, clean pure white background, no shading, no gradient, bold outline only",
-      "klein_prompt_version": "v04_simple_2026-05-28"
+      "klein_prompt_version": "recipe_v1_2026-05-29",
+      "klein_prompt_v2_template_only": "Simple flat illustration, white background. Subscribe bell notification. Minimalist clean doodle style, thick outlines, no text.",
+      "klein_prompt_kwargs": {
+        "mode": "A",
+        "kwargs": {
+          "subject": "A confident person",
+          "action": "extending a hand toward the viewer in invitation, big friendly smile",
+          "emotion": "open posture, ready",
+          "orange_element": "subscribe icon arrow pulsing above their other hand"
+        },
+        "rationale": "CTA subscribe → Mode A hero direct address. Orange subscribe icon is the call-to-action focus."
+      },
+      "klein_prompt_applied_at": "2026-05-29T18:19:27.512518"
     },
     {
       "id": 116,

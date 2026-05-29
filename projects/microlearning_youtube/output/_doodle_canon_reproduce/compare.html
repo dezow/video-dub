@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Klein recipe — canon reproduction (Step C)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0;
+         padding: 24px; background: #1a1a1a; color: #eee; }
+  h1 { margin: 0 0 4px 0; font-size: 20px; }
+  .sub { color: #888; margin-bottom: 24px; font-size: 13px; }
+  .grid { display: grid; gap: 24px;
+          grid-template-columns: 200px 1fr 1fr; align-items: center; }
+  .label { font-weight: bold; }
+  .label .slug { font-family: monospace; color: #ff6a00; }
+  .label .desc { display: block; color: #aaa; font-size: 12px;
+                 margin-top: 8px; line-height: 1.5; }
+  img { width: 100%; max-width: 400px; border-radius: 8px;
+        background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+  .head { display: contents; }
+  .head > div { font-size: 12px; color: #888; text-transform: uppercase;
+                letter-spacing: 0.05em; }
+  .checkbox-row { margin: 16px 0 24px; padding: 16px;
+                  background: rgba(255,106,0,0.1); border-radius: 8px;
+                  border: 1px solid rgba(255,106,0,0.3); font-size: 13px; }
+  .pass { color: #4ade80; font-weight: bold; }
+  .fail { color: #f87171; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Klein recipe — canon reproduction (Step C)</h1>
+<div class="sub">
+  Gauche = images user-validées 2026-05-28 (référence). Droite = reproduction
+  via <code>scripts/generate_petitmalin_doodles.py --demo</code> + module
+  <code>shared.klein_prompt_recipe</code>.
+  <br>Même seed (900), même params Flux 2 Dev FP8 — résultat doit être
+  visuellement très proche.
+</div>
+<div class="checkbox-row">
+  <strong>Critère Step C pass</strong> : 8/8 reproductions visuellement
+  équivalentes aux canons (style, couleur, composition). Si une diverge
+  fortement, le canon recipe n'est pas stable — investiguer avant Step A.
+</div>
+<div class="grid">
+  <div class="head">
+    <div>Slug + concept</div>
+    <div>Canon (validé)</div>
+    <div>Reproduction recipe</div>
+  </div>
+
+  <div class="label">
+    <span class="slug">01_power_pose</span>
+    <span class="desc">A confident person standing tall, hands on hips, big smile.<br>Orange glow radiating from body.</span>
+  </div>
+  <img src="../v04_confiance/thumb_right_proposals/klein/01_power_pose.png" alt="canon">
+  <img src="power_pose.png" alt="reproduction">
+
+  <div class="label">
+    <span class="slug">02_crown_head</span>
+    <span class="desc">A smiling person, arms crossed.<br>Orange crown floating + warm orange aura.</span>
+  </div>
+  <img src="../v04_confiance/thumb_right_proposals/klein/02_crown_head.png" alt="canon">
+  <img src="crown_head.png" alt="reproduction">
+
+  <div class="label">
+    <span class="slug">03_mirror_thumbsup</span>
+    <span class="desc">A person + reflection in a mirror + thumbs up.<br>Orange glow on the reflection.</span>
+  </div>
+  <img src="../v04_confiance/thumb_right_proposals/klein/03_mirror_thumbsup.png" alt="canon">
+  <img src="mirror_thumbsup.png" alt="reproduction">
+
+  <div class="label">
+    <span class="slug">04_shield_chest</span>
+    <span class="desc">A person holding a shield + energy radiating.</span>
+  </div>
+  <img src="../v04_confiance/thumb_right_proposals/klein/04_shield_chest.png" alt="canon">
+  <img src="shield_chest.png" alt="reproduction">
+
+  <div class="label">
+    <span class="slug">05_stage_spotlight</span>
+    <span class="desc">A confident person on stage + arms wide + spotlight from above.</span>
+  </div>
+  <img src="../v04_confiance/thumb_right_proposals/klein/05_stage_spotlight.png" alt="canon">
+  <img src="stage_spotlight.png" alt="reproduction">
+
+  <div class="label">
+    <span class="slug">06_fist_pump</span>
+    <span class="desc">A person doing a fist pump + sparks from raised fist.</span>
+  </div>
+  <img src="../v04_confiance/thumb_right_proposals/klein/06_fist_pump.png" alt="canon">
+  <img src="fist_pump.png" alt="reproduction">
+
+  <div class="label">
+    <span class="slug">07_mountain_top</span>
+    <span class="desc">A person on mountain peak + arms raised + sunrise behind.</span>
+  </div>
+  <img src="../v04_confiance/thumb_right_proposals/klein/07_mountain_top.png" alt="canon">
+  <img src="mountain_top.png" alt="reproduction">
+
+  <div class="label">
+    <span class="slug">08_lion_shadow</span>
+    <span class="desc">A person standing tall + casting a large lion shadow.</span>
+  </div>
+  <img src="../v04_confiance/thumb_right_proposals/klein/08_lion_shadow.png" alt="canon">
+  <img src="lion_shadow.png" alt="reproduction">
+</div>
+<div style="margin-top: 40px; padding: 16px; background: #222; border-radius: 8px;">
+  <strong>Manifest lineage</strong> : <a href="_lineage_manifest.json" style="color: #ff6a00;">_lineage_manifest.json</a>
+  (prompts + params + timings per image).
+</div>
+</body>
+</html>
