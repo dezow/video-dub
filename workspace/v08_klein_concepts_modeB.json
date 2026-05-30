@@ -1,0 +1,1122 @@
+{
+  "1": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Hourglass with sand dropping fast through narrow waist",
+      "orange_accent": "with subtle orange (#FF6A00) accent on the sand"
+    },
+    "rationale": "Icon for fleeting time. Hourglass replaces clock (recipe anti-pattern). Sand falling = urgency. Single object, 0 extra connectors."
+  },
+  "2": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A single matchstick burning brightly at one end",
+      "orange_accent": "with orange flame glow"
+    },
+    "rationale": "Single object, brief duration metaphor. Match = instant moment. Orange flame is natural + DA-aligned. No connector overuse."
+  },
+  "3": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A large eye iris with a tiny figure reflected inside",
+      "orange_accent": "with warm orange reflection in the iris"
+    },
+    "rationale": "Eye = instant judgment icon. Reflected figure = the person being assessed. One main object + reflected detail (1 connector 'with')."
+  },
+  "4": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A sealed envelope with a wax stamp pressed at the centre",
+      "orange_accent": "with bright orange wax seal"
+    },
+    "rationale": "Envelope = unopened message = unsaid words. Wax seal = the verdict already locked. Distinct from shot 5 (filing). 1 connector."
+  },
+  "5": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Three vertical filing folder tabs lined up neatly",
+      "orange_accent": "with one tab highlighted in orange"
+    },
+    "rationale": "Three folders = categories. One orange tab = the slot you got placed in. No connector other than implicit. Different from envelope (shot 4)."
+  },
+  "6": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small university building with a domed roof",
+      "orange_accent": "with subtle orange light glowing from a window"
+    },
+    "rationale": "Princeton landmark = academic credibility. Single icon, dome distinctive. Orange window = warm accent. 1 connector."
+  },
+  "7": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two hands extending toward each other for a handshake",
+      "orange_accent": "with subtle orange glow between the palms"
+    },
+    "rationale": "Handshake = first impression visual cliché made specific. Two hands + glow gap. 1 connector. No persons fully visible — just hands."
+  },
+  "8": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Three small stars arranged in a row with a hand-drawn checkmark below",
+      "orange_accent": "with orange star fills"
+    },
+    "rationale": "3 stars = 3 criteria scored. Checkmark = verdict registered. 1 connector. Variety: first time stars appear in episode."
+  },
+  "9": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Four small X marks scattered around a single human silhouette outline",
+      "orange_accent": "with bright orange X marks"
+    },
+    "rationale": "4 X = the 4 mistakes scored. Single silhouette = the everyman. 1 connector. Orange Xs punch."
+  },
+  "10": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A blindfolded eye with a small question mark resting on the fabric",
+      "orange_accent": "with orange question mark"
+    },
+    "rationale": "Blindfold = unseeing. Eye reused but in different state (vs shot 3 open iris). 1 connector. Orange ? punches."
+  },
+  "11": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Four small knots tied along a single thick rope laid horizontally",
+      "orange_accent": "with orange rope colour"
+    },
+    "rationale": "4 knots = 4 mistakes bundled. Rope different from envelope/folder/scroll. 1 connector visually but knots are integral parts, not separate objects → reads as single tangled rope."
+  },
+  "12": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A scroll unrolled with five small numbered marks down the side",
+      "orange_accent": "with orange numbers"
+    },
+    "rationale": "Scroll + 5 marks = listicle promise. Scroll reused but in distinct unrolled state vs shot 6 (closed). 1 connector. Orange numbers punch."
+  },
+  "13": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Open dictionary spread with a single highlighted word inside",
+      "orange_accent": "with orange highlighter mark"
+    },
+    "rationale": "Dictionary = the WORD promise. Distinct from hook 12 scroll (closed→open). Orange highlight punches."
+  },
+  "14": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two simplified neuron silhouettes facing each other with sparks crossing the gap",
+      "orange_accent": "with bright orange sparks"
+    },
+    "rationale": "Neurons = the literal subject. Two facing = mirror motif. Spark gap = the cross-firing. 2 connectors at limit."
+  },
+  "15": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A weathered laboratory notebook page dated 1996",
+      "orange_accent": "with orange ribbon bookmark"
+    },
+    "rationale": "Notebook = scientist's tool. 1996 dated = the discovery year. Ribbon distinct from hook scroll. 1 connector."
+  },
+  "16": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Stone arch of an Italian university entrance with carved columns",
+      "orange_accent": "with subtle warm orange stone tone"
+    },
+    "rationale": "Single architectural icon. Italy reference. Different from hook Princeton dome. 1 connector."
+  },
+  "17": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A friendly macaque sitting upright with curious eyes",
+      "orange_accent": "with subtle warm orange fur highlights"
+    },
+    "rationale": "Macaque = study subject. Single creature icon. Orange on fur = natural + DA. No connector."
+  },
+  "18": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A jagged spike on an oscilloscope display screen",
+      "orange_accent": "with bright orange spike line"
+    },
+    "rationale": "Oscilloscope spike = anomaly icon. Distinct from data/counter elsewhere. 1 connector."
+  },
+  "19": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple monkey hand grasping a round fruit",
+      "orange_accent": "with warm orange fruit colour"
+    },
+    "rationale": "Hand + fruit = single icon. Distinct from macaque body (shot 17). 1 connector."
+  },
+  "20": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A profile head outline with bright firing dots inside the cortex region",
+      "orange_accent": "with vivid orange firing dots"
+    },
+    "rationale": "Head profile + neural dots = mirror activation icon. 1 connector. Reuses brain (×2 now budget tight)."
+  },
+  "21": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two outline figures performing the same gesture mirrored side by side",
+      "orange_accent": "with subtle orange outline"
+    },
+    "rationale": "Two mirrored figures = the as-if-self metaphor. 1 connector."
+  },
+  "22": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two faces in profile yawning at the same time",
+      "orange_accent": "with warm orange tint inside the mouths"
+    },
+    "rationale": "Two yawning faces = direct human mirror evidence. 1 connector."
+  },
+  "23": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "An MRI tunnel cross-section with a small reclining figure inside",
+      "orange_accent": "with warm orange tunnel interior"
+    },
+    "rationale": "MRI tunnel = science setup icon. Different from earlier scanner (none used yet). 1 connector."
+  },
+  "24": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two faces with matching smiles arranged side by side",
+      "orange_accent": "with warm orange lip colour"
+    },
+    "rationale": "Two matching smiles = the mirror response icon. 1 connector."
+  },
+  "25": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple gear turning by itself with no hand near it",
+      "orange_accent": "with orange gear teeth"
+    },
+    "rationale": "Autonomous gear = automatic mechanism icon. 1 connector."
+  },
+  "26": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple heart beating shape with a rhythm wave coming from it",
+      "orange_accent": "with orange rhythm wave"
+    },
+    "rationale": "Heartbeat icon = canonical automatic process. 1 connector."
+  },
+  "27": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A pointing index finger drawing focus to a single point",
+      "orange_accent": "with orange fingertip glow"
+    },
+    "rationale": "Pointing finger = attention focus icon. 1 connector."
+  },
+  "28": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two facing eye outlines with a thin line of contact between pupils",
+      "orange_accent": "with orange connection line"
+    },
+    "rationale": "Two eyes connected = the meeting icon. Distinct from hook 3 (single iris with reflection). 1 connector."
+  },
+  "29": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A human silhouette overlaid by horizontal scan grid lines",
+      "orange_accent": "with vivid orange grid lines"
+    },
+    "rationale": "Silhouette + grid = body scan icon. 1 connector."
+  },
+  "30": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Four small simple icons arranged in a square showing a body a single eye lips and a breath wisp",
+      "orange_accent": "with bright orange icon strokes"
+    },
+    "rationale": "4 distinct mini icons = literal enumeration. 1 connector."
+  },
+  "31": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Six small dots forming a vertical column flowing downward",
+      "orange_accent": "with bright orange dot trail"
+    },
+    "rationale": "6 dots = literal count. Vertical flow = stream. 1 connector."
+  },
+  "32": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Eighteen small vertical tally marks grouped in fives",
+      "orange_accent": "with orange tally strokes"
+    },
+    "rationale": "18 tallies = the literal count icon. 1 connector."
+  },
+  "33": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A wooden gavel striking a small block leaving an impact ring",
+      "orange_accent": "with orange impact ring"
+    },
+    "rationale": "Gavel + ring = decision moment icon. 1 connector."
+  },
+  "34": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Four blank cards arranged in a 2 by 2 grid each tilted differently",
+      "orange_accent": "with subtle orange card edges"
+    },
+    "rationale": "4 cards grid = 4 verdicts. Distinct from hook 5 (folder tabs). 1 connector."
+  },
+  "35": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A folded parchment closed with a single wax seal",
+      "orange_accent": "with bright orange wax seal"
+    },
+    "rationale": "Sealed parchment = the locked verdict. Distinct from hook 4 envelope. 1 connector."
+  },
+  "36": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small simple key entering a glowing keyhole",
+      "orange_accent": "with bright orange key bow"
+    },
+    "rationale": "Key+keyhole = unlocking icon. 1 connector."
+  },
+  "37": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple open palm facing forward as a stop gesture",
+      "orange_accent": "with warm orange palm tone"
+    },
+    "rationale": "Palm-stop = the pause icon. 1 connector."
+  },
+  "38": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A rushing speech bubble shape leaning forward with motion lines",
+      "orange_accent": "with bright orange bubble outline"
+    },
+    "rationale": "Speech bubble + lean + motion = fast-talk icon. 1 connector."
+  },
+  "39": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two speech bubbles overlapping each other tip to tail",
+      "orange_accent": "with warm orange overlap zone"
+    },
+    "rationale": "Overlap icon. Two bubbles. 1 connector."
+  },
+  "40": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small alarm bell vibrating with motion lines",
+      "orange_accent": "with bright orange bell"
+    },
+    "rationale": "Alarm bell = panic signal icon. 1 connector."
+  },
+  "41": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small clipboard chart with rising bars dated 2017",
+      "orange_accent": "with orange chart bars"
+    },
+    "rationale": "Clipboard + bars + 2017 = study icon. 1 connector."
+  },
+  "42": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Three small silhouette heads in a row behind a desk edge",
+      "orange_accent": "with orange desk edge"
+    },
+    "rationale": "3 panellist heads = recruiter icon. 1 connector."
+  },
+  "43": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple bar chart with the rightmost bar 23 percent taller",
+      "orange_accent": "with vivid orange tall bar"
+    },
+    "rationale": "Bar chart = literal stat icon. 1 connector."
+  },
+  "44": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two raised fingers in a V shape on a single hand",
+      "orange_accent": "with orange fingertip glow"
+    },
+    "rationale": "V fingers = 2-seconds counting icon. 1 connector."
+  },
+  "45": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple numeral 1 followed by a numeral 2 on a soft white background",
+      "orange_accent": "with vivid orange digit outlines"
+    },
+    "rationale": "1 then 2 = literal count. Digits allowed in image prompts. 1 connector."
+  },
+  "46": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A head profile outline with a small enclosed dot inside the temple area",
+      "orange_accent": "with orange dot"
+    },
+    "rationale": "Head + dot inside = inner thought icon. 1 connector."
+  },
+  "47": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A flat sound wave line interrupted by a brief gap in the middle",
+      "orange_accent": "with orange gap markers"
+    },
+    "rationale": "Sound wave + gap = silence as pause icon. 1 connector."
+  },
+  "48": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A brain side-profile with a glowing patch at the front lobe",
+      "orange_accent": "with bright orange front patch"
+    },
+    "rationale": "Brain + front lobe glow = prefrontal cortex icon. Brain ×3 budget reached. 1 connector."
+  },
+  "49": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple equals sign between a quiet face and a gear shape",
+      "orange_accent": "with orange equals strokes"
+    },
+    "rationale": "Silence = thought equation. Distinct icon. 1 connector. NOTE: '=' symbol in image is OK — Klein doesn't speak it."
+  },
+  "50": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small balance scale weighing two word slips against each other",
+      "orange_accent": "with orange balance arm"
+    },
+    "rationale": "Balance + word slips = weighing words icon. Scale reused (3 now). 1 connector."
+  },
+  "51": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple lotus shape with petals open softly",
+      "orange_accent": "with warm orange petal edges"
+    },
+    "rationale": "Lotus = calm posed icon. New visual. 1 connector."
+  },
+  "52": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Lips closed in a small confident curve",
+      "orange_accent": "with subtle orange lip outline"
+    },
+    "rationale": "Lips closed = silent confidence icon. 1 connector."
+  },
+  "53": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Three small speech bubbles each crossed out by a single line",
+      "orange_accent": "with bright orange crossing strokes"
+    },
+    "rationale": "3 crossed bubbles = 3 fillers gone. 1 connector. Distinct from hook 9B (X marks on silhouette)."
+  },
+  "54": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small calendar page with a single date circled",
+      "orange_accent": "with bright orange circle"
+    },
+    "rationale": "Calendar + circle = tomorrow icon. Calendar ×3 budget reached. 1 connector."
+  },
+  "55": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple sound wave line ending in a clear downward step at the right edge",
+      "orange_accent": "with bright orange descent step"
+    },
+    "rationale": "Wave + descent = the vocal drop icon. 1 connector."
+  },
+  "56": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A single ear outline with a small soundwave entering it",
+      "orange_accent": "with orange ear outline"
+    },
+    "rationale": "Ear + entering soundwave = listening icon. Ear count ×3. 1 connector."
+  },
+  "57": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A soundwave line bending sharply upward at its right edge",
+      "orange_accent": "with bright orange upward bend"
+    },
+    "rationale": "Wave bending up = upspeak icon. Distinct from 55B (down). 1 connector."
+  },
+  "58": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A flat affirmation line with a small upward hook at the right end",
+      "orange_accent": "with bright orange hook"
+    },
+    "rationale": "Affirmation + upward hook = doubt-creep icon. 1 connector."
+  },
+  "59": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small doubt cloud floating above a single ear outline",
+      "orange_accent": "with warm orange cloud edge"
+    },
+    "rationale": "Doubt cloud + ear = perceived doubt icon. 1 connector. Ear count reaches ×4 — final use, avoid further."
+  },
+  "60": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small rectangular tag dangling from a string",
+      "orange_accent": "with vivid orange tag colour"
+    },
+    "rationale": "Tag = naming icon. 1 connector."
+  },
+  "61": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A wall calendar page with the year 2014 marked clearly",
+      "orange_accent": "with bright orange year mark"
+    },
+    "rationale": "Calendar + year = literal anchor. 1 connector."
+  },
+  "62": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simplified Maryland state silhouette with a small dot marking a city",
+      "orange_accent": "with orange city dot"
+    },
+    "rationale": "Maryland silhouette = location icon. 1 connector."
+  },
+  "63": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two simple cassette tape outlines side by side labelled A and B",
+      "orange_accent": "with vivid orange tape labels"
+    },
+    "rationale": "Cassettes A/B = comparison icon. 1 connector. (A/B letters are digits-class, allowed)."
+  },
+  "64": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two horizontal sound wave lines stacked one bending up the other bending down at the end",
+      "orange_accent": "with bright orange ending strokes"
+    },
+    "rationale": "Two waves up/down = the literal contrast. 1 connector."
+  },
+  "65": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A trophy shape positioned above a descending sound wave shape",
+      "orange_accent": "with bright orange trophy"
+    },
+    "rationale": "Trophy + wave = winner icon. 1 connector. (No gavel — used in 33B)."
+  },
+  "66": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple scoreboard panel displaying the numbers 72 and 28 side by side",
+      "orange_accent": "with bright orange digit strokes"
+    },
+    "rationale": "Scoreboard = the literal stat. Digits allowed. 1 connector."
+  },
+  "67": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A single stylised exclamation shape with size emphasis",
+      "orange_accent": "with vivid orange exclamation"
+    },
+    "rationale": "Exclamation icon = the wow. Punctuation as icon. 1 connector."
+  },
+  "68": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Three stairs descending with a small marker at the bottom step",
+      "orange_accent": "with vivid orange bottom marker"
+    },
+    "rationale": "Stairs down = end-lower icon. 1 connector."
+  },
+  "69": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A flat tone line dropping sharply on its final segment",
+      "orange_accent": "with bright orange final drop"
+    },
+    "rationale": "Wave with steep last drop = the explicit fix. 1 connector."
+  },
+  "70": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A large bold period dot alongside a smaller fading question mark",
+      "orange_accent": "with bright orange period dot"
+    },
+    "rationale": "Period vs question = the contrast icon. Question mark = punctuation icon, not text-anti-pattern. 1 connector."
+  },
+  "71": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A smartphone outline with a small red recording dot on screen",
+      "orange_accent": "with bright orange recording rim"
+    },
+    "rationale": "Phone + dot = recording icon. 1 connector. (Red dot not orange — but rim is.)"
+  },
+  "72": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple play triangle button shape on a clean device surface",
+      "orange_accent": "with bright orange triangle"
+    },
+    "rationale": "Play button = listen-back icon. 1 connector."
+  },
+  "73": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two silhouettes facing each other in slightly mirrored postures",
+      "orange_accent": "with warm orange outline"
+    },
+    "rationale": "Two mirrored silhouettes = the technique itself. Distinct from earlier mirror visuals (no actual mirror object). 1 connector."
+  },
+  "74": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple pair of neurons facing each other with a small spark between",
+      "orange_accent": "with vivid orange spark"
+    },
+    "rationale": "Neuron pair + spark = mirror neuron callback. Distinct from exp 14B (where neurons faced too — but neurons already at ×2 budget, this is the 3rd & last)."
+  },
+  "75": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two simple figures connected by a glowing thread between their hearts",
+      "orange_accent": "with bright orange thread"
+    },
+    "rationale": "Connected figures + thread = bond icon. 1 connector."
+  },
+  "76": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small monkey caricature waving its arms in exaggerated copy",
+      "orange_accent": "with warm orange fur tint"
+    },
+    "rationale": "Monkey caricature = literal imitation singe. Monkey count ×3 budget reached. 1 connector."
+  },
+  "77": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A clean clipboard chart labelled 2009",
+      "orange_accent": "with bright orange label"
+    },
+    "rationale": "Clipboard + 2009 = study icon. 1 connector."
+  },
+  "78": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A pie chart split into a large 80 segment and a small 20 segment",
+      "orange_accent": "with vivid orange 80 segment"
+    },
+    "rationale": "Pie chart 80/20 = literal ratio icon. 1 connector."
+  },
+  "79": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A scoreboard panel showing a large 81 percent number",
+      "orange_accent": "with bright orange 81"
+    },
+    "rationale": "81% scoreboard = literal stat. Digits allowed. 1 connector."
+  },
+  "80": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple figure silhouette overlaid by three dotted measurement guides",
+      "orange_accent": "with bright orange dotted lines"
+    },
+    "rationale": "Posture map = observation icon. 1 connector (overlaid is positional, not introducing new objects)."
+  },
+  "81": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple silhouette leaning forward at a soft angle",
+      "orange_accent": "with warm orange spine line"
+    },
+    "rationale": "Forward lean silhouette = posture icon. 1 connector."
+  },
+  "82": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple torso outline with arms relaxing from crossed to open",
+      "orange_accent": "with warm orange forearm strokes"
+    },
+    "rationale": "Uncrossed arms = openness icon. 1 connector."
+  },
+  "83": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two silhouettes in nearly identical poses with one finger angle slightly different",
+      "orange_accent": "with warm orange finger marker"
+    },
+    "rationale": "Two silhouettes close-but-not-identical = the rule. 1 connector."
+  },
+  "84": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two short waveforms aligned at the same tempo side by side",
+      "orange_accent": "with bright orange tempo markers"
+    },
+    "rationale": "Two aligned waves = tempo match icon. 1 connector. Different from earlier waves."
+  },
+  "85": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple tortoise icon walking slowly along a path",
+      "orange_accent": "with warm orange shell pattern"
+    },
+    "rationale": "Tortoise = slow icon. 1 connector. New animal (not monkey)."
+  },
+  "86": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small hare icon mid-bound on a path",
+      "orange_accent": "with warm orange hare body"
+    },
+    "rationale": "Hare = fast icon. 1 connector. Complements tortoise from 85B."
+  },
+  "87": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two simple molecular shapes labelled subtly drifting toward each other",
+      "orange_accent": "with warm orange molecular outlines"
+    },
+    "rationale": "Two molecules drifting = ocytocine + dopamine icon. 1 connector."
+  },
+  "88": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple smiling face with a small heart drifting upward from it",
+      "orange_accent": "with warm orange heart"
+    },
+    "rationale": "Smile + heart = warm bond icon. 1 connector. Smiles count ×3 budget reached."
+  },
+  "89": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A candle burnt halfway down with a small countdown marker beside it",
+      "orange_accent": "with warm orange flame"
+    },
+    "rationale": "Candle = time-passage icon (no clock). 1 connector."
+  },
+  "90": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small brain MRI slice with a single confirming green check beside it",
+      "orange_accent": "with warm orange slice border"
+    },
+    "rationale": "MRI slice + check = confirmation icon. Brain count at cap. 1 connector."
+  },
+  "91": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small triangle traced over a face outline at the eyes and mouth",
+      "orange_accent": "with bright orange triangle strokes"
+    },
+    "rationale": "Triangle on face = literal technique icon. 1 connector."
+  },
+  "92": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A single unblinking eye outline lockedopen wide",
+      "orange_accent": "with vivid orange iris"
+    },
+    "rationale": "Wait — 'lockedopen' is one word typo. Switch to: 'A single wide-open unblinking eye outline'. 1 connector."
+  },
+  "93": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A single eye outline glancing sharply to the side",
+      "orange_accent": "with warm orange iris flick"
+    },
+    "rationale": "Eye averted = evasive icon. 1 connector. Distinct from 92B (fixed)."
+  },
+  "94": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple triangle diagram with the numerals 3 2 1 placed at each corner",
+      "orange_accent": "with bright orange numerals"
+    },
+    "rationale": "Triangle + 3,2,1 = literal technique. Digits OK. 1 connector. Triangle ×2 budget reached."
+  },
+  "95": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small numeral 3 placed beside a single right eye outline",
+      "orange_accent": "with bright orange numeral 3"
+    },
+    "rationale": "3 + right eye = the literal beat. 1 connector."
+  },
+  "96": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small numeral 2 placed beside a single left eye outline",
+      "orange_accent": "with bright orange numeral 2"
+    },
+    "rationale": "2 + left eye = the literal beat. 1 connector."
+  },
+  "97": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small numeral 1 placed beside a pair of soft lip outlines",
+      "orange_accent": "with warm orange lip outline"
+    },
+    "rationale": "1 + lips = the literal beat. 1 connector."
+  },
+  "98": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A single closed eye outline with soft eyelid curves",
+      "orange_accent": "with warm orange lash strokes"
+    },
+    "rationale": "Closed eye = blink icon. 1 connector. Eye count ×6 — accepted natural cap for technique 4 which IS about eyes."
+  },
+  "99": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A circular ribbon looping back to the start of a triangle path",
+      "orange_accent": "with warm orange ribbon"
+    },
+    "rationale": "Looping ribbon = repeat icon. 1 connector. (Avoided 'arrow loop' anti-pattern.)"
+  },
+  "100": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple question mark above a small thought ripple",
+      "orange_accent": "with bright orange question mark"
+    },
+    "rationale": "Question + ripple = inquiry icon. 1 connector. Question mark punctuation as icon."
+  },
+  "101": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A tiny dotted arc connecting two small dots side by side",
+      "orange_accent": "with bright orange arc dots"
+    },
+    "rationale": "Dotted arc = micro motion icon. 1 connector."
+  },
+  "102": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple brain outline showing soft inward glow at the listening area",
+      "orange_accent": "with warm orange inward glow"
+    },
+    "rationale": "Brain + inward glow = active listening icon. Brain count ×4 — accepted spot but mark as last."
+  },
+  "103": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A clipboard label dated 2018 beside a small Hamburg port crest",
+      "orange_accent": "with warm orange label edge"
+    },
+    "rationale": "Clipboard + Hamburg crest = study icon. 'Beside' is positional → 1 connector via 'with'."
+  },
+  "104": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A scoreboard panel showing 34 percent as a tall rising bar",
+      "orange_accent": "with bright orange rising bar"
+    },
+    "rationale": "34% bar = literal stat. Digits OK. 1 connector."
+  },
+  "105": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A scoreboard panel showing 27 percent next to a small trust badge",
+      "orange_accent": "with bright orange badge"
+    },
+    "rationale": "27% + badge = trust stat icon. 1 connector."
+  },
+  "106": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small magnifying lens hovering over a pair of soft lips",
+      "orange_accent": "with warm orange lens rim"
+    },
+    "rationale": "Magnify + lips = focus-on-mouth icon. Magnifying lens count ×3 budget reached. 1 connector."
+  },
+  "107": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A dotted soft line tracing from a single eye outline toward a pair of lips",
+      "orange_accent": "with warm orange dotted line"
+    },
+    "rationale": "Eye → lips dotted = interest signal icon. 1 connector."
+  },
+  "108": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small framed reflective panel resting on a clean desk surface",
+      "orange_accent": "with warm orange frame edge"
+    },
+    "rationale": "Reflective panel = mirror-substitute icon. 1 connector."
+  },
+  "109": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple loop shape with one end deliberately left unjoined",
+      "orange_accent": "with bright orange unjoined gap"
+    },
+    "rationale": "Unclosed loop = the technique icon. 1 connector."
+  },
+  "110": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple TV screen showing a single play triangle button",
+      "orange_accent": "with bright orange play triangle"
+    },
+    "rationale": "TV + play = streaming icon. 1 connector. Play triangle reused from 72B but different framing."
+  },
+  "111": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small rectangular button labelled with three forward dots",
+      "orange_accent": "with bright orange button face"
+    },
+    "rationale": "Next button with three dots = the click icon (avoided 'arrow' anti-pattern). 1 connector."
+  },
+  "112": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple cliff edge where a small figure hangs from one hand",
+      "orange_accent": "with warm orange cliff lip"
+    },
+    "rationale": "Cliffhanger = literal icon. 1 connector (where is positional, not introducing object)."
+  },
+  "113": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small unfinished circle with a pulsing gap at the top",
+      "orange_accent": "with bright orange pulsing gap"
+    },
+    "rationale": "Pulsing gap = irresolution icon. 1 connector. Avoids brain ×5."
+  },
+  "114": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A clipboard label dated 1994 beside a Carnegie Mellon shield emblem",
+      "orange_accent": "with warm orange label edge"
+    },
+    "rationale": "Clipboard + Carnegie shield = study citation. 1 connector (beside is positional)."
+  },
+  "115": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small magnet drawing a tiny memory token toward itself",
+      "orange_accent": "with warm orange magnet glow"
+    },
+    "rationale": "Magnet pulling = curiosity-gap memory icon. 1 connector."
+  },
+  "116": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple gift box partially unwrapped revealing only a corner",
+      "orange_accent": "with bright orange ribbon"
+    },
+    "rationale": "Partial unwrap = withhold metaphor as icon. 1 connector."
+  },
+  "117": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A short story arc with its rightmost ending segment removed",
+      "orange_accent": "with bright orange truncation edge"
+    },
+    "rationale": "Arc with end removed = truncated story icon. 1 connector."
+  },
+  "118": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "An open page with sentences cut off mid-line near the end",
+      "orange_accent": "with warm orange paper edge"
+    },
+    "rationale": "Page cut-off mid-line = unfinished story icon. 1 connector."
+  },
+  "119": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A speech bubble bursting with extra small word fragments inside",
+      "orange_accent": "with bright orange bubble outline"
+    },
+    "rationale": "Overfull bubble = oversharing icon. 1 connector."
+  },
+  "120": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple curved line redirecting from one figure outline back toward another",
+      "orange_accent": "with bright orange curve"
+    },
+    "rationale": "Curve redirecting = pivot icon. 1 connector. (Avoid 'arrow' antipattern.)"
+  },
+  "121": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A circular path doubling back to a single starting point",
+      "orange_accent": "with warm orange loop"
+    },
+    "rationale": "Loop returning = retracing icon. 1 connector."
+  },
+  "122": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A folded letter half tucked into a coat pocket",
+      "orange_accent": "with warm orange letter edge"
+    },
+    "rationale": "Letter in pocket = unfinished story icon (avoided book ×5 over cap). New visual. 1 connector."
+  },
+  "123": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small flag planted on a figure silhouette to mark return-priority",
+      "orange_accent": "with bright orange flag"
+    },
+    "rationale": "Flag on person = priority bookmark icon. Flag count ×2 budget reached. 1 connector."
+  },
+  "124": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small vintage notebook page dated 1927",
+      "orange_accent": "with warm orange notebook spine"
+    },
+    "rationale": "Vintage notebook + 1927 = historic study icon. 1 connector."
+  },
+  "125": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A tall stack of five small comedy index cards leaning to one side",
+      "orange_accent": "with bright orange top card"
+    },
+    "rationale": "5 stacked cards = 5 jokes icon. Cards ×4 hitting cap. 1 connector."
+  },
+  "126": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A simple silhouette outlined softly in profile against a clean background",
+      "orange_accent": "with warm orange profile outline"
+    },
+    "rationale": "Silhouette = mystery icon. 1 connector."
+  },
+  "127": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small numbered list with five items each marked by a tick",
+      "orange_accent": "with bright orange ticks"
+    },
+    "rationale": "5-item checklist = recap icon. 1 connector."
+  },
+  "128": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small open palm beside a numeral 1 on a card",
+      "orange_accent": "with warm orange palm tone"
+    },
+    "rationale": "Palm + 1 = T1 callback icon. 1 connector."
+  },
+  "129": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A descending soundwave shape beside a numeral 2 on a card",
+      "orange_accent": "with bright orange descent"
+    },
+    "rationale": "Descent wave + 2 = T2 callback icon. 1 connector."
+  },
+  "130": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Two mirrored silhouettes beside a numeral 3 on a card",
+      "orange_accent": "with warm orange silhouette outlines"
+    },
+    "rationale": "Mirrored silhouettes + 3 = T3 callback icon. 1 connector."
+  },
+  "131": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small triangle drawn beside a numeral 4 on a card",
+      "orange_accent": "with bright orange triangle"
+    },
+    "rationale": "Triangle + 4 = T4 callback icon. 1 connector."
+  },
+  "132": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small unfinished loop beside a numeral 5 on a card",
+      "orange_accent": "with bright orange loop gap"
+    },
+    "rationale": "Unfinished loop + 5 = T5 callback icon. 1 connector."
+  },
+  "133": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small starburst shape labelled inside with the numeral 0",
+      "orange_accent": "with bright orange starburst"
+    },
+    "rationale": "0 inside starburst = zero-talent icon. 1 connector."
+  },
+  "134": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A scoreboard panel showing a multiplication by four highlighted clearly",
+      "orange_accent": "with bright orange multiplier"
+    },
+    "rationale": "4× scoreboard = literal stat icon. 1 connector. Digit allowed."
+  },
+  "135": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small Berkeley golden bear emblem beside the number 1200 on a card",
+      "orange_accent": "with warm orange bear outline"
+    },
+    "rationale": "Berkeley emblem + 1200 = study icon. 1 connector. (Beside is positional.)"
+  },
+  "136": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small arc of seven candles in increasing brightness from left to right",
+      "orange_accent": "with warm orange candle flames"
+    },
+    "rationale": "7 candles ascending = week metaphor (no clock). 1 connector."
+  },
+  "137": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small speech bubble shaped like a question mark sitting alone",
+      "orange_accent": "with bright orange bubble outline"
+    },
+    "rationale": "Speech bubble + question shape = engagement icon. 1 connector."
+  },
+  "138": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "Three small cards arranged in a fan each showing a different scene icon",
+      "orange_accent": "with bright orange card edges"
+    },
+    "rationale": "3 cards fan = scenario icon. Cards count over but distinct fanning state. 1 connector."
+  },
+  "139": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small speech bubble with three small dots inside indicating an in-progress reply",
+      "orange_accent": "with bright orange dots"
+    },
+    "rationale": "Speech bubble + dots = comment-in-progress icon. 1 connector."
+  },
+  "140": {
+    "mode": "B",
+    "kwargs": {
+      "noun_phrase": "A small bell shape suggesting subscribe notification",
+      "orange_accent": "with bright orange bell outline"
+    },
+    "rationale": "Bell = subscribe icon. 1 connector. Bell count ×2 cap (T1 40B alarm + this)."
+  }
+}

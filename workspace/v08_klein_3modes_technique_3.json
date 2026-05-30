@@ -1,0 +1,116 @@
+{
+  "_meta": {
+    "episode": "v08_charisme",
+    "section": "technique_3",
+    "title": "Le mirror match",
+    "shots_range": "73-90",
+    "author": "Claude inline 2026-05-30",
+    "object_tally_added": {
+      "linked_figures": 2,
+      "posture_observation": 2,
+      "forward_lean": 1,
+      "arms_crossing": 1,
+      "speech_rate_match": 2,
+      "molecule_chemistry": 2,
+      "warm_bond_aura": 1,
+      "90s_timer_candle": 1,
+      "ratio_80_20": 1,
+      "81_pct_score": 1,
+      "irm_scan_confirm": 1,
+      "monkey_caricature": 1
+    },
+    "running_tally_notes": "Avoid mirror (already ×4-5), brain (cap), eye (cap). New angles: posture/body-language icons, molecule structures (chemistry), candle (timer without clock)."
+  },
+  "concepts": {
+    "73": {
+      "A": {"mode": "A", "kwargs": {"subject": "Two friends", "action": "leaning into a conversation in matching posture", "emotion": "subtle synchrony", "orange_element": "warm glow connecting their shoulders"}, "rationale": "Mirror match intro. Two synced figures. Orange glow DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two silhouettes facing each other in slightly mirrored postures", "orange_accent": "with warm orange outline"}, "rationale": "Two mirrored silhouettes = the technique itself. Distinct from earlier mirror visuals (no actual mirror object). 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two trees swaying in the same gentle breeze direction", "narrative_hint": "synced movement", "orange_accent": "warm orange leaf tints"}, "rationale": "Trees in sync = subtle mirror metaphor. New visual. 1 connector."}
+    },
+    "74": {
+      "A": {"mode": "A", "kwargs": {"subject": "A neuroscientist", "action": "drawing a small neuron pair on a notepad", "emotion": "tying back to the lesson", "orange_element": "neuron drawing highlighted"}, "rationale": "Callback to mirror neurons. Hero recalls. Orange neuron DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple pair of neurons facing each other with a small spark between", "orange_accent": "with vivid orange spark"}, "rationale": "Neuron pair + spark = mirror neuron callback. Distinct from exp 14B (where neurons faced too — but neurons already at ×2 budget, this is the 3rd & last)."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two ripples meeting in the centre of a calm pond", "narrative_hint": "neural echo", "orange_accent": "warm orange ripple rings"}, "rationale": "Pond ripples meeting = neural echo metaphor. New visual. 1 connector."}
+    },
+    "75": {
+      "A": {"mode": "A", "kwargs": {"subject": "Two people", "action": "bonding while subtly copying each other", "emotion": "growing rapport", "orange_element": "warm thread linking their gestures"}, "rationale": "Link from mirroring. Hero rapport. Orange thread DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two simple figures connected by a glowing thread between their hearts", "orange_accent": "with bright orange thread"}, "rationale": "Connected figures + thread = bond icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two interlocked puzzle pieces sitting together neatly", "narrative_hint": "fitting through copying", "orange_accent": "warm orange piece edges"}, "rationale": "Puzzle interlocking = rapport metaphor. New visual. 1 connector."}
+    },
+    "76": {
+      "A": {"mode": "A", "kwargs": {"subject": "An over-enthusiastic copier", "action": "exaggerating every gesture the other does", "emotion": "awkward overstep", "orange_element": "small warning aura at the wrist"}, "rationale": "Imitation singe warning. Hero mimics too much. Orange warning DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small monkey caricature waving its arms in exaggerated copy", "orange_accent": "with warm orange fur tint"}, "rationale": "Monkey caricature = literal imitation singe. Monkey count ×3 budget reached. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A photocopy machine outputting a smudged exaggerated copy of an image", "narrative_hint": "imitation that overshoots", "orange_accent": "warm orange machine glow"}, "rationale": "Photocopy overcopy = imitation overdone. New visual. 1 connector."}
+    },
+    "77": {
+      "A": {"mode": "A", "kwargs": {"subject": "A Princeton researcher", "action": "presenting findings at a podium dated 2009", "emotion": "confident citation", "orange_element": "warm podium light"}, "rationale": "Princeton 2009 = study citation. Hero academic. Orange podium DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A clean clipboard chart labelled 2009", "orange_accent": "with bright orange label"}, "rationale": "Clipboard + 2009 = study icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A library shelf with a single book pulled forward bearing the year 2009 on its spine", "narrative_hint": "archived evidence", "orange_accent": "orange book spine"}, "rationale": "Library + book = citation metaphor. New visual (book/scroll ×4 hit cap). 1 connector."}
+    },
+    "78": {
+      "A": {"mode": "A", "kwargs": {"subject": "A measured imitator", "action": "matching most of a gesture but deviating once on purpose", "emotion": "intentional subtlety", "orange_element": "subtle glow at the divergent finger"}, "rationale": "80/20 embodied. Hero conscious choice. Orange divergence DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A pie chart split into a large 80 segment and a small 20 segment", "orange_accent": "with vivid orange 80 segment"}, "rationale": "Pie chart 80/20 = literal ratio icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A dancer following a partner closely but improvising one extra small step", "narrative_hint": "subtle variation", "orange_accent": "warm orange shoe outline"}, "rationale": "Dancer subtle var = lead+follow metaphor. New visual. 1 connector."}
+    },
+    "79": {
+      "A": {"mode": "A", "kwargs": {"subject": "A warmly received interlocutor", "action": "earning a friendly nod from a peer", "emotion": "instinctive warmth", "orange_element": "warm aura around their shared space"}, "rationale": "81% sympathy embodied. Hero earns. Aura DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A scoreboard panel showing a large 81 percent number", "orange_accent": "with bright orange 81"}, "rationale": "81% scoreboard = literal stat. Digits allowed. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A heart-shaped warmth meter filled nearly to the top edge", "narrative_hint": "rapport almost full", "orange_accent": "warm orange fill"}, "rationale": "Heart meter = rapport metaphor. New visual. 1 connector."}
+    },
+    "80": {
+      "A": {"mode": "A", "kwargs": {"subject": "An observant friend", "action": "studying the posture of someone across a table", "emotion": "attentive reading", "orange_element": "warm focus glow at the eyes"}, "rationale": "Observation embodied. Hero observer. Orange eye glow DA. Eye count ×4 borderline."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple figure silhouette overlaid by three dotted measurement guides", "orange_accent": "with bright orange dotted lines"}, "rationale": "Posture map = observation icon. 1 connector (overlaid is positional, not introducing new objects)."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A painter studying a model before laying the first brushstroke", "narrative_hint": "observation precedes action", "orange_accent": "warm orange palette tone"}, "rationale": "Painter studies model = observation metaphor. New visual. 1 connector."}
+    },
+    "81": {
+      "A": {"mode": "A", "kwargs": {"subject": "A respectful listener", "action": "leaning forward slightly toward a peer", "emotion": "engaged interest", "orange_element": "subtle glow at the lean axis"}, "rationale": "Forward lean = posture matching. Hero adjusts. Orange axis DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple silhouette leaning forward at a soft angle", "orange_accent": "with warm orange spine line"}, "rationale": "Forward lean silhouette = posture icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A reed in a pond gently bending toward another reed", "narrative_hint": "leaning into rapport", "orange_accent": "warm orange reed tip"}, "rationale": "Reed bend = subtle posture metaphor. New visual. 1 connector."}
+    },
+    "82": {
+      "A": {"mode": "A", "kwargs": {"subject": "A relaxed conversationalist", "action": "softly bringing crossed arms toward the centre", "emotion": "openness arriving", "orange_element": "warm glow at the chest"}, "rationale": "Arms uncrossing = posture match. Hero opens. Orange chest DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple torso outline with arms relaxing from crossed to open", "orange_accent": "with warm orange forearm strokes"}, "rationale": "Uncrossed arms = openness icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A flower bud unfolding its first petals at dawn", "narrative_hint": "opening up", "orange_accent": "warm orange petal interior"}, "rationale": "Flower opening = openness metaphor. New visual. 1 connector."}
+    },
+    "83": {
+      "A": {"mode": "A", "kwargs": {"subject": "Two friends", "action": "echoing a posture with a small but clear difference", "emotion": "close but distinct", "orange_element": "warm gap marker between them"}, "rationale": "Close not same. Hero subtle. Orange gap DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two silhouettes in nearly identical poses with one finger angle slightly different", "orange_accent": "with warm orange finger marker"}, "rationale": "Two silhouettes close-but-not-identical = the rule. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two raindrops landing close together but not on the same point", "narrative_hint": "proximity not duplication", "orange_accent": "warm orange droplet tint"}, "rationale": "Raindrops close = adjacent metaphor. New visual. 1 connector."}
+    },
+    "84": {
+      "A": {"mode": "A", "kwargs": {"subject": "A calibrated speaker", "action": "matching the rhythm of the other's speech", "emotion": "rhythmic empathy", "orange_element": "warm pulse line shared between them"}, "rationale": "Speech rate match. Hero pulses. Orange pulse DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two short waveforms aligned at the same tempo side by side", "orange_accent": "with bright orange tempo markers"}, "rationale": "Two aligned waves = tempo match icon. 1 connector. Different from earlier waves."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two metronomes ticking at the same tempo on a shared bench", "narrative_hint": "synced cadence", "orange_accent": "warm orange metronome arms"}, "rationale": "Metronomes synced = tempo metaphor. New visual. 1 connector."}
+    },
+    "85": {
+      "A": {"mode": "A", "kwargs": {"subject": "A patient speaker", "action": "softening the pace to match a slower partner", "emotion": "gentle calibration", "orange_element": "warm slowing glow at the mouth"}, "rationale": "Slow signal. Hero slows. Orange mouth DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple tortoise icon walking slowly along a path", "orange_accent": "with warm orange shell pattern"}, "rationale": "Tortoise = slow icon. 1 connector. New animal (not monkey)."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A snail trailing a slow shimmering path across a leaf", "narrative_hint": "slowing down", "orange_accent": "warm orange shell"}, "rationale": "Snail = slow metaphor. New visual. 1 connector."}
+    },
+    "86": {
+      "A": {"mode": "A", "kwargs": {"subject": "An energised speaker", "action": "picking up the pace to match a quicker partner", "emotion": "lively calibration", "orange_element": "warm motion lines at the mouth"}, "rationale": "Fast signal. Hero quickens. Orange motion DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small hare icon mid-bound on a path", "orange_accent": "with warm orange hare body"}, "rationale": "Hare = fast icon. 1 connector. Complements tortoise from 85B."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A hummingbird hovering at full wingbeat near a single flower", "narrative_hint": "speeding up", "orange_accent": "warm orange wing tips"}, "rationale": "Hummingbird = fast metaphor. New visual. 1 connector."}
+    },
+    "87": {
+      "A": {"mode": "A", "kwargs": {"subject": "A warm presence", "action": "sparking subtle chemistry with a peer", "emotion": "biochemical rapport", "orange_element": "warm molecular halo between them"}, "rationale": "Neurochemistry activated. Hero sparks. Orange halo DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two simple molecular shapes labelled subtly drifting toward each other", "orange_accent": "with warm orange molecular outlines"}, "rationale": "Two molecules drifting = ocytocine + dopamine icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two small sparkling lights twinkling on either side of a shared space", "narrative_hint": "subtle chemistry", "orange_accent": "warm orange sparkles"}, "rationale": "Twin sparkles = chemistry metaphor. New visual. 1 connector."}
+    },
+    "88": {
+      "A": {"mode": "A", "kwargs": {"subject": "A contented listener", "action": "smiling without quite knowing why", "emotion": "unconscious warmth", "orange_element": "subtle glow at the cheeks"}, "rationale": "Unconscious bond. Hero feels good. Orange cheek DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple smiling face with a small heart drifting upward from it", "orange_accent": "with warm orange heart"}, "rationale": "Smile + heart = warm bond icon. 1 connector. Smiles count ×3 budget reached."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A teacup wisping warm steam in a cosy room", "narrative_hint": "feeling at ease", "orange_accent": "warm orange teacup glow"}, "rationale": "Teacup + steam = cosy bond metaphor. New visual. 1 connector."}
+    },
+    "89": {
+      "A": {"mode": "A", "kwargs": {"subject": "A composed practitioner", "action": "waiting through the first ninety seconds of contact", "emotion": "patient catalysis", "orange_element": "warm glow building over time"}, "rationale": "90 second delay. Hero waits. Orange build DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A candle burnt halfway down with a small countdown marker beside it", "orange_accent": "with warm orange flame"}, "rationale": "Candle = time-passage icon (no clock). 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A tea kettle starting to steam after a long simmer", "narrative_hint": "delayed catalysis", "orange_accent": "warm orange steam"}, "rationale": "Kettle steaming = patient brew metaphor. New visual. 1 connector."}
+    },
+    "90": {
+      "A": {"mode": "A", "kwargs": {"subject": "A neuroscientist", "action": "presenting a confirming MRI scan from 2015", "emotion": "evidence-backed certainty", "orange_element": "warm scan highlight"}, "rationale": "IRM 2015 confirmation. Hero presents. Orange scan DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small brain MRI slice with a single confirming green check beside it", "orange_accent": "with warm orange slice border"}, "rationale": "MRI slice + check = confirmation icon. Brain count at cap. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A glowing pin landing precisely on a target spot on a chart", "narrative_hint": "evidence pinned", "orange_accent": "warm orange pin"}, "rationale": "Pin on chart = evidence confirmation metaphor. New visual. 1 connector."}
+    }
+  }
+}

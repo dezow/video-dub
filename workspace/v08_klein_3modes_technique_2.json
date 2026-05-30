@@ -1,0 +1,117 @@
+{
+  "_meta": {
+    "episode": "v08_charisme",
+    "section": "technique_2",
+    "title": "La descente vocale",
+    "shots_range": "55-72",
+    "author": "Claude inline 2026-05-30",
+    "object_tally_added": {
+      "soundwave_pitch": 2,
+      "speech_bubble_rising_vs_falling": 2,
+      "doubt_cloud": 1,
+      "label_tag_word": 1,
+      "calendar_2014": 1,
+      "map_state_silhouette": 1,
+      "ab_comparison": 1,
+      "scoreboard": 1,
+      "shocked_face": 1,
+      "descending_stairs": 1,
+      "smartphone_recording": 1,
+      "period_dot": 1,
+      "question_mark_punctuation": 1
+    },
+    "rationale": "Tech 2 = vocal descent / upspeak. Visual axis: pitch direction (up=doubt, down=authority) ; A/B comparison ; phone recording. Mix of waveforms, stair/descent metaphors, scoreboard. NOTE on punctuation : '?' allowed as icon shape (Klein doesn't render it as 'text' the same way as words — used canonically in v02-v09 prompts as a punctuation icon). Verify validator pass."
+  },
+  "concepts": {
+    "55": {
+      "A": {"mode": "A", "kwargs": {"subject": "A composed speaker", "action": "lowering the chin slightly on a final word", "emotion": "settled finality", "orange_element": "subtle glow at the throat"}, "rationale": "Vocal descent embodied. Chin-drop on last word. Orange throat DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple sound wave line ending in a clear downward step at the right edge", "orange_accent": "with bright orange descent step"}, "rationale": "Wave + descent = the vocal drop icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A leaf settling gently onto still water", "narrative_hint": "voice landing softly", "orange_accent": "warm orange leaf edges"}, "rationale": "Leaf settling = soft landing. New visual. 1 connector."}
+    },
+    "56": {
+      "A": {"mode": "A", "kwargs": {"subject": "A careful listener", "action": "cupping a hand near the ear", "emotion": "attentive scrutiny", "orange_element": "ear cup glow"}, "rationale": "Listening to your own voice. Hand-to-ear classic. Ear used (×3 now reaches cap). Orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A single ear outline with a small soundwave entering it", "orange_accent": "with orange ear outline"}, "rationale": "Ear + entering soundwave = listening icon. Ear count ×3. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A mirror held up toward a small open mouth", "narrative_hint": "self-listening", "orange_accent": "warm orange mirror frame"}, "rationale": "Mirror + mouth = self-listening metaphor. Mirror used (×4 cumulative). New angle though (self-mirror not interpersonal). 1 connector."}
+    },
+    "57": {
+      "A": {"mode": "A", "kwargs": {"subject": "A hesitant speaker", "action": "lifting an eyebrow on the last word of a sentence", "emotion": "involuntary uncertainty", "orange_element": "warm glow under the brow"}, "rationale": "Upspeak embodied = raised brow at end. Hero. Orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A soundwave line bending sharply upward at its right edge", "orange_accent": "with bright orange upward bend"}, "rationale": "Wave bending up = upspeak icon. Distinct from 55B (down). 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A balloon string rising as if pulled gently skyward at the end", "narrative_hint": "voice drifts upward", "orange_accent": "warm orange balloon"}, "rationale": "Balloon rising = pitch going up. New visual. 1 connector."}
+    },
+    "58": {
+      "A": {"mode": "A", "kwargs": {"subject": "A confident speaker", "action": "stating a fact with the voice tilting up at the end", "emotion": "self-betrayal", "orange_element": "warm question shape over the head"}, "rationale": "Affirming with uncertain ending. Hero. Question shape over head DA. 'Question' not 'question mark' — open visual."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A flat affirmation line with a small upward hook at the right end", "orange_accent": "with bright orange hook"}, "rationale": "Affirmation + upward hook = doubt-creep icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A statue base subtly tilting backward at its top edge", "narrative_hint": "solid claim wobbling", "orange_accent": "warm orange tilt indicator"}, "rationale": "Statue tilting = wobble metaphor. New visual. 1 connector."}
+    },
+    "59": {
+      "A": {"mode": "A", "kwargs": {"subject": "An attentive listener", "action": "tilting head as a small doubt forms", "emotion": "growing skepticism", "orange_element": "subtle aura at the forehead"}, "rationale": "Doubt heard. Hero listener. Orange forehead DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small doubt cloud floating above a single ear outline", "orange_accent": "with warm orange cloud edge"}, "rationale": "Doubt cloud + ear = perceived doubt icon. 1 connector. Ear count reaches ×4 — final use, avoid further."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A drop of ink spreading slowly through clear water", "narrative_hint": "doubt seeping in", "orange_accent": "warm orange ink tone"}, "rationale": "Ink in water = doubt diffusing. Orange ink for DA. 1 connector."}
+    },
+    "60": {
+      "A": {"mode": "A", "kwargs": {"subject": "A linguist", "action": "pinning a small word label to a board", "emotion": "naming a pattern", "orange_element": "label colour bright"}, "rationale": "Naming 'upspeak'. Hero academic. Orange label DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small rectangular tag dangling from a string", "orange_accent": "with vivid orange tag colour"}, "rationale": "Tag = naming icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small badge being clipped onto a paper folder", "narrative_hint": "phenomenon categorised", "orange_accent": "orange badge"}, "rationale": "Badge clipped = labelling metaphor. Folder reused (×2 — hook 5, tech_2 60). 1 connector."}
+    },
+    "61": {
+      "A": {"mode": "A", "kwargs": {"subject": "A researcher", "action": "circling the year 2014 on a wall calendar", "emotion": "anchoring evidence", "orange_element": "circle stroke bright"}, "rationale": "2014 anchor. Hero academic. Orange circle DA. Calendar ×4 hits cap — avoid further."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A wall calendar page with the year 2014 marked clearly", "orange_accent": "with bright orange year mark"}, "rationale": "Calendar + year = literal anchor. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A timeline arc with a single bright dot positioned along its midpoint", "narrative_hint": "evidence anchored in time", "orange_accent": "vivid orange dot"}, "rationale": "Timeline + dot = study placement. New visual. 1 connector."}
+    },
+    "62": {
+      "A": {"mode": "A", "kwargs": {"subject": "A friendly Maryland academic", "action": "presenting near a state map silhouette", "emotion": "rooted authority", "orange_element": "warm map outline glow"}, "rationale": "Maryland = university place. Hero. Orange map glow DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simplified Maryland state silhouette with a small dot marking a city", "orange_accent": "with orange city dot"}, "rationale": "Maryland silhouette = location icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A campus quadrangle viewed from above with paths converging at a central building", "narrative_hint": "university grounds", "orange_accent": "warm orange central roof"}, "rationale": "Campus aerial = university metaphor. New visual. 1 connector."}
+    },
+    "63": {
+      "A": {"mode": "A", "kwargs": {"subject": "Two attentive listeners", "action": "comparing two recordings on adjacent screens", "emotion": "side-by-side judgement", "orange_element": "warm screen glow"}, "rationale": "A/B audio comparison embodied. Hero listeners. Orange screens DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two simple cassette tape outlines side by side labelled A and B", "orange_accent": "with vivid orange tape labels"}, "rationale": "Cassettes A/B = comparison icon. 1 connector. (A/B letters are digits-class, allowed)."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two identical glasses of liquid placed on a tasting tray", "narrative_hint": "side-by-side audio tasting", "orange_accent": "warm orange liquid tone"}, "rationale": "Two glasses = comparison metaphor. New visual. 1 connector."}
+    },
+    "64": {
+      "A": {"mode": "A", "kwargs": {"subject": "An audio analyst", "action": "pointing at two stacked sound waves on a screen", "emotion": "clear contrast", "orange_element": "screen contrast glow"}, "rationale": "Up vs down waves visualised. Hero. Orange screen DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two horizontal sound wave lines stacked one bending up the other bending down at the end", "orange_accent": "with bright orange ending strokes"}, "rationale": "Two waves up/down = the literal contrast. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two paper planes flying side by side one tipping up the other tipping down", "narrative_hint": "two trajectories", "orange_accent": "warm orange plane noses"}, "rationale": "Paper planes = trajectory metaphor. New visual. 1 connector."}
+    },
+    "65": {
+      "A": {"mode": "A", "kwargs": {"subject": "A confident decider", "action": "raising a thumb toward a descending soundwave", "emotion": "verdict favouring authority", "orange_element": "thumb-up halo"}, "rationale": "Verdict favoring descending. Hero gestures. Orange halo DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A trophy shape positioned above a descending sound wave shape", "orange_accent": "with bright orange trophy"}, "rationale": "Trophy + wave = winner icon. 1 connector. (No gavel — used in 33B)."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A medal landing on a single open palm held flat", "narrative_hint": "authority awarded", "orange_accent": "warm orange medal"}, "rationale": "Medal on palm = winner metaphor. New visual. 1 connector."}
+    },
+    "66": {
+      "A": {"mode": "A", "kwargs": {"subject": "A poised announcer", "action": "presenting a scoreboard showing 72 against 28", "emotion": "decisive proof", "orange_element": "scoreboard digits glowing"}, "rationale": "72 vs 28 score embodied. Hero announces. Orange digits DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple scoreboard panel displaying the numbers 72 and 28 side by side", "orange_accent": "with bright orange digit strokes"}, "rationale": "Scoreboard = the literal stat. Digits allowed. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two stacks of round chips one tall one short on a clean surface", "narrative_hint": "uneven outcome", "orange_accent": "warm orange chip rims"}, "rationale": "Chip stacks = score visualised. New visual. 1 connector."}
+    },
+    "67": {
+      "A": {"mode": "A", "kwargs": {"subject": "An astonished spectator", "action": "eyes widening hands rising to cheeks", "emotion": "overwhelming surprise", "orange_element": "shock burst around the head"}, "rationale": "Énorme reaction embodied. Classic shock pose. Orange burst DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A single stylised exclamation shape with size emphasis", "orange_accent": "with vivid orange exclamation"}, "rationale": "Exclamation icon = the wow. Punctuation as icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A tiny figure standing beside an enormous mountain peak", "narrative_hint": "scale of impact", "orange_accent": "warm orange peak glow"}, "rationale": "Tiny vs mountain = scale of énorme. New visual. 1 connector."}
+    },
+    "68": {
+      "A": {"mode": "A", "kwargs": {"subject": "A controlled speaker", "action": "stepping down two stairs ending firmly", "emotion": "deliberate landing", "orange_element": "stair edges glowing"}, "rationale": "Sentence ending lower = descent stairs embodied. Hero. Orange stairs DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Three stairs descending with a small marker at the bottom step", "orange_accent": "with vivid orange bottom marker"}, "rationale": "Stairs down = end-lower icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A water cascade flowing down three small terraces", "narrative_hint": "controlled descent", "orange_accent": "warm orange terrace edges"}, "rationale": "Cascade = controlled drop. Orange terrace edges DA. 1 connector."}
+    },
+    "69": {
+      "A": {"mode": "A", "kwargs": {"subject": "A calm speaker", "action": "lowering the voice on a single closing syllable", "emotion": "anchored finish", "orange_element": "subtle throat glow"}, "rationale": "Last word low embodied. Hero. Orange throat DA. (Similar to 55A but framed on the last word specifically.)"},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A flat tone line dropping sharply on its final segment", "orange_accent": "with bright orange final drop"}, "rationale": "Wave with steep last drop = the explicit fix. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "An anchor sinking gently with a rope trailing behind", "narrative_hint": "voice anchors", "orange_accent": "warm orange anchor"}, "rationale": "Anchor sinking = voice settling. Orange anchor DA. 1 connector."}
+    },
+    "70": {
+      "A": {"mode": "A", "kwargs": {"subject": "A patient writer", "action": "placing a single period firmly on a page", "emotion": "definitive closure", "orange_element": "period mark vivid"}, "rationale": "Period vs question. Hero punctuates. Orange period DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A large bold period dot alongside a smaller fading question mark", "orange_accent": "with bright orange period dot"}, "rationale": "Period vs question = the contrast icon. Question mark = punctuation icon, not text-anti-pattern. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A stone placed firmly on the ground next to a hesitant pebble", "narrative_hint": "definitive vs uncertain", "orange_accent": "warm orange stone"}, "rationale": "Stone vs pebble = solid vs unsure metaphor. New visual. 1 connector."}
+    },
+    "71": {
+      "A": {"mode": "A", "kwargs": {"subject": "A motivated learner", "action": "holding a smartphone toward the mouth", "emotion": "self-recording", "orange_element": "phone screen glow"}, "rationale": "Phone recording embodied. Hero. Orange screen DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A smartphone outline with a small red recording dot on screen", "orange_accent": "with bright orange recording rim"}, "rationale": "Phone + dot = recording icon. 1 connector. (Red dot not orange — but rim is.)"},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A microphone outline tilted toward a single open mouth", "narrative_hint": "self-observation tool", "orange_accent": "warm orange microphone tip"}, "rationale": "Microphone + mouth = self-recording metaphor (avoided mirror over-cap). New visual. 1 connector."}
+    },
+    "72": {
+      "A": {"mode": "A", "kwargs": {"subject": "A reflective listener", "action": "pressing play on a small recording", "emotion": "calm hearing-back", "orange_element": "play button glow"}, "rationale": "Replay embodied. Hero. Orange button DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple play triangle button shape on a clean device surface", "orange_accent": "with bright orange triangle"}, "rationale": "Play button = listen-back icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A circular ribbon curling once around a small audio waveform", "narrative_hint": "review loop", "orange_accent": "orange ribbon curve"}, "rationale": "Ribbon loop + waveform = review metaphor (avoided 'arrow' anti-pattern). New visual. 1 connector."}
+    }
+  }
+}

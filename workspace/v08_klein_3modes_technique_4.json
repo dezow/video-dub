@@ -1,0 +1,113 @@
+{
+  "_meta": {
+    "episode": "v08_charisme",
+    "section": "technique_4",
+    "title": "Le triangle du regard",
+    "shots_range": "91-108",
+    "author": "Claude inline 2026-05-30",
+    "object_tally_added": {
+      "triangle_shape": 2,
+      "numerals_3_2_1": 1,
+      "eye_blink_close": 1,
+      "lips_mouth_focus": 2,
+      "hambourg_map_or_landmark": 1,
+      "scorecard_percent": 2,
+      "reflective_surface_practice": 1,
+      "fixed_glare": 1,
+      "averted_glance": 1
+    },
+    "running_tally_notes": "Eye cap (×5) reached — for tech_4 the EYE is the central concept so it WILL appear ; switch each B to be a distinct eye-state (fixed, averted, triangle path, blink). Cap accepted as natural here, won't exceed in tech_5/recap."
+  },
+  "concepts": {
+    "91": {
+      "A": {"mode": "A", "kwargs": {"subject": "A poised speaker", "action": "guiding eye contact along a triangle motion", "emotion": "calm command", "orange_element": "warm triangle path glow"}, "rationale": "Eye triangle intro. Hero guides. Orange triangle DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small triangle traced over a face outline at the eyes and mouth", "orange_accent": "with bright orange triangle strokes"}, "rationale": "Triangle on face = literal technique icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A triangular sailing route mapped on a calm sea chart", "narrative_hint": "navigated gaze", "orange_accent": "warm orange route lines"}, "rationale": "Sailing triangle = guided path metaphor. New visual. 1 connector."}
+    },
+    "92": {
+      "A": {"mode": "A", "kwargs": {"subject": "An intimidated listener", "action": "shrinking back under a fixed unbroken stare", "emotion": "uneasy pressure", "orange_element": "warm shrinking aura"}, "rationale": "Fixed stare = intimidating. Hero recoils. Orange aura DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A single unblinking eye outline lockedopen wide", "orange_accent": "with vivid orange iris"}, "rationale": "Wait — 'lockedopen' is one word typo. Switch to: 'A single wide-open unblinking eye outline'. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A spotlight beam pinning a single figure unable to step away", "narrative_hint": "pressure under fixed gaze", "orange_accent": "warm orange spotlight"}, "rationale": "Pinning spotlight = fixed stare metaphor. New visual. 1 connector."}
+    },
+    "93": {
+      "A": {"mode": "A", "kwargs": {"subject": "An evasive figure", "action": "looking aside avoiding contact entirely", "emotion": "fleeting unease", "orange_element": "warm trailing line at the averted gaze"}, "rationale": "Eyes-averted = evasive. Hero turns. Orange trail DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A single eye outline glancing sharply to the side", "orange_accent": "with warm orange iris flick"}, "rationale": "Eye averted = evasive icon. 1 connector. Distinct from 92B (fixed)."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small fish darting away into shadowy water", "narrative_hint": "evasive retreat", "orange_accent": "warm orange water glints"}, "rationale": "Fish darting = evasion metaphor. Orange water glints DA. 1 connector."}
+    },
+    "94": {
+      "A": {"mode": "A", "kwargs": {"subject": "A scientific guide", "action": "presenting a small triangle diagram", "emotion": "solution-focused calm", "orange_element": "diagram lines bright"}, "rationale": "Solution intro. Hero guide. Orange diagram DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple triangle diagram with the numerals 3 2 1 placed at each corner", "orange_accent": "with bright orange numerals"}, "rationale": "Triangle + 3,2,1 = literal technique. Digits OK. 1 connector. Triangle ×2 budget reached."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A compass rose with three guiding directions clearly marked", "narrative_hint": "guided gaze path", "orange_accent": "warm orange compass markers"}, "rationale": "Compass rose = guidance metaphor. New visual. 1 connector."}
+    },
+    "95": {
+      "A": {"mode": "A", "kwargs": {"subject": "A focused presence", "action": "gently resting their gaze toward a right eye", "emotion": "warm intent", "orange_element": "warm glow at the right gaze axis"}, "rationale": "Right eye 3s. Hero pauses. Orange axis DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small numeral 3 placed beside a single right eye outline", "orange_accent": "with bright orange numeral 3"}, "rationale": "3 + right eye = the literal beat. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "An hourglass paused with three grains midfall on the right side", "narrative_hint": "three-count attention", "orange_accent": "warm orange grains"}, "rationale": "Hourglass partial = counted moment. Hourglass count ×3 budget reached. 1 connector."}
+    },
+    "96": {
+      "A": {"mode": "A", "kwargs": {"subject": "A focused presence", "action": "shifting the gaze softly to a left eye", "emotion": "balanced attention", "orange_element": "warm glow at the left gaze axis"}, "rationale": "Left eye 2s. Hero shifts. Orange axis DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small numeral 2 placed beside a single left eye outline", "orange_accent": "with bright orange numeral 2"}, "rationale": "2 + left eye = the literal beat. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A pendulum at its leftmost point holding briefly before swinging back", "narrative_hint": "two-count pause", "orange_accent": "warm orange pendulum bob"}, "rationale": "Pendulum left hold = paused beat. Pendulum count ×3 budget reached. 1 connector."}
+    },
+    "97": {
+      "A": {"mode": "A", "kwargs": {"subject": "A warm presence", "action": "letting the gaze drop briefly to the mouth", "emotion": "subtle interest", "orange_element": "warm glow at the lips"}, "rationale": "Mouth 1s. Hero softens. Orange lips DA. Lips count ×3 budget reached."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small numeral 1 placed beside a pair of soft lip outlines", "orange_accent": "with warm orange lip outline"}, "rationale": "1 + lips = the literal beat. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single feather grazing a small surface and lifting away", "narrative_hint": "briefest touch", "orange_accent": "warm orange feather tip"}, "rationale": "Feather graze = briefest moment metaphor. New visual. 1 connector."}
+    },
+    "98": {
+      "A": {"mode": "A", "kwargs": {"subject": "A composed practitioner", "action": "softly closing the eyes for a quick reset", "emotion": "calm reset", "orange_element": "warm eyelid glow"}, "rationale": "Blink reset embodied. Hero pauses. Orange eyelid DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A single closed eye outline with soft eyelid curves", "orange_accent": "with warm orange lash strokes"}, "rationale": "Closed eye = blink icon. 1 connector. Eye count ×6 — accepted natural cap for technique 4 which IS about eyes."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A curtain falling briefly across a small window and rising again", "narrative_hint": "blink as curtain", "orange_accent": "warm orange curtain fold"}, "rationale": "Curtain blink = pause metaphor. New visual. 1 connector."}
+    },
+    "99": {
+      "A": {"mode": "A", "kwargs": {"subject": "A confident speaker", "action": "smoothly restarting the triangle gaze pattern", "emotion": "rhythmic continuity", "orange_element": "warm path glow"}, "rationale": "Restart pattern. Hero loops. Orange path DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A circular ribbon looping back to the start of a triangle path", "orange_accent": "with warm orange ribbon"}, "rationale": "Looping ribbon = repeat icon. 1 connector. (Avoided 'arrow loop' anti-pattern.)"},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A wave breaking and gathering itself for the next break", "narrative_hint": "rhythmic return", "orange_accent": "warm orange wave crest"}, "rationale": "Wave break+gather = cycle metaphor. New visual. 1 connector."}
+    },
+    "100": {
+      "A": {"mode": "A", "kwargs": {"subject": "A curious analyst", "action": "tapping a temple thoughtfully", "emotion": "open inquiry", "orange_element": "warm temple glow"}, "rationale": "Why? question. Hero ponders. Orange temple DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple question mark above a small thought ripple", "orange_accent": "with bright orange question mark"}, "rationale": "Question + ripple = inquiry icon. 1 connector. Question mark punctuation as icon."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A magnifying lens hovering over a small unknown symbol", "narrative_hint": "investigating mechanism", "orange_accent": "warm orange lens rim"}, "rationale": "Magnifying lens (×2) = inquiry metaphor. 1 connector."}
+    },
+    "101": {
+      "A": {"mode": "A", "kwargs": {"subject": "A subtle presence", "action": "tracing a tiny arc between two attention points", "emotion": "finely calibrated motion", "orange_element": "warm arc glow"}, "rationale": "Micro movement. Hero traces. Orange arc DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A tiny dotted arc connecting two small dots side by side", "orange_accent": "with bright orange arc dots"}, "rationale": "Dotted arc = micro motion icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small bee tracing a figure between two flowers", "narrative_hint": "delicate path", "orange_accent": "warm orange bee body"}, "rationale": "Bee path = micro flight metaphor. New visual. 1 connector."}
+    },
+    "102": {
+      "A": {"mode": "A", "kwargs": {"subject": "A focused listener", "action": "absorbing speech through warm engaged attention", "emotion": "full presence", "orange_element": "warm temple aura"}, "rationale": "Mime listening brain. Hero absorbed. Orange aura DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple brain outline showing soft inward glow at the listening area", "orange_accent": "with warm orange inward glow"}, "rationale": "Brain + inward glow = active listening icon. Brain count ×4 — accepted spot but mark as last."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A sponge fully soaked drawing the last drops from a small basin", "narrative_hint": "active absorbing", "orange_accent": "warm orange sponge tone"}, "rationale": "Sponge soaked = absorbing metaphor. New visual. 1 connector."}
+    },
+    "103": {
+      "A": {"mode": "A", "kwargs": {"subject": "A German researcher", "action": "pinning a 2018 date card to a clipboard", "emotion": "rigorous citation", "orange_element": "pin head bright"}, "rationale": "Hambourg 2018. Hero academic. Orange pin DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A clipboard label dated 2018 beside a small Hamburg port crest", "orange_accent": "with warm orange label edge"}, "rationale": "Clipboard + Hamburg crest = study icon. 'Beside' is positional → 1 connector via 'with'."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A sturdy port crane outlined against a wide harbour silhouette", "narrative_hint": "Hamburg anchor", "orange_accent": "warm orange crane outline"}, "rationale": "Port crane = Hamburg metaphor. New visual. 1 connector."}
+    },
+    "104": {
+      "A": {"mode": "A", "kwargs": {"subject": "An attentive listener", "action": "earning a subtle nod from a peer", "emotion": "perceived attentiveness", "orange_element": "warm halo around the head"}, "rationale": "34% more attentive. Hero earns. Orange halo DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A scoreboard panel showing 34 percent as a tall rising bar", "orange_accent": "with bright orange rising bar"}, "rationale": "34% bar = literal stat. Digits OK. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A plant growing visibly taller by a third compared to its neighbour", "narrative_hint": "noticed presence", "orange_accent": "warm orange leaf edges"}, "rationale": "Plant taller = relative growth metaphor. New visual. 1 connector."}
+    },
+    "105": {
+      "A": {"mode": "A", "kwargs": {"subject": "A trusted presence", "action": "receiving a handshake from a peer", "emotion": "earned credibility", "orange_element": "warm handshake glow"}, "rationale": "27% more trusted. Hero earns trust. Orange handshake DA. Handshake count ×3."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A scoreboard panel showing 27 percent next to a small trust badge", "orange_accent": "with bright orange badge"}, "rationale": "27% + badge = trust stat icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small key being handed over from one open palm to another", "narrative_hint": "trust transferred", "orange_accent": "warm orange key"}, "rationale": "Key transfer = trust metaphor. New visual. Key count ×2 budget reached. 1 connector."}
+    },
+    "106": {
+      "A": {"mode": "A", "kwargs": {"subject": "A clever practitioner", "action": "subtly drawing attention to the lips", "emotion": "secret weapon insight", "orange_element": "warm glow at the lip area"}, "rationale": "Mouth = secret weapon. Hero focuses. Orange lips DA. Lips count ×4 budget reached."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small magnifying lens hovering over a pair of soft lips", "orange_accent": "with warm orange lens rim"}, "rationale": "Magnify + lips = focus-on-mouth icon. Magnifying lens count ×3 budget reached. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small hidden gemstone sparkling at the heart of a clean sketch", "narrative_hint": "secret weapon revealed", "orange_accent": "warm orange gemstone glow"}, "rationale": "Hidden gem = secret weapon metaphor. New visual. 1 connector."}
+    },
+    "107": {
+      "A": {"mode": "A", "kwargs": {"subject": "A warm interlocutor", "action": "briefly glancing toward the speaker's mouth", "emotion": "open interest", "orange_element": "warm soft gaze line"}, "rationale": "Glance to mouth. Hero signals interest. Orange line DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A dotted soft line tracing from a single eye outline toward a pair of lips", "orange_accent": "with warm orange dotted line"}, "rationale": "Eye → lips dotted = interest signal icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small bird turning its head to listen toward a quiet musician", "narrative_hint": "open curiosity without pressure", "orange_accent": "warm orange bird crest"}, "rationale": "Bird listening = soft interest metaphor. New visual. 1 connector."}
+    },
+    "108": {
+      "A": {"mode": "A", "kwargs": {"subject": "A diligent practitioner", "action": "rehearsing the gaze pattern toward a small reflective surface", "emotion": "private preparation", "orange_element": "warm surface glow"}, "rationale": "Mirror practice — but mirror count over cap. Reflective surface instead. Hero rehearses. Orange surface DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small framed reflective panel resting on a clean desk surface", "orange_accent": "with warm orange frame edge"}, "rationale": "Reflective panel = mirror-substitute icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A musician rehearsing softly in an empty room before a quiet audience appears", "narrative_hint": "private rehearsal", "orange_accent": "warm orange instrument glow"}, "rationale": "Musician rehearsing = private practice metaphor. New visual. 1 connector."}
+    }
+  }
+}

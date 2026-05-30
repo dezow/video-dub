@@ -1,0 +1,115 @@
+{
+  "_meta": {
+    "episode": "v08_charisme",
+    "section": "technique_5",
+    "title": "La boucle ouverte",
+    "shots_range": "109-126",
+    "author": "Claude inline 2026-05-30",
+    "object_tally_added": {
+      "tv_screen_play": 1,
+      "next_episode_arrow_free": 1,
+      "cliffhanger_edge": 2,
+      "story_arc_truncated": 2,
+      "ellipsis_dots": 1,
+      "page_open_unfinished": 1,
+      "bookmark_in_book": 1,
+      "carnegie_mellon_landmark": 1,
+      "curiosity_gap": 1,
+      "joke_cards": 1,
+      "mysterious_silhouette": 1
+    },
+    "running_tally_notes": "Brain ×4 — last use here would push ×5 ; avoid. New angles : screen+play button, hanging edge/cliff, ellipsis as story unfinished, bookmark in middle of book."
+  },
+  "concepts": {
+    "109": {
+      "A": {"mode": "A", "kwargs": {"subject": "An intriguing storyteller", "action": "leaving a phrase suspended mid-sentence", "emotion": "playful suspense", "orange_element": "warm glow at the unfinished syllable"}, "rationale": "Open loop intro. Hero teases. Orange suspended syllable DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple loop shape with one end deliberately left unjoined", "orange_accent": "with bright orange unjoined gap"}, "rationale": "Unclosed loop = the technique icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "An unfinished bridge stretching across a river with its last section missing", "narrative_hint": "open invitation to cross", "orange_accent": "warm orange bridge edges"}, "rationale": "Unfinished bridge = open-loop metaphor. New visual. 1 connector."}
+    },
+    "110": {
+      "A": {"mode": "A", "kwargs": {"subject": "A late-night viewer", "action": "settling in front of a streaming screen", "emotion": "captured attention", "orange_element": "warm screen glow"}, "rationale": "Netflix reference. Hero viewer. Orange screen DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple TV screen showing a single play triangle button", "orange_accent": "with bright orange play triangle"}, "rationale": "TV + play = streaming icon. 1 connector. Play triangle reused from 72B but different framing."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A cosy couch facing a glowing rectangle on a far wall", "narrative_hint": "binge-watching setting", "orange_accent": "warm orange rectangle glow"}, "rationale": "Cosy + glowing screen = streaming metaphor. New visual. 1 connector."}
+    },
+    "111": {
+      "A": {"mode": "A", "kwargs": {"subject": "A hooked viewer", "action": "instinctively reaching toward a next-episode button", "emotion": "compelled curiosity", "orange_element": "warm finger glow toward the button"}, "rationale": "Click next embodied. Hero compelled. Orange finger DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small rectangular button labelled with three forward dots", "orange_accent": "with bright orange button face"}, "rationale": "Next button with three dots = the click icon (avoided 'arrow' anti-pattern). 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A finger about to press a single glowing dot on a clean surface", "narrative_hint": "the irresistible click", "orange_accent": "warm orange dot glow"}, "rationale": "Finger pressing dot = click metaphor. New visual. 1 connector."}
+    },
+    "112": {
+      "A": {"mode": "A", "kwargs": {"subject": "A storyteller", "action": "leaving a tale dangling at a precipice", "emotion": "designed suspense", "orange_element": "warm cliff edge glow"}, "rationale": "Cliffhanger. Hero designs. Orange cliff DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple cliff edge where a small figure hangs from one hand", "orange_accent": "with warm orange cliff lip"}, "rationale": "Cliffhanger = literal icon. 1 connector (where is positional, not introducing object)."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single question mark suspended above a long quiet pause", "narrative_hint": "answer withheld", "orange_accent": "bright orange question mark"}, "rationale": "Question + pause = unresolved metaphor. New visual. 1 connector."}
+    },
+    "113": {
+      "A": {"mode": "A", "kwargs": {"subject": "A restless thinker", "action": "fidgeting unable to settle the unfinished thought", "emotion": "intolerant of open loops", "orange_element": "warm tension glow at the temples"}, "rationale": "Brain hates loops. Hero restless. Orange tension DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small unfinished circle with a pulsing gap at the top", "orange_accent": "with bright orange pulsing gap"}, "rationale": "Pulsing gap = irresolution icon. 1 connector. Avoids brain ×5."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A puzzle missing its single last piece sitting beside the assembled rest", "narrative_hint": "incompleteness aches", "orange_accent": "warm orange missing-slot edge"}, "rationale": "Missing puzzle piece = irresolution metaphor. New visual. Puzzle ×2 budget reached. 1 connector."}
+    },
+    "114": {
+      "A": {"mode": "A", "kwargs": {"subject": "A Carnegie Mellon scholar", "action": "presenting a chart dated 1994", "emotion": "academic citation", "orange_element": "warm chart highlight"}, "rationale": "Loewenstein 1994. Hero academic. Orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A clipboard label dated 1994 beside a Carnegie Mellon shield emblem", "orange_accent": "with warm orange label edge"}, "rationale": "Clipboard + Carnegie shield = study citation. 1 connector (beside is positional)."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A university bell tower silhouette standing against a clear sky", "narrative_hint": "Carnegie Mellon anchor", "orange_accent": "warm orange tower lights"}, "rationale": "Bell tower = university metaphor. New visual. 1 connector."}
+    },
+    "115": {
+      "A": {"mode": "A", "kwargs": {"subject": "A curious learner", "action": "gripped by an irresistible gap of information", "emotion": "drawn forward", "orange_element": "warm pull glow at the chest"}, "rationale": "Curiosity gap forces memory. Hero pulled. Orange pull DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small magnet drawing a tiny memory token toward itself", "orange_accent": "with warm orange magnet glow"}, "rationale": "Magnet pulling = curiosity-gap memory icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A door slightly ajar revealing only a sliver of a brighter room beyond", "narrative_hint": "irresistible glimpse", "orange_accent": "warm orange light through the gap"}, "rationale": "Door ajar = curiosity gap metaphor. New visual. 1 connector."}
+    },
+    "116": {
+      "A": {"mode": "A", "kwargs": {"subject": "A wise storyteller", "action": "withholding a single detail mid-tale", "emotion": "intentional restraint", "orange_element": "warm glow at the held-back hand"}, "rationale": "Don't give all. Hero restrains. Orange hand DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple gift box partially unwrapped revealing only a corner", "orange_accent": "with bright orange ribbon"}, "rationale": "Partial unwrap = withhold metaphor as icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A magician holding a card face-down before revealing it", "narrative_hint": "deliberate restraint", "orange_accent": "warm orange card back"}, "rationale": "Magician face-down = restraint metaphor. New visual. Card reused (×3 budget cap). 1 connector."}
+    },
+    "117": {
+      "A": {"mode": "A", "kwargs": {"subject": "A patient narrator", "action": "pausing before a story's resolution", "emotion": "intentional pause", "orange_element": "warm pause glow at the lips"}, "rationale": "Story pause. Hero pauses. Orange lips DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A short story arc with its rightmost ending segment removed", "orange_accent": "with bright orange truncation edge"}, "rationale": "Arc with end removed = truncated story icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A piece of music written on a stave with the final notes left blank", "narrative_hint": "unresolved cadence", "orange_accent": "warm orange stave lines"}, "rationale": "Blank stave = musical pause metaphor. New visual. 1 connector."}
+    },
+    "118": {
+      "A": {"mode": "A", "kwargs": {"subject": "A skilled storyteller", "action": "halting just before the punchline", "emotion": "calculated cliff", "orange_element": "warm edge glow at the cut"}, "rationale": "Stop before chute. Hero halts. Orange edge DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "An open page with sentences cut off mid-line near the end", "orange_accent": "with warm orange paper edge"}, "rationale": "Page cut-off mid-line = unfinished story icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A roller coaster track ending suddenly at a high crest", "narrative_hint": "deliberate halt at the peak", "orange_accent": "warm orange track rails"}, "rationale": "Coaster ending mid-air = punchline withheld metaphor. New visual. 1 connector."}
+    },
+    "119": {
+      "A": {"mode": "A", "kwargs": {"subject": "An over-explainer", "action": "gesturing eagerly to launch into details", "emotion": "premature reveal", "orange_element": "warm trail at the gesturing hands"}, "rationale": "Bad example: I'll explain. Hero overshares. Orange trail DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A speech bubble bursting with extra small word fragments inside", "orange_accent": "with bright orange bubble outline"}, "rationale": "Overfull bubble = oversharing icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A pinata broken open with all its candies scattered immediately", "narrative_hint": "everything spilled at once", "orange_accent": "warm orange candy wrappers"}, "rationale": "Pinata scattered = premature reveal metaphor. New visual. 1 connector."}
+    },
+    "120": {
+      "A": {"mode": "A", "kwargs": {"subject": "A confident pivoter", "action": "redirecting attention back to the partner mid-tale", "emotion": "elegant deflection", "orange_element": "warm glow at the redirect motion"}, "rationale": "Good example: pivot to 'et toi?'. Hero pivots. Orange motion DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple curved line redirecting from one figure outline back toward another", "orange_accent": "with bright orange curve"}, "rationale": "Curve redirecting = pivot icon. 1 connector. (Avoid 'arrow' antipattern.)"},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A ball gently passed back across a small table toward another hand", "narrative_hint": "conversational ball returned", "orange_accent": "warm orange ball"}, "rationale": "Ball pass back = pivot metaphor. New visual. 1 connector."}
+    },
+    "121": {
+      "A": {"mode": "A", "kwargs": {"subject": "A returning listener", "action": "looping the conversation back toward an earlier thread", "emotion": "drawn back", "orange_element": "warm thread glow"}, "rationale": "They return to your story. Hero pulled back. Orange thread DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A circular path doubling back to a single starting point", "orange_accent": "with warm orange loop"}, "rationale": "Loop returning = retracing icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A boomerang returning to the hand that threw it", "narrative_hint": "what you withheld comes back", "orange_accent": "warm orange boomerang wings"}, "rationale": "Boomerang return = drawn-back metaphor. New visual. 1 connector."}
+    },
+    "122": {
+      "A": {"mode": "A", "kwargs": {"subject": "A memorable narrator", "action": "carrying a half-told story in their pocket like a quiet hook", "emotion": "lasting imprint", "orange_element": "warm pocket glow"}, "rationale": "Person with unfinished story. Hero carries. Orange pocket DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A folded letter half tucked into a coat pocket", "orange_accent": "with warm orange letter edge"}, "rationale": "Letter in pocket = unfinished story icon (avoided book ×5 over cap). New visual. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A spool of thread with a long trailing tail not yet cut", "narrative_hint": "story still spinning", "orange_accent": "warm orange thread"}, "rationale": "Trailing thread = unfinished story metaphor. New visual. 1 connector."}
+    },
+    "123": {
+      "A": {"mode": "A", "kwargs": {"subject": "A subtly compelling presence", "action": "earning a returning glance from a peer", "emotion": "magnetic recall", "orange_element": "warm subtle glow at the returning gaze"}, "rationale": "Brain flagged: return to this person. Hero earns return. Orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small flag planted on a figure silhouette to mark return-priority", "orange_accent": "with bright orange flag"}, "rationale": "Flag on person = priority bookmark icon. Flag count ×2 budget reached. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small lighthouse keeping a single boat coming back across the bay", "narrative_hint": "drawn back to the source", "orange_accent": "warm orange lighthouse beam"}, "rationale": "Lighthouse drawing = magnetic recall metaphor. Lighthouse ×2 budget reached. 1 connector."}
+    },
+    "124": {
+      "A": {"mode": "A", "kwargs": {"subject": "A Soviet-era psychologist", "action": "studying memory effects at a desk dated 1927", "emotion": "early discovery", "orange_element": "warm desk lamp glow"}, "rationale": "Zeigarnik 1927. Hero historic academic. Orange lamp DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small vintage notebook page dated 1927", "orange_accent": "with warm orange notebook spine"}, "rationale": "Vintage notebook + 1927 = historic study icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A vintage typewriter mid-line with one key still pressed", "narrative_hint": "early-century discovery", "orange_accent": "warm orange typewriter keys"}, "rationale": "Vintage typewriter = early-20th-century metaphor. New visual. 1 connector."}
+    },
+    "125": {
+      "A": {"mode": "A", "kwargs": {"subject": "A subtle conversationalist", "action": "outperforming a stack of comedy quips", "emotion": "quiet impact", "orange_element": "warm glow rising above the stack"}, "rationale": "Better than 5 jokes. Hero outperforms. Orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A tall stack of five small comedy index cards leaning to one side", "orange_accent": "with bright orange top card"}, "rationale": "5 stacked cards = 5 jokes icon. Cards ×4 hitting cap. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single trumpet playing softly outshining a small chorus on stage", "narrative_hint": "subtle louder than loud", "orange_accent": "warm orange trumpet bell"}, "rationale": "Solo trumpet = subtle-wins metaphor. New visual. 1 connector."}
+    },
+    "126": {
+      "A": {"mode": "A", "kwargs": {"subject": "An understated presence", "action": "stepping back with quiet intrigue", "emotion": "mysterious calm", "orange_element": "warm halo at the silhouette edge"}, "rationale": "Mysterious without forcing. Hero retreats slightly. Orange halo DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple silhouette outlined softly in profile against a clean background", "orange_accent": "with warm orange profile outline"}, "rationale": "Silhouette = mystery icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A figure walking calmly into a soft mist that hides their further path", "narrative_hint": "intrigue without effort", "orange_accent": "warm orange mist edge"}, "rationale": "Walking into mist = mystery metaphor. New visual. 1 connector."}
+    }
+  }
+}

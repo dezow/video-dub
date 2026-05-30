@@ -1,0 +1,117 @@
+{
+  "_meta": {
+    "episode": "v08_charisme",
+    "section": "technique_1",
+    "title": "La pause stratégique",
+    "shots_range": "37-54",
+    "author": "Claude inline 2026-05-30",
+    "object_tally_added": {
+      "speed_motion_blur": 1,
+      "stopwatch_or_hourglass": 1,
+      "interview_panel": 2,
+      "percentage_bar": 1,
+      "fingers_counting": 1,
+      "numerals_two": 1,
+      "mouth_lips_silenced": 2,
+      "soundwave_pause": 1,
+      "brain_cortex": 1,
+      "calm_zen": 1,
+      "calendar_appointment": 1,
+      "scale_weighing": 1,
+      "crossed_out_X": 1
+    },
+    "rationale": "Technique 1 = pause-before-response. Visual axis: speed/race vs calm/stop ; instant talk vs measured silence ; brain prefrontal cortex + 2-second counting. Run brain to ×3 budget here (cortex visual) — avoid further brain in remaining techniques. Calendar (~tomorrow) introduced here. List-card intro (shot 37) has concept too but it's mostly cosmetic — list-card MP4 will render the section transition."
+  },
+  "concepts": {
+    "37": {
+      "A": {"mode": "A", "kwargs": {"subject": "A speaker", "action": "raising an open palm signalling pause", "emotion": "calm authority", "orange_element": "warm halo behind the palm"}, "rationale": "List-card intro. Palm-up = the pause gesture incarnated. Orange halo DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple open palm facing forward as a stop gesture", "orange_accent": "with warm orange palm tone"}, "rationale": "Palm-stop = the pause icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A traffic light cluster with the middle amber lamp lit", "narrative_hint": "intentional yellow before action", "orange_accent": "amber lamp glowing"}, "rationale": "Amber = pause-before-go. New visual. 1 connector."}
+    },
+    "38": {
+      "A": {"mode": "A", "kwargs": {"subject": "A rushed individual", "action": "blurting out words mid-stride", "emotion": "speedy panic", "orange_element": "motion lines trailing the mouth"}, "rationale": "Too-fast-talker incarnated. Motion lines orange = DA + urgency."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A rushing speech bubble shape leaning forward with motion lines", "orange_accent": "with bright orange bubble outline"}, "rationale": "Speech bubble + lean + motion = fast-talk icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A car peeling off the start line leaving a tyre trail", "narrative_hint": "instant launch", "orange_accent": "warm orange tyre trail"}, "rationale": "Race start = too-fast metaphor. New visual. 1 connector."}
+    },
+    "39": {
+      "A": {"mode": "A", "kwargs": {"subject": "An eager respondent", "action": "interrupting the other's last syllable", "emotion": "overeager momentum", "orange_element": "ribbon connecting their mouths"}, "rationale": "Overlapping voices visualised. Ribbon orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two speech bubbles overlapping each other tip to tail", "orange_accent": "with warm orange overlap zone"}, "rationale": "Overlap icon. Two bubbles. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A relay baton handoff happening too early in mid-air", "narrative_hint": "premature take-over", "orange_accent": "orange baton"}, "rationale": "Relay too soon = jumping in. New visual. 1 connector."}
+    },
+    "40": {
+      "A": {"mode": "A", "kwargs": {"subject": "A startled listener", "action": "shoulders tensing eyes widening", "emotion": "alarmed panic", "orange_element": "shock burst behind the head"}, "rationale": "Alarm reaction embodied. Orange shock burst DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small alarm bell vibrating with motion lines", "orange_accent": "with bright orange bell"}, "rationale": "Alarm bell = panic signal icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A startled bird flapping suddenly off a branch", "narrative_hint": "instinctive flight response", "orange_accent": "warm orange wing tips"}, "rationale": "Bird startled = fight-flight metaphor. New visual. 1 connector."}
+    },
+    "41": {
+      "A": {"mode": "A", "kwargs": {"subject": "A composed Stanford researcher", "action": "presenting a chart at a small podium", "emotion": "academic confidence", "orange_element": "warm desk lamp on the chart"}, "rationale": "Stanford 2017 = academic citation. Hero presenter. Lamp DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small clipboard chart with rising bars dated 2017", "orange_accent": "with orange chart bars"}, "rationale": "Clipboard + bars + 2017 = study icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A pin landing precisely on the year 2017 on a wall calendar", "narrative_hint": "study anchor", "orange_accent": "orange pin head"}, "rationale": "Calendar pin = research date anchor. Reuses calendar (×2 now). 1 connector."}
+    },
+    "42": {
+      "A": {"mode": "A", "kwargs": {"subject": "Three interview panellists", "action": "nodding subtly toward a candidate", "emotion": "evaluative approval", "orange_element": "warm desk lamp lighting the table"}, "rationale": "Panel = recruiter scene. Hero candidate evaluated. Orange lamp DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Three small silhouette heads in a row behind a desk edge", "orange_accent": "with orange desk edge"}, "rationale": "3 panellist heads = recruiter icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A row of three checkmarks across a single line", "narrative_hint": "unanimous judgement", "orange_accent": "orange checkmark strokes"}, "rationale": "3 checkmarks = panel verdict (avoided stamp ×4 over-reuse). New visual. 1 connector."}
+    },
+    "43": {
+      "A": {"mode": "A", "kwargs": {"subject": "A confident professional", "action": "stepping onto a higher block on a tiered podium", "emotion": "boosted competence", "orange_element": "podium tier highlighted"}, "rationale": "Step-up = 23% boost embodied. Hero rises. Orange tier DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple bar chart with the rightmost bar 23 percent taller", "orange_accent": "with vivid orange tall bar"}, "rationale": "Bar chart = literal stat icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small flag planted at the top of a stairway step", "narrative_hint": "competence rises", "orange_accent": "orange flag"}, "rationale": "Flag on a step = competence boost (avoided 'arrow' anti-pattern from SCAFFOLD_SUFFIX). New visual. 1 connector."}
+    },
+    "44": {
+      "A": {"mode": "A", "kwargs": {"subject": "A poised speaker", "action": "tapping two fingers softly in time", "emotion": "deliberate counting", "orange_element": "fingertip glow"}, "rationale": "2-finger tap = silent counting embodied. Orange fingertips DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two raised fingers in a V shape on a single hand", "orange_accent": "with orange fingertip glow"}, "rationale": "V fingers = 2-seconds counting icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two sand drops falling slowly inside a vertical glass tube", "narrative_hint": "deliberate two-beat pause", "orange_accent": "orange tube rim"}, "rationale": "Two falling grains = counted beats. Distinct from hook hourglass icon. 1 connector."}
+    },
+    "45": {
+      "A": {"mode": "A", "kwargs": {"subject": "A serene figure", "action": "mouthing two silent counts internally", "emotion": "inner pacing", "orange_element": "warm pulse near the throat"}, "rationale": "Inner counting incarnated. Throat pulse orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple numeral 1 followed by a numeral 2 on a soft white background", "orange_accent": "with vivid orange digit outlines"}, "rationale": "1 then 2 = literal count. Digits allowed in image prompts. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two heartbeats drawn as twin pulse waves stacked vertically", "narrative_hint": "internal cadence", "orange_accent": "orange pulse waves"}, "rationale": "Twin pulse = inner two-beat. New visual. 1 connector."}
+    },
+    "46": {
+      "A": {"mode": "A", "kwargs": {"subject": "A composed figure", "action": "with a quiet thought sphere inside the head silhouette", "emotion": "internal restraint", "orange_element": "sphere glowing"}, "rationale": "Inner sphere = in your head. Orange glow DA. 1 connector."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A head profile outline with a small enclosed dot inside the temple area", "orange_accent": "with orange dot"}, "rationale": "Head + dot inside = inner thought icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A soundproof glass bubble dome enclosing a tiny figure", "narrative_hint": "interior privacy", "orange_accent": "warm orange dome rim"}, "rationale": "Glass dome = silence-inside metaphor. New visual. 1 connector."}
+    },
+    "47": {
+      "A": {"mode": "A", "kwargs": {"subject": "An attentive listener", "action": "tilting head toward a quiet moment", "emotion": "active stillness", "orange_element": "ear glow"}, "rationale": "Silence-as-listening incarnated. Orange ear DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A flat sound wave line interrupted by a brief gap in the middle", "orange_accent": "with orange gap markers"}, "rationale": "Sound wave + gap = silence as pause icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single piano key held with fingers paused mid-press", "narrative_hint": "intentional silence", "orange_accent": "warm orange key tone"}, "rationale": "Piano key held = held silence. New visual. 1 connector."}
+    },
+    "48": {
+      "A": {"mode": "A", "kwargs": {"subject": "A thoughtful figure", "action": "with a glowing area highlighted at the forehead", "emotion": "engaged thinking", "orange_element": "forehead glow"}, "rationale": "Cortex préfrontal = forehead glow. Hero. Orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A brain side-profile with a glowing patch at the front lobe", "orange_accent": "with bright orange front patch"}, "rationale": "Brain + front lobe glow = prefrontal cortex icon. Brain ×3 budget reached. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small lighthouse beam projecting forward from a hill", "narrative_hint": "frontal beacon of thought", "orange_accent": "warm orange beam"}, "rationale": "Lighthouse forward beam = prefrontal projection. New visual. 1 connector."}
+    },
+    "49": {
+      "A": {"mode": "A", "kwargs": {"subject": "A composed listener", "action": "nodding slowly after a brief pause", "emotion": "considered acknowledgement", "orange_element": "subtle aura at the temples"}, "rationale": "Silence → réflexion connection. Hero nod. Aura DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple equals sign between a quiet face and a gear shape", "orange_accent": "with orange equals strokes"}, "rationale": "Silence = thought equation. Distinct icon. 1 connector. NOTE: '=' symbol in image is OK — Klein doesn't speak it."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "An empty silent room with a single thought ripple forming in air", "narrative_hint": "silence breeds thought", "orange_accent": "orange ripple lines"}, "rationale": "Silent room + ripple = quiet generates thinking. New visual. 1 connector."}
+    },
+    "50": {
+      "A": {"mode": "A", "kwargs": {"subject": "A careful speaker", "action": "weighing two words on tiny palm balances", "emotion": "deliberate weighting", "orange_element": "balance arms glowing"}, "rationale": "Weighing words incarnated. Hero literal balance. Orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small balance scale weighing two word slips against each other", "orange_accent": "with orange balance arm"}, "rationale": "Balance + word slips = weighing words icon. Scale reused (3 now). 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A jeweller examining a single gem with quiet care", "narrative_hint": "considered evaluation", "orange_accent": "warm orange gem facets"}, "rationale": "Jeweller gem = careful evaluation. New visual. 1 connector."}
+    },
+    "51": {
+      "A": {"mode": "A", "kwargs": {"subject": "A serene figure", "action": "standing tall shoulders relaxed", "emotion": "grounded poise", "orange_element": "warm aura at the shoulders"}, "rationale": "Posé = calm groundedness. Hero. Aura DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple lotus shape with petals open softly", "orange_accent": "with warm orange petal edges"}, "rationale": "Lotus = calm posed icon. New visual. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A tree trunk standing firm with deep roots visible below ground", "narrative_hint": "groundedness", "orange_accent": "warm orange root tips"}, "rationale": "Tree + roots = posed-from-within metaphor. New visual. 1 connector."}
+    },
+    "52": {
+      "A": {"mode": "A", "kwargs": {"subject": "A composed individual", "action": "closing the lips with a small confident smile", "emotion": "speech withheld", "orange_element": "subtle lip outline"}, "rationale": "Sans rien dire = lips together. Hero. Orange lip DA. Distinct from hook 4 (silent pre-speech)."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Lips closed in a small confident curve", "orange_accent": "with subtle orange lip outline"}, "rationale": "Lips closed = silent confidence icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A clean white card placed face-down on a table", "narrative_hint": "unsaid signal", "orange_accent": "warm orange card edge"}, "rationale": "Face-down card = unsaid power. New visual. 1 connector."}
+    },
+    "53": {
+      "A": {"mode": "A", "kwargs": {"subject": "A confident speaker", "action": "with three crossed-out filler bubbles fading", "emotion": "verbal cleanliness", "orange_element": "cross marks bright"}, "rationale": "heu/hum/bah eliminated incarnated. Crossed bubbles. Orange X DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Three small speech bubbles each crossed out by a single line", "orange_accent": "with bright orange crossing strokes"}, "rationale": "3 crossed bubbles = 3 fillers gone. 1 connector. Distinct from hook 9B (X marks on silhouette)."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Three pebbles tossed into a still pond making clean rings", "narrative_hint": "noise replaced by clean signal", "orange_accent": "orange ripple rings"}, "rationale": "Pebbles + rings = clean speech metaphor. New visual. 1 connector."}
+    },
+    "54": {
+      "A": {"mode": "A", "kwargs": {"subject": "A motivated practitioner", "action": "circling a date on a small calendar", "emotion": "committed planning", "orange_element": "circle stroke bright"}, "rationale": "Test demain = action item embodied. Hero plans. Orange circle DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small calendar page with a single date circled", "orange_accent": "with bright orange circle"}, "rationale": "Calendar + circle = tomorrow icon. Calendar ×3 budget reached. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single seed dropping into freshly turned soil", "narrative_hint": "planting the practice", "orange_accent": "warm orange seed shell"}, "rationale": "Seed planting = ready-for-tomorrow metaphor. New visual. 1 connector."}
+    }
+  }
+}

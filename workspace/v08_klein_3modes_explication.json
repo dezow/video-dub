@@ -1,0 +1,145 @@
+{
+  "_meta": {
+    "episode": "v08_charisme",
+    "section": "explication",
+    "shots_range": "13-36",
+    "author": "Claude inline 2026-05-30",
+    "object_tally_explication_added": {
+      "mirror_or_duplicate": 3,
+      "monkey_macaque": 2,
+      "scanning_or_grid": 2,
+      "brain_or_neuron": 2,
+      "smiling_or_face_mimic": 2,
+      "verdict_or_stamp": 2,
+      "4_categories_or_boxes": 1,
+      "data_stream_or_counters": 2,
+      "lab_or_microscope": 1,
+      "calendar_or_year": 1,
+      "lock_or_key": 1
+    },
+    "running_total_used": "hourglass×2 (hook), eye×3 (h+e mirror eyes), book/scroll×3, brain×2, scale×2, sealed_envelope×1 (hook4), star/marble×1, sand×1, monkey×2, mirror×3, scan×2, verdict×2, smile×2, lock×1, data_counter×2, calendar×1",
+    "rationale": "Explication is the SCIENCE block. Visual = neuroscience metaphors (neurons, lab, IRM scanner) + research authority (Italian lab Parme, Californie IRM 2010) + the inter-personal scanning loop (mirror+body) + the verdict rendered (gavel/stamp). Avoid repeating hook hourglass / eye-iris — use different angles. Hacker shot 36 = keyhole metaphor (no anglicisme in visual, FR safe)."
+  },
+  "concepts": {
+    "13": {
+      "A": {"mode": "A", "kwargs": {"subject": "An attentive listener", "action": "leaning slightly forward toward an open book", "emotion": "focused curiosity", "orange_element": "page glow lighting the listener's face"}, "rationale": "Hero invites the viewer into the science. Book = the word coming. Page glow = DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Open dictionary spread with a single highlighted word inside", "orange_accent": "with orange highlighter mark"}, "rationale": "Dictionary = the WORD promise. Distinct from hook 12 scroll (closed→open). Orange highlight punches."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A spotlight beam landing on a single word floating in space", "narrative_hint": "naming a hidden mechanism", "orange_accent": "warm orange spotlight glow"}, "rationale": "Spotlight = revelation. Floating word = the term about to land. Distinct visual from anything in hook."}
+    },
+    "14": {
+      "A": {"mode": "A", "kwargs": {"subject": "Two strangers", "action": "mirroring each other's posture in profile", "emotion": "synchronised stillness", "orange_element": "arcing line connecting their heads"}, "rationale": "Mirror = the central metaphor. Two profiles facing = visual echo. Orange arc = DA + connection."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two simplified neuron silhouettes facing each other with sparks crossing the gap", "orange_accent": "with bright orange sparks"}, "rationale": "Neurons = the literal subject. Two facing = mirror motif. Spark gap = the cross-firing. 2 connectors at limit."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two identical curved lines forming a perfect mirrored shape", "narrative_hint": "neural reflection", "orange_accent": "orange highlight on the symmetry axis"}, "rationale": "Pure abstract symmetry = mirror at simplest. Distinct from icon — pure geometry."}
+    },
+    "15": {
+      "A": {"mode": "A", "kwargs": {"subject": "A meticulous scientist", "action": "pinning a 1996 date card to a corkboard", "emotion": "methodical certainty", "orange_element": "pin head bright"}, "rationale": "Hero researcher + date pinning = origin story. Cork + pin = lab vintage. Orange pin = DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A weathered laboratory notebook page dated 1996", "orange_accent": "with orange ribbon bookmark"}, "rationale": "Notebook = scientist's tool. 1996 dated = the discovery year. Ribbon distinct from hook scroll. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single page tearing from a calendar toward open space", "narrative_hint": "marking a discovery moment", "orange_accent": "orange edge on the torn page"}, "rationale": "Calendar tearing = the moment in time. New visual (calendar not used yet). 1 connector."}
+    },
+    "16": {
+      "A": {"mode": "A", "kwargs": {"subject": "A friendly Italian academic", "action": "standing in front of an arched university doorway", "emotion": "warm pride", "orange_element": "ivy with autumnal orange leaves on the archway"}, "rationale": "Parme = Italian university. Hero academic at archway. Autumn leaves orange = DA + natural colour."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Stone arch of an Italian university entrance with carved columns", "orange_accent": "with subtle warm orange stone tone"}, "rationale": "Single architectural icon. Italy reference. Different from hook Princeton dome. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A simplified Italian boot map silhouette with a small pin on the north", "narrative_hint": "Parme geographic anchor", "orange_accent": "orange pin"}, "rationale": "Map metaphor = place anchor. New visual. 1 connector."}
+    },
+    "17": {
+      "A": {"mode": "A", "kwargs": {"subject": "A young researcher", "action": "crouched beside a glass enclosure observing a macaque", "emotion": "patient observation", "orange_element": "clipboard with bright cover"}, "rationale": "Hero researcher + macaque subject. Clipboard orange = DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A friendly macaque sitting upright with curious eyes", "orange_accent": "with subtle warm orange fur highlights"}, "rationale": "Macaque = study subject. Single creature icon. Orange on fur = natural + DA. No connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single banana lying inside a small wooden enclosure", "narrative_hint": "primate study setup", "orange_accent": "subtle orange banana tone"}, "rationale": "Banana = primate study trope. Wooden enclosure = the apparatus. 2 connectors at limit (inside + tone)."}
+    },
+    "18": {
+      "A": {"mode": "A", "kwargs": {"subject": "A surprised lab researcher", "action": "raising a hand to her mouth seeing instrument readings", "emotion": "stunned discovery", "orange_element": "screen reading glowing brightly"}, "rationale": "Hero discovery moment. Hand-to-mouth = classic surprise. Screen orange = DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A jagged spike on an oscilloscope display screen", "orange_accent": "with bright orange spike line"}, "rationale": "Oscilloscope spike = anomaly icon. Distinct from data/counter elsewhere. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single eyebrow raised above a tilted question mark", "narrative_hint": "an unexpected pattern", "orange_accent": "orange question mark"}, "rationale": "Eyebrow + question = surprise abstracted. New visual. 1 connector."}
+    },
+    "19": {
+      "A": {"mode": "A", "kwargs": {"subject": "Two macaques", "action": "one reaching for fruit while the other watches", "emotion": "attentive mirroring", "orange_element": "warm spotlight on the reaching hand"}, "rationale": "Two monkeys + grabbing action = the core experiment. Spotlight DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple monkey hand grasping a round fruit", "orange_accent": "with warm orange fruit colour"}, "rationale": "Hand + fruit = single icon. Distinct from macaque body (shot 17). 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small fruit lifted between two open palms facing each other", "narrative_hint": "object as observed action", "orange_accent": "warm fruit colour"}, "rationale": "Two palms + fruit = the watcher-actor metaphor. 1 connector."}
+    },
+    "20": {
+      "A": {"mode": "A", "kwargs": {"subject": "An observer macaque", "action": "sitting still while neural sparks light up in its head silhouette", "emotion": "passive yet activated", "orange_element": "sparks inside the head outline"}, "rationale": "Observer macaque + neural fire = passive activation visualised. Distinct from active reach (shot 19). 1 connector."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A profile head outline with bright firing dots inside the cortex region", "orange_accent": "with vivid orange firing dots"}, "rationale": "Head profile + neural dots = mirror activation icon. 1 connector. Reuses brain (×2 now budget tight)."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A still figure outlined with tiny lightbulbs glowing along its silhouette edge", "narrative_hint": "internal activation without action", "orange_accent": "bulbs glowing orange"}, "rationale": "Figure + bulbs = internal mirroring without acting. New visual. 1 connector."}
+    },
+    "21": {
+      "A": {"mode": "A", "kwargs": {"subject": "A person", "action": "tracing in the air the same motion another person makes", "emotion": "empathetic imitation", "orange_element": "tracing line glow"}, "rationale": "Imitation gesture = empathy embodied. Trace = the as-if-doing. Orange line = DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two outline figures performing the same gesture mirrored side by side", "orange_accent": "with subtle orange outline"}, "rationale": "Two mirrored figures = the as-if-self metaphor. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single body with a translucent ghost-self projected beside it doing the action", "narrative_hint": "self projected into other", "orange_accent": "ghost outline tinted orange"}, "rationale": "Projection metaphor = empathy as projected self. New visual. 1 connector."}
+    },
+    "22": {
+      "A": {"mode": "A", "kwargs": {"subject": "Two friends", "action": "yawning simultaneously without knowing each other did", "emotion": "synchronised contagion", "orange_element": "shared aura between them"}, "rationale": "Contagious yawn = canonical mirror neuron effect in humans. Hero + emotion. Aura DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two faces in profile yawning at the same time", "orange_accent": "with warm orange tint inside the mouths"}, "rationale": "Two yawning faces = direct human mirror evidence. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two synchronised pendulums swinging in perfect unison", "narrative_hint": "synchrony confirmed", "orange_accent": "warm orange pendulum bobs"}, "rationale": "Two pendulums in sync = synchrony metaphor. Avoided clock anti-pattern. 1 connector."}
+    },
+    "23": {
+      "A": {"mode": "A", "kwargs": {"subject": "A patient inside an IRM scanner", "action": "lying calm while the tunnel light glows", "emotion": "still observation", "orange_element": "warm tunnel light glow"}, "rationale": "IRM scene = the imaging context. Hero patient. Orange tunnel light DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "An MRI tunnel cross-section with a small reclining figure inside", "orange_accent": "with warm orange tunnel interior"}, "rationale": "MRI tunnel = science setup icon. Different from earlier scanner (none used yet). 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Four glowing brain slice silhouettes in a 2 by 2 grid", "narrative_hint": "imaging cross-sections", "orange_accent": "warm orange highlight on the slices"}, "rationale": "Slice grid = imaging output. Orange highlight DA. 1 connector."}
+    },
+    "24": {
+      "A": {"mode": "A", "kwargs": {"subject": "A passerby", "action": "smiling involuntarily upon seeing someone else smile", "emotion": "warm spontaneous joy", "orange_element": "smile-shaped glow around the lips"}, "rationale": "Smile contagion = direct mirror neuron evidence. Hero moment. Orange smile glow DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two faces with matching smiles arranged side by side", "orange_accent": "with warm orange lip colour"}, "rationale": "Two matching smiles = the mirror response icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two curved arcs forming smile shapes touching at the tips", "narrative_hint": "joy crossing the gap", "orange_accent": "orange arc tone"}, "rationale": "Two smiles abstracted to arcs = minimal symbol. 1 connector."}
+    },
+    "25": {
+      "A": {"mode": "A", "kwargs": {"subject": "A relaxed person", "action": "shrugging slightly with palms up", "emotion": "innocent unawareness", "orange_element": "warm halo behind the shoulders"}, "rationale": "Shrug = 'sans que tu décides'. Hero gesture. Halo DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple gear turning by itself with no hand near it", "orange_accent": "with orange gear teeth"}, "rationale": "Autonomous gear = automatic mechanism icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single domino mid-fall in an empty white space", "narrative_hint": "no decision needed", "orange_accent": "orange domino face"}, "rationale": "Domino falling = inevitability. New visual. 1 connector."}
+    },
+    "26": {
+      "A": {"mode": "A", "kwargs": {"subject": "A serene figure", "action": "watching their own breath form a small visible cloud", "emotion": "automatic awareness", "orange_element": "warm breath cloud tint"}, "rationale": "Breath = automatic process embodied. Hero contemplation. Orange breath cloud DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A simple heart beating shape with a rhythm wave coming from it", "orange_accent": "with orange rhythm wave"}, "rationale": "Heartbeat icon = canonical automatic process. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A pendulum swinging steadily in a still room", "narrative_hint": "automatic motion", "orange_accent": "orange pendulum bob"}, "rationale": "Pendulum = rhythm without choice. New visual. 1 connector."}
+    },
+    "27": {
+      "A": {"mode": "A", "kwargs": {"subject": "A captivating speaker", "action": "leaning forward gesturing toward the viewer", "emotion": "earnest insistence", "orange_element": "spotlight catching their hand"}, "rationale": "'Écoute bien' = direct address. Hero pivot. Spotlight DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A pointing index finger drawing focus to a single point", "orange_accent": "with orange fingertip glow"}, "rationale": "Pointing finger = attention focus icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single ear shape with concentric sound rings flowing inward", "narrative_hint": "active listening", "orange_accent": "orange sound rings"}, "rationale": "Ear + sound rings = pure listening focus. New visual. 1 connector."}
+    },
+    "28": {
+      "A": {"mode": "A", "kwargs": {"subject": "Two strangers", "action": "eyes meeting for the very first instant", "emotion": "instant evaluation", "orange_element": "thin glow connecting their pupils"}, "rationale": "First eye contact = the very moment. Distinct from hook 7 (handshake angle). 1 connector via with."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two facing eye outlines with a thin line of contact between pupils", "orange_accent": "with orange connection line"}, "rationale": "Two eyes connected = the meeting icon. Distinct from hook 3 (single iris with reflection). 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two doorways opening simultaneously to each other across an empty space", "narrative_hint": "first encounter as mutual opening", "orange_accent": "warm orange thresholds"}, "rationale": "Doors opening = encounter metaphor. New visual. 1 connector."}
+    },
+    "29": {
+      "A": {"mode": "A", "kwargs": {"subject": "A standing figure", "action": "with subtle scan lines moving down their body silhouette", "emotion": "passive being-seen", "orange_element": "scan lines glowing"}, "rationale": "Scan lines = literal body scanning. Hero as scanned subject. Orange lines DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A human silhouette overlaid by horizontal scan grid lines", "orange_accent": "with vivid orange grid lines"}, "rationale": "Silhouette + grid = body scan icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A barcode shape stretched across a body outline", "narrative_hint": "rapid intake of data", "orange_accent": "orange barcode lines"}, "rationale": "Barcode body = scanning abstracted. New visual. 1 connector."}
+    },
+    "30": {
+      "A": {"mode": "A", "kwargs": {"subject": "A composed individual", "action": "surrounded by four small floating icons", "emotion": "embodied total", "orange_element": "icons glowing"}, "rationale": "4 icons = posture+regard+voix+souffle. Hero shows the channels. Orange glow DA. 'Surrounded' replaces 'with X and Y' chain — single positional clause = 0 extra connector."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Four small simple icons arranged in a square showing a body a single eye lips and a breath wisp", "orange_accent": "with bright orange icon strokes"}, "rationale": "4 distinct mini icons = literal enumeration. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Four tuning forks arranged in a row each vibrating slightly differently", "narrative_hint": "four parallel channels", "orange_accent": "orange tuning fork tips"}, "rationale": "4 tuning forks = simultaneous reading metaphor. New visual. 1 connector."}
+    },
+    "31": {
+      "A": {"mode": "A", "kwargs": {"subject": "A figure", "action": "with six dotted streams flowing into their head", "emotion": "high-bandwidth intake", "orange_element": "streams glowing"}, "rationale": "6 dots per second = bandwidth incarnated. Hero as receiver. Orange streams DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Six small dots forming a vertical column flowing downward", "orange_accent": "with bright orange dot trail"}, "rationale": "6 dots = literal count. Vertical flow = stream. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A water faucet dripping steadily into a bowl", "narrative_hint": "constant data inflow", "orange_accent": "subtle orange bowl rim"}, "rationale": "Faucet + drops = continuous intake. Orange rim DA. 1 connector."}
+    },
+    "32": {
+      "A": {"mode": "A", "kwargs": {"subject": "A focused observer", "action": "tallying 18 marks on a small slate", "emotion": "attentive counting", "orange_element": "chalk marks bright"}, "rationale": "18 tally marks = literal lecture count. Hero tallier. Orange chalk DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Eighteen small vertical tally marks grouped in fives", "orange_accent": "with orange tally strokes"}, "rationale": "18 tallies = the literal count icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "An abacus row with eighteen beads pushed across", "narrative_hint": "completed counting", "orange_accent": "orange beads"}, "rationale": "Abacus = old-school count metaphor. New visual. 1 connector."}
+    },
+    "33": {
+      "A": {"mode": "A", "kwargs": {"subject": "A judge silhouette", "action": "gavel mid-strike on a small platform", "emotion": "decisive verdict", "orange_element": "gavel head bright"}, "rationale": "Gavel = verdict moment. Hero as judging brain. Orange gavel DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A wooden gavel striking a small block leaving an impact ring", "orange_accent": "with orange impact ring"}, "rationale": "Gavel + ring = decision moment icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A switch being flipped firmly from one position to another", "narrative_hint": "decision locked in", "orange_accent": "orange switch toggle"}, "rationale": "Switch = binary verdict metaphor. New visual. 1 connector."}
+    },
+    "34": {
+      "A": {"mode": "A", "kwargs": {"subject": "A pensive figure", "action": "tilting four cards in mid-sort", "emotion": "rapid sorting", "orange_element": "cards edged"}, "rationale": "4 cards = 4 categories (intéressant/pas/menace/allié). Hero as sorter. Orange edges DA. Tightened action — no 'with/around' chain."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Four blank cards arranged in a 2 by 2 grid each tilted differently", "orange_accent": "with subtle orange card edges"}, "rationale": "4 cards grid = 4 verdicts. Distinct from hook 5 (folder tabs). 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Four separate paths branching from a single junction point", "narrative_hint": "four possible verdicts", "orange_accent": "orange junction marker"}, "rationale": "4 branching paths = decision tree. New visual. 1 connector."}
+    },
+    "35": {
+      "A": {"mode": "A", "kwargs": {"subject": "A figure", "action": "holding a sealed scroll above their head", "emotion": "irreversible finality", "orange_element": "wax seal vivid"}, "rationale": "Sealed scroll = verdict + final. Hero ceremonious. Wax seal DA. Reuses scroll (×3) but in distinct sealed state."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A folded parchment closed with a single wax seal", "orange_accent": "with bright orange wax seal"}, "rationale": "Sealed parchment = the locked verdict. Distinct from hook 4 envelope. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A heavy stamp coming down on a document leaving a bright mark", "narrative_hint": "verdict registered no recourse", "orange_accent": "orange stamp ink"}, "rationale": "Stamp = verdict reified. New visual. 1 connector."}
+    },
+    "36": {
+      "A": {"mode": "A", "kwargs": {"subject": "A clever protagonist", "action": "inserting a small key into a glowing lock", "emotion": "knowing confidence", "orange_element": "key bow bright"}, "rationale": "Lock + key = 'hacker' visual metaphor (no anglicisme). Hero takes control. Orange key DA. NOTE: TTS will mispronounce 'hacker' /ɛʁ/ — flag for user."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small simple key entering a glowing keyhole", "orange_accent": "with bright orange key bow"}, "rationale": "Key+keyhole = unlocking icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A secret door opening just slightly to reveal a sliver of light", "narrative_hint": "the small loophole", "orange_accent": "warm orange light through the gap"}, "rationale": "Cracked door = revealing the hack. New visual. 1 connector."}
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "episode": "v08_charisme",
+    "title": "3 secondes — et ton charisme est déjà jugé",
+    "section": "hook",
+    "shots_range": "1-12",
+    "author": "Claude inline 2026-05-30",
+    "purpose": "3-mode (A/B/C) klein_concepts for v08 — Z colorées canon",
+    "object_tally_hook": {
+      "hourglass": 2,
+      "eye_or_gaze": 2,
+      "scale_or_scoring": 2,
+      "brain": 1,
+      "sealed_or_closed": 1,
+      "scroll_or_book": 2,
+      "person_action": 12,
+      "fingers_or_hands": 2,
+      "stars_or_rating": 1
+    },
+    "rationale": "Hook needs urgency + intrigue. Mode B (icons) leans into 3-sec time / instant judgment / mistake metaphors. Mode A (hero) covers personal-stake moments — 'tu', 'moi', narrator. Mode C (metaphor) elevates abstract ideas (snap verdict, unconscious classification). Orange #FF6A00 dominant on most shots ; one blue accent for the 95%-error scientific data shot to vary palette. No 'clock' (anti-pattern) — hourglass / candle / sun arc / sand instead. No 'thought bubble' alone — bubble shown with content."
+  },
+  "concepts": {
+    "1": {
+      "A": {"mode": "A", "kwargs": {"subject": "A focused young woman", "action": "raising three fingers", "emotion": "alert confidence", "orange_element": "bright sunrise glow behind her"}, "rationale": "Hero opens video: human face + hand gesture = instantly readable as '3 seconds'. Orange sunrise reinforces DA. Person-action carries hook urgency."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Hourglass with sand dropping fast through narrow waist", "orange_accent": "with subtle orange (#FF6A00) accent on the sand"}, "rationale": "Icon for fleeting time. Hourglass replaces clock (recipe anti-pattern). Sand falling = urgency. Single object, 0 extra connectors."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Three tiny grains of sand caught mid-air above an open palm", "narrative_hint": "fragility of the first moment", "orange_accent": "subtle orange highlight on the grains"}, "rationale": "Metaphor: 3 sand grains = 3 seconds. Palm = receiving / being judged. Single scene, no clock. Orange tint preserves DA."}
+    },
+    "2": {
+      "A": {"mode": "A", "kwargs": {"subject": "A composed person", "action": "exhaling slowly eyes closed", "emotion": "centred readiness", "orange_element": "soft aura encircling the head"}, "rationale": "'C'est tout ce qu'il faut' = self-contained moment. Calm hero contrasts the urgency of shot 1. Orange aura ties to DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A single matchstick burning brightly at one end", "orange_accent": "with orange flame glow"}, "rationale": "Single object, brief duration metaphor. Match = instant moment. Orange flame is natural + DA-aligned. No connector overuse."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A spark leaping between two close fingertips", "narrative_hint": "everything compressed in one instant", "orange_accent": "bright orange spark"}, "rationale": "Spark = compressed energy / decisive instant. Two fingers = pinch-of-time gesture. Orange dominant. 1 connector (between)."}
+    },
+    "3": {
+      "A": {"mode": "A", "kwargs": {"subject": "A curious observer", "action": "tilting head while studying someone off-frame", "emotion": "evaluating intently", "orange_element": "with an orange spotlight catching their eye"}, "rationale": "Hook 'pour qu'on décide si t'es intéressant' = the observer's judgment. Hero = the judging stranger. Spotlight on eye reinforces decision moment."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A large eye iris with a tiny figure reflected inside", "orange_accent": "with warm orange reflection in the iris"}, "rationale": "Eye = instant judgment icon. Reflected figure = the person being assessed. One main object + reflected detail (1 connector 'with')."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two opposing arrows meeting in the centre of a small open frame", "narrative_hint": "instant verdict", "orange_accent": "orange highlights at the arrow tips"}, "rationale": "Two arrows = polarity (interesting/not). Frame = decision space. 1 connector."}
+    },
+    "4": {
+      "A": {"mode": "A", "kwargs": {"subject": "A silent person", "action": "mouth closed hand half-raised", "emotion": "pre-speech tension", "orange_element": "soft glow on the lips"}, "rationale": "'Avant même que t'ouvres la bouche' = the pre-speech moment. Silent + about-to-speak posture. Lips orange = the unspoken word still mattering."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A sealed envelope with a wax stamp pressed at the centre", "orange_accent": "with bright orange wax seal"}, "rationale": "Envelope = unopened message = unsaid words. Wax seal = the verdict already locked. Distinct from shot 5 (filing). 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two lips closed with a small bird perched above them", "narrative_hint": "thoughts forming before sound", "orange_accent": "orange beak tip on the bird"}, "rationale": "Lips + bird = the pre-verbal moment. Bird = thought ready to fly. 1 connector. Different visual from shot 2 (matchstick)."}
+    },
+    "5": {
+      "A": {"mode": "A", "kwargs": {"subject": "A pragmatic archivist", "action": "slipping a label onto a folder", "emotion": "efficient swiftness", "orange_element": "bright label colour"}, "rationale": "'L'autre a déjà classé' = the listener as classifier. Labelling = sorting verdict. Orange label = DA punch."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Three vertical filing folder tabs lined up neatly", "orange_accent": "with one tab highlighted in orange"}, "rationale": "Three folders = categories. One orange tab = the slot you got placed in. No connector other than implicit. Different from envelope (shot 4)."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small ball rolling into one of three colourful boxes", "narrative_hint": "automatic categorisation", "orange_accent": "the chosen box outlined in orange"}, "rationale": "Ball rolling = automatic sorting. Three boxes = categories. 1 connector. Variety: rolling motion not seen elsewhere."}
+    },
+    "6": {
+      "A": {"mode": "A", "kwargs": {"subject": "A studious researcher", "action": "writing in a notebook at a desk", "emotion": "rigorous observation", "orange_element": "desk lamp lighting the page"}, "rationale": "Princeton 2006 = academic origin. Researcher figure adds authority via Mode A. Desk lamp orange = DA + study mood."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small university building with a domed roof", "orange_accent": "with subtle orange light glowing from a window"}, "rationale": "Princeton landmark = academic credibility. Single icon, dome distinctive. Orange window = warm accent. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A magnifying glass hovering over a small detailed scroll", "narrative_hint": "scientific scrutiny", "orange_accent": "subtle orange ribbon on the scroll"}, "rationale": "Magnifying + scroll = study + analysis. Scroll diversifies from envelope/folders (shots 4/5). 1 connector."}
+    },
+    "7": {
+      "A": {"mode": "A", "kwargs": {"subject": "Two strangers", "action": "meeting eyes from opposite sides of a room", "emotion": "instant mutual assessment", "orange_element": "with a faint orange thread connecting their gazes"}, "rationale": "'Étude sur la première impression' = the meeting itself. Two strangers + eye contact = the studied moment. Orange thread = DA + connection metaphor."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two hands extending toward each other for a handshake", "orange_accent": "with subtle orange glow between the palms"}, "rationale": "Handshake = first impression visual cliché made specific. Two hands + glow gap. 1 connector. No persons fully visible — just hands."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "An open book with two tiny figures stepping out of the pages toward each other", "narrative_hint": "encounter as story", "orange_accent": "orange page edges"}, "rationale": "Book + figures = the study + the encounter studied. 2 connectors (with + toward — toward is positional, doesn't count per recipe). Distinct from scroll (shot 6)."}
+    },
+    "8": {
+      "A": {"mode": "A", "kwargs": {"subject": "A poised individual", "action": "standing tall under a triple spotlight", "emotion": "evaluated on three axes", "orange_element": "with three orange spotlight cones converging on the figure"}, "rationale": "Compétence / confiance / chaleur = 3 traits scored. Triple spotlight = judgment metaphor. Person centred = the evaluated. Orange ties to DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Three small stars arranged in a row with a hand-drawn checkmark below", "orange_accent": "with orange star fills"}, "rationale": "3 stars = 3 criteria scored. Checkmark = verdict registered. 1 connector. Variety: first time stars appear in episode."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A trio of scales each holding a single coloured marble", "narrative_hint": "three simultaneous weighings", "orange_accent": "orange marbles glowing on the scales"}, "rationale": "Three scales = three independent judgments. Marbles distinct from grain (shot 1), stars (shot 8B). 1 connector."}
+    },
+    "9": {
+      "A": {"mode": "A", "kwargs": {"subject": "A startled person", "action": "discovering a misstep in their own behaviour", "emotion": "surprised realisation", "color_element": "Cool blue background with a single orange exclamation mark floating beside their face"}, "rationale": "95% des gens font 4 erreurs = the unaware error. Hero looking sideways at their own mistake. Blue background varies palette ; orange exclamation keeps DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Four small X marks scattered around a single human silhouette outline", "orange_accent": "with bright orange X marks"}, "rationale": "4 X = the 4 mistakes scored. Single silhouette = the everyman. 1 connector. Orange Xs punch."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A footprint trail with four cracks splintering across the path", "narrative_hint": "errors invisible to the walker", "orange_accent": "subtle orange cracks"}, "rationale": "Footprint + cracks = unconscious mistakes. Trail metaphor distinct from arrows (shot 3) and folders (shot 5). 1 connector."}
+    },
+    "10": {
+      "A": {"mode": "A", "kwargs": {"subject": "An oblivious commuter", "action": "walking forward glancing at their phone", "emotion": "complete unawareness", "orange_element": "warning halo above them"}, "rationale": "'Sans le savoir' = unconscious ignorance. Phone-walker = relatable. Halo orange unseen by character = pivot to DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A blindfolded eye with a small question mark resting on the fabric", "orange_accent": "with orange question mark"}, "rationale": "Blindfold = unseeing. Eye reused but in different state (vs shot 3 open iris). 1 connector. Orange ? punches."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A thick fog bank drifting past a small lit window", "narrative_hint": "obscured awareness", "orange_accent": "warm orange glow from the window"}, "rationale": "Fog + window = hidden truth. Orange window = DA warmth. Variety: weather/atmosphere not used elsewhere. 1 connector."}
+    },
+    "11": {
+      "A": {"mode": "A", "kwargs": {"subject": "A self-aware narrator", "action": "pointing a thumb back at themselves", "emotion": "humble admission", "orange_element": "ribbon trailing from their lapel"}, "rationale": "'Moi j'avais le combo parfait des 4 erreurs' = personal confession. Narrator gesture turns toward self. Ribbon orange = DA + narrative thread."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Four small knots tied along a single thick rope laid horizontally", "orange_accent": "with orange rope colour"}, "rationale": "4 knots = 4 mistakes bundled. Rope different from envelope/folder/scroll. 1 connector visually but knots are integral parts, not separate objects → reads as single tangled rope."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A broken vase with four pieces scattered around its base", "narrative_hint": "personal collection of errors", "orange_accent": "warm orange pottery hue"}, "rationale": "Broken vase = self-image cracked. 4 pieces = 4 errors. Different metaphor from cracks (shot 9). 1 connector."}
+    },
+    "12": {
+      "A": {"mode": "A", "kwargs": {"subject": "A confident teacher figure", "action": "holding up a parchment showing five icons", "emotion": "readiness to share", "orange_element": "ink on the icons"}, "rationale": "'5 techniques de neurosciences pour les corriger' = the promise. Teacher = trusted guide. Parchment + icons = roadmap. Orange ink ties DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A scroll unrolled with five small numbered marks down the side", "orange_accent": "with orange numbers"}, "rationale": "Scroll + 5 marks = listicle promise. Scroll reused but in distinct unrolled state vs shot 6 (closed). 1 connector. Orange numbers punch."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A brain silhouette with five tiny keys hanging from its base", "narrative_hint": "neuroscience unlock metaphor", "orange_accent": "orange key bows"}, "rationale": "Brain + keys = neuroscience + solutions. First brain appearance — budget for later sparingly. 1 connector."}
+    }
+  }
+}

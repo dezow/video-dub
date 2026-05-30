@@ -1,0 +1,93 @@
+{
+  "_meta": {
+    "episode": "v08_charisme",
+    "section": "recap+cta",
+    "shots_range": "127-140",
+    "author": "Claude inline 2026-05-30",
+    "object_tally_added": {
+      "checklist_5_items": 1,
+      "callback_T1_T5_mini": 5,
+      "berkeley_seal": 1,
+      "1200_subjects": 1,
+      "4x_multiplier": 1,
+      "7_day_arc": 1,
+      "comment_speech_bubble": 1,
+      "subscribe_bell": 1,
+      "3_scenario_cards": 1,
+      "no_talent_starburst": 1
+    },
+    "running_tally_notes": "Recap reuses some technique callbacks (palm-stop, sound wave, triangle, loop) — intentional ×4-5 ok since these are explicit pointers, not narrative repeats. CTA stays NEUTRAL (no specific next-video title — règle 2026-05-30)."
+  },
+  "concepts": {
+    "127": {
+      "A": {"mode": "A", "kwargs": {"subject": "A satisfied teacher", "action": "writing five quick check items on a small whiteboard", "emotion": "summary mode", "orange_element": "warm marker tip glow"}, "rationale": "Recap intro. Hero summarises. Orange marker DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small numbered list with five items each marked by a tick", "orange_accent": "with bright orange ticks"}, "rationale": "5-item checklist = recap icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Five small lanterns lined up softly on a clean surface", "narrative_hint": "five lights gathered", "orange_accent": "warm orange lantern flames"}, "rationale": "5 lanterns = recap visual. New visual. 1 connector."}
+    },
+    "128": {
+      "A": {"mode": "A", "kwargs": {"subject": "A composed responder", "action": "pausing two beats before speaking", "emotion": "deliberate restraint", "orange_element": "two warm beat markers at the throat"}, "rationale": "T1 recap = 2-sec pause. Hero pauses. Orange beats DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small open palm beside a numeral 1 on a card", "orange_accent": "with warm orange palm tone"}, "rationale": "Palm + 1 = T1 callback icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single grain of sand pausing on a small platform before falling", "narrative_hint": "deliberate pause", "orange_accent": "warm orange grain"}, "rationale": "Sand pause = restraint metaphor (sand reused but distinct context). 1 connector."}
+    },
+    "129": {
+      "A": {"mode": "A", "kwargs": {"subject": "A measured speaker", "action": "ending a sentence on a low warm note", "emotion": "anchored finish", "orange_element": "warm descent glow at the throat"}, "rationale": "T2 recap = vocal descent. Hero anchors. Orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A descending soundwave shape beside a numeral 2 on a card", "orange_accent": "with bright orange descent"}, "rationale": "Descent wave + 2 = T2 callback icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A waterfall settling into a still pool at its base", "narrative_hint": "voice settling", "orange_accent": "warm orange pool rim"}, "rationale": "Waterfall settling = vocal descent metaphor. New visual. 1 connector."}
+    },
+    "130": {
+      "A": {"mode": "A", "kwargs": {"subject": "A subtle imitator", "action": "matching a peer's posture with one small variation", "emotion": "intentional rapport", "orange_element": "warm subtle glow at the synced posture"}, "rationale": "T3 recap = mirror 80/20. Hero matches subtly. Orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Two mirrored silhouettes beside a numeral 3 on a card", "orange_accent": "with warm orange silhouette outlines"}, "rationale": "Mirrored silhouettes + 3 = T3 callback icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Two dancers moving in near unison with one small flourish difference", "narrative_hint": "subtle rapport", "orange_accent": "warm orange dancer outlines"}, "rationale": "Dancers = rapport metaphor. New visual. 1 connector."}
+    },
+    "131": {
+      "A": {"mode": "A", "kwargs": {"subject": "A balanced presence", "action": "guiding eyes along a 3-2-1 triangle path", "emotion": "calm command", "orange_element": "warm triangle path glow"}, "rationale": "T4 recap = triangle 3-2-1. Hero guides. Orange triangle DA. Triangle ×3 budget cap."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small triangle drawn beside a numeral 4 on a card", "orange_accent": "with bright orange triangle"}, "rationale": "Triangle + 4 = T4 callback icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A constellation of three points connected softly above a clean horizon", "narrative_hint": "guided gaze trio", "orange_accent": "warm orange constellation lines"}, "rationale": "Constellation = guided path metaphor. New visual. 1 connector."}
+    },
+    "132": {
+      "A": {"mode": "A", "kwargs": {"subject": "A captivating speaker", "action": "leaving a small story hook hanging at the end", "emotion": "playful suspense", "orange_element": "warm hanging hook glow"}, "rationale": "T5 recap = open loop. Hero hooks. Orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small unfinished loop beside a numeral 5 on a card", "orange_accent": "with bright orange loop gap"}, "rationale": "Unfinished loop + 5 = T5 callback icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A page turned to its last unfinished sentence under a soft light", "narrative_hint": "story not yet closed", "orange_accent": "warm orange page edge"}, "rationale": "Unfinished page = open-loop metaphor. New visual. 1 connector."}
+    },
+    "133": {
+      "A": {"mode": "A", "kwargs": {"subject": "An ordinary practitioner", "action": "stepping forward without needing inborn talent", "emotion": "accessible confidence", "orange_element": "warm aura around the modest figure"}, "rationale": "Zero innate talent. Hero ordinary. Orange aura DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small starburst shape labelled inside with the numeral 0", "orange_accent": "with bright orange starburst"}, "rationale": "0 inside starburst = zero-talent icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A simple workbench with five well-used everyday tools laid out", "narrative_hint": "skills built not given", "orange_accent": "warm orange tool handles"}, "rationale": "Workbench + tools = skills metaphor. New visual. 1 connector."}
+    },
+    "134": {
+      "A": {"mode": "A", "kwargs": {"subject": "A radiant practitioner", "action": "stepping into a much brighter spotlight area", "emotion": "amplified presence", "orange_element": "warm spotlight expanding fourfold"}, "rationale": "Impact ×4. Hero amplified. Orange spotlight DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A scoreboard panel showing a multiplication by four highlighted clearly", "orange_accent": "with bright orange multiplier"}, "rationale": "4× scoreboard = literal stat icon. 1 connector. Digit allowed."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single seed grown into a wide tree four times its sapling size", "narrative_hint": "fourfold growth", "orange_accent": "warm orange tree crown"}, "rationale": "Tree fourfold = growth metaphor. New visual. 1 connector."}
+    },
+    "135": {
+      "A": {"mode": "A", "kwargs": {"subject": "A Berkeley researcher", "action": "presenting findings at a sunlit lectern dated 2020", "emotion": "confident citation", "orange_element": "warm sunlight on the lectern"}, "rationale": "Berkeley 2020. Hero academic. Orange sun DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small Berkeley golden bear emblem beside the number 1200 on a card", "orange_accent": "with warm orange bear outline"}, "rationale": "Berkeley emblem + 1200 = study icon. 1 connector. (Beside is positional.)"},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A wide stadium of seats with twelve hundred small markers indicated subtly", "narrative_hint": "1200 subjects gathered", "orange_accent": "warm orange marker dots"}, "rationale": "Stadium markers = 1200 metaphor. New visual. 1 connector."}
+    },
+    "136": {
+      "A": {"mode": "A", "kwargs": {"subject": "A subtle practitioner", "action": "moving naturally through a week of small encounters", "emotion": "imperceptible transformation", "orange_element": "warm subtle aura building over days"}, "rationale": "7 days quiet impact. Hero practices. Orange aura DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small arc of seven candles in increasing brightness from left to right", "orange_accent": "with warm orange candle flames"}, "rationale": "7 candles ascending = week metaphor (no clock). 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A single seedling growing into a small flowering plant across seven panels", "narrative_hint": "weekly emergence", "orange_accent": "warm orange flower petals"}, "rationale": "Growth across panels = 7-day metaphor. New visual. 1 connector."}
+    },
+    "137": {
+      "A": {"mode": "A", "kwargs": {"subject": "An engaged viewer", "action": "leaning toward the camera with a question on their lips", "emotion": "open invitation", "orange_element": "warm glow at the lips"}, "rationale": "Question to viewer. Hero invites. Orange lips DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small speech bubble shaped like a question mark sitting alone", "orange_accent": "with bright orange bubble outline"}, "rationale": "Speech bubble + question shape = engagement icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small open door inviting a single step forward into a brighter space", "narrative_hint": "invitation to respond", "orange_accent": "warm orange door frame"}, "rationale": "Open door = engagement metaphor. New visual (different from 115C door). 1 connector."}
+    },
+    "138": {
+      "A": {"mode": "A", "kwargs": {"subject": "A choosing decider", "action": "weighing three labelled cards in mid-air", "emotion": "playful selection", "orange_element": "warm middle card glow"}, "rationale": "3 scenarios. Hero picks. Orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "Three small cards arranged in a fan each showing a different scene icon", "orange_accent": "with bright orange card edges"}, "rationale": "3 cards fan = scenario icon. Cards count over but distinct fanning state. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "Three small doorways side by side each showing a different room inside", "narrative_hint": "three test scenarios", "orange_accent": "warm orange door frames"}, "rationale": "3 doorways = scenario choice metaphor. New visual. 1 connector."}
+    },
+    "139": {
+      "A": {"mode": "A", "kwargs": {"subject": "An engaged contributor", "action": "typing a comment on a small device screen", "emotion": "active participation", "orange_element": "warm screen glow"}, "rationale": "Comment invitation. Hero types. Orange screen DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small speech bubble with three small dots inside indicating an in-progress reply", "orange_accent": "with bright orange dots"}, "rationale": "Speech bubble + dots = comment-in-progress icon. 1 connector."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A small note slipped into a wooden mailbox slot", "narrative_hint": "comment posted", "orange_accent": "warm orange note edge"}, "rationale": "Mailbox slot = comment metaphor. New visual. 1 connector."}
+    },
+    "140": {
+      "A": {"mode": "A", "kwargs": {"subject": "A welcoming guide", "action": "gesturing toward an unseen library of further techniques", "emotion": "open invitation forward", "orange_element": "warm guide hand glow"}, "rationale": "Generic subscribe (no specific next title — règle 2026-05-30). Hero invites. Orange DA."},
+      "B": {"mode": "B", "kwargs": {"noun_phrase": "A small bell shape suggesting subscribe notification", "orange_accent": "with bright orange bell outline"}, "rationale": "Bell = subscribe icon. 1 connector. Bell count ×2 cap (T1 40B alarm + this)."},
+      "C": {"mode": "C", "kwargs": {"metaphor_scene": "A welcoming open gate at the start of a long path winding into pleasant distance", "narrative_hint": "invitation to keep walking with us", "orange_accent": "warm orange gate beams"}, "rationale": "Gate + path = subscribe metaphor (no specific destination — neutral CTA). New visual. 1 connector."}
+    }
+  }
+}
