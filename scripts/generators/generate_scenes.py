@@ -407,6 +407,8 @@ def main() -> int:
             enter_transition=enter_t,
             exit_transition=exit_t,
             word_image_text=word_image_text,
+            # Voice → render_signature.voice_timings_mtime → staleness check
+            voice=args.voice,
             # ── calibration-driven knobs (default = SceneSpec defaults) ──
             image_size_pct=_cal_f("image_scale_pct", 100.0),
             text_padding_px=_cal_i("text_padding_px", 32),

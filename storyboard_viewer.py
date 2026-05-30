@@ -368,21 +368,65 @@ def _channel_checkboxes():
 
 
 def _episode_thumbnails(project_id: str, episode: str) -> list[dict]:
-    """Return the thumbnail variants available for `episode`, sourced from
-    the same data backing `/thumbnails/compare`.
+    """Return the thumbnail candidates available for `episode` across all
+    variants AND suffix-matches (e.g. `<ep>_haut_qi.png`), with the winner
+    (as written by /thumbnails/compare Pick → output_manifest.episodes[ep]
+    .thumbnail_winner) prepended and marked is_winner=True.
+
+    Fix 2026-05-29 : previously this only matched bare-stem files via
+    `_thumbs_for_variant().get(ep)`, so a suffix-picked winner like
+    `v05_procrastination_haut_qi.png` never surfaced in /storyboard, even
+    though it was the canonical winner in the manifest.
     """
     try:
-        from viewer.pages.thumbnails_compare import (
-            _list_variants, _thumbs_for_variant,
-        )
+        from viewer.pages.thumbnails_compare import _list_variants
     except Exception:
         return []
-    out: list[dict] = []
+
+    winner_url = _thumbnail_winner_path(project_id, episode)
+
+    candidates: list[dict] = []
+    seen: set[str] = set()
     for v in _list_variants(project_id):
-        url = _thumbs_for_variant(project_id, v).get(episode)
-        if url:
-            out.append({"variant": v, "url": url})
-    return out
+        base = (
+            ROOT / "projects" / project_id / "youtube_preview" / "variants"
+            / v / "assets" / "thumbnails"
+        )
+        if not base.exists():
+            continue
+        for png in sorted(base.glob(f"{episode}*.png")):
+            stem = png.stem
+            # Reject false-positive prefix matches (e.g. ep="v05" matching
+            # v05_procrastination*) — require either exact stem or `<ep>_<suffix>`.
+            if stem != episode and not stem.startswith(episode + "_"):
+                continue
+            url = "/" + png.relative_to(ROOT).as_posix()
+            if url in seen:
+                continue
+            seen.add(url)
+            suffix = stem[len(episode):].lstrip("_")
+            label = f"{v} · {suffix}" if suffix else v
+            candidates.append({
+                "variant": label,
+                "url": url,
+                "is_winner": (url == winner_url),
+            })
+
+    # Safety net : if winner_url is set in manifest but didn't surface in scan
+    # (variant missing channel.json, file outside known variants), prepend it
+    # anyway so the user's choice is honored.
+    if winner_url and winner_url not in seen:
+        winner_abs = ROOT / winner_url.lstrip("/")
+        if winner_abs.exists():
+            candidates.insert(0, {
+                "variant": "★ winner (manifest)",
+                "url": winner_url,
+                "is_winner": True,
+            })
+
+    # Sort : winner first, then alphabetical by variant label
+    candidates.sort(key=lambda c: (0 if c["is_winner"] else 1, c["variant"]))
+    return candidates
 
 
 def _top_frame_html(*, project_id: str, script_name: str, title: str,
@@ -541,17 +585,25 @@ def _pipeline_overview_html(*, project_id: str, episode: str,
     thumbs_block = ""
     if thumbs:
         items = "".join(
-            f'<a class="po-thumb-tile" href="{t["url"]}" target="_blank" '
+            f'<a class="po-thumb-tile{" is-winner" if t.get("is_winner") else ""}" '
+            f'href="{t["url"]}" target="_blank" '
             f'title="{t["variant"]} — clic = ouvrir taille réelle">'
             f'<img src="{t["url"]}" alt="{t["variant"]}">'
-            f'<span class="po-thumb-label">{t["variant"]}</span>'
+            f'<span class="po-thumb-label">'
+            f'{"★ winner · " if t.get("is_winner") else ""}{t["variant"]}'
+            f'</span>'
             f"</a>"
             for t in thumbs
+        )
+        n_winner = sum(1 for t in thumbs if t.get("is_winner"))
+        meta_label = (
+            f'{len(thumbs)} candidat{"s" if len(thumbs) > 1 else ""} · '
+            f'{"★ winner picked" if n_winner else "aucun winner"}'
         )
         thumbs_block = (
             f'<details class="po-block" id="section-thumbnails" open>'
             f'<summary class="po-block-title">🖼️ THUMBNAILS — '
-            f'<span class="po-block-meta">{len(thumbs)} variantes (A/B)</span> '
+            f'<span class="po-block-meta">{meta_label}</span> '
             f'<a class="po-block-link" href="/thumbnails/compare?project={project_id}" '
             f'onclick="event.stopPropagation()">tout voir ↗</a>'
             f'</summary>'
@@ -3617,7 +3669,10 @@ def generate_index_html(projects: list) -> str:
         for ep_key in sorted(ep_groups.keys()):
             group = ep_groups[ep_key]
             main = sorted(group, key=lambda x: len(x["name"]))[0]
-            topic = (main.get("title") or main["name"]).split("(")[0].split("—")[0].strip()
+            raw_topic = main.get("title") or main["name"]
+            if isinstance(raw_topic, list):
+                raw_topic = " ".join(str(x) for x in raw_topic)
+            topic = str(raw_topic).split("(")[0].split("—")[0].strip()
             if len(topic) > 35:
                 topic = topic[:32] + "..."
             n_content = main["n_lines"]

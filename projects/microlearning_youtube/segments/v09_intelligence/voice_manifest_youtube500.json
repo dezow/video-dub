@@ -1,0 +1,101 @@
+{
+  "source_method": "qwen3_clone_icl_chunked",
+  "model": "Qwen3-TTS (via tts_qwen_clone.py ICL mode)",
+  "ref_audio": "segments/voice_samples/ref_youtube500_14s.wav",
+  "ref_text_file": "segments/voice_samples/ref_youtube500_14s.txt",
+  "episode": "v09_intelligence",
+  "voice_name": "youtube500",
+  "n_shots": 116,
+  "n_chunks": 7,
+  "full_text_chars": 5111,
+  "script_sha256": "2853acc7457a466b30189a85847c7612ddb6fe3850da6e5d01b4afacddfdc6b8",
+  "max_tokens_per_chunk": 2048,
+  "temperature": 0.9,
+  "repetition_penalty": 1.05,
+  "language": "French",
+  "trim_method": "adaptive_silence_onset",
+  "trim_params": {
+    "silence_thresh_db": -40.0,
+    "max_trim_s": 1.5,
+    "lead_first_chunk_s": 0.15,
+    "lead_other_chunk_s": 0.25
+  },
+  "trim_applied_per_chunk_s": [
+    0.73,
+    0.6,
+    0.87,
+    0.61,
+    0.19,
+    0.59,
+    0.67
+  ],
+  "total_duration": 285.34,
+  "sample_rate": 24000,
+  "generated_at": "2026-05-29T22:13:13.702527",
+  "manifest_schema_version": 2,
+  "session_id": "76c5ebfa-444a-4439-838c-e31698441bda",
+  "session_started_at": "2026-05-29T22:08:48.283706",
+  "tts_code_sha256": "1ce945f89c7e53638422a12a710561f14facb84e5d8e3d0873a8b816b7f8858f",
+  "tts_code_path": "/media/adam/ssd1to/ClaudeCode_video-dub/04_tts/tts_qwen_clone.py",
+  "ref_audio_sha256": "268a86deeedbe389bd56481ffce1e8a03cc05b0c772e5cf2275619924d067383",
+  "ref_audio_size": 672044,
+  "ref_audio_mtime": "2026-04-08T03:57:01.561574",
+  "chunks_lineage": [
+    {
+      "chunk_id": 1,
+      "session_id": "76c5ebfa-444a-4439-838c-e31698441bda",
+      "ref_audio_sha256": "268a86deeedbe389bd56481ffce1e8a03cc05b0c772e5cf2275619924d067383",
+      "tts_code_sha256": "1ce945f89c7e53638422a12a710561f14facb84e5d8e3d0873a8b816b7f8858f",
+      "generated_at": "2026-05-29T22:09:22.730523",
+      "text_sha256": "42103985cacce35c306994dc4c516306b724be0f77a61dd761c6437ee68ae6dc"
+    },
+    {
+      "chunk_id": 2,
+      "session_id": "76c5ebfa-444a-4439-838c-e31698441bda",
+      "ref_audio_sha256": "268a86deeedbe389bd56481ffce1e8a03cc05b0c772e5cf2275619924d067383",
+      "tts_code_sha256": "1ce945f89c7e53638422a12a710561f14facb84e5d8e3d0873a8b816b7f8858f",
+      "generated_at": "2026-05-29T22:10:00.041859",
+      "text_sha256": "30bdfdf6266d88898882276dc5435bd42496815910ff61e951107322c29cf734"
+    },
+    {
+      "chunk_id": 3,
+      "session_id": "76c5ebfa-444a-4439-838c-e31698441bda",
+      "ref_audio_sha256": "268a86deeedbe389bd56481ffce1e8a03cc05b0c772e5cf2275619924d067383",
+      "tts_code_sha256": "1ce945f89c7e53638422a12a710561f14facb84e5d8e3d0873a8b816b7f8858f",
+      "generated_at": "2026-05-29T22:10:34.435296",
+      "text_sha256": "26a04492bac59c7b06b83ae5ba9acd8386ff5f0ff24809cb4ded81fa164908c2"
+    },
+    {
+      "chunk_id": 4,
+      "session_id": "76c5ebfa-444a-4439-838c-e31698441bda",
+      "ref_audio_sha256": "268a86deeedbe389bd56481ffce1e8a03cc05b0c772e5cf2275619924d067383",
+      "tts_code_sha256": "1ce945f89c7e53638422a12a710561f14facb84e5d8e3d0873a8b816b7f8858f",
+      "generated_at": "2026-05-29T22:11:15.974307",
+      "text_sha256": "4b1e9aacd7b1d9c255a5af97916a3e01b5d70ca3d5a8ab7d223bb0fe42052ca4"
+    },
+    {
+      "chunk_id": 5,
+      "session_id": "76c5ebfa-444a-4439-838c-e31698441bda",
+      "ref_audio_sha256": "268a86deeedbe389bd56481ffce1e8a03cc05b0c772e5cf2275619924d067383",
+      "tts_code_sha256": "1ce945f89c7e53638422a12a710561f14facb84e5d8e3d0873a8b816b7f8858f",
+      "generated_at": "2026-05-29T22:11:47.314200",
+      "text_sha256": "a86563b38c09a3a9d48a4a0efad1039578dd28094d6d3dbabacf721087573111"
+    },
+    {
+      "chunk_id": 6,
+      "session_id": "76c5ebfa-444a-4439-838c-e31698441bda",
+      "ref_audio_sha256": "268a86deeedbe389bd56481ffce1e8a03cc05b0c772e5cf2275619924d067383",
+      "tts_code_sha256": "1ce945f89c7e53638422a12a710561f14facb84e5d8e3d0873a8b816b7f8858f",
+      "generated_at": "2026-05-29T22:12:25.366291",
+      "text_sha256": "a1acf0413ec4e840f9582fc45918eebd4755c60d4a0d969e6bf39b9c5dbbf05e"
+    },
+    {
+      "chunk_id": 7,
+      "session_id": "76c5ebfa-444a-4439-838c-e31698441bda",
+      "ref_audio_sha256": "268a86deeedbe389bd56481ffce1e8a03cc05b0c772e5cf2275619924d067383",
+      "tts_code_sha256": "1ce945f89c7e53638422a12a710561f14facb84e5d8e3d0873a8b816b7f8858f",
+      "generated_at": "2026-05-29T22:13:13.502326",
+      "text_sha256": "b2c042a184a74a7796f558e7ab31fbfee4efbc4af601ceec72c41f7f92b289c4"
+    }
+  ]
+}

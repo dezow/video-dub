@@ -28,6 +28,13 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from shared.tts_text_normalizer import normalize_for_tts  # noqa: E402
+from shared.audio_lineage import (  # noqa: E402
+    build_manifest_lineage,
+    new_session_id,
+    now_iso,
+    per_chunk_lineage,
+    tts_code_sha256 as _tts_code_sha256,
+)
 
 PROJECTS = ROOT / "projects/microlearning_youtube"
 VENV_QWEN = str(ROOT / ".venv_qwen_tts/bin/python")
@@ -210,6 +217,22 @@ def process_episode(episode_name, script_path, force=False):
         ref_text = get_ref_text(ref_path)
         logger.info(f"  Ref text: {len(ref_text)} chars")
 
+        # Lineage capture (RÈGLE ABSOLUE — see CLAUDE.md § SCRIPT↔AUDIO DRIFT
+        # point 8). ONE session_id per TTS batch ; per-chunk stamps so that
+        # mixing chunks from different sessions becomes detectable.
+        _session_id = new_session_id()
+        _session_started_at = now_iso()
+        _tts_code_hash = _tts_code_sha256(Path(CLONE_SCRIPT))
+        _ref_lineage = build_manifest_lineage(
+            ref_path=ref_path,
+            session_id=_session_id,
+            tts_code_path=Path(CLONE_SCRIPT),
+            started_at=_session_started_at,
+        )
+        _ref_audio_sha = _ref_lineage["ref_audio_sha256"]
+        chunks_lineage: list[dict] = []
+        logger.info(f"  Session id : {_session_id} | ref sha {_ref_audio_sha[:12]}")
+
         # Clone chunks with hallucination detection + auto-retry
         chunk_paths = []
         t_total = time.time()
@@ -259,6 +282,15 @@ def process_episode(episode_name, script_path, force=False):
                     )
 
             chunk_paths.append(chunk_path)
+            # Stamp this chunk's lineage (RÈGLE ABSOLUE chunk-session).
+            import hashlib as _hl
+            chunks_lineage.append(per_chunk_lineage(
+                chunk_id=i + 1,
+                session_id=_session_id,
+                ref_audio_sha256=_ref_audio_sha,
+                tts_code_sha256=_tts_code_hash,
+                text_sha256=_hl.sha256(chunk_text.encode("utf-8")).hexdigest(),
+            ))
 
         # Adaptive silence-onset trim per chunk (replaces blind 0.4 s trim that
         # ate the first words on v02 deep800 — see audio_utils.trim_to_speech_onset).
@@ -343,6 +375,11 @@ def process_episode(episode_name, script_path, force=False):
             "sample_rate": info.samplerate,
             "generated_at": datetime.now().isoformat(),
         }
+        # Lineage block (manifest_schema_version=2 + ref_audio_sha256 +
+        # session_id + tts_code_sha256 + chunks_lineage). See
+        # shared/audio_lineage.py + CLAUDE.md § SCRIPT↔AUDIO DRIFT point 8.
+        manifest.update(_ref_lineage)
+        manifest["chunks_lineage"] = chunks_lineage
         (seg_dir / f"voice_manifest_{voice_name}.json").write_text(
             json.dumps(manifest, indent=2, ensure_ascii=False)
         )

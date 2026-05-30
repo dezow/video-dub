@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-05-29T18:34:46.978478",
+  "model_params": {
+    "model": "flux-2-klein-4b-fp8.safetensors",
+    "model_alias": "Klein 4B",
+    "seed": 900,
+    "steps": 4,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "width": 1024,
+    "height": 576,
+    "builder_class": "Klein4BPromptBuilder",
+    "expected_time_s_per_img": 6
+  },
+  "entries": [
+    {
+      "shot_id": 2,
+      "A": {
+        "file": "shot_02_A.png",
+        "prompt": "Simple flat illustration, white background. A person sitting cross-legged staring intensely at a phone with multiple thought clouds branching from their head with furrowed brow, concerned. Orange (#FF6A00) glowing aura around the phone. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "C": {
+        "file": "shot_02_C.png",
+        "prompt": "Simple flat illustration, white background. A magnifying glass over a tiny message bubble with multiple thought clouds branching out showing different interpretations, (over-analysing one short text). Small Orange (#FF6A00) magnifying glass rim glowing. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "B": {
+        "file": "shot_02_B.png",
+        "prompt": "Simple flat illustration, white background. A magnifying glass hovering over a small text message bubble, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "shot_text": "Pourquoi je sur-analyse tout, même un message texte ?"
+    },
+    {
+      "shot_id": 13,
+      "A": {
+        "file": "shot_13_A.png",
+        "prompt": "Simple flat illustration, white background. A confident person holding their head up high with multiple lightbulbs floating around them at different sizes with knowing smile. Orange (#FF6A00) the largest lightbulb glowing brightly. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "B": {
+        "file": "shot_13_B.png",
+        "prompt": "Simple flat illustration, white background. An IQ score certificate alongside a much larger brain icon, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "C": {
+        "file": "shot_13_C.png",
+        "prompt": "Simple flat illustration, white background. An iceberg with the small visible tip labeled with a number and the much larger underwater portion filled with neural pathways, (IQ is just the tip). Small Orange (#FF6A00) glow inside the underwater pathways. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "shot_text": "L'intelligence — c'est pas seulement le QI."
+    },
+    {
+      "shot_id": 19,
+      "A": {
+        "file": "shot_19_A.png",
+        "prompt": "Simple flat illustration, white background. A confident person holding up one finger with a magnifying glass in the other hand with knowing nod. Orange (#FF6A00) glow around the raised finger. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "B": {
+        "file": "shot_19_B.png",
+        "prompt": "Simple flat illustration, white background. A large bold number one inside a circular badge with a magnifying glass icon, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "C": {
+        "file": "shot_19_C.png",
+        "prompt": "Simple flat illustration, white background. A magnifying glass examining a single small object on a clean white table with multiple thought clouds emerging from the lens, (over-examining one thing). Small Orange (#FF6A00) rim of the magnifying glass. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "shot_text": "Signe numéro un : tu sur-analyses tout."
+    },
+    {
+      "shot_id": 25,
+      "A": {
+        "file": "shot_25_A.png",
+        "prompt": "Simple flat illustration, white background. A person at a fork in the road frozen mid-step with multiple thought clouds and arrows pointing in different directions with uncertain expression, hand on chin. Orange (#FF6A00) halo of swirling arrows around their head. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "B": {
+        "file": "shot_25_B.png",
+        "prompt": "Simple flat illustration, white background. A frozen pendulum suspended at the centre with arrows pointing in all directions, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "C": {
+        "file": "shot_25_C.png",
+        "prompt": "Simple flat illustration, white background. A person standing at a crossroads with multiple paths and many arrows pointing in every direction, frozen in place, (analysis paralysis). Small Orange (#FF6A00) the arrows trail. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "shot_text": "Trop penser bloque la décision."
+    },
+    {
+      "shot_id": 38,
+      "A": {
+        "file": "shot_38_A.png",
+        "prompt": "Simple flat illustration, white background. A person with an open friendly smile waving at a small group of three others with approachable. Orange (#FF6A00) warm glow around the waving hand. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "B": {
+        "file": "shot_38_B.png",
+        "prompt": "Simple flat illustration, white background. A speech bubble with a heart symbol inside it, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "C": {
+        "file": "shot_38_C.png",
+        "prompt": "Simple flat illustration, white background. A door that is open with a person standing inside choosing to stay quiet, friendly faces of others visible outside, (choosing solitude, not avoiding people). Small Orange (#FF6A00) warm light spilling through the open door. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "shot_text": "C'est pas que t'es asocial."
+    },
+    {
+      "shot_id": 45,
+      "A": {
+        "file": "shot_45_A.png",
+        "prompt": "Simple flat illustration, white background. A confident person standing still while others rush past them in motion blur, the person noticing a hidden detail with calm observation. Orange (#FF6A00) the hidden detail glowing. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "B": {
+        "file": "shot_45_B.png",
+        "prompt": "Simple flat illustration, white background. An arrow bypassing a small hidden gem icon on a path, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "C": {
+        "file": "shot_45_C.png",
+        "prompt": "Simple flat illustration, white background. A small precious gem sitting on a path while many silhouettes walk past without noticing it, (missed by others). Small Orange (#FF6A00) the gem glowing. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "shot_text": "Les autres passent à côté."
+    },
+    {
+      "shot_id": 55,
+      "A": {
+        "file": "shot_55_A.png",
+        "prompt": "Simple flat illustration, white background. A person with hands on head leaning forward with multiple rain clouds above showing the days passing with sad and brooding. Orange (#FF6A00) subtle warm light at the edge of the scene suggesting hope. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "B": {
+        "file": "shot_55_B.png",
+        "prompt": "Simple flat illustration, white background. A calendar page with multiple X marks and rain cloud icons, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "C": {
+        "file": "shot_55_C.png",
+        "prompt": "Simple flat illustration, white background. A person carrying a heavy cloud over their shoulders walking past a row of calendar pages each marked with a sad face, (self-blame stretching over days). Small Orange (#FF6A00) warm sun starting to rise behind them. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "shot_text": "Tu t'en veux pendant des jours."
+    },
+    {
+      "shot_id": 68,
+      "A": {
+        "file": "shot_68_A.png",
+        "prompt": "Simple flat illustration, white background. A confident person with a brain icon glowing above their head connecting via lines to multiple intricate puzzle pieces with engaged look. Orange (#FF6A00) the connecting lines pulsing. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "B": {
+        "file": "shot_68_B.png",
+        "prompt": "Simple flat illustration, white background. A brain icon connecting to a complex maze symbol, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "C": {
+        "file": "shot_68_C.png",
+        "prompt": "Simple flat illustration, white background. A complex maze puzzle viewed from above with a small brain icon at the centre exploring the paths, (brain hungry for complexity). Small Orange (#FF6A00) arrow showing the brain travelling through the maze. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "shot_text": "Ton cerveau cherche de la complexité."
+    },
+    {
+      "shot_id": 88,
+      "A": {
+        "file": "shot_88_A.png",
+        "prompt": "Simple flat illustration, white background. A person examining a label with a magnifying glass while standing next to three crossed-out symbols representing tradition authority conformism with skeptical, focused. Orange (#FF6A00) the magnifying glass beam. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "B": {
+        "file": "shot_88_B.png",
+        "prompt": "Simple flat illustration, white background. A magnifying glass over a checkbox label with three crossed-out symbols nearby, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "C": {
+        "file": "shot_88_C.png",
+        "prompt": "Simple flat illustration, white background. Three large badges crossed out with red lines on the left and a clean magnifying glass examining a single label on the right, (rejecting authority, verifying instead). Small Orange (#FF6A00) the magnifying glass rim. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "shot_text": "Tradition, autorité, conformisme — t'achètes rien sans vérifier."
+    },
+    {
+      "shot_id": 108,
+      "A": {
+        "file": "shot_108_A.png",
+        "prompt": "Simple flat illustration, white background. A confident person standing tall with eight small glowing icons orbiting around their head with proud, smiling. Orange (#FF6A00) the eight orbiting icons glowing warmly. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "B": {
+        "file": "shot_108_B.png",
+        "prompt": "Simple flat illustration, white background. A large bold number eight with a brain icon at the centre, with subtle orange (#FF6A00) accent. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "C": {
+        "file": "shot_108_C.png",
+        "prompt": "Simple flat illustration, white background. A central brain icon surrounded by eight smaller satellite icons arranged in a circle each representing a different trait, (eight signs orbiting the brain). Small Orange (#FF6A00) the connecting lines between brain and satellites. Minimalist clean doodle style, thick outlines, no text."
+      },
+      "shot_text": "8 signes que ton cerveau sur-fonctionne."
+    }
+  ]
+}

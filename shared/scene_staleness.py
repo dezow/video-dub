@@ -47,18 +47,44 @@ def _tracking_mtime(project: str) -> float | None:
     return p.stat().st_mtime if p.exists() else None
 
 
-def find_stale_scenes(project: str, episode: str) -> list[StaleScene]:
+def _voice_timings_mtime(project: str, episode: str, voice: str) -> float | None:
+    """Mtime of voice_timings_<voice>.json (voice-scoped path canon).
+
+    Added 2026-05-29 after the v05 facetime drift incident : the
+    voice_timings.json was re-segmented (post-TTS regen) but the scene MP4s
+    were never re-rendered → scenes had durations from the OLD timings,
+    image drifted ahead of audio by +0.25 s per shot, cumulating +3.17 s
+    by shot 76 ("Ou un appel FaceTime silencieux", ≈ 3:08 in final.mp4).
+    """
+    p = (PROJECTS_DIR / project / "segments" / episode /
+         f"voice_timings_{voice}.json")
+    return p.stat().st_mtime if p.exists() else None
+
+
+def find_stale_scenes(project: str, episode: str,
+                      voice: str | None = None) -> list[StaleScene]:
     """Return list of shots whose scene MP4 was rendered before the latest
-    `tracking.json` modification (i.e. user changed selections since).
+    `tracking.json` OR `voice_timings_<voice>.json` modification.
 
     Empty list = all scenes are up-to-date.
+
+    Drift sources detected :
+      - `tracking.json` mtime > scene signature.tracking_mtime
+        (user changed image selections in /studio after render)
+      - `voice_timings_<voice>.json` mtime > scene signature.voice_timings_mtime
+        (TTS was re-segmented after render → scene duration uses stale timings)
+
+    `voice` defaults to the canon "youtube500" for microlearning. When None,
+    the voice_timings check is skipped.
     """
     scenes_dir = _scene_dir(project, episode)
     if not scenes_dir.exists():
         return []
     track_mtime = _tracking_mtime(project)
-    if track_mtime is None:
-        return []  # no tracking = nothing to be stale against
+    vt_mtime = (_voice_timings_mtime(project, episode, voice)
+                if voice else None)
+    if track_mtime is None and vt_mtime is None:
+        return []
 
     stale: list[StaleScene] = []
     for manifest_path in sorted(scenes_dir.glob("shot_*_manifest.json")):
@@ -74,17 +100,32 @@ def find_stale_scenes(project: str, episode: str) -> list[StaleScene]:
 
         sig = m.get("render_signature") or {}
         sig_track_mtime = sig.get("tracking_mtime")
+        sig_vt_mtime = sig.get("voice_timings_mtime")
         scene_mp4 = scenes_dir / manifest_path.name.replace("_manifest.json", ".mp4")
 
+        # 1. tracking.json drift
         if sig_track_mtime is None:
-            # Old scene rendered before signature was added — fall back to
-            # comparing MP4 file mtime vs tracking.json mtime.
-            if scene_mp4.exists() and scene_mp4.stat().st_mtime < track_mtime:
-                stale.append(StaleScene(shot_id, scene_mp4, "no_signature_and_mp4_older"))
+            if (track_mtime is not None and scene_mp4.exists()
+                    and scene_mp4.stat().st_mtime < track_mtime):
+                stale.append(StaleScene(shot_id, scene_mp4,
+                                         "no_signature_and_mp4_older"))
+                continue
+        elif track_mtime is not None and sig_track_mtime < track_mtime:
+            stale.append(StaleScene(shot_id, scene_mp4, "tracking_mtime_diff"))
             continue
 
-        if sig_track_mtime < track_mtime:
-            stale.append(StaleScene(shot_id, scene_mp4, "tracking_mtime_diff"))
+        # 2. voice_timings drift
+        if vt_mtime is not None:
+            if sig_vt_mtime is None:
+                # Legacy scene without voice_timings signature : best-effort
+                # compare MP4 mtime.
+                if (scene_mp4.exists()
+                        and scene_mp4.stat().st_mtime < vt_mtime):
+                    stale.append(StaleScene(shot_id, scene_mp4,
+                                             "voice_timings_mtime_diff_no_sig"))
+            elif sig_vt_mtime < vt_mtime:
+                stale.append(StaleScene(shot_id, scene_mp4,
+                                         "voice_timings_mtime_diff"))
 
     return stale
 
@@ -95,12 +136,13 @@ def stale_shot_ids(project: str, episode: str) -> set[int]:
 
 
 def main_cli() -> int:
-    """CLI : python -m shared.scene_staleness <project> <episode>"""
+    """CLI : python -m shared.scene_staleness <project> <episode> [voice]"""
     import sys
     if len(sys.argv) < 3:
-        print("Usage: python -m shared.scene_staleness <project> <episode>")
+        print("Usage: python -m shared.scene_staleness <project> <episode> [voice]")
         return 2
-    stale = find_stale_scenes(sys.argv[1], sys.argv[2])
+    voice = sys.argv[3] if len(sys.argv) >= 4 else "youtube500"
+    stale = find_stale_scenes(sys.argv[1], sys.argv[2], voice=voice)
     if not stale:
         print(f"✓ No stale scenes for {sys.argv[1]}/{sys.argv[2]}")
         return 0

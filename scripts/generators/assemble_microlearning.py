@@ -30,6 +30,11 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from shared.audio_validator import assert_no_drift
+from shared.audio_lineage import (
+    assert_chunks_consistent,
+    ChunkLineageError,
+    list_chunks,
+)
 from shared.ffmpeg_utils import get_assembly_image
 
 
@@ -186,13 +191,61 @@ def assemble(
     seg_dir = disco.assets_dir
     tmp_dir = seg_dir / "_assembly_tmp"
 
-    # ── 0. Script ↔ audio drift pre-check ──
+    # ── 0a. Script ↔ audio drift pre-check ──
     # Catches the v06 2026-05-22 class of bugs : shot removed/edited in
     # script but voice_timings + WAV still contain the old line → 2.34 s
     # desync from that point on. Skip only when caller is doing a forensic
     # / partial test run.
     if not skip_drift_check:
         assert_no_drift(project, episode, voice)
+
+    # ── 0b. Chunk-session lineage pre-check ──
+    # Catches the v05 2026-05-29 class of bugs : chunks of full_voice
+    # generated across two TTS sessions → audible artefacts at every
+    # chunk boundary. shared.audio_lineage.assert_chunks_consistent()
+    # verifies all chunks share the same session_id + ref_audio_sha256
+    # + tts_code_sha256, and that the current ref file matches what
+    # the manifest recorded. Skip only with --skip-drift-check.
+    if not skip_drift_check:
+        manifest_path = (ROOT / "projects" / project / "segments" /
+                         episode / f"voice_manifest_{voice}.json")
+        full_voice_path = (ROOT / "projects" / project / "segments" /
+                           episode / f"full_voice_{voice}.wav")
+        seg_dir_lineage = manifest_path.parent
+        ref_path = None
+        if manifest_path.exists():
+            try:
+                _m = json.loads(manifest_path.read_text())
+                _ra = _m.get("ref_audio")
+                if _ra:
+                    candidate = ROOT / "projects" / project / _ra
+                    if candidate.exists():
+                        ref_path = candidate
+            except Exception:
+                pass
+        try:
+            _r = assert_chunks_consistent(
+                manifest_path,
+                list_chunks(seg_dir_lineage, voice),
+                ref_path=ref_path,
+                full_voice_path=full_voice_path,
+                strict=True,
+            )
+            if _r.get("status") == "legacy":
+                print(f"[assemble] WARN : legacy voice manifest "
+                      f"({manifest_path.name}) — lineage check skipped. "
+                      f"Regenerate TTS to enable strict checks.")
+            else:
+                print(f"[assemble] lineage check : {_r}")
+        except ChunkLineageError as _e:
+            raise RuntimeError(
+                f"Chunk lineage drift on {episode}/{voice}. Cause = mixing "
+                f"TTS chunks from heterogeneous sessions → audible artefacts "
+                f"at chunk boundaries. Regenerate full TTS via "
+                f"`python scripts/batch/clone_icl_all.py --episode {episode} "
+                f"--voice {voice} --force` then re-segment + re-assemble.\n"
+                f"Details : {_e}"
+            ) from _e
 
     # ── 1. Load timings ──
     timings_path = seg_dir / f"voice_timings_{voice}.json"

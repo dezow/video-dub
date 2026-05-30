@@ -64,6 +64,37 @@ CHANNEL_CONFIG = {
         "width": 1024,
         "height": 576,
     },
+    # ZA / ZB / ZC (2026-05-30) — per-mode variants for 3-mode authoring.
+    # Same model / seed / params as Z ; differs only by prompt source field
+    # (klein_prompt_modeA / _modeB / _modeC) and output filename suffix.
+    # Used by v08+ episodes that author 3 modes per shot for user picking.
+    "ZA": {
+        "builder": Klein4BPromptBuilder,
+        "prompt_field": "klein_prompt_modeA",
+        "seed": 900,
+        "steps": 4,
+        "cfg": 1.0,
+        "width": 1024,
+        "height": 576,
+    },
+    "ZB": {
+        "builder": Klein4BPromptBuilder,
+        "prompt_field": "klein_prompt_modeB",
+        "seed": 900,
+        "steps": 4,
+        "cfg": 1.0,
+        "width": 1024,
+        "height": 576,
+    },
+    "ZC": {
+        "builder": Klein4BPromptBuilder,
+        "prompt_field": "klein_prompt_modeC",
+        "seed": 900,
+        "steps": 4,
+        "cfg": 1.0,
+        "width": 1024,
+        "height": 576,
+    },
     "E": {
         "builder": Flux2PromptBuilder,
         "prompt_field": "flux_prompt_E",
@@ -158,6 +189,12 @@ def _generate_one(pool, conf, seg_dir, sid, prompt, out_name):
     # extract_image only reads the result dict + ROOT/comfyui/output, so any
     # client instance works — pick the first.
     pool._clients[0].extract_image(result, "8", out_path)
+    # CLAUDE.md § IMAGE BG NORMALIZE point 5 : ComfyUI Klein/Flux outputs
+    # are noisy (RGB ~254 instead of 255). Normalize white-ish corners to
+    # pure 255 so downstream composites (scene_renderer, thumbnails) don't
+    # show a seam against pure-white panels. Threshold 235 is the doc canon.
+    from shared.image_bg_normalize import normalize_to_pure_white
+    normalize_to_pure_white(out_path, threshold=235)
     return sid, out_path, time.time() - t0
 
 
@@ -166,7 +203,10 @@ def main():
 
     parser = argparse.ArgumentParser(description="Generate F/E images via ComfyUI")
     parser.add_argument("--episode", help="Single episode (e.g. v02_dopamine)")
-    parser.add_argument("--channel", required=True, choices=["F", "E", "Z"], help="Channel to generate")
+    parser.add_argument("--channel", required=True,
+                        choices=["F", "E", "Z", "ZA", "ZB", "ZC"],
+                        help="Channel to generate. Z = canonical recipe-driven. "
+                             "ZA/ZB/ZC = per-mode variants for 3-mode authoring (v08+).")
     parser.add_argument("--shots", help="Comma-separated shot IDs (e.g. 20,25,28)")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true",

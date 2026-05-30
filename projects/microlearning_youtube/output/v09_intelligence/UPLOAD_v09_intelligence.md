@@ -62,19 +62,21 @@ C'est ton cerveau qui sur-fonctionne. Plus de connexions neuronales par seconde.
 
 Dans cette vidéo, on décortique 8 signes psychologiques que TU ES BEAUCOUP plus intelligent que tu ne le crois — validés par les neurosciences. Compte combien tu en reconnais.
 
+<!-- AUTO-CHAPTERS:BEGIN -->
 ⏱ Chapitres
-00:00  Pourquoi tu te poses toutes ces questions
-00:35  L'intelligence — c'est PAS seulement le QI
-00:50  Signe 1 — Tu sur-analyses tout
-01:20  Signe 2 — Tu détestes le small talk
-01:50  Signe 3 — Tu remarques tout
-02:20  Signe 4 — Tu te mets une pression énorme
-02:50  Signe 5 — Tu t'ennuies vite
-03:20  Signe 6 — T'es perfectionniste
-03:50  Signe 7 — Tu remets tout en question
-04:15  Signe 8 — T'es une éponge émotionnelle
-04:35  Récap des 8 signes
-04:42  À toi de jouer
+00:00  Hook
+00:24  Mise en contexte
+00:38  Technique 1
+01:02  Technique 2
+01:24  Technique 3
+01:46  Technique 4
+02:11  Technique 5
+02:35  Technique 6
+02:59  Technique 7
+03:28  Technique 8
+04:04  Récap
+04:10  À toi de jouer
+<!-- AUTO-CHAPTERS:END -->
 
 🔬 Sources
 - Andrew Huberman — Huberman Lab Podcast (Stanford)

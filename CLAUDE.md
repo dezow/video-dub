@@ -149,49 +149,160 @@ User vocabulary :
 
 Cf RECIPE_KLEIN.md + feedback_klein_recipe_canon.md.
 
-## ⚠️ RÈGLE ABSOLUE — KLEIN PROMPT RECIPE (2026-05-29)
+## ⚠️ RÈGLE ABSOLUE — KLEIN PROMPT RECIPE v3 (2026-05-29)
 
 **Tout prompt Klein 4B / Flux 2 doodle pour la DA Petit Malin DOIT être
 construit via la recette canon dans `shared/klein_prompt_recipe.py` —
-3 modes (A/B/C) + orange #FF6A00 always-present mais mode-adaptive.
+3 modes (A/B/C) avec Mode B en DEFAULT (~55%) + MAX 2 objets + couleurs
+naturelles autorisées (orange `#FF6A00` reste signature dominante ~60-70%
+mais bleu eau / jaune lumière / vert nature sont permis quand pertinents).
 JAMAIS de prompt ad-hoc hardcodé dans un script one-off.**
 
-> *"Bon prompt, bonne image. On voudra générer des centaines d'images
-> avec toujours un bon résultat, simple, clair, coloré, sans hallucination
-> ou truc bizarre, du premier coup." — user 2026-05-29.*
+> *"Je veux plus de mode B. Soit un personnage est clairement nécessaire
+> pour afficher une émotion, ou lorsqu'on s'addresse 'tu...' et que c'est
+> PERTINENT. Sinon, mode B. ENVIRON 30% A / 55% B / 15% C. Avoir
+> UNIQUEMENT orange n'est pas ce que je veux — laisser les autres couleurs
+> lorsqu'elles sont pertinentes (eau bleue, lumière jaune…)." — user
+> 2026-05-29.*
 
 Doc complète : `projects/microlearning_youtube/RECIPE_KLEIN.md`.
 
-**Les 3 modes** :
-- **Mode A — HERO** (~26% des shots) : personnage + arc émotionnel +
-  orange CENTRAL tissé (crown / glow / shield / spotlight / sunrise /
-  sparks / lion shadow). Phrase longue. Ref : 8 PNGs `output/v04_confiance/
-  thumb_right_proposals/klein/*.png`.
-- **Mode B — ICON** (~14%) : symbole pur, noun phrase courte (8-15 mots),
-  orange = discret accent ou `None` si le contexte appelle d'autres
-  couleurs (bleu eau pour iceberg). Ref : v09 shots 34 + 111.
-- **Mode C — METAPHOR** (~60%, mode dominant) : analogie physique concrète
-  pour un concept abstrait. Orange = accent optionnel (flèche, halo).
+**Les 3 modes (ordre de priorité)** :
+- **Mode B — ICON** (~55%, DEFAULT) : symbole / objet / scène autonome.
+  Numbered intros ("Signe numéro N"). Concepts qui SONT des objets
+  (iceberg, labyrinthe, clé, balance, soleil…). `noun_phrase` 5-15 mots ;
+  `orange_accent` par défaut OU `color_accent="with cool blue glow"` OU
+  `None` pour laisser Klein peindre au naturel. Ref : v09 shots 34
+  (iceberg bleu) + 111 (éponge bleue).
+- **Mode A — HERO** (~30%) : UNIQUEMENT quand un personnage + émotion
+  sont vraiment nécessaires OU "tu..." avec réaction physique pertinente.
+  Personnage + action + émotion + élément orange tissé (glow / halo /
+  crown / shield / aura / sparks / spotlight / sunrise). Alternative :
+  `color_element="Yellow sunrise glowing behind them"`. Ref : 8 PNGs
+  `output/v04_confiance/thumb_right_proposals/klein/*.png`.
+- **Mode C — METAPHOR** (~15%, rare) : ni personne ni icône simple ne
+  fit → métaphore concrète élaborée (théière qui déborde, labyrinthe).
+  Orange accent optionnel ou `None`.
 
-**LLM auto-writer** : `agents/klein_prompt_writer.py` prend
-`(shot_text, section, emotion)` et retourne le `klein_prompt` finalisé.
-System prompt versionné dans `agents/klein_prompt_writer_system_v1.md`.
-Backend : Ollama gemma3:12b (free, default) ou Claude API (`--backend claude`).
+**MAX 2 objets / image — préférer 1.** Klein hallucine à partir de 3.
+Le validateur compte les connecteurs `with` / `and` / `alongside` /
+`plus` / `around` (les prépositions positionnelles `in front of` /
+`beside` / `behind` / `next to` ne comptent PAS — elles décrivent la
+position d'1 objet, pas l'introduction d'un nouvel objet). Plafond 2.
+
+**🌐 VUE GLOBALE — MAX 2 occurrences même objet/concept dans l'épisode
+(2026-05-30).** Tout author de concepts Klein DOIT garder une vue globale
+de l'épisode (110-140 shots) et éviter qu'un même objet/concept apparaisse
+plus de 2 fois (1 répétition OK, mais varier). Cas typique : si tu utilises
+"brain silhouette with X" sur 4 shots, le viewer voit la même icône 4 fois →
+échec narratif. Varier vers "lightbulb / maze / scroll / target" pour les
+shots équivalents. *"On ne veut pas générer 4 fois le même objet / concept,
+il faut éviter répétitions/overlap" — user 2026-05-29.* Enforcement :
+`petitmalin_auto/pipeline/image_concepts.py::_build_instruction` mentionne
+la règle ; manuel pour l'author Claude inline pendant le batch.
+
+**🚫 CTA NEUTRE — pas de promesse de prochaine vidéo avec titre (2026-05-30).**
+Le dernier shot CTA d'un épisode NE DOIT PAS contenir "Prochaine vidéo : <titre>".
+On ne souhaite pas être contraint à un sujet précis. CTA acceptable : "Abonne-toi
+pour ne rien rater", "À mardi prochain", "Dis-moi en commentaire X". *"Cela peut
+nous porter préjudice, on ne souhaite pas être forcés" — user 2026-05-29.*
+Enforcement : `petitmalin_auto/pipeline/script_writer.py::_SYSTEM` contient
+l'interdiction ; v09 shot 116 retiré rétroactivement 2026-05-30.
+
+**SCAFFOLD_SUFFIX (LOCKED)** : "Minimalist clean doodle style, thick
+outlines, no text, **no arrow, no clock**." Klein hallucine flèches +
+horloges → suffix négatif les exclut.
+
+**LLM = Claude inline** (dans la conversation). Directive durable :
+"N'utilise pas ollama et gemma — c'est toi qui remplace les LLMs
+locaux, dernière fois que je te le dis !" L'agent `agents/
+klein_prompt_writer.py` (Ollama) est DEPRECATED ; system prompt v3
+canonique = `agents/klein_prompt_writer_system_v3.md` (à lire pour
+rédiger).
+
+**Channel Z = canon recipe-driven** (Klein 4B FP8, seed=900, steps=4,
+cfg=1.0, 1024×576). `shot_NN_flux_Z.png` auto-versionné `_v2/_v3` si
+canonical existe (préservation). Cascade viewer = `ZFEDCBA`.
+
+**Workflow batch** :
+1. Claude rédige JSON `{shot_id: {mode, kwargs, rationale}}` inline.
+2. `python scripts/apply_klein_recipe.py --episode <ep> --concepts <json>
+   --channel Z --gen` → écrit klein_prompt + klein_prompt_kwargs +
+   klein_prompt_version + gen PNGs.
+3. `python scripts/build_v09_selection_page.py --episode <ep> --recipe-only
+   --auto-refresh --watch-pid <gen_pid> --out ...html` → page review
+   multi-version / multi-channel avec badges mode couleur (A orange /
+   B bleu / C vert).
+4. User reviewe dans viewer → ajustements ciblés.
 
 **Validation gates obligatoires avant scaling 100+ images** :
-1. Step C — `python scripts/generate_petitmalin_doodles.py --demo` →
-   reproduit les 8 canon. User valide visuellement.
-2. Step A — sample 15 shots variés (5/mode) via l'agent → user valide.
-3. Step B — full bulk via l'agent (opt-in après Step A pass).
+1. Step C — `python -m shared.klein_prompt_recipe` (selftest) puis
+   `python scripts/generate_petitmalin_doodles.py --demo` → reproduit
+   les 8 canon Mode A + 2 canon Mode B. User valide visuellement.
+2. Step A — sample 10-15 shots variés via Claude inline → user valide.
+3. Step B — full bulk (opt-in après Step A pass).
 
-**Params LOCKED** : Flux 2 Dev FP8, seed=900, steps=18, cfg=4.5,
-euler/simple, 1024×1024 — zéro tuning sans test A/B documenté.
+**Dual model profile** :
+- `MODEL_PARAMS_PRODUCTION` (Klein 4B FP8, default — bulk channel Z).
+- `MODEL_PARAMS_HERO` (Flux 2 Dev FP8, opt-in — thumbnails statiques
+  hero seulement, jamais bulk).
 
 **Anti-patterns** (le validateur raise) : "stick figure", "person
 scratching", "brain illustration", "thought" seul, aiguilles d'horloge,
-texte dans l'image, hex ≠ #FF6A00, "realistic" / "8K photoreal".
+texte dans l'image, hex ≠ #FF6A00, "realistic" / "8K photoreal", > 2
+connecteurs d'objets.
+
+**petitmalin_auto** (`/media/adam/ssd1to/petitmalin_auto/`) hérite
+de la recipe via le shim `pipeline/klein_prompt_builder.py` qui appelle
+`shared.klein_prompt_recipe.build_from_concept()` à partir des
+`klein_mode` + `klein_kwargs` écrits par `image_concepts.py` (système
+prompt v3). Voir `petitmalin_auto/PLAYBOOK.md`.
 
 Cf `feedback_klein_recipe_canon.md` (memory) pour l'historique.
+
+## ⚠️ RÈGLE ABSOLUE — TOPIC UNIQUENESS auto (2026-05-29)
+
+**Toute nouvelle vidéo Petit Malin (production ou auto) DOIT être brain-
+stormée en consultant le catalogue des épisodes existants (techniques,
+sujets, sources citées) — pour éviter de reproduire les MÊMES techniques /
+le même angle. La pipeline `petitmalin_auto` enforce ce gate dans
+`pipeline/topic_proposer.py` avant tout shortlist.**
+
+> *"Ce qui est scandaleux pour v09, c'est le speech : overlap énorme avec
+> les vidéos précédentes, les techniques conseillées… cela devrait être
+> impossible dans auto car il devrait y avoir une phase de consultation
+> approfondie des sujets, sources et techniques évoqués lors du brain-
+> storm." — user 2026-05-29.*
+
+Protocole :
+
+1. **`petitmalin_auto/pipeline/utils/prior_episodes_catalog.py`** scanne
+   2 roots : `microlearning_youtube/scripts/script_v*.json` (production)
+   + `petitmalin_auto/projects/v*/script.json` (auto). Par épisode :
+   `title`, `techniques` (via `shared.list_card_intro_detect`),
+   `keywords` (top-30 distinctifs), `sources_cited` (regex sur "les psys
+   appellent ça", "Steve Jobs", noms propres, autorités neuro). Cache
+   horaire dans `workspace/.cache/prior_episodes_catalog.json`.
+
+2. **`topic_proposer.propose()`** injecte le catalogue dans le prompt
+   LLM (techniques + sources déjà couvertes — NE PAS reprendre).
+   Le LLM doit brainstormer 5 sous-sujets NON-couverts avant de choisir.
+
+3. **`topic_proposer.filter_redundant()`** applique 3 seuils sur chaque
+   proposition (helper `overlap_score()`) :
+   - `keyword_overlap_pct ≥ 60%` → redundant
+   - `≥ 2 techniques` qui matchent une technique déjà conseillée → redundant
+   - `title_word_overlap_pct ≥ 60%` → redundant
+
+4. **`auto_pick()`** raise `ValueError` si TOUS les proposals sont
+   rejetés → le caller relance la brainstorm avec un seed plus
+   contraint (niche spécifique).
+
+5. **v09_intelligence (incident origin)** reste publié tel quel (test
+   final). Le gate s'applique aux PROCHAINS épisodes auto.
+
+Cf `petitmalin_auto/PLAYBOOK.md` §1 phase 0a + §6 quality_gate, et
+`SCRIPT_RECIPE.md` § Topic uniqueness.
 
 ## ⚠️ RÈGLE ABSOLUE — SCENE DURATION ANCHOR (2026-05-28)
 
@@ -292,6 +403,23 @@ Protocole NON-NÉGOCIABLE :
    `segments/<ep>/_archive_shot_102_removed_20260522/` (atrim+concat
    ffmpeg + rewrite voice_timings start/end).
 
+8. **Chunk-session lineage (extension 2026-05-29)** — `voice_manifest_
+   <voice>.json` DOIT capturer (`shared/audio_lineage.py`) :
+   `manifest_schema_version: 2`, `ref_audio_sha256` + `ref_audio_size` +
+   `ref_audio_mtime`, `session_id` (UUID4 unique par batch TTS),
+   `tts_code_sha256`, et un tableau `chunks_lineage` avec par chunk :
+   `session_id` + `ref_audio_sha256` + `tts_code_sha256` + `text_sha256`.
+   L'assembler appelle `shared.audio_lineage.assert_chunks_consistent()`
+   AVANT mux (intégré dans `scripts/generators/assemble_microlearning.py`).
+   Mixer des chunks de sessions différentes produit des artefacts audibles
+   aux frontières — incident v05 2026-05-29 : `full_voice_youtube500.wav`
+   stitché des chunks 1/2/3/5/7 du run 19:26 (post-phonetic-fix) + chunks
+   4/6/8 du run 12:14 (pre-fix), user a entendu les clicks dans le
+   final.mp4 publié-ready. Manifests legacy (pré-2026-05-29) sont surfacés
+   en `status=legacy` (warn, not block) ; migration lazy possible via
+   `migrate_manifest_inplace()`. `petitmalin_auto/pipeline/tts_qwen.py` +
+   `assembler.py` consomment le même module via sys.path shim.
+
 ## ⚠️ RÈGLE ABSOLUE — SCENE STALENESS DETECTION (2026-05-22)
 
 **Tout changement de sélection dans `/studio` (qui modifie `tracking.json`)
@@ -326,8 +454,21 @@ Protocole NON-NÉGOCIABLE :
    pré-check staleness et ne re-render que les shots affectés (mode
    `--only-stale`).
 
-5. **CLI debug** : `python -m shared.scene_staleness <project> <episode>`
-   liste les scenes stale (exit 1 si stale > 0).
+5. **CLI debug** : `python -m shared.scene_staleness <project> <episode>
+   [voice]` liste les scenes stale (exit 1 si stale > 0).
+
+6. **Extension 2026-05-29 — voice_timings drift** : `find_stale_scenes()`
+   détecte AUSSI les changements de `voice_timings_<voice>.json` (pas
+   uniquement `tracking.json`). `scene_renderer.render_scene()` embed
+   `render_signature.voice_timings_mtime` à chaque write. Quand le TTS
+   est re-segmenté (ex : post-régen Qwen3), les voice_timings changent
+   → les scenes deviennent stale même si tracking n'a pas bougé.
+   Incident origin v05_procrastination 2026-05-29 : shot 76 "Ou un appel
+   FaceTime silencieux" en avance de +0.25 s, drift cumulé +3.17 s à
+   3:08 dans final.mp4 ; les scenes (mtime 18:23) n'avaient pas été
+   ré-rendues après le re-segment du TTS (20:35). Le re-assemble a
+   donc remuxé l'audio frais sur des scenes anciennes. `SceneSpec.voice`
+   ajouté pour propager cette info.
 
 Cf `gen_rules.md §scene-staleness` (memory) pour l'historique.
 

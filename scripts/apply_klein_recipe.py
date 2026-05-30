@@ -70,13 +70,31 @@ def apply_concepts(
     concepts: dict,
     project: str = "microlearning_youtube",
     dry_run: bool = False,
+    channel: str = "Z",
 ) -> tuple[int, list[str]]:
-    """Write klein_prompt + lineage for each shot in concepts."""
+    """Write klein_prompt + lineage for each shot in concepts.
+
+    For Z / F / E (canonical channels) writes to `klein_prompt` field.
+    For ZA / ZB / ZC (per-mode variants, 2026-05-30) writes to
+    `klein_prompt_modeA` / `klein_prompt_modeB` / `klein_prompt_modeC`
+    so the 3 modes coexist in script.json without overwriting.
+    """
     script_path = (ROOT / f"projects/{project}/scripts"
                    / f"script_{episode}.json")
     if not script_path.exists():
         sys.exit(f"Script not found : {script_path}")
     script = json.loads(script_path.read_text(encoding="utf-8"))
+
+    # Channel → script.json field mapping
+    if channel in ("ZA", "ZB", "ZC"):
+        mode_letter = channel[1]
+        prompt_field = f"klein_prompt_mode{mode_letter}"
+        kwargs_field = f"klein_kwargs_mode{mode_letter}"
+        meta_field   = f"klein_meta_mode{mode_letter}"
+    else:
+        prompt_field = "klein_prompt"
+        kwargs_field = "klein_prompt_kwargs"
+        meta_field   = "klein_prompt_applied_at"
 
     n_done = 0
     errors = []
@@ -98,13 +116,15 @@ def apply_concepts(
             continue
 
         if not dry_run:
-            # Lineage : preserve the old prompt under a versioned key.
-            if "klein_prompt" in shot and "klein_prompt_v2_template_only" not in shot:
-                shot["klein_prompt_v2_template_only"] = shot["klein_prompt"]
-            shot["klein_prompt"] = prompt
+            # Lineage : preserve any prior canonical prompt under a versioned
+            # key (only when writing to klein_prompt direct, not per-mode).
+            if channel not in ("ZA", "ZB", "ZC"):
+                if "klein_prompt" in shot and "klein_prompt_v2_template_only" not in shot:
+                    shot["klein_prompt_v2_template_only"] = shot["klein_prompt"]
+            shot[prompt_field] = prompt
             shot["klein_prompt_version"] = RECIPE_VERSION
-            shot["klein_prompt_kwargs"] = entry
-            shot["klein_prompt_applied_at"] = datetime.now().isoformat()
+            shot[kwargs_field] = entry
+            shot[meta_field] = datetime.now().isoformat()
         n_done += 1
         print(f"  shot {sid:>3}  mode={entry['mode']}  → {prompt}")
 
@@ -128,9 +148,13 @@ def main() -> int:
     ap.add_argument("--gen", action="store_true",
                     help="After writing prompts, call generate_images_fe "
                          "on the target shots (default channel Z).")
-    ap.add_argument("--channel", default="Z", choices=["Z", "F", "E"],
-                    help="Channel to write into (default Z — the canonical "
-                         "recipe-driven channel since 2026-05-29).")
+    ap.add_argument("--channel", default="Z",
+                    choices=["Z", "ZA", "ZB", "ZC", "F", "E"],
+                    help="Channel to write into. Z = canonical recipe-driven "
+                         "(2026-05-29). ZA/ZB/ZC = per-mode variants (3-mode "
+                         "authoring v08+, 2026-05-30) — same model + seed but "
+                         "filename suffix differentiates the mode picked by "
+                         "the author for that shot.")
     args = ap.parse_args()
 
     concepts = json.loads(args.concepts.read_text(encoding="utf-8"))
@@ -142,6 +166,7 @@ def main() -> int:
         project=args.project,
         concepts=concepts,
         dry_run=args.dry_run,
+        channel=args.channel,
     )
 
     if errors:

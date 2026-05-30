@@ -174,7 +174,7 @@ Une fois sujet choisi → générer brief : promesse, public, 4 techniques cible
 | `technique_3` | 15–22 | idem |
 | `technique_4` | 15–22 | idem (optionnel `technique_5`) |
 | `recap` | 8–12 | numéroté, premier shot dit "On récap." → word-image "RÉCAP" auto |
-| `cta` | 3–5 | question commentaire + abo + teaser next |
+| `cta` | 3–5 | question commentaire + abo (🚫 PAS de teaser next-video avec titre — règle 2026-05-30) |
 
 ### 5.3 Règles d'écriture BLOQUANTES
 
@@ -186,6 +186,8 @@ Une fois sujet choisi → générer brief : promesse, public, 4 techniques cible
 - Premier shot section `technique_N` doit commencer par `"Technique numéro N : <titre>."` (auto-list-card)
 - PAS de `—` / `–` dans `text` (TTS lit "tiret"), `,` ou `:` à la place. Les `...` (pause) sont OK.
 - **PAS de symboles ASCII/math** dans `text` : `=` `&` `@` `#` `*` `<` `>` `→` `←` `^` `+`. Qwen3 TTS les lit en anglais (`=` → "eq", `&` → "ampersand", etc.). Écrire le mot français : "égal", "et", "arobase", "fois", "inférieur/supérieur à", "plus", "vers", "puissance". Acceptable : `%` collé au digit ("23%"). Filet auto : `shared.tts_text_normalizer.normalize_for_tts` appliqué dans `clone_icl_all.py` avant Qwen3. **Incident historique** : v09 shot 27 "ok = ok" → "ok eq ok" (2026-05-19).
+- 🚫 **PAS de promesse de prochaine vidéo avec titre spécifique dans le CTA** (règle 2026-05-30). "Prochaine vidéo : pourquoi X" est INTERDIT — cela nous oblige à produire ce sujet précis. Acceptable : "Abonne-toi pour la suite", "À mardi prochain", "Dis-moi en commentaire X". **Incident historique** : v09 shot 116 "Prochaine vidéo : pourquoi les gens intelligents dorment moins bien" retiré rétroactivement.
+- 🌐 **MAX 2 occurrences même objet/concept dans les image_concept** (règle 2026-05-30). 1 répétition OK, mais varier. Si tu utilises "brain silhouette" sur 4 shots → échec. Maintenir une vue globale pendant l'écriture (cf `shared/klein_prompt_recipe.py` validateur + `petitmalin_auto/pipeline/image_concepts.py` instruction Claude).
 
 > 📘 **Bible script canon** : voir `petitmalin_auto/SCRIPT_RECIPE.md` — recette
 > consolidée de v02/v03 publiés + v04-v09 refactorés (structure 5-act, ton,

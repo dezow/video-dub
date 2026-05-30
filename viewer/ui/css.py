@@ -447,6 +447,13 @@ audio { height: 32px; max-width: 300px; }
   box-shadow: 0 6px 20px rgba(255,106,0,0.35);
   border-color: #FF6A00;
 }
+.po-thumb-tile.is-winner {
+  border-color: #FF6A00; border-width: 3px;
+  box-shadow: 0 0 0 1px rgba(255,106,0,0.25), 0 4px 14px rgba(255,106,0,0.25);
+}
+.po-thumb-tile.is-winner .po-thumb-label {
+  background: #FF6A00; color: #fff;
+}
 .po-thumb-tile img {
   width: 100%; aspect-ratio: 16/9;
   object-fit: cover; display: block;

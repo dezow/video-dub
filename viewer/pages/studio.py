@@ -74,13 +74,35 @@ def _read_script(project: str, episode: str) -> dict:
 
 
 def _list_episodes_with_matches(project: str) -> list[str]:
+    """Episodes surfaced in the studio topbar dropdown.
+
+    Includes :
+    - Episodes whose `segments/<ep>/` has a `stock_matches.json` (full
+      stock-pivot pipeline ran).
+    - Episodes whose `scripts/script_<ep>.json` exists (recipe-v3 / auto-
+      pipeline produced episodes that haven't run the stock-match step).
+      For those, the Select tab shows the "Pas de stock_matches" handler
+      but navigation across all episodes still works — important for v10+
+      auto pipeline outputs that are bridged in without stock matching.
+    """
     seg_root = ROOT / "projects" / project / "segments"
-    if not seg_root.exists():
-        return []
-    return sorted(
-        d.name for d in seg_root.iterdir()
-        if d.is_dir() and (d / "stock_matches.json").exists()
-    )
+    scripts_root = ROOT / "projects" / project / "scripts"
+    eps: set[str] = set()
+    if seg_root.exists():
+        for d in seg_root.iterdir():
+            if d.is_dir() and (d / "stock_matches.json").exists():
+                eps.add(d.name)
+    if scripts_root.exists():
+        for sp in scripts_root.glob("script_v*.json"):
+            slug = sp.stem.replace("script_", "")
+            # Skip variant scripts like v02_dopamine_24shots — main episode only.
+            if "_" in slug and slug.split("_")[-1].endswith("shots"):
+                continue
+            # Skip .bak/.backup/.archive variants.
+            if any(tag in slug for tag in (".bak", ".backup", ".archive", "_archive")):
+                continue
+            eps.add(slug)
+    return sorted(eps)
 
 
 def _selected_voice(project: str, episode: str) -> str:
@@ -114,7 +136,7 @@ def _bucket_by_source(shot_data: dict) -> dict[str, list[dict]]:
     return dict(by_src)
 
 
-_LEGACY_FILE_RE = re.compile(r"^shot_(\d+)_flux_([A-F])(?:_v\d+)?\.png$")
+_LEGACY_FILE_RE = re.compile(r"^shot_(\d+)_flux_([A-FZ])(?:_v\d+)?\.png$")
 _WORD_FILE_RE = re.compile(r"^shot_(\d+)_word_(.+?)(?:_v\d+)?\.png$")
 
 
@@ -1120,6 +1142,140 @@ def _thumb_url(asset_id: int) -> str:
     return f"/workspace/.cache/stock_thumbs/{asset_id}.png"
 
 
+def _select_tab_no_stock_view(project: str, episode: str, eps: list[str],
+                                shot: int | None = None,
+                                filter_mode: str = "all") -> str:
+    """Fallback Select view for recipe v3 / auto pipeline episodes (v10+)
+    that don't have stock_matches.json yet.
+
+    Surfaces : top frame + tabs + per-shot table iterating script.json,
+    each row shows the canonical Klein image (via AssetDiscovery cascade
+    Z→F→E→D→C→B→A) + shot text. No stock candidates panel — just the
+    canonical image. Click a row to navigate to that shot.
+
+    To enable the full stock-match Select view, run
+    `scripts/stock/03_match_episode.py --episode <ep>` which produces
+    `segments/<ep>/stock_matches.json`.
+    """
+    from shared.asset_discovery import AssetDiscovery
+
+    script_path = ROOT / "projects" / project / "scripts" / f"script_{episode}.json"
+    if not script_path.exists():
+        return (
+            f"{_topbar_html(project, episode, eps)}"
+            f"{_tabs_html(project, episode, 'select')}"
+            f"<div style='padding:60px;text-align:center;color:#666;'>"
+            f"Ni stock_matches.json ni script_{_esc(episode)}.json trouvés."
+            f"</div>"
+        )
+    script = _read_json(script_path)
+    shots_list = script.get("shots", [])
+    if not shots_list:
+        return (
+            f"{_topbar_html(project, episode, eps)}"
+            f"{_tabs_html(project, episode, 'select')}"
+            f"<div style='padding:60px;text-align:center;color:#666;'>"
+            f"Script vide pour {_esc(episode)}."
+            f"</div>"
+        )
+
+    discovery = AssetDiscovery(project, episode)
+    list_card_ids = _list_card_intro_shot_ids(project, episode)
+
+    seg_dir = ROOT / "projects" / project / "segments" / episode
+
+    def _resolve_canonical(sid: int) -> tuple[str | None, str | None]:
+        """Resolve canonical Klein PNG for shot. Tries AssetDiscovery
+        first, then falls back to direct filename scan supporting BOTH
+        3-digit (auto pipeline) and 2-digit (main repo) padding patterns.
+        """
+        sel = discovery.selected_image_for_shot(sid)
+        if sel and sel[0]:
+            return ("/" + str(sel[0]).split("ClaudeCode_video-dub/")[-1], sel[1])
+        # Fallback : try both padding patterns, cascade Z→F→E→D→C→B→A
+        for digits in (3, 2):
+            for ch in "ZFEDCBA":
+                # Try _vN suffix variants first (preserve pattern)
+                for suffix in ("_v3", "_v2", ""):
+                    name = f"shot_{sid:0{digits}d}_flux_{ch}{suffix}.png"
+                    p = seg_dir / name
+                    if p.exists():
+                        return ("/" + str(p).split("ClaudeCode_video-dub/")[-1], ch)
+        return (None, None)
+
+    # Build rows : one per shot
+    rows = []
+    for sh in shots_list:
+        sid = sh.get("id")
+        if sid is None:
+            continue
+        text = (sh.get("text") or "").replace("|", "/")[:120]
+        section = sh.get("section", "")
+        is_intro = sid in list_card_ids
+        img_url, channel = _resolve_canonical(sid)
+        if img_url:
+            img_html = (
+                f'<img src="{img_url}" alt="shot {sid}" '
+                f'style="width:120px;aspect-ratio:16/9;object-fit:cover;'
+                f'background:#fff;border:1px solid #ddd;border-radius:4px;">'
+            )
+            ch_badge = f'<span style="background:#FF6A00;color:#fff;padding:1px 6px;border-radius:3px;font-size:11px;font-weight:600;">{channel or "?"}</span>'
+        else:
+            img_html = (
+                '<div style="width:120px;aspect-ratio:16/9;background:#f3f3f3;'
+                'border:1px dashed #aaa;display:flex;align-items:center;'
+                'justify-content:center;color:#999;font-size:11px;">no img</div>'
+            )
+            ch_badge = '<span style="color:#999;font-size:11px;">—</span>'
+
+        section_color = "#ff6a00" if is_intro else "#666"
+        rows.append(
+            f'<tr style="border-bottom:1px solid #eee;">'
+            f'<td style="padding:8px;text-align:center;font-weight:600;">{sid}</td>'
+            f'<td style="padding:8px;color:{section_color};font-size:13px;">{section}</td>'
+            f'<td style="padding:8px;">{img_html}</td>'
+            f'<td style="padding:8px;text-align:center;">{ch_badge}</td>'
+            f'<td style="padding:8px;font-size:14px;line-height:1.4;">{_esc(text)}</td>'
+            f'</tr>'
+        )
+
+    info_block = (
+        f'<div style="background:#fff8f2;border-left:3px solid #FF6A00;'
+        f'padding:12px 18px;margin:0 0 18px;border-radius:0 6px 6px 0;'
+        f'font-size:13px;color:#553;">'
+        f'<strong>Recipe v3 / auto pipeline episode</strong> — '
+        f'pas de stock_matches.json. La vue ci-dessous affiche l\'image '
+        f'canonique Klein par shot (cascade Z→F→E→D→C→B→A via AssetDiscovery). '
+        f'Pour activer la stock-match Select tab : '
+        f'<code>scripts/stock/03_match_episode.py --episode {_esc(episode)}</code>.'
+        f'</div>'
+    )
+
+    table = (
+        f'<table style="width:100%;border-collapse:collapse;background:#fff;'
+        f'border:1px solid #ddd;border-radius:6px;overflow:hidden;'
+        f'font-family:system-ui,Arial,sans-serif;">'
+        f'<thead style="background:#f8f8f8;border-bottom:2px solid #ddd;">'
+        f'<tr>'
+        f'<th style="padding:10px;text-align:center;width:50px;">#</th>'
+        f'<th style="padding:10px;text-align:left;width:110px;">section</th>'
+        f'<th style="padding:10px;text-align:left;width:140px;">canonical</th>'
+        f'<th style="padding:10px;text-align:center;width:60px;">ch</th>'
+        f'<th style="padding:10px;text-align:left;">text</th>'
+        f'</tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table>'
+    )
+
+    return (
+        f'{_topbar_html(project, episode, eps)}'
+        f'{_tabs_html(project, episode, "select")}'
+        f'<div style="padding:18px 24px;">'
+        f'{info_block}'
+        f'{table}'
+        f'</div>'
+    )
+
+
 def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int | None = None, filter_mode: str = "all") -> str:
     """SPA-style select tab : all data loaded once, Q/D nav is client-only.
 
@@ -1130,7 +1286,26 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
     matches = _read_matches(project, episode)
     shots_data = matches.get("shots", {})
     if not shots_data:
-        return f"{_topbar_html(project, episode, eps)}{_tabs_html(project, episode, 'select')}<div style='padding:60px;text-align:center;color:#666;'>Pas de stock_matches.json pour {_esc(episode)}.<br>Lance <code>scripts/stock/03_match_episode.py --episode {_esc(episode)}</code></div>"
+        # 2026-05-30 — recipe v3 / auto pipeline episodes (v10+) don't have
+        # stock_matches.json. Instead of dropping to a minimal table fallback,
+        # we synthesise an empty `shots_data` dict from script.json so the
+        # full SPA Select view runs (top frame + audio bar + shot nav + GenAI
+        # bar + legacy Klein strip — only the stock candidates panel will be
+        # empty). User sees the same rich UI as v02-v09, just without I/S/P
+        # stock candidates. To populate those : run `scripts/stock/03_match_
+        # episode.py --episode <ep>` to produce the matches JSON.
+        script = _read_script(project, episode)
+        shots_data = {
+            str(s.get("id") or s.get("shot_id")): {
+                "shot_id": s.get("id") or s.get("shot_id"),
+                "I": [], "S": [], "P": [],
+            }
+            for s in script.get("shots", [])
+            if (s.get("id") or s.get("shot_id")) is not None
+        }
+        if not shots_data:
+            # Script also empty → genuine empty episode
+            return _select_tab_no_stock_view(project, episode, eps, shot, filter_mode)
 
     all_shot_ids = sorted(int(k) for k in shots_data.keys())
     list_card_ids = _list_card_intro_shot_ids(project, episode)
@@ -1290,16 +1465,18 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
         for leg in legacy_by_shot.get(sid, []):
             if leg.get("channel") in (None, "W"):
                 continue
-            ch_match = re.match(r"shot_\d+_flux_([A-F])", leg["sg"])
+            # Channel Z = canon recipe-driven (Petit Malin v3 — 2026-05-29).
+            # Regex extended to [A-FZ] so Z PNGs surface in the legacy strip.
+            ch_match = re.match(r"shot_\d+_flux_([A-FZ])", leg["sg"])
             if not ch_match:
                 continue
             ch = ch_match.group(1)
             legacy_by_channel.setdefault(ch, []).append(leg)
 
-        # Iterate F → A so the most recent pipeline channel (F = Klein 4B)
-        # appears at the top of the legacy strip. Within each channel,
+        # Iterate Z → F → A so Channel Z (canon recipe v3) ranks first, then
+        # the F = Klein 4B legacy pipeline, etc. Within each channel,
         # variants are already sorted newest-first below.
-        for ch in ("F", "E", "D", "C", "B", "A"):
+        for ch in ("Z", "F", "E", "D", "C", "B", "A"):
             variants = legacy_by_channel.get(ch, [])
             if not variants:
                 continue

@@ -1,0 +1,945 @@
+{
+  "source": "full_voice_youtube500.wav",
+  "voice_name": "youtube500",
+  "language": "fr",
+  "method": "chunked_whisper_punctuation_v2",
+  "trim_method": "adaptive",
+  "trim_params": {
+    "silence_thresh_db": -40.0,
+    "max_trim_s": 1.5,
+    "lead_first_chunk_s": 0.15,
+    "lead_other_chunk_s": 0.25
+  },
+  "n_chunks": 7,
+  "total_duration": 282.65,
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 2.98,
+      "text": "Tu te dis souvent : pourquoi je galère sur des trucs simples ?",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 2,
+      "start": 2.98,
+      "end": 6.42,
+      "text": "Pourquoi je sur-analyse tout, même un message texte ?",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 3,
+      "start": 6.42,
+      "end": 8.72,
+      "text": "Pourquoi je m'ennuie là où les autres s'amusent ?",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 4,
+      "start": 8.72,
+      "end": 12.22,
+      "text": "Pourquoi je remarque des détails que personne ne voit ?",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 5,
+      "start": 12.22,
+      "end": 13.56,
+      "text": "Tu te demandes si t'es bizarre.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 6,
+      "start": 13.56,
+      "end": 15.14,
+      "text": "Si t'as un problème.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 7,
+      "start": 15.14,
+      "end": 17.54,
+      "text": "Spoiler : non.",
+      "n_words_matched": 2,
+      "output_file": ""
+    },
+    {
+      "id": 8,
+      "start": 17.54,
+      "end": 18.48,
+      "text": "Ces galères — c'est pas un bug.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 9,
+      "start": 18.48,
+      "end": 20.64,
+      "text": "C'est ton cerveau qui sur-fonctionne.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 10,
+      "start": 20.64,
+      "end": 23.0,
+      "text": "8 signes que t'es plus intelligent que tu crois.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 11,
+      "start": 23.0,
+      "end": 25.28,
+      "text": "Validés par la psychologie.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 12,
+      "start": 25.28,
+      "end": 26.68,
+      "text": "Compte combien tu en reconnais.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 13,
+      "start": 26.68,
+      "end": 29.46,
+      "text": "L'intelligence — c'est pas seulement le QI.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 14,
+      "start": 29.46,
+      "end": 32.1,
+      "text": "C'est aussi la façon dont ton cerveau traite l'info.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 15,
+      "start": 32.1,
+      "end": 34.4,
+      "text": "Plus profondément. Plus densément.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 16,
+      "start": 34.4,
+      "end": 36.96,
+      "text": "Plus de connexions neuronales par seconde.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 17,
+      "start": 36.96,
+      "end": 39.9,
+      "text": "Le problème ? Ça crée des traits qu'on voit comme des défauts.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 18,
+      "start": 39.9,
+      "end": 41.9,
+      "text": "Alors qu'en vrai — c'est l'inverse.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 19,
+      "start": 41.9,
+      "end": 44.58,
+      "text": "Signe numéro un : tu sur-analyses tout.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 20,
+      "start": 44.58,
+      "end": 46.54,
+      "text": "Tu reçois un message — \"Ok\".",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 21,
+      "start": 46.54,
+      "end": 48.8,
+      "text": "Et là, ton cerveau part en boucle.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 22,
+      "start": 48.8,
+      "end": 51.24,
+      "text": "Ok froid ? Ok énervé ? Ok normal ?",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 23,
+      "start": 51.24,
+      "end": 53.1,
+      "text": "Tu rejoues la conversation dix fois.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 24,
+      "start": 53.1,
+      "end": 55.6,
+      "text": "Les psys appellent ça l'analysis paralysis.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 25,
+      "start": 55.6,
+      "end": 57.2,
+      "text": "Trop penser bloque la décision.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 26,
+      "start": 57.2,
+      "end": 60.46,
+      "text": "Mais — c'est aussi le signe d'un cerveau qui voit toutes les nuances.",
+      "n_words_matched": 14,
+      "output_file": ""
+    },
+    {
+      "id": 27,
+      "start": 60.46,
+      "end": 63.12,
+      "text": "Un cerveau lent verrait juste \"ok = ok\".",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 28,
+      "start": 63.12,
+      "end": 65.34,
+      "text": "Le tien voit 15 interprétations possibles.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 29,
+      "start": 65.34,
+      "end": 68.46,
+      "text": "C'est pas un défaut. C'est une bande passante énorme.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 30,
+      "start": 68.46,
+      "end": 70.88,
+      "text": "Signe numéro deux : tu détestes le small talk.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 31,
+      "start": 70.88,
+      "end": 72.3,
+      "text": "Tu rentres dans une soirée.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 32,
+      "start": 72.3,
+      "end": 74.04,
+      "text": "\"Ça va ? Beau temps hein.\"",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 33,
+      "start": 74.04,
+      "end": 75.86,
+      "text": "Ton cerveau hurle intérieurement.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 34,
+      "start": 75.86,
+      "end": 78.48,
+      "text": "Tu veux du vrai. Du fond. Du sens.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 35,
+      "start": 78.48,
+      "end": 81.4,
+      "text": "Philosophie. Psychologie. Pourquoi on est là.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 36,
+      "start": 81.4,
+      "end": 84.48,
+      "text": "Sauf qu'à 80% des gens — ça les épuise.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 37,
+      "start": 84.48,
+      "end": 86.12,
+      "text": "Tu te sens isolé même dans la foule.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 38,
+      "start": 86.12,
+      "end": 87.36,
+      "text": "C'est pas que t'es asocial.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 39,
+      "start": 87.36,
+      "end": 89.8,
+      "text": "C'est ton cerveau qui a besoin de profondeur pour s'éveiller.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 40,
+      "start": 89.8,
+      "end": 93.02,
+      "text": "Les esprits brillants — ils ne brillent pas dans le bavardage.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 41,
+      "start": 93.02,
+      "end": 95.12,
+      "text": "Signe numéro trois : tu remarques tout.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 42,
+      "start": 95.12,
+      "end": 97.02,
+      "text": "Un changement de ton dans une voix.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 43,
+      "start": 97.02,
+      "end": 98.82,
+      "text": "Un micro-mouvement sur un visage.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 44,
+      "start": 98.82,
+      "end": 100.62,
+      "text": "Un pattern qui se répète trois fois.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 45,
+      "start": 100.62,
+      "end": 101.86,
+      "text": "Les autres passent à côté.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 46,
+      "start": 101.86,
+      "end": 104.02,
+      "text": "Toi — tu vois tout en HD.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 47,
+      "start": 104.02,
+      "end": 106.62,
+      "text": "Les psys appellent ça la perception accrue.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 48,
+      "start": 106.62,
+      "end": 108.99,
+      "text": "Ton cerveau capte plus de signaux par seconde.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 49,
+      "start": 108.99,
+      "end": 110.79,
+      "text": "Le revers ? Tu fatigues plus vite.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 50,
+      "start": 110.79,
+      "end": 114.37,
+      "text": "Parce que ton processeur — il tourne en plein régime non-stop.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 51,
+      "start": 114.37,
+      "end": 117.01,
+      "text": "C'est le prix de la haute résolution mentale.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 52,
+      "start": 117.01,
+      "end": 119.69,
+      "text": "Signe numéro quatre : tu te mets une pression énorme.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 53,
+      "start": 119.69,
+      "end": 121.69,
+      "text": "Tout le monde attend de toi que tu sois parfait.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 54,
+      "start": 121.69,
+      "end": 124.59,
+      "text": "Une erreur — \"ah je pensais que t'étais malin pourtant\".",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 55,
+      "start": 124.59,
+      "end": 126.25,
+      "text": "Tu t'en veux pendant des jours.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 56,
+      "start": 126.25,
+      "end": 129.05,
+      "text": "Les psys appellent ça le syndrome de l'imposteur.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 57,
+      "start": 129.05,
+      "end": 132.19,
+      "text": "Cerveau intelligent — niveau de doute proportionnel.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 58,
+      "start": 132.19,
+      "end": 134.57,
+      "text": "Plus tu sais — plus tu sais ce que tu sais pas.",
+      "n_words_matched": 11,
+      "output_file": ""
+    },
+    {
+      "id": 59,
+      "start": 134.57,
+      "end": 136.31,
+      "text": "C'est le paradoxe de Socrate.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 60,
+      "start": 136.31,
+      "end": 138.99,
+      "text": "Les bêtes sont sûrs d'eux. Les intelligents doutent.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 61,
+      "start": 138.99,
+      "end": 142.53,
+      "text": "Si t'as peur de pas être à la hauteur — c'est souvent que t'y es déjà.",
+      "n_words_matched": 18,
+      "output_file": ""
+    },
+    {
+      "id": 62,
+      "start": 142.53,
+      "end": 144.69,
+      "text": "Le doute, c'est ta jauge de qualité.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 63,
+      "start": 144.69,
+      "end": 146.99,
+      "text": "Signe numéro cinq : tu t'ennuies vite.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 64,
+      "start": 146.99,
+      "end": 150.52,
+      "text": "Routine. Tâches répétitives. Réunions sans fin.",
+      "n_words_matched": 3,
+      "output_file": ""
+    },
+    {
+      "id": 65,
+      "start": 150.52,
+      "end": 152.58,
+      "text": "Ton cerveau décroche au bout de 5 minutes.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 66,
+      "start": 152.58,
+      "end": 154.22,
+      "text": "On t'a dit que t'étais paresseux.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 67,
+      "start": 154.22,
+      "end": 154.86,
+      "text": "Faux.",
+      "n_words_matched": 1,
+      "output_file": ""
+    },
+    {
+      "id": 68,
+      "start": 154.86,
+      "end": 156.8,
+      "text": "Ton cerveau cherche de la complexité.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 69,
+      "start": 156.8,
+      "end": 159.2,
+      "text": "Sans stimulation — il se met en veille.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 70,
+      "start": 159.2,
+      "end": 162.12,
+      "text": "Un cerveau moyen tourne en ralenti naturellement.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 71,
+      "start": 162.12,
+      "end": 165.12,
+      "text": "Le tien a besoin de 5e vitesse pour rester éveillé.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 72,
+      "start": 165.12,
+      "end": 168.44,
+      "text": "Quand tu procrastines — c'est souvent que la tâche est trop simple.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 73,
+      "start": 168.44,
+      "end": 171.52,
+      "text": "Pas parce que t'es nul. Parce que ton cerveau a faim.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 74,
+      "start": 171.52,
+      "end": 174.14,
+      "text": "Signe numéro six : t'es perfectionniste.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 75,
+      "start": 174.14,
+      "end": 175.72,
+      "text": "Tu refais la même phrase dix fois.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 76,
+      "start": 175.72,
+      "end": 177.86,
+      "text": "Tu vois tous les détails que personne ne verra.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 77,
+      "start": 177.86,
+      "end": 180.1,
+      "text": "Tu refuses de rendre tant que c'est pas parfait.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 78,
+      "start": 180.1,
+      "end": 182.32,
+      "text": "C'est ça qu'on appelle les standards élevés.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 79,
+      "start": 182.32,
+      "end": 184.44,
+      "text": "Cerveau ordinaire = ok ça passe.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 80,
+      "start": 184.44,
+      "end": 187.48,
+      "text": "Ton cerveau = non, ça peut être 10% meilleur.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 81,
+      "start": 187.48,
+      "end": 190.02,
+      "text": "Le piège : ça mène à l'épuisement.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 82,
+      "start": 190.02,
+      "end": 192.94,
+      "text": "Mais c'est aussi pour ça que tu produis du travail rare.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 83,
+      "start": 192.94,
+      "end": 195.1,
+      "text": "Les meilleurs sont jamais satisfaits.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 84,
+      "start": 195.1,
+      "end": 197.6,
+      "text": "Ton perfectionnisme c'est ton moteur.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 85,
+      "start": 197.6,
+      "end": 200.78,
+      "text": "Signe numéro sept : tu remets tout en question.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 86,
+      "start": 200.78,
+      "end": 204.74,
+      "text": "On te dit \"c'est comme ça\". Tu réponds \"pourquoi ?\"",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 87,
+      "start": 204.74,
+      "end": 208.22,
+      "text": "On te donne une règle. Tu cherches l'exception.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 88,
+      "start": 208.22,
+      "end": 211.62,
+      "text": "Tradition, autorité, conformisme — t'achètes rien sans vérifier.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 89,
+      "start": 211.62,
+      "end": 213.72,
+      "text": "Les psys appellent ça la pensée critique.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 90,
+      "start": 213.72,
+      "end": 215.1,
+      "text": "C'est le moteur de toute innovation.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 91,
+      "start": 215.1,
+      "end": 219.16,
+      "text": "Steve Jobs. Marie Curie. Einstein. Tous des questionneurs.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 92,
+      "start": 219.16,
+      "end": 222.0,
+      "text": "Le revers ? Tu fatigues les gens qui veulent juste obéir.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 93,
+      "start": 222.0,
+      "end": 223.78,
+      "text": "Mais sans toi — rien n'avance.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 94,
+      "start": 223.78,
+      "end": 226.84,
+      "text": "Si tu doutes des certitudes — c'est que ton cerveau cherche plus haut.",
+      "n_words_matched": 13,
+      "output_file": ""
+    },
+    {
+      "id": 95,
+      "start": 226.84,
+      "end": 229.38,
+      "text": "La curiosité — c'est l'intelligence en action.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 96,
+      "start": 229.38,
+      "end": 232.09,
+      "text": "Signe numéro huit : t'es une éponge émotionnelle.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 97,
+      "start": 232.09,
+      "end": 235.03,
+      "text": "Quelqu'un entre dans la pièce stressé — tu le sens.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 98,
+      "start": 235.03,
+      "end": 237.75,
+      "text": "Un ami est triste — tu le ressens dans ton corps.",
+      "n_words_matched": 10,
+      "output_file": ""
+    },
+    {
+      "id": 99,
+      "start": 237.75,
+      "end": 240.27,
+      "text": "Tu portes les émotions des autres comme les tiennes.",
+      "n_words_matched": 9,
+      "output_file": ""
+    },
+    {
+      "id": 100,
+      "start": 240.27,
+      "end": 242.67,
+      "text": "Les psys appellent ça la contagion émotionnelle.",
+      "n_words_matched": 7,
+      "output_file": ""
+    },
+    {
+      "id": 101,
+      "start": 242.67,
+      "end": 244.75,
+      "text": "C'est lié aux neurones miroirs.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 102,
+      "start": 244.75,
+      "end": 247.81,
+      "text": "Plus tu es intelligent — plus ils sont actifs.",
+      "n_words_matched": 8,
+      "output_file": ""
+    },
+    {
+      "id": 103,
+      "start": 247.81,
+      "end": 250.45,
+      "text": "Empathie + intelligence — même circuit cérébral.",
+      "n_words_matched": 5,
+      "output_file": ""
+    },
+    {
+      "id": 104,
+      "start": 250.45,
+      "end": 252.99,
+      "text": "Le revers ? Tu absorbes la négativité.",
+      "n_words_matched": 6,
+      "output_file": ""
+    },
+    {
+      "id": 105,
+      "start": 252.99,
+      "end": 255.41,
+      "text": "La clé : filtre. Pas mur.",
+      "n_words_matched": 4,
+      "output_file": ""
+    },
+    {
+      "id": 106,
+      "start": 255.41,
+      "end": 268.53,
+      "text": "Comprendre les autres sans te noyer dedans — c'est ton super-pouvoir.",
+      "n_words_matched": 12,
+      "output_file": ""
+    },
+    {
+      "id": 107,
+      "start": 268.53,
+      "end": 269.93,
+      "text": "On récap.",
+      "n_words_matched": 1,
+      "output_file": ""
+    },
+    {
+      "id": 108,
+      "start": 269.93,
+      "end": 271.171,
+      "text": "8 signes que ton cerveau sur-fonctionne.",
+      "n_words_matched": 0,
+      "output_file": ""
+    },
+    {
+      "id": 109,
+      "start": 271.171,
+      "end": 272.939,
+      "text": "Sur-analyse. Small talk insupportable. Perception accrue.",
+      "n_words_matched": 0,
+      "output_file": ""
+    },
+    {
+      "id": 110,
+      "start": 272.939,
+      "end": 274.46,
+      "text": "Pression. Ennui. Perfectionnisme. Questionnement.",
+      "n_words_matched": 0,
+      "output_file": ""
+    },
+    {
+      "id": 111,
+      "start": 274.46,
+      "end": 275.297,
+      "text": "Et empathie en mode éponge.",
+      "n_words_matched": 0,
+      "output_file": ""
+    },
+    {
+      "id": 112,
+      "start": 275.297,
+      "end": 276.073,
+      "text": "Tu en reconnais combien ?",
+      "n_words_matched": 0,
+      "output_file": ""
+    },
+    {
+      "id": 113,
+      "start": 276.073,
+      "end": 277.5,
+      "text": "Si t'as fait plus de 5 — t'es dans le top 10%.",
+      "n_words_matched": 0,
+      "output_file": ""
+    },
+    {
+      "id": 114,
+      "start": 277.5,
+      "end": 279.02,
+      "text": "Dis-moi en commentaire : ton signe le plus fort ?",
+      "n_words_matched": 0,
+      "output_file": ""
+    },
+    {
+      "id": 115,
+      "start": 279.02,
+      "end": 280.54,
+      "text": "Et abonne-toi — on hack ton cerveau chaque mardi.",
+      "n_words_matched": 0,
+      "output_file": ""
+    },
+    {
+      "id": 116,
+      "start": 280.54,
+      "end": 282.65,
+      "text": "Prochaine vidéo : pourquoi les gens intelligents dorment moins bien.",
+      "n_words_matched": 0,
+      "output_file": ""
+    }
+  ]
+}

@@ -109,6 +109,12 @@ class SceneSpec:
     text: str = ""
     image_path: str | None = None
     layout: str = "text_below"
+    # Voice name (e.g. "youtube500") — used by render_scene's signature
+    # to embed `voice_timings_mtime` so `scene_staleness.find_stale_scenes()`
+    # can detect when the TTS was re-segmented after this render. Optional
+    # for back-compat with existing call sites; None → voice_timings drift
+    # check skipped.
+    voice: str | None = None
 
     duration_s: float = 3.0          # total scene duration (audio length usually)
     fps: int = 30
@@ -1178,6 +1184,13 @@ def render_scene(spec: SceneSpec, output_dir: Path, name: str,
             "image_path": str(spec.image_path) if getattr(spec, "image_path", None) else None,
             "image_mtime": _image_mtime(spec),
             "tracking_mtime": _tracking_mtime_for_scene(output_dir),
+            # voice_timings mtime added 2026-05-29 (v05 facetime drift
+            # incident). When the TTS is re-segmented, voice_timings.json
+            # mtime changes → all scenes derived from it become stale.
+            # `shared.scene_staleness.find_stale_scenes()` checks this
+            # field too.
+            "voice_timings_mtime": _voice_timings_mtime_for_scene(
+                output_dir, getattr(spec, "voice", None)),
         }
     except Exception:
         # never fail render because signature failed — but log it
@@ -1206,5 +1219,25 @@ def _tracking_mtime_for_scene(scenes_dir: Path) -> float | None:
         project_dir = scenes_dir.parent.parent.parent  # /projects/<P>/
         tp = project_dir / "tracking.json"
         return tp.stat().st_mtime if tp.exists() else None
+    except Exception:
+        return None
+
+
+def _voice_timings_mtime_for_scene(scenes_dir: Path,
+                                    voice: str | None) -> float | None:
+    """Resolve `voice_timings_<voice>.json` mtime from the scenes/ dir.
+
+    scenes_dir = `projects/<P>/segments/<ep>/scenes/` → voice_timings is
+    in the parent (`<ep>/voice_timings_<voice>.json`).
+
+    Returns None when voice is unknown or the file is missing — staleness
+    check skips gracefully.
+    """
+    if not voice:
+        return None
+    try:
+        ep_dir = scenes_dir.parent  # .../segments/<ep>/
+        vt = ep_dir / f"voice_timings_{voice}.json"
+        return vt.stat().st_mtime if vt.exists() else None
     except Exception:
         return None

@@ -11,21 +11,32 @@ Common scaffold (LOCKED across all 3 modes) :
     <MODE-SPECIFIC CONCEPT>
     Minimalist clean doodle style, thick outlines, no text.
 
-Mode A — HERO (identity / character / emotion). ~26% of shots.
-    Long sentence : subject + action + emotion + Orange (#FF6A00) element
+Mode mix target (refined 2026-05-29 — user redirect away from A-heavy) :
+    Approximate split : ~30% A · ~55% B · ~15% C. Not a hard rule (vary
+    per episode topic), but A is NOT the default any more. Use A only
+    when a person clearly adds meaning (emotion essential, "tu..." direct
+    address with physicality) AND it would be visually pertinent — else
+    Mode B. Use C only when neither a person nor a single icon fits.
+
+Mode A — HERO (identity / character / emotion). ~30% of shots.
+    Long sentence : subject + action + emotion + a signature colour element
     narratively woven (crown / glow / shield / spotlight / sparks / sunrise
-    / lion shadow). Reference : the 8 PNGs in
+    / lion shadow). The signature colour is Orange (#FF6A00) by default but
+    MAY be replaced by a contextually pertinent colour (blue for water,
+    yellow for sunlight, green for nature, etc.) when the concept inherently
+    carries that hue. Reference : the 8 PNGs in
     `output/v04_confiance/thumb_right_proposals/klein/*.png`.
 
-Mode B — ICON (standalone symbol). ~14% of shots.
-    Short noun phrase (8-15 words). Discreet orange accent. Let Klein
-    pick context colors (blue for water/sky, etc.). Reference : v09
-    shot 34 (iceberg → blue) and shot 111 (sponge → blue).
+Mode B — ICON (standalone symbol). Default mode, ~55% of shots.
+    Short noun phrase (5-15 words). Discreet orange accent by default ;
+    omit when the concept carries a natural colour (deep ocean iceberg →
+    blue, sun → yellow, leaf → green). Reference : v09 shot 34 (iceberg
+    → blue) and shot 111 (sponge → blue).
 
-Mode C — METAPHOR (physical analogy for abstract concept). ~60% of shots.
+Mode C — METAPHOR (physical analogy for abstract concept). ~15% of shots.
     Specific drawable concrete scene. Optional small orange accent only
-    if the metaphor carries it well. Otherwise add subtle "warm orange
-    light" background hint.
+    if the metaphor carries it well. Otherwise let the natural colours
+    of the scene speak.
 
 ANTI-PATTERNS (validated → raise) :
     1. Vague vocabulary : "stick figure", "person scratching", "brain
@@ -79,7 +90,7 @@ from enum import Enum
 
 # ── Scaffold + token (LOCKED) ─────────────────────────────────────────────
 SCAFFOLD_PREFIX = "Simple flat illustration, white background."
-SCAFFOLD_SUFFIX = "Minimalist clean doodle style, thick outlines, no text."
+SCAFFOLD_SUFFIX = "Minimalist clean doodle style, thick outlines, no text, no arrow, no clock."
 ORANGE_TOKEN = "Orange (#FF6A00)"
 
 # ── Dual model profile (2026-05-29 decision) ────────────────────────────
@@ -160,9 +171,14 @@ def params_for_mode(mode: Mode, *, prefer_hero: bool = False) -> dict:
 # Connectors that, when not preceded by an adjective/preposition mid-clause,
 # introduce a new object. We accept up to MAX_CONNECTORS occurrences
 # inside the concept slot (= between the scaffold prefix and suffix).
+#
+# Refined 2026-05-29 — dropped positional prepositions ("in front of",
+# "beside", "behind", "next to") because they describe WHERE an object is
+# (positioning), not the introduction of a new object. Kept "with" / "and"
+# / "alongside" / "plus" / "around" which DO chain object lists.
 MAX_CONNECTORS = 2
 _OBJECT_CONNECTORS = re.compile(
-    r"\b(?:with|and|alongside|plus|next\s+to|beside|behind|in\s+front\s+of)\b",
+    r"\b(?:with|and|alongside|plus|around)\b",
     re.IGNORECASE,
 )
 
@@ -250,10 +266,11 @@ def build_mode_a(
     subject: str,
     action: str | None = None,
     emotion: str | None = None,
-    orange_element: str,
+    orange_element: str | None = None,
+    color_element: str | None = None,
     extra: str | None = None,
 ) -> str:
-    """Mode A — HERO. Central orange element narratively tied to a person.
+    """Mode A — HERO. Central colour element narratively tied to a person.
 
     Parameters
     ----------
@@ -263,20 +280,28 @@ def build_mode_a(
         Verb phrase. E.g. "standing tall with hands on hips in a power pose".
     emotion : str, optional
         Emotional support. E.g. "chest out, big smile".
-    orange_element : str
-        REQUIRED. The orange item woven into the scene — crown / glow /
-        shield / spotlight / sparks / sunrise / lion shadow / cape / aura.
-        Must describe an emitter / accessory tied to the subject. NOT
-        a flat color tint.
+    orange_element : str, optional
+        The orange item woven into the scene — crown / glow / shield /
+        spotlight / sparks / sunrise / lion shadow / cape / aura. Default
+        signature colour ; auto-prefixed with "Orange (#FF6A00) ".
+    color_element : str, optional
+        Alternative colour element when the concept inherently carries a
+        non-orange colour (e.g. "Yellow glowing sun rising behind them"
+        / "Blue water swirling around them"). Pass a FULLY-FORMED phrase
+        that already names the colour. Mutually exclusive with
+        `orange_element`.
     extra : str, optional
         Optional supporting clause (e.g. "Warm orange glow around them.").
     """
     if not subject:
         raise ValueError("Mode A requires a subject")
-    if not orange_element:
-        raise ValueError("Mode A REQUIRES orange_element narratively tied "
-                         "to the subject (crown / glow / shield / etc.) — "
-                         "this is the canonical hero signature.")
+    if not orange_element and not color_element:
+        raise ValueError("Mode A requires either orange_element or "
+                         "color_element narratively tied to the subject "
+                         "(crown / glow / shield / sunrise / etc.).")
+    if orange_element and color_element:
+        raise ValueError("Mode A — pass either orange_element OR "
+                         "color_element, not both.")
 
     sent1 = subject.rstrip(".")
     if action:
@@ -285,7 +310,10 @@ def build_mode_a(
         sent1 = f"{sent1} with {emotion.rstrip('.')}"
     sent1 += "."
 
-    sent2 = f"{ORANGE_TOKEN} {orange_element.rstrip('.')}."
+    if orange_element:
+        sent2 = f"{ORANGE_TOKEN} {orange_element.rstrip('.')}."
+    else:
+        sent2 = f"{color_element.rstrip('.')}."
 
     parts = [SCAFFOLD_PREFIX, sent1, sent2]
     if extra:
@@ -298,27 +326,37 @@ def build_mode_b(
     *,
     noun_phrase: str,
     orange_accent: str | None = "with subtle orange accent",
+    color_accent: str | None = None,
 ) -> str:
-    """Mode B — ICON. Standalone specific symbol with optional discreet
-    orange accent. Klein chooses context-natural colors (blue for water,
-    green for nature, etc.).
+    """Mode B — ICON. Standalone specific symbol with optional colour accent.
 
     Parameters
     ----------
     noun_phrase : str
-        Specific 8-15 word noun phrase. Avoid vague generics ("brain
+        Specific 5-15 word noun phrase. Avoid vague generics ("brain
         icon" → "Brain with three intertwined neural pathways").
     orange_accent : str | None
-        Discreet rule. Default = "with subtle orange accent". Pass None
-        ONLY for shots where any orange disrupts the concept (e.g. pure
-        ocean / sky scenes where orange would jar). The default keeps DA
-        signal in every image without forcing intensity.
+        Default = "with subtle orange accent" → injects "#FF6A00" subtly.
+        Set to `None` when the concept inherently carries a different
+        natural colour (deep ocean iceberg, leaf, fire, sun) — Klein
+        then paints the context-natural hue.
+    color_accent : str | None
+        Optional explicit alternative colour accent for cases where the
+        concept benefits from a SPECIFIED non-orange hue. E.g.
+        "with cool blue glow" / "with warm yellow halo". Mutually
+        exclusive with the orange_accent default.
     """
     if not noun_phrase or not noun_phrase.strip():
         raise ValueError("Mode B requires a noun_phrase")
+    if color_accent is not None and orange_accent is not None \
+            and orange_accent != "with subtle orange accent":
+        raise ValueError("Mode B — pass orange_accent OR color_accent, "
+                         "not both (default orange_accent is overridden).")
     np = noun_phrase.rstrip(".").strip()
     sent = np[0].upper() + np[1:]
-    if orange_accent:
+    if color_accent:
+        sent = f"{sent}, {color_accent.strip().rstrip('.')}"
+    elif orange_accent:
         oa = orange_accent.strip().rstrip(".")
         # Inject hex in default phrasing. Keep #FF6A00 uppercase so the
         # anti-pattern validator (case-sensitive on the hex literal)
