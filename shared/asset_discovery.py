@@ -379,46 +379,67 @@ class AssetDiscovery:
             "flux_E": "E",
             "flux_F": "F",
             "flux_Z": "Z",
+            "flux_ZA": "ZA",   # v08+ 3-mode variant (Mode A — HERO)
+            "flux_ZB": "ZB",   # v08+ 3-mode variant (Mode B — ICON)
+            "flux_ZC": "ZC",   # v08+ 3-mode variant (Mode C — METAPHOR)
         }
 
-        pattern = f"shot_{shot_id:02d}_*.png"
+        # Try BOTH 2-digit (main repo canonical) AND 3-digit (auto pipeline
+        # canonical since 2026-05-18 drift fix #8) padding patterns. Auto
+        # pipeline episodes (v10+) write shot_001_*.png ; main repo writes
+        # shot_01_*.png for sid<100 and shot_100_*.png for sid≥100. Without
+        # the 3-digit fallback, generate_scenes.py for v10 was skipping 58/121
+        # shots (2026-05-30 incident, v10 audio re-canon work).
+        patterns = [
+            f"shot_{shot_id:02d}_*.png",  # canonical main repo
+            f"shot_{shot_id:03d}_*.png",  # canonical auto pipeline
+        ]
         # First pass: collect all files and extract channel + version
         file_info = []  # (img, channel, style, seed, version)
-        for img in sorted(self.assets_dir.glob(pattern)):
-            name = img.stem
-            rest = name[len(f"shot_{shot_id:02d}_") :]
+        seen_paths: set = set()
+        for pattern in patterns:
+            for img in sorted(self.assets_dir.glob(pattern)):
+                if str(img) in seen_paths:
+                    continue
+                seen_paths.add(str(img))
+                name = img.stem
+                # Compute the prefix length based on which pattern matched
+                if name.startswith(f"shot_{shot_id:03d}_"):
+                    rest = name[len(f"shot_{shot_id:03d}_") :]
+                else:
+                    rest = name[len(f"shot_{shot_id:02d}_") :]
 
-            # Extract version suffix (_v1, _v2, etc.)
-            version = ""
-            ver_match = re.search(r"_v(\d+)$", rest)
-            if ver_match:
-                version = f"v{ver_match.group(1)}"
-                rest = rest[: ver_match.start()]
+                # Extract version suffix (_v1, _v2, etc.)
+                version = ""
+                ver_match = re.search(r"_v(\d+)$", rest)
+                if ver_match:
+                    version = f"v{ver_match.group(1)}"
+                    rest = rest[: ver_match.start()]
 
-            # Word-images : `shot_NN_word_<slug>.png` → channel W (dedicated).
-            # Word-images are user-generated overrides (orange BG + white word)
-            # via /api/word_image_generate. Before this rule they squatted
-            # E/F dynamic channels because rest started with "word_<word>"
-            # and was treated as an unknown style (2026-05-10 fix).
-            if rest.startswith("word_"):
-                file_info.append((img, "W", "word", "", version))
-                continue
+                # Word-images : `shot_NN_word_<slug>.png` → channel W (dedicated).
+                # Word-images are user-generated overrides (orange BG + white word)
+                # via /api/word_image_generate. Before this rule they squatted
+                # E/F dynamic channels because rest started with "word_<word>"
+                # and was treated as an unknown style (2026-05-10 fix).
+                if rest.startswith("word_"):
+                    file_info.append((img, "W", "word", "", version))
+                    continue
 
-            # Parse: {style}_s{seed}
-            parts = rest.rsplit("_s", 1)
-            style = parts[0] if parts else rest
-            seed = parts[1] if len(parts) == 2 and parts[1].isdigit() else ""
+                # Parse: {style}_s{seed}
+                parts = rest.rsplit("_s", 1)
+                style = parts[0] if parts else rest
+                seed = parts[1] if len(parts) == 2 and parts[1].isdigit() else ""
 
-            # Determine channel letter
-            if style in _FIXED_CHANNELS:
-                channel = _FIXED_CHANNELS[style]
-            elif style == "flux" or (style == "flux" and seed):
-                # Old format: flux_s42, flux_s100 → channel A
-                channel = "A"
-            else:
-                channel = None  # Will be assigned dynamically below
+                # Determine channel letter
+                if style in _FIXED_CHANNELS:
+                    channel = _FIXED_CHANNELS[style]
+                elif style == "flux" or (style == "flux" and seed):
+                    # Old format: flux_s42, flux_s100 → channel A
+                    channel = "A"
+                else:
+                    channel = None  # Will be assigned dynamically below
 
-            file_info.append((img, channel, style, seed, version))
+                file_info.append((img, channel, style, seed, version))
 
         # Assign dynamic letters for non-flux styles (SDXL, SVG, etc.)
         # Start after 'D' to avoid collisions with fixed channels

@@ -209,6 +209,17 @@ nous porter préjudice, on ne souhaite pas être forcés" — user 2026-05-29.*
 Enforcement : `petitmalin_auto/pipeline/script_writer.py::_SYSTEM` contient
 l'interdiction ; v09 shot 116 retiré rétroactivement 2026-05-30.
 
+**🎬 PADDING WHITE-SILENCE INTRO+OUTRO — canon final.mp4 (2026-05-30).**
+Toute vidéo Petit Malin finale (production + auto) DOIT être encapsulée
+par 1.0s de blanc pur + silence en intro ET 1.0s en outro. Donne au viewer
+une respiration avant le contenu + une queue propre avant la transition
+YouTube autoplay/recommended. Helper canonique : `shared/video_padding.py
+::apply_padding(body, output, pad_start_s=1.0, pad_end_s=1.0, resolution,
+fps, tmp_dir)`. Appliqué par défaut dans `scripts/generators/assemble_
+microlearning.py` (CLI `--pad-start 1.0 --pad-end 1.0`, défaut ON) +
+`petitmalin_auto/pipeline/assembler.py`. Pour désactiver en debug
+uniquement : `--pad-start 0 --pad-end 0`. JAMAIS désactivé en publication.
+
 **SCAFFOLD_SUFFIX (LOCKED)** : "Minimalist clean doodle style, thick
 outlines, no text, **no arrow, no clock**." Klein hallucine flèches +
 horloges → suffix négatif les exclut.

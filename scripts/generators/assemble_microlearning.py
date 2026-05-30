@@ -38,6 +38,9 @@ from shared.audio_lineage import (
 from shared.ffmpeg_utils import get_assembly_image
 
 
+from shared.video_padding import apply_padding as _apply_padding
+
+
 def _run(cmd: list, desc: str = "") -> subprocess.CompletedProcess:
     """Run a subprocess command and raise RuntimeError on non-zero exit."""
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -163,6 +166,8 @@ def assemble(
     use_animated: bool = True,
     speed: float = 1.0,
     skip_drift_check: bool = False,
+    pad_start_s: float = 1.0,
+    pad_end_s: float = 1.0,
 ) -> Path:
     """Assemble a microlearning video from continuous audio + timed images.
 
@@ -447,6 +452,10 @@ def assemble(
             raise ValueError(f"speed must be in [0.5, 2.0] (got {speed})")
         print(f"[assemble] Applying global speed-up x{speed:.2f}...")
         inv = 1.0 / speed
+        # When padding is enabled, write the sped-up clip to a temp file and
+        # let the padding step produce the final output. Otherwise write to
+        # `output` directly.
+        speedup_target = (tmp_dir / "_sped.mp4") if (pad_start_s > 0 or pad_end_s > 0) else output
         _run(
             [
                 "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
@@ -457,10 +466,33 @@ def assemble(
                 "-c:v", "libx264", "-crf", "18", "-preset", "medium",
                 "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "192k",
-                str(output),
+                str(speedup_target),
             ],
             "Speed-up mux",
         )
+        body_for_padding = speedup_target
+    else:
+        body_for_padding = mux_target
+
+    # ── 6c. Add 1s white-silent padding intro + outro (canon 2026-05-30) ──
+    # User-mandated rule applied to ALL Petit Malin videos (production + auto).
+    # Visible white background + silent audio at start and end gives the viewer
+    # a clean "breath" before content + a clean tail before the next video in
+    # autoplay/recommended. Default 1.0s each. Set --pad-start 0 --pad-end 0
+    # to disable (rarely needed — debug/forensic only).
+    if pad_start_s > 0 or pad_end_s > 0:
+        _apply_padding(
+            body_for_padding,
+            output,
+            pad_start_s=pad_start_s,
+            pad_end_s=pad_end_s,
+            resolution=resolution,
+            fps=fps,
+            tmp_dir=tmp_dir,
+        )
+    elif body_for_padding != output:
+        # No padding but body wasn't written to output directly — copy.
+        shutil.copy2(body_for_padding, output)
 
     # ── 6b. Update output_manifest.json with speed_factor + drift status ──
     _update_output_manifest(project, episode, voice, output, speed)
@@ -512,6 +544,14 @@ def main():
                         help="DEBUG ONLY : skip script↔audio drift validation. "
                              "Use when forensically reassembling a known-stale "
                              "state. Never use for publication outputs.")
+    parser.add_argument("--pad-start", type=float, default=1.0,
+                        help="White-silence intro padding in seconds (canon "
+                             "2026-05-30, ALL Petit Malin videos). Default 1.0s. "
+                             "Set 0 to disable (debug only).")
+    parser.add_argument("--pad-end", type=float, default=1.0,
+                        help="White-silence outro padding in seconds (canon "
+                             "2026-05-30, ALL Petit Malin videos). Default 1.0s. "
+                             "Set 0 to disable (debug only).")
     args = parser.parse_args()
 
     if args.output:
@@ -526,7 +566,9 @@ def main():
                  args.resolution, args.fps,
                  use_animated=not args.no_animated,
                  speed=args.speed,
-                 skip_drift_check=args.skip_drift_check)
+                 skip_drift_check=args.skip_drift_check,
+                 pad_start_s=args.pad_start,
+                 pad_end_s=args.pad_end)
 
 
 if __name__ == "__main__":

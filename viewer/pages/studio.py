@@ -136,7 +136,7 @@ def _bucket_by_source(shot_data: dict) -> dict[str, list[dict]]:
     return dict(by_src)
 
 
-_LEGACY_FILE_RE = re.compile(r"^shot_(\d+)_flux_([A-FZ])(?:_v\d+)?\.png$")
+_LEGACY_FILE_RE = re.compile(r"^shot_(\d+)_flux_(Z[ABC]|[A-FZ])(?:_v\d+)?\.png$")
 _WORD_FILE_RE = re.compile(r"^shot_(\d+)_word_(.+?)(?:_v\d+)?\.png$")
 
 
@@ -1466,8 +1466,11 @@ def _generate_select_tab(project: str, episode: str, eps: list[str], shot: int |
             if leg.get("channel") in (None, "W"):
                 continue
             # Channel Z = canon recipe-driven (Petit Malin v3 — 2026-05-29).
-            # Regex extended to [A-FZ] so Z PNGs surface in the legacy strip.
-            ch_match = re.match(r"shot_\d+_flux_([A-FZ])", leg["sg"])
+            # Channels ZA/ZB/ZC = per-mode variants for v08+ 3-mode authoring
+            # (2026-05-30). Regex matches `Z` direct (sa group 1) OR `ZA/ZB/ZC`
+            # (sa group 1). Order matters: ZA|ZB|ZC must come before [A-FZ]
+            # to win the alternation.
+            ch_match = re.match(r"shot_\d+_flux_(Z[ABC]|[A-FZ])", leg["sg"])
             if not ch_match:
                 continue
             ch = ch_match.group(1)
