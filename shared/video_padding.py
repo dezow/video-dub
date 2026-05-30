@@ -43,6 +43,29 @@ PADDING_INTRO_S_DEFAULT = 1.0
 PADDING_OUTRO_S_DEFAULT = 1.0
 
 
+def _probe_audio_specs(mp4_path: Path) -> tuple[int, str, str]:
+    """Return (sample_rate, channel_layout, bit_rate) of the first audio
+    stream. Used to MATCH the intro/outro clips to the body audio's exact
+    codec params — without matching, the concat step re-encodes and
+    catastrophically wrecks the bit_rate (Qwen3 24kHz mono → 12 kbps
+    after concat with 44.1kHz stereo intro). Match → concat stream-copies
+    audio → zero loss.
+    """
+    r = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "a:0",
+         "-show_entries", "stream=sample_rate,channels,bit_rate",
+         "-of", "default=noprint_wrappers=1:nokey=0",
+         str(mp4_path)],
+        capture_output=True, text=True, check=True,
+    )
+    specs = dict(line.split("=", 1) for line in r.stdout.strip().split("\n") if "=" in line)
+    sample_rate = int(specs.get("sample_rate", 24000))
+    channels = int(specs.get("channels", 1))
+    bit_rate = specs.get("bit_rate", "192000")
+    channel_layout = "mono" if channels == 1 else "stereo"
+    return sample_rate, channel_layout, bit_rate
+
+
 def _generate_white_silence_clip(
     out_path: Path,
     duration_s: float,
@@ -51,21 +74,27 @@ def _generate_white_silence_clip(
     fps: int,
     *,
     audio_sample_rate: int = 44100,
+    audio_channel_layout: str = "stereo",
     audio_bitrate: str = "192k",
 ) -> None:
     """Create a single MP4 clip of `duration_s` seconds with pure white
-    video and silent stereo audio at the requested resolution + fps.
+    video and silent audio at the requested resolution + fps + audio specs.
 
-    Uses libx264 (CRF 18 / preset medium) + AAC to match the codecs used
-    by `assemble_microlearning.py` and `petitmalin_auto/pipeline/assembler.py`
-    so the downstream concat demuxer can stitch without re-encode.
+    Uses libx264 (CRF 18 / preset medium) + AAC. **Audio specs must MATCH
+    the body MP4's audio stream** (sample_rate + channel_layout) so the
+    downstream concat demuxer can stream-copy audio without re-encode.
+    Mismatch → concat re-encodes → can drop bit_rate from 192k to 12k
+    (observed v05 2026-05-30 bug).
+
+    Defaults (44100/stereo/192k) are GENERIC — callers should probe the
+    body audio via `_probe_audio_specs()` and pass the matched values.
     """
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-f", "lavfi", "-i",
         f"color=color=white:size={width}x{height}:duration={duration_s}:rate={fps}",
         "-f", "lavfi", "-i",
-        f"anullsrc=channel_layout=stereo:sample_rate={audio_sample_rate}:duration={duration_s}",
+        f"anullsrc=channel_layout={audio_channel_layout}:sample_rate={audio_sample_rate}:duration={duration_s}",
         "-c:v", "libx264", "-crf", "18", "-preset", "medium",
         "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", audio_bitrate,
@@ -112,15 +141,39 @@ def apply_padding(
     width, height = (int(x) for x in resolution.split("x"))
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
+    # ── PROBE body audio specs and MATCH them in intro/outro ──
+    # Critical : without this, the concat re-encode wrecks the bit_rate
+    # (v05 2026-05-30 incident — body 24kHz mono + intro 44.1kHz stereo
+    # → concat re-encode AAC produced 12 kbps mush instead of 192 kbps).
+    # Matching specs allows the concat demuxer to stream-copy audio losslessly.
+    body_sr, body_chlay, body_bitrate = _probe_audio_specs(body_path)
+    # ffmpeg bit_rate is bps int ; pass as "192k" string. If body lacks
+    # explicit bit_rate, fall back to a safe 192k.
+    try:
+        body_br_int = int(body_bitrate)
+        body_br_str = f"{body_br_int // 1000}k" if body_br_int >= 1000 else "192k"
+    except (ValueError, TypeError):
+        body_br_str = "192k"
+
     parts: list[Path] = []
     if pad_start_s > 0:
         intro = tmp_dir / "_padding_intro.mp4"
-        _generate_white_silence_clip(intro, pad_start_s, width, height, fps)
+        _generate_white_silence_clip(
+            intro, pad_start_s, width, height, fps,
+            audio_sample_rate=body_sr,
+            audio_channel_layout=body_chlay,
+            audio_bitrate=body_br_str,
+        )
         parts.append(intro)
     parts.append(body_path)
     if pad_end_s > 0:
         outro = tmp_dir / "_padding_outro.mp4"
-        _generate_white_silence_clip(outro, pad_end_s, width, height, fps)
+        _generate_white_silence_clip(
+            outro, pad_end_s, width, height, fps,
+            audio_sample_rate=body_sr,
+            audio_channel_layout=body_chlay,
+            audio_bitrate=body_br_str,
+        )
         parts.append(outro)
 
     # concat demuxer — fast (stream copy) when codecs match.
@@ -132,19 +185,21 @@ def apply_padding(
 
     print(
         f"[padding] Adding {pad_start_s:.2f}s intro + {pad_end_s:.2f}s outro "
-        f"of white+silence → {output_path.name}"
+        f"of white+silence ({body_sr}Hz {body_chlay}) → {output_path.name}"
     )
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-f", "concat", "-safe", "0",
         "-i", str(concat_list),
-        # Always re-encode here : the body MP4 has been through libx264 with
-        # CRF 18 medium ; intro/outro use same settings. We *could* stream
-        # copy with `-c copy` for speed but mismatched timebase from older
-        # encodes occasionally yields black flashes. Re-encode is reliable.
+        # Video : re-encode (body MP4 has been through libx264 ; intro/outro
+        # use same settings ; mismatched timebase from older encodes can
+        # yield black flashes with -c:v copy).
         "-c:v", "libx264", "-crf", "18", "-preset", "medium",
         "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "192k",
+        # Audio : STREAM COPY — specs are now matched by construction, so
+        # no resampling is needed. This preserves the body's original
+        # AAC quality (no double-encode degradation).
+        "-c:a", "copy",
         str(output_path),
     ]
     subprocess.run(cmd, check=True, capture_output=True, text=True)
